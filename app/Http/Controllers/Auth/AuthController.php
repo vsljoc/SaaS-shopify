@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\View;
+// use Illuminate\Support\Facades\View;
+use Illuminate\View\View;
 use App\Http\Requests\Auth\AuthRequest;
 use App\Services\AuthService;
 use Illuminate\Http\RedirectResponse; 

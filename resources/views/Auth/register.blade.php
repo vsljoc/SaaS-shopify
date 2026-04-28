@@ -17,7 +17,7 @@
                 <div>{{ $message }}</div>
             @enderror
         </div>
-        <div></div>
+        <div>
             <label for="password">Password</label>
             <input type="password" name="password" id="password" required>
             @error('password')
