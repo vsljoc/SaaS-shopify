@@ -28,6 +28,13 @@ class AuthRequest extends FormRequest
      */
     public function rules(): array
     {
+
+        if ($this->isMethod('post') && $this->routeIs('auth.login')) {
+            return [
+                'email' => ['required', 'string', 'email'],
+                'password' => ['required', 'string'],
+            ];
+        }
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
@@ -43,11 +50,10 @@ class AuthRequest extends FormRequest
         ];
     }
 
-    public function attributes() : array
+    public function attributes(): array
     {
         return [
             'postal_code' => 'postal code',
         ];
     }
-    
 }

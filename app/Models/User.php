@@ -22,6 +22,19 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'plan',
+        'addons',
+        'city',
+        'state',
+        'country',
+        'postal_code'
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'addons' => 'array', // Cast JSON to array automatically
     ];
 
     /**
@@ -45,5 +58,25 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super_admin';
+    }
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    public function isGuest(): bool
+    {
+        return $this->role === 'guest';
+    }
+
+    public function hasPermission(string $feature): bool
+    {
+        if ($this->isSuperAdmin()) return true;
+        // Logic to check if $feature exists in 'plan' or 'addons'
+        return in_array($feature, $this->addons ?? []);
     }
 }
