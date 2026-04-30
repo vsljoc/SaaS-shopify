@@ -11,7 +11,7 @@ use Illuminate\View\View;
 use App\Http\Requests\Auth\AuthRequest;
 use App\Services\AuthService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth; 
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -30,44 +30,28 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function dashboard(): View
-    {
-        $user = auth()->user();
-
-        return match ($user->role) {
-            'super_admin' => view('auth.super_admin_dashboard'),
-            'admin'       => view('auth.admin_dashboard'),
-            default       => view('auth.dashboard'), // This is for 'guest'
-        };
-    }
-
     public function normalUserLogin(AuthRequest $request): RedirectResponse
     {
         $this->authService->normalUserLoginService($request->validated());
-
-        // Redirect based on role
-        return $this->redirectBasedOnRole(auth()->user());
+        return redirect()->intended('common.dashboard');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse
     {
         $this->authService->normalUserRegisterService($request->validated());
-
-        return redirect()->intended('dashboard');
+        return redirect()->intended('common.dashboard');
     }
-
 
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
-        $request->session()->regenerateToken();
 
-        return redirect('auth/login'); // Or redirect to '/' if you prefer
+        return redirect('auth/login');
     }
 
-    protected function redirectBasedOnRole($user): RedirectResponse
+    public function dashboard(): View
     {
-        return redirect()->intended('/dashboard');
+
+        return view('common.dashboard');
     }
 }
