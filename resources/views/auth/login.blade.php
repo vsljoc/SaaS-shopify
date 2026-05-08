@@ -1,6 +1,6 @@
 <div style="display:flex; justify-content:center; align-items:center; min-height:100vh; background:#f3f4f6;">
 
-```
+
 <div style="
     width:100%;
     max-width:420px;
@@ -60,6 +60,6 @@
         </a>
     </div>
 </div>
-```
+
 
 </div>

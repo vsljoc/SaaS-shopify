@@ -13,14 +13,19 @@ Route::prefix('auth')->name('auth.')->middleware(['guest'])->group(function () {
 
     Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login.show');
     Route::post('/login', [AuthController::class, 'normalUserLogin'])->name('login');
-   
+
 });
+
+Route::prefix('auth')->middleware(['guest'])->group(function () {
+   Route::get('login', [AuthController::class, 'normalUserLoginShow'])->name('login');
+});
+
 
 // protected routes for authenticated users
 Route::middleware(['auth'])->group(function () {
    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
 });
-  
+
 
 Route::get('/dynamic/create', function () {
     return "Dynamic Create Page";

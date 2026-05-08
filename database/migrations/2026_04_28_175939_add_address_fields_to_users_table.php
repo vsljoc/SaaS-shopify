@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->string('city')->after('password');
+            $table->string('state')->after('city');
+            $table->string('country')->after('state');
+            $table->string('postal_code')->after('country');
         });
     }
 
@@ -22,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropColumn(['city', 'state', 'country', 'postal_code']);
         });
     }
 };

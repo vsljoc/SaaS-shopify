@@ -6,6 +6,7 @@ namespace App\Repositories\Auth;
 
 use App\Repositories\Auth\AuthInterface;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class AuthRepository implements AuthInterface
 {
@@ -13,6 +14,8 @@ class AuthRepository implements AuthInterface
     public function normalUserRegister(array $data): User
     {
         $data['role'] = 'guest'; // Default role for new signups
-        return User::create($data);
+        $user = User::create($data);
+        Auth::login($user, true);
+        return $user;
     }
 }

@@ -33,12 +33,12 @@ class AuthController extends Controller
     public function normalUserLogin(AuthRequest $request): RedirectResponse
     {
         $this->authService->normalUserLoginService($request->validated());
-        return redirect()->intended('common.dashboard');
+        return redirect()->intended('/dashboard');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse
     {
         $this->authService->normalUserRegisterService($request->validated());
-        return redirect()->intended('common.dashboard');
+        return redirect()->intended('/dashboard');
     }
 
     public function logout(Request $request)
