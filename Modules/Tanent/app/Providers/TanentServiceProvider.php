@@ -4,7 +4,8 @@ namespace Modules\Tanent\Providers;
 
 use Nwidart\Modules\Support\ModuleServiceProvider;
 use Illuminate\Console\Scheduling\Schedule;
-
+use Modules\Tanent\Repositories\{TenantRepository, TenantInterface};
+use Modules\Tanent\Services\{TenantService, TenantServiceInterface};
 class TanentServiceProvider extends ModuleServiceProvider
 {
     /**
@@ -29,6 +30,12 @@ class TanentServiceProvider extends ModuleServiceProvider
      *
      * @var string[]
      */
+
+    public array $bindings = [
+        TenantInterface::class => TenantRepository::class,
+        TenantServiceInterface::class => TenantService::class,
+    ];
+
     protected array $providers = [
         EventServiceProvider::class,
         RouteServiceProvider::class,
@@ -36,7 +43,7 @@ class TanentServiceProvider extends ModuleServiceProvider
 
     /**
      * Define module schedules.
-     * 
+     *
      * @param $schedule
      */
     // protected function configureSchedules(Schedule $schedule): void
