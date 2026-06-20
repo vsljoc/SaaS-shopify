@@ -32,19 +32,20 @@ class AuthController extends Controller
 
     public function normalUserLogin(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserLoginService($request->validated());
+        $this->authService->normalUserLoginService($request->validated(), $request);
         return redirect()->intended('/dashboard');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserRegisterService($request->validated());
+        $this->authService->normalUserRegisterService($request->validated(), $request);
         return redirect()->intended('/dashboard');
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
         $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect('auth/login');
     }
