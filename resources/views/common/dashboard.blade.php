@@ -22,7 +22,7 @@
             "
             onmouseover="this.style.transform='scale(1.05)'"
             onmouseout="this.style.transform='scale(1)'"
-            >
+             onclick="makecommerce()">
                 <h3>🛒 E-commerce</h3>
                 <p>Create your online store easily and start selling.</p>
             </div>
@@ -40,7 +40,7 @@
             "
             onmouseover="this.style.transform='scale(1.05)'"
             onmouseout="this.style.transform='scale(1)'"
-            >
+            onclick="makewebsite()">
                 <h3>🌐 Dynamic Website</h3>
                 <p>Build dynamic web pages with flexible content.</p>
             </div>
@@ -55,3 +55,13 @@
 </div>
 
 @endsection
+@push('js')
+<script>
+    function makecommerce() {
+        window.location.href = "{{ route('makecommerce') }}";
+    }
+    function makewebsite() {
+        window.location.href = "{{ route('makewebsite') }}";
+    }
+</script>
+@endpush

@@ -1,10 +1,10 @@
 <?php
-
+declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
 
 Route::prefix('auth')->name('auth.')->middleware(['guest'])->group(function () {
@@ -23,13 +23,12 @@ Route::prefix('auth')->middleware(['guest'])->group(function () {
 
 // protected routes for authenticated users
 Route::middleware(['auth'])->group(function () {
+   //include modules routes
+   require_once base_path('/Modules/Tanent/routes/web.php');
    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
+
 });
 
-
-Route::get('/dynamic/create', function () {
-    return "Dynamic Create Page";
-})->name('dynamic.create');
 
 
 
