@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Repositories\Auth\AuthInterface;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Http\Request;
+use App\Models\User;
 
 class AuthService
 {
@@ -15,12 +17,12 @@ class AuthService
     {
         $this->authRepository = $authRepository;
     }
-    public function normalUserRegisterService(array $data)
+    public function normalUserRegisterService(array $data, Request $request): User
     {
-        return $this->authRepository->normalUserRegister($data);
+        return $this->authRepository->normalUserRegister($data, $request);
     }
 
-    public function normalUserLoginService(array $data): void
+    public function normalUserLoginService(array $data, Request $request): void
     {
         if (!Auth::attempt([
             'email' => $data['email'],
@@ -31,6 +33,6 @@ class AuthService
             ]);
         }
 
-        request()->session()->regenerate();
+        $request->session()->regenerate();
     }
 }

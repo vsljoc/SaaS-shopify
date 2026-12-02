@@ -1,71 +1,103 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+declare(strict_types=1);
+
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\WorkspaceInvitationController;
+use App\Http\Controllers\BillingPlanController;
+use App\Http\Controllers\PlatformWebhookController;
+use App\Http\Controllers\SitePresentationController;
+use App\Http\Controllers\SiteProductController;
+use App\Http\Controllers\SiteProjectController;
+use App\Http\Controllers\AccountSettingsController;
+use App\Http\Controllers\StoreOrderController;
+use App\Http\Controllers\StorePaymentSettingsController;
+use App\Http\Controllers\TemplatePreviewController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('central')->group(function () {
+    Route::post('/webhooks/platform/{provider}', [PlatformWebhookController::class, 'receive'])
+        ->whereIn('provider', ['stripe', 'razorpay'])
+        ->withoutMiddleware(ValidateCsrfToken::class)
+        ->name('platform.webhooks.receive');
+
+    Route::prefix('auth')->middleware('guest')->group(function () {
+        Route::get('/register', [AuthController::class, 'normalUserRegisterShow'])->name('auth.register.show');
+        Route::post('/register', [AuthController::class, 'normalUserRegister'])->middleware('throttle:5,1')->name('auth.register');
+        Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login');
+        Route::post('/login', [AuthController::class, 'normalUserLogin'])->middleware('throttle:central-login')->name('auth.login');
+    });
+
+    Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard');
+    Route::get('/templates/{key}/preview', TemplatePreviewController::class)
+        ->middleware(['auth', 'verified'])->where('key', '[a-z0-9-]+')->name('templates.preview');
+    Route::middleware('auth')->group(function () {
+        Route::get('/email/verify', [AuthController::class, 'verificationNotice'])->name('verification.notice');
+        Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])
+            ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+        Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])
+            ->middleware('throttle:6,1')->name('verification.send');
+        Route::post('/email/verify-local', [AuthController::class, 'verifyLocal'])
+            ->middleware('throttle:6,1')->name('verification.local');
+    });
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::get('/settings', [AccountSettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings/profile', [AccountSettingsController::class, 'update'])->name('settings.profile');
+        Route::put('/settings/password', [AccountSettingsController::class, 'password'])->name('settings.password');
+    });
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])
+        ->prefix('platform/plans')->name('platform.plans.')->group(function () {
+            Route::get('/', [BillingPlanController::class, 'index'])->name('index');
+            Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
+            Route::post('/', [BillingPlanController::class, 'store'])->name('store');
+        });
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::get('/sites/{tenantId}/projects', [SiteProjectController::class, 'index'])
+            ->whereUuid('tenantId')->name('sites.projects');
+        Route::post('/sites/{tenantId}/projects', [SiteProjectController::class, 'store'])
+            ->whereUuid('tenantId')->name('sites.projects.store');
+        Route::get('/sites/{tenantId}/projects/{projectId}/edit', [SiteProjectController::class, 'edit'])
+            ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.edit');
+        Route::put('/sites/{tenantId}/projects/{projectId}', [SiteProjectController::class, 'update'])
+            ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.update');
+        Route::get('/sites/{tenantId}/products', [SiteProductController::class, 'index'])
+            ->whereUuid('tenantId')->name('sites.products');
+        Route::post('/sites/{tenantId}/products', [SiteProductController::class, 'store'])
+            ->whereUuid('tenantId')->name('sites.products.store');
+        Route::get('/sites/{tenantId}/products/{productId}/edit', [SiteProductController::class, 'edit'])
+            ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.edit');
+        Route::put('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'update'])
+            ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.update');
+        Route::get('/sites/{tenantId}/design', [SitePresentationController::class, 'edit'])
+            ->whereUuid('tenantId')->name('sites.design');
+        Route::put('/sites/{tenantId}/design', [SitePresentationController::class, 'update'])
+            ->whereUuid('tenantId')->name('sites.design.update');
+        Route::get('/sites/{tenantId}/preview', [SitePresentationController::class, 'preview'])
+            ->whereUuid('tenantId')->name('sites.preview');
+        Route::post('/sites/{tenantId}/publish', [SitePresentationController::class, 'publish'])
+            ->whereUuid('tenantId')->name('sites.publish');
+        Route::get('/sites/{tenantId}/team', [WorkspaceInvitationController::class, 'team'])
+            ->whereUuid('tenantId')->name('sites.team');
+        Route::post('/sites/{tenantId}/invitations', [WorkspaceInvitationController::class, 'store'])
+            ->middleware('throttle:10,1')->whereUuid('tenantId')->name('sites.invitations.store');
+        Route::post('/sites/{tenantId}/team/{memberId}/remove', [WorkspaceInvitationController::class, 'remove'])
+            ->whereUuid('tenantId')->whereNumber('memberId')->name('sites.team.remove');
+        Route::get('/invitations/{token}', [WorkspaceInvitationController::class, 'showAccept'])
+            ->where('token', '[a-fA-F0-9]{64}')->name('invitations.show');
+        Route::post('/invitations/{token}', [WorkspaceInvitationController::class, 'accept'])
+            ->middleware('throttle:10,1')->where('token', '[a-fA-F0-9]{64}')->name('invitations.accept');
+
+        Route::get('/sites/{tenantId}/orders', [StoreOrderController::class, 'index'])
+            ->whereUuid('tenantId')->name('admin.orders.index');
+        Route::get('/sites/{tenantId}/orders/{orderId}', [StoreOrderController::class, 'show'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.show');
+        Route::patch('/sites/{tenantId}/orders/{orderId}/status', [StoreOrderController::class, 'updateStatus'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.update-status');
+        Route::get('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'edit'])
+            ->whereUuid('tenantId')->name('admin.payment-settings');
+        Route::put('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'update'])
+            ->whereUuid('tenantId')->name('admin.payment-settings.update');
+    });
 });
-
-Route::prefix('auth')->name('auth.')->middleware(['guest'])->group(function () {
-    Route::get('/register', [AuthController::class, 'normalUserRegisterShow'])->name('register.show');
-    Route::post('/register', [AuthController::class, 'normalUserRegister'])->name('register');
-
-    Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login.show');
-    Route::post('/login', [AuthController::class, 'normalUserLogin'])->name('login');
-
-});
-
-Route::prefix('auth')->middleware(['guest'])->group(function () {
-   Route::get('login', [AuthController::class, 'normalUserLoginShow'])->name('login');
-});
-
-
-// protected routes for authenticated users
-Route::middleware(['auth'])->group(function () {
-   Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
-});
-
-
-Route::get('/dynamic/create', function () {
-    return "Dynamic Create Page";
-})->name('dynamic.create');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Super Admin Login:
-
-// Email: super@test.com
-
-// Password: password
-
-// (Should redirect to the Red dashboard)
-
-// Admin (Store Owner) Login:
-
-// Email: admin@test.com
-
-// Password: password
-
-// (Should redirect to the Blue dashboard)
-
-// Guest (End User) Login:
-
-// Email: guest@test.com
-
-// Password: password
-
-// (Should redirect to the Green dashboard)

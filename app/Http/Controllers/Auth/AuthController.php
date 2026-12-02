@@ -12,11 +12,14 @@ use App\Http\Requests\Auth\AuthRequest;
 use App\Services\AuthService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Auth\Events\Verified;
+use Modules\Tanent\Services\TenantServiceInterface;
 
 class AuthController extends Controller
 {
     protected AuthService $authService;
-    public function __construct(AuthService $authService)
+    public function __construct(AuthService $authService, private TenantServiceInterface $tenants)
     {
         $this->authService = $authService;
     }
@@ -32,26 +35,59 @@ class AuthController extends Controller
 
     public function normalUserLogin(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserLoginService($request->validated());
-        return redirect()->intended('/dashboard');
+        $this->authService->normalUserLoginService($request->validated(), $request);
+        return redirect()->intended($request->user()->hasVerifiedEmail() ? '/dashboard' : '/email/verify');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserRegisterService($request->validated());
-        return redirect()->intended('/dashboard');
+        $this->authService->normalUserRegisterService($request->validated(), $request);
+        return redirect()->route('verification.notice');
     }
 
-    public function logout(Request $request)
+    public function verificationNotice(): View
+    {
+        return view('auth.verify-email');
+    }
+
+    public function verifyEmail(EmailVerificationRequest $request): RedirectResponse
+    {
+        $request->fulfill();
+
+        return redirect()->route('dashboard');
+    }
+
+    public function resendVerification(Request $request): RedirectResponse
+    {
+        if (! $request->user()->hasVerifiedEmail()) {
+            $request->user()->sendEmailVerificationNotification();
+        }
+
+        return back()->with('status', 'Verification link sent.');
+    }
+
+    public function verifyLocal(Request $request): RedirectResponse
+    {
+        abort_unless(app()->environment('local') && config('mail.default') === 'log', 404);
+        if ($request->user()->markEmailAsVerified()) {
+            event(new Verified($request->user()));
+        }
+        return redirect()->route('dashboard')->with('status', 'Email verified for local testing.');
+    }
+
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
         $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect('auth/login');
     }
 
-    public function dashboard(): View
+    public function dashboard(): View|RedirectResponse
     {
-
-        return view('common.dashboard');
+        if (! request()->user()->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice');
+        }
+        return view('common.dashboard', ['sites' => $this->tenants->listOwned(request()->user())]);
     }
 }

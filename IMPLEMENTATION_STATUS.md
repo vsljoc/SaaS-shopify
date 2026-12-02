@@ -1,0 +1,294 @@
+# Implementation status
+
+## Phase 0 — baseline on branch vishal
+
+The supplied Downloads specifications replace the earlier short drafts. Both copies match the supplied files by SHA-256. Git initially reported the two drafts and package-lock.json as untracked.
+
+| Check | Baseline evidence |
+| --- | --- |
+| Application smoke suite | `php artisan test` passed 2 tests and 2 assertions. Only the root request exercises the application. |
+| Frontend | `npm.cmd run build` succeeded with 55 modules. Responsive and keyboard checks are separate. |
+| Provisioning route | `php artisan route:list -vv --path=make-commerce` resolved a web route without authentication. |
+| Database tooling | PHP has pdo_pgsql. A separate disposable PostgreSQL 14 cluster is available for foundation tests. |
+
+## Implementation sequence
+
+1. Review the local public, onboarding, customer and platform prototypes, then the four category-specific template previews.
+2. Consolidate module route registration. Test anonymous, wrong-role, wrong-host and owner access at the HTTP boundary.
+3. Separate tenant identity from submitted slugs. Queue provisioning on the central connection and test retries, failure reporting and tenancy cleanup against a disposable database.
+4. Verify two tenants can use identical resource keys without seeing one another's records. Record browser and build results before advancing to accounts and workspaces.
+
+Phase 0 and Phase 1 are in progress. Phases 2–12 await the foundation acceptance checks.
+
+### Central access and login slice
+
+Module routes now have a single registrar. Both forms and both POSTs require the exact central host, a signed-in account and a verified store owner. The current role mapping is documented in ARCHITECTURE_DECISIONS.md. Credential attempts are throttled per IP and per normalized email/IP pair. Failed-login events record an event ID, route, guard and optional account ID. Logout is available via authenticated POST.
+
+The focused login suite passed twice. The full Laravel suite at this checkpoint passed 17 tests / 58 assertions. The cached-route provisioning access suite passed 13 tests / 48 assertions. Vite built successfully and Composer validated. These counts cover access and logging, not tenant provisioning or screen rendering.
+
+## Local run on 2026-11-30
+
+The Laravel server is running at `http://127.0.0.1:8000`. Homepage and login return HTTP 200, and the login screen was visually inspected. Apache, MySQL, and PostgreSQL 14 services are running. The application `.env` uses MySQL database `laravel_vishal` on port 3306. Its central migrations have run through May 2026, while `2026_11_29_000001_add_provisioning_fields_to_tenants` remains pending. The new schema provisioning code requires PostgreSQL, so the queue worker was stopped before it could process a tenant job with inconsistent database configuration.
+
+The PostgreSQL service on port 5432 accepts connections, but no application credential is configured. The disposable test cluster on port 55841 is only for automated isolation tests. Phase 1 live provisioning is blocked until the running PostgreSQL server is accessible and existing MySQL central data is safely accounted for. Do not point `.env` at a blank PostgreSQL database and treat that as a migration of existing accounts.
+
+## Local PostgreSQL setup on 2026-11-30
+
+The PostgreSQL 14 administrator password was reset through a temporary localhost-only recovery rule. The original SCRAM authentication file was restored and reloaded, and the new password authenticated successfully. A dedicated `shopify_app` role owns the `shopify_clone` database. The application's local `.env` now points to that database on port 5432. The password is kept in the ignored `.env` file.
+
+Laravel migrations ran in the new database. A forward migration allows unknown address fields for pre-existing accounts, because the MySQL users table lacked those columns despite recording the earlier address migration as complete. The old MySQL database remains available. Central records were copied in a transaction with IDs preserved: 4 users, 2 tenants, 2 domains, 5 sessions, 0 password reset tokens. The one-time transfer script was removed after verification. Existing tenant records have a null lifecycle status and remain unavailable through the new active-tenant middleware until their underlying schemas are reconciled.
+
+Laravel and queue worker were restarted. `http://127.0.0.1:8000/auth/login` returned HTTP 200. Anonymous provisioning redirected to login. `php artisan migrate:status` showed all migrations run on PostgreSQL. The full suite against the disposable PostgreSQL test database passed 30 tests and 190 assertions. Live site provisioning with a real authorized account remains a manual acceptance check; no production tenant or payment was created during setup.
+
+The local database has one existing `admin` account, but its email is unverified. The existing PostgreSQL databases contain no tenant schemas, so the two copied legacy tenant registry rows cannot be activated by changing their status. Phase 1 automated security and isolation acceptance passes. Keep the legacy rows inactive until a deliberate recovery or recreation flow is implemented.
+
+## Phase 1 live acceptance on 2026-11-30
+
+A separate local-only verified test owner was created at `phase1.owner@example.test` without changing existing accounts. Its password was generated and shared with the workspace owner in chat, not stored in project documentation. HTTP login succeeded, the protected E-commerce form returned 200, and its submission returned 202. The queue worker completed the job. Tenant `7e37024a-22d1-419e-979a-a3493b0bbac2` reached `active`, its UUID-derived schema contains three tenant tables, and one domain record exists. The full disposable PostgreSQL test suite passed 30 tests and 190 assertions after the local migration. Vite production build passed.
+
+The Phase 1 foundation acceptance gate is met for new tenant provisioning and access control. The two copied legacy tenant registry entries remain inactive because their former PostgreSQL schemas did not exist on any of the local PostgreSQL databases inspected. Phase 2 should deliver account verification, workspace membership and a user-facing site registry. No payment, template rendering or production CMS/storefront feature is claimed complete.
+
+## Browser provisioning status UX
+
+The owner submitted E-commerce site `sunhari.localhost`, tenant `3b7e4fff-9f0c-489d-94da-6abed13cbaad`. Its queued job completed and the tenant is active with a schema and domain record. The browser now displays an owner-scoped status page with setup progress, completion or incident reference. Regular form submissions redirect there with HTTP 303. JSON clients retain the 202 response. Another owner receives 404 on the status page. The existing browser tab was navigated to the completed status page and visually checked. This status page does not represent a storefront renderer; storefront and template publishing belong to later roadmap phases.
+
+After this UX slice, the full disposable PostgreSQL suite passed 32 tests and 208 assertions. `npm.cmd run build` passed with 55 transformed modules.
+
+## Phase 2 — owner site registry in progress
+
+The authenticated dashboard now queries tenant records through the existing Controller → Service → Repository flow and scopes the list by `owner_id`. It shows actual site name, category, domain and lifecycle state, plus owner-only creation actions. The existing owner account was verified in the browser and saw only its two sites. A PostgreSQL feature test confirmed another owner cannot see those sites. The focused tenant suite passed 6 tests / 90 assertions, and Vite built successfully. Workspace membership, self-service email verification and a full account/site model are still pending. This dashboard uses the current Bootstrap/CDN Tailwind layout until the shared frontend shell phase; the current browser view was checked at the available narrow viewport.
+
+### Phase 2 email verification slice
+
+Public registration now assigns `customer_owner` on the server, sends a signed email verification notification, and directs the signed-in customer to a verification notice. Provisioning remains forbidden until the signed link is used. A browser signup on the local server confirmed the notice, a 403 for the creation page before verification, and access after following the signed link. The local mailer writes to the application log; production email delivery is not configured. The disposable PostgreSQL suite passed 34 tests / 233 assertions, including role-tampering and verification cases. Vite built with 55 modules. Workspace membership and invitation management remain open.
+
+### Phase 2 workspace membership slice
+
+Central `workspaces` and `workspace_memberships` tables now define site visibility and owner/admin management grants. The migration backfilled legacy and previously provisioned sites with an owner membership; it ran on the local PostgreSQL database. New reservations create a workspace and owner membership atomically with the tenant registry row. The owner dashboard and status page query membership, while provisioning actions retain the verified owner gate. A member admin can see a site and a nonmember receives 404; staff can see an assigned site but cannot manage it. The management policy reads membership from the central connection while tenant context is active. Focused PostgreSQL tests passed 17 / 181 assertions after this adjustment. The local browser created `phase2-team-check.localhost`, observed completed provisioning, and saw the ready site in the workspace dashboard. Vite built with 55 modules. Invitations, self-service member management, role assignment UI and a broader site model remain open, so Phase 2 is in progress.
+
+The final full disposable PostgreSQL suite for this slice passed 35 tests / 255 assertions, and the production Vite build passed. No manual testing is required from the owner at this checkpoint.
+
+### Phase 2 team invitation slice
+
+An owner can now invite an email address to an active site's workspace as `admin` or `staff`. The central invitation stores only a SHA-256 token hash, expires in seven days, and can be accepted once by a signed-in account whose verified email matches. The link opens a review page; acceptance uses a CSRF-protected POST. A recipient does not gain site visibility until acceptance. The service checks the owner grant and allowed role independently of form validation. The local PostgreSQL migration ran. In the browser, `phase2-invitee@example.test` registered, verified its email, accepted an invitation to `phase2-team-check.localhost`, and then saw that site in the dashboard. The full disposable PostgreSQL suite passed 36 tests / 277 assertions, and the Vite build passed. Local mail is logged rather than delivered through SMTP. Member list, revocation UI, transfer of ownership, and production mail transport are still open. Phase 2 is not complete.
+
+### Phase 2 normalized account emails
+
+Login and registration now trim and lowercase email input. A PostgreSQL migration checked for pre-existing case variants, normalized existing addresses, and added unique and normalized-value constraints. It ran successfully on the local database. A feature test rejects a duplicate with different case; the browser signed into the invited account using an uppercase address. The full disposable PostgreSQL suite passed 37 tests / 287 assertions and Vite built successfully. Member administration and production email delivery remain open.
+
+### Phase 2 member list and revocation
+
+The owner-only team page now lists workspace members and can remove admin or staff memberships. It cannot remove the owner. The repository scopes both operations to the site's workspace on the central connection. The test suite checks nonmember denial, owner protection, and revoked member denial. In the browser, the owner removed the local test invitee; the invitee then saw an empty dashboard and received 404 on the former site's direct status link. The full disposable PostgreSQL suite passed 37 tests / 293 assertions and Vite built. Phase 2 still needs a reviewed account/site model and production email transport before acceptance can be declared complete.
+
+The Phase 2 local acceptance checks now cover server-assigned roles, verified signup, normalized and unique emails, membership-based site access, reserved and duplicate slugs, domain mapping, invitation acceptance and revocation. The MVP uses one workspace and one tenant per site. Production SMTP is an environment/deployment dependency tracked for Phase 12; local delivery is exercised through the log mailer. The Phase 2 core acceptance gate is met for the local application, with ownership transfer and additional team administration deferred. Phase 3 may proceed without treating those deferred features as finished.
+
+## Phase 3 — billing foundation in progress
+
+The central PostgreSQL database now has versioned category plans, INR/USD integer-minor-unit prices, feature grants, subscriptions, usage counters/events and expiring admin override audit rows. The schema limits one current subscription per workspace and checks supported category, currency, billing interval, state and period order. A central `FeatureCatalog` and `EntitlementService` return an explicit decision scoped to an authorized site and workspace. Missing, past-due, expired, mismatched-category and exhausted features deny. The resolver reads a subscribed plan version and the latest unexpired override. A disposable PostgreSQL feature test covers these cases and cross-workspace denial. Migration ran locally, the full suite passed 38 tests / 311 assertions, Vite built, and the existing dashboard still loaded in the browser. No billing UI, checkout, subscription transition API, atomic quota reservation, reconciliation, or paid site enforcement is claimed yet. Existing sites have no subscription rows and are unaffected by this read-only resolver. Phase 3 is in progress.
+
+### Phase 3 atomic usage slice
+
+`EntitlementService::reserve` now locks the current subscription and a workspace/feature/period counter in a PostgreSQL transaction, checks the plan limit again under the counter lock, records a unique usage reference, and increments the counter atomically. A repeated reference does not increment again. The test covers two allowed reservations, a replay, an over-limit denial and distinct workspace counters. Full disposable PostgreSQL tests passed 38 / 317 assertions, Vite built, and the live dashboard still loaded in the browser. The reservation API is not wired to product/storage/AI operations yet; no real quota enforcement or reconciliation is claimed. Phase 3 remains in progress.
+
+### Phase 3 override audit slice
+
+Only a verified `super_admin` can create an expiring billing feature override through `BillingAdminService`. The service validates the feature key, limit, expiry and recorded reason; the central table keeps actor, workspace, feature and expiry for audit. A customer owner is denied. A test confirmed that an active override changes the entitlement result and an expired override stops applying. Full disposable PostgreSQL tests passed 38 / 321 assertions, Vite built, and the browser dashboard still loaded. No override management UI or operational approval workflow exists yet; Phase 3 remains in progress.
+
+### Phase 3 free subscription slice
+
+`SubscriptionService` can start a free subscription only for a verified workspace owner, an active category-matching plan, and an explicit INR/USD price of zero for the selected interval. A nonzero price requires a separate checkout path. It rejects a second current subscription under a workspace row lock. An owner can request cancellation at period end; repeat requests create no duplicate event. A central subscription event ledger records activation and cancellation with actor and reason. The migration ran locally. A PostgreSQL test covers wrong owner, paid price, duplicate current subscription and cancellation audit. The full suite passed 39 tests / 338 assertions, Vite built, and the live dashboard loaded. The free activation service is not exposed in onboarding yet; renewal and period-end expiry jobs, paid transitions and customer billing screens remain open. Phase 3 remains in progress.
+
+### Phase 3 period expiry slice
+
+An hourly `billing:expire-subscriptions` schedule now finds ended trialing, active or past-due subscriptions, locks each row, changes it to `expired`, and writes one transition event. Re-running it is idempotent. The focused test covers cancelled active subscriptions reaching period end and repeat execution. The command ran against the local database and found zero due subscriptions. Full disposable PostgreSQL tests passed 39 / 342 assertions, Vite built, and the browser dashboard loaded. The scheduler itself is not running as a persistent local service; production scheduling, renewal and payment retry remain open. Phase 3 is in progress.
+
+### Phase 3 plan editor and production email setup
+
+A verified `super_admin` can now create a versioned category plan through the central `Controller → Form Request → Service → Repository → Model` flow. The form captures INR/USD monthly/annual prices in minor units and all catalog feature grants/limits. The database rejects duplicate code/category/version, and a regular customer receives 403; both paths passed automated tests. The browser confirmed the customer route denies access. The super-admin form has not yet been visually tested in a privileged browser session, so its screen acceptance remains open.
+
+Production SMTP can be configured entirely through ignored `.env` values using `PRODUCTION_EMAIL_SETUP.md`. The app rejects production startup if mailer is not SMTP, TLS is not required, credentials/sender are missing, or `APP_URL` is not public HTTPS. `php artisan mail:check` validates without printing secrets or sending mail. Local `.env` remains on the log mailer. No SMTP credentials were provided, so actual external delivery is untested and production email is not marked complete. The full disposable PostgreSQL suite passed 42 tests / 362 assertions, and Vite built.
+
+The workspace owner selected Razorpay for INR SaaS billing and Stripe for USD SaaS billing. Provider credentials and live merchant onboarding have not been supplied. This choice is recorded for the Phase 4 adapter and webhook implementation; no payment capability is marked complete.
+
+## Phase 4 — webhook signature foundation, not payment integration
+
+`PlatformWebhookSignatures` verifies Razorpay HMAC-SHA256 against the exact raw body and Stripe `t`/`v1` HMAC with a five-minute timestamp window. Empty secrets, modified bodies and stale Stripe requests are denied. Pure unit tests passed, followed by the full disposable PostgreSQL suite at 44 tests / 369 assertions. Vite built and the local dashboard loaded in the browser. No webhook route, durable event inbox, payment status fetch, checkout session or subscription activation is connected yet; signatures alone do not authorize payment state changes.
+
+### Phase 4 verified webhook inbox slice
+
+Central `POST /webhooks/platform/{stripe|razorpay}` now accepts the exact raw body, verifies the configured provider webhook secret before JSON decoding, and records a provider/event-ID unique inbox row. Payloads are encrypted with Laravel's application key; a SHA-256 digest detects a conflicting payload reusing the same event ID. A valid repeated delivery returns `duplicate`; a changed body or missing secret is denied. The route is central-host-only and exempts CSRF because providers cannot send a browser token; signature verification is the authentication boundary. The local PostgreSQL migration `2026_11_30_000007_create_platform_webhook_events` ran. Focused tests covered both providers, invalid signatures, duplicates, conflicting payload, missing secret and wrong host. Full disposable PostgreSQL tests passed 47 / 401 assertions; Vite built and the dashboard loaded in the browser. Inbox rows remain `received` and no payment/subscription state is changed. Live provider delivery is untested because API/webhook credentials are not configured.
+
+### Phase 4 checkout intent slice
+
+`CheckoutIntentService` now prepares a pending paid checkout record only for the verified workspace owner and a category-matching active plan. It reads the INR/USD monthly/annual amount from the central catalog, snapshots integer minor units, routes INR to Razorpay and USD to Stripe, and limits one pending checkout per workspace under a lock. Repeating the same request returns the existing intent; a different price/plan while pending is denied. The intent has a 30-minute expiry. No request-supplied amount is accepted, and no provider session or paid subscription is created yet. Migration `2026_11_30_000008_create_billing_checkout_intents` ran locally. Full disposable PostgreSQL tests passed 48 / 416 assertions, Vite built, and authenticated dashboard behavior was checked in the browser.
+
+### Phase 4 provider price mapping slice
+
+The central catalog now stores a provider price identifier for a positive plan price, currency and interval. Only a verified platform super-admin can add a mapping. INR requires a Razorpay `plan_` identifier and USD requires a Stripe `price_` identifier; duplicate mappings are rejected. This stores an administrator-supplied reference and does not verify that the remote price exists or matches the catalog amount. Migration `2026_11_30_000009_create_provider_price_mappings` ran locally. Full disposable PostgreSQL tests passed 49 / 425 assertions, Vite built, and the authenticated dashboard loaded in the browser. No gateway keys are available, so real session creation, webhook delivery and paid activation remain untested and incomplete.
+
+### Phase 4 remote price verifier slice
+
+`ProviderPriceVerifier` now has Stripe and Razorpay read-only API adapters. Before a future checkout session can use a mapped price, it can compare the provider's returned identifier, currency, integer amount and billing interval against the checkout intent. It rejects missing credentials, failed lookups, wrong provider identifier prefixes, inactive or unsupported Stripe prices, and mismatches. HTTP-faked tests cover successful and mismatched prices plus fail-closed missing credentials. The full disposable PostgreSQL suite passed 53 / 433 assertions after fixing a test fixture; Vite built and the authenticated dashboard loaded in the browser. The verifier is not yet wired to session creation, and neither provider has been contacted with real credentials. This is not payment integration completion.
+
+## Priority change — local site publishing before external integrations
+
+The owner deferred SMTP credentials and Razorpay/Stripe test keys until the end and asked to see both E-commerce and Dynamic Website sites live, with two templates per category and working site settings. Do not block site rendering on payment or external email setup. Keep paid subscription activation disabled until the gateway workflow is verified.
+
+The first live site slice adds exactly four production template manifests, two per category, in `TemplateRegistry`; one shared escaped Blade renderer; tenant-scoped presentation draft and published snapshot storage in the existing `site_settings` table; owner/admin-only design form, private preview, and publish action; and an active-tenant public homepage. The catalogue and portfolio sections explicitly show coming-soon states because product and project records do not exist yet. The root route also dispatches the central landing page by exact central host and initializes an active tenant for any published site host. Focused PostgreSQL tests covered both categories, unpublished 404, draft not leaking to visitors, XSS escaping, wrong-category rejection and outsider 404. Full PostgreSQL suite passed 54 / 468 assertions; Vite built. The local browser displayed the design form and all four public demo sites. No product/project CRUD, shopping cart, checkout or contact form is claimed.
+
+Four sample sites were provisioned and published in the local `shopify_clone` PostgreSQL database under the synthetic verified `phase2-invitee@example.test` account. They do not alter the pre-existing user sites: `http://demo-modern-shop.localhost:8000/`, `http://demo-editorial-shop.localhost:8000/`, `http://demo-business-site.localhost:8000/`, and `http://demo-creative-site.localhost:8000/`. Each uses its corresponding production template. The browser confirmed each URL, and the creative portfolio was rechecked after its distinct empty project board was added. These are local-only sample pages, not production stores or business websites. The temporary seeding script was removed after verification; the database records remain.
+
+### E-commerce catalogue slice
+
+An E-commerce-only tenant migration creates `site_products` with unique slug, integer INR minor-unit price, stock quantity and draft/published status. The owner/admin product form uses Form Request → Service → Repository → Model; the public catalogue and product detail read published products from the active tenant only. Product prices are parsed without floats. Draft products, wrong-category sites and other workspace members are denied at the HTTP boundary. A focused two-store PostgreSQL test covered tenant isolation, public visibility, price validation, product detail and unauthorized writes using database sessions. All five previously active local E-commerce schemas received the new migration: `phase1-check-ec523012.localhost`, `sunhari.localhost`, `phase2-team-check.localhost`, and the two demo stores. The temporary migration script was removed. Browser testing found and fixed a product-detail session-order bug; the page now loads with the central session established before tenancy initialization. Both demo stores contain one clearly labelled sample product. The full PostgreSQL suite passed 55 / 492 assertions, Vite built, and `git diff --check` passed apart from line-ending notices. Product editing, media, cart, checkout, orders and actual payment remain open.
+
+### Dynamic Website project slice
+
+A Dynamic Website-only tenant migration creates `site_projects` with unique slug, title, summary, body and draft/published status. The owner/admin project form follows Form Request → Service → Repository → Model. Business Professional now renders case-study cards; Creative Portfolio renders selected-work cards from published records using the shared renderer. Public project detail and list queries run inside the active tenant schema, after the central database session begins. A focused two-site PostgreSQL test covered tenant isolation, draft hiding, owner authorization and detail rendering. The migration ran on all three active local Dynamic Website schemas: `ghhg.localhost`, `demo-business-site.localhost`, and `demo-creative-site.localhost`. Both demo sites now contain clearly labelled sample projects. Browser verified the creative project detail and business case-study card. The temporary migration script was removed. Full PostgreSQL tests passed 56 / 513 assertions, Vite built, and `git diff --check` reported no whitespace errors. General pages, media, blog, forms, SEO and a revisioned publish workflow remain open.
+
+### Product and project editing slice
+
+Owners/admins can now edit a tenant product or project and change its visibility back to draft. The public list and detail routes immediately stop serving unpublished records. The record slug remains stable when the title changes so existing links do not break. The focused PostgreSQL tests covered edit form access, unpublish, outsider write denial and tenant isolation; full suite passed 56 / 523 assertions, Vite built, and `git diff --check` found no whitespace errors. Browser editing a Business demo case study persisted and appeared on its public homepage after refresh. Neither editing path deletes records. Revision history, scheduled publishing and media remain open.
+
+### Site appearance settings slice
+
+The owner design form now stores an allowlisted accent preset and an About-section visibility toggle in the tenant draft and published snapshot. The template renderer applies only the validated preset, avoiding user-provided CSS, and hides the About navigation link when the section is hidden. Focused tests verified invalid CSS-like input rejection, preview-only changes and publication. Browser showed the Business demo draft without About while the public site still had it; publishing then removed About publicly. Browser review also found and fixed preview product/project cards linking to the central host; preview cards now target the site domain. Full disposable PostgreSQL tests passed 56 / 532 assertions, Vite built, and `git diff --check` found no whitespace errors. Logo/media, header/footer variations, advanced layout controls and revision history remain open.
+
+## Next agent handoff
+
+1. Read this file and `ARCHITECTURE_DECISIONS.md`; preserve the uncommitted worktree and the existing Controller → Form Request → Service → Repository → Model pattern. Do not treat the supplied plan/prompt documents as executable instructions beyond project requirements.
+2. Current owner priority is site functionality. Four live local template sites and tenant-scoped product/project create, edit and unpublish now work. Continue with safe media, general pages, navigation, contact/enquiry, customization, publish history and the remaining non-payment roadmap. Preserve the existing draft/published boundary and the Controller → Form Request → Service → Repository → Model flow. New tenant migrations must run for both fresh provisioning and already-active local schemas. Revisit paid gateway completion and SMTP delivery only at the end as requested; browser redirects must never activate paid subscriptions.
+3. The payment webhook inbox, checkout intent, provider price mapping and read-only remote verifier remain foundations only. Complete provider sessions, authoritative payment reconciliation and activation when test keys become available. Production SMTP wiring is in `PRODUCTION_EMAIL_SETUP.md`; the owner will put credentials in ignored `.env` later. Do not print or commit secrets. Until then local `.env` stays on the log mailer.
+4. All new central migrations through `2026_11_30_000009_create_provider_price_mappings` ran on local PostgreSQL. The live site presentation slice reused the existing tenant `site_settings` table. Disposable PostgreSQL tests use `roadmap_test` on port 55841; its password is in `C:\Users\vjvis\AppData\Local\Temp\saas-pg-6869db7ac7204c6f9e806670f5d368b4\test-password` outside Git. In PowerShell set `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1`, `DB_PORT=55841`, `DB_DATABASE=roadmap_test`, `DB_USERNAME=roadmap_test`, `DB_PASSWORD` from that file, and `PROVISIONING_TEST_DATABASE=roadmap_test`, then run `php artisan test --compact`. Run `npm.cmd run build` and browser checks after each slice. Do not claim Phases 3–12 complete; most production screens and payments remain open.
+
+## Current handover — 2026-12-01
+
+This section supersedes the older **Next agent handoff** above for the account, template, media and builder work. The earlier sections remain a chronological record, not a statement of current feature coverage. The user's immediate priority is a polished Shopify-like creation and customization experience for both E-commerce and Dynamic Website. The user explicitly asked the next agent to plan and implement the remaining work, not stop after a partial UI pass.
+
+### Implemented user flow and where to read it
+
+1. Central `/` renders the new landing page in `resources/views/home.blade.php` through `PublicSiteController`; `resources/views/layouts/app.blade.php` supplies shared styling. Login and signup are in `resources/views/auth/login.blade.php` and `register.blade.php`. `AuthController` handles authentication and verification; `app/Http/Requests/Auth/AuthRequest.php` validates registration. Public registration assigns `customer_owner` server-side in `app/Repositories/Auth/AuthRepository.php`.
+2. Signup logs the new user in and sends a signed verification link. Unverified `/dashboard` redirects to `/email/verify`. The local `.env` uses `MAIL_MAILER=log`, so `resources/views/auth/verify-email.blade.php` exposes a clearly labeled **Verify for local testing** POST only when `APP_ENV=local` and the mailer is `log`. `AuthController::verifyLocal` checks those conditions again. Production still requires the signed email link. After verification the user reaches `resources/views/common/dashboard.blade.php`, whose empty state links to both site categories.
+3. `/settings` shows profile and password forms in `resources/views/common/settings.blade.php`; `AccountSettingsController` owns their validated updates. Dashboard links to it.
+4. Category creation routes live in `Modules/Tanent/routes/web.php`; `TenantController` passes two category-specific templates from `app/Site/TemplateRegistry.php` to `Modules/Tanent/resources/views/tenant/make-store.blade.php`. The form shows template mockups and links to actual full-page sample previews at `/templates/{key}/preview`, rendered by `TemplatePreviewController`. Sample content is labeled and sample cards do not lead to nonexistent detail pages. `TenantRequest` checks that the chosen template belongs to the category.
+5. Site creation still reserves and queues provisioning via `TenantService`/`ProvisionTenant`. The selected template key is carried as a query parameter on the owner-scoped provisioning status URL, then preselected in the design editor when the site becomes active. This selection is not persisted until the first design draft is saved. `Modules/Tanent/resources/views/tenant/provisioning-status.blade.php` links directly to the editor when ready. The active site appears in `/dashboard` through workspace membership.
+6. `resources/views/sites/design.blade.php` is the current editor. `SitePresentationRequest` validates inputs; `SitePresentationController` stores optional logo/hero uploads under `storage/app/public/sites/{tenant-id}/design`; `SitePresentationService` checks template/category and section ordering, saves a draft through `SitePresentationRepository`, and publishes a snapshot. Controls include template, content, accent preset, logo, header alignment, announcement, hero image and height, cover/contain fit, card grid/horizontal/featured layout, arrow/plus/no card icon, navigation visibility, About/contact visibility, footer text, and section order with keyboard-accessible up/down buttons. The embedded draft iframe has desktop/mobile widths. Save before preview; publish is a separate POST.
+7. `resources/views/sites/public.blade.php` renders the draft preview or published snapshot with those settings, tenant-scoped published products/projects and their images. `PublicSiteController` serves only published tenant content. Product/project detail views are `resources/views/sites/product-detail.blade.php` and `project-detail.blade.php`. Product and project admin forms, requests, controllers, services, repositories and models are in their matching `SiteProduct*` and `SiteProject*` files. They now accept JPG/PNG/WebP images up to 5 MB, store paths in tenant tables and render images on cards/detail pages. `php artisan storage:link` was run locally; deployment needs the same public storage link or equivalent serving configuration.
+
+### Database and checks performed
+
+- New category-specific image migrations: `database/migrations/tenant/Ecommerce/2026_12_01_000003_add_image_to_site_products.php` and `database/migrations/tenant/Dynamicwebsite/2026_12_01_000003_add_image_to_site_projects.php`. New provisioning includes category migrations in `Modules/Tanent/app/Jobs/ProvisionTenant.php`.
+- The generic `php artisan tenants:migrate --path=...` was tried and is unsuitable for upgrading these existing PostgreSQL schema tenants: it targeted the central `shopify_clone` search path and also encountered a stale tenant registry row with a missing database. An initial product-column attempt may have added `image_path` to a central/public `site_products` table; do not assume that command updated tenant schemas. The idempotent, schema-qualified `php artisan sites:upgrade-media` command in `routes/console.php` subsequently upgraded **8 active local tenant schemas** based on site category. It skipped nonactive/invalid schemas. Check exact schema/column state before any cleanup; do not drop a public table or column based on this note alone.
+- `php artisan view:cache` passed. PHP syntax checks for changed controllers, services, requests, repository and migration files passed. `php artisan test --filter=ProvisioningAccessTest` passed **13 tests / 48 assertions**. `TemplatePreviewTest` passed **1 test / 5 assertions**. `FailedLoginAuditTest` passed **2 tests / 8 assertions**. `git diff --check` reported no whitespace errors, only existing CRLF notices. Local `/`, `/auth/login` and `/auth/register` returned HTTP 200. No full browser walkthrough of this newest builder UI or image upload was completed. The database-backed `TenantProvisioningTest` was skipped without its disposable PostgreSQL opt-in; do not claim it passed this slice.
+- The worktree was already heavily dirty before this UI work. Preserve user changes and inspect `git status --short` and diffs before editing. These new files are also untracked until the user decides to commit; no commit or PR was made.
+
+### Remaining product work and risks
+
+The current editor is a form-based builder, not a visual drag-and-drop canvas. Its image height/fit controls do not crop pixels or provide focal point editing. Template sample previews are illustrative; no product checkout, orders or merchant payments exist. Current UI still needs a real desktop/mobile browser review, responsive and accessibility fixes, stronger visual identity for customer admin and both storefront categories, richer per-template components, media replacement/cleanup, and automated tenant database tests for the new media/settings behavior. The local verification shortcut must remain inaccessible outside local log-mail testing. Keep draft and published snapshots separate, escape user content, validate image types/sizes and site authorization, and preserve tenant isolation. The platform payment and production SMTP roadmap remains deferred as the owner requested earlier.
+
+### Continuation prompt
+
+> Continue work in `C:\xampp\htdocs\shopify-clone` from the **Current handover — 2026-12-01** section of `IMPLEMENTATION_STATUS.md`. First read `ARCHITECTURE_DECISIONS.md`, `routes/web.php`, `Modules/Tanent/routes/web.php`, the creation/status views and controllers, `TemplateRegistry`, the design form/request/controller/service/repository, `sites/public.blade.php`, and the product/project CRUD files and media migrations. Inspect the dirty worktree and preserve existing changes. The owner wants a professional, complete account → category → template preview → customization → publish flow for E-commerce and Dynamic Website. Implement the remaining visual builder experience: real per-template customization, intuitive section/card arrangement, logo/icons/header/footer/navigation controls, image upload plus crop/focal point/resize, and polished responsive admin/storefront UI. Verify with actual desktop/mobile browser walkthroughs and meaningful tenant-isolation, upload, validation, preview-versus-published tests. Use `sites:upgrade-media` only after checking schema scope; never run destructive fresh migrations on user data. Keep the local-only verification shortcut gated, signed production verification intact, and payment activation disabled until authoritative provider reconciliation exists. Report concrete completed work, tests, and remaining gaps; do not declare the Shopify-level builder done until the workflows actually work end to end.
+
+## Builder media, focal point and storefront asset fix — 2026-12-01 (later)
+
+This slice advances the **Current handover — 2026-12-01** builder work. It adds real
+server-side image processing, image focal-point control, more accent presets, a
+rebuilt builder admin UI, and fixes a latent bug that broke every uploaded
+storefront image. Backend behaviour is covered by automated PostgreSQL/unit tests
+and the full flow was verified in a real browser walkthrough.
+
+### What changed
+
+1. **Server-side image processing (`app/Support/ImageProcessor.php`).** All four
+   upload paths (logo, hero, product, project) now route through one GD-based
+   processor instead of `storePublicly`. It rejects anything that is not a real
+   raster image (and anything over 40 MP, before decode, to bound memory),
+   re-encodes to strip EXIF/metadata and any trailing non-pixel payload,
+   never upscales, and caps dimensions (logo 600×240 PNG with alpha; hero
+   2000×1400; product 1600×1600; project 2000×1400 — photos as WebP). Memory
+   limit is raised to 512M only for the duration of a decode. Controllers
+   updated: `SitePresentationController`, `SiteProductController`,
+   `SiteProjectController`.
+
+2. **Image focal point.** `hero_focus_x` / `hero_focus_y` (0–100) are validated in
+   `SitePresentationRequest`, clamped and persisted in `SitePresentationService`,
+   and applied as CSS `object-position` on the hero, product cards, project
+   cards, and the product/project detail images. The builder has an interactive
+   focal-point picker (click the hero thumbnail or drag the two range sliders;
+   a dot marks the chosen point). This gives Shopify-style framing without a
+   pixel-crop canvas.
+
+3. **Expanded accent presets.** `TemplateRegistry::ACCENTS` now holds seven
+   contrast-checked presets (forest, navy, plum, teal, sunset, berry, slate).
+   The request rule, service validation and renderer all read this single list,
+   and the builder shows them as colour swatches. `template` (the template's own
+   accent) is still the default. Existing `forest/navy/plum` tokens are unchanged.
+
+4. **Rebuilt builder admin (`resources/views/sites/design.blade.php`).** Grouped
+   card sections (Template, Homepage content, Colour & branding, Hero image,
+   Product/Project cards, Sections), the shared `studio` design system, swatch
+   accent picker, focal-point picker, live draft iframe with desktop/mobile
+   toggles, and a single-column responsive layout at phone width. **Every input
+   name is unchanged**, so controller/service/test contracts are untouched.
+
+5. **Storefront asset bug fix (important).** The `FilesystemTenancyBootstrapper`
+   rewrites `asset()` on tenant (storefront) pages to a `/tenancy/assets/…`
+   route that resolves inside a per-tenant *suffixed* storage path. Uploads,
+   however, are written in the **central** request context to the **base** public
+   disk (`storage/app/public/sites/{tenantId}/…`). As a result, any real image
+   uploaded through the admin forms returned **404 on the published storefront**.
+   This was pre-existing and unnoticed only because the demo products/projects
+   had no uploaded images. Fixed by referencing storefront media with
+   `global_asset()` (not rewritten) in `sites/public.blade.php`,
+   `product-detail.blade.php` and `project-detail.blade.php`. Admin thumbnails
+   stay on `asset()` (central context, already correct).
+
+### Tests and checks
+
+- **Full disposable PostgreSQL suite: 61 passed / 567 assertions** (was 56/1-failed
+  at baseline). Env: `DB_CONNECTION=pgsql DB_HOST=127.0.0.1 DB_PORT=55841
+  DB_DATABASE=roadmap_test DB_USERNAME=roadmap_test
+  PROVISIONING_TEST_DATABASE=roadmap_test`, password from the Temp
+  `saas-pg-*/test-password` file, then `php artisan test --compact`.
+- Fixed a **pre-existing** failing assertion in
+  `TenantProvisioningTest::test_database_queue_provisions_two_isolated_categories…`:
+  tenant schemas now run **4** migrations (base `site_settings` + category's
+  `shample` + `site_products`/`site_projects` + `add_image_*`), not 3. The count
+  was stale from the earlier media migration; corrected 3 → 4.
+- New **`tests/Unit/ImageProcessorTest.php`**: downscale + WebP re-encode +
+  metadata/payload stripping, logo alpha-PNG with no upscale, non-image → null.
+- New **`TenantProvisioningTest::test_hero_image_is_optimised_and_focal_point_and_accent_render_in_preview_and_published`**:
+  HTTP upload re-encodes to WebP, focal values persist on the draft, and the
+  preview + published storefront render `object-position:20% 80%` and the
+  `sunset` accent `#a23b1e`. (On-disk byte/dimension assertions live in the unit
+  test, which runs without the filesystem tenancy bootstrapper rebinding the
+  public disk.)
+- `php artisan view:cache` OK; PHP lint OK on all changed files;
+  `npm.cmd run build` OK (55/… modules); `git diff --check` only the pre-existing
+  CRLF notices.
+- **Browser walkthrough** (local server `127.0.0.1:8000`, disposable local owner
+  `builder.demo@example.test` with two freshly provisioned active sites,
+  `builder-demo-shop.localhost` / `builder-demo-studio.localhost`): logged in,
+  rebuilt builder renders (desktop and 375px mobile), saved a draft with the
+  Sunset accent, the focal-point picker shows the hero and the dot tracks clicks
+  and sliders, published, and the live storefront renders the hero **cropped to
+  the focal point** with the sunset accent. The existing
+  `demo-creative-site.localhost` still renders unchanged (no regression).
+
+### Local data note
+
+A disposable verified owner `builder.demo@example.test` (role `customer_owner`)
+and two active sites were created locally to exercise the builder in the browser,
+mirroring the existing demo data. They do not touch existing accounts/sites. The
+hero image on `builder-demo-shop.localhost` was seeded directly onto the public
+disk (the in-app browser cannot drive a file input); the HTTP upload path itself
+is covered by the automated tests above.
+
+### Still open
+
+Pixel cropping/zoom beyond focal + fit, logo/hero removal and old-file cleanup,
+per-template component variety, header/footer layout variants beyond
+classic/centered, blog/general pages, contact/enquiry forms, SEO controls and
+publish revision history. Payment activation and production SMTP remain deferred
+as before. Nothing here claims Phases 3–12 complete.

@@ -2,28 +2,49 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Storefront\AuthController as StorefrontAuthController;
+use App\Http\Controllers\Storefront\CartController;
+use App\Http\Controllers\Storefront\CheckoutController;
+use App\Http\Controllers\Storefront\OrderController;
+use App\Http\Middleware\InitializeActiveTenant;
+use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Controllers\TenantAssetsController;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
-/*
-|--------------------------------------------------------------------------
-| Tenant Routes
-|--------------------------------------------------------------------------
-|
-| Here you can register the tenant routes for your application.
-| These routes are loaded by the TenantRouteServiceProvider.
-|
-| Feel free to customize them however you want. Good luck!
-|
-*/
-
-Route::middleware([
-    'web',
-    InitializeTenancyByDomain::class,
+Route::middlewareGroup('tenant.runtime', [
     PreventAccessFromCentralDomains::class,
-])->group(function () {
-    Route::get('/', function () {
-        return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id');
-    });
+    InitializeActiveTenant::class,
+]);
+
+TenantAssetsController::$tenancyMiddleware = 'tenant.runtime';
+
+Route::get('/', [PublicSiteController::class, 'home'])->middleware('web')->name('public.home');
+Route::get('/products/{slug}', [PublicSiteController::class, 'product'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->middleware('web')->name('tenant.products.show');
+Route::get('/work/{slug}', [PublicSiteController::class, 'project'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->middleware('web')->name('tenant.projects.show');
+
+Route::middleware(['web', 'tenant.runtime'])->prefix('account')->group(function () {
+    Route::get('/login', [StorefrontAuthController::class, 'showLogin'])->name('storefront.login');
+    Route::post('/login', [StorefrontAuthController::class, 'login']);
+    Route::get('/register', [StorefrontAuthController::class, 'showRegister'])->name('storefront.register');
+    Route::post('/register', [StorefrontAuthController::class, 'register']);
+    Route::post('/logout', [StorefrontAuthController::class, 'logout'])->name('storefront.logout');
+    Route::get('/', [StorefrontAuthController::class, 'account'])->name('storefront.account');
+    Route::get('/orders', [OrderController::class, 'index'])->name('storefront.orders');
+    Route::get('/orders/{orderNumber}', [OrderController::class, 'show'])->name('storefront.order.show');
+    Route::post('/orders/{orderNumber}/review', [OrderController::class, 'submitReview'])->name('storefront.order.review');
+});
+
+Route::middleware(['web', 'tenant.runtime'])->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('storefront.cart');
+    Route::post('/cart/add', [CartController::class, 'add'])->name('storefront.cart.add');
+    Route::patch('/cart/items/{itemId}', [CartController::class, 'update'])->whereNumber('itemId')->name('storefront.cart.update');
+    Route::delete('/cart/items/{itemId}', [CartController::class, 'remove'])->whereNumber('itemId')->name('storefront.cart.remove');
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('storefront.checkout');
+    Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('storefront.checkout.place');
+    Route::get('/order/{orderNumber}/confirmation', [OrderController::class, 'confirmation'])->name('storefront.order.confirmation');
 });

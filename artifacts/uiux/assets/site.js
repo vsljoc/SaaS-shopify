@@ -1,0 +1,44 @@
+"use strict";
+const allowed = templates.filter(t => page==="preview" ? t.key===document.body.dataset.template : t.category===(page==="08"?commerce:dynamic));
+let theme = allowed.find(t=>t.key===new URLSearchParams(location.search).get("template")) || allowed[0];
+let mobile=false;
+let cart=[];
+const isShop=()=>theme.category===commerce;
+const price=i=>[32,48,40][i];
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+const blocks={
+  hero:t=>`<section class="sitehero"><div><h1>${t.headline}</h1><p>${t.intro}</p><a class="button primary" href="#collection">${isShop()?"Shop the collection":t.design==="plan"?"Explore services":"View selected work"}</a></div>${art(t.design)}</section>`,
+  catalogue:t=>`<section id="collection"><div class="row"><h2>${t.design==="fold"?"The studio collection":"Featured editions"}</h2><label>Search prints<input type="search" id="search"></label></div><div class="grid" id="products"></div></section>`,
+  story:t=>`<section class="story"><div><small>${t.brand}</small><h2>${({fold:"Inside the paper studio",plan:"From brief to delivery",signal:"Meet the office"})[t.design]}</h2></div><p>${({fold:"Our first collection began with a drawer of folded paper studies. Each edition keeps the marks of the original composition.",plan:"Our planning team reviews the brief, compares site options and prepares a phased delivery plan with your project lead.",signal:"Founder Mira Sen works with a small network of designers and printers. Every project begins with a workshop and a set of material experiments."})[t.design]}</p></section>`,
+  promotion:()=>'<aside class="story"><h2>New to the collection</h2><p>Start with Arc study, our best-selling geometric edition.</p><button data-item="0">View Arc study</button></aside>',
+  reviews:t=>`<section class="quote"><blockquote>“${isShop()?"The colours are even better in the afternoon light.":t.design==="plan"?"We had a clear decision at every stage.":"A visual identity that works from a poster to a postage stamp."}”</blockquote><small>${isShop()?"Edition collector":"Project client"} · demo testimonial</small></section>`,
+  newsletter:()=>'<section><h2>Edition notes</h2><form class="inline" data-local="Subscription preview complete. No address was sent.">'+field("Email address","email","email")+'<button>Subscribe</button></form><p>Tracked delivery · Paper protective wrap · Demo checkout</p></section>',
+  proof:()=>'<aside class="strip">Planning advice &nbsp; / &nbsp; Independent assessments &nbsp; / &nbsp; Project delivery</aside>',
+  services:t=>`<section id="${t.design==="plan"?"collection":"services"}"><h2>${t.design==="plan"?"Our services":"Capabilities"}</h2><div class="grid">${(t.design==="plan"?t.items:["Brand strategy","Visual systems","Print direction"]).map((s,i)=>`<article><h3>${s}</h3><p>${(t.design==="plan"?["Compare constraints and opportunities before choosing a site.","Test the business case against cost, capacity and timing.","Translate a decision into milestones and responsibilities."]:["Find a position and a name that fit.","Bring type, colour and image into one language.","Develop editions, packaging and campaign materials."])[i]}</p></article>`).join("")}</div></section>`,
+  projects:t=>`<section id="collection"><h2>Selected work</h2><div class="grid">${t.items.map((s,i)=>`<article>${art(["signal","fold","arch"][i],i)}<button data-project="${i}">${s} ↗</button></article>`).join("")}</div></section>`,
+  faq:()=>'<section><h2>Before we begin</h2><details><summary>What should we bring to a first meeting?</summary><p>A site shortlist, target dates and any existing feasibility work.</p></details></section>',
+  contact:t=>`<section id="contact"><h2>${t.design==="plan"?"Discuss your site":"Start a project"}</h2><p>Studio enquiries · hello@${t.design==="plan"?"northline":"offset"}.example</p><form class="form" data-local="Enquiry preview complete. No message was sent.">${field("Your name","name","text",'required maxlength="80"')}${field("Email address","email","email")}<label>Project brief<textarea required maxlength="1200"></textarea></label><button>Preview enquiry</button></form></section>`
+};
+function productList(value="") {
+  const matches=theme.items.map((s,i)=>({s,i})).filter(x=>x.s.toLowerCase().includes(value.toLowerCase()));
+  document.querySelector("#products").innerHTML=matches.map(({s,i})=>`<article>${art(["arch","fold","signal"][(i+(theme.design==="fold"?1:0))%3],i)}<div class="row"><h3>${s}</h3><span>${money(price(i))}</span></div><button data-item="${i}">View print</button></article>`).join("")||notice("No matching editions. Try another title.");
+}
+function draw(){
+ main.innerHTML=`<div class="previewbar"><a href="${files[0]}#templates">Template gallery</a>${allowed.length>1?`<label>Design <select id="design">${allowed.map(t=>`<option value="${t.key}" ${t===theme?'selected':''}>${t.name}</option>`).join("")}</select></label>`:`<strong>${theme.name}</strong>`}<button id="device" aria-pressed="${mobile}">${mobile?"Mobile":"Desktop"} preview · switch</button></div><div class="siteframe ${mobile?"compact":""}" style="--accent:${theme.tone};--paper:${theme.paper}"><div class="site ${theme.design}">${theme.design==="arch"?'<div class="strip">New collection · Fine art editions</div>':''}<header class="sitehead"><b>${theme.brand}</b><nav><a href="#collection">${isShop()?"Collection":theme.design==="plan"?"Services":"Work"}</a>${isShop()?'<button id="account">Account</button><button id="bag">Bag ('+cart.reduce((n,x)=>n+x.qty,0)+')</button>':'<a class="button primary" href="#contact">Enquire</a>'}</nav></header>${theme.blocks.map(b=>blocks[b]?.(theme)||notice("Section unavailable in this version.")).join("")}<footer><strong>${theme.brand}</strong><span>Demo content · Template v${theme.version}</span></footer></div></div>`;
+ document.querySelector("#device").onclick=()=>{mobile=!mobile;draw();document.querySelector("#device").focus();};
+ const design=document.querySelector("#design");if(design)design.onchange=e=>{theme=allowed.find(t=>t.key===e.target.value);cart=[];draw();};
+ if(isShop()){productList();document.querySelector("#search").oninput=e=>productList(e.target.value);document.querySelector("#bag").onclick=bag;document.querySelector("#account").onclick=()=>modal("Customer account","<p>Guest shopping is available in this demo. Order history appears after a demo checkout.</p>"+notice(readDemo("order-"+theme.key,"No demo orders yet.")));}
+}
+function detail(i){
+ modal(theme.items[i],`<div class="itemdetail"><div id="gallery">${art(theme.design,i)}</div><button id="alternate">Switch print view</button><p>Archival pigment print on textured, uncoated paper. ${money(price(i))} · In stock</p><form class="form" id="purchase"><label>Format<select name="format"><option>A3 print</option><option>A4 print</option></select></label>${field("Quantity (1–10)","qty","number",'required value="1" min="1" max="10"')}<button class="primary">Add to bag</button></form></div>`);
+ let alt=false;document.querySelector("#alternate").onclick=()=>{alt=!alt;document.querySelector("#gallery").innerHTML=art(theme.design,alt?(i+1)%4:i);};
+ document.querySelector("#purchase").onsubmit=e=>{e.preventDefault();const f=e.target.elements;cart.push({i,format:f.format.value,qty:Number(f.qty.value)});draw();bag();};
+}
+function bag(){
+ modal("Shopping bag",cart.length?`<ul>${cart.map((x,j)=>`<li>${theme.items[x.i]} · ${x.format} × ${x.qty} · ${money(price(x.i)*x.qty)} <button data-remove="${j}">Remove</button></li>`).join("")}</ul><h3>Total ${money(cart.reduce((n,x)=>n+x.qty*price(x.i),0))}</h3><button id="checkout">Review demo checkout</button>`:notice("Your bag is empty. Explore the collection to add a print."));
+ dialog.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);draw();bag();});
+ const checkout=dialog.querySelector("#checkout");if(checkout)checkout.onclick=()=>{modal("Demo checkout","<p>Preview a guest order with standard delivery. No payment will be collected.</p><button id='place'>Place demo order</button>");dialog.querySelector("#place").onclick=()=>{cart=[];saveDemo("order-"+theme.key,"Demo order F-104 · Received");draw();modal("Order received",notice("Demo order F-104. No payment collected."));};};
+}
+main.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-item"))detail(Number(b.dataset.item));if(b.hasAttribute("data-project"))modal(theme.items[Number(b.dataset.project)],art(theme.design,Number(b.dataset.project))+"<p>A visual identity developed through type studies, print proofs and a modular campaign system.</p>");});
+main.addEventListener("submit",e=>{if(e.target.dataset.local){e.preventDefault();modal("Demo confirmation",notice(e.target.dataset.local));e.target.reset();}});
+draw();
