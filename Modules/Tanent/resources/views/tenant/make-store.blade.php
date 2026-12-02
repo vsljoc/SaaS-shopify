@@ -1,32 +1,14 @@
 @extends('layouts.app')
-
+@section('title', 'Create your site')
 @section('content')
-    <div class="container">
-        <h1>Create {{ $slot }} Store</h1>
-        <p>Welcome to the  {{ $slot }} Store creation page!</p>
-    </div>
-
-    <form action="{{route($method)}}" method="post">
-        @csrf
-        @method('POST')
-        <div class="form-group">
-            <label class="form-label" for="store_name">Store Name:</label>
-            <input class="form-control" type="text" id="store_name" value="{{old('store_name')}}" name="store_name" required>
-            <div>
-                @error('store_name')
-                    <span class="text-danger">{{ $message }}</span>
-                @enderror
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="form-label" for="domain">Domain Name:</label>
-            <input class="form-control" type="text" id="domain" value="{{old('domain')}}" name="domain" required>
-            <div>
-                @error('domain')
-                    <span class="text-danger">{{ $message }}</span>
-                @enderror
-            </div>
-        </div>
-        <button class="btn btn-primary" type="submit">Create E-commerce Store</button>
-    </form>
+@php($commerce = $method === 'buildecommerce')
+<main class="studio-shell"><nav class="studio-nav"><a class="studio-logo" href="/">Studio<span style="color:#b57935">.</span></a><div class="studio-links"><a href="{{ route('dashboard') }}">My sites</a><span>{{ auth()->user()->name }}</span></div></nav>
+<div style="max-width:850px;margin:55px auto"><p class="studio-step">New site · {{ $commerce ? 'Storefront' : 'Business website' }}</p><h1 style="font-size:clamp(36px,5vw,58px);letter-spacing:-.035em;margin:8px 0">Let’s give your site a name.</h1><p class="studio-muted" style="font-size:18px">Your address reserves a space for your site. Once it’s ready, choose a template, preview it, and edit the content before publishing.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:28px 0"><a class="studio-button {{ $commerce ? '' : 'secondary' }}" href="{{ route('makecommerce') }}">Storefront</a><a class="studio-button {{ $commerce ? 'secondary' : '' }}" href="{{ route('makewebsite') }}">Business website</a></div>
+<form class="studio-card" method="POST" action="{{ route($method) }}" style="padding:clamp(22px,4vw,38px)">@csrf
+<fieldset style="border:0;padding:0;margin:0 0 32px"><legend style="font-size:24px;font-weight:750;letter-spacing:-.025em">Choose your starting template</legend><p class="studio-muted">See each layout before creating the site. You can switch templates later in the editor.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">@foreach($templates as $key=>$template)<label style="display:block;cursor:pointer;border:1px solid #aabbb0;border-radius:10px;padding:14px;background:#fff"><input type="radio" name="template_key" value="{{ $key }}" @checked(old('template_key', array_key_first($templates)) === $key) required><span style="font-weight:700;margin-left:5px">{{ $template['name'] }}</span><span style="display:block;background:{{ $template['theme']['canvas'] }};color:{{ $template['theme']['ink'] }};padding:16px;margin-top:12px;min-height:190px"><span style="display:block;font-size:10px;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:9px">BRAND &nbsp; · &nbsp; ABOUT &nbsp; · &nbsp; CONTACT</span><span style="display:block;font:700 28px/1.08 {{ $template['theme']['display'] }},serif;margin-top:32px;max-width:180px">A place for your ideas.</span><span style="display:inline-block;background:{{ $template['theme']['accent'] }};color:#fff;padding:6px 9px;font-size:10px;margin-top:12px">EXPLORE →</span></span><span class="studio-muted" style="display:block;font-size:13px;margin-top:10px">{{ $template['description'] }}</span></label>@endforeach</div>@error('template_key')<p class="studio-error">{{ $message }}</p>@enderror</fieldset>
+<div style="display:flex;gap:15px;flex-wrap:wrap;margin:-14px 0 30px">@foreach($templates as $key=>$template)<a href="{{ route('templates.preview', ['key' => $key]) }}" target="_blank" rel="noopener" style="color:#145b42;font-weight:650">Preview {{ $template['name'] }} ↗</a>@endforeach</div>
+<label class="studio-label" for="store_name">{{ $commerce ? 'Store name' : 'Website name' }}</label><input class="studio-input" id="store_name" name="store_name" value="{{ old('store_name') }}" maxlength="160" placeholder="e.g. Northline Studio" required>@error('store_name')<p class="studio-error">{{ $message }}</p>@enderror
+<label class="studio-label" for="domain" style="margin-top:25px">Site subdomain</label><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input class="studio-input" style="flex:1;min-width:180px" id="domain" name="domain" value="{{ old('domain') }}" maxlength="63" pattern="[a-z0-9][a-z0-9-]{1,61}[a-z0-9]" placeholder="northline" required><span class="studio-muted">.{{ config('tenancy.platform_domain') }}</span></div><p class="studio-muted" style="font-size:13px">Use 3–63 lowercase letters, numbers, or hyphens.</p>@error('domain')<p class="studio-error">{{ $message }}</p>@enderror
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:35px"><span class="studio-muted">Next: template and site customization</span><button class="studio-button" type="submit">Create site →</button></div></form></div></main>
 @endsection

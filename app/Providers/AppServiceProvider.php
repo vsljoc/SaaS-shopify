@@ -2,6 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Support\ProductionMailConfiguration;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 use App\Repositories\Auth\{AuthInterface, AuthRepository};
@@ -21,6 +27,25 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
 
+        if ($this->app->environment('production')) {
+            ProductionMailConfiguration::assertReady();
+        }
+
         Model::preventLazyLoading();
+        RateLimiter::for('central-login', static function (Request $request): array {
+            $email = $request->input('email');
+            $account = is_string($email) ? strtolower(trim($email)) : '';
+
+            return [
+                Limit::perMinute(30)->by('ip:'.$request->ip()),
+                Limit::perMinute(5)->by('account:'.hash('sha256', $request->ip().'|'.$account)),
+            ];
+        });
+        Gate::define('provision-tenant', static fn (User $user): bool =>
+            $user->isAdmin() && $user->hasVerifiedEmail()
+        );
+        Gate::define('manage-billing-catalog', static fn (User $user): bool =>
+            $user->isSuperAdmin() && $user->hasVerifiedEmail()
+        );
     }
 }

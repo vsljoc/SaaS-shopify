@@ -1,15 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<div>
-   @if (auth()->check())
-        <h1>Welcome back, {{ auth()->user()->name }}!</h1>
-        <p>You are logged in as a {{ auth()->user()->role }}.</p>
-        <strong>Explore your dashboard and manage your store effectively.</strong>
-        <a href="{{ route('dashboard') }}" class="text-blue-500">Go to Dashboard</a>
-
-    @else
-        <p>Welcome to our platform! Please <a href="{{ route('auth.login') }}" class="text-blue-500">log in</a> or <a href="{{ route('auth.register') }}" class="text-blue-500">register</a> to get started.</p>
-    @endif
-</div>
+<main class="studio-shell">
+    <nav class="studio-nav" aria-label="Main navigation"><a class="studio-logo" href="/">Studio<span style="color:#b57935">.</span></a><div class="studio-links">@auth<a href="{{ route('dashboard') }}">My sites</a>@else<a href="{{ route('login') }}">Log in</a><a class="studio-button" href="{{ route('auth.register.show') }}">Get started</a>@endauth</div></nav>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:54px;align-items:center;padding:clamp(60px,10vw,130px) 0 80px">
+      <div><h1 style="font-size:clamp(48px,7vw,88px);line-height:1.03;letter-spacing:-.04em;max-width:740px;margin:0 0 26px">A home for what you’re building.</h1><p class="studio-muted" style="font-size:20px;line-height:1.6;max-width:560px">Start a storefront or business website, choose a template, and shape the details before you publish.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">@auth<a class="studio-button" href="{{ route('dashboard') }}">Continue to my sites →</a>@else<a class="studio-button" href="{{ route('auth.register.show') }}">Create your account →</a><a class="studio-button secondary" href="{{ route('login') }}">Log in</a>@endauth</div></div>
+      <div aria-label="Example website layout" class="studio-card" style="overflow:hidden;box-shadow:0 32px 70px -45px #345342;transform:rotate(1deg)"><div style="display:flex;gap:6px;padding:14px 20px;background:#e7ebe5"><i style="width:9px;height:9px;border-radius:50%;background:#b78b5d"></i><i style="width:9px;height:9px;border-radius:50%;background:#b7c6b8"></i><i style="width:9px;height:9px;border-radius:50%;background:#b7c6b8"></i></div><div style="background:#183d32;color:#f6f3e9;padding:34px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>YOUR BRAND</span><span>About &nbsp; Shop &nbsp; Contact</span></div><div style="padding:85px 0 60px"><p style="font-size:14px;letter-spacing:.14em">A PLACE TO BEGIN</p><p style="font:600 clamp(36px,4vw,60px)/1.08 Georgia,serif;max-width:440px;margin:12px 0">Make it unmistakably yours.</p><span style="display:inline-block;background:#e5b47c;color:#1d3028;padding:12px 18px;font-weight:700">Explore the collection →</span></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:#fff"><div style="height:100px;background:#e3e9dc"></div><div style="height:100px;background:#e8ded2"></div><div style="height:100px;background:#d7dfd3"></div></div></div>
+    </section>
+    <section style="border-top:1px solid #d7ded7;padding:35px 0;color:#52665c">One account. Your sites, templates, and publishing controls in one place.</section>
+</main>
 @endsection

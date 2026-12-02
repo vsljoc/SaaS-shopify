@@ -17,7 +17,9 @@ return [
      *
      * Only relevant if you're using the domain or subdomain identification middleware.
      */
+    'platform_domain' => strtolower(env('PLATFORM_DOMAIN', 'localhost')),
     'central_domains' => [
+        strtolower(env('PLATFORM_DOMAIN', 'localhost')),
         '127.0.0.1',
         'localhost',
     ],
@@ -40,7 +42,7 @@ return [
      * Database tenancy config. Used by DatabaseTenancyBootstrapper.
      */
     'database' => [
-        'central_connection' => env('DB_CONNECTION', 'central'),
+        'central_connection' => env('DB_CONNECTION', 'pgsql'),
 
         /**
          * Connection used as a "template" for the dynamically created tenant database connection.

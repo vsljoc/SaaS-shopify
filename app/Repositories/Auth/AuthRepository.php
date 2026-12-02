@@ -13,8 +13,9 @@ class AuthRepository implements AuthInterface
     // app/Repositories/Auth/AuthRepository.php
     public function normalUserRegister(array $data, Request $request): User
     {
-        $data['role'] = 'guest'; // Default role for new signups
+        $data['role'] = 'customer_owner';
         $user = User::create($data);
+        $user->sendEmailVerificationNotification();
         Auth::login($user, true);
         $request->session()->regenerate();
         return $user;
