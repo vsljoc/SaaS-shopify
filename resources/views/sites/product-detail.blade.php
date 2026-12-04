@@ -1,5 +1,132 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $product->name }} · {{ $content['brand_name'] }}</title><meta name="description" content="{{ Str::limit($product->description, 150) }}"><style>:root{--canvas:{{ $template['theme']['canvas'] }};--ink:{{ $template['theme']['ink'] }};--accent:{{ $template['theme']['accent'] }};--surface:{{ $template['theme']['surface'] }}}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,sans-serif}.wrap{width:min(100% - 36px,1100px);margin:auto}header{padding:28px 0;border-bottom:1px solid currentColor;display:flex;justify-content:space-between;gap:20px}a{color:inherit}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}main{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:70px 0}.visual{min-height:440px;background:var(--surface);display:grid;place-items:center;font:700 clamp(80px,14vw,180px) Georgia,serif;color:var(--accent)}.visual img{width:100%;height:100%;max-height:650px;object-fit:cover}h1{font:700 clamp(40px,5vw,70px)/1.05 Georgia,serif;letter-spacing:-.03em}.price{font-size:25px;font-weight:700}.stock{font-weight:600;color:var(--accent)}.notice{border-left:4px solid var(--accent);padding:12px 16px;background:var(--surface)}footer{padding:32px 0;border-top:1px solid currentColor}@media(max-width:720px){main{grid-template-columns:1fr;padding:35px 0}.visual{min-height:260px}}</style></head>
-<body><header class="wrap"><strong>{{ $content['brand_name'] }}</strong><nav style="display:flex;gap:16px;font-size:14px;font-weight:600"><a href="/" style="text-decoration:none">Shop</a><a href="/cart" style="text-decoration:none">Cart</a>@if(auth('storefront')->check())<a href="/account" style="text-decoration:none">Account</a>@else<a href="/account/login" style="text-decoration:none">Sign in</a>@endif</nav></header><main class="wrap"><div class="visual">@if($product->image_path)<img src="{{ global_asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" style="object-position:{{ max(0, min(100, (int) ($content['hero_focus_x'] ?? 50))) }}% {{ max(0, min(100, (int) ($content['hero_focus_y'] ?? 50))) }}%">@else<span aria-hidden="true">{{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}</span>@endif</div><div><p>Product</p><h1>{{ $product->name }}</h1><p class="price">₹{{ number_format($product->price_minor / 100, 2) }}</p><p class="stock">{{ $product->stock_quantity > 0 ? $product->stock_quantity.' available' : 'Currently out of stock' }}</p><p>{{ $product->description }}</p>@if($product->stock_quantity > 0)<form method="POST" action="/cart/add" style="margin:16px 0">@csrf<input type="hidden" name="product_id" value="{{ $product->id }}"><div style="display:flex;gap:10px;align-items:center"><label style="font-size:14px;font-weight:600">Qty:</label><select name="quantity" style="padding:8px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;font:inherit;background:var(--canvas);color:var(--ink)">@for($i=1;$i<=min(10,$product->stock_quantity);$i++)<option value="{{ $i }}">{{ $i }}</option>@endfor</select><button type="submit" style="flex:1;padding:12px 24px;background:var(--accent);color:#fff;border:0;border-radius:6px;font:600 16px system-ui;cursor:pointer">Add to cart</button></div></form>@endif
-@php($reviews = \App\Models\Tenant\Review::where('product_id', $product->id)->where('is_approved', true)->orderByDesc('created_at')->limit(10)->get())
-@if($reviews->isNotEmpty())<div style="margin-top:32px;padding-top:24px;border-top:2px solid color-mix(in srgb,var(--ink) 15%,transparent)"><h2 style="font-size:20px;margin:0 0 4px">Customer reviews</h2><p style="font-size:14px;opacity:.6;margin:0 0 16px">{{ $reviews->count() }} review(s) · {{ number_format($reviews->avg('rating'), 1) }} avg</p>@foreach($reviews as $review)<div style="padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)"><div style="color:var(--accent);letter-spacing:2px">@for($i=1;$i<=5;$i++){{ $i <= $review->rating ? '★' : '☆' }}@endfor</div>@if($review->title)<strong style="font-size:15px">{{ $review->title }}</strong>@endif @if($review->body)<p style="font-size:14px;margin:4px 0">{{ $review->body }}</p>@endif<p style="font-size:12px;opacity:.5;margin:4px 0">{{ $review->customer->name ?? 'Customer' }} · {{ $review->created_at->format('M Y') }}@if($review->is_verified_purchase) · <span style="color:var(--accent)">Verified purchase</span>@endif</p></div>@endforeach</div>@endif</div></main><footer class="wrap">© {{ date('Y') }} {{ $content['brand_name'] }}</footer></body></html>
+@extends('layouts.storefront')
+@use('App\Support\Money')
+@use('App\Support\Stock')
+@use('Illuminate\Support\Str')
+
+@php
+    $stock = (int) $product->stock_quantity;
+    $stockState = Stock::state($stock);
+    $maxQty = max(1, min(99, $stock));
+    $price = Money::format($product->price_minor, $product->currency ?? 'INR');
+    $image = $product->image_path ? global_asset('storage/'.$product->image_path) : null;
+    $fit = ($content['image_fit'] ?? 'cover') === 'contain' ? 'contain' : 'cover';
+    $reviewCount = $reviews['count'];
+    $reviewAverage = $reviews['average'];
+    $qtyValue = min($maxQty, max(1, (int) old('quantity', 1)));
+    $qtyError = $errors->first('quantity') ?: $errors->first('product_id');
+@endphp
+
+@section('title', $product->name)
+@section('description', Str::limit($product->description, 150))
+
+@section('content')
+<div class="wrap">
+    <nav aria-label="Breadcrumb">
+        <ol class="sf-crumbs sfc-crumbs">
+            <li><a href="{{ url('/') }}#shop">Shop</a></li>
+            <li><span aria-current="page">{{ $product->name }}</span></li>
+        </ol>
+    </nav>
+
+    <div class="sf-pdp sfc-pdp">
+        <div class="sf-pdp__media" style="--fit:{{ $fit }}">
+            @if ($image)
+                <img src="{{ $image }}" alt="{{ $product->name }}" width="800" height="800">
+            @else
+                <div class="sf-card__ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}</div>
+            @endif
+        </div>
+
+        <div class="sf-buy">
+            <div class="sfc-buy-head">
+                <h1 class="display">{{ $product->name }}</h1>
+                <p class="sf-buy__price">{{ $price }}</p>
+                @if ($reviewCount > 0)
+                    <a class="sfc-rating-link" href="#reviews"><span class="sfc-rating" style="--r:{{ $reviewAverage }}" aria-hidden="true"></span><span>{{ number_format($reviewAverage, 1) }} out of 5 · {{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}</span></a>
+                @endif
+            </div>
+
+            <p class="sf-buy__stock {{ $stockState === 'low' ? 'sf-buy__stock--low' : ($stockState === 'out' ? 'sf-buy__stock--out' : '') }}">{{ Stock::label($stock) }}</p>
+
+            @if ($stockState !== 'out')
+                <form class="sfc-buy-form" id="buy" method="POST" action="{{ route('storefront.cart.add') }}">
+                    @csrf
+                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                    <div class="sf-qty sfc-qty">
+                        <button type="button" data-step="-1" aria-label="One fewer" aria-controls="qty">−</button>
+                        <label class="sr-only" for="qty">Quantity</label>
+                        <input id="qty" name="quantity" type="number" inputmode="numeric" min="1" max="{{ $maxQty }}" value="{{ $qtyValue }}" @if ($qtyError) aria-invalid="true" aria-describedby="qty-error" @endif>
+                        <button type="button" data-step="1" aria-label="One more" aria-controls="qty">+</button>
+                    </div>
+                    <button class="sf-btn" type="submit">Add to cart</button>
+                </form>
+                @if ($qtyError)<p class="sf-error" id="qty-error" role="alert">{{ $qtyError }}</p>@endif
+            @else
+                <form class="sfc-buy-form sfc-buy-form--single" aria-label="Sold out">
+                    <button class="sf-btn" type="button" disabled>Sold out</button>
+                </form>
+                @if (filled($content['contact_email'] ?? null))
+                    <p class="sfc-buy-note">This piece has sold out. To ask when it's back, write to <a href="mailto:{{ $content['contact_email'] }}">{{ $content['contact_email'] }}</a>.</p>
+                @endif
+            @endif
+
+            <p class="sf-buy__desc">{{ $product->description }}</p>
+        </div>
+    </div>
+
+    @if ($reviewCount > 0)
+        <section class="sfc-reviews" id="reviews" aria-labelledby="reviews-title">
+            <div>
+                <h2 class="display" id="reviews-title">Customer reviews</h2>
+                <div class="sfc-score"><strong>{{ number_format($reviewAverage, 1) }}</strong><span class="sfc-rating" style="--r:{{ $reviewAverage }}" aria-hidden="true"></span><span class="muted">out of 5 · {{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}</span></div>
+                <p class="sfc-fine">Written by customers after their order arrived.</p>
+            </div>
+            <ol class="sfc-review-list">
+                @foreach ($reviews['reviews'] as $review)
+                    <li>
+                        <span class="sfc-rating" style="--r:{{ (int) $review->rating }}" role="img" aria-label="Rated {{ (int) $review->rating }} out of 5"></span>
+                        @if (filled($review->title))<h3>{{ $review->title }}</h3>@endif
+                        @if (filled($review->body))<p>{{ $review->body }}</p>@endif
+                        <p class="sfc-fine">{{ $review->customer->name ?? 'Customer' }} · {{ $review->created_at->format('M Y') }}@if ($review->is_verified_purchase) · Verified purchase @endif</p>
+                    </li>
+                @endforeach
+            </ol>
+        </section>
+    @endif
+</div>
+
+@if (($moreProducts ?? collect())->isNotEmpty())
+    <section class="sf-section sf-section--surface" aria-labelledby="more-title">
+        <div class="wrap">
+            <div class="sf-head"><h2 class="sf-h2 display" id="more-title">More from the collection</h2><a class="sf-link" href="{{ url('/') }}#shop">See everything</a></div>
+            <ul class="sf-grid" role="list">
+                @foreach ($moreProducts as $other)
+                    @php
+                        $otherImg = \App\Support\SiteContent::imageUrl($other);
+                        $otherStock = Stock::state((int) $other->stock_quantity);
+                    @endphp
+                    <li><article class="sf-card">
+                        <div class="sf-card__media" style="--fit:{{ $content['image_fit'] ?? 'cover' }}">
+                            @if ($otherImg)<img src="{{ $otherImg }}" alt="{{ $other->name }}" width="800" height="800" loading="lazy">@else<span class="sf-card__ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($other->name, 0, 1)) }}</span>@endif
+                            @if ($otherStock !== 'in')<span class="sf-card__flag {{ $otherStock === 'out' ? 'sf-card__flag--out' : '' }}">{{ Stock::label((int) $other->stock_quantity) }}</span>@endif
+                        </div>
+                        <div class="sf-card__body">
+                            <h3><a href="{{ route('tenant.products.show', $other->slug) }}">{{ $other->name }}</a></h3>
+                            <p class="sf-card__price"><span>{{ Money::format($other->price_minor) }}</span></p>
+                        </div>
+                    </article></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+@endif
+
+<div class="sf-sticky-buy sfc-sticky">
+    <strong>{{ $price }}</strong>
+    @if ($stockState !== 'out')
+        <button class="sf-btn" type="submit" form="buy">Add to cart</button>
+    @else
+        <button class="sf-btn" type="button" disabled>Sold out</button>
+    @endif
+</div>
+@endsection

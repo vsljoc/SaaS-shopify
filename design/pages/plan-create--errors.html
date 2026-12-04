@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix 3 fields · New plan version · Platform console · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app app--ops">
+  <div class="ops-env">Platform console<span class="sep" aria-hidden="true">·</span><b>Local</b></div>
+  <!-- Sidebar: platform console (super admin). Only destinations with a route: platform.plans.* -->
+  <aside class="app-side" id="app-side" aria-label="Console navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="plans.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Billing">
+      <p class="nav-group__label">Billing</p>
+      <a class="nav-item" href="plans.html" aria-current="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/></svg>Plans</a>
+    </nav>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">New plan version</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar" style="background:var(--navy);color:var(--white)">PA</span><span class="who">Platform Admin</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="plans.html">Plans</a><span aria-hidden="true">/</span><span aria-current="page">New plan version</span></nav>
+        <div>
+          <h1>New plan version</h1>
+          <p>Prices are whole numbers in minor units: paise for INR, cents for USD. Sites on older versions keep them.</p>
+        </div>
+      </div>
+
+      <div class="errors-summary" role="alert" tabindex="-1" id="errors" style="margin-bottom:24px">
+        <p>Fix 3 fields before creating this version.</p>
+        <ul>
+          <li><a href="#code">Code</a>: use lowercase letters, numbers and hyphens, for example site-basic.</li>
+          <li><a href="#p-usd-y">USD annual price</a>: enter the price in cents. Use 0 for free.</li>
+          <li><a href="#f12-limit">Media storage limit</a>: limits can't be negative. Leave it empty for unlimited.</li>
+        </ul>
+      </div>
+
+      <!-- Blade: POST platform.plans.store -->
+      <form class="plan-form" action="plans.html" data-dirty-guard novalidate>
+        <div class="settings">
+          <section class="settings__row" aria-labelledby="plan-h">
+            <div class="settings__label">
+              <h2 id="plan-h">Plan</h2>
+              <p>Code, category and version together must be new. To change prices for an existing plan, use its code with the next version number.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="code">Code</label>
+                  <input class="input" id="code" name="code" maxlength="80" required autocomplete="off" spellcheck="false" value="Site Basic" aria-describedby="code-err code-hint" aria-invalid="true">
+                  <p class="error" id="code-err">Use lowercase letters, numbers and hyphens, for example site-basic.</p>
+                  <p class="hint" id="code-hint">Starts with a letter or number. Up to 80 characters.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="name">Name</label>
+                  <input class="input" id="name" name="name" maxlength="120" required value="Website Basic" aria-describedby="name-hint">
+                  <p class="hint" id="name-hint">Up to 120 characters.</p>
+                </div>
+              </div>
+              <fieldset class="field" style="margin-top:18px">
+                <legend class="label">Category</legend>
+                <div class="choice-grid choice-grid--2">
+                  <label class="choice"><input type="radio" name="category" value="ecommerce"><span class="choice__title">Online store</span><span class="choice__text">For ecommerce sites</span></label>
+                  <label class="choice"><input type="radio" name="category" value="dynamic_website" checked><span class="choice__title">Business website</span><span class="choice__text">For dynamic_website sites</span></label>
+                </div>
+              </fieldset>
+              <div class="field" style="margin-top:18px;max-width:200px">
+                <label class="label" for="version">Version</label>
+                <input class="input num-input" id="version" name="version" type="number" min="1" step="1" inputmode="numeric" required value="2" aria-describedby="version-hint">
+              </div>
+              <p class="hint" id="version-hint" style="margin-top:8px">A whole number from 1. Check the plans list for the latest version of this code.</p>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="prices-h">
+            <div class="settings__label">
+              <h2 id="prices-h">Prices</h2>
+              <p>Four separate prices. Rupees and dollars are never converted or added together.</p>
+            </div>
+            <div class="settings__panel">
+              <fieldset class="price-set">
+                <legend>Indian rupees (INR), in paise</legend>
+                <div class="price-pair">
+                  <div class="field">
+                    <label class="label" for="p-inr-m">Monthly price</label>
+                    <div class="input-affix"><input class="input num-input" id="p-inr-m" name="prices[INR][monthly]" type="number" min="0" step="1" inputmode="numeric" required value="34900" aria-describedby="p-inr-m-hint"><span class="affix">paise</span></div>
+                    <p class="hint" id="p-inr-m-hint">Reads as <span class="readout">₹349 <span>a month</span></span>. In paise: 49900 = ₹499.</p>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="p-inr-y">Annual price</label>
+                    <div class="input-affix"><input class="input num-input" id="p-inr-y" name="prices[INR][annual]" type="number" min="0" step="1" inputmode="numeric" required value="349000" aria-describedby="p-inr-y-hint"><span class="affix">paise</span></div>
+                    <p class="hint" id="p-inr-y-hint">Reads as <span class="readout">₹3,490 <span>a year</span></span>. In paise: 499000 = ₹4,990.</p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="price-set">
+                <legend>US dollars (USD), in cents</legend>
+                <div class="price-pair">
+                  <div class="field">
+                    <label class="label" for="p-usd-m">Monthly price</label>
+                    <div class="input-affix"><input class="input num-input" id="p-usd-m" name="prices[USD][monthly]" type="number" min="0" step="1" inputmode="numeric" required value="600" aria-describedby="p-usd-m-hint"><span class="affix">cents</span></div>
+                    <p class="hint" id="p-usd-m-hint">Reads as <span class="readout">$6 <span>a month</span></span>. In cents: 900 = $9.</p>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="p-usd-y">Annual price</label>
+                    <div class="input-affix"><input class="input num-input" id="p-usd-y" name="prices[USD][annual]" type="number" min="0" step="1" inputmode="numeric" required value="" aria-describedby="p-usd-y-err p-usd-y-hint" aria-invalid="true"><span class="affix">cents</span></div>
+                    <p class="error" id="p-usd-y-err">Enter the USD annual price in cents. Use 0 for free.</p>
+                    <p class="hint" id="p-usd-y-hint">In cents: 9000 = $90.</p>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="features-h">
+            <div class="settings__label">
+              <h2 id="features-h">Features</h2>
+              <p>Every version carries all 20 catalogue features. Tick the ones this plan grants. An empty limit means unlimited; a feature that is off ignores its limit.</p>
+            </div>
+            <div class="settings__panel">
+              <table class="feature-table">
+                <caption class="sr-only">Feature grants and limits</caption>
+                <thead><tr><th scope="col">Feature</th><th scope="col">Limit</th></tr></thead>
+                <tbody>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">Site types</th></tr>
+                  <tr>
+                    <td><input type="hidden" name="features[0][key]" value="site.ecommerce"><input type="hidden" name="features[0][enabled]" value="0"><label class="check" for="f0"><input type="checkbox" id="f0" name="features[0][enabled]" value="1"><span>Online store<small>site.ecommerce</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[1][key]" value="site.dynamic_website"><input type="hidden" name="features[1][enabled]" value="0"><label class="check" for="f1"><input type="checkbox" id="f1" name="features[1][enabled]" value="1" checked><span>Business website<small>site.dynamic_website</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">Builder</th></tr>
+                  <tr>
+                    <td><input type="hidden" name="features[2][key]" value="builder.visual_editor"><input type="hidden" name="features[2][enabled]" value="0"><label class="check" for="f2"><input type="checkbox" id="f2" name="features[2][enabled]" value="1" checked><span>Visual editor<small>builder.visual_editor</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[3][key]" value="builder.custom_sections"><input type="hidden" name="features[3][enabled]" value="0"><label class="check" for="f3"><input type="checkbox" id="f3" name="features[3][enabled]" value="1"><span>Custom sections<small>builder.custom_sections</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[4][key]" value="templates.premium"><input type="hidden" name="features[4][enabled]" value="0"><label class="check" for="f4"><input type="checkbox" id="f4" name="features[4][enabled]" value="1"><span>Premium templates<small>templates.premium</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">Search and analytics</th></tr>
+                  <tr>
+                    <td><input type="hidden" name="features[5][key]" value="seo.basic"><input type="hidden" name="features[5][enabled]" value="0"><label class="check" for="f5"><input type="checkbox" id="f5" name="features[5][enabled]" value="1" checked><span>Basic SEO<small>seo.basic</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[6][key]" value="seo.advanced"><input type="hidden" name="features[6][enabled]" value="0"><label class="check" for="f6"><input type="checkbox" id="f6" name="features[6][enabled]" value="1"><span>Advanced SEO<small>seo.advanced</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[7][key]" value="analytics.basic"><input type="hidden" name="features[7][enabled]" value="0"><label class="check" for="f7"><input type="checkbox" id="f7" name="features[7][enabled]" value="1" checked><span>Basic analytics<small>analytics.basic</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[8][key]" value="analytics.advanced"><input type="hidden" name="features[8][enabled]" value="0"><label class="check" for="f8"><input type="checkbox" id="f8" name="features[8][enabled]" value="1"><span>Advanced analytics<small>analytics.advanced</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">AI</th></tr>
+                  <tr>
+                    <td><input type="hidden" name="features[9][key]" value="ai.content_generation"><input type="hidden" name="features[9][enabled]" value="0"><label class="check" for="f9"><input type="checkbox" id="f9" name="features[9][enabled]" value="1"><span>AI content writing<small>ai.content_generation</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[10][key]" value="ai.admin_assistant"><input type="hidden" name="features[10][enabled]" value="0"><label class="check" for="f10"><input type="checkbox" id="f10" name="features[10][enabled]" value="1"><span>AI admin assistant<small>ai.admin_assistant</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[11][key]" value="ai.storefront_chatbot"><input type="hidden" name="features[11][enabled]" value="0"><label class="check" for="f11"><input type="checkbox" id="f11" name="features[11][enabled]" value="1"><span>AI shop assistant<small>ai.storefront_chatbot</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">Limits</th></tr>
+                  <tr class="has-error">
+                    <td><input type="hidden" name="features[12][key]" value="storage.media_bytes"><input type="hidden" name="features[12][enabled]" value="0"><label class="check" for="f12"><input type="checkbox" id="f12" name="features[12][enabled]" value="1" checked><span>Media storage<small>storage.media_bytes</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f12-limit">Media storage limit</label><div class="input-affix"><input class="input num-input" id="f12-limit" name="features[12][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" value="-1" aria-describedby="f12-err f12-hint" aria-invalid="true"><span class="affix">bytes</span></div><p class="error" id="f12-err">Limits can't be negative. Leave it empty for unlimited.</p><p class="hint" id="f12-hint">In bytes: 1073741824 = 1 GB.</p></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[13][key]" value="database.storage_bytes"><input type="hidden" name="features[13][enabled]" value="0"><label class="check" for="f13"><input type="checkbox" id="f13" name="features[13][enabled]" value="1" checked><span>Database storage<small>database.storage_bytes</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f13-limit">Database storage limit</label><div class="input-affix"><input class="input num-input" id="f13-limit" name="features[13][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" min="0" value="268435456" aria-describedby="f13-hint"><span class="affix">bytes</span></div><p class="hint" id="f13-hint">In bytes: 1073741824 = 1 GB. Reads as <span class="readout">256 MB</span>.</p></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[14][key]" value="products.count"><input type="hidden" name="features[14][enabled]" value="0"><label class="check" for="f14"><input type="checkbox" id="f14" name="features[14][enabled]" value="1"><span>Products<small>products.count</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f14-limit">Products limit</label><div class="input-affix"><input class="input num-input" id="f14-limit" name="features[14][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" min="0" value="" aria-describedby="f14-hint"><span class="affix">products</span></div><p class="hint" id="f14-hint">Number of products the site can publish.</p></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[15][key]" value="staff.seats"><input type="hidden" name="features[15][enabled]" value="0"><label class="check" for="f15"><input type="checkbox" id="f15" name="features[15][enabled]" value="1" checked><span>Staff seats<small>staff.seats</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f15-limit">Staff seats limit</label><div class="input-affix"><input class="input num-input" id="f15-limit" name="features[15][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" min="0" value="2" aria-describedby="f15-hint"><span class="affix">seats</span></div><p class="hint" id="f15-hint">Number of staff accounts on the site.</p></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[16][key]" value="domains.custom"><input type="hidden" name="features[16][enabled]" value="0"><label class="check" for="f16"><input type="checkbox" id="f16" name="features[16][enabled]" value="1"><span>Custom domains<small>domains.custom</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f16-limit">Custom domains limit</label><div class="input-affix"><input class="input num-input" id="f16-limit" name="features[16][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" min="0" value="" aria-describedby="f16-hint"><span class="affix">domains</span></div><p class="hint" id="f16-hint">Custom domains the site can connect.</p></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[17][key]" value="backups.frequency"><input type="hidden" name="features[17][enabled]" value="0"><label class="check" for="f17"><input type="checkbox" id="f17" name="features[17][enabled]" value="1" checked><span>Backups<small>backups.frequency</small></span></label></td>
+                    <td class="limit-cell"><label class="sr-only" for="f17-limit">Backups limit</label><div class="input-affix"><input class="input num-input" id="f17-limit" name="features[17][limit]" type="number" step="1" inputmode="numeric" placeholder="Unlimited" min="0" value="1" aria-describedby="f17-hint"><span class="affix">backups</span></div><p class="hint" id="f17-hint">How many backups. The catalogue does not define the period yet.</p></td>
+                  </tr>
+                  <tr class="group-row"><th colspan="2" scope="rowgroup">Other</th></tr>
+                  <tr>
+                    <td><input type="hidden" name="features[18][key]" value="exports.enabled"><input type="hidden" name="features[18][enabled]" value="0"><label class="check" for="f18"><input type="checkbox" id="f18" name="features[18][enabled]" value="1" checked><span>Data exports<small>exports.enabled</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="hidden" name="features[19][key]" value="ads.platform_enabled"><input type="hidden" name="features[19][enabled]" value="0"><label class="check" for="f19"><input type="checkbox" id="f19" name="features[19][enabled]" value="1"><span>Ads platform<small>ads.platform_enabled</small></span></label></td>
+                    <td class="limit-cell"><span class="no-limit">On or off only</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="avail-h">
+            <div class="settings__label">
+              <h2 id="avail-h">Availability</h2>
+              <p>Only active versions are meant for new sites.</p>
+            </div>
+            <div class="settings__panel">
+              <input type="hidden" name="active" value="0">
+              <label class="check" for="active"><input type="checkbox" id="active" name="active" value="1" aria-describedby="active-hint"><span><strong>Make this version active</strong></span></label>
+              <p class="hint" id="active-hint" style="margin:6px 0 0 28px">Versions can't be edited or switched on after they are created, so check the prices first.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="savebar">
+          <span class="state" data-save-state>Not created. Fix 3 fields.</span>
+          <div class="form-actions" style="margin:0">
+            <a class="btn btn--ghost" href="plans.html">Cancel</a>
+            <button class="btn" type="submit">Create plan version</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- State: the version passes validation but already exists (unique code + category + version) -->
+      <div class="state-divider" role="separator">State: this version already exists</div>
+      <div class="settings__panel state-sample" style="max-width:520px">
+        <div class="field">
+          <label class="label" for="version-dup">Version</label>
+          <input class="input num-input" id="version-dup" type="number" min="1" value="1" aria-invalid="true" aria-describedby="version-dup-err" style="max-width:200px">
+          <p class="error" id="version-dup-err">Website Basic version 1 already exists for business websites. Use version 2.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

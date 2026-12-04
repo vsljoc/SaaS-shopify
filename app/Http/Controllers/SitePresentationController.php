@@ -28,10 +28,11 @@ class SitePresentationController extends Controller
     public function edit(Request $request, string $tenantId): View
     {
         $site = Tenant::query()->findOrFail($tenantId);
-        $state = $this->presentations->read($request->user(), $site);
+        $state = $this->presentations->editorState($request->user(), $site);
         return view('sites.design', [
             'site' => $site, 'state' => $state,
             'templates' => $this->templates->allFor($site->site_type),
+            'accents' => TemplateRegistry::ACCENTS,
         ]);
     }
 
@@ -60,7 +61,12 @@ class SitePresentationController extends Controller
         abort_unless($template, 404);
         $products = $site->site_type === 'ecommerce' ? $this->products->all($site)->where('status', 'published') : collect();
         $projects = $site->site_type === 'dynamic_website' ? $this->projects->all($site)->where('status', 'published') : collect();
-        return view('sites.public', ['site' => $site, 'content' => $draft, 'template' => $template, 'preview' => true, 'products' => $products, 'projects' => $projects]);
+        return view('sites.public', [
+            'site' => $site, 'content' => $draft, 'template' => $template, 'preview' => true,
+            'products' => $products->values(), 'projects' => $projects->values(),
+            'editUrl' => route('sites.design', ['tenantId' => $site->id]),
+            'ownerAddUrl' => route($site->site_type === 'ecommerce' ? 'sites.products' : 'sites.projects', ['tenantId' => $site->id]),
+        ]);
     }
 
     public function publish(Request $request, string $tenantId): RedirectResponse

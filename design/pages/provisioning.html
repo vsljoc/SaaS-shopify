@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up Hari Tea · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- Blade adds <meta http-equiv="refresh" content="5"> while status is provisioning. Left out here so the static page holds still. -->
+<div class="wizard">
+  <header class="wizard__top">
+    <a class="wordmark" href="dashboard.html" aria-label="Studio, your sites">Studio<i>.</i></a>
+    <a class="btn btn--ghost" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>Your sites</a>
+  </header>
+  <ol class="wizard__steps" aria-label="Getting started">
+    <li class="is-done"><span class="sr-only">Account created, done</span></li>
+    <li class="is-done"><span class="sr-only">Email confirmed, done</span></li>
+    <li class="is-now" aria-current="step"><span class="sr-only">Name, template and address, current</span></li>
+    <li><span class="sr-only">Design and publish</span></li>
+  </ol>
+  <main class="wizard__body" id="main">
+    <h1>Setting up Hari Tea</h1>
+    <p class="lead">Your store’s address is reserved. We are building its own database, which usually takes under a minute.</p>
+    <div class="alert setup__alert" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>This page checks again every 5 seconds. You can leave it: Hari Tea shows in your sites as soon as it is ready.</span></div>
+    <section class="wizard__card setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Setup</h2>
+        <ol class="timeline setup__steps">
+            <li class="is-done"><div><strong>Name and address reserved<span class="sr-only">, done</span></strong><span>hari-tea.studiosites.in is held for this store</span></div></li>
+            <li class="is-now"><div><strong>Creating its database<span class="sr-only">, in progress</span></strong><span>A schema of its own, apart from every other site</span></div></li>
+            <li class="is-now"><div><strong>Adding the store tables<span class="sr-only">, in progress</span></strong><span>Products, orders, customers and reviews</span></div></li>
+            <li class="is-now"><div><strong>Connecting the address<span class="sr-only">, in progress</span></strong><span>So hari-tea.studiosites.in points to this store</span></div></li>
+            <li><div><strong>Ready to design<span class="sr-only">, not started</span></strong><span>The editor opens with Editorial Boutique</span></div></li>
+          </ol>
+        <p class="setup__note">The database, its tables and the address are made in one go. If anything fails, nothing is left half-built.</p>
+      </div>
+      <div class="setup__site">
+          <div class="setup__shot"><img src="../../public/images/templates/ecommerce-editorial-boutique.png" alt="Editorial Boutique template home page" width="640" height="440"></div>
+          <dl class="dl">
+            <dt>Name</dt><dd>Hari Tea</dd>
+            <dt>Address</dt><dd>hari-tea.studiosites.in</dd>
+            <dt>Kind</dt><dd>Online store</dd>
+            <dt>Template</dt><dd>Editorial Boutique</dd>
+            <dt>Started</dt><dd><span class="num">4 December 2026, 6:40 pm</span></dd>
+          </dl>
+        </div>
+    </section>
+    <div class="form-actions"><a class="btn btn--secondary" href="dashboard.html">Back to your sites</a></div>
+  </main>
+</div>
+</body>
+</html>

@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaymentGatewaySetting extends Model
 {
+    /** Same as the PostgreSQL grammar's format; set here so dates still cast after tenancy ends (admin views render on the central connection). */
+    protected $dateFormat = 'Y-m-d H:i:s';
+
     protected $fillable = ['provider', 'is_active', 'is_test_mode', 'api_key', 'api_secret', 'webhook_secret', 'extra'];
 
     protected $hidden = ['api_key', 'api_secret', 'webhook_secret'];

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora Ceramics</title>
+<meta name="description" content="Stoneware for the table, thrown by hand in Pune.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-modern-store" style="--accent:#075b50">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free delivery on orders over ₹1,500 · Dispatched from Pune in 2 days</div>
+<header class="sf-header">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-modern-home.html"><span>Kora Ceramics</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="#shop" aria-current="page">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="#shop-search" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 2 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Kora Ceramics</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (2)</a></nav>
+  </div>
+</div>
+
+<main id="main">
+  <section class="sf-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 class="display" id="hero-title">Thrown by hand, glazed in small batches.</h1>
+        <p>Stoneware bowls, cups and vases for the everyday table, made in our Pune studio and shipped across India.</p>
+        <a class="sf-btn" href="#shop">Shop the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="sf-hero__media"><img src="../../public/images/demo/bowl-sage.svg" alt="Sage glazed serving bowl on a pale green ground" width="800" height="600"></div>
+    </div>
+  </section>
+
+  <section class="sf-section sf-section--surface" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="sf-head">
+        <h2 class="sf-h2 display" id="shop-title">The collection</h2>
+        <form class="sf-toolbar" id="shop-search" role="search" action="#shop">
+          <label class="sf-search"><span class="sr-only">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="sf-input" type="search" name="q" placeholder="Search bowls, cups, vases"></label>
+          <label><span class="sr-only">Sort by</span><select class="sf-select" name="sort" data-autosubmit><option value="newest">Newest first</option><option value="price_low">Price, low to high</option><option value="price_high">Price, high to low</option></select></label>
+        </form>
+      </div>
+      <ul class="sf-grid" role="list">
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/mug-ink.svg" alt="Ink blue mug" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Ink mug</a></h3><div class="sf-card__price"><span>₹890</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/vase-sand.svg" alt="Sand bud vase" width="400" height="400" loading="lazy"><span class="sf-card__flag">Only 2 left</span></div><div class="sf-card__body"><h3><a href="store-product.html">Sand bud vase</a></h3><div class="sf-card__price"><span>₹1,450</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/plate-clay.svg" alt="Clay rimmed dinner plate" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Clay dinner plate</a></h3><div class="sf-card__price"><span>₹1,100</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/jug-stone.svg" alt="Stone grey pouring jug" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Stone pouring jug</a></h3><div class="sf-card__price"><span>₹1,980</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/bowl-sage.svg" alt="Sage serving bowl" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Sage serving bowl</a></h3><div class="sf-card__price"><span>₹2,400</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/cups-stack.svg" alt="Three stacking cups" width="400" height="400" loading="lazy"><span class="sf-card__flag sf-card__flag--out">Sold out</span></div><div class="sf-card__body"><h3><a href="store-product.html">Stacking cups, set of 3</a></h3><div class="sf-card__price"><span>₹1,650</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/mug-ink.svg" alt="Ink espresso cup" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Ink espresso cup</a></h3><div class="sf-card__price"><span>₹620</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+        <li><article class="sf-card"><div class="sf-card__media"><img src="../../public/images/demo/vase-sand.svg" alt="Tall sand vase" width="400" height="400" loading="lazy"></div><div class="sf-card__body"><h3><a href="store-product.html">Tall sand vase</a></h3><div class="sf-card__price"><span>₹2,250</span><span class="sf-card__cue" aria-hidden="true">→</span></div></div></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sf-section sf-story" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 class="sf-h2 display" id="about-title">About Kora</h2>
+      <p class="sf-story__text">Kora is a two-person studio in Pune. Every piece is thrown on the wheel, trimmed by hand and fired twice in our own kiln, so no two glazes come out quite the same.
+
+We make in small batches of forty to sixty pieces. When a batch sells out, the next one is usually ready within three weeks.</p>
+    </div>
+  </section>
+
+  <section class="sf-section sf-section--ink sf-contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 class="sf-h2 display" id="contact-title" style="font-size:clamp(20px,2vw,26px);margin-bottom:16px">Questions about an order or a custom piece?</h2>
+        <a class="sf-contact__line" href="mailto:hello@koraceramics.in">hello@koraceramics.in</a>
+      </div>
+      <a class="sf-btn" href="mailto:hello@koraceramics.in" style="background:var(--canvas);color:var(--ink);border-color:var(--canvas)">Write to us</a>
+    </div>
+  </section>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Kora Ceramics</p><p class="sf-footer__meta" style="margin-top:10px">Handmade stoneware from Pune. Prices include GST.</p></div>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

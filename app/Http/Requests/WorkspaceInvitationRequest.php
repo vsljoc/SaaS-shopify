@@ -23,4 +23,15 @@ class WorkspaceInvitationRequest extends FormRequest
             'role' => ['required', 'in:admin,staff'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Enter the email address to invite.',
+            'email.email' => 'Enter a full email address, like name@yourbusiness.in.',
+            'email.max' => 'Keep the email address to 255 characters.',
+            'role.required' => 'Choose Admin or Staff.',
+            'role.in' => 'Choose Admin or Staff.',
+        ];
+    }
 }

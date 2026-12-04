@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Middleware\EnsureCentralDomain;
+use App\Services\StorefrontContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,5 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // A 404 inside a published online store renders in the store's own style;
+        // anywhere else the callback returns null and the platform errors/404 renders.
+        $exceptions->render(fn (NotFoundHttpException $e, Request $request) => app(StorefrontContext::class)->notFoundResponse($request));
     })->create();

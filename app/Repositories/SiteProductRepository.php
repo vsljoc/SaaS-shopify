@@ -22,7 +22,7 @@ class SiteProductRepository
         return $this->within($site, function () use ($data): SiteProduct {
             $slug = Str::slug($data['name']);
             if ($slug === '' || strlen($slug) > 100 || SiteProduct::query()->where('slug', $slug)->exists()) {
-                throw ValidationException::withMessages(['name' => 'Choose a unique product name.']);
+                throw ValidationException::withMessages(['name' => 'You already have a product with this name, or the name has no letters or numbers. Choose a different name.']);
             }
             return SiteProduct::create([
                 'slug' => $slug, 'name' => $data['name'], 'description' => $data['description'],
@@ -71,6 +71,19 @@ class SiteProductRepository
     public function publishedBySlugForCurrentTenant(string $slug): SiteProduct
     {
         return SiteProduct::query()->where('status', 'published')->where('slug', $slug)->firstOrFail();
+    }
+
+    /** All published products, ignoring any search (tells "no results" apart from an empty catalogue). */
+    public function publishedCountForCurrentTenant(): int
+    {
+        return SiteProduct::query()->where('status', 'published')->count();
+    }
+
+    /** Other published products, newest first (the "more from the collection" row). */
+    public function publishedExceptForCurrentTenant(int $exceptId, int $limit = 3): Collection
+    {
+        return SiteProduct::query()->where('status', 'published')->whereKeyNot($exceptId)
+            ->orderByDesc('id')->limit($limit)->get();
     }
 
     private function within(Tenant $site, callable $callback): mixed

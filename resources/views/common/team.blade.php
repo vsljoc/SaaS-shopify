@@ -1,57 +1,144 @@
-@extends('layouts.app')
+@extends('layouts.admin', ['shellSite' => $site, 'nav' => 'team'])
 
-@section('title', 'Invite a team member')
+@section('title', 'Team · '.$site->store_name)
+
+@php
+    // Design: design/pages/team.html (owner) and team--not-owner.html (any other member, served as 403).
+    $isStore = $site->site_type === 'ecommerce';
+    $roleLabel = ['owner' => 'Owner', 'admin' => 'Admin', 'staff' => 'Staff'];
+    // From TenantPolicy: manage = owner or admin; invite and remove = owner only.
+    $abilities = [
+        ['See '.$site->store_name.' in their list of sites', true, true, true],
+        ['Design and publish the homepage', true, true, false],
+        [$isStore ? 'Add and edit products' : 'Add and edit projects', true, true, false],
+        $isStore ? ['Orders and payment settings', true, true, false] : null,
+        ['Invite and remove people', true, false, false],
+    ];
+    $day = fn ($at) => $at ? \Illuminate\Support\Carbon::parse($at)->timezone(config('app.timezone'))->format('j M') : '—';
+    $err = fn (string $field) => $errors->first($field);
+@endphp
 
 @section('content')
-<main class="mx-auto max-w-2xl px-4 py-10 text-[#172321]">
-    <a class="font-medium text-[#075b50] underline" href="{{ route('dashboard') }}">Back to sites</a>
-    <h1 class="mt-6 text-3xl font-semibold">Invite to {{ $site->store_name }}</h1>
-    <p class="mt-2 text-[#4b5a57]">The invitation goes to this email address and expires in seven days. The recipient must sign in and verify that address.</p>
-
-    @if (session('status'))
-        <p role="status" class="mt-6 rounded-md bg-green-100 p-4 text-green-900">{{ session('status') }}</p>
-    @endif
-    @if ($errors->any())
-        <div role="alert" class="mt-6 rounded-md bg-red-100 p-4 text-red-900">
-            <p>Check the invitation details.</p>
-            <ul class="list-disc pl-5">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-        </div>
-    @endif
-
-    <form class="mt-8 space-y-5" method="POST" action="{{ route('sites.invitations.store', ['tenantId' => $site->id]) }}">
-        @csrf
+    <div class="page-head">
         <div>
-            <label class="block font-medium" for="invite-email">Email address</label>
-            <input class="mt-2 w-full rounded-md border border-[#6d7976] p-3" id="invite-email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email">
+            <h1>Team</h1>
+            <p>People who can work on {{ $site->store_name }}.@unless($locked) Only you, as the owner, can invite or remove people.@endunless</p>
         </div>
-        <div>
-            <label class="block font-medium" for="invite-role">Workspace role</label>
-            <select class="mt-2 w-full rounded-md border border-[#6d7976] p-3" id="invite-role" name="role">
-                <option value="staff">Staff — site visibility</option>
-                <option value="admin">Admin — site management</option>
-            </select>
-        </div>
-        <button class="min-h-11 rounded-md bg-[#075b50] px-5 font-medium text-white" type="submit">Send invitation</button>
-    </form>
+    </div>
 
-    <section class="mt-12 border-t border-[#d7dfdc] pt-8" aria-labelledby="members-heading">
-        <h2 id="members-heading" class="text-xl font-semibold">Current members</h2>
-        <ul class="mt-4 divide-y divide-[#d7dfdc] rounded-md border border-[#d7dfdc] bg-white">
-            @foreach ($members as $member)
-                <li class="flex flex-wrap items-center justify-between gap-3 p-4">
-                    <div>
-                        <p class="font-medium">{{ $member->name }} <span class="text-sm font-normal text-[#4b5a57]">({{ ucfirst($member->role) }})</span></p>
-                        <p class="break-all text-sm text-[#4b5a57]">{{ $member->email }}</p>
-                    </div>
-                    @if ($member->role !== 'owner')
-                        <form method="POST" action="{{ route('sites.team.remove', ['tenantId' => $site->id, 'memberId' => $member->id]) }}">
-                            @csrf
-                            <button class="min-h-11 rounded-md border border-red-700 px-4 font-medium text-red-800" type="submit" aria-label="Remove {{ $member->name }}">Remove</button>
-                        </form>
+    @if ($locked)
+        <section class="locked" aria-labelledby="locked-title">
+            <svg class="icon locked__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            <div>
+                <h2 id="locked-title">Only the owner can manage the team</h2>
+                <p>
+                    {{ $owner?->name ?? 'The owner' }} owns {{ $site->store_name }}. Ask them to invite or remove people.
+                    @if ($role === 'admin')
+                        As an admin you can still change the design{{ $isStore ? ', products, orders and payments' : ' and projects' }}.
+                    @else
+                        Staff accounts can see this site in their list of sites but cannot open or change it yet.
                     @endif
-                </li>
-            @endforeach
-        </ul>
-    </section>
-</main>
+                </p>
+                <div class="form-actions">
+                    @if ($role === 'admin')
+                        <a class="btn btn--secondary" href="{{ $isStore ? route('admin.orders.index', $site->id) : route('sites.projects', $site->id) }}">{{ $isStore ? 'Go to orders' : 'Go to projects' }}</a>
+                    @else
+                        <a class="btn btn--secondary" href="{{ route('dashboard') }}">Back to your sites</a>
+                    @endif
+                    @if ($owner?->email)
+                        <a class="btn btn--ghost" href="mailto:{{ $owner->email }}">Email {{ \Illuminate\Support\Str::before($owner->name ?? 'the owner', ' ') }}</a>
+                    @endif
+                </div>
+            </div>
+        </section>
+        @include('common.partials.team-roles', ['abilities' => $abilities, 'class' => ' roles--narrow'])
+    @else
+        <div class="grid-rail">
+            <div class="stack">
+                <section class="panel" aria-labelledby="members-title">
+                    <div class="panel__head"><h2 id="members-title">Members</h2><span class="count-line"><span class="num">{{ $members->count() }}</span> {{ \Illuminate\Support\Str::plural('person', $members->count()) }}</span></div>
+                    <div class="panel__body">
+                        <ul class="members" role="list">
+                            @foreach ($members as $member)
+                                @php($initials = collect(explode(' ', trim((string) $member->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('') ?: '?')
+                                <li class="member">
+                                    <span class="avatar" aria-hidden="true">{{ $initials }}</span>
+                                    <div class="member__who"><strong>{{ $member->name }}@if ((int) $member->id === (int) auth()->id()) <span class="muted">(you)</span>@endif</strong><span class="sub">{{ $member->email }}</span></div>
+                                    <span class="member__role">{{ $roleLabel[$member->role] ?? ucfirst($member->role) }}</span>
+                                    <div class="member__act">
+                                        @if ($member->role === 'owner')
+                                            <span class="member__fixed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Can't be removed</span>
+                                        @else
+                                            <form method="POST" action="{{ route('sites.team.remove', [$site->id, $member->id]) }}"
+                                                  data-confirm="{{ $member->name }} loses access to {{ $site->store_name }} straight away. You can invite them again later."
+                                                  data-confirm-title="Remove team member?" data-confirm-ok-label="Remove" data-confirm-danger>
+                                                @csrf
+                                                <button class="btn btn--danger btn--sm" type="submit">Remove<span class="sr-only"> {{ $member->name }}</span></button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="pending-title">
+                    <div class="panel__head"><h2 id="pending-title">Invitations waiting</h2><span class="count-line"><span class="num">{{ $pending->count() }}</span> open</span></div>
+                    <div class="panel__body">
+                        @if ($pending->isEmpty())
+                            <p class="pending-empty">No open invitations. Invitations you send appear here until they are accepted or expire.</p>
+                        @else
+                            <ul class="members" role="list">
+                                @foreach ($pending as $invite)
+                                    <li class="member member--invite">
+                                        <span class="avatar avatar--invite" aria-hidden="true"><x-icon name="mail" /></span>
+                                        <div class="member__who"><strong>{{ $invite->email }}</strong><span class="sub">Sent {{ $day($invite->created_at) }}@if ($invite->inviter_name) by {{ $invite->inviter_name }}@endif · expires {{ $day($invite->expires_at) }}</span></div>
+                                        <span class="member__role">{{ $roleLabel[$invite->role] ?? ucfirst($invite->role) }}</span>
+                                        <div class="member__act">
+                                            <form method="POST" action="{{ route('sites.invitations.revoke', [$site->id, $invite->id]) }}"
+                                                  data-confirm="The invitation to {{ $invite->email }} stops working straight away. You can send a new one later."
+                                                  data-confirm-title="Withdraw invitation?" data-confirm-ok-label="Withdraw" data-confirm-danger>
+                                                @csrf
+                                                <button class="btn btn--danger btn--sm" type="submit">Withdraw<span class="sr-only"> the invitation to {{ $invite->email }}</span></button>
+                                            </form>
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+                </section>
+
+                @include('common.partials.team-roles', ['abilities' => $abilities, 'class' => ''])
+            </div>
+
+            <div class="stack">
+                <form class="panel" method="POST" action="{{ route('sites.invitations.store', $site->id) }}" novalidate>
+                    @csrf
+                    <div class="panel__head"><h2>Invite someone</h2></div>
+                    <div class="panel__body">
+                        <div class="field">
+                            <label class="label" for="invite-email">Email address</label>
+                            @if ($err('email'))<p class="error" id="invite-email-error">{{ $err('email') }}</p>@endif
+                            <input class="input" type="email" id="invite-email" name="email" maxlength="255" required autocomplete="off" spellcheck="false" value="{{ old('email') }}"
+                                   aria-describedby="invite-email-hint{{ $err('email') ? ' invite-email-error' : '' }}" @if($err('email')) aria-invalid="true" @endif>
+                            <p class="hint" id="invite-email-hint">They need to sign in with this address and confirm it before they can join.</p>
+                        </div>
+                        @php($role = old('role', 'staff'))
+                        <fieldset class="field fieldset">
+                            <legend class="label">Role</legend>
+                            @if ($err('role'))<p class="error" id="invite-role-error">{{ $err('role') }}</p>@endif
+                            <div class="choice-grid">
+                                <label class="choice choice--radio"><input type="radio" name="role" value="admin" @checked($role === 'admin')><span class="choice__title">Admin</span><span class="choice__text">Design, {{ $isStore ? 'products, orders and payments' : 'projects' }}. Can't change the team.</span></label>
+                                <label class="choice choice--radio"><input type="radio" name="role" value="staff" @checked($role === 'staff')><span class="choice__title">Staff</span><span class="choice__text">Sees {{ $site->store_name }} in their list of sites. Can't open or change it yet.</span></label>
+                            </div>
+                        </fieldset>
+                        <div class="form-actions form-actions--end"><button class="btn" type="submit">Send invitation</button></div>
+                        <p class="hint invite-note">The link in the email works for 7 days.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endif
 @endsection

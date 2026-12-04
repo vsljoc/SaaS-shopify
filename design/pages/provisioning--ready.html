@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Tea is ready · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wizard">
+  <header class="wizard__top">
+    <a class="wordmark" href="dashboard.html" aria-label="Studio, your sites">Studio<i>.</i></a>
+    <a class="btn btn--ghost" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>Your sites</a>
+  </header>
+  <ol class="wizard__steps" aria-label="Getting started">
+    <li class="is-done"><span class="sr-only">Account created, done</span></li>
+    <li class="is-done"><span class="sr-only">Email confirmed, done</span></li>
+    <li class="is-done"><span class="sr-only">Name, template and address, done</span></li>
+    <li class="is-now" aria-current="step"><span class="sr-only">Design and publish, current</span></li>
+  </ol>
+  <main class="wizard__body" id="main">
+    <h1>Hari Tea is ready</h1>
+    <p class="lead">Your store has its own database and address. It stays private until you publish, so take your time in the editor.</p>
+    <div class="alert alert--ok setup__alert" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Your site setup is complete.</strong> Next, choose colours, add your logo and write the words for your home page.</span></div>
+    <div class="form-actions">
+      <!-- route('sites.design', ['tenantId' => $tenant->id, 'template' => $template]) -->
+      <a class="btn btn--action btn--lg" href="site-design--first.html">Customise Editorial Boutique</a>
+      <a class="btn btn--ghost btn--lg" href="dashboard.html">Back to your sites</a>
+    </div>
+    <section class="wizard__card setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Setup</h2>
+        <ol class="timeline setup__steps">
+            <li class="is-done"><div><strong>Name and address reserved<span class="sr-only">, done</span></strong><span>hari-tea.studiosites.in is held for this store</span></div></li>
+            <li class="is-done"><div><strong>Database created<span class="sr-only">, done</span></strong><span>A schema of its own, apart from every other site</span></div></li>
+            <li class="is-done"><div><strong>Store tables added<span class="sr-only">, done</span></strong><span>Products, orders, customers and reviews</span></div></li>
+            <li class="is-done"><div><strong>Address connected<span class="sr-only">, done</span></strong><span>hari-tea.studiosites.in points to this store</span></div></li>
+            <li class="is-done"><div><strong>Ready to design<span class="sr-only">, done</span></strong><span>The editor opens with Editorial Boutique</span></div></li>
+          </ol>
+      </div>
+      <div class="setup__site">
+          <div class="setup__shot"><img src="../../public/images/templates/ecommerce-editorial-boutique.png" alt="Editorial Boutique template home page" width="640" height="440"></div>
+          <dl class="dl">
+            <dt>Name</dt><dd>Hari Tea</dd>
+            <dt>Address</dt><dd>hari-tea.studiosites.in</dd>
+            <dt>Kind</dt><dd>Online store</dd>
+            <dt>Template</dt><dd>Editorial Boutique</dd>
+            <dt>Ready</dt><dd><span class="num">4 December 2026, 6:41 pm</span></dd>
+          </dl>
+        </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

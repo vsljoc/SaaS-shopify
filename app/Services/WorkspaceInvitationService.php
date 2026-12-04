@@ -40,8 +40,68 @@ class WorkspaceInvitationService
         abort_unless($this->invitations->removeMember($site, $memberId), 404);
     }
 
+    /** Open invitations for the owner's team page. */
+    public function pending(Tenant $site, User $actor): Collection
+    {
+        abort_unless($actor->can('invite', $site), 404);
+
+        return $this->invitations->pending($site);
+    }
+
+    /** Withdraw an invitation that has not been accepted; its link stops working. */
+    public function revoke(Tenant $site, User $actor, int $invitationId): void
+    {
+        abort_unless($actor->can('invite', $site), 404);
+        abort_unless($this->invitations->revoke($site, $invitationId), 404);
+    }
+
+    /**
+     * What a signed-in member who cannot manage the team may see: their own role and who the owner
+     * is. Null for anyone outside the workspace (and for the owner, who gets the full page), so
+     * non-members still receive a 404 and learn nothing about the site.
+     *
+     * @return array{role: string, owner: ?object}|null
+     */
+    public function memberNotice(Tenant $site, User $actor): ?array
+    {
+        $role = $this->invitations->roleOf($site, (int) $actor->getKey());
+        if ($role === null || $role === 'owner') {
+            return null;
+        }
+
+        return ['role' => $role, 'owner' => $this->invitations->owner($site)];
+    }
+
     public function accept(User $user, string $token): bool
     {
         return $this->invitations->accept($user, $token);
+    }
+
+    /**
+     * What the signed-in user may see before accepting. Details only when the invitation is still
+     * usable by this account (same rules as accept()); otherwise nothing about the site leaks.
+     *
+     * @return array{usable: bool, site?: \App\Models\Tenant, role?: string, inviter?: ?string, expires_at?: \Carbon\CarbonInterface}
+     */
+    public function review(User $user, string $token): array
+    {
+        $invitation = $this->invitations->findByToken($token);
+        if (! $invitation || $invitation->accepted_at || $invitation->expires_at->isPast()
+            || $invitation->email !== strtolower($user->email) || ! $user->hasVerifiedEmail()) {
+            return ['usable' => false];
+        }
+
+        $site = $this->invitations->siteForWorkspace($invitation->workspace_id);
+        if (! $site) {
+            return ['usable' => false];
+        }
+
+        return [
+            'usable' => true,
+            'site' => $site,
+            'role' => $invitation->role,
+            'inviter' => $this->invitations->inviterName($invitation),
+            'expires_at' => $invitation->expires_at,
+        ];
     }
 }

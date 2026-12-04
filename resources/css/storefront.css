@@ -1,0 +1,4 @@
+/* Entry point: the core system first, then each page group's partial so partials win ties. */
+@import url("storefront-core.css");
+@import url("parts/sf-commerce.css");
+@import url("parts/sf-templates.css");

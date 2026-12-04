@@ -27,4 +27,27 @@ class SiteProjectRequest extends FormRequest
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'Give the project a title.',
+            'title.max' => 'Keep the title to 160 characters.',
+            'summary.required' => 'Write a short summary for the project card.',
+            'summary.max' => 'Keep the summary to 360 characters.',
+            'body.required' => 'Write the project story.',
+            'body.max' => 'Keep the project story to 10,000 characters.',
+            'status.required' => 'Choose Draft or Published.',
+            'status.in' => 'Choose Draft or Published.',
+            'image.image' => 'Choose a JPG, PNG or WebP picture.',
+            'image.mimes' => 'Choose a JPG, PNG or WebP picture.',
+            'image.max' => 'Choose a picture that is 5 MB or smaller.',
+            'image.uploaded' => 'The picture did not upload. Try again with a file of 5 MB or less.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return ['body' => 'project story', 'image' => 'picture'];
+    }
 }

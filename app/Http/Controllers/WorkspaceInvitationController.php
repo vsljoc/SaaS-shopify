@@ -6,33 +6,52 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\WorkspaceInvitationRequest;
 use App\Http\Requests\RemoveWorkspaceMemberRequest;
+use App\Http\Requests\RevokeWorkspaceInvitationRequest;
 use App\Models\Tenant;
 use App\Services\WorkspaceInvitationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class WorkspaceInvitationController extends Controller
 {
     public function __construct(private readonly WorkspaceInvitationService $invitations) {}
 
-    public function team(Request $request, string $tenantId): View
+    public function team(Request $request, string $tenantId): View|Response
     {
         $site = Tenant::query()->findOrFail($tenantId);
-        abort_unless($request->user()->can('invite', $site), 404);
+        if (! $request->user()->can('invite', $site)) {
+            // A member who is not the owner sees why the team is closed to them; anyone else gets 404.
+            $notice = $site->status === 'active' ? $this->invitations->memberNotice($site, $request->user()) : null;
+            abort_if($notice === null, 404);
+
+            return response()->view('common.team', ['site' => $site, 'locked' => true] + $notice, 403);
+        }
 
         return view('common.team', [
             'site' => $site,
+            'locked' => false,
             'members' => $this->invitations->members($site, $request->user()),
+            'pending' => $this->invitations->pending($site, $request->user()),
         ]);
     }
 
     public function store(WorkspaceInvitationRequest $request, string $tenantId): RedirectResponse
     {
         $site = Tenant::query()->findOrFail($tenantId);
-        $this->invitations->invite($site, $request->user(), $request->validated('email'), $request->validated('role'));
+        $email = strtolower(trim((string) $request->validated('email')));
+        $this->invitations->invite($site, $request->user(), $email, $request->validated('role'));
 
-        return back()->with('status', 'Invitation sent.');
+        return back()->with('status', 'Invitation sent to '.$email.'. The link works for 7 days.');
+    }
+
+    public function revoke(RevokeWorkspaceInvitationRequest $request, string $tenantId, int $invitationId): RedirectResponse
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $this->invitations->revoke($site, $request->user(), $invitationId);
+
+        return back()->with('status', 'Invitation withdrawn. Its link no longer works.');
     }
 
     public function accept(Request $request, string $token): RedirectResponse
@@ -42,9 +61,12 @@ class WorkspaceInvitationController extends Controller
         return redirect()->route('dashboard')->with('status', 'Invitation accepted.');
     }
 
-    public function showAccept(string $token): View
+    public function showAccept(Request $request, string $token): View
     {
-        return view('common.accept-invitation', ['token' => $token]);
+        return view('common.accept-invitation', [
+            'token' => $token,
+            'review' => $this->invitations->review($request->user(), $token),
+        ]);
     }
 
     public function remove(RemoveWorkspaceMemberRequest $request, string $tenantId, int $memberId): RedirectResponse

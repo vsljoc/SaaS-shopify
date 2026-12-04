@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdatePasswordRequest;
+use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class AccountSettingsController extends Controller
@@ -17,21 +18,16 @@ class AccountSettingsController extends Controller
         return view('common.settings', ['user' => $request->user()]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(UpdateProfileRequest $request): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:255']]);
-        $request->user()->update($data);
+        $request->user()->update($request->validated());
         return back()->with('status', 'Profile updated.');
     }
 
-    public function password(Request $request): RedirectResponse
+    public function password(UpdatePasswordRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->letters()->numbers()->symbols()],
-        ]);
-        $request->user()->forceFill(['password' => Hash::make($data['password'])])->save();
+        $request->user()->forceFill(['password' => Hash::make($request->validated('password'))])->save();
         $request->session()->regenerate();
-        return back()->with('status', 'Password changed.');
+        return back()->with('status', 'Password changed. You are still signed in on this device.');
     }
 }

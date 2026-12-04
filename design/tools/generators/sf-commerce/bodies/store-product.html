@@ -1,0 +1,90 @@
+<!--meta {"title":"Sage serving bowl · Kora Ceramics","desc":"A wide, shallow bowl for salads, rice and fruit. Thrown on the wheel and finished in our sage glaze.","cart":2,"nav":"shop"}-->
+<main id="main">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="sf-crumbs sfc-crumbs"><li><a href="store-modern-home.html#shop">Shop</a></li><li><span aria-current="page">Sage serving bowl</span></li></ol></nav>
+    <div class="sf-pdp sfc-pdp">
+      <div class="sf-pdp__media"><img src="../../public/images/demo/bowl-sage.svg" alt="Sage glazed serving bowl, wide and shallow, on a pale green ground" width="800" height="800"></div>
+      <div class="sf-buy">
+        <div class="sfc-buy-head">
+          <h1 class="display">Sage serving bowl</h1>
+          <p class="sf-buy__price">₹2,400</p>
+          <a class="sfc-rating-link" href="#reviews"><span class="sfc-rating" style="--r:4.5" aria-hidden="true"></span><span>4.5 out of 5 · 2 reviews</span></a>
+        </div>
+        <p class="sf-buy__stock">In stock</p>
+        <form class="sfc-buy-form" id="buy" action="store-cart.html" method="get" data-backend="POST /cart/add">
+          <input type="hidden" name="product_id" value="5">
+          <div class="sf-qty sfc-qty">
+            <button type="button" data-step="-1" aria-label="One fewer" aria-controls="qty">−</button>
+            <label class="sr-only" for="qty">Quantity</label>
+            <input id="qty" name="quantity" type="number" inputmode="numeric" min="1" max="14" value="1">
+            <button type="button" data-step="1" aria-label="One more" aria-controls="qty">+</button>
+          </div>
+          <button class="sf-btn" type="submit">Add to cart</button>
+        </form>
+        <p class="sf-buy__desc">A wide, shallow bowl for salads, rice and fruit. Thrown on the wheel and finished in our sage glaze, which pools a shade darker where the wall meets the base.
+
+About 26 cm across and 8 cm deep. Food safe and dishwasher safe. Every piece is glazed by hand, so yours will vary a little from the picture.</p>
+      </div>
+    </div>
+
+    <section class="sfc-reviews" id="reviews" aria-labelledby="reviews-title">
+      <div>
+        <h2 class="display" id="reviews-title">Customer reviews</h2>
+        <div class="sfc-score"><strong>4.5</strong><span class="sfc-rating" style="--r:4.5" aria-hidden="true"></span><span class="muted">out of 5 · 2 reviews</span></div>
+        <p class="sfc-fine">Written by customers after their order arrived.</p>
+      </div>
+      <ol class="sfc-review-list">
+        <li>
+          <span class="sfc-rating" style="--r:5" role="img" aria-label="Rated 5 out of 5"></span>
+          <h3>Lovely colour in daylight</h3>
+          <p>Bigger than it looks in the pictures, which was a nice surprise. The glaze has a soft shine and sits well with everything else on our table.</p>
+          <p class="sfc-fine">Priya Nair · Nov 2026 · Verified purchase</p>
+        </li>
+        <li>
+          <span class="sfc-rating" style="--r:4" role="img" aria-label="Rated 4 out of 5"></span>
+          <h3>Heavy and well finished</h3>
+          <p>Solid, evenly glazed, and the base is sanded smooth so it doesn't scratch the table. Slightly smaller than I expected, so check the size before you buy.</p>
+          <p class="sfc-fine">Arjun Rao · Oct 2026 · Verified purchase</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: low stock (5 or fewer left), quantity capped at stock</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sf-buy" style="max-width:520px">
+      <div class="sfc-buy-head">
+        <h2 class="display" style="font-size:clamp(30px,3.6vw,52px)">Sand bud vase</h2>
+        <p class="sf-buy__price">₹1,450</p>
+      </div>
+      <p class="sf-buy__stock sf-buy__stock--low">Only 2 left</p>
+      <form class="sfc-buy-form" action="store-cart.html" method="get" data-backend="POST /cart/add">
+        <input type="hidden" name="product_id" value="2">
+        <div class="sf-qty sfc-qty">
+          <button type="button" data-step="-1" aria-label="One fewer" aria-controls="qty-low">−</button>
+          <label class="sr-only" for="qty-low">Quantity</label>
+          <input id="qty-low" name="quantity" type="number" inputmode="numeric" min="1" max="2" value="2">
+          <button type="button" data-step="1" aria-label="One more" aria-controls="qty-low" disabled>+</button>
+        </div>
+        <button class="sf-btn" type="submit">Add to cart</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: adding to cart (button pending, double submit blocked)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sf-buy" style="max-width:520px">
+      <form class="sfc-buy-form" action="store-cart.html" method="get" data-backend="POST /cart/add" aria-busy="true">
+        <div class="sf-qty sfc-qty">
+          <button type="button" aria-label="One fewer" disabled>−</button>
+          <label class="sr-only" for="qty-busy">Quantity</label>
+          <input id="qty-busy" name="quantity" type="number" inputmode="numeric" min="1" max="14" value="1" readonly>
+          <button type="button" aria-label="One more" disabled>+</button>
+        </div>
+        <button class="sf-btn is-pending" type="submit" aria-disabled="true">Adding to cart</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div class="sf-sticky-buy sfc-sticky"><strong>₹2,400</strong><button class="sf-btn" type="submit" form="buy">Add to cart</button></div>

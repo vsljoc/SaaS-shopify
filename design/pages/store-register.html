@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account · Kora Ceramics</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-modern-store" style="--accent:#075b50">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free delivery on orders over ₹1,500 · Dispatched from Pune in 2 days</div>
+<header class="sf-header">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-modern-home.html"><span>Kora Ceramics</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-modern-home.html#shop-search" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 2 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Kora Ceramics</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (2)</a></nav>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap"><div class="sf-auth sfc-auth">
+    <div class="sf-auth__card">
+      <h1 class="display">Create an account</h1>
+      <p>An account lets you check out and follow your orders.</p>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/register">
+        <div class="sf-field">
+          <label class="sf-label" for="name">Full name</label>
+          <input class="sf-input" id="name" name="name" type="text" autocomplete="name" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="email">Email</label>
+          <input class="sf-input" id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="phone">Phone <span class="sfc-optional">(optional)</span></label>
+          <input class="sf-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-hint">
+          <p class="sf-hint" id="phone-hint">Fills in your delivery details at checkout.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password">Password</label>
+          <input class="sf-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+          <p class="sf-hint" id="password-hint">At least 8 characters.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password_confirmation">Confirm password</label>
+          <input class="sf-input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="sf-btn sf-btn--block" type="submit">Create account</button>
+      </form>
+      <p class="sfc-auth-alt">Already have an account? <a class="sf-link" href="store-login.html">Sign in</a></p>
+    </div>
+  </div></div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: validation errors (summary and fields)</p></div></div>
+  <div class="wrap"><div class="sf-auth sfc-auth" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="sf-auth__card">
+      <h2 class="display" style="font-size:clamp(32px,4vw,48px)">Create an account</h2>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/register">
+        <div class="sf-alert sf-alert--bad sfc-errors" role="alert" tabindex="-1" aria-labelledby="reg-error-title">
+          <h3 id="reg-error-title" style="margin:0 0 6px;font:600 16px/1.4 var(--font-text)">Check 2 fields to create your account</h3>
+          <ul>
+            <li><a href="#email-2">An account with this email already exists</a></li>
+            <li><a href="#password_confirmation-2">The passwords don't match</a></li>
+          </ul>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="name-2">Full name</label>
+          <input class="sf-input" id="name-2" name="name" type="text" autocomplete="name" maxlength="255" required value="Arjun Rao">
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="email-2">Email</label>
+          <input class="sf-input" id="email-2" name="email" type="email" autocomplete="email" maxlength="255" required value="arjun.rao@fastmail.in" aria-invalid="true" aria-describedby="email-2-error">
+          <p class="sf-error" id="email-2-error">An account with this email already exists. <a class="sf-link" href="store-login.html" style="color:inherit">Sign in instead</a></p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="phone-2">Phone <span class="sfc-optional">(optional)</span></label>
+          <input class="sf-input" id="phone-2" name="phone" type="tel" autocomplete="tel" maxlength="20" value="+91 99000 31842" aria-describedby="phone-2-hint">
+          <p class="sf-hint" id="phone-2-hint">Fills in your delivery details at checkout.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password-2">Password</label>
+          <input class="sf-input" id="password-2" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-2-hint">
+          <p class="sf-hint" id="password-2-hint">At least 8 characters.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password_confirmation-2">Confirm password</label>
+          <input class="sf-input" id="password_confirmation-2" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required aria-invalid="true" aria-describedby="confirm-2-error">
+          <p class="sf-error" id="confirm-2-error">The passwords don't match. Type the same password twice.</p>
+        </div>
+        <button class="sf-btn sf-btn--block" type="submit">Create account</button>
+      </form>
+    </div>
+  </div></div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Kora Ceramics</p><p class="sf-footer__meta" style="margin-top:10px">Handmade stoneware from Pune. Prices include GST.</p></div>
+    <nav aria-label="Footer"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

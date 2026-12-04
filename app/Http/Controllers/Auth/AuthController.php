@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Auth\Events\Verified;
 use Modules\Tanent\Services\TenantServiceInterface;
+use App\Services\SiteOverviewService;
 
 class AuthController extends Controller
 {
@@ -88,6 +89,11 @@ class AuthController extends Controller
         if (! request()->user()->hasVerifiedEmail()) {
             return redirect()->route('verification.notice');
         }
-        return view('common.dashboard', ['sites' => $this->tenants->listOwned(request()->user())]);
+        $sites = $this->tenants->listOwned(request()->user());
+
+        return view('common.dashboard', [
+            'sites' => $sites,
+            'overview' => app(SiteOverviewService::class)->forSites($sites),
+        ]);
     }
 }

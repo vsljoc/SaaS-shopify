@@ -647,7 +647,12 @@ class TenantProvisioningTest extends TestCase
         $this->post($studioPublish)->assertRedirect();
         $this->get('http://'.$studio->platform_host.'/')
             ->assertOk()->assertSee('Field Studio')->assertDontSee('<script>alert(1)</script>', false)
-            ->assertSee('dynamic-creative-portfolio')->assertSee('Projects coming soon');
+            ->assertSee('dynamic-creative-portfolio')
+            // With no published projects the work section is hidden from visitors...
+            ->assertDontSee('id="work"', false);
+        // ...and the owner's private preview explains why and links to Projects.
+        $this->get('http://127.0.0.1/sites/'.$studio->id.'/preview')
+            ->assertOk()->assertSee('Your work will appear here')->assertSee('Add a project');
         $this->get('http://'.$store->platform_host.'/')->assertDontSee('Field Studio');
 
         $bad = $storeContent;
@@ -692,7 +697,7 @@ class TenantProvisioningTest extends TestCase
         $this->get('http://'.$first->platform_host.'/')->assertSee('Handmade Notebook')->assertSee('₹499.50');
         $this->get('http://127.0.0.1/sites/'.$first->id.'/preview')
             ->assertSee('http://'.$first->platform_host.'/products/handmade-notebook');
-        $this->get('http://'.$first->platform_host.'/products/handmade-notebook')->assertOk()->assertSee('4 available');
+        $this->get('http://'.$first->platform_host.'/products/handmade-notebook')->assertOk()->assertSee('Only 4 left');
         $this->get('http://'.$second->platform_host.'/')->assertDontSee('Handmade Notebook');
         $this->get('http://'.$second->platform_host.'/products/handmade-notebook')->assertNotFound();
 
@@ -829,6 +834,22 @@ class TenantProvisioningTest extends TestCase
     private function presentationDraft(Tenant $site): array
     {
         return app(\App\Repositories\SitePresentationRepository::class)->read($site)['draft'] ?? [];
+    }
+
+    public function test_template_preview_returns_to_the_editor_only_for_a_site_the_user_manages(): void
+    {
+        $site = $this->reserve('ribbon-site', 'dynamic_website');
+        (new ProvisionTenant($site->id))->handle();
+        $url = route('templates.preview', ['key' => 'dynamic-creative-portfolio', 'from' => 'editor', 'site' => $site->id]);
+        $this->actingAs($this->owner)->get($url)
+            ->assertOk()->assertSee('Switch to this template')->assertSee('Back to the editor')
+            ->assertSee(route('sites.design', ['tenantId' => $site->id, 'template' => 'dynamic-creative-portfolio']), false);
+        // A store template cannot be switched onto a website, so the ribbon falls back to onboarding.
+        $this->get(route('templates.preview', ['key' => 'ecommerce-modern-store', 'from' => 'editor', 'site' => $site->id]))
+            ->assertOk()->assertSee('Back to templates')->assertDontSee('Switch to this template');
+        $other = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($other)->get($url)
+            ->assertOk()->assertSee('Back to templates')->assertDontSee($site->id);
     }
 
     private function reserve(string $slug, string $type = 'ecommerce'): Tenant

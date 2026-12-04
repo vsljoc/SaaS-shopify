@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="auth">
+  <div class="auth__form">
+    <header class="auth__top">
+      <a class="wordmark" href="home.html" aria-label="Studio home">Studio<i>.</i></a>
+      <p class="auth__switch"><span>New to Studio?</span> <a href="register.html">Create an account</a></p>
+    </header>
+    <main class="auth__body" id="main">
+      <h1>Log in to Studio</h1>
+      <p>Your sites, orders and team are where you left them.</p>
+      <form method="post" action="dashboard.html">
+        <!-- @csrf · POST /auth/login (auth.login), throttle:central-login -->
+        <div class="alert alert--bad auth-flash" id="login-alert" role="alert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg><span>That email and password do not match an account. Check both and try again.</span></div>
+        <div class="field">
+          <label class="label" for="email">Email address</label>
+          <input class="input" id="email" name="email" type="email" value="aarti@koraceramics.in" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="login-alert">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div class="password-wrap">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-alert">
+            <button class="reveal" type="button" data-reveal="password" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <!-- No password reset route exists yet; add "Forgot your password?" here once it does. -->
+        <div class="form-actions"><button class="btn btn--action btn--lg btn--block" type="submit">Log in</button></div>
+      </form>
+    </main>
+    <footer class="auth__foot"><p>© 2026 Studio · Stores and websites on your own address</p></footer>
+  </div>
+  <aside class="auth__aside" aria-label="A store built on Studio">
+    <p class="auth-say">Everything is where you left it.</p>
+    <div class="ui-site" data-ui role="img" aria-label="A store built on Studio: Kora Ceramics on the Modern Store template, with a hero picture and four products">
+        <div class="ui-site__bar"><span>Free delivery on orders over ₹1,500</span><span>kora-ceramics.studiosites.in</span></div>
+        <div class="ui-site__head"><span class="ui-site__brand">Kora Ceramics</span><nav><span>Shop</span><span>About</span><span>Contact</span></nav><span>Cart (2)</span></div>
+        <div class="ui-site__hero">
+          <div><p class="ui-site__title">Thrown by hand, glazed in small batches.</p><p>Stoneware for the table, made in our Pune studio and shipped across India.</p><span class="ui-site__btn">Shop the collection</span></div>
+          <img src="../../public/images/demo/bowl-sage.svg" alt="" width="800" height="450" style="background:#dde6e1">
+        </div>
+        <div class="ui-site__grid">
+          <figure><img src="../../public/images/demo/mug-ink.svg" alt="" width="400" height="400"><figcaption><span>Ink mug</span><span>₹890</span></figcaption></figure>
+          <figure><img src="../../public/images/demo/vase-sand.svg" alt="" width="400" height="400"><figcaption><span>Sand vase</span><span>₹1,450</span></figcaption></figure>
+          <figure><img src="../../public/images/demo/plate-clay.svg" alt="" width="400" height="400"><figcaption><span>Clay plate</span><span>₹1,100</span></figcaption></figure>
+          <figure><img src="../../public/images/demo/jug-stone.svg" alt="" width="400" height="400"><figcaption><span>Stone jug</span><span>₹1,980</span></figcaption></figure>
+        </div>
+      </div>
+  </aside>
+</div>
+</body>
+</html>

@@ -8,9 +8,13 @@ use App\Http\Middleware\InitializeActiveTenant;
 use App\Repositories\SitePresentationRepository;
 use App\Repositories\SiteProductRepository;
 use App\Repositories\SiteProjectRepository;
+use App\Services\StorefrontReviewService;
 use App\Site\TemplateRegistry;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PublicSiteController extends Controller
 {
@@ -37,17 +41,29 @@ class PublicSiteController extends Controller
         abort_unless(is_array($content), 404);
         $template = $this->templates->forContent($content, $site->site_type);
         abort_unless($template, 404);
-        $search = request()->query('q');
-        $sort = request()->query('sort', 'newest');
-        $products = $site->site_type === 'ecommerce' ? $this->products->publishedForCurrentTenant(50, $search, $sort) : collect();
-        $projects = $site->site_type === 'dynamic_website' ? $this->projects->publishedForCurrentTenant() : collect();
-        return response()->view('sites.public', compact('site', 'content', 'template', 'products', 'projects') + ['preview' => false]);
+        $search = is_string(request()->query('q')) ? trim(mb_substr(request()->query('q'), 0, 100)) : '';
+        $sort = in_array(request()->query('sort'), ['newest', 'price_low', 'price_high', 'name'], true) ? request()->query('sort') : 'newest';
+        $isStore = $site->site_type === 'ecommerce';
+        $products = $isStore ? $this->products->publishedForCurrentTenant(50, $search !== '' ? $search : null, $sort) : collect();
+        $projects = $isStore ? collect() : $this->projects->publishedForCurrentTenant(24);
+        // Totals ignore the search, so "no results" and "nothing published yet" read differently.
+        $productTotal = $isStore ? ($search === '' ? $products->count() : $this->products->publishedCountForCurrentTenant()) : 0;
+        $projectTotal = $isStore ? 0 : $this->projects->publishedCountForCurrentTenant();
+        return response()->view('sites.public', compact('site', 'content', 'template', 'products', 'projects', 'search', 'sort', 'productTotal', 'projectTotal') + ['preview' => false]);
     }
 
     public function product(Request $request, InitializeActiveTenant $initialize, string $slug): Response
     {
         abort_if(in_array($request->getHost(), config('tenancy.central_domains'), true), 404);
-        return $initialize->handle($request, fn (): Response => $this->publishedProduct($slug));
+
+        // Render a missing product while the tenant is still initialised, so the store-styled 404 applies.
+        return $initialize->handle($request, function () use ($request, $slug): Response {
+            try {
+                return $this->publishedProduct($slug);
+            } catch (NotFoundHttpException|ModelNotFoundException $e) {
+                return app(ExceptionHandler::class)->render($request, $e);
+            }
+        });
     }
 
     private function publishedProduct(string $slug): Response
@@ -59,7 +75,9 @@ class PublicSiteController extends Controller
         $template = $this->templates->forContent($content, 'ecommerce');
         abort_unless($template, 404);
         $product = $this->products->publishedBySlugForCurrentTenant($slug);
-        return response()->view('sites.product-detail', compact('site', 'content', 'template', 'product'));
+        $reviews = app(StorefrontReviewService::class)->forProduct($product->id);
+        $moreProducts = $this->products->publishedExceptForCurrentTenant($product->id, 3);
+        return response()->view('sites.product-detail', compact('site', 'content', 'template', 'product', 'reviews', 'moreProducts'));
     }
 
     public function project(Request $request, InitializeActiveTenant $initialize, string $slug): Response
@@ -77,6 +95,8 @@ class PublicSiteController extends Controller
         $template = $this->templates->forContent($content, 'dynamic_website');
         abort_unless($template, 404);
         $project = $this->projects->publishedBySlugForCurrentTenant($slug);
-        return response()->view('sites.project-detail', compact('site', 'content', 'template', 'project'));
+        $nextProject = $this->projects->nextPublishedForCurrentTenant($project);
+        $moreProjects = $this->projects->publishedExceptForCurrentTenant($project->id, 2);
+        return response()->view('sites.project-detail', compact('site', 'content', 'template', 'project', 'nextProject', 'moreProjects'));
     }
 }

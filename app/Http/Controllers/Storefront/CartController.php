@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\SitePresentationRepository;
+use App\Http\Requests\Storefront\AddToCartRequest;
+use App\Http\Requests\Storefront\UpdateCartItemRequest;
 use App\Services\CartService;
-use App\Site\TemplateRegistry;
+use App\Services\StorefrontContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,38 +17,28 @@ class CartController extends Controller
 {
     public function __construct(
         private readonly CartService $cartService,
-        private readonly SitePresentationRepository $presentations,
-        private readonly TemplateRegistry $templates,
+        private readonly StorefrontContext $storefront,
     ) {}
 
     public function index(Request $request): Response
     {
-        $cart = $this->cartService->resolveCart($request);
-        $items = $cart ? $cart->items()->with('product')->get() : collect();
+        $lines = $this->cartService->lines($this->cartService->resolveCart($request));
 
-        return response()->view('storefront.cart.index', $this->brandingData() + [
-            'cart' => $cart,
-            'items' => $items,
+        return response()->view('storefront.cart.index', $this->storefront->branding() + [
+            'lines' => $lines,
+            'hasProblems' => $this->cartService->hasProblems($lines),
         ]);
     }
 
-    public function add(Request $request): RedirectResponse
+    public function add(AddToCartRequest $request): RedirectResponse
     {
-        $request->validate([
-            'product_id' => ['required', 'integer'],
-            'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
-        ]);
+        $this->cartService->addToCart($request, (int) $request->input('product_id'), (int) ($request->input('quantity') ?? 1));
 
-        $cart = $this->cartService->getOrCreateCart($request);
-        $this->cartService->addItem($cart, (int) $request->input('product_id'), (int) ($request->input('quantity', 1)));
-
-        return redirect()->route('storefront.cart')->with('success', 'Item added to cart');
+        return redirect()->route('storefront.cart')->with('success', 'Item added to cart.');
     }
 
-    public function update(Request $request, int $itemId): RedirectResponse
+    public function update(UpdateCartItemRequest $request, int $itemId): RedirectResponse
     {
-        $request->validate(['quantity' => ['required', 'integer', 'min:0', 'max:99']]);
-
         $cart = $this->cartService->resolveCart($request);
         abort_unless($cart, 404);
 
@@ -64,18 +55,5 @@ class CartController extends Controller
         $this->cartService->removeItem($cart, $itemId);
 
         return redirect()->route('storefront.cart');
-    }
-
-    private function brandingData(): array
-    {
-        $site = tenancy()->tenant;
-        $content = $this->presentations->readCurrentTenant()['published'] ?? null;
-        $template = $content ? $this->templates->forContent($content, $site->site_type) : null;
-
-        return [
-            'site' => $site,
-            'content' => $content ?? ['brand_name' => $site->store_name, 'contact_email' => ''],
-            'template' => $template ?? $this->templates->get('ecommerce-modern-store', 'ecommerce'),
-        ];
     }
 }

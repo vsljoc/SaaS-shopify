@@ -1,0 +1,5 @@
+/* Entry point: the core system first, then each page group's partial so partials win ties. */
+@import url("platform-core.css");
+@import url("parts/auth.css");
+@import url("parts/admin.css");
+@import url("parts/ops.css");

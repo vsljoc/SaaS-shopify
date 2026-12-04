@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SiteProjectRequest;
 use App\Models\Tenant;
+use App\Services\SitePresentationService;
 use App\Services\SiteProjectService;
 use App\Support\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
@@ -17,24 +18,33 @@ class SiteProjectController extends Controller
     public function __construct(
         private readonly SiteProjectService $projects,
         private readonly ImageProcessor $images,
+        private readonly SitePresentationService $presentations,
     ) {}
 
     public function index(Request $request, string $tenantId): View
     {
         $site = Tenant::query()->findOrFail($tenantId);
+        $projects = $this->projects->all($request->user(), $site);
         return view('sites.projects', [
             'site' => $site,
-            'projects' => $this->projects->all($request->user(), $site),
-            'editing' => null,
+            'projects' => $projects,
+            // Projects reach visitors only once the homepage itself has been published.
+            'sitePublished' => $this->presentations->editorState($request->user(), $site)['published'] !== null,
         ]);
+    }
+
+    public function create(Request $request, string $tenantId): View
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $this->projects->ensureCanManage($request->user(), $site);
+        return view('sites.project-form', ['site' => $site, 'editing' => null]);
     }
 
     public function edit(Request $request, string $tenantId, int $projectId): View
     {
         $site = Tenant::query()->findOrFail($tenantId);
-        return view('sites.projects', [
+        return view('sites.project-form', [
             'site' => $site,
-            'projects' => $this->projects->all($request->user(), $site),
             'editing' => $this->projects->find($request->user(), $site, $projectId),
         ]);
     }

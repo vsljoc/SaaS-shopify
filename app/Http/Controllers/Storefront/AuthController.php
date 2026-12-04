@@ -8,8 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Storefront\CustomerLoginRequest;
 use App\Http\Requests\Storefront\CustomerRegisterRequest;
 use App\Models\Tenant\Customer;
-use App\Repositories\SitePresentationRepository;
-use App\Site\TemplateRegistry;
+use App\Services\CartService;
+use App\Services\StorefrontContext;
+use App\Services\StorefrontOrderService;
+use App\Support\SafeRedirect;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,17 +22,19 @@ use Symfony\Component\HttpFoundation\Response;
 class AuthController extends Controller
 {
     public function __construct(
-        private readonly SitePresentationRepository $presentations,
-        private readonly TemplateRegistry $templates,
+        private readonly StorefrontContext $storefront,
+        private readonly CartService $carts,
+        private readonly StorefrontOrderService $orders,
     ) {}
 
-    public function showLogin(): Response
+    public function showLogin(Request $request): Response|RedirectResponse
     {
+        $redirect = SafeRedirect::path($request->query('redirect'));
         if (Auth::guard('storefront')->check()) {
-            return redirect()->route('storefront.account');
+            return redirect()->to($redirect ?? route('storefront.account'));
         }
 
-        return response()->view('storefront.auth.login', $this->brandingData());
+        return response()->view('storefront.auth.login', $this->storefront->branding() + ['redirect' => $redirect]);
     }
 
     public function login(CustomerLoginRequest $request): RedirectResponse
@@ -44,17 +48,21 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $this->carts->mergeGuestCart($request, Auth::guard('storefront')->user());
 
-        return redirect()->intended(route('storefront.account'));
+        $redirect = SafeRedirect::path($request->input('redirect'));
+
+        return $redirect ? redirect()->to($redirect) : redirect()->intended(route('storefront.account'));
     }
 
-    public function showRegister(): Response
+    public function showRegister(Request $request): Response|RedirectResponse
     {
+        $redirect = SafeRedirect::path($request->query('redirect'));
         if (Auth::guard('storefront')->check()) {
-            return redirect()->route('storefront.account');
+            return redirect()->to($redirect ?? route('storefront.account'));
         }
 
-        return response()->view('storefront.auth.register', $this->brandingData());
+        return response()->view('storefront.auth.register', $this->storefront->branding() + ['redirect' => $redirect]);
     }
 
     public function register(CustomerRegisterRequest $request): RedirectResponse
@@ -77,8 +85,9 @@ class AuthController extends Controller
 
         Auth::guard('storefront')->login($customer);
         $request->session()->regenerate();
+        $this->carts->mergeGuestCart($request, $customer);
 
-        return redirect()->route('storefront.account');
+        return redirect()->to(SafeRedirect::path($validated['redirect'] ?? null) ?? route('storefront.account'));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -90,28 +99,17 @@ class AuthController extends Controller
         return redirect('/');
     }
 
-    public function account(): Response
+    public function account(): Response|RedirectResponse
     {
         $customer = Auth::guard('storefront')->user();
         if (! $customer) {
             return redirect()->route('storefront.login');
         }
 
-        return response()->view('storefront.auth.account', $this->brandingData() + [
+        return response()->view('storefront.auth.account', $this->storefront->branding() + [
             'customer' => $customer,
+            'address' => $customer->defaultAddress(),
+            'recentOrders' => $this->orders->recent($customer),
         ]);
-    }
-
-    private function brandingData(): array
-    {
-        $site = tenancy()->tenant;
-        $content = $this->presentations->readCurrentTenant()['published'] ?? null;
-        $template = $content ? $this->templates->forContent($content, $site->site_type) : null;
-
-        return [
-            'site' => $site,
-            'content' => $content ?? ['brand_name' => $site->store_name, 'contact_email' => ''],
-            'template' => $template ?? $this->templates->get('ecommerce-modern-store', 'ecommerce'),
-        ];
     }
 }

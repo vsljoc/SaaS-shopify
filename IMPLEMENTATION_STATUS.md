@@ -292,3 +292,47 @@ per-template component variety, header/footer layout variants beyond
 classic/centered, blog/general pages, contact/enquiry forms, SEO controls and
 publish revision history. Payment activation and production SMTP remain deferred
 as before. Nothing here claims Phases 3–12 complete.
+
+## Design system and full UI rebuild — 2026-12-04
+
+Every screen was designed and then rebuilt on one design system. Designs are static HTML in
+`design/pages/` (73 pages and states, rendered at 1440 px and 390 px in `design/screenshots/`,
+gallery `design/index.html`, see `design/README.md`). The designs and the Blade views share the
+same CSS, so they cannot drift.
+
+- **Stylesheets:** `resources/css/platform.css` (public site, sign-in, onboarding, site admin,
+  platform console; core in `platform-core.css`, page groups in `parts/`) and
+  `resources/css/storefront.css` (the four templates; core in `storefront-core.css`), with
+  `resources/js/platform.js` and `storefront.js`. Built with Vite; the Tailwind CDN layout
+  `layouts/app.blade.php` is gone. Fonts per template come from `TemplateRegistry` (`fonts`).
+- **Layouts:** `layouts.public`, `layouts.auth`, `layouts.wizard`, `layouts.state`,
+  `layouts.admin` (framed-sheet shell: site switcher, Live/Not published, order badge via
+  `AdminShellComposer` + `SiteOverviewService`; `console` variant for super admins) and
+  `layouts.storefront` (announcement, header, drawer, preview ribbon, footer).
+- **Responsive:** phone first, breakpoints 750/990/1200/1400 (`docs/RESPONSIVE.md`). Every page
+  was checked at 1440 and 390 px with no horizontal overflow.
+- **Backend changes made for the new screens** (each with tests): stock checks on add-to-cart,
+  quantity change and order placement (row locks, atomic decrement); guest checkout redirects to
+  sign-in and merges the cart; safe relative redirects (`SafeRedirect`); review rules (delivered
+  orders, products in the order, once each); order status transitions (`Order::nextStatuses`),
+  cancel restocks, "Mark as paid" for cash on delivery; payment settings keep saved secrets and
+  never echo them; plan list shows prices and features (`FeatureCatalog` labels/units);
+  `draft_saved_at` and unpublished-changes state; remove logo/hero picture; separate product and
+  project create pages; price input accepts ₹ and grouping commas; pending invitations with
+  withdraw; owner-only team page; invitation review details; friendly validation messages across
+  forms; branded error pages (403/404/419/429/500/503) and a store-styled 404; per-template demo
+  content for template previews (`TemplateDemo`); `Money::format` for INR/USD display.
+- **Local setup on this machine:** PostgreSQL 18 cluster on port 5433 (data in
+  `C:\xampp\pgsql-data\saas-shopify`, start with
+  `"C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" -D C:\xampp\pgsql-data\saas-shopify -o "-p 5433" -l C:\xampp\pgsql-data\saas-shopify.log start`),
+  databases `saas_shopify` and `saas_shopify_test`, app on http://localhost:8010 with a queue
+  worker. `DevAccountsSeeder` (owner + super admin from `DEV_*` in `.env`) and
+  `DevDemoSitesSeeder` (kora, maison-lune, northline, ishaan; one per template).
+- **Checks:** full PostgreSQL suite 94 tests / 1,010 assertions passing; browser walkthrough of
+  sign-up → verify → create website → provisioning → editor → publish → project → live site;
+  shopper product → cart → sign-up from cart → checkout (validation, cash on delivery) →
+  confirmation → owner confirms, delivers, records cash → shopper reviews; platform console plans.
+
+Still open: display time zone (times show in UTC), password reset, staff role permissions,
+real payment gateways in checkout, shipping and tax, product/project delete, unpublish, custom
+domains, and the rest of the roadmap phases.

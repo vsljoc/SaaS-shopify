@@ -38,6 +38,12 @@ class SiteProductService
         return $this->products->update($site, $productId, $data);
     }
 
+    /** For pages that show no product data yet (the empty create form). */
+    public function ensureCanManage(User $actor, Tenant $site): void
+    {
+        $this->authorize($actor, $site);
+    }
+
     private function authorize(User $actor, Tenant $site): void
     {
         abort_unless($site->site_type === 'ecommerce' && $actor->can('manage', $site), 404);

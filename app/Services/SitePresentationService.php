@@ -23,6 +23,28 @@ class SitePresentationService
         return $this->presentations->read($site);
     }
 
+    /**
+     * The editor's view of the presentation: the draft, the live snapshot, when each was written and
+     * whether the saved draft differs from what visitors see. Reading never touches the live snapshot.
+     *
+     * @return array{draft: ?array, published: ?array, draft_saved_at: ?string, published_at: ?string, unpublished_changes: bool}
+     */
+    public function editorState(User $actor, Tenant $site): array
+    {
+        $state = $this->read($actor, $site);
+        $draft = is_array($state['draft'] ?? null) && $state['draft'] !== [] ? $state['draft'] : null;
+        $published = is_array($state['published'] ?? null) && $state['published'] !== [] ? $state['published'] : null;
+
+        return [
+            'draft' => $draft,
+            'published' => $published,
+            'draft_saved_at' => is_string($state['draft_saved_at'] ?? null) ? $state['draft_saved_at'] : null,
+            'published_at' => is_string($state['published_at'] ?? null) ? $state['published_at'] : null,
+            // Loose comparison: same keys and values in any order (both snapshots share one JSON shape).
+            'unpublished_changes' => $draft !== null && $published !== null && $draft != $published,
+        ];
+    }
+
     public function save(User $actor, Tenant $site, array $input): void
     {
         $this->authorize($actor, $site);
@@ -63,8 +85,11 @@ class SitePresentationService
             'block_order' => $order,
             'announcement_text' => $input['announcement_text'] ?? '',
             'footer_text' => $input['footer_text'] ?? '',
-            'logo_path' => $input['logo_path'] ?? ($previous['logo_path'] ?? null),
-            'hero_image_path' => $input['hero_image_path'] ?? ($previous['hero_image_path'] ?? null),
+            // A new upload wins; otherwise "remove" clears the reference (the old file may stay on disk).
+            'logo_path' => $input['logo_path']
+                ?? (! empty($input['remove_logo']) ? null : ($previous['logo_path'] ?? null)),
+            'hero_image_path' => $input['hero_image_path']
+                ?? (! empty($input['remove_hero_image']) ? null : ($previous['hero_image_path'] ?? null)),
         ]);
     }
 

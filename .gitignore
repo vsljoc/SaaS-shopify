@@ -23,3 +23,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .claude/settings.local.json
+
+# Design tooling scratch output
+/.taste-skill

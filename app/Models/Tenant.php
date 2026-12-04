@@ -20,6 +20,20 @@ class Tenant extends BaseTenant implements TenantWithDatabase
         return ['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'schema_name', 'status', 'incident_id'];
     }
 
+    /**
+     * Public address of the site, keeping the current scheme and any non-default port so local
+     * development links (e.g. http://kora.localhost:8010) open the right server.
+     */
+    public function publicUrl(string $path = '/'): string
+    {
+        $request = request();
+        $scheme = $request?->getScheme() ?? 'https';
+        $port = $request?->getPort();
+        $portPart = $port && ! in_array((int) $port, [80, 443], true) ? ':'.$port : '';
+
+        return $scheme.'://'.$this->platform_host.$portPart.'/'.ltrim($path, '/');
+    }
+
     public static function schemaFor(string $id): string
     {
         if (! Str::isUuid($id)) {

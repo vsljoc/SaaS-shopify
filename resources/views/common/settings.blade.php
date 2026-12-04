@@ -1,7 +1,89 @@
-@extends('layouts.app')
-@section('title', 'Profile and settings')
+@extends('layouts.admin', ['nav' => 'settings'])
+
+@section('title', 'Account settings')
+@section('main_class', 'app-main--narrow')
+
+@php
+    // Design: design/pages/account-settings.html. Profile errors use the default bag,
+    // password errors their own 'password' bag (UpdatePasswordRequest), so each panel shows its own.
+    $pw = $errors->password;
+    $pwField = function (string $name, string $label, string $autocomplete, ?string $hint = null, bool $rules = false) use ($pw) {
+        return compact('name', 'label', 'autocomplete', 'hint', 'rules') + ['error' => $pw->first($name)];
+    };
+    $passwordFields = [
+        $pwField('current_password', 'Current password', 'current-password'),
+        $pwField('password', 'New password', 'new-password', 'At least 8 characters, with upper and lower case letters, a number and a symbol.', true),
+        $pwField('password_confirmation', 'Confirm new password', 'new-password'),
+    ];
+@endphp
+
 @section('content')
-<main class="studio-shell"><nav class="studio-nav"><a class="studio-logo" href="/">Studio<span style="color:#b57935">.</span></a><div class="studio-links"><a href="{{ route('dashboard') }}">My sites</a><form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="studio-button secondary">Log out</button></form></div></nav><div style="max-width:740px;margin:55px auto"><h1 style="font-size:44px;letter-spacing:-.035em">Profile & settings</h1><p class="studio-muted">Your account information and security.</p>@if(session('status'))<p role="status" class="studio-card" style="padding:15px;color:#145b42">{{ session('status') }}</p>@endif
-<form class="studio-card" style="padding:30px;margin-top:28px" method="POST" action="{{ route('settings.profile') }}">@csrf @method('PUT')<h2 style="margin-top:0">Profile</h2><label class="studio-label" for="name">Name</label><input class="studio-input" id="name" name="name" value="{{ old('name', $user->name) }}" required>@error('name')<p class="studio-error">{{ $message }}</p>@enderror<label class="studio-label" style="margin-top:20px">Email address</label><p class="studio-muted">{{ $user->email }} · {{ $user->hasVerifiedEmail() ? 'Verified' : 'Awaiting verification' }}</p><button class="studio-button" type="submit">Save profile</button></form>
-<form class="studio-card" style="padding:30px;margin-top:22px" method="POST" action="{{ route('settings.password') }}">@csrf @method('PUT')<h2 style="margin-top:0">Password</h2>@foreach([['current_password','Current password'],['password','New password'],['password_confirmation','Confirm new password']] as [$field,$label])<div style="margin-top:18px"><label class="studio-label" for="{{ $field }}">{{ $label }}</label><input class="studio-input" id="{{ $field }}" type="password" name="{{ $field }}" autocomplete="{{ $field === 'current_password' ? 'current-password' : 'new-password' }}" required>@error($field)<p class="studio-error">{{ $message }}</p>@enderror</div>@endforeach<p class="studio-muted" style="font-size:13px">Use at least 8 characters with upper and lower case letters, a number, and a symbol.</p><button class="studio-button" type="submit">Change password</button></form></div></main>
+    <div class="page-head">
+        <div>
+            <h1>Account settings</h1>
+            <p>Your name, sign-in email and password. These apply to every site you work on.</p>
+        </div>
+    </div>
+
+    <div class="settings">
+        <section class="settings__row" aria-labelledby="s-profile">
+            <div class="settings__label">
+                <h2 id="s-profile">Profile</h2>
+                <p>Your name shows on the Team page of every site you belong to.</p>
+            </div>
+            <form class="settings__panel" method="POST" action="{{ route('settings.profile') }}" novalidate>
+                @csrf
+                @method('PUT')
+                <div class="field">
+                    <label class="label" for="name">Name</label>
+                    @error('name')<p class="error" id="name-error">{{ $message }}</p>@enderror
+                    <input class="input" type="text" id="name" name="name" maxlength="255" required autocomplete="name" value="{{ old('name', $user->name) }}" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
+                </div>
+                <div class="field">
+                    <p class="label" id="email-label">Email address</p>
+                    <p class="readonly-line" aria-labelledby="email-label">
+                        <span>{{ $user->email }}</span>
+                        @if ($user->hasVerifiedEmail())<span class="badge badge--ok">Confirmed</span>@else<span class="badge badge--warn">Not confirmed yet</span>@endif
+                    </p>
+                    <p class="hint">You sign in with this address. It can't be changed here.</p>
+                </div>
+                <div class="form-actions form-actions--end"><button class="btn" type="submit">Save name</button></div>
+            </form>
+        </section>
+
+        <section class="settings__row" aria-labelledby="s-password">
+            <div class="settings__label">
+                <h2 id="s-password">Password</h2>
+                <p>You stay signed in on this device after changing it.</p>
+            </div>
+            <div class="stack stack--tight">
+                @if ($pw->any())
+                    <div class="alert alert--bad" role="alert"><x-icon name="alert" /><span><strong>Password not changed.</strong> Fix the {{ $pw->count() === 1 ? 'field' : $pw->count().' fields' }} below.</span></div>
+                @endif
+                <form class="settings__panel" method="POST" action="{{ route('settings.password') }}" novalidate>
+                    @csrf
+                    @method('PUT')
+                    @foreach ($passwordFields as $f)
+                        @php($describedBy = trim(($f['hint'] ? $f['name'].'-hint ' : '').($f['error'] ? $f['name'].'-error ' : '').($f['rules'] ? $f['name'].'-rules' : '')))
+                        <div class="field">
+                            <label class="label" for="{{ $f['name'] }}">{{ $f['label'] }}</label>
+                            @if ($f['error'])<p class="error" id="{{ $f['name'] }}-error">{{ $f['error'] }}</p>@endif
+                            <div class="password-wrap">
+                                <input class="input" type="password" id="{{ $f['name'] }}" name="{{ $f['name'] }}" autocomplete="{{ $f['autocomplete'] }}" required @if($describedBy) aria-describedby="{{ $describedBy }}" @endif @if($f['error']) aria-invalid="true" @endif>
+                                <button class="reveal" type="button" data-reveal="{{ $f['name'] }}" aria-pressed="false" aria-label="Show {{ strtolower($f['label']) }}">Show</button>
+                            </div>
+                            @if ($f['hint'])<p class="hint" id="{{ $f['name'] }}-hint">{{ $f['hint'] }}</p>@endif
+                            @if ($f['rules'])
+                                <ul class="pw-rules" id="{{ $f['name'] }}-rules" data-pw-rules="password" data-pw-confirm="password_confirmation" aria-label="Password checks">
+                                    <li data-rule="min:8">8 characters or more</li>
+                                    <li data-rule="match">Both new passwords match</li>
+                                </ul>
+                            @endif
+                        </div>
+                    @endforeach
+                    <div class="form-actions form-actions--end"><button class="btn btn--secondary" type="submit">Change password</button></div>
+                </form>
+            </div>
+        </section>
+    </div>
 @endsection

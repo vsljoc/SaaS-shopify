@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Kora Ceramics</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-modern-store" style="--accent:#075b50">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free delivery on orders over ₹1,500 · Dispatched from Pune in 2 days</div>
+<header class="sf-header">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-modern-home.html"><span>Kora Ceramics</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-modern-home.html#shop-search" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 2 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Kora Ceramics</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (2)</a></nav>
+  </div>
+</div>
+
+<main id="main" class="sf-page">
+  <div class="wrap">
+    <div class="sfc-title-row">
+      <h1 class="sf-page__title display">Checkout</h1>
+      <ol class="sf-steps sfc-steps" aria-label="Checkout progress">
+        <li><a href="store-cart.html">Cart</a></li>
+        <li aria-current="step">Delivery and payment</li>
+        <li>Confirmation</li>
+      </ol>
+    </div>
+    <div class="sf-two">
+      <div class="sfc-stack">
+        <div class="sf-alert sf-alert--bad sfc-errors" id="error-summary" role="alert" tabindex="-1" aria-labelledby="error-title">
+          <h2 id="error-title">Check 3 fields to place your order</h2>
+          <ul>
+            <li><a href="#shipping_phone">Enter a phone number</a></li>
+            <li><a href="#shipping_address">Enter the delivery address</a></li>
+            <li><a href="#shipping_postal_code">Enter a PIN code</a></li>
+          </ul>
+        </div>
+
+        <section class="sf-panel" aria-labelledby="who-title">
+          <h2 id="who-title">Contact</h2>
+          <div class="sfc-who">
+            <p>Priya Nair · priya@nairhome.in</p>
+            <form action="store-modern-home.html" method="get" data-backend="POST /account/logout"><button type="submit">Not you? Sign out</button></form>
+          </div>
+        </section>
+
+        <form class="sfc-stack sfc-form" id="checkout" action="store-confirmation.html" method="get" data-backend="POST /checkout">
+          <fieldset class="sf-panel sfc-fieldset">
+            <legend>Delivery address</legend>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_name">Full name</label>
+              <input class="sf-input" id="shipping_name" name="shipping_name" type="text" autocomplete="name" maxlength="255" required value="Priya Nair">
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_phone">Phone</label>
+              <input class="sf-input" id="shipping_phone" name="shipping_phone" type="tel" autocomplete="tel" maxlength="20" required value="" aria-invalid="true" aria-describedby="phone-error phone-hint">
+              <p class="sf-error" id="phone-error">Enter a phone number.</p>
+              <p class="sf-hint" id="phone-hint">Used only for questions about this delivery.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_address">Address</label>
+              <textarea class="sf-textarea" id="shipping_address" name="shipping_address" rows="3" autocomplete="street-address" maxlength="500" required aria-invalid="true" aria-describedby="address-error address-hint" style="min-height:96px"></textarea>
+              <p class="sf-error" id="address-error">Enter the delivery address.</p>
+              <p class="sf-hint" id="address-hint">House or flat number, building, street and area.</p>
+            </div>
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="shipping_city">City</label>
+                <input class="sf-input" id="shipping_city" name="shipping_city" type="text" autocomplete="address-level2" maxlength="100" required value="Pune">
+              </div>
+              <div>
+                <label class="sf-label" for="shipping_state">State</label>
+                <input class="sf-input" id="shipping_state" name="shipping_state" type="text" autocomplete="address-level1" maxlength="100" required value="Maharashtra">
+              </div>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_postal_code">PIN code</label>
+              <input class="sf-input sfc-postal" id="shipping_postal_code" name="shipping_postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="20" required value="" aria-invalid="true" aria-describedby="postal-error">
+              <p class="sf-error" id="postal-error">Enter a PIN code.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sf-check"><input type="checkbox" name="save_address" value="1" checked> <span>Save this address to my account for next time</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sf-panel sfc-fieldset">
+            <legend>Payment</legend>
+            <div class="sf-pay">
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="mock_gateway"><span class="sfc-pay-text"><strong>Pay online <span class="sf-status sf-status--warn">Test mode</span></strong><span class="sfc-fine">Online payment on this store is simulated. You won't be asked for card details, nothing is charged, and the order is marked as paid.</span></span></label>
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="cod" checked><span class="sfc-pay-text"><strong>Cash on delivery</strong><span class="sfc-fine">Pay ₹2,340 in cash when the parcel arrives.</span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="sf-panel">
+            <label class="sf-label" for="notes">Order notes <span class="sfc-optional">(optional)</span></label>
+            <textarea class="sf-textarea" id="notes" name="notes" rows="3" aria-describedby="notes-hint" style="min-height:96px">It's a gift, please leave the price off the parcel.</textarea>
+            <p class="sf-hint" id="notes-hint">Anything the studio should know, such as a gift message.</p>
+          </div>
+
+          <div class="sfc-stack" style="gap:10px">
+            <button class="sf-btn sf-btn--block sfc-place" type="submit">Place order · ₹2,340</button>
+            <p class="sfc-fine" style="text-align:center">You can follow the order from your account once it's placed.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="sf-panel sf-summary" aria-labelledby="sum-title">
+        <div class="sfc-panel-head"><h2 id="sum-title">Order summary</h2><a class="sf-link" href="store-cart.html">Edit cart</a></div>
+        <ul class="sf-lines sfc-mini" role="list">
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/vase-sand.svg" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Sand bud vase</h3><span class="num">₹1,450</span></div><p class="sf-line__meta">Qty 1</p></div>
+          </li>
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/mug-ink.svg" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Ink mug</h3><span class="num">₹890</span></div><p class="sf-line__meta">Qty 1</p></div>
+          </li>
+        </ul>
+        <dl class="sf-totals">
+          <div><dt>Subtotal, 2 items</dt><dd>₹2,340</dd></div>
+          <div class="total"><dt>Total</dt><dd>₹2,340</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Kora Ceramics</p><p class="sf-footer__meta" style="margin-top:10px">Handmade stoneware from Pune. Prices include GST.</p></div>
+    <nav aria-label="Footer"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>
