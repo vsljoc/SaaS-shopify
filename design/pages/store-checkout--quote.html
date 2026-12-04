@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Varnam Handlooms</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+<script defer src="../../resources/js/storefront-checkout.js"></script>
+</head>
+<body data-template="ecommerce-editorial-boutique" style="--accent:#623044">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free shipping on orders over ₹7,500 · Handwoven in Chanderi, Varanasi and Maheshwar</div>
+<header class="sf-header sf-header--centered">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-editorial-home.html"><span>Varnam Handlooms</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-editorial-home--search.html" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 3 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">3</span></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Varnam Handlooms</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (3)</a></nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="sf-page">
+  <div class="wrap">
+    <div class="sfc-title-row">
+      <h1 class="sf-page__title display">Checkout</h1>
+      <ol class="sf-steps sfc-steps" aria-label="Checkout progress">
+        <li><a href="store-cart.html">Cart</a></li>
+        <li aria-current="step">Delivery and payment</li>
+        <li>Confirmation</li>
+      </ol>
+    </div>
+    <div class="sf-two">
+      <div class="sfc-stack">
+        <section class="sf-panel" aria-labelledby="who-title">
+          <h2 id="who-title">Contact</h2>
+          <div class="sfc-who">
+            <p>Priya Nair · priya.nair@mailbox.in</p>
+            <form action="store-editorial-home.html" method="get"><button type="submit">Not you? Sign out</button></form>
+          </div>
+        </section>
+
+        <!-- Blade: POST storefront.checkout.place; data-quote-url = $quoteUrl (GET ?state=&pincode=&method=) -->
+        <form class="sfc-stack sfc-form" id="checkout" action="store-confirmation.html" method="get" novalidate>
+          <fieldset class="sf-panel sfc-fieldset">
+            <legend>Delivery address</legend>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_name">Full name</label>
+              <input class="sf-input" id="shipping_name" name="shipping_name" type="text" autocomplete="name" maxlength="255" required value="Priya Nair">
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_phone">Phone</label>
+              <input class="sf-input" id="shipping_phone" name="shipping_phone" type="tel" autocomplete="tel" maxlength="20" required value="+91 98450 31872" aria-describedby="phone-hint">
+              <p class="sf-hint" id="phone-hint">Used only for questions about this delivery.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_address">Address</label>
+              <textarea class="sf-textarea" id="shipping_address" name="shipping_address" rows="3" autocomplete="street-address" maxlength="255" required aria-describedby="address-hint" style="min-height:96px">14, 2nd Cross, Indiranagar</textarea>
+              <p class="sf-hint" id="address-hint">House or flat number, building, street and area.</p>
+            </div>
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="shipping_city">City</label>
+                <input class="sf-input" id="shipping_city" name="shipping_city" type="text" autocomplete="address-level2" maxlength="100" required value="Bengaluru">
+              </div>
+              <div>
+                <label class="sf-label" for="shipping_state">State</label>
+                <select class="sf-select sfc-select" id="shipping_state" name="shipping_state" autocomplete="address-level1" required><option value="">Choose a state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option selected>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select>
+              </div>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="shipping_postal_code">PIN code</label>
+              <input class="sf-input sfc-postal" id="shipping_postal_code" name="shipping_postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="20" required value="560038">
+            </div>
+            <div class="sf-alert sf-alert--bad sfc-quote-problem" id="quote-problem" data-quote-problem hidden><p data-quote-problem-text></p></div>
+            <div class="sf-field">
+              <label class="sf-check"><input type="checkbox" name="save_address" value="1" checked> <span>Save this address to my account for next time</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sf-panel sfc-fieldset" id="payment-options">
+            <legend>Payment</legend>
+            <div class="sf-pay">
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="cod" checked><span class="sfc-pay-text"><strong class="sfc-pay-name">Cash on delivery</strong><span class="sfc-fine" data-method-note>Pay in cash when the parcel arrives · ₹49 cash-handling fee.</span></span></label>
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="razorpay"><span class="sfc-pay-text"><strong class="sfc-pay-name">Razorpay</strong><span class="sfc-fine" data-method-note>UPI, cards, net banking and wallets.</span></span></label>
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="stripe"><span class="sfc-pay-text"><strong class="sfc-pay-name">Card payment</strong><span class="sfc-fine" data-method-note>Visa, Mastercard and American Express, through Stripe.</span></span></label>
+              <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="phonepe"><span class="sfc-pay-text"><strong class="sfc-pay-name">PhonePe</strong><span class="sfc-fine" data-method-note>UPI, cards and net banking with PhonePe.</span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="sf-panel">
+            <label class="sf-label" for="notes">Order notes <span class="sfc-optional">(optional)</span></label>
+            <textarea class="sf-textarea" id="notes" name="notes" rows="3" maxlength="1000" aria-describedby="notes-hint" style="min-height:96px"></textarea>
+            <p class="sf-hint" id="notes-hint">Anything the shop should know, such as a gift message. Up to 1,000 characters.</p>
+          </div>
+
+          <div class="sfc-stack" style="gap:10px">
+            <button class="sf-btn sf-btn--block sfc-place" type="submit" data-place data-label-cod="Place order" data-label-online="Continue to payment" data-label-blocked="We can’t deliver to this PIN code">Place order · ₹5,289</button>
+            <p class="sfc-fine" style="text-align:center">You can follow the order from your account once it’s placed.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="sf-panel sf-summary sfc-quote" aria-labelledby="sum-title" data-quote-summary>
+        <div class="sfc-panel-head"><h2 id="sum-title">Order summary</h2><a class="sf-link" href="store-cart.html">Edit cart</a></div>
+        <ul class="sf-lines sfc-mini" role="list">
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/png/dupatta-ivory.png" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Chanderi dupatta with zari stripes</h3><span class="num">₹2,450</span></div><p class="sf-line__meta sfc-variant">Ivory</p><p class="sf-line__meta">Qty 1</p></div>
+          </li>
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/png/cushion-indigo.png" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Block-printed cushion cover</h3><span class="num">₹2,700</span></div><p class="sf-line__meta sfc-variant">Indigo / 50 × 50 cm</p><p class="sf-line__meta">Qty 2</p></div>
+          </li>
+        </ul>
+        <dl class="sf-totals">
+          <div><dt>Subtotal, 3 items</dt><dd data-quote="subtotal">₹5,150</dd></div>
+          <div><dt data-quote="shipping_label">Shipping</dt><dd data-quote="shipping">₹90</dd></div>
+          <div data-quote-row="cod"><dt>Cash on delivery fee</dt><dd data-quote="cod_fee">₹49</dd></div>
+          <div class="total"><dt>Total</dt><dd data-quote="total">₹5,289</dd></div>
+        </dl>
+        <p class="sfc-eta" data-quote-eta><span>Delivery</span><strong data-quote="eta">3–6 working days</strong></p>
+        <p class="sr-only" aria-live="polite" data-quote-live></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: paying online (no cash on delivery fee; the button continues to payment)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sf-two">
+      <div class="sfc-stack">
+        <button class="sf-btn sf-btn--block" type="button">Continue to payment · ₹5,240</button>
+        <p class="sfc-fine" style="text-align:center">Next, you pay on a secure page. The order is saved first, so nothing is lost if you step away.</p>
+      </div>
+      <div class="sf-panel">
+        <dl class="sf-totals">
+          <div><dt>Subtotal, 3 items</dt><dd>₹5,150</dd></div>
+          <div><dt>Shipping</dt><dd>₹90</dd></div>
+          <div class="total"><dt>Total</dt><dd>₹5,240</dd></div>
+        </dl>
+        <p class="sfc-eta"><span>Delivery</span><strong>3–6 working days</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: free shipping (order over ₹7,500)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sf-panel" style="max-width:420px">
+      <dl class="sf-totals">
+        <div><dt>Subtotal, 2 items</dt><dd>₹10,890</dd></div>
+        <div><dt>Shipping</dt><dd class="sfc-free">Free</dd></div>
+        <div class="total"><dt>Total</dt><dd>₹10,890</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Varnam Handlooms</p><p class="sf-footer__meta" style="margin-top:10px">Handloom sarees and home cloth from weavers in Chanderi, Varanasi and Maheshwar.</p></div>
+    <nav aria-label="Footer"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

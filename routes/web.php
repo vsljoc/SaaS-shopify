@@ -6,6 +6,8 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\WorkspaceInvitationController;
 use App\Http\Controllers\BillingPlanController;
 use App\Http\Controllers\PlatformTemplateController;
+use App\Http\Controllers\PlatformShippingController;
+use App\Http\Controllers\StoreShippingController;
 use App\Http\Controllers\PlatformWebhookController;
 use App\Http\Controllers\SiteEditorController;
 use App\Http\Controllers\SiteMediaController;
@@ -59,6 +61,11 @@ Route::middleware('central')->group(function () {
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
         });
+    // Studio shipping rate card (stores that choose Studio shipping charge these rates).
+    Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {
+        Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');
+        Route::put('/platform/shipping', [PlatformShippingController::class, 'update'])->name('platform.shipping.update');
+    });
     // Site templates: authored in a workspace with the editor, released to the gallery.
     Route::middleware(['auth', 'verified', 'can:manage-templates'])
         ->prefix('platform/templates')->name('platform.templates.')->group(function () {
@@ -175,5 +182,13 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->name('admin.payment-settings');
         Route::put('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'update'])
             ->whereUuid('tenantId')->name('admin.payment-settings.update');
+        Route::put('/sites/{tenantId}/payment-settings/cod', [StorePaymentSettingsController::class, 'updateCod'])
+            ->whereUuid('tenantId')->name('admin.payment-settings.cod');
+        Route::get('/sites/{tenantId}/shipping', [StoreShippingController::class, 'edit'])
+            ->whereUuid('tenantId')->name('admin.shipping-settings');
+        Route::put('/sites/{tenantId}/shipping', [StoreShippingController::class, 'update'])
+            ->whereUuid('tenantId')->name('admin.shipping-settings.update');
+        Route::post('/sites/{tenantId}/orders/{orderId}/ship', [StoreOrderController::class, 'ship'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.ship');
     });
 });

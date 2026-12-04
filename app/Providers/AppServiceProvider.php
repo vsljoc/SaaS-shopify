@@ -45,6 +45,12 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Model::preventLazyLoading();
+        // A shopper's session remembers their password fingerprint from sign-in (StorefrontSessionGuard).
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, static function (\Illuminate\Auth\Events\Login $event): void {
+            if ($event->guard === 'storefront' && method_exists($event->user, 'sessionFingerprint') && request()->hasSession()) {
+                request()->session()->put(\App\Http\Middleware\StorefrontSessionGuard::KEY, $event->user->sessionFingerprint());
+            }
+        });
         RateLimiter::for('central-login', static function (Request $request): array {
             $email = $request->input('email');
             $account = is_string($email) ? strtolower(trim($email)) : '';

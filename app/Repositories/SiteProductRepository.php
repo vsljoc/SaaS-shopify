@@ -188,6 +188,7 @@ class SiteProductRepository
                     'compare_at_minor' => $p->compare_at_minor,
                     'status' => (string) $p->status,
                     'featured' => (bool) $p->featured,
+                    'weight_grams' => $p->weight_grams !== null ? (int) $p->weight_grams : null,
                     'stock_quantity' => (int) $p->stock_quantity,
                     'image_path' => $p->image_path,
                     'tags' => is_array($p->tags) ? $p->tags : [],
@@ -308,6 +309,9 @@ class SiteProductRepository
         }
         if ($sent['featured']) {
             $product->featured = (bool) ($d['featured'] ?? false);
+        }
+        if ($sent['weight'] ?? false) {
+            $product->weight_grams = $d['weight_grams'] ?? null;
         }
         if ($sent['tags']) {
             $product->tags = array_values($d['tags'] ?? []);

@@ -14,6 +14,10 @@ export default defineConfig({
                 'resources/js/storefront.js',
                 // Store catalogue: filters, load more, tabs, gallery, variant pickers, sticky buy bar.
                 'resources/js/storefront-catalogue.js',
+                // Checkout delivery charge and the pay page (Razorpay Checkout.js); only on those pages.
+                'resources/js/storefront-checkout.js',
+                // Site admin: shipping rows, webhook copy buttons, tracking link helper.
+                'resources/js/admin-ops.js',
                 // Visual page editor (Alpine, editor only) and its script inside the preview frame.
                 'resources/js/editor.js',
                 'resources/js/editor-frame.js',

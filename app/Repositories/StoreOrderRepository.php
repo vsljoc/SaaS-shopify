@@ -63,7 +63,7 @@ class StoreOrderRepository
     {
         return $this->within($site, fn (): array => [
             'order' => Order::query()
-                ->with(['items' => fn ($query) => $query->orderBy('id'), 'customer', 'statusHistory'])
+                ->with(['items' => fn ($query) => $query->orderBy('id'), 'customer', 'statusHistory', 'payments'])
                 ->findOrFail($orderId),
             'openOrders' => Order::query()->whereIn('status', Order::openStatuses())->count(),
         ]);
@@ -85,7 +85,9 @@ class StoreOrderRepository
 
     public function setStatus(Order $order, string $status, ?string $note, string $changedBy): void
     {
-        $order->update(['status' => $status]);
+        $order->update(['status' => $status]
+            + ($status === Order::STATUS_SHIPPED && $order->shipped_at === null ? ['shipped_at' => now()] : [])
+            + ($status === Order::STATUS_DELIVERED ? ['delivered_at' => now()] : []));
         $order->addStatusEntry($status, $note, $changedBy);
     }
 

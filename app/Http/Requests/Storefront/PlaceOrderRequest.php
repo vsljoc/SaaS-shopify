@@ -28,12 +28,13 @@ class PlaceOrderRequest extends FormRequest
         return [
             'shipping_name' => ['required', 'string', 'max:255'],
             'shipping_phone' => ['required', 'string', 'max:20'],
-            // customer_addresses.line_1 is varchar(255), and the address can be saved there.
-            'shipping_address' => ['required', 'string', 'max:255'],
+            // Two lines at most 255 characters each (customer_addresses.line_1 and line_2).
+            'shipping_address' => ['required', 'string', 'max:511'],
+            'saved_address' => ['nullable', 'string', 'max:20'],
             'shipping_city' => ['required', 'string', 'max:100'],
             'shipping_state' => ['required', 'string', 'max:100'],
             'shipping_postal_code' => ['required', 'string', 'max:20'],
-            'payment_method' => ['required', 'in:cod,mock_gateway'],
+            'payment_method' => ['required', \Illuminate\Validation\Rule::in(['cod', 'razorpay', 'stripe', 'phonepe', ...(app()->environment(['local', 'testing']) ? ['mock_gateway'] : [])])],
             'save_address' => ['nullable', 'boolean'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ];

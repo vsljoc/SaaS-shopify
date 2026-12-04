@@ -196,7 +196,7 @@ class StoreOperationsTest extends TestCase
         $url = 'http://127.0.0.1/sites/'.$store->id.'/payment-settings';
         $this->actingAs($this->owner);
 
-        $this->get($url)->assertOk()->assertSee('Online payments are simulated')->assertSee('Not set up');
+        $this->get($url)->assertOk()->assertSee('PhonePe')->assertSee('Not set up');
         $this->assertSame(0, $this->read($store, fn () => PaymentGatewaySetting::count()), 'Viewing the page must not create rows.');
 
         $this->from($url)->put($url, [

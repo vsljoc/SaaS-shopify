@@ -134,6 +134,7 @@ final class ProductFormState
             'compare_at' => (string) $get('compare_at', Rupees::forInput($product['compare_at_minor'] ?? null)),
             'status' => (string) $get('status', $product['status'] ?? 'draft'),
             'featured' => (bool) $get('featured', $product['featured'] ?? false),
+            'weight_grams' => (string) $get('weight_grams', isset($product['weight_grams']) ? (string) $product['weight_grams'] : ''),
             'options' => $options,
             'has_options' => $usable !== [],
             'variants' => $variants,

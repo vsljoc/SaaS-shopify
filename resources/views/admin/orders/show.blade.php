@@ -2,6 +2,7 @@
 @use('App\Models\Tenant\Order')
 @use('App\Support\Money')
 @use('App\Support\OrderLabels')
+@use('Illuminate\Support\Carbon')
 @section('title', $order->order_number.' · Orders · '.$tenant->store_name)
 @section('top', $tenant->store_name)
 
@@ -20,6 +21,20 @@
     $canReturn = in_array(Order::STATUS_RETURNED, $next, true);
     $primary = $forward[0] ?? null;
     $isPaid = $order->payment_status === Order::PAYMENT_PAID;
+
+    // Payments and shipping (design/notes/PAYMENTS.md §4, §5).
+    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe'];
+    $payLabel = $order->payment_method ? ($methodNames[$order->payment_method] ?? OrderLabels::method($order->payment_method)) : '—';
+    $awaitsPayment = method_exists($order, 'awaitsPayment') ? $order->awaitsPayment() : false;
+    $couriers = $couriers ?? [];
+    $payments = collect($payments ?? []);
+    // Shipping goes through "Mark as shipped" so the courier and tracking number are recorded.
+    $canShip = app('router')->has('admin.orders.ship') && in_array(Order::STATUS_SHIPPED, $next, true) && ! $awaitsPayment;
+    $statusOptions = $canShip ? array_values(array_diff($forward, [Order::STATUS_SHIPPED])) : $forward;
+    $statusDefault = $statusOptions[0] ?? null;
+    $codFee = (int) ($order->cod_fee_minor ?? 0);
+    $attemptTone = ['paid' => 'badge--ok', 'failed' => 'badge--bad', 'created' => 'badge--info'];
+    $attemptWord = ['paid' => 'Paid', 'failed' => 'Failed', 'cancelled' => 'Cancelled', 'created' => 'Started'];
 
     // When the order entered its current status: the oldest entry of the newest run with that status.
     $since = null;
@@ -53,7 +68,11 @@
                 <span>Placed {{ $order->created_at->format('j M Y, H:i') }} by {{ $name }}</span>
             </div>
         </div>
-        @if ($primary)
+        @if ($primary === Order::STATUS_SHIPPED && $canShip)
+            <div class="page-head__actions">
+                <a class="btn" href="#courier">Mark as shipped</a>
+            </div>
+        @elseif ($primary)
             <div class="page-head__actions">
                 <form method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
                     @csrf @method('PATCH')
@@ -80,7 +99,9 @@
                         <caption class="sr-only">Items in this order with quantity, unit price and line total</caption>
                         <tbody>
                             @foreach ($order->items as $item)
-                                @php($variantDetail = collect([$item->variantLabel(), $item->skuLabel() !== null ? 'SKU '.$item->skuLabel() : null])->filter()->implode(' · '))
+                                @php
+                                    $variantDetail = collect([$item->variantLabel(), $item->skuLabel() !== null ? 'SKU '.$item->skuLabel() : null])->filter()->implode(' · ');
+                                @endphp
                                 <tr>
                                     <td style="width:64px">@if ($item->product_image_path)<img class="thumb" src="{{ global_asset('storage/'.$item->product_image_path) }}" alt="" width="52" height="52" loading="lazy">@else<span class="thumb-ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</span>@endif</td>
                                     <td><span class="name">{{ $item->product_name }}</span>@if ($variantDetail !== '')<span class="variant">{{ $variantDetail }}</span>@endif<span class="qty">{{ $item->quantity }} × {{ $money($item->unit_price_minor) }}</span></td>
@@ -92,11 +113,14 @@
                     <dl class="totals">
                         <div><dt>Subtotal</dt><dd>{{ $money($order->subtotal_minor) }}</dd></div>
                         <div><dt>Shipping</dt><dd>{{ $money($order->shipping_minor) }}</dd></div>
+                        @if ($codFee > 0)<div class="cod-row"><dt>Cash on delivery fee</dt><dd>{{ $money($codFee) }}</dd></div>@endif
                         <div><dt>Tax</dt><dd>{{ $money($order->tax_minor) }}</dd></div>
                         <div class="grand"><dt>Total</dt><dd>{{ $money($order->total_minor) }}</dd></div>
                     </dl>
                 </div>
             </section>
+
+            @include('admin.orders.partials.shipping')
 
             <div class="grid-2 order-people">
                 <section class="panel" aria-labelledby="cust-h">
@@ -140,18 +164,18 @@
                         <p class="status-final">{{ OrderLabels::status($order->status) }} orders stay as they are. {{ $firstName }} can see this status on their order page.</p>
                         @error('status')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
                     @else
-                        @if ($forward !== [])
+                        @if ($statusOptions !== [])
                             <form class="status-form" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
                                 @csrf @method('PATCH')
                                 <div class="field">
                                     <label class="label" for="status">New status</label>
                                     <select class="select" id="status" name="status" aria-describedby="{{ $errors->has('status') ? 'status-err ' : '' }}status-hint" @error('status') aria-invalid="true" @enderror>
-                                        @foreach ($forward as $i => $s)
-                                            <option value="{{ $s }}" @selected(old('status', $primary) === $s)>{{ OrderLabels::status($s) }}{{ $i === 0 ? ' (next step)' : '' }}</option>
+                                        @foreach ($statusOptions as $s)
+                                            <option value="{{ $s }}" @selected(old('status', $statusDefault) === $s)>{{ OrderLabels::status($s) }}{{ $s === $primary ? ' (next step)' : '' }}</option>
                                         @endforeach
                                     </select>
                                     @error('status')<p class="error" id="status-err">{{ $message }}</p>@enderror
-                                    <p class="hint" id="status-hint">Only the steps after {{ OrderLabels::status($order->status) }} are listed.</p>
+                                    <p class="hint" id="status-hint">@if ($canShip)To mark it shipped, use Mark as shipped so {{ $firstName }} gets the tracking details.@else Only the steps after {{ OrderLabels::status($order->status) }} are listed.@endif</p>
                                 </div>
                                 <div class="field">
                                     <label class="label" for="note">Note for {{ $firstName }} <span class="opt">(optional)</span></label>
@@ -187,10 +211,37 @@
                 <div class="panel__body">
                     <dl class="dl">
                         <dt>Status</dt><dd>@include('admin.orders.partials.payment', ['order' => $order, 'withMethod' => false])</dd>
-                        <dt>Method</dt><dd>{{ $order->payment_method ? OrderLabels::method($order->payment_method) : '—' }}</dd>
+                        <dt>Method</dt><dd>{{ $payLabel }}</dd>
                         <dt>Amount</dt><dd class="num">{{ $money($order->total_minor) }}</dd>
+                        @if ($codFee > 0)<dt>Includes</dt><dd><span class="num">{{ $money($codFee) }}</span> cash on delivery fee</dd>@endif
+                        @if ($order->paid_at)<dt>Paid</dt><dd>{{ Carbon::parse($order->paid_at)->format('j M Y, H:i') }}</dd>@endif
                         <dt>Reference</dt><dd class="masked">@if ($reference !== '')<span aria-label="Reference ending in {{ substr($reference, -4) }}">{{ $reference }}</span>@else<span class="muted">—</span>@endif</dd>
                     </dl>
+                    @if ($awaitsPayment)
+                        <p class="test-note">Waiting for {{ $firstName }} to pay with {{ $payLabel }}. Unpaid online orders are cancelled after 60 minutes and their items go back in stock.</p>                    @endif
+                    @if ($payments->isNotEmpty())
+                        <div class="attempts">
+                            <h3>Payment attempts</h3>
+                            <ol>
+                                @foreach ($payments as $attempt)
+                                    @php
+                                        $aStatus = (string) data_get($attempt, 'status', '');
+                                        $aAt = data_get($attempt, 'created_at');
+                                        $aAt = $aAt ? \Illuminate\Support\Carbon::parse($aAt) : null;
+                                        $aRef = (string) data_get($attempt, 'gateway_payment_id', '');
+                                        $aMode = data_get($attempt, 'mode');
+                                        $aError = (string) data_get($attempt, 'error', '');
+                                    @endphp
+                                    <li>
+                                        <div class="attempts__who"><strong>{{ data_get($attempt, 'provider_label') ?: ucfirst((string) data_get($attempt, 'provider', '')) }}</strong><span class="badge {{ $attemptTone[$aStatus] ?? '' }}">{{ $attemptWord[$aStatus] ?? ucfirst($aStatus) }}</span>@if ($aMode === 'test')<span class="badge badge--plain">Test</span>@endif</div>
+                                        <span class="attempts__amt">{{ $money(data_get($attempt, 'amount_minor', 0)) }}</span>
+                                        <span class="attempts__sub">{{ collect([$aAt?->format('j M Y, H:i'), $aRef !== '' ? $aRef : null])->filter()->implode(' · ') ?: '—' }}</span>
+                                        @if ($aError !== '')<span class="attempts__err">{{ $aError }}</span>@endif
+                                    </li>
+                                @endforeach
+                            </ol>
+                        </div>
+                    @endif
                     @if ($order->payment_method === 'mock_gateway')
                         <p class="test-note">Paid through Studio's test gateway. No money moved; see <a href="{{ route('admin.payment-settings', $tenant->id) }}">Payments</a>.</p>
                     @elseif ($order->canBeMarkedPaid())
@@ -224,3 +275,7 @@
         </aside>
     </div>
 @endsection
+
+@push('scripts')
+    @vite('resources/js/admin-ops.js')
+@endpush

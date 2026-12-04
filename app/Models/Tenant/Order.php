@@ -14,12 +14,42 @@ class Order extends Model
     /** Same as the PostgreSQL grammar's format; set here so dates still cast after tenancy ends (admin views render on the central connection). */
     protected $dateFormat = 'Y-m-d H:i:s';
 
+    protected $casts = ['paid_at' => 'datetime', 'shipped_at' => 'datetime', 'delivered_at' => 'datetime', 'cod_fee_minor' => 'integer'];
+
     protected $fillable = [
         'order_number', 'customer_id', 'status', 'payment_status', 'payment_method',
         'payment_reference', 'subtotal_minor', 'shipping_minor', 'tax_minor', 'total_minor',
         'currency', 'shipping_name', 'shipping_phone', 'shipping_address', 'shipping_city',
         'shipping_state', 'shipping_postal_code', 'shipping_country', 'notes',
+        'cod_fee_minor', 'shipping_mode', 'payment_provider', 'paid_at', 'courier', 'tracking_number',
+        'tracking_url', 'shipped_at', 'delivered_at',
     ];
+
+    /** Online payment methods (design/notes/PAYMENTS.md §3). */
+    public const ONLINE_METHODS = ['razorpay', 'stripe', 'phonepe'];
+
+    public const PROVIDER_LABELS = [
+        'razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe',
+        'cod' => 'Cash on delivery', 'mock_gateway' => 'Test payment',
+    ];
+
+    /** Paid with a gateway (or waiting to be). */
+    public function isOnline(): bool
+    {
+        return in_array((string) $this->payment_method, self::ONLINE_METHODS, true);
+    }
+
+    /** An online order the shopper still has to pay for. */
+    public function awaitsPayment(): bool
+    {
+        return $this->isOnline() && $this->payment_status !== self::PAYMENT_PAID
+            && ! in_array($this->status, [self::STATUS_CANCELLED, self::STATUS_RETURNED], true);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(OrderPayment::class)->orderByDesc('created_at')->orderByDesc('id');
+    }
 
     public const STATUS_PENDING = 'pending';
     public const STATUS_CONFIRMED = 'confirmed';

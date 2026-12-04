@@ -134,6 +134,7 @@ class SiteProductRequest extends CatalogueRequest
             'compare_at' => $amount,
             'status' => ['required', 'in:draft,published'],
             'featured' => ['nullable', 'boolean'],
+            'weight_grams' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'sku' => ['nullable', 'string', 'max:64', 'regex:'.self::SKU_PATTERN],
             'stock_quantity' => $this->hasOptions() ? ['nullable'] : ['required', 'integer', 'min:0', 'max:1000000'],
             'stock_was' => ['nullable', 'integer', 'min:0'],
@@ -357,6 +358,7 @@ class SiteProductRequest extends CatalogueRequest
             'compare_at_minor' => isset($d['compare_at']) && $d['compare_at'] !== '' ? Rupees::toMinor((string) $d['compare_at']) : null,
             'status' => $d['status'],
             'featured' => $this->boolean('featured'),
+            'weight_grams' => isset($d['weight_grams']) && $d['weight_grams'] !== '' ? (int) $d['weight_grams'] : null,
             'options' => $options,
             'variants' => $rows,
             'images' => array_map(static fn (array $i): array => ['media_id' => (int) $i['media_id'], 'alt' => (string) ($i['alt'] ?? '')], $d['images'] ?? []),
@@ -379,6 +381,7 @@ class SiteProductRequest extends CatalogueRequest
                 'seo' => $this->has('seo_title') || $this->has('seo_description'),
                 'compare_at' => $this->has('compare_at'),
                 'featured' => $this->has('featured') || $this->has('featured_sent'),
+                'weight' => $this->has('weight_grams'),
             ],
         ];
     }

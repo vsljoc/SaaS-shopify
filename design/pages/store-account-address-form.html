@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add an address · Varnam Handlooms</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-editorial-boutique" style="--accent:#623044">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free shipping on orders over ₹7,500 · Handwoven in Chanderi, Varanasi and Maheshwar</div>
+<header class="sf-header sf-header--centered">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-editorial-home.html"><span>Varnam Handlooms</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-editorial-home--search.html" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Varnam Handlooms</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart</a></nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="sf-page">
+  <div class="wrap">
+    <h1 class="sf-page__title display">Add an address</h1>
+    <div class="sf-account">
+      <nav class="sf-account__nav sfc-account-nav" aria-label="Account">
+        <a href="store-account.html">Overview</a>
+        <a href="store-orders.html">Orders</a>
+        <a href="store-account-addresses.html" aria-current="page">Addresses</a>
+        <a href="store-account-settings.html">Settings</a>
+        <form action="store-editorial-home.html" method="get" data-backend="POST /account/logout"><button type="submit">Sign out</button></form>
+      </nav>
+      <div class="sfc-stack sfc-narrow">
+          <form class="sf-panel sfc-form sfc-acct-form" action="store-account-addresses.html" method="get" data-backend="POST /account/addresses" novalidate>
+            <fieldset class="sfc-choice-set">
+              <legend>Label</legend>
+              <div class="sfc-choices">
+                <label><input type="radio" id="label-home" name="label" value="home" checked required> <span>Home</span></label>
+                <label><input type="radio" id="label-work" name="label" value="work"> <span>Work</span></label>
+                <label><input type="radio" id="label-other" name="label" value="other"> <span>Other</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sf-field sfc-label-other">
+              <label class="sf-label" for="label_other">Name for this address</label>
+              <input class="sf-input" id="label_other" name="label_other" type="text" maxlength="40" autocomplete="off" value="" aria-describedby="label_other-hint">
+              <p class="sf-hint" id="label_other-hint">For example, Mom’s place. Up to 40 characters.</p>
+            </div>
+
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="name">Full name</label>
+                <input class="sf-input" id="name" name="name" type="text" autocomplete="name" maxlength="120" required value="Priya Nair" aria-describedby="name-hint">
+                <p class="sf-hint" id="name-hint">Who receives the parcel.</p>
+              </div>
+              <div>
+                <label class="sf-label" for="phone">Phone</label>
+                <input class="sf-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required value="+91 98450 31872" aria-describedby="phone-hint">
+                <p class="sf-hint" id="phone-hint">For the courier, on the day of delivery.</p>
+              </div>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-label" for="line_1">Address</label>
+              <input class="sf-input" id="line_1" name="line_1" type="text" autocomplete="address-line1" maxlength="255" required value="" aria-describedby="line_1-hint">
+              <p class="sf-hint" id="line_1-hint">House or flat number, building and street.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="line_2">Area or landmark <span class="sfc-optional">(optional)</span></label>
+              <input class="sf-input" id="line_2" name="line_2" type="text" autocomplete="address-line2" maxlength="255" value="">
+            </div>
+
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="city">City</label>
+                <input class="sf-input" id="city" name="city" type="text" autocomplete="address-level2" maxlength="100" required value="">
+              </div>
+              <div>
+                <label class="sf-label" for="state">State</label>
+                <select class="sf-select sfc-select" id="state" name="state" autocomplete="address-level1" required><option value="">Choose a state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select>
+              </div>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-label" for="postal_code">PIN code</label>
+              <input class="sf-input sfc-postal" id="postal_code" name="postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" pattern="[0-9 ]{6,7}" required value="" aria-describedby="postal_code-hint">
+              <p class="sf-hint" id="postal_code-hint">6 digits.</p>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-check" for="is_default"><input type="checkbox" id="is_default" name="is_default" value="1" aria-describedby="is_default-hint"> <span>Make this my default address</span></label>
+              <p class="sf-hint sfc-check-hint" id="is_default-hint">The default is filled in for you at checkout.</p>
+            </div>
+
+            <div class="sfc-form-actions">
+              <button class="sf-btn" type="submit">Save address</button>
+              <a class="sf-link" href="store-account-addresses.html">Cancel</a>
+            </div>
+          </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: Edit address: “Mom’s place”, label Other with its own name</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack sfc-narrow">
+          <form class="sf-panel sfc-form sfc-acct-form" action="store-account-addresses.html" method="get" data-backend="PUT /account/addresses/43" novalidate>
+            <fieldset class="sfc-choice-set">
+              <legend>Label</legend>
+              <div class="sfc-choices">
+                <label><input type="radio" id="e-label-home" name="label" value="home" required> <span>Home</span></label>
+                <label><input type="radio" id="e-label-work" name="label" value="work"> <span>Work</span></label>
+                <label><input type="radio" id="e-label-other" name="label" value="other" checked> <span>Other</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sf-field sfc-label-other">
+              <label class="sf-label" for="e-label_other">Name for this address</label>
+              <input class="sf-input" id="e-label_other" name="label_other" type="text" maxlength="40" autocomplete="off" value="Mom’s place" aria-describedby="e-label_other-hint">
+              <p class="sf-hint" id="e-label_other-hint">For example, Mom’s place. Up to 40 characters.</p>
+            </div>
+
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="e-name">Full name</label>
+                <input class="sf-input" id="e-name" name="name" type="text" autocomplete="name" maxlength="120" required value="Lakshmi Nair" aria-describedby="e-name-hint">
+                <p class="sf-hint" id="e-name-hint">Who receives the parcel.</p>
+              </div>
+              <div>
+                <label class="sf-label" for="e-phone">Phone</label>
+                <input class="sf-input" id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required value="+91 94470 52318" aria-describedby="e-phone-hint">
+                <p class="sf-hint" id="e-phone-hint">For the courier, on the day of delivery.</p>
+              </div>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-label" for="e-line_1">Address</label>
+              <input class="sf-input" id="e-line_1" name="line_1" type="text" autocomplete="address-line1" maxlength="255" required value="TC 15/1123, Sreevihar, Sasthamangalam" aria-describedby="e-line_1-hint">
+              <p class="sf-hint" id="e-line_1-hint">House or flat number, building and street.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="e-line_2">Area or landmark <span class="sfc-optional">(optional)</span></label>
+              <input class="sf-input" id="e-line_2" name="line_2" type="text" autocomplete="address-line2" maxlength="255" value="Near Pipeline Road">
+            </div>
+
+            <div class="sf-fields">
+              <div>
+                <label class="sf-label" for="e-city">City</label>
+                <input class="sf-input" id="e-city" name="city" type="text" autocomplete="address-level2" maxlength="100" required value="Thiruvananthapuram">
+              </div>
+              <div>
+                <label class="sf-label" for="e-state">State</label>
+                <select class="sf-select sfc-select" id="e-state" name="state" autocomplete="address-level1" required><option value="">Choose a state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option selected>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select>
+              </div>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-label" for="e-postal_code">PIN code</label>
+              <input class="sf-input sfc-postal" id="e-postal_code" name="postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="7" pattern="[0-9 ]{6,7}" required value="695010" aria-describedby="e-postal_code-hint">
+              <p class="sf-hint" id="e-postal_code-hint">6 digits.</p>
+            </div>
+
+            <div class="sf-field">
+              <label class="sf-check" for="e-is_default"><input type="checkbox" id="e-is_default" name="is_default" value="1" aria-describedby="e-is_default-hint"> <span>Make this my default address</span></label>
+              <p class="sf-hint sfc-check-hint" id="e-is_default-hint">The default is filled in for you at checkout.</p>
+            </div>
+
+            <div class="sfc-form-actions">
+              <button class="sf-btn" type="submit">Save address</button>
+              <a class="sf-link" href="store-account-addresses.html">Cancel</a>
+            </div>
+          </form>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: the first address (it becomes the default), or editing the default</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack sfc-narrow">
+      <p class="sfc-default-note">Your first address becomes your default. It is filled in for you at checkout.</p>
+      <p class="sfc-default-note">This is your default address. To change that, make another address the default.</p>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Varnam Handlooms</p><p class="sf-footer__meta" style="margin-top:10px">Handloom sarees and home cloth from weavers in Chanderi, Varanasi and Maheshwar.</p></div>
+    <nav aria-label="Footer"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

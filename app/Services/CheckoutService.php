@@ -10,6 +10,9 @@ use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Repositories\StorefrontOrderRepository;
 use App\Repositories\VariantStockRepository;
+use App\Payments\PaymentService;
+use App\Services\Checkout\QuoteCalculator;
+use App\Services\CustomerAccountService;
 use App\Support\CartLine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -28,6 +31,8 @@ class CheckoutService
         private readonly MockPaymentGateway $gateway,
         private readonly StorefrontOrderRepository $orders,
         private readonly VariantStockRepository $stock,
+        private readonly QuoteCalculator $quotes,
+        private readonly PaymentService $payments,
     ) {}
 
     /**
@@ -66,14 +71,31 @@ class CheckoutService
 
             $pictures = $this->carts->picturePaths($items);
             $subtotal = (int) $items->sum(fn (CartItem $item): int => $item->quantity * $item->unit_price_minor);
+
+            // Shipping, cash-on-delivery fee and total from the store's rules (PAYMENTS.md §2).
+            $method = (string) $data['payment_method'];
+            $quote = $this->quotes->quote($items->map(static fn (CartItem $item): CartLine => CartLine::for($item)), $data['shipping_state'] ?? null, $data['shipping_postal_code'] ?? null, $method);
+            if (! $quote->deliverable) {
+                throw ValidationException::withMessages(['shipping_postal_code' => (string) $quote->problem]);
+            }
+            if ($method === 'cod' && ! $quote->codAvailable) {
+                throw ValidationException::withMessages(['payment_method' => (string) $quote->codReason]);
+            }
+            if (in_array($method, Order::ONLINE_METHODS, true) && ! isset($this->payments->activeSettings()[$method])) {
+                throw ValidationException::withMessages(['payment_method' => 'This way of paying is not available right now. Choose another.']);
+            }
             $order = $this->orders->create([
                 'order_number' => Order::generateOrderNumber(),
                 'customer_id' => $customer->id,
                 'status' => Order::STATUS_PENDING,
                 'payment_status' => Order::PAYMENT_UNPAID,
-                'payment_method' => $data['payment_method'],
+                'payment_method' => $method,
+                'payment_provider' => $method,
                 'subtotal_minor' => $subtotal,
-                'total_minor' => $subtotal,
+                'shipping_minor' => $quote->shipping,
+                'cod_fee_minor' => $quote->codFee,
+                'shipping_mode' => $quote->mode,
+                'total_minor' => $quote->total,
                 'shipping_name' => $data['shipping_name'],
                 'shipping_phone' => $data['shipping_phone'],
                 'shipping_address' => $data['shipping_address'],
@@ -119,17 +141,16 @@ class CheckoutService
             $order->addStatusEntry(Order::STATUS_CONFIRMED, 'Payment received (mock gateway)');
         }
 
+        // Saved as a new address only when it differs from every saved one (ACCOUNT.md §3).
         if (! empty($data['save_address'])) {
-            $customer->addresses()->updateOrCreate(
-                ['label' => 'default'],
-                [
-                    'line_1' => $data['shipping_address'],
-                    'city' => $data['shipping_city'],
-                    'state' => $data['shipping_state'],
-                    'postal_code' => $data['shipping_postal_code'],
-                    'is_default' => true,
-                ]
-            );
+            app(CustomerAccountService::class)->rememberCheckoutAddress($customer, [
+                'name' => (string) $data['shipping_name'],
+                'phone' => (string) $data['shipping_phone'],
+                'address' => (string) $data['shipping_address'],
+                'city' => (string) $data['shipping_city'],
+                'state' => (string) $data['shipping_state'],
+                'postal_code' => (string) $data['shipping_postal_code'],
+            ]);
         }
 
         return $order;

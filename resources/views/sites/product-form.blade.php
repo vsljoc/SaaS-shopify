@@ -276,6 +276,12 @@
                             <div><label class="label" for="featured">Featured</label><p class="hint" id="featured-hint">Comes first when shoppers sort by featured.</p></div>
                             <span class="switch"><input type="hidden" name="featured" value="0"><input type="checkbox" id="featured" name="featured" value="1" @checked($state['featured']) aria-describedby="featured-hint"><span></span></span>
                         </div>
+                        <div class="field">
+                            <label class="label" for="weight_grams">Shipping weight <span class="label__opt">(grams, optional)</span></label>
+                            <p class="hint" id="weight-hint">Packed weight, for shipping charged by weight. Products without one count as 500 g.</p>
+                            <input class="input" id="weight_grams" name="weight_grams" type="number" inputmode="numeric" min="1" max="100000" value="{{ $state['weight_grams'] }}" aria-describedby="weight-hint"@error('weight_grams') aria-invalid="true"@enderror>
+                            @error('weight_grams')<p class="error">{{ $message }}</p>@enderror
+                        </div>
                     </div>
                 </section>
 

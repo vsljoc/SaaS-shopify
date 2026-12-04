@@ -395,3 +395,40 @@ Contract: `design/notes/STYLE.md`.
   alignment and underline/strike styles.
 - **Editor:** Content / Style tabs on every section, Site style panel, full rich-text toolbar;
   designs `design/pages/editor--style*.html`, `editor--site-style.html`, `editor--text-toolbar.html`.
+
+## Payments, shipping charges and fulfilment (2026-12-06)
+
+Contract: `design/notes/PAYMENTS.md`.
+
+- **Online payments** with the store's own Razorpay (Orders + Checkout.js, signature check,
+  capture), Stripe (Checkout Sessions) and PhonePe (Standard Checkout v2) accounts, test or live
+  mode; cash on delivery with a fee and a maximum order. Online orders go to a pay page (retry,
+  switch to another method or to cash, cancel); signed webhooks (`/webhooks/payments/{provider}`
+  on the store's address) confirm payments when the shopper closes the tab. Marking paid is
+  idempotent and checks amount and currency. `orders:expire-unpaid` (every 10 minutes) cancels
+  online orders unpaid after an hour and restocks them. Every attempt is kept in `order_payments`.
+- **Shipping charges** (`App\Services\Checkout\QuoteCalculator`): the owner chooses Studio shipping
+  (the platform rate card in Platform console → Shipping) or their own shipping: flat rate or
+  weight bands (+ per 500 g above the last band), free above an amount, extra charge by state,
+  delivery area by pincode (all / only / all except, with prefixes like 3020*), delivery estimate.
+  Products have a shipping weight. Checkout shows a live summary (subtotal, shipping, COD fee,
+  total, estimate) from `/checkout/quote` and refuses undeliverable pincodes.
+- **Fulfilment:** Mark as shipped with courier (Delhivery, Blue Dart, DTDC, Ekart, Xpressbees,
+  Shadowfax, India Post, other), tracking number and tracking link (filled from the courier's
+  pattern); shoppers see courier, tracking and "Track parcel" on their order page.
+- Courier booking APIs and a shipping wallet for Studio shipping are planned for later.
+
+## Shopper account settings (2026-12-06)
+
+Contract: `design/notes/ACCOUNT.md`.
+
+- **Saved addresses** (up to 20, with the recipient's name and phone, Home / Work / own label):
+  add, edit, delete, make default; exactly one default. Checkout offers them as "Deliver to" and
+  "Save this address" adds a new one only when it differs from every saved address.
+- **Settings:** name, phone and store news opt-in; email change (current password, unique);
+  password change (current password, 8+ characters, not the email) that signs the shopper out on
+  other devices (`StorefrontSessionGuard` compares a password fingerprint kept in the session).
+- **Forgot password:** a one-time link by email (`StorefrontPasswordReset`, 60 minutes, at most
+  one email a minute, the same answer for unknown addresses); resetting signs the shopper in.
+- **Delete account:** current password + typing DELETE; name, email, phone, addresses and cart
+  are removed, the orders stay with the store with their delivery details.

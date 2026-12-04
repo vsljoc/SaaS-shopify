@@ -44,6 +44,9 @@ final class OrderLabels
     private const METHOD = [
         'cod' => 'Cash on delivery',
         'mock_gateway' => 'Online, test mode',
+        'razorpay' => 'Razorpay',
+        'stripe' => 'Stripe',
+        'phonepe' => 'PhonePe',
     ];
 
     public static function status(?string $status): string

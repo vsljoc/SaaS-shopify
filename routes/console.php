@@ -50,3 +50,5 @@ Artisan::command('sites:upgrade-media {--dry-run}', function (): void {
     }
     $this->info(($this->option('dry-run') ? 'Ready for upgrade: ' : 'Upgraded: ').$upgraded.' active sites.');
 })->purpose('Add image fields to existing active tenant schemas');
+
+Schedule::command('orders:expire-unpaid')->everyTenMinutes()->withoutOverlapping();

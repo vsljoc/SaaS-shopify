@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your addresses · Varnam Handlooms</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-editorial-boutique" style="--accent:#623044">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free shipping on orders over ₹7,500 · Handwoven in Chanderi, Varanasi and Maheshwar</div>
+<header class="sf-header sf-header--centered">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-editorial-home.html"><span>Varnam Handlooms</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-editorial-home--search.html" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Varnam Handlooms</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart</a></nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="sf-page">
+  <div class="wrap">
+    <h1 class="sf-page__title display">Your addresses</h1>
+    <div class="sf-account">
+      <nav class="sf-account__nav sfc-account-nav" aria-label="Account">
+        <a href="store-account.html">Overview</a>
+        <a href="store-orders.html">Orders</a>
+        <a href="store-account-addresses.html" aria-current="page">Addresses</a>
+        <a href="store-account-settings.html">Settings</a>
+        <form action="store-editorial-home.html" method="get" data-backend="POST /account/logout"><button type="submit">Sign out</button></form>
+      </nav>
+      <div class="sfc-stack">
+        <p class="sf-alert sf-alert--ok" role="status">Address saved.</p>
+        <div class="sfc-addr-bar">
+          <p class="sfc-fine">3 of 20 saved. Your default is filled in at checkout, and you can pick any other there.</p>
+          <a class="sf-btn" href="store-account-address-form.html">Add an address</a>
+        </div>
+        <ul class="sfc-addrs" role="list">
+          <li>
+            <article class="sf-panel sfc-addr sfc-addr--default" aria-labelledby="addr-41">
+              <div class="sfc-addr__head">
+                <h2 id="addr-41">Home</h2>
+                <span class="sf-status">Default</span>
+              </div>
+              <div class="sfc-addr__body">
+                <p class="sfc-addr__name">Priya Nair</p>
+                <address class="sfc-address">Flat 3B, Sunflower Apartments, Lane 6<br>Koregaon Park<br>Pune, Maharashtra 411001</address>
+                <p class="sfc-addr__phone"><span class="sr-only">Phone </span>+91 98450 31872</p>
+              </div>
+              <div class="sfc-addr__actions">
+                <a class="sfc-textbtn" href="store-account-address-form.html">Edit<span class="sr-only"> Home</span></a>
+                <button class="sfc-textbtn sfc-textbtn--bad" type="button" popovertarget="delete-41">Delete<span class="sr-only"> Home</span></button>
+                <div class="sfc-pop" id="delete-41" popover role="dialog" aria-labelledby="delete-41-title">
+                  <h3 id="delete-41-title">Delete “Home”?</h3>
+                  <p>Flat 3B, Sunflower Apartments, Lane 6, Pune is removed from your saved addresses. Orders already sent there keep their delivery details.</p>
+                  <p>The address you saved or changed most recently becomes your default.</p>
+                  <div class="sfc-pop__actions">
+                    <form action="store-account-addresses.html" method="get" data-backend="DELETE /account/addresses/41"><button class="sf-btn sfc-btn-bad" type="submit">Delete address</button></form>
+                    <button class="sf-btn sf-btn--ghost" type="button" popovertarget="delete-41" popovertargetaction="hide">Keep it</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="sf-panel sfc-addr" aria-labelledby="addr-42">
+              <div class="sfc-addr__head">
+                <h2 id="addr-42">Work</h2>
+              </div>
+              <div class="sfc-addr__body">
+                <p class="sfc-addr__name">Priya Nair</p>
+                <address class="sfc-address">702, Panchshil Tech Park, Airport Road<br>Yerawada<br>Pune, Maharashtra 411006</address>
+                <p class="sfc-addr__phone"><span class="sr-only">Phone </span>+91 98450 31872</p>
+              </div>
+              <div class="sfc-addr__actions">
+                <a class="sfc-textbtn" href="store-account-address-form.html">Edit<span class="sr-only"> Work</span></a>
+                <form action="store-account-addresses.html" method="get" data-backend="POST /account/addresses/42/default"><button class="sfc-textbtn" type="submit">Make default<span class="sr-only">: Work</span></button></form>
+                <button class="sfc-textbtn sfc-textbtn--bad" type="button" popovertarget="delete-42">Delete<span class="sr-only"> Work</span></button>
+                <div class="sfc-pop" id="delete-42" popover role="dialog" aria-labelledby="delete-42-title">
+                  <h3 id="delete-42-title">Delete “Work”?</h3>
+                  <p>702, Panchshil Tech Park, Airport Road, Pune is removed from your saved addresses. Orders already sent there keep their delivery details.</p>
+                  <div class="sfc-pop__actions">
+                    <form action="store-account-addresses.html" method="get" data-backend="DELETE /account/addresses/42"><button class="sf-btn sfc-btn-bad" type="submit">Delete address</button></form>
+                    <button class="sf-btn sf-btn--ghost" type="button" popovertarget="delete-42" popovertargetaction="hide">Keep it</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="sf-panel sfc-addr" aria-labelledby="addr-43">
+              <div class="sfc-addr__head">
+                <h2 id="addr-43">Mom’s place</h2>
+              </div>
+              <div class="sfc-addr__body">
+                <p class="sfc-addr__name">Lakshmi Nair</p>
+                <address class="sfc-address">TC 15/1123, Sreevihar, Sasthamangalam<br>Near Pipeline Road<br>Thiruvananthapuram, Kerala 695010</address>
+                <p class="sfc-addr__phone"><span class="sr-only">Phone </span>+91 94470 52318</p>
+              </div>
+              <div class="sfc-addr__actions">
+                <a class="sfc-textbtn" href="store-account-address-form.html">Edit<span class="sr-only"> Mom’s place</span></a>
+                <form action="store-account-addresses.html" method="get" data-backend="POST /account/addresses/43/default"><button class="sfc-textbtn" type="submit">Make default<span class="sr-only">: Mom’s place</span></button></form>
+                <button class="sfc-textbtn sfc-textbtn--bad" type="button" popovertarget="delete-43">Delete<span class="sr-only"> Mom’s place</span></button>
+                <div class="sfc-pop" id="delete-43" popover role="dialog" aria-labelledby="delete-43-title">
+                  <h3 id="delete-43-title">Delete “Mom’s place”?</h3>
+                  <p>TC 15/1123, Sreevihar, Sasthamangalam, Thiruvananthapuram is removed from your saved addresses. Orders already sent there keep their delivery details.</p>
+                  <div class="sfc-pop__actions">
+                    <form action="store-account-addresses.html" method="get" data-backend="DELETE /account/addresses/43"><button class="sf-btn sfc-btn-bad" type="submit">Delete address</button></form>
+                    <button class="sf-btn sf-btn--ghost" type="button" popovertarget="delete-43" popovertargetaction="hide">Keep it</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: Delete pressed on “Mom’s place” (a dialog over the page; Esc or Keep it closes it)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div style="display:grid;place-items:center;padding:clamp(24px,5vw,56px) 0;background:rgba(0,0,0,.4);border-radius:var(--radius)">
+      <div class="sfc-pop" role="dialog" aria-labelledby="pop-demo-title" style="display:block;margin:0">
+        <h3 id="pop-demo-title">Delete “Mom’s place”?</h3>
+        <p>TC 15/1123, Sreevihar, Sasthamangalam, Thiruvananthapuram is removed from your saved addresses. Orders already sent there keep their delivery details.</p>
+        <div class="sfc-pop__actions">
+          <button class="sf-btn sfc-btn-bad" type="button">Delete address</button>
+          <button class="sf-btn sf-btn--ghost" type="button">Keep it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: 20 addresses saved, the most a shopper can keep</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack" style="max-width:980px">
+      <div class="sfc-addr-bar">
+        <p class="sfc-fine">You have saved 20 addresses, the most you can keep. Delete one you no longer use to add another.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Varnam Handlooms</p><p class="sf-footer__meta" style="margin-top:10px">Handloom sarees and home cloth from weavers in Chanderi, Varanasi and Maheshwar.</p></div>
+    <nav aria-label="Footer"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>
