@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Site\Sections\Types;
+
+use App\Site\Sections\Field;
+use App\Site\Sections\SectionType;
+
+final class Features extends SectionType
+{
+    public function key(): string { return 'features'; }
+
+    public function name(): string { return 'Features'; }
+
+    public function group(): string { return 'text'; }
+
+    public function description(): string { return 'Short titled points: services, reasons to choose you or the steps of your process.'; }
+
+    public function fields(): array
+    {
+        return [
+            Field::text('heading', 'Heading', 120),
+            Field::textarea('text', 'Text under the heading', 300),
+            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row']),
+            Field::range('columns', 'Items per row on a computer', 2, 4, 3),
+            Field::color('background', 'Background'),
+            Field::text('anchor', 'Section link name (optional)', 40),
+        ];
+    }
+
+    public function blocks(): array
+    {
+        return [
+            'feature' => [
+                'name' => 'Item',
+                'max' => 8,
+                'fields' => [
+                    Field::text('title', 'Title', 80)->required(),
+                    Field::textarea('text', 'Text', 400),
+                    Field::image('image', 'Picture (optional)'),
+                ],
+            ],
+        ];
+    }
+
+    public function defaults(): array
+    {
+        return ['heading' => 'What we offer'];
+    }
+
+    public function defaultBlocks(): array
+    {
+        return [
+            ['type' => 'feature', 'settings' => ['title' => 'Made to order', 'text' => 'Say what is special about how you work, in a sentence or two.', 'image' => null]],
+            ['type' => 'feature', 'settings' => ['title' => 'Delivered with care', 'text' => 'Tell visitors what happens after they choose you.', 'image' => null]],
+            ['type' => 'feature', 'settings' => ['title' => 'Here to help', 'text' => 'Explain how to reach you and how quickly you reply.', 'image' => null]],
+        ];
+    }
+}

@@ -36,4 +36,21 @@ class TemplatePreviewTest extends TestCase
         $this->get(route('templates.preview', ['key' => 'dynamic-creative-portfolio', 'from' => 'editor', 'site' => 'javascript:alert(1)']))
             ->assertOk()->assertSee('Back to templates');
     }
+
+    public function test_preview_shows_every_page_of_the_starter_site(): void
+    {
+        $this->actingAs(User::factory()->make(['role' => 'customer_owner']));
+
+        // The home page's menu links to the preset's other pages inside the preview.
+        $home = $this->get(route('templates.preview', ['key' => 'ecommerce-modern-store']))->assertOk();
+        $home->assertSee('templates/ecommerce-modern-store/preview?page=about', false)
+            ->assertSee('Sand bud vase')->assertSee('₹1,450');
+
+        $this->get(route('templates.preview', ['key' => 'ecommerce-modern-store', 'page' => 'faq']))
+            ->assertOk()->assertSee('Questions and answers · Kora Ceramics', false)
+            ->assertSee('<details class="sf-faq__item"', false)->assertSee('noindex,nofollow', false);
+        $this->get(route('templates.preview', ['key' => 'dynamic-business-professional', 'page' => 'services']))
+            ->assertOk()->assertSee('How a project runs')->assertSee('Twin houses, Whitefield');
+        $this->get(route('templates.preview', ['key' => 'ecommerce-modern-store', 'page' => 'no-such-page']))->assertNotFound();
+    }
 }

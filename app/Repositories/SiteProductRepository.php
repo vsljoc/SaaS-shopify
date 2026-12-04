@@ -68,6 +68,28 @@ class SiteProductRepository
         return $query->limit($limit)->get();
     }
 
+    /**
+     * Inside the current tenant: products for the editor's picker, by id (in the order given) or
+     * by a name search, newest first. Drafts are included so the owner sees what is selected.
+     *
+     * @param  list<int>  $ids
+     */
+    public function pickerForCurrentTenant(?string $search, array $ids, int $limit = 20): Collection
+    {
+        $query = SiteProduct::query();
+        if ($ids !== []) {
+            $found = $query->whereIn('id', $ids)->get()->keyBy('id');
+
+            return new Collection(array_values(array_filter(array_map(static fn (int $id) => $found->get($id), $ids))));
+        }
+        if ($search !== null && $search !== '') {
+            $term = '%'.addcslashes($search, '\\%_').'%';
+            $query->where('name', 'ilike', $term);
+        }
+
+        return $query->orderByDesc('id')->limit($limit)->get();
+    }
+
     public function publishedBySlugForCurrentTenant(string $slug): SiteProduct
     {
         return SiteProduct::query()->where('status', 'published')->where('slug', $slug)->firstOrFail();

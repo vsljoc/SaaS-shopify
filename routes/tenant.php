@@ -48,3 +48,9 @@ Route::middleware(['web', 'tenant.runtime'])->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('storefront.checkout.place');
     Route::get('/order/{orderNumber}/confirmation', [OrderController::class, 'confirmation'])->name('storefront.order.confirmation');
 });
+
+// Page-builder pages. Keep this last: every fixed path above (and every central route, which is
+// registered earlier) wins over a page slug; App\Site\PageSlugs reserves those words.
+Route::get('/{slug}', [PublicSiteController::class, 'page'])
+    ->where('slug', \App\Site\PageSlugs::PATTERN)
+    ->middleware('web')->name('public.page');

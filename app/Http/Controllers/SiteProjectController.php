@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SiteProjectRequest;
 use App\Models\Tenant;
-use App\Services\SitePresentationService;
+use App\Repositories\SiteThemeRepository;
 use App\Services\SiteProjectService;
 use App\Support\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
@@ -18,7 +18,7 @@ class SiteProjectController extends Controller
     public function __construct(
         private readonly SiteProjectService $projects,
         private readonly ImageProcessor $images,
-        private readonly SitePresentationService $presentations,
+        private readonly SiteThemeRepository $themes,
     ) {}
 
     public function index(Request $request, string $tenantId): View
@@ -29,7 +29,7 @@ class SiteProjectController extends Controller
             'site' => $site,
             'projects' => $projects,
             // Projects reach visitors only once the homepage itself has been published.
-            'sitePublished' => $this->presentations->editorState($request->user(), $site)['published'] !== null,
+            'sitePublished' => $this->themes->isLive($site),
         ]);
     }
 

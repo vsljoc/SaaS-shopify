@@ -5,19 +5,18 @@ namespace Tests\Feature;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Notifications\WorkspaceInvitationNotification;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Storage;
 use Modules\Tanent\Jobs\ProvisionTenant;
 use Modules\Tanent\Services\TenantServiceInterface;
 use Tests\TestCase;
 
 /**
- * Site admin behaviour added with the admin pages: draft timestamps and unpublished-change state,
- * removing design pictures, create pages, typed prices, pending invitations, the owner-only team
- * page and account settings messages. Same disposable PostgreSQL setup as TenantProvisioningTest.
+ * Site admin behaviour added with the admin pages: create pages, typed prices, pending
+ * invitations, the owner-only team page and account settings messages (draft and publish state
+ * of the site's pages is covered by PageBuilderTest). Same disposable PostgreSQL setup as
+ * TenantProvisioningTest.
  */
 class SiteAdminTest extends TestCase
 {
@@ -59,81 +58,6 @@ class SiteAdminTest extends TestCase
         } finally {
             parent::tearDown();
         }
-    }
-
-    public function test_draft_records_when_it_was_saved_and_whether_it_differs_from_the_live_homepage(): void
-    {
-        $store = $this->provisioned('state-store');
-        $this->actingAs($this->owner);
-        $design = 'http://127.0.0.1/sites/'.$store->id.'/design';
-        $publish = 'http://127.0.0.1/sites/'.$store->id.'/publish';
-        $content = [
-            'template_key' => 'ecommerce-modern-store', 'brand_name' => 'State Goods',
-            'headline' => 'First headline', 'intro' => 'A shop.', 'about' => 'About us.',
-            'contact_email' => 'hello@example.test', 'accent_token' => 'template', 'show_about' => '1',
-        ];
-        $presentations = app(\App\Services\SitePresentationService::class);
-
-        $this->get($design)->assertOk()->assertSee('Nothing saved yet')->assertSee('No draft saved yet');
-        $this->put($design, $content)->assertRedirect();
-        $state = $presentations->editorState($this->owner, $store);
-        $this->assertNotNull($state['draft_saved_at']);
-        $this->assertNull($state['published']);
-        $this->assertFalse($state['unpublished_changes']);
-        $this->get($design)->assertOk()->assertSee('Never published')->assertSee('Draft saved');
-
-        $this->post($publish)->assertRedirect();
-        $this->assertFalse($presentations->editorState($this->owner, $store)['unpublished_changes']);
-        $this->get($design)->assertSee('same as the draft');
-
-        $content['headline'] = 'Second headline';
-        $this->put($design, $content)->assertRedirect();
-        $state = $presentations->editorState($this->owner, $store);
-        $this->assertTrue($state['unpublished_changes']);
-        $this->assertSame('First headline', $state['published']['headline']);
-        $this->get($design)->assertSee('Changes not published yet');
-        $this->get('http://'.$store->platform_host.'/')->assertSee('First headline')->assertDontSee('Second headline');
-
-        $this->post($publish)->assertRedirect();
-        $this->assertFalse($presentations->editorState($this->owner, $store)['unpublished_changes']);
-    }
-
-    public function test_logo_and_hero_picture_can_be_removed_from_the_draft_only(): void
-    {
-        if (! \extension_loaded('gd')) {
-            $this->markTestSkipped('GD is required for image processing.');
-        }
-        Storage::fake('public');
-        $store = $this->provisioned('remove-store');
-        $this->actingAs($this->owner);
-        $design = 'http://127.0.0.1/sites/'.$store->id.'/design';
-        $content = [
-            'template_key' => 'ecommerce-modern-store', 'brand_name' => 'Picture Goods',
-            'headline' => 'With pictures', 'intro' => 'A shop.', 'about' => 'About us.',
-            'contact_email' => 'hello@example.test', 'accent_token' => 'template', 'show_about' => '1',
-        ];
-        $this->put($design, $content + [
-            'logo' => UploadedFile::fake()->createWithContent('logo.png', $this->png(300, 120)),
-            'hero_image' => UploadedFile::fake()->createWithContent('hero.png', $this->png(800, 600)),
-        ])->assertRedirect();
-        $draft = $this->presentation($store)['draft'];
-        $this->assertNotNull($draft['logo_path']);
-        $this->assertNotNull($draft['hero_image_path']);
-        $this->post('http://127.0.0.1/sites/'.$store->id.'/publish')->assertRedirect();
-
-        // Saving without the flags keeps both pictures.
-        $this->put($design, $content)->assertRedirect();
-        $this->assertNotNull($this->presentation($store)['draft']['logo_path']);
-
-        $this->put($design, $content + ['remove_logo' => '1', 'remove_hero_image' => '1'])->assertRedirect();
-        $saved = $this->presentation($store);
-        $this->assertNull($saved['draft']['logo_path']);
-        $this->assertNull($saved['draft']['hero_image_path']);
-        // The live snapshot keeps its pictures until the owner publishes again.
-        $this->assertNotNull($saved['published']['logo_path']);
-        $this->assertNotNull($saved['published']['hero_image_path']);
-
-        $this->put($design, $content + ['remove_logo' => 'yes'])->assertSessionHasErrors('remove_logo');
     }
 
     public function test_create_pages_and_prices_typed_with_thousands_commas(): void
@@ -253,22 +177,5 @@ class SiteAdminTest extends TestCase
         $this->schemas[] = $tenant->schema_name;
 
         return $tenant;
-    }
-
-    private function presentation(Tenant $site): array
-    {
-        return app(\App\Repositories\SitePresentationRepository::class)->read($site);
-    }
-
-    private function png(int $width, int $height): string
-    {
-        $image = imagecreatetruecolor($width, $height);
-        imagefilledrectangle($image, 0, 0, $width, $height, imagecolorallocate($image, 20, 90, 70));
-        ob_start();
-        imagepng($image);
-        $bytes = (string) ob_get_clean();
-        imagedestroy($image);
-
-        return $bytes;
     }
 }

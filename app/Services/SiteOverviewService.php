@@ -6,7 +6,7 @@ namespace App\Services;
 
 use App\Models\Tenant;
 use App\Models\Tenant\Order;
-use App\Repositories\SitePresentationRepository;
+use App\Repositories\SiteThemeRepository;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -20,7 +20,7 @@ final class SiteOverviewService
 {
     private const MAX_SITES = 12;
 
-    public function __construct(private readonly SitePresentationRepository $presentations) {}
+    public function __construct(private readonly SiteThemeRepository $themes) {}
 
     /**
      * @param  Collection<int, Tenant>  $sites
@@ -77,11 +77,11 @@ final class SiteOverviewService
         }
         try {
             tenancy()->initialize(Tenant::query()->findOrFail($site->getKey()));
-            $presentation = $this->presentations->readCurrentTenant();
+            $state = $this->themes->publishStateForCurrentTenant();
 
             return [
-                'published' => ! empty($presentation['published']),
-                'has_draft' => ! empty($presentation['draft']),
+                'published' => $state['published'],
+                'has_draft' => $state['has_draft'],
                 'open_orders' => $site->site_type === 'ecommerce'
                     ? DB::connection('tenant')->table('orders')->whereIn('status', Order::openStatuses())->count()
                     : null,
@@ -104,13 +104,13 @@ final class SiteOverviewService
 
     private function summarise(Tenant $site): array
     {
-        $presentation = $this->presentations->readCurrentTenant();
+        $state = $this->themes->publishStateForCurrentTenant();
         $db = DB::connection('tenant');
         $summary = [
-            'template' => $presentation['published']['template_key'] ?? $presentation['draft']['template_key'] ?? null,
-            'published' => ! empty($presentation['published']),
-            'published_at' => $presentation['published_at'] ?? null,
-            'has_draft' => ! empty($presentation['draft']),
+            'template' => $state['template'],
+            'published' => $state['published'],
+            'published_at' => $state['published_at'],
+            'has_draft' => $state['has_draft'],
         ];
 
         if ($site->site_type === 'ecommerce') {

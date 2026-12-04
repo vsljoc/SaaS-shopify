@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  */
 class StoreOrderRepository
 {
-    public function __construct(private readonly SitePresentationRepository $presentations) {}
+    public function __construct(private readonly SiteThemeRepository $themes) {}
 
     /**
      * One page of orders (optionally one status), the count per status and the time the oldest
@@ -51,7 +51,7 @@ class StoreOrderRepository
     {
         return $this->within($site, fn (): array => [
             'publishedProducts' => SiteProduct::query()->where('status', 'published')->count(),
-            'published' => is_array($this->presentations->readCurrentTenant()['published'] ?? null),
+            'published' => $this->themes->publishStateForCurrentTenant()['published'],
         ]);
     }
 

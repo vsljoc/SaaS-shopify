@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface TenantInterface
 {
-    public function reserve(User $owner, string $name, string $slug, string $type): Tenant;
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null): Tenant;
 
     public function findOwned(User $owner, string $tenantId): ?Tenant;
 

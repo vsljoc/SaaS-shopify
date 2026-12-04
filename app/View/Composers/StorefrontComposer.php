@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\View\Composers;
 
 use App\Services\CartService;
+use App\Site\Sections\RenderContext;
 use Illuminate\View\View;
 use Throwable;
 
@@ -19,9 +20,13 @@ final class StorefrontComposer
     public function compose(View $view): void
     {
         $data = $view->getData();
-        $isStore = ($data['site']->site_type ?? null) === 'ecommerce';
+        // Builder pages pass a RenderContext ($ctx); older views pass $site and $preview.
+        $ctx = $data['ctx'] ?? null;
+        $site = $data['site'] ?? ($ctx instanceof RenderContext ? $ctx->site : null);
+        $isStore = ($site->site_type ?? null) === 'ecommerce';
+        $private = ! empty($data['preview']) || ($ctx instanceof RenderContext && ($ctx->preview || $ctx->demo || $ctx->editing));
         $count = 0;
-        if ($isStore && tenancy()->initialized && empty($data['preview'])) {
+        if ($isStore && tenancy()->initialized && ! $private) {
             try {
                 $count = $this->carts->itemCount(request());
             } catch (Throwable) {

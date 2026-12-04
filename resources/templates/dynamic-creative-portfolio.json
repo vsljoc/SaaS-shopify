@@ -1,0 +1,645 @@
+{
+    "theme": {
+        "template_version": "1.0.0",
+        "accent_token": "template",
+        "sections": {
+            "announcement": {
+                "id": "announcement",
+                "type": "announcement",
+                "hidden": false,
+                "settings": {
+                    "enabled": false,
+                    "text": "",
+                    "link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "header": {
+                "id": "header",
+                "type": "header",
+                "hidden": false,
+                "settings": {
+                    "brand": "Ishaan Verma",
+                    "logo": null,
+                    "logo_height": 40,
+                    "layout": "classic",
+                    "sticky": true,
+                    "show_menu": true,
+                    "cta_label": "",
+                    "cta_link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    },
+                    "search_link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "footer": {
+                "id": "footer",
+                "type": "footer",
+                "hidden": false,
+                "settings": {
+                    "heading": "Ishaan Verma",
+                    "text": "Illustration and type, Kochi.",
+                    "email": "hi@ishaanverma.example",
+                    "phone": "",
+                    "show_menu": true,
+                    "fine_print": ""
+                },
+                "blocks": [
+                    {
+                        "id": "ishaan-ig",
+                        "type": "social",
+                        "settings": {
+                            "network": "instagram",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.instagram.com/"
+                            }
+                        }
+                    },
+                    {
+                        "id": "ishaan-be",
+                        "type": "social",
+                        "settings": {
+                            "network": "behance",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.behance.net/"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "menus": {
+            "header": [
+                {
+                    "id": "ishaan-m-work",
+                    "label": "Work",
+                    "link": {
+                        "kind": "page",
+                        "page": "projects",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-m-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-m-services",
+                    "label": "Services",
+                    "link": {
+                        "kind": "page",
+                        "page": "services",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-m-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ],
+            "footer": [
+                {
+                    "id": "ishaan-f-work",
+                    "label": "Work",
+                    "link": {
+                        "kind": "page",
+                        "page": "projects",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-f-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-f-services",
+                    "label": "Services",
+                    "link": {
+                        "kind": "page",
+                        "page": "services",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "ishaan-f-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ]
+        },
+        "seo": {
+            "title": "Ishaan Verma",
+            "description": "Independent illustrator and type designer in Kochi, drawing typefaces, book covers and posters."
+        }
+    },
+    "pages": [
+        {
+            "title": "Home",
+            "slug": "",
+            "kind": "home",
+            "seo_title": "",
+            "seo_description": "",
+            "sections": [
+                {
+                    "id": "ishaan-home-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Letters, drawn slowly.",
+                        "text": "Ishaan Verma is an independent illustrator and type designer in Kochi, drawing typefaces, book covers and posters for publishers, festivals and small brands.",
+                        "image": null,
+                        "layout": "auto",
+                        "button_label": "See selected work",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#work"
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-home-work",
+                    "type": "projects",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Selected work",
+                        "text": "",
+                        "limit": 8,
+                        "layout": "grid",
+                        "card_icon": "none",
+                        "fit": "cover",
+                        "show_count": true,
+                        "background": "",
+                        "anchor": "work"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-home-about",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "About Ishaan Verma",
+                        "body": "<p>I started drawing letters from the shop signs in Kochi, copying the painted Malayalam and Latin on the walk to school. The habit became a practice.</p><p>Most of my work now sits between illustration and type: a display face for a festival, a set of covers for a poetry list, a pattern that ends up printed on cloth.</p><p>I take on a small number of commissions each year and see each one through from the first sketch to the final files.</p>",
+                        "layout": "beside",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "about"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-home-contact",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Have a project in mind? Write to",
+                        "text": "",
+                        "email": "hi@ishaanverma.example",
+                        "phone": "",
+                        "address": "",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "About",
+            "slug": "about",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "About Ishaan Verma, illustrator and type designer in Kochi.",
+            "sections": [
+                {
+                    "id": "ishaan-about-intro",
+                    "type": "image-with-text",
+                    "hidden": false,
+                    "settings": {
+                        "image": "demo:poster-type",
+                        "heading": "Letters from shop signs",
+                        "body": "<p>I grew up in Fort Kochi, where every shop front had its name painted by hand in two scripts. I copied them into school notebooks long before I knew type design was a job.</p><p>After studying communication design in Ahmedabad I worked for four years at a type foundry, then came home to draw on my own. I still start every project with a pencil.</p>",
+                        "button_label": "See the work",
+                        "button_link": {
+                            "kind": "page",
+                            "page": "projects",
+                            "url": null
+                        },
+                        "image_side": "right",
+                        "ratio": "auto",
+                        "fit": "cover",
+                        "background": "",
+                        "anchor": "story"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-about-clients",
+                    "type": "logo-strip",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Clients",
+                        "background": "surface",
+                        "anchor": "clients"
+                    },
+                    "blocks": [
+                        {
+                            "id": "ishaan-l1",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Monsoon Sound Festival",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "ishaan-l2",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Backwater Books",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "ishaan-l3",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Maison Lune",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "ishaan-l4",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Kora Ceramics",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "ishaan-l5",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Tidewater Press",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "ishaan-about-quotes",
+                    "type": "testimonials",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Kind words",
+                        "background": "",
+                        "anchor": "kind-words"
+                    },
+                    "blocks": [
+                        {
+                            "id": "ishaan-q1",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "Ishaan drew five weights of a display face in the time most studios take to send a quote.",
+                                "name": "Anjali Menon",
+                                "role": "Monsoon Sound Festival"
+                            }
+                        },
+                        {
+                            "id": "ishaan-q2",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "The covers made our poetry list look like a set, without any two looking alike.",
+                                "name": "Rahul Varghese",
+                                "role": "Backwater Books"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Services",
+            "slug": "services",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Typefaces, book covers, posters and patterns by Ishaan Verma.",
+            "sections": [
+                {
+                    "id": "ishaan-svc-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "What I draw.",
+                        "text": "Commissions for publishers, festivals and small brands, from a single poster to a full family of typefaces.",
+                        "image": null,
+                        "layout": "auto",
+                        "button_label": "Ask about a commission",
+                        "button_link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-svc-list",
+                    "type": "features",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Commissions",
+                        "text": "",
+                        "layout": "rows",
+                        "columns": 3,
+                        "background": "surface",
+                        "anchor": "commissions"
+                    },
+                    "blocks": [
+                        {
+                            "id": "ishaan-s1",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Typefaces",
+                                "text": "Display and text faces drawn from scratch or grown from lettering, delivered as fonts you can license.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "ishaan-s2",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Book covers",
+                                "text": "Covers and series designs for fiction and poetry, from the first sketch to print-ready files.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "ishaan-s3",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Posters and identities",
+                                "text": "Posters, programmes and wordmarks for festivals, venues and small brands.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "ishaan-s4",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Patterns",
+                                "text": "Repeats for textiles, packaging and wallpaper, drawn to be cut into blocks or screens.",
+                                "image": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "ishaan-svc-faq",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "How a commission works",
+                        "text": "",
+                        "layout": "beside",
+                        "background": "",
+                        "anchor": "how"
+                    },
+                    "blocks": [
+                        {
+                            "id": "ishaan-q-time",
+                            "type": "question",
+                            "settings": {
+                                "question": "How long does a commission take?",
+                                "answer": "A poster or a cover takes two to four weeks. A typeface takes three to six months, depending on the number of weights and scripts."
+                            }
+                        },
+                        {
+                            "id": "ishaan-q-rounds",
+                            "type": "question",
+                            "settings": {
+                                "question": "How many rounds of changes are included?",
+                                "answer": "Two rounds of sketches and one round on the final drawing. More can be added at a day rate."
+                            }
+                        },
+                        {
+                            "id": "ishaan-q-license",
+                            "type": "question",
+                            "settings": {
+                                "question": "Who owns the work?",
+                                "answer": "Illustrations are licensed for the uses we agree. Typefaces come with a font licence for your organisation; exclusive rights cost more."
+                            }
+                        },
+                        {
+                            "id": "ishaan-q-fee",
+                            "type": "question",
+                            "settings": {
+                                "question": "How do you set a fee?",
+                                "answer": "After a short call I send a fixed quote in writing. Half is paid to start and half on delivery."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Work",
+            "slug": "projects",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Selected typefaces, covers, posters and patterns by Ishaan Verma.",
+            "sections": [
+                {
+                    "id": "ishaan-work-list",
+                    "type": "projects",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Work",
+                        "text": "",
+                        "limit": 24,
+                        "layout": "grid",
+                        "card_icon": "none",
+                        "fit": "cover",
+                        "show_count": true,
+                        "background": "",
+                        "anchor": "work"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "ishaan-work-sketch",
+                    "type": "gallery",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "From the sketchbook",
+                        "text": "",
+                        "layout": "grid",
+                        "columns": 4,
+                        "ratio": "square",
+                        "background": "surface",
+                        "anchor": "sketchbook"
+                    },
+                    "blocks": [
+                        {
+                            "id": "ishaan-g1",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:poster-type",
+                                "caption": "Monsoon Display, early capitals"
+                            }
+                        },
+                        {
+                            "id": "ishaan-g2",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:paper-diptych",
+                                "caption": "Paper Moons, cover roughs"
+                            }
+                        },
+                        {
+                            "id": "ishaan-g3",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:cloth-fold",
+                                "caption": "Lune repeat, first block proof"
+                            }
+                        },
+                        {
+                            "id": "ishaan-g4",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:cups-stack",
+                                "caption": "Kora boxes, glaze drawings"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Contact",
+            "slug": "contact",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Commission Ishaan Verma for a typeface, cover, poster or pattern.",
+            "sections": [
+                {
+                    "id": "ishaan-contact-main",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Have a project in mind? Write to",
+                        "text": "I take on a small number of commissions each year. Tell me what you need and when, and I will reply within a week.",
+                        "email": "hi@ishaanverma.example",
+                        "phone": "",
+                        "address": "Fort Kochi, Kerala",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        }
+    ]
+}

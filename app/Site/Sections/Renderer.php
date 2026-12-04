@@ -1,0 +1,129 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Site\Sections;
+
+use Illuminate\Support\Facades\Log;
+use Throwable;
+
+/**
+ * Draws a list of stored sections with their Blade views. Unknown or broken sections are skipped
+ * (and marked in the editor) so one bad section never blanks a page.
+ */
+final class Renderer
+{
+    public function __construct(private readonly Registry $registry, private readonly ?MediaLookup $media = null) {}
+
+    /** @param list<array> $sections */
+    public function render(array $sections, RenderContext $context): string
+    {
+        $context = $this->withMedia($sections, $context);
+        $html = '';
+        foreach ($sections as $index => $section) {
+            $html .= $this->section($section, $context, $index);
+        }
+
+        return $html;
+    }
+
+    /** A global section (announcement, header, footer) from the theme document. */
+    public function global(string $key, array $section, RenderContext $context): string
+    {
+        $context = $this->withMedia([$section], $context);
+
+        return $this->section(['type' => $key, 'id' => $key] + $section, $context, null);
+    }
+
+    private function section(array $section, RenderContext $context, ?int $index): string
+    {
+        $type = $this->registry->get((string) ($section['type'] ?? ''));
+        if (! $type) {
+            return $context->editing ? $this->missing($section) : '';
+        }
+        if (($section['hidden'] ?? false) && ! $context->editing) {
+            return '';
+        }
+        $settings = is_array($section['settings'] ?? null) ? $section['settings'] : [];
+        foreach ($type->fields() as $field) {
+            $settings[$field->key] ??= $field->defaultValue();
+        }
+        $blocks = is_array($section['blocks'] ?? null) ? $section['blocks'] : [];
+
+        try {
+            $data = $type->data($settings, $blocks, $context);
+            if ($data === null) {
+                return $context->editing ? $this->empty($section, $type) : '';
+            }
+            $html = view('sites.sections.'.$type->key(), [
+                'section' => $section,
+                'settings' => $settings,
+                'blocks' => $blocks,
+                'data' => $data,
+                'ctx' => $context,
+                'index' => $index,
+            ])->render();
+        } catch (Throwable $failure) {
+            Log::warning('Section failed to render', ['type' => $type->key(), 'exception_type' => $failure::class, 'message' => $failure->getMessage()]);
+            if (app()->hasDebugModeEnabled() && ! $context->editing) {
+                throw $failure;
+            }
+
+            return $context->editing ? $this->missing($section) : '';
+        }
+
+        if (! $context->editing) {
+            return $html;
+        }
+
+        return '<div class="ed-section'.(($section['hidden'] ?? false) ? ' is-hidden' : '').'" data-section-id="'.e((string) ($section['id'] ?? '')).'" data-section-type="'.e($type->key()).'" data-section-name="'.e($type->name()).'">'.$html.'</div>';
+    }
+
+    private function withMedia(array $sections, RenderContext $context): RenderContext
+    {
+        if (! $this->media) {
+            return $context;
+        }
+        $ids = [];
+        foreach ($sections as $section) {
+            $type = $this->registry->get((string) ($section['type'] ?? ''));
+            if (! $type) {
+                continue;
+            }
+            $this->collectImages($type->fields(), $section['settings'] ?? [], $ids);
+            $definitions = $type->blocks();
+            foreach (is_array($section['blocks'] ?? null) ? $section['blocks'] : [] as $block) {
+                $definition = $definitions[$block['type'] ?? ''] ?? null;
+                if ($definition) {
+                    $this->collectImages($definition['fields'], $block['settings'] ?? [], $ids);
+                }
+            }
+        }
+
+        return $ids === [] ? $context : $context->withMedia($this->media->resolve(array_keys($ids)));
+    }
+
+    /** @param list<Field> $fields */
+    private function collectImages(array $fields, mixed $settings, array &$ids): void
+    {
+        if (! is_array($settings)) {
+            return;
+        }
+        foreach ($fields as $field) {
+            $value = $settings[$field->key] ?? null;
+            if ($field->type === 'image' && is_int($value) && $value > 0) {
+                $ids[$value] = true;
+            }
+        }
+    }
+
+    private function missing(array $section): string
+    {
+        return '<div class="ed-section ed-section--broken" data-section-id="'.e((string) ($section['id'] ?? '')).'"><p>This section could not be shown. Remove it or choose another.</p></div>';
+    }
+
+    private function empty(array $section, SectionType $type): string
+    {
+        return '<div class="ed-section ed-section--empty" data-section-id="'.e((string) ($section['id'] ?? '')).'" data-section-type="'.e($type->key()).'" data-section-name="'.e($type->name()).'"><p>'.e($type->name()).' has nothing to show yet. Visitors will not see it.</p></div>';
+    }
+}

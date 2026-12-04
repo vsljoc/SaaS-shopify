@@ -6,13 +6,14 @@ namespace Modules\Tanent\Services;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Site\TemplateRegistry;
 use Illuminate\Database\Eloquent\Collection;
 use InvalidArgumentException;
 use Modules\Tanent\Repositories\TenantInterface;
 
 class TenantService implements TenantServiceInterface
 {
-    public function __construct(private TenantInterface $tenants) {}
+    public function __construct(private TenantInterface $tenants, private TemplateRegistry $templates) {}
 
     public function findOwned(User $owner, string $tenantId): ?Tenant
     {
@@ -32,6 +33,8 @@ class TenantService implements TenantServiceInterface
             throw new InvalidArgumentException('Unknown site type.');
         }
 
-        return $this->tenants->reserve($owner, $data['store_name'], SiteSlug::normalize($data['slug'] ?? $data['domain']), $type);
+        $template = is_string($data['template_key'] ?? null) ? $this->templates->get($data['template_key'], $type) : null;
+
+        return $this->tenants->reserve($owner, $data['store_name'], SiteSlug::normalize($data['slug'] ?? $data['domain']), $type, $template['key'] ?? null);
     }
 }

@@ -13,7 +13,7 @@ use App\Models\Tenant\Order;
 use App\Models\Tenant\Review;
 use App\Models\User;
 use App\Repositories\SiteProductRepository;
-use App\Services\SitePresentationService;
+use App\Services\SitePageService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Modules\Tanent\Jobs\ProvisionTenant;
@@ -263,13 +263,8 @@ class StorefrontCommerceTest extends TestCase
         $this->schemas[] = $tenant->schema_name;
         (new ProvisionTenant($tenant->id))->handle();
         $tenant->refresh();
-        $presentation = app(SitePresentationService::class);
-        $presentation->save($this->owner, $tenant, [
-            'template_key' => 'ecommerce-modern-store', 'brand_name' => 'Kora Test Goods',
-            'headline' => 'Thrown by hand', 'intro' => 'Stoneware for the table.',
-            'about' => 'A two-person studio.', 'contact_email' => 'hello@example.test',
-        ]);
-        $presentation->publish($this->owner, $tenant);
+        // The starter pages carry the store's name ("Kora Test Goods") in the header; publish them.
+        app(SitePageService::class)->publish($this->owner, $tenant);
 
         return $tenant;
     }

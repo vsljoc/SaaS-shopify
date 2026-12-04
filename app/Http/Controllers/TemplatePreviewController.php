@@ -5,53 +5,107 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Tenant;
-use App\Site\TemplateDemo;
+use App\Site\Sections\Renderer;
+use App\Site\SitePresets;
+use App\Site\SiteRenderContextFactory;
 use App\Site\TemplateRegistry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
- * Shows a template filled with invented sample content (TemplateDemo), with a ribbon whose two
- * actions depend on where the owner came from:
+ * Shows a template's starter site (resources/templates/{key}.json) with its sample pictures, in
+ * memory: no site, no database. ?page=<slug> shows another page of the preset; menus and buttons
+ * link between the preset's pages. Product and project sections show TemplateDemo's samples
+ * (RenderContext::demo). The ribbon's two actions depend on where the owner came from:
  *   ?from=onboarding (default)           Back to templates / Use this template (new site form)
  *   ?from=editor&site={uuid they manage} Back to the editor / Switch to this template
  * Any other value, or a site the user cannot manage, falls back to the onboarding actions.
  */
 class TemplatePreviewController extends Controller
 {
-    public function __invoke(Request $request, string $key, TemplateRegistry $templates): View
-    {
+    public function __invoke(
+        Request $request,
+        string $key,
+        TemplateRegistry $templates,
+        SitePresets $presets,
+        SiteRenderContextFactory $contexts,
+        Renderer $renderer,
+    ): View {
         $category = str_starts_with($key, 'ecommerce-') ? 'ecommerce' : 'dynamic_website';
         $template = $templates->get($key, $category);
         abort_unless($template, 404);
 
-        $demo = TemplateDemo::for($key);
+        $preset = $presets->buildOrFallback($key, $category);
+        $slug = $request->query('page');
+        $slug = is_string($slug) ? trim($slug, '/') : '';
+        $page = collect($preset['pages'])->firstWhere('slug', $slug);
+        abort_unless(is_array($page), 404);
+
+        // Links between the preset's pages stay inside the preview (and keep the ribbon's origin).
+        $keep = $this->ribbonQuery($request, $category);
+        $path = static function (string $slug) use ($key, $keep): string {
+            $url = route('templates.preview', ['key' => $key] + $keep + ($slug === '' ? [] : ['page' => $slug]));
+            $query = (string) parse_url($url, PHP_URL_QUERY);
+
+            return ltrim((string) parse_url($url, PHP_URL_PATH), '/').($query !== '' ? '?'.$query : '');
+        };
+        $slugs = [];
+        foreach ($preset['pages'] as $item) {
+            $slugs[(int) $item['id']] = $path((string) $item['slug']);
+        }
+        $theme = $preset['theme'];
+        $theme['_home'] = '/'.$path('');
+
         $site = new Tenant();
         $site->site_type = $category;
         $site->platform_host = $request->getHost();
-        $site->store_name = $demo['content']['brand_name'];
+        $site->store_name = (string) ($theme['sections']['header']['settings']['brand'] ?? $template['name']);
 
-        return view('sites.public', [
-            'site' => $site, 'content' => $demo['content'], 'template' => $template,
-            'preview' => false, 'templateDemo' => true,
-            'products' => collect($demo['products']), 'projects' => collect($demo['projects']),
+        $ctx = $contexts->forDemo($site, $theme, $slugs);
+
+        return view('sites.page', [
+            'ctx' => $ctx,
+            'html' => $renderer->render($page['sections'], $ctx),
+            'page' => $page,
+            'currentUrl' => '/'.$path($slug),
             'ribbon' => $this->ribbon($request, $key, $category),
         ]);
+    }
+
+    /** The ribbon's origin parameters, only in the shapes the ribbon accepts. */
+    private function ribbonQuery(Request $request, string $category): array
+    {
+        // The site id travels between preview pages only for a site this user may edit.
+        $site = $this->managedSite($request, $category);
+        if ($site) {
+            return ['from' => 'editor', 'site' => $site->id];
+        }
+
+        return $request->query('from') === 'onboarding' ? ['from' => 'onboarding'] : [];
+    }
+
+    /** The ?site= the user came from in the editor, when it is theirs to manage and of this kind. */
+    private function managedSite(Request $request, string $category): ?Tenant
+    {
+        $siteId = $request->query('site');
+        if ($request->query('from') !== 'editor' || ! is_string($siteId) || ! Str::isUuid($siteId)) {
+            return null;
+        }
+        $site = Tenant::query()->find($siteId);
+
+        return $site && $site->site_type === $category && $request->user()?->can('manage', $site) ? $site : null;
     }
 
     /** @return array{back: string, backLabel: string, use: string, useLabel: string} */
     private function ribbon(Request $request, string $key, string $category): array
     {
-        $siteId = $request->query('site');
-        if ($request->query('from') === 'editor' && is_string($siteId) && Str::isUuid($siteId)) {
-            $site = Tenant::query()->find($siteId);
-            if ($site && $site->site_type === $category && $request->user()?->can('manage', $site)) {
-                return [
-                    'back' => route('sites.design', ['tenantId' => $site->id]), 'backLabel' => 'Back to the editor',
-                    'use' => route('sites.design', ['tenantId' => $site->id, 'template' => $key]), 'useLabel' => 'Switch to this template',
-                ];
-            }
+        $site = $this->managedSite($request, $category);
+        if ($site) {
+            return [
+                'back' => route('sites.design', ['tenantId' => $site->id]), 'backLabel' => 'Back to the editor',
+                'use' => route('sites.design', ['tenantId' => $site->id, 'template' => $key]), 'useLabel' => 'Switch to this template',
+            ];
         }
         $create = $category === 'ecommerce' ? 'makecommerce' : 'makewebsite';
 

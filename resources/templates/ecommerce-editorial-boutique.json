@@ -1,0 +1,600 @@
+{
+    "theme": {
+        "template_version": "1.0.0",
+        "accent_token": "template",
+        "sections": {
+            "announcement": {
+                "id": "announcement",
+                "type": "announcement",
+                "hidden": false,
+                "settings": {
+                    "enabled": true,
+                    "text": "New this month: madder-printed napkins and a moon print on cotton rag paper",
+                    "link": {
+                        "kind": "page",
+                        "page": "shop",
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "header": {
+                "id": "header",
+                "type": "header",
+                "hidden": false,
+                "settings": {
+                    "brand": "Maison Lune",
+                    "layout": "centered",
+                    "search_link": {
+                        "kind": "page",
+                        "page": "shop",
+                        "url": null
+                    },
+                    "logo": null,
+                    "logo_height": 40,
+                    "sticky": true,
+                    "show_menu": true,
+                    "cta_label": "",
+                    "cta_link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "footer": {
+                "id": "footer",
+                "type": "footer",
+                "hidden": false,
+                "settings": {
+                    "heading": "Maison Lune",
+                    "text": "Block-printed cloth and handmade paper from Jaipur.",
+                    "email": "hello@maisonlune.example",
+                    "phone": "",
+                    "show_menu": true,
+                    "fine_print": ""
+                },
+                "blocks": [
+                    {
+                        "id": "lune-ig",
+                        "type": "social",
+                        "settings": {
+                            "network": "instagram",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.instagram.com/"
+                            }
+                        }
+                    },
+                    {
+                        "id": "lune-pin",
+                        "type": "social",
+                        "settings": {
+                            "network": "pinterest",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.pinterest.com/"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "menus": {
+            "header": [
+                {
+                    "id": "lune-m-shop",
+                    "label": "Shop",
+                    "link": {
+                        "kind": "page",
+                        "page": "shop",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-m-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-m-help",
+                    "label": "Help",
+                    "link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    },
+                    "children": [
+                        {
+                            "id": "lune-m-faq",
+                            "label": "Questions and answers",
+                            "link": {
+                                "kind": "page",
+                                "page": "faq",
+                                "url": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "lune-m-ship",
+                            "label": "Shipping and returns",
+                            "link": {
+                                "kind": "page",
+                                "page": "shipping-returns",
+                                "url": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "lune-m-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ],
+            "footer": [
+                {
+                    "id": "lune-f-shop",
+                    "label": "Shop",
+                    "link": {
+                        "kind": "page",
+                        "page": "shop",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-f-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-f-faq",
+                    "label": "Questions and answers",
+                    "link": {
+                        "kind": "page",
+                        "page": "faq",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-f-ship",
+                    "label": "Shipping and returns",
+                    "link": {
+                        "kind": "page",
+                        "page": "shipping-returns",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "lune-f-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ]
+        },
+        "seo": {
+            "title": "Maison Lune",
+            "description": "Block-printed linens and handmade paper goods from our Jaipur workshop, printed in small runs and sent across India."
+        }
+    },
+    "pages": [
+        {
+            "title": "Home",
+            "slug": "",
+            "kind": "home",
+            "seo_title": "",
+            "seo_description": "",
+            "sections": [
+                {
+                    "id": "lune-home-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Cloth and paper, made slowly.",
+                        "text": "Block-printed linens and handmade paper goods from our Jaipur workshop, printed in small runs and sent across India.",
+                        "image": "demo:cloth-fold",
+                        "layout": "auto",
+                        "button_label": "Shop the collection",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#shop"
+                        },
+                        "button2_label": "Read our story",
+                        "button2_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#about"
+                        },
+                        "height": 620,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "lune-home-about",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "About Maison Lune",
+                        "body": "<p>Maison Lune is a two-person label in Jaipur. We print cotton by hand with carved wooden blocks and plant dyes, and bind notebooks from rag paper made a few streets away in Sanganer.</p><p>Each run is small, usually thirty to fifty pieces. The madder reds shift a little from batch to batch and the paper keeps its deckled edge, so no two sets are quite alike.</p><p>We sell only what we print ourselves. When a run sells out, the next one is usually ready within four weeks.</p>",
+                        "layout": "beside",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "about"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "lune-home-shop",
+                    "type": "featured-products",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "The collection",
+                        "text": "",
+                        "source": "newest",
+                        "products": [],
+                        "limit": 12,
+                        "layout": "grid",
+                        "card_icon": "none",
+                        "fit": "cover",
+                        "show_search": true,
+                        "background": "",
+                        "anchor": "shop"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "lune-home-contact",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Questions about a piece or an order?",
+                        "text": "",
+                        "email": "hello@maisonlune.example",
+                        "phone": "",
+                        "address": "",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "Shop",
+            "slug": "shop",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Block-printed napkins, runners and throws, and handmade paper goods from Jaipur.",
+            "sections": [
+                {
+                    "id": "lune-shop-list",
+                    "type": "featured-products",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Shop",
+                        "text": "Every run is printed by hand in Jaipur, so colours shift a little from batch to batch.",
+                        "source": "newest",
+                        "products": [],
+                        "limit": 24,
+                        "layout": "grid",
+                        "card_icon": "none",
+                        "fit": "cover",
+                        "show_search": true,
+                        "background": "",
+                        "anchor": "shop"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "About",
+            "slug": "about",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "A two-person textile and paper label printing by hand in Jaipur.",
+            "sections": [
+                {
+                    "id": "lune-about-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Printed by hand in Jaipur.",
+                        "text": "Two of us, a twelve-metre printing table and a family of block carvers in Bagru who have cut our designs since the first run.",
+                        "image": "demo:paper-diptych",
+                        "layout": "auto",
+                        "button_label": "",
+                        "button_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 560,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "lune-about-block",
+                    "type": "image-with-text",
+                    "hidden": false,
+                    "settings": {
+                        "image": "demo:studio-window",
+                        "heading": "From block to cloth",
+                        "body": "<p>Our blocks are carved from sheesham wood in Bagru. A single napkin design needs three blocks, one for each colour, and each block is pressed by hand a few hundred times a run.</p><p>Once printed, the cloth is left in the sun to fix the dyes, then washed until the water runs clear. It softens with every wash after that.</p>",
+                        "button_label": "Shop napkins and throws",
+                        "button_link": {
+                            "kind": "page",
+                            "page": "shop",
+                            "url": null
+                        },
+                        "image_side": "right",
+                        "ratio": "auto",
+                        "fit": "cover",
+                        "background": "surface",
+                        "anchor": "process"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "lune-about-gallery",
+                    "type": "gallery",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "From the workshop",
+                        "text": "",
+                        "layout": "mosaic",
+                        "columns": 3,
+                        "ratio": "auto",
+                        "background": "",
+                        "anchor": "workshop"
+                    },
+                    "blocks": [
+                        {
+                            "id": "lune-g1",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:cloth-fold",
+                                "caption": "Madder on cotton, drying in the sun"
+                            }
+                        },
+                        {
+                            "id": "lune-g2",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:paper-diptych",
+                                "caption": "Sanganer rag paper, deckle left on"
+                            }
+                        },
+                        {
+                            "id": "lune-g3",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:poster-type",
+                                "caption": "The moon print, two colours"
+                            }
+                        },
+                        {
+                            "id": "lune-g4",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:studio-window",
+                                "caption": "Window check on the loom"
+                            }
+                        },
+                        {
+                            "id": "lune-g5",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:cloth-fold",
+                                "caption": "A runner in the crescent repeat"
+                            }
+                        },
+                        {
+                            "id": "lune-g6",
+                            "type": "image",
+                            "settings": {
+                                "image": "demo:paper-diptych",
+                                "caption": "Notebooks waiting to be sewn"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "lune-about-quotes",
+                    "type": "testimonials",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Kind words",
+                        "background": "surface",
+                        "anchor": "reviews"
+                    },
+                    "blocks": [
+                        {
+                            "id": "lune-q-priya",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "The napkins have softened beautifully after a year of washing, and the red has only deepened.",
+                                "name": "Priya Nair",
+                                "role": "Bengaluru"
+                            }
+                        },
+                        {
+                            "id": "lune-q-arjun",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "I sketch in the Sanganer notebooks. The paper takes ink and watercolour without bleeding through.",
+                                "name": "Arjun Rao",
+                                "role": "Hyderabad"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Contact",
+            "slug": "contact",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Write to Maison Lune about an order, wholesale or custom table linen.",
+            "sections": [
+                {
+                    "id": "lune-contact-main",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Write to the workshop",
+                        "text": "We reply within two working days. For wholesale or custom table linen, tell us the sizes and quantities you have in mind.",
+                        "email": "hello@maisonlune.example",
+                        "phone": "",
+                        "address": "Maison Lune, Kishanpole Bazaar\nJaipur 302001",
+                        "map_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://www.google.com/maps/search/?api=1&query=Kishanpole+Bazaar%2C+Jaipur"
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "Questions and answers",
+            "slug": "faq",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Washing, colour, paper and delivery questions about Maison Lune.",
+            "sections": [
+                {
+                    "id": "lune-faq-list",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Questions and answers",
+                        "text": "Anything else? Write to hello@maisonlune.example.",
+                        "layout": "beside",
+                        "background": "",
+                        "anchor": "faq"
+                    },
+                    "blocks": [
+                        {
+                            "id": "lune-f1",
+                            "type": "question",
+                            "settings": {
+                                "question": "How do I wash block-printed cotton?",
+                                "answer": "Wash it cold and on its own for the first two washes, then with similar colours. Dry it in the shade; strong sun fades plant dyes over time."
+                            }
+                        },
+                        {
+                            "id": "lune-f2",
+                            "type": "question",
+                            "settings": {
+                                "question": "Why is my napkin a slightly different red?",
+                                "answer": "Madder is a plant dye, and every dye bath comes out a little different. We think that is part of the cloth, not a fault."
+                            }
+                        },
+                        {
+                            "id": "lune-f3",
+                            "type": "question",
+                            "settings": {
+                                "question": "Can I write on the rag paper with a fountain pen?",
+                                "answer": "Yes. The paper is sized so ink sits on the surface and does not feather."
+                            }
+                        },
+                        {
+                            "id": "lune-f4",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you make custom sizes?",
+                                "answer": "For table linen, yes, in runs of ten or more. Write with the size and colours and we will send a price."
+                            }
+                        },
+                        {
+                            "id": "lune-f5",
+                            "type": "question",
+                            "settings": {
+                                "question": "How long does delivery take?",
+                                "answer": "We send orders within three working days. Most cities receive them two to five days later."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Shipping and returns",
+            "slug": "shipping-returns",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Delivery times, damages and returns at Maison Lune.",
+            "sections": [
+                {
+                    "id": "lune-ship-text",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Shipping and returns",
+                        "body": "<p><strong>Sample wording.</strong> Replace this page with your own delivery and returns policy before you publish your store.</p><h2>Delivery</h2><ul><li>Free delivery on orders over ₹2,000. Smaller orders pay a flat ₹150.</li><li>We send orders within three working days by tracked courier.</li><li>Most cities receive orders two to five days after dispatch.</li></ul><h2>Breakages</h2><p>If something arrives damaged, send us a photograph within 48 hours of delivery and we will replace it or refund it in full.</p><h2>Returns</h2><p>Unused pieces can be returned within 10 days of delivery. Write to us first for the return address. We refund to the original payment method within 5 working days of receiving the return.</p><h2>Questions</h2><p>Write to <a href=\"mailto:hello@maisonlune.example\">hello@maisonlune.example</a> and we will reply within two working days.</p>",
+                        "layout": "stacked",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "policy"
+                    },
+                    "blocks": []
+                }
+            ]
+        }
+    ]
+}

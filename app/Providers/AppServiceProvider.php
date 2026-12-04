@@ -22,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(AuthInterface::class, AuthRepository::class);
+        // Page builder: one section library per request; the renderer resolves pictures from the
+        // current site's media library.
+        $this->app->singleton(\App\Site\Sections\Registry::class);
+        $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
     }
 
     /**

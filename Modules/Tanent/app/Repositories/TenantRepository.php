@@ -28,10 +28,10 @@ class TenantRepository implements TenantInterface
             ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'created_at']);
     }
 
-    public function reserve(User $owner, string $name, string $slug, string $type): Tenant
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null): Tenant
     {
         try {
-            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type) {
+            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey) {
                 $id = (string) Str::uuid();
                 $domain = $slug.'.'.config('tenancy.platform_domain');
                 $workspace = Workspace::create([
@@ -59,6 +59,8 @@ class TenantRepository implements TenantInterface
                 ]);
 
                 $tenant->setInternal('db_name', $tenant->schema_name);
+                // Stored in the tenant's data column; provisioning seeds the site from this preset.
+                $tenant->template_key = $templateKey;
                 $tenant->save();
                 if ($tenant->domains()->getRelated()->newQuery()->whereRaw('lower(domain) = ?', [$domain])->exists()) {
                     throw ValidationException::withMessages(['domain' => 'This subdomain is unavailable.']);

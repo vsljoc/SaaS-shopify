@@ -1,0 +1,154 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Models\Tenant;
+use App\Models\Tenant\SitePage;
+use App\Models\User;
+use App\Repositories\SitePageRepository;
+use App\Repositories\SiteProductRepository;
+use App\Repositories\SiteProjectRepository;
+use App\Models\SiteProduct;
+use App\Support\SiteContent;
+use App\Site\Sections\Registry;
+use App\Site\SiteRenderContextFactory;
+use App\Site\TemplateRegistry;
+use App\Support\CanonicalJson;
+use App\Support\SiteAccess;
+use App\Support\TenantScope;
+
+/**
+ * Everything the editor needs to start: the site, its pages with their publish state, the draft
+ * theme, the section library for this kind of site, accent presets, templates and the API URLs.
+ * The same document is served by GET /sites/{id}/editor/state and embedded in the editor page.
+ */
+class SiteEditorService
+{
+    public function __construct(
+        private readonly SitePageRepository $pages,
+        private readonly SitePageService $pageService,
+        private readonly SiteRenderContextFactory $contexts,
+        private readonly Registry $registry,
+        private readonly TemplateRegistry $templates,
+        private readonly SiteProjectRepository $projects,
+        private readonly SiteProductRepository $products,
+    ) {}
+
+    public function state(User $actor, Tenant $site): array
+    {
+        SiteAccess::authorizeManage($actor, $site);
+        $kind = (string) $site->site_type;
+        $snapshot = TenantScope::run($site, function () use ($site, $kind): array {
+            $snapshot = $this->pages->snapshot($site);
+            $snapshot['draft'] = is_array($snapshot['theme']['draft'] ?? null) ? $snapshot['theme']['draft'] : $this->contexts->defaultTheme($site);
+            $snapshot['media'] = $this->pageService->mediaFor([], $snapshot['draft']);
+            $snapshot['projects'] = $kind === 'dynamic_website' ? $this->projects->pickerForCurrentTenant() : [];
+
+            return $snapshot;
+        });
+        $document = $snapshot['theme'];
+        $published = is_array($document['published'] ?? null) ? $document['published'] : null;
+        $themeStatus = $published === null ? 'draft' : (CanonicalJson::same($snapshot['draft'], $published) ? 'live' : 'changed');
+        $template = $this->templates->forContent($snapshot['draft'], $kind)
+            ?? $this->templates->get((string) array_key_first($this->templates->allFor($kind)), $kind);
+        $presets = [];
+        foreach (array_keys($this->registry->forKind($kind)) as $key) {
+            $presets[$key] = $this->registry->make($key);
+        }
+
+        return [
+            'site' => [
+                'id' => $site->id,
+                'name' => $site->store_name,
+                'kind' => $kind,
+                'host' => $site->platform_host,
+                'url' => $site->publicUrl('/'),
+                'template_key' => $snapshot['draft']['template_key'] ?? null,
+            ],
+            'pages' => $snapshot['pages']->map(fn (SitePage $page): array => $this->pageService->summary($site, $page))->values()->all(),
+            'theme' => $snapshot['draft'],
+            'theme_status' => $themeStatus,
+            'theme_saved_at' => $document['draft_saved_at'] ?? null,
+            'published_at' => $document['published_at'] ?? null,
+            'definitions' => $this->registry->definitions($kind),
+            // A new section of each type, with its defaults, ready to insert.
+            'presets' => (object) $presets,
+            // The current template's colours with the chosen accent applied.
+            'template_theme' => array_intersect_key($template['theme'] ?? [], array_flip(['canvas', 'ink', 'accent', 'surface'])),
+            'projects' => $snapshot['projects'],
+            'media' => $snapshot['media'],
+            'accents' => $this->accents($template),
+            'templates' => array_values(array_map(static fn (array $t): array => [
+                'key' => $t['key'], 'name' => $t['name'], 'description' => $t['description'],
+                'thumbnail' => global_asset($t['thumbnail']), 'accent' => $t['theme']['accent'],
+            ], array_map(fn (string $key): array => $this->templates->get($key, $kind), array_keys($this->templates->allFor($kind))))),
+            'urls' => $this->urls($site),
+        ];
+    }
+
+    /**
+     * The editor's products picker: up to 20 products by id (in the order given) or by name,
+     * newest first, drafts included.
+     *
+     * @param  list<int>  $ids
+     * @return list<array{id: int, name: string, price_minor: int, thumb: ?string, status: string}>
+     */
+    public function products(User $actor, Tenant $site, ?string $search, array $ids): array
+    {
+        SiteAccess::authorizeManage($actor, $site);
+        abort_unless($site->site_type === 'ecommerce', 404);
+        $search = $search !== null ? mb_substr(trim($search), 0, 100) : null;
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id) => $id > 0))), 0, 50);
+
+        return TenantScope::run($site, fn (): array => $this->products->pickerForCurrentTenant($search, $ids, 20)
+            ->map(static fn (SiteProduct $p): array => [
+                'id' => (int) $p->id,
+                'name' => (string) $p->name,
+                'price_minor' => (int) $p->price_minor,
+                'thumb' => SiteContent::imageUrl($p),
+                'status' => (string) $p->status,
+            ])->values()->all());
+    }
+
+    /** @return list<array{key: string, name: string, color: string}> */
+    private function accents(?array $template): array
+    {
+        $base = $template ? $this->templates->get($template['key'], $template['category']) : null;
+        $accents = [['key' => 'template', 'name' => 'Template colour', 'color' => $base['theme']['accent'] ?? '#000000']];
+        foreach (TemplateRegistry::ACCENTS as $key => $color) {
+            $accents[] = ['key' => $key, 'name' => ucfirst($key), 'color' => $color];
+        }
+
+        return $accents;
+    }
+
+    /** API addresses; "{id}" is replaced by the page, revision or media id. */
+    private function urls(Tenant $site): array
+    {
+        $id = ['tenantId' => $site->id];
+        $base = route('sites.editor', $id);
+
+        return [
+            'editor' => $base,
+            'state' => route('sites.editor.state', $id),
+            'pages' => route('sites.editor.pages.store', $id),
+            'page' => $base.'/pages/{id}',
+            'theme' => route('sites.editor.theme', $id),
+            'publish' => route('sites.editor.publish', $id),
+            'revisions' => route('sites.editor.revisions', $id),
+            'restore' => $base.'/revisions/{id}/restore',
+            'media' => route('sites.media.index', $id),
+            'media_item' => route('sites.media.index', $id).'/{id}',
+            'preview' => route('sites.preview', $id),
+            'preview_page' => route('sites.preview', $id).'/{id}',
+            'live' => $site->publicUrl('/'),
+            'dashboard' => route('dashboard'),
+            // Products picker (JSON: ?q= or ?ids=1,2); the admin lists are manage_*.
+            'products' => $site->site_type === 'ecommerce' ? route('sites.editor.products', $id) : null,
+            'manage_products' => $site->site_type === 'ecommerce' ? route('sites.products', $id) : null,
+            'manage_projects' => $site->site_type === 'dynamic_website' ? route('sites.projects', $id) : null,
+        ];
+    }
+}

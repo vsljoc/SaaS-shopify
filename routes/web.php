@@ -6,7 +6,10 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\WorkspaceInvitationController;
 use App\Http\Controllers\BillingPlanController;
 use App\Http\Controllers\PlatformWebhookController;
-use App\Http\Controllers\SitePresentationController;
+use App\Http\Controllers\SiteEditorController;
+use App\Http\Controllers\SiteMediaController;
+use App\Http\Controllers\SitePreviewController;
+use App\Http\Middleware\ForceJsonResponse;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteProjectController;
 use App\Http\Controllers\AccountSettingsController;
@@ -74,14 +77,37 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.edit');
         Route::put('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'update'])
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.update');
-        Route::get('/sites/{tenantId}/design', [SitePresentationController::class, 'edit'])
+        // The old design screen's address now opens the page builder.
+        Route::get('/sites/{tenantId}/design', [SiteEditorController::class, 'design'])
             ->whereUuid('tenantId')->name('sites.design');
-        Route::put('/sites/{tenantId}/design', [SitePresentationController::class, 'update'])
-            ->whereUuid('tenantId')->name('sites.design.update');
-        Route::get('/sites/{tenantId}/preview', [SitePresentationController::class, 'preview'])
-            ->whereUuid('tenantId')->name('sites.preview');
-        Route::post('/sites/{tenantId}/publish', [SitePresentationController::class, 'publish'])
-            ->whereUuid('tenantId')->name('sites.publish');
+
+        // Page builder: editor screen, draft preview and the editor's JSON API.
+        Route::get('/sites/{tenantId}/editor', [SiteEditorController::class, 'show'])
+            ->whereUuid('tenantId')->name('sites.editor');
+        Route::get('/sites/{tenantId}/preview/{pageId?}', SitePreviewController::class)
+            ->whereUuid('tenantId')->whereNumber('pageId')->name('sites.preview');
+        Route::middleware(ForceJsonResponse::class)->prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
+            Route::get('/editor/state', [SiteEditorController::class, 'state'])->name('sites.editor.state');
+            Route::get('/editor/products', [SiteEditorController::class, 'products'])->name('sites.editor.products');
+            Route::post('/editor/pages', [SiteEditorController::class, 'storePage'])->name('sites.editor.pages.store');
+            Route::get('/editor/pages/{pageId}', [SiteEditorController::class, 'page'])
+                ->whereNumber('pageId')->name('sites.editor.pages.show');
+            Route::put('/editor/pages/{pageId}', [SiteEditorController::class, 'updatePage'])
+                ->whereNumber('pageId')->name('sites.editor.pages.update');
+            Route::delete('/editor/pages/{pageId}', [SiteEditorController::class, 'destroyPage'])
+                ->whereNumber('pageId')->name('sites.editor.pages.destroy');
+            Route::put('/editor/theme', [SiteEditorController::class, 'updateTheme'])->name('sites.editor.theme');
+            Route::post('/editor/publish', [SiteEditorController::class, 'publish'])->name('sites.editor.publish');
+            Route::get('/editor/revisions', [SiteEditorController::class, 'revisions'])->name('sites.editor.revisions');
+            Route::post('/editor/revisions/{revisionId}/restore', [SiteEditorController::class, 'restore'])
+                ->whereNumber('revisionId')->name('sites.editor.revisions.restore');
+            Route::get('/media', [SiteMediaController::class, 'index'])->name('sites.media.index');
+            Route::post('/media', [SiteMediaController::class, 'store'])->middleware('throttle:60,1')->name('sites.media.store');
+            Route::patch('/media/{mediaId}', [SiteMediaController::class, 'update'])
+                ->whereNumber('mediaId')->name('sites.media.update');
+            Route::delete('/media/{mediaId}', [SiteMediaController::class, 'destroy'])
+                ->whereNumber('mediaId')->name('sites.media.destroy');
+        });
         Route::get('/sites/{tenantId}/team', [WorkspaceInvitationController::class, 'team'])
             ->whereUuid('tenantId')->name('sites.team');
         Route::post('/sites/{tenantId}/invitations', [WorkspaceInvitationController::class, 'store'])
