@@ -46,6 +46,9 @@
 .who-cell > div span { display: block; font-size: 13px; color: var(--muted); }
 .items-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .items-cell img { width: 32px; height: 32px; flex: none; border-radius: 6px; object-fit: cover; background: var(--panel); }
+.items-cell__text { display: grid; min-width: 0; }
+.items-cell__text small { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+@media (max-width: 989px) { .items-cell__text small { display: none; } }
 .orders-table .o-date { white-space: nowrap; }
 .orders-table .o-date span { display: block; font-size: 13px; color: var(--muted); }
 .orders-table .o-total { font-weight: 600; white-space: nowrap; }
@@ -99,6 +102,7 @@
 .line-items td:last-child { padding-right: 0; }
 .line-items .thumb { width: 52px; height: 52px; }
 .line-items .name { font-weight: 600; }
+.line-items .variant { display: block; margin-top: 1px; font-size: 13px; overflow-wrap: anywhere; }
 .line-items .qty { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .line-items .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .totals { display: grid; gap: 6px; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--edge); font-size: 14px; }
@@ -287,3 +291,116 @@ fieldset.field legend { padding: 0; margin-bottom: 8px; }
 .line-items .thumb-ph { width: 52px; height: 52px; border-radius: 8px; font-size: 18px; }
 .cust-note p, .address .lines { white-space: pre-line; }
 .pager span.btn[aria-disabled="true"] { opacity: .5; }
+
+/* =====================================================================
+   PAYMENTS, SHIPPING AND FULFILMENT (design/notes/PAYMENTS.md)
+   Shipping settings, gateway webhooks and cash on delivery, the order page's shipping panel and
+   payment attempts, and the platform rate card. Every class is new to this group.
+   ===================================================================== */
+
+/* Money and weight inputs keep their affix and a sensible width */
+.money { max-width: 240px; }
+.money .input, .rep .input { font-variant-numeric: tabular-nums; }
+.settings__panel .input-affix:not(:has([aria-invalid="true"])) { border-color: var(--edge); }
+.settings__panel .input-affix:focus-within { border-color: var(--focus); }
+.settings__panel .input-affix .affix { background: var(--raised); }
+.field-row.field-row--3 { gap: 18px; }
+@media (min-width: 750px) { .field-row.field-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.settings__panel .field-row > .field + .field { margin-top: 0; }
+
+/* Shipping mode: two choices, each with its one-line consequence */
+.ship-mode .choice { padding-right: 16px; }
+.ship-mode .choice__text { max-width: 44ch; }
+.ship-mode__rates { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Sections for the other mode or rate type step aside without script (every field still posts). */
+.ship-form:has(input[name="mode"][value="platform"]:checked) .ship-own { display: none; }
+.ship-form:has(input[name="mode"][value="own"]:checked) .ship-studio { display: none; }
+.ship-form:has(input[name="rates[type]"][value="flat"]:checked) .ship-weight { display: none; }
+.ship-form:has(input[name="rates[type]"][value="weight"]:checked) .ship-flat { display: none; }
+.ship-form .settings__panel > .field:first-child, .ship-form .settings__panel > fieldset.field:first-child { margin-top: 0; }
+.ship-sub { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--edge); }
+.ship-sub > .label { display: block; margin-bottom: 4px; }
+.ship-sub > .hint { margin-bottom: 12px; }
+
+/* Repeatable rows (weight slabs, state extras): existing rows plus one empty row work without script */
+.rep { display: grid; gap: 10px; }
+.rep__head, .rep__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 10px; align-items: start; }
+.rep--states .rep__head, .rep--states .rep__row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 44px; }
+.rep__head { font: 600 13px/1.3 var(--font-ui); color: var(--muted); }
+.rep__cell { display: grid; gap: 6px; min-width: 0; }
+.rep__cell .input-affix { max-width: none; }
+.rep__del { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: var(--r-ctl); background: var(--white); color: var(--muted); }
+.rep__del:hover { border-color: #f0b8b1; background: var(--bad-bg); color: var(--bad); }
+.rep__del .icon { width: 16px; height: 16px; }
+.rep__add { justify-self: start; margin-top: 2px; }
+.rep__row.is-new { animation: rep-in .2s var(--ease); }
+@keyframes rep-in { from { opacity: 0; transform: translateY(-4px); } }
+.rep-empty { font-size: 14px; color: var(--muted); }
+/* Phones: a state row puts the state on its own line, the extra and Remove under it. */
+@media (max-width: 749px) {
+  .rep--states .rep__head { display: none; }
+  .rep--states .rep__row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .rep--states .rep__row > .rep__cell:first-child { grid-column: 1 / -1; }
+  .rep--states .rep__row + .rep__row { padding-top: 12px; border-top: 1px solid var(--edge); }
+}
+
+/* Studio's rate card, read-only on the store's shipping page */
+.rate-card { display: grid; margin: 0; font-size: 14px; }
+.rate-card > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--edge); }
+.rate-card > div:first-child { padding-top: 0; border-top: 0; }
+.rate-card dt { color: var(--muted); }
+.rate-card dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.rate-card .dash { color: var(--faint); font-weight: 400; }
+.rate-card + .hint { margin-top: 14px; }
+
+/* Webhook address to paste into the gateway's dashboard */
+.hook { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--edge); }
+.hook h3 { font: 600 15px/1.3 var(--font-ui); }
+.hook > p.hint { margin: 4px 0 14px; }
+.copy-field { display: flex; gap: 8px; min-width: 0; }
+.copy-field .input { flex: 1; min-width: 0; font-size: 14px; background: var(--white); text-overflow: ellipsis; }
+.settings__panel .copy-field .input[readonly] { border-color: var(--edge); color: var(--ink); }
+.copy-field .btn { flex: none; }
+.copy-field .btn .icon { width: 16px; height: 16px; }
+.copy-field .btn.is-copied { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+@media (max-width: 749px) { .copy-field { flex-wrap: wrap; } .copy-field .input { flex: 1 1 100%; } .copy-field .btn { flex: 1 1 auto; } }
+.method-list .sub .num { color: var(--ink); }
+
+/* Order page: shipping panel and the "Mark as shipped" form */
+.ship-panel .panel__head { flex-wrap: wrap; }
+.ship-panel .panel__head .badge { margin-left: auto; }
+.ship-facts { margin-bottom: 18px; }
+.ship-facts:last-child { margin-bottom: 0; }
+.ship-facts a { color: var(--focus); font-weight: 600; }
+.track-out { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.track-out .icon { width: 15px; height: 15px; }
+.ship-studio-note { margin-bottom: 18px; }
+.ship-wait { font-size: 14px; color: var(--muted); }
+.ship-form-order { padding-top: 18px; border-top: 1px solid var(--rule); }
+.ship-facts + .ship-form-order, .ship-studio-note + .ship-form-order { margin-top: 0; }
+.ship-panel > .panel__body > .ship-form-order:first-child { padding-top: 0; border-top: 0; }
+.ship-form-order h3 { margin-bottom: 14px; font: 600 15px/1.3 var(--font-ui); }
+/* "Other courier" asks for the name only when Other is chosen (shown wherever :has is missing). */
+.ship-form-order:has(select[name="courier"] option[value="other"]:not(:checked)) .courier-other { display: none; }
+.ship-done { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.ship-done p { flex: 1 1 220px; font-size: 13px; color: var(--muted); }
+.ship-edit { margin-top: 16px; border-top: 1px solid var(--rule); }
+.ship-edit > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--focus); cursor: pointer; list-style: none; }
+.ship-edit > summary::-webkit-details-marker { display: none; }
+.ship-edit > summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.ship-edit[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
+.ship-edit .ship-form-order { padding-top: 4px; border-top: 0; }
+.totals .cod-row dt { color: var(--muted); }
+
+/* Payment attempts with a gateway, newest first */
+.attempts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.attempts h3 { font: 600 14px/1.3 var(--font-ui); }
+.attempts ol { display: grid; margin: 6px 0 0; padding: 0; list-style: none; }
+.attempts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.attempts li:first-child { border-top: 0; padding-top: 4px; }
+.attempts__who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.attempts__who strong { font-weight: 600; }
+.attempts__amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.attempts__sub { grid-column: 1 / -1; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.attempts__err { grid-column: 1 / -1; font-size: 13px; color: var(--bad); overflow-wrap: anywhere; }
+.attempts .badge { min-height: 20px; padding: 1px 7px; font-size: 12px; }

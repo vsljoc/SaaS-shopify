@@ -72,6 +72,8 @@
 /* ---------- Cart ---------- */
 .sfc-flash { margin-bottom: clamp(16px, 2.4vw, 24px); }
 .sf-line__top .num { white-space: nowrap; font-weight: 600; }
+/* The variant bought ("Indigo / M") reads in ink, above the muted price line. */
+.sf-line__meta.sfc-variant { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
 .sf-line__actions .sf-qty.sfc-qty { width: 140px; }
 .sf-line__actions form { display: contents; }
 .sfc-line-warn { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 600; color: #7a4f00; }
@@ -180,3 +182,203 @@
 .sfc-lost--closed .sfc-lost__text { justify-items: center; }
 .sfc-lost--closed h1 { max-width: 18ch; }
 .sf-footer.sfc-footer-min .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+
+/* =====================================================================
+   PAYMENTS, SHIPPING AND TRACKING (design/notes/PAYMENTS.md)
+   Checkout delivery charge and payment methods, the pay page, parcel tracking on order pages.
+   ===================================================================== */
+
+/* ---------- Checkout: delivery charge, estimate, methods ---------- */
+.sfc-quote-problem { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; }
+.sfc-quote-problem::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #b42318; }
+.sfc-quote-problem p { margin: 0; }
+.sf-totals .sfc-row-label { display: grid; gap: 1px; }
+.sf-totals .sfc-row-label small { font-size: 13px; color: var(--muted); }
+.sf-totals .sfc-free { color: #17663f; font-weight: 600; }
+.sf-totals .sfc-na { color: var(--muted); }
+.sfc-quote.is-updating [data-quote] { opacity: .55; transition: opacity .15s; }
+.sfc-eta { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.sfc-eta strong { color: var(--ink); font-weight: 600; }
+.sfc-select { max-width: 100%; }
+.sfc-pay-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.sf-pay label.sfc-pay-opt:has(input:disabled) { cursor: not-allowed; background: var(--tint); border-style: dashed; }
+.sf-pay label.sfc-pay-opt:has(input:disabled) strong { color: var(--muted); }
+.sfc-pay-why { font-size: 14px; font-weight: 600; color: #7a4f00; }
+.sfc-place[disabled] { cursor: not-allowed; }
+.sfc-no-methods { margin: 0; }
+
+/* ---------- Pay page ---------- */
+.sfc-paypage { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
+@media (min-width: 990px) { .sfc-paypage { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+.sfc-paybox { display: grid; justify-items: start; gap: 18px; max-width: 640px; min-width: 0; }
+.sfc-paybox h1 { font-size: clamp(32px, 4.4vw, 56px); max-width: 16ch; text-wrap: balance; }
+.sfc-paybox__lead { max-width: 46ch; font-size: clamp(17px, 1rem + .3vw, 20px); color: var(--muted); text-wrap: pretty; }
+.sfc-paybox__lead strong { color: var(--ink); font-weight: 600; }
+.sfc-paybox > .sf-alert { width: 100%; }
+.sfc-paynow { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+.sfc-paynow .sf-btn { width: 100%; font-size: 16px; }
+.sfc-paynow .sfc-fine { text-wrap: pretty; }
+.sfc-paystatus:empty { display: none; }
+.sfc-alt { display: grid; gap: 14px; width: 100%; margin-top: 10px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sfc-alt h2 { font: 600 18px/1.3 var(--font-text); }
+.sfc-alt form { display: grid; gap: 12px; }
+.sfc-alt .sf-btn { justify-self: start; }
+.sfc-cancel { display: grid; gap: 4px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
+.sfc-cancel form { display: contents; }
+.sfc-cancel button { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: #8f1d14; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sfc-cancel button:hover { color: #b42318; }
+.sfc-pay-side { display: grid; gap: 22px; }
+.sfc-pay-side > div + div { padding-top: 20px; border-top: 1px solid var(--line); }
+.sfc-pay-side h2 { margin-bottom: 10px; }
+
+/* ---------- Order pages: parcel, payment, estimate ---------- */
+.sfc-parcel { display: grid; gap: 14px; margin-bottom: 22px; padding: 16px; border-radius: var(--radius); background: var(--tint); }
+@media (min-width: 750px) { .sfc-parcel { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+.sfc-parcel dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: 15px; }
+.sfc-parcel dt { color: var(--muted); }
+.sfc-parcel dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.sfc-parcel .sf-btn { justify-self: start; min-height: 44px; padding: 10px 18px; background: var(--surface); }
+.sfc-parcel .sf-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sfc-parcel:last-child { margin-bottom: 0; }
+.sfc-fieldset .sfc-quote-problem + .sf-field { margin-top: 16px; }
+.sfc-parcel--wait { grid-template-columns: minmax(0, 1fr) !important; font-size: 15px; }
+.sfc-pay-line + .sfc-pay-line { margin-top: 4px; }
+.sfc-paylink { margin-top: 14px; }
+.sfc-confirm .sfc-eta { margin-top: 0; padding-top: 0; border-top: 0; font-size: 15px; }
+.sfc-parcel--wait strong, .sfc-eta strong { white-space: nowrap; }
+
+/* =====================================================================
+   SHOPPER ACCOUNT: ADDRESSES, SETTINGS, PASSWORD RESET (design/notes/ACCOUNT.md)
+   Account navigation, saved addresses, the address form, settings panels, "Forgot your
+   password?", and the "Deliver to" choice at checkout.
+   ===================================================================== */
+
+/* ---------- Shared ---------- */
+/* Five account links wrap on phones and tablets, so Sign out is never scrolled out of sight. */
+@media (max-width: 989px) { .sfc-account-nav { flex-wrap: wrap; overflow: visible; padding-bottom: 0; } }
+/* Links in a panel head keep a 44px target without making the row taller. */
+.sfc-panel-head > .sf-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+.sfc-wrap-any { overflow-wrap: anywhere; }
+.sfc-errors h3 { margin: 0 0 6px; font: 600 16px/1.4 var(--font-text); }
+.sfc-errors p { margin-top: 8px; }
+.sfc-errors p .sf-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: inherit; }
+.sfc-narrow { max-width: 760px; }
+.sfc-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 15px/1.2 var(--font-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.sfc-textbtn:hover { text-decoration-thickness: 2px; }
+.sfc-textbtn--bad { color: #8f1d14; }
+.sfc-textbtn--bad:hover { color: #b42318; }
+.sf-btn.sfc-btn-bad { background: #b42318; border-color: #b42318; color: #fff; }
+.sf-btn.sfc-btn-bad.is-pending::after { border-color: #fff; border-right-color: transparent; }
+.sfc-empty-action { margin-top: 8px; }
+
+/* Overview: the default address */
+.sfc-addr-sum__label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 6px; }
+.sfc-addr-sum__note { margin-top: 14px; }
+
+/* ---------- Saved addresses ---------- */
+.sfc-addr-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.sfc-addr-bar p { max-width: 54ch; }
+.sfc-addrs { display: grid; gap: clamp(16px, 2.4vw, 24px); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 750px) { .sfc-addrs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1400px) { .sfc-addrs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sfc-addrs > li { display: grid; min-width: 0; }
+.sfc-addr { display: flex; flex-direction: column; min-width: 0; }
+.sfc-addr--default { border-color: color-mix(in srgb, var(--ink) 45%, var(--canvas)); }
+.sfc-addr__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 28px; margin-bottom: 10px; }
+.sfc-addr__head h2 { margin: 0; overflow-wrap: anywhere; }
+.sfc-addr__body { flex: 1 1 auto; display: grid; align-content: start; gap: 2px; padding-bottom: 16px; }
+.sfc-addr__name { font-weight: 600; overflow-wrap: anywhere; }
+.sfc-addr__phone { margin-top: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sfc-addr__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding-top: 6px; border-top: 1px solid var(--line); }
+.sfc-addr__actions form { display: contents; }
+.sfc-addr__actions .sfc-textbtn--bad { margin-left: auto; }
+
+/* Delete asks first: a popover dialog (no script needed). Without popover support it shows inline. */
+.sfc-pop { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, .22); overflow: auto; }
+.sfc-pop:not(:popover-open) { display: none; }
+@supports not selector(:popover-open) { .sfc-pop { display: block; width: 100%; margin: 12px 0 4px; box-shadow: none; background: var(--tint); } }
+.sfc-pop::backdrop { background: rgba(0, 0, 0, .4); }
+.sfc-pop h3 { font: 600 19px/1.3 var(--font-text); overflow-wrap: anywhere; }
+.sfc-pop p { margin-top: 8px; color: var(--muted); text-wrap: pretty; overflow-wrap: anywhere; }
+.sfc-pop__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.sfc-pop__actions form { display: contents; }
+@media (max-width: 749px) { .sfc-pop__actions .sf-btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sfc-pop:popover-open { animation: sfcpop .16s ease-out; }
+}
+@keyframes sfcpop { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Address form ---------- */
+.sfc-acct-form { display: grid; gap: 18px; }
+.sfc-acct-form .sf-field + .sf-field, .sfc-acct-form .sf-fields + .sf-field, .sfc-acct-form .sf-field + .sf-fields { margin-top: 0; }
+.sfc-acct-form .sfc-errors { margin-bottom: 2px; }
+.sfc-choice-set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sfc-choice-set > legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.sfc-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 750px) { .sfc-choices { display: flex; flex-wrap: wrap; } }
+.sfc-choices label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-weight: 500; cursor: pointer; }
+.sfc-choices label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.sfc-choices input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+/* "Name for this address" only matters for Other; browsers without :has() always show it. */
+.sfc-acct-form:has(input[name="label"][value="home"]:checked, input[name="label"][value="work"]:checked) .sfc-label-other { display: none; }
+.sfc-label-other .sf-input { max-width: 360px; }
+.sfc-check-hint { margin-left: 28px; }
+.sfc-default-note { padding: 12px 14px; border-radius: var(--radius); background: var(--tint); font-size: 14px; color: var(--muted); text-wrap: pretty; }
+.sfc-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 4px; }
+.sfc-form-actions .sf-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 749px) { .sfc-form-actions .sf-btn { flex: 1 1 100%; } }
+
+/* ---------- Settings ---------- */
+.sfc-setting { display: grid; gap: 18px 48px; }
+@media (min-width: 1200px) { .sfc-setting { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.sfc-setting__intro { display: grid; gap: 6px; align-content: start; }
+.sfc-setting__intro h2 { margin: 0; }
+.sfc-setting__intro > p { max-width: 42ch; font-size: 15px; color: var(--muted); text-wrap: pretty; }
+.sfc-setting__intro strong { color: var(--ink); font-weight: 600; }
+.sfc-setting form { display: grid; gap: 18px; max-width: 520px; min-width: 0; }
+.sfc-setting form .sf-field + .sf-field { margin-top: 0; }
+.sfc-setting form > .sf-btn { justify-self: start; }
+@media (max-width: 749px) { .sfc-setting form > .sf-btn { justify-self: stretch; } }
+.sfc-rules { display: grid; gap: 2px; margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.sfc-switch { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; min-height: 44px; cursor: pointer; }
+.sfc-switch__text { display: grid; gap: 2px; min-width: 0; }
+.sfc-switch__text strong { font-size: 15px; font-weight: 600; }
+.sfc-switch input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 46px; height: 28px; margin: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 55%, var(--canvas)); cursor: pointer; transition: background-color .15s; }
+.sfc-switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.sfc-switch input:checked { background: var(--accent); }
+.sfc-switch input:checked::before { transform: translateX(18px); }
+.sfc-switch input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (forced-colors: active) { .sfc-switch input { -webkit-appearance: auto; appearance: auto; } .sfc-switch input::before { display: none; } }
+.sfc-danger { border-color: color-mix(in srgb, #b42318 45%, var(--line)); }
+.sfc-danger .sfc-setting__intro h2 { color: #8f1d14; }
+.sfc-consequences { display: grid; gap: 4px; margin: 2px 0 0; padding-left: 18px; font-size: 15px; max-width: 46ch; }
+.sfc-confirm-word { max-width: 240px; text-transform: none; }
+
+/* ---------- Sign in, forgot and reset password ---------- */
+.sfc-forgot { margin-top: 2px; }
+.sfc-forgot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.sfc-auth .sf-auth__card > .sfc-auth-status { margin-top: 16px; color: #17663f; }
+.sfc-auth .sf-auth__card > .sfc-auth-after { margin-top: 12px; }
+.sfc-auth .sfc-rules { margin-top: 8px; }
+
+/* ---------- Checkout: "Deliver to" ---------- */
+.sfc-deliver-to { min-width: 0; margin: 0 0 20px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); }
+.sfc-deliver-to > legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; }
+.sfc-deliver-to > legend + * { clear: both; }
+.sfc-saved { display: grid; gap: 10px; }
+@media (min-width: 750px) { .sfc-saved { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sfc-saved-opt { display: flex; align-items: flex-start; gap: 12px; min-height: 56px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+.sfc-saved-opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.sfc-saved-opt input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.sfc-saved-text { display: grid; gap: 2px; min-width: 0; }
+.sfc-saved-text strong { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-weight: 600; overflow-wrap: anywhere; }
+.sfc-saved-text .sfc-fine { overflow-wrap: anywhere; }
+.sfc-saved-text .sf-status { padding: 1px 8px; font-size: 12px; }
+.sfc-saved-more { margin-top: 10px; }
+.sfc-saved-more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.sfc-saved-more > summary::-webkit-details-marker { display: none; }
+.sfc-saved-more > summary::after { content: "+"; font-size: 18px; line-height: 1; text-decoration: none; }
+.sfc-saved-more[open] > summary::after { content: "−"; }
+.sfc-saved-more > .sfc-saved { margin-top: 6px; }
+/* Without script the choice can't fill the fields, so it isn't offered: the default stays filled in. */
+@media (scripting: none) { .sfc-deliver-to { display: none; } }

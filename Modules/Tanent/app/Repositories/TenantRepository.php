@@ -22,16 +22,19 @@ class TenantRepository implements TenantInterface
         return $this->accessibleTo($owner)->whereKey($tenantId)->first();
     }
 
+    /** The user's sites; template workspaces (Platform console → Templates) are left out. */
     public function listOwned(User $owner): Collection
     {
-        return $this->accessibleTo($owner)->orderByDesc('created_at')
+        return $this->accessibleTo($owner)
+            ->whereNotIn('id', \App\Models\SiteTemplate::query()->whereNotNull('workspace_tenant_id')->select('workspace_tenant_id'))
+            ->orderByDesc('created_at')
             ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'created_at']);
     }
 
-    public function reserve(User $owner, string $name, string $slug, string $type): Tenant
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false): Tenant
     {
         try {
-            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type) {
+            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey, $templateWorkspace) {
                 $id = (string) Str::uuid();
                 $domain = $slug.'.'.config('tenancy.platform_domain');
                 $workspace = Workspace::create([
@@ -59,6 +62,11 @@ class TenantRepository implements TenantInterface
                 ]);
 
                 $tenant->setInternal('db_name', $tenant->schema_name);
+                // Stored in the tenant's data column; provisioning seeds the site from this preset.
+                $tenant->template_key = $templateKey;
+                if ($templateWorkspace) {
+                    $tenant->template_workspace = true;
+                }
                 $tenant->save();
                 if ($tenant->domains()->getRelated()->newQuery()->whereRaw('lower(domain) = ?', [$domain])->exists()) {
                     throw ValidationException::withMessages(['domain' => 'This subdomain is unavailable.']);

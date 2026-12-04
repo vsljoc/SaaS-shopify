@@ -17,7 +17,10 @@ use Illuminate\Support\Facades\DB;
  */
 class StoreOrderRepository
 {
-    public function __construct(private readonly SitePresentationRepository $presentations) {}
+    public function __construct(
+        private readonly SiteThemeRepository $themes,
+        private readonly VariantStockRepository $stock,
+    ) {}
 
     /**
      * One page of orders (optionally one status), the count per status and the time the oldest
@@ -51,7 +54,7 @@ class StoreOrderRepository
     {
         return $this->within($site, fn (): array => [
             'publishedProducts' => SiteProduct::query()->where('status', 'published')->count(),
-            'published' => is_array($this->presentations->readCurrentTenant()['published'] ?? null),
+            'published' => $this->themes->publishStateForCurrentTenant()['published'],
         ]);
     }
 
@@ -60,7 +63,7 @@ class StoreOrderRepository
     {
         return $this->within($site, fn (): array => [
             'order' => Order::query()
-                ->with(['items' => fn ($query) => $query->orderBy('id'), 'customer', 'statusHistory'])
+                ->with(['items' => fn ($query) => $query->orderBy('id'), 'customer', 'statusHistory', 'payments'])
                 ->findOrFail($orderId),
             'openOrders' => Order::query()->whereIn('status', Order::openStatuses())->count(),
         ]);
@@ -82,7 +85,9 @@ class StoreOrderRepository
 
     public function setStatus(Order $order, string $status, ?string $note, string $changedBy): void
     {
-        $order->update(['status' => $status]);
+        $order->update(['status' => $status]
+            + ($status === Order::STATUS_SHIPPED && $order->shipped_at === null ? ['shipped_at' => now()] : [])
+            + ($status === Order::STATUS_DELIVERED ? ['delivered_at' => now()] : []));
         $order->addStatusEntry($status, $note, $changedBy);
     }
 
@@ -93,21 +98,20 @@ class StoreOrderRepository
     }
 
     /**
-     * Puts the order's quantities back on the products that still exist. Products are locked in
-     * id order, the same way checkout locks them, so the two cannot deadlock.
+     * Puts the order's quantities back on the variants that still exist and brings their
+     * products' totals in step. Rows are locked variants first, then products, each in id order,
+     * the same way checkout locks them, so the two cannot deadlock. Lines whose variant was
+     * deleted are not restocked (the owner adjusts stock in Products).
      */
     public function restock(Order $order): void
     {
-        $quantities = $order->items()->whereNotNull('product_id')
-            ->selectRaw('product_id, sum(quantity) as quantity')->groupBy('product_id')
-            ->pluck('quantity', 'product_id');
-        if ($quantities->isEmpty()) {
-            return;
-        }
-        $products = SiteProduct::query()->whereKey($quantities->keys()->all())->orderBy('id')->lockForUpdate()->get();
-        foreach ($products as $product) {
-            $product->increment('stock_quantity', (int) $quantities[$product->id]);
-        }
+        $quantities = $order->items()->whereNotNull('variant_id')
+            ->selectRaw('variant_id, sum(quantity) as quantity')->groupBy('variant_id')
+            ->pluck('quantity', 'variant_id')
+            ->mapWithKeys(static fn ($quantity, $variantId): array => [(int) $variantId => (int) $quantity])
+            ->all();
+
+        $this->stock->putBack($quantities);
     }
 
     private function within(Tenant $site, Closure $callback): mixed

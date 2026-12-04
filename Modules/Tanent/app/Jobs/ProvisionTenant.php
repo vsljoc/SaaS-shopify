@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace Modules\Tanent\Jobs;
 
 use App\Models\Tenant;
+use App\Models\User;
+use App\Site\PresetInstaller;
+use App\Site\SitePresets;
+use App\Site\TemplateAssets;
+use App\Site\TemplateRegistry;
+use App\Support\TenantMigrator;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Connection;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -20,6 +26,9 @@ class ProvisionTenant implements ShouldQueue
     public int $tries = 4;
     public int $timeout = 60;
     public array $backoff = [5, 30, 120];
+
+    /** Template pictures copied during this attempt, removed again when it fails. */
+    private array $copiedFiles = [];
 
     public function __construct(public readonly string $tenantId) {}
 
@@ -34,30 +43,21 @@ class ProvisionTenant implements ShouldQueue
                     return;
                 }
 
-                $schema = Tenant::schemaFor($tenant->id);
-                if ($central->getDriverName() !== 'pgsql' || $schema !== $tenant->schema_name
-                    || $schema !== $tenant->database()->getName()
-                    || $central->getName() !== $tenant->database()->getTemplateConnectionName()) {
-                    throw new RuntimeException('Invalid provisioning configuration.');
-                }
+                $migrator = app(TenantMigrator::class);
+                $migrator->assertSafe($central, $tenant);
+                TenantMigrator::categoryFolder((string) $tenant->site_type);
 
-                // Transactional PostgreSQL DDL keeps the schema, migrations and activation atomic.
-                $previousPath = $central->scalar('show search_path');
-                $category = match ($tenant->site_type) {
-                    'ecommerce' => 'Ecommerce',
-                    'dynamic_website' => 'Dynamicwebsite',
-                    default => throw new RuntimeException('Invalid site category.'),
-                };
+                // Transactional PostgreSQL DDL keeps the schema, migrations, starter content and
+                // activation atomic.
                 $tenant->database()->manager()->createDatabase($tenant);
-                $central->selectOne("select set_config('search_path', ?, true)", [$schema]);
-                if (Artisan::call('migrate', [
-                    '--database' => $central->getName(),
-                    '--path' => ['database/migrations/tenant', 'database/migrations/tenant/'.$category],
-                    '--force' => true,
-                ]) !== 0) {
-                    throw new RuntimeException('Tenant migrations failed.');
-                }
-                $central->selectOne("select set_config('search_path', ?, true)", [$previousPath]);
+                $migrator->migrate($central, $tenant);
+                // Central reads (owner, template preset) happen before the search path moves to
+                // the tenant schema.
+                $ownerEmail = User::query()->whereKey($tenant->owner_id)->value('email');
+                // A template workspace keeps the template's sample addresses (…@….example), so the
+                // platform owner's address never ends up in a released template.
+                $preset = $this->starterPreset($tenant, is_string($ownerEmail) && ! ($tenant->template_workspace ?? false) ? $ownerEmail : null);
+                $migrator->inSchema($central, $tenant, fn (Connection $schema) => $this->seedStarterContent($schema, $tenant, $preset));
 
                 $tenant->domains()->create(['domain' => $tenant->platform_host]);
                 $tenant->status = 'active';
@@ -65,9 +65,39 @@ class ProvisionTenant implements ShouldQueue
                 $tenant->save();
             });
         } catch (Throwable $failure) {
+            app(TemplateAssets::class)->deleteFiles($this->copiedFiles);
+            $this->copiedFiles = [];
             $incident = $this->recordFailure($failure);
             throw new RuntimeException('Site provisioning failed. Reference '.$incident);
         }
+    }
+
+    /**
+     * The chosen template's preset (theme + draft pages, not published) with the site's name in
+     * the header and footer and the owner's email in place of the sample addresses. A missing or
+     * invalid preset falls back to the minimal one. Reads central tables: call it before the
+     * search path moves to the tenant schema.
+     */
+    private function starterPreset(Tenant $tenant, ?string $ownerEmail): array
+    {
+        $templates = app(TemplateRegistry::class);
+        $key = is_string($tenant->template_key ?? null) ? $tenant->template_key : '';
+        if (! $templates->get($key, (string) $tenant->site_type)) {
+            $key = (string) array_key_first($templates->allFor((string) $tenant->site_type));
+        }
+
+        return app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail]);
+    }
+
+    /** Installs the preset and copies the template's pictures into the site's media library. */
+    private function seedStarterContent(Connection $schema, Tenant $tenant, array $preset): void
+    {
+        if ($schema->table('site_pages')->exists()) {
+            return;
+        }
+        $copied = app(TemplateAssets::class)->copyToSite($tenant, $preset['assets'] ?? []);
+        $this->copiedFiles = $copied['files'];
+        app(PresetInstaller::class)->install($schema, $preset, null, $copied['rows']);
     }
 
     public function failed(?Throwable $failure): void

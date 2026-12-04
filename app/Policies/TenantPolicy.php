@@ -23,7 +23,8 @@ class TenantPolicy
 
     public function manage(User $user, Tenant $tenant): bool
     {
-        return in_array($user->role, ['admin', 'customer_owner', 'customer_admin'], true)
+        // The platform owner manages the template workspaces they created (Platform console → Templates).
+        return in_array($user->role, ['admin', 'customer_owner', 'customer_admin', 'super_admin'], true)
             && $tenant->status === 'active'
             && $user->hasVerifiedEmail()
             && DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')

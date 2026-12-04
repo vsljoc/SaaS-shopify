@@ -336,3 +336,99 @@ same CSS, so they cannot drift.
 Still open: display time zone (times show in UTC), password reset, staff role permissions,
 real payment gateways in checkout, shipping and tax, product/project delete, unpublish, custom
 domains, and the rest of the roadmap phases.
+
+## Templates as data, authored in the editor (2026-12-06)
+
+Contract: `design/notes/TEMPLATES.md`.
+
+- **Central tables** `site_templates` (key, kind, name, description, style, palette overrides,
+  status draft/published/hidden, current version and preset, thumbnail, workspace site, based_on,
+  gallery order, builtin) and `site_template_versions` (every release kept). The four templates
+  that lived in code are built-in rows; their preset stays in `resources/templates/<key>.json`
+  until the first release from the editor.
+- **Styles** (`TemplateRegistry::STYLES`): the four design families the storefront CSS knows.
+  A template picks one and may override its colours (contrast-checked: white text on the accent,
+  text on background and cards); the storefront sets `data-template` from the style and the
+  colours inline. `TemplateRegistry` reads the rows once per request or job (scoped binding):
+  `get()` any template (sites keep working when theirs is hidden), `selectable()` and `allFor()`
+  gallery templates only (new sites, template switch, picker).
+- **Workspace**: each template is edited in a normal site (`tpl-<key>`) owned by the platform
+  owner, with the normal editor. The editor shows a workspace bar and offers no other template;
+  workspaces are left out of "My sites".
+- **Release** (`TemplateReleaseService`): the workspace's published pages and theme become a
+  portable preset: page links by slug, pictures copied to `templates/<key>/v<n>/` and referenced
+  as `asset:m<id>`, catalogue links to `/shop`, catalogue pickers emptied, up to 8 products or
+  6 projects kept as preview samples. Validated by building it before it is stored; files removed
+  on failure. Restore releases an old version again as a new one.
+- **New sites** (`ProvisionTenant`): the preset is built before the search path moves to the
+  tenant schema; `TemplateAssets::copyToSite` copies its pictures into the site's media folder and
+  `PresetInstaller` inserts them as media rows, so owners can replace them like any upload.
+- **Preview** `/templates/{key}/preview` renders the stored preset with its pictures and samples;
+  drafts only for the platform owner (`?from=console` ribbon: back to the template, open in editor).
+- **Console** (`/platform/templates`, `can:manage-templates`): list, new template (name, key,
+  kind, style, start from, description), template page (release with note, gallery visibility,
+  workspace, details, colours, thumbnail, versions with restore). Designs in
+  `design/pages/platform-template*.html`.
+
+## Design controls, Elementor-style (2026-12-06)
+
+Contract: `design/notes/STYLE.md`.
+
+- **Section style** (`section.style`, validated by `App\Site\Sections\SectionStyle`): background
+  colour, gradient (linear/radial, angle) or picture (fit, position, fixed on desktop, overlay
+  colour and strength); text, heading and button colours (auto light text on dark grounds,
+  readable button text picked by contrast); alignment; heading font, size (scales down on phones),
+  weight, capitals, letter spacing; body font, size, line height; space above/below, content
+  width, corner radius; hide on phone/tablet/desktop. The header takes colours, fonts and a
+  background colour only (it is sticky). Defaults are dropped, so unstyled sections store nothing.
+- **Rendering:** the renderer wraps styled sections in `.sf-sx` with classes and CSS variables
+  (`resources/css/parts/sf-style.css`); in the editor every section is wrapped so the frame
+  restyles it live through `resources/js/section-style.js`, the editor's port of
+  `SectionStyle::attributes()`. Pages load one Google Fonts link for the fonts they use
+  (`App\Site\Fonts`: 29 families, Hindi ones included).
+- **Site style** (Theme → Site style, `theme.style`): own colours (contrast warnings), heading and
+  body fonts, text size, corner radius, button shape (pill/square).
+- **Pictures:** a background picture counts as an image field everywhere (media in use, template
+  releases, new sites from templates, previews).
+- **Rich text:** underline, strike, H2–H4, quote, alignment, text colour, highlight, four sizes and
+  clear formatting; the sanitiser keeps only colour, highlight, size (10–96px / 0.5–4em),
+  alignment and underline/strike styles.
+- **Editor:** Content / Style tabs on every section, Site style panel, full rich-text toolbar;
+  designs `design/pages/editor--style*.html`, `editor--site-style.html`, `editor--text-toolbar.html`.
+
+## Payments, shipping charges and fulfilment (2026-12-06)
+
+Contract: `design/notes/PAYMENTS.md`.
+
+- **Online payments** with the store's own Razorpay (Orders + Checkout.js, signature check,
+  capture), Stripe (Checkout Sessions) and PhonePe (Standard Checkout v2) accounts, test or live
+  mode; cash on delivery with a fee and a maximum order. Online orders go to a pay page (retry,
+  switch to another method or to cash, cancel); signed webhooks (`/webhooks/payments/{provider}`
+  on the store's address) confirm payments when the shopper closes the tab. Marking paid is
+  idempotent and checks amount and currency. `orders:expire-unpaid` (every 10 minutes) cancels
+  online orders unpaid after an hour and restocks them. Every attempt is kept in `order_payments`.
+- **Shipping charges** (`App\Services\Checkout\QuoteCalculator`): the owner chooses Studio shipping
+  (the platform rate card in Platform console → Shipping) or their own shipping: flat rate or
+  weight bands (+ per 500 g above the last band), free above an amount, extra charge by state,
+  delivery area by pincode (all / only / all except, with prefixes like 3020*), delivery estimate.
+  Products have a shipping weight. Checkout shows a live summary (subtotal, shipping, COD fee,
+  total, estimate) from `/checkout/quote` and refuses undeliverable pincodes.
+- **Fulfilment:** Mark as shipped with courier (Delhivery, Blue Dart, DTDC, Ekart, Xpressbees,
+  Shadowfax, India Post, other), tracking number and tracking link (filled from the courier's
+  pattern); shoppers see courier, tracking and "Track parcel" on their order page.
+- Courier booking APIs and a shipping wallet for Studio shipping are planned for later.
+
+## Shopper account settings (2026-12-06)
+
+Contract: `design/notes/ACCOUNT.md`.
+
+- **Saved addresses** (up to 20, with the recipient's name and phone, Home / Work / own label):
+  add, edit, delete, make default; exactly one default. Checkout offers them as "Deliver to" and
+  "Save this address" adds a new one only when it differs from every saved address.
+- **Settings:** name, phone and store news opt-in; email change (current password, unique);
+  password change (current password, 8+ characters, not the email) that signs the shopper out on
+  other devices (`StorefrontSessionGuard` compares a password fingerprint kept in the session).
+- **Forgot password:** a one-time link by email (`StorefrontPasswordReset`, 60 minutes, at most
+  one email a minute, the same answer for unknown addresses); resetting signs the shopper in.
+- **Delete account:** current password + typing DELETE; name, email, phone, addresses and cart
+  are removed, the orders stay with the store with their delivery details.

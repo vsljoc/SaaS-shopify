@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix 3 fields · New template · Platform console · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app app--ops">
+  <div class="ops-env">Platform console<span class="sep" aria-hidden="true">·</span><b>Local</b></div>
+  <aside class="app-side" id="app-side" aria-label="Console navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="plans.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Platform">
+      <p class="nav-group__label">Platform</p>
+      <a class="nav-item" href="plans.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg>Plans</a>
+      <a class="nav-item" href="platform-templates.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="14" width="7.5" height="6" rx="1.5"/><rect x="14" y="14" width="6.5" height="6" rx="1.5"/></svg>Templates</a>
+    </nav>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">New template</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar" style="background:var(--navy);color:var(--white)">PA</span><span class="who">Platform Admin</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="platform-templates.html">Templates</a><span aria-hidden="true">/</span><span aria-current="page">New template</span></nav>
+        <div>
+          <h1>New template</h1>
+          <p>Creating a template sets up its workspace: a site you build with the editor. Nothing reaches the gallery until you release a version.</p>
+        </div>
+      </div>
+
+      <div class="errors-summary" role="alert" tabindex="-1" id="errors" style="margin-bottom:24px">
+        <p>Fix 3 fields before creating this template.</p>
+        <ul>
+          <li><a href="#key">Key</a>: Use lowercase letters, numbers and hyphens, starting with a letter.</li>
+          <li><a href="#description">Description</a>: Keep the description to 200 characters.</li>
+          <li><a href="#style-ecommerce-modern-store">Style</a>: Choose a style.</li>
+        </ul>
+      </div>
+
+      <!-- Blade: POST platform.templates.store -->
+      <form class="tc-new" action="platform-template--blocked.html" data-dirty-guard novalidate>
+        <div class="settings tc-settings">
+          <section class="settings__row" aria-labelledby="about-h">
+            <div class="settings__label">
+              <h2 id="about-h">Name and key</h2>
+              <p>The name is what site owners see in the template picker. The key names the template in addresses and can't be changed later.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field">
+                <label class="label" for="name">Name</label>
+                <input class="input" id="name" name="name" maxlength="60" required autocomplete="off" value="Varnam Handlooms" aria-describedby="name-hint">
+                <p class="hint" id="name-hint">3 to 60 characters.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="key">Key</label>
+                <input class="input" id="key" name="key" maxlength="40" required autocomplete="off" autocapitalize="off" spellcheck="false" value="2026-varnam" aria-describedby="key-err key-hint key-address" aria-invalid="true">
+                <p class="error" id="key-err">Use lowercase letters, numbers and hyphens, starting with a letter.</p>
+                <p class="hint" id="key-hint"><span data-key-suggested hidden>Suggested from the name. </span>3 to 40 lowercase letters, numbers and hyphens, starting with a letter and ending with a letter or number.</p>
+                <p class="address-preview" id="key-address">Workspace address <code>tpl-<span data-key-out>2026-varnam</span>.studiosites.in</code></p>
+              </div>
+              <div class="field">
+                <label class="label" for="description">Description</label>
+                <textarea class="textarea" id="description" name="description" maxlength="200" rows="3" aria-describedby="description-err description-hint" aria-invalid="true">A warm editorial store for handwoven sarees, stoles and home linen from weavers in Varanasi, Kanchipuram and Pochampally, with a lookbook page, a care guide and festive banners ready for Diwali, Pongal and the wedding season.</textarea>
+                <p class="error" id="description-err">Keep the description to 200 characters.</p>
+                <p class="hint" id="description-hint">One sentence under the name in the template picker. Up to 200 characters.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="kind-h">
+            <div class="settings__label">
+              <h2 id="kind-h">Kind of site</h2>
+              <p>Only sites of this kind can start from the template. It can't be changed later.</p>
+            </div>
+            <div class="settings__panel">
+              <fieldset class="field">
+                <legend class="sr-only">Kind of site</legend>
+                <div class="choice-grid choice-grid--2">
+                  <label class="choice choice--radio"><input type="radio" id="kind-ecommerce" name="kind" value="ecommerce" checked><span class="choice__title">Online store</span><span class="choice__text">Products, cart, checkout and orders</span></label>
+                  <label class="choice choice--radio"><input type="radio" id="kind-dynamic_website" name="kind" value="dynamic_website"><span class="choice__title">Website</span><span class="choice__text">Pages, projects and an enquiry form</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="style-h">
+            <div class="settings__label">
+              <h2 id="style-h">Style</h2>
+              <p>A style fixes the fonts, shapes and default colours. Any style works for both kinds of site, and you can set your own colours after creating the template.</p>
+            </div>
+            <div class="settings__panel">
+              <fieldset class="field" aria-describedby="style-err">
+                <legend class="sr-only">Style</legend>
+                <p class="error" id="style-err">Choose a style.</p>
+                <div class="tpl-pick tpl-pick--compact">
+                  <label class="tpl-card">
+                    <input type="radio" id="style-ecommerce-modern-store" name="style" value="ecommerce-modern-store">
+                    <span class="tpl-card__shot"><img src="../../public/images/templates/ecommerce-modern-store.png" alt="" width="720" height="900" loading="lazy"></span>
+                    <span class="tpl-card__body"><strong>Modern<span class="tpl-card__tick">Selected</span></strong><span>Sans-serif type, square product cards, a product-first home page.</span><span class="tc-dots" aria-hidden="true"><span class="cat-dot" style="--c:#f7f9f7"></span><span class="cat-dot" style="--c:#182623"></span><span class="cat-dot" style="--c:#075b50"></span><span class="cat-dot" style="--c:#ffffff"></span></span></span>
+                  </label>
+                  <label class="tpl-card">
+                    <input type="radio" id="style-ecommerce-editorial-boutique" name="style" value="ecommerce-editorial-boutique">
+                    <span class="tpl-card__shot"><img src="../../public/images/templates/ecommerce-editorial-boutique.png" alt="" width="720" height="900" loading="lazy"></span>
+                    <span class="tpl-card__body"><strong>Editorial<span class="tpl-card__tick">Selected</span></strong><span>A serif display face, tall pictures and a centred header.</span><span class="tc-dots" aria-hidden="true"><span class="cat-dot" style="--c:#faf6f1"></span><span class="cat-dot" style="--c:#302423"></span><span class="cat-dot" style="--c:#623044"></span><span class="cat-dot" style="--c:#fffdf9"></span></span></span>
+                  </label>
+                  <label class="tpl-card">
+                    <input type="radio" id="style-dynamic-business-professional" name="style" value="dynamic-business-professional">
+                    <span class="tpl-card__shot"><img src="../../public/images/templates/dynamic-business-professional.png" alt="" width="720" height="900" loading="lazy"></span>
+                    <span class="tpl-card__body"><strong>Business<span class="tpl-card__tick">Selected</span></strong><span>Plain sans-serif type, wide pictures and clear service lists.</span><span class="tc-dots" aria-hidden="true"><span class="cat-dot" style="--c:#f4f7fa"></span><span class="cat-dot" style="--c:#182b3b"></span><span class="cat-dot" style="--c:#194c71"></span><span class="cat-dot" style="--c:#ffffff"></span></span></span>
+                  </label>
+                  <label class="tpl-card">
+                    <input type="radio" id="style-dynamic-creative-portfolio" name="style" value="dynamic-creative-portfolio">
+                    <span class="tpl-card__shot"><img src="../../public/images/templates/dynamic-creative-portfolio.png" alt="" width="720" height="900" loading="lazy"></span>
+                    <span class="tpl-card__body"><strong>Creative<span class="tpl-card__tick">Selected</span></strong><span>Large serif headlines, square corners and room around the work.</span><span class="tc-dots" aria-hidden="true"><span class="cat-dot" style="--c:#f8f5ed"></span><span class="cat-dot" style="--c:#25221f"></span><span class="cat-dot" style="--c:#493e77"></span><span class="cat-dot" style="--c:#fffdf8"></span></span></span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="start-h">
+            <div class="settings__label">
+              <h2 id="start-h">Starting point</h2>
+              <p>The workspace starts as a copy of another template's latest version: its pages, header, footer, menus and pictures. Or start from one blank page.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field">
+                <label class="label" for="based_on">Start from</label>
+                <select class="select" id="based_on" name="based_on" aria-describedby="based_on-hint">
+                  <option value="">Blank page</option>
+                  <optgroup label="Online stores" data-kind="ecommerce">
+                    <option value="ecommerce-modern-store">Modern Store</option>
+                    <option value="ecommerce-editorial-boutique" selected>Editorial Boutique</option>
+                  </optgroup>
+                  <optgroup label="Websites" data-kind="dynamic_website" hidden disabled>
+                    <option value="dynamic-business-professional">Business Professional</option>
+                    <option value="dynamic-creative-portfolio">Creative Portfolio</option>
+                  </optgroup>
+                </select>
+                <p class="hint" id="based_on-hint">Only templates of the kind chosen above are listed. Setting up the workspace takes about a minute.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="savebar">
+          <span class="state" data-save-state>Not created. Fix 3 fields.</span>
+          <div class="form-actions" style="margin:0">
+            <a class="btn btn--ghost" href="platform-templates.html">Cancel</a>
+            <button class="btn" type="submit">Create template</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+<script>
+/* The key follows the name until it is edited, the workspace address follows the key, and the
+   starting points are limited to the chosen kind of site. */
+(function () {
+  var name = document.getElementById('name');
+  var key = document.getElementById('key');
+  var outs = document.querySelectorAll('[data-key-out]');
+  var note = document.querySelector('[data-key-suggested]');
+  function keyify(v) {
+    return v.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-')
+      .replace(/^[^a-z]+/, '').slice(0, 40).replace(/-+$/, '');
+  }
+  if (name && key) {
+    var touched = key.value !== '' && key.value !== keyify(name.value);
+    var show = function () {
+      var k = key.value.trim();
+      outs.forEach(function (o) { o.textContent = k || 'your-key'; });
+      if (note) note.hidden = k === '' || k !== keyify(name.value);
+    };
+    name.addEventListener('input', function () { if (!touched) key.value = keyify(name.value); show(); });
+    key.addEventListener('input', function () { touched = key.value !== '' && key.value !== keyify(name.value); show(); });
+    show();
+  }
+  var source = document.getElementById('based_on');
+  var kinds = document.querySelectorAll('input[name="kind"]');
+  if (source && kinds.length) {
+    var filter = function () {
+      var checked = document.querySelector('input[name="kind"]:checked');
+      source.querySelectorAll('optgroup[data-kind]').forEach(function (group) {
+        var on = !checked || group.dataset.kind === checked.value;
+        group.hidden = !on;
+        group.disabled = !on;
+      });
+      var picked = source.options[source.selectedIndex];
+      if (picked && picked.parentElement.disabled) source.value = '';
+    };
+    kinds.forEach(function (k) { k.addEventListener('change', filter); });
+    filter();
+  }
+})();
+</script>
+</body>
+</html>

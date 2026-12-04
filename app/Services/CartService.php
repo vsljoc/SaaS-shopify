@@ -8,6 +8,9 @@ use App\Models\SiteProduct;
 use App\Models\Tenant\Cart;
 use App\Models\Tenant\CartItem;
 use App\Models\Tenant\Customer;
+use App\Models\Tenant\SiteProductVariant;
+use App\Repositories\LinePictureRepository;
+use App\Repositories\VariantStockRepository;
 use App\Support\CartLine;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -15,8 +18,17 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * The shopper's cart. A line is one variant of a product (unique per cart); stock is checked per
+ * variant and the price is the variant's override or the product's price.
+ */
 class CartService
 {
+    public function __construct(
+        private readonly VariantStockRepository $stock,
+        private readonly LinePictureRepository $pictures,
+    ) {}
+
     public function getOrCreateCart(Request $request): Cart
     {
         $customer = Auth::guard('storefront')->user();
@@ -67,76 +79,79 @@ class CartService
     }
 
     /**
-     * Adds a published product that is in stock. The quantity already in the cart counts
-     * against the stock, so a shopper can never hold more than is left.
+     * Adds one variant of a published product. A product with options needs $variantId; a
+     * product without options sells its Default variant. The quantity of that variant already in
+     * the cart counts against its stock, so a shopper can never hold more than is left.
      *
-     * @throws ValidationException (product_id or quantity)
+     * @throws ValidationException keyed product_id, variant_id or quantity
      */
-    public function addToCart(Request $request, int $productId, int $quantity = 1): CartItem
+    public function addToCart(Request $request, int $productId, ?int $variantId, int $quantity = 1): CartItem
     {
-        $product = SiteProduct::query()->where('status', 'published')->find($productId);
+        $product = SiteProduct::query()->where('status', 'published')->with('options')->find($productId);
         if (! $product) {
             throw ValidationException::withMessages(['product_id' => 'This piece is no longer available.']);
         }
-        if ($product->stock_quantity <= 0) {
-            throw ValidationException::withMessages(['quantity' => 'This piece has sold out.']);
-        }
+        $variant = $this->chooseVariant($product, $variantId);
 
         $existing = $this->resolveCart($request);
         $inCart = $existing
-            ? (int) CartItem::where('cart_id', $existing->id)->where('product_id', $product->id)->value('quantity')
+            ? (int) CartItem::where('cart_id', $existing->id)->where('variant_id', $variant->id)->value('quantity')
             : 0;
-        $this->assertWithinStock($product, $inCart + $quantity, $inCart);
+        $this->assertWithinStock($product, $variant, $inCart + $quantity, $inCart);
 
-        return $this->addItem($this->getOrCreateCart($request), $product, $quantity);
+        return $this->addItem($this->getOrCreateCart($request), $product, $variant, $quantity);
     }
 
-    public function addItem(Cart $cart, SiteProduct $product, int $quantity = 1): CartItem
+    /** Adds to the variant's line (one per cart), at the variant's current price. */
+    public function addItem(Cart $cart, SiteProduct $product, SiteProductVariant $variant, int $quantity = 1): CartItem
     {
-        $item = CartItem::where('cart_id', $cart->id)
-            ->where('product_id', $product->id)
-            ->first();
+        $price = $variant->effectivePriceMinor($product);
 
-        if ($item) {
-            $item->update([
-                'quantity' => $item->quantity + $quantity,
-                'unit_price_minor' => $product->price_minor,
+        return DB::transaction(function () use ($cart, $product, $variant, $quantity, $price): CartItem {
+            // One writer per cart at a time, so a double submit adds to the line instead of failing.
+            Cart::query()->whereKey($cart->id)->lockForUpdate()->first();
+            $item = CartItem::where('cart_id', $cart->id)->where('variant_id', $variant->id)->first();
+            if ($item) {
+                $item->update(['quantity' => $item->quantity + $quantity, 'unit_price_minor' => $price]);
+
+                return $item;
+            }
+
+            return CartItem::create([
+                'cart_id' => $cart->id,
+                'product_id' => $product->id,
+                'variant_id' => $variant->id,
+                'quantity' => $quantity,
+                'unit_price_minor' => $price,
             ]);
-            return $item;
-        }
-
-        return CartItem::create([
-            'cart_id' => $cart->id,
-            'product_id' => $product->id,
-            'quantity' => $quantity,
-            'unit_price_minor' => $product->price_minor,
-        ]);
+        });
     }
 
     /**
-     * Zero removes the line. A positive quantity must not exceed the product's stock.
+     * Zero removes the line. A positive quantity must not exceed the variant's stock.
      *
      * @throws ValidationException keyed items.{itemId}
      */
     public function updateQuantity(Cart $cart, int $itemId, int $quantity): void
     {
-        $item = CartItem::where('cart_id', $cart->id)->where('id', $itemId)->firstOrFail();
+        $item = CartItem::with(['product', 'variant'])->where('cart_id', $cart->id)->where('id', $itemId)->firstOrFail();
 
         if ($quantity <= 0) {
             $item->delete();
             return;
         }
 
-        $product = $item->product;
         $key = 'items.'.$item->id;
-        if (! $product || $product->status !== 'published') {
+        if (! CartLine::buyable($item->product, $item->variant)) {
             throw ValidationException::withMessages([$key => 'No longer available. Remove it to check out.']);
         }
-        if ($product->stock_quantity <= 0) {
-            throw ValidationException::withMessages([$key => 'This piece has sold out. Remove it to check out.']);
+        $stock = (int) $item->variant->stock_quantity;
+        if ($stock <= 0) {
+            $what = CartLine::titleOf($item->variant) ?? 'This piece';
+            throw ValidationException::withMessages([$key => $what.' has sold out. Remove it to check out.']);
         }
-        if ($quantity > $product->stock_quantity) {
-            throw ValidationException::withMessages([$key => 'Only '.$product->stock_quantity.' left. Choose '.$product->stock_quantity.' or fewer.']);
+        if ($quantity > $stock) {
+            throw ValidationException::withMessages([$key => 'Only '.$stock.' left. Choose '.$stock.' or fewer.']);
         }
 
         $item->update(['quantity' => $quantity]);
@@ -166,7 +181,27 @@ class CartService
             return collect();
         }
 
-        return $cart->items()->with('product')->orderBy('id')->get()->map(fn (CartItem $item): CartLine => CartLine::for($item));
+        $items = $cart->items()->with(['product', 'variant'])->orderBy('id')->get();
+        $paths = $this->picturePaths($items);
+
+        return $items->map(fn (CartItem $item): CartLine => CartLine::for($item, $paths[$item->id] ?? null));
+    }
+
+    /**
+     * Storage path of each line's picture (variant picture, else the product's first gallery
+     * picture, else its legacy image). Needs product and variant loaded.
+     *
+     * @param  iterable<CartItem>  $items
+     * @return array<int, ?string> cart item id => path
+     */
+    public function picturePaths(iterable $items): array
+    {
+        $lines = [];
+        foreach ($items as $item) {
+            $lines[$item->id] = [$item->product, $item->variant];
+        }
+
+        return $this->pictures->paths($lines);
     }
 
     /** @param Collection<int, CartLine> $lines */
@@ -177,7 +212,7 @@ class CartService
 
     /**
      * Moves the guest's session cart onto the customer after sign-in or registration.
-     * Lines for the same product are added together; checkout re-checks stock.
+     * Lines for the same variant are added together; checkout re-checks stock.
      */
     public function mergeGuestCart(Request $request, Customer $customer): void
     {
@@ -197,7 +232,13 @@ class CartService
                 return;
             }
             foreach ($guest->items()->get() as $line) {
-                $match = CartItem::where('cart_id', $own->id)->where('product_id', $line->product_id)->first();
+                $match = CartItem::where('cart_id', $own->id)
+                    ->when(
+                        $line->variant_id !== null,
+                        fn ($query) => $query->where('variant_id', $line->variant_id),
+                        fn ($query) => $query->whereNull('variant_id')->where('product_id', $line->product_id),
+                    )
+                    ->first();
                 if ($match) {
                     $match->update(['quantity' => $match->quantity + $line->quantity]);
                     $line->delete();
@@ -209,9 +250,52 @@ class CartService
         });
     }
 
-    private function assertWithinStock(SiteProduct $product, int $wanted, int $inCart): void
+    /**
+     * The variant being bought: the one chosen (it must be this product's and switched on), or
+     * the Default variant of a product without options.
+     *
+     * @throws ValidationException keyed variant_id or product_id
+     */
+    private function chooseVariant(SiteProduct $product, ?int $variantId): SiteProductVariant
     {
-        $stock = (int) $product->stock_quantity;
+        $hasOptions = $product->options->isNotEmpty();
+
+        if ($variantId === null) {
+            if ($hasOptions) {
+                throw ValidationException::withMessages(['variant_id' => $this->chooseMessage($product)]);
+            }
+            $variant = $this->stock->defaultVariant($product);
+            if (! $variant->is_active) {
+                throw ValidationException::withMessages(['product_id' => 'This piece is no longer available.']);
+            }
+
+            return $variant;
+        }
+
+        $variant = SiteProductVariant::query()->where('product_id', $product->id)->find($variantId);
+        if (! $variant) {
+            throw ValidationException::withMessages(['variant_id' => 'That choice is not available for this piece.'
+                .($hasOptions ? ' '.$this->chooseMessage($product) : '')]);
+        }
+        if (! $variant->is_active) {
+            throw ValidationException::withMessages($hasOptions
+                ? ['variant_id' => $this->variantName($variant).' is no longer available. Choose another '.$this->optionWords($product, 'or').'.']
+                : ['product_id' => 'This piece is no longer available.']);
+        }
+
+        return $variant;
+    }
+
+    private function assertWithinStock(SiteProduct $product, SiteProductVariant $variant, int $wanted, int $inCart): void
+    {
+        $stock = (int) $variant->stock_quantity;
+        if ($stock <= 0) {
+            $message = $product->options->isNotEmpty() && CartLine::titleOf($variant) !== null
+                ? $this->variantName($variant).' has sold out. Choose another '.$this->optionWords($product, 'or').'.'
+                : 'This piece has sold out.';
+
+            throw ValidationException::withMessages(['quantity' => $message]);
+        }
         if ($wanted <= $stock) {
             return;
         }
@@ -223,5 +307,34 @@ class CartService
         };
 
         throw ValidationException::withMessages(['quantity' => $message]);
+    }
+
+    /** "Choose a colour and size." from the product's option names, in their order. */
+    private function chooseMessage(SiteProduct $product): string
+    {
+        $words = $this->optionWords($product, 'and');
+
+        return 'Choose '.(preg_match('/^[aeiou]/i', $words) ? 'an ' : 'a ').$words.'.';
+    }
+
+    /** "colour and size", "colour, size or fabric". Names in capitals (EU) keep their case. */
+    private function optionWords(SiteProduct $product, string $joiner): string
+    {
+        $names = $product->options->pluck('name')
+            ->map(static fn ($name): string => trim((string) $name))
+            ->filter(static fn (string $name): bool => $name !== '')
+            ->map(static fn (string $name): string => $name === mb_strtoupper($name) ? $name : mb_strtolower($name))
+            ->values()->all();
+        if (count($names) <= 1) {
+            return $names[0] ?? 'option';
+        }
+        $last = array_pop($names);
+
+        return implode(', ', $names).' '.$joiner.' '.$last;
+    }
+
+    private function variantName(SiteProductVariant $variant): string
+    {
+        return CartLine::titleOf($variant) ?? 'This option';
     }
 }

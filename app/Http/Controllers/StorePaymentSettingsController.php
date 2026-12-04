@@ -29,7 +29,29 @@ class StorePaymentSettingsController extends Controller
         return view('admin.payment-settings', [
             'tenant' => $tenant,
             'providers' => $this->settings->overview($request->user(), $tenant),
+            'cod' => $this->settings->cod($request->user(), $tenant),
         ]);
+    }
+
+    /** Cash on delivery: on/off, a fee and a maximum order value (rupees; ₹ and commas accepted). */
+    public function updateCod(Request $request, string $tenantId): RedirectResponse
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+        $request->merge(array_map([\App\Support\Rupees::class, 'normalize'], $request->only(['fee', 'max_order'])));
+        $data = $request->validateWithBag('cod', [
+            'enabled' => ['nullable', 'boolean'],
+            'fee' => ['nullable', 'regex:/^\d{1,6}(\.\d{1,2})?$/'],
+            'max_order' => ['nullable', 'regex:/^\d{1,7}(\.\d{1,2})?$/'],
+        ], ['fee.regex' => 'Enter the fee in rupees, like 49.', 'max_order.regex' => 'Enter an amount in rupees, like 10,000, or leave it empty for no limit.']);
+        $minor = static fn (mixed $v): ?int => $v === null || $v === '' ? null : \App\Support\Rupees::toMinor((string) $v);
+        $this->settings->saveCod($request->user(), $tenant, [
+            'enabled' => $request->boolean('enabled'),
+            'fee_minor' => $minor($data['fee'] ?? null) ?? 0,
+            'max_order_minor' => $minor($data['max_order'] ?? null),
+        ]);
+
+        return redirect()->route('admin.payment-settings', $tenant->id)->with('status', $request->boolean('enabled') ? 'Cash on delivery settings saved.' : 'Cash on delivery is switched off.');
     }
 
     public function update(UpdatePaymentSettingsRequest $request, string $tenantId): RedirectResponse

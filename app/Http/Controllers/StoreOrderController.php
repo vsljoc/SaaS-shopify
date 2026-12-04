@@ -43,6 +43,15 @@ class StoreOrderController extends Controller
             + $this->orders->find($request->user(), $tenant, $orderId));
     }
 
+    public function ship(\App\Http\Requests\ShipOrderRequest $request, string $tenantId, int $orderId): RedirectResponse
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+        $order = $this->orders->ship($request->user(), $tenant, $orderId, $request->validated());
+
+        return redirect()->route('admin.orders.show', [$tenant->id, $orderId])->with('status', 'Order '.$order->order_number.' is marked as shipped. The customer can follow it from their order page.');
+    }
+
     public function updateStatus(UpdateOrderStatusRequest $request, string $tenantId, int $orderId): RedirectResponse
     {
         $tenant = Tenant::findOrFail($tenantId);

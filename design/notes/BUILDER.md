@@ -1,0 +1,113 @@
+# Page builder contract (read fully before building any part)
+
+Goal: every site has many pages; every page is an ordered list of **sections**; every text,
+picture and link in a section is an editable field; header, footer, announcement and menus are
+site-wide and editable; one **Publish** makes the draft live. Templates are starter content
+(theme + pages) that the platform owner will later author in the same editor.
+
+Already written (do not change their public API without telling the lead):
+`app/Site/Sections/{Field,SectionType,Registry,SectionValidator,RenderContext,Renderer,MediaLookup}.php`,
+`app/Site/Sections/Types/{Announcement,Header,Footer,Hero,RichText}.php`, `app/Support/RichText.php`.
+Read them. Smoke test: `SectionValidator::page()` coerces, clamps, sanitises and rejects bad links.
+
+## 1. Documents
+
+### Section (stored shape, produced by SectionValidator)
+```json
+{"id":"s3f9a1b2c4d","type":"hero","hidden":false,
+ "settings":{"heading":"…","image":12,"button_link":{"kind":"page","page":3,"url":null}},
+ "blocks":[{"id":"s0a1…","type":"question","settings":{"question":"…","answer":"…"}}]}
+```
+Image values: media id (int), `"demo:<name>"` (files in `public/images/demo/<name>.svg`), or null.
+Link values: `{"kind":"none"|"page"|"url","page":?int,"url":?string}`.
+
+### Page document = `list<Section>` (the `draft` / `published` columns of `site_pages`)
+
+### Theme document (tenant `site_settings` row with key `theme`)
+```json
+{"draft": Theme, "draft_saved_at": iso, "published": Theme|null, "published_at": iso|null}
+Theme = {
+  "template_key": "ecommerce-modern-store", "template_version": "1.0.0",
+  "accent_token": "template" | one of TemplateRegistry::ACCENTS keys,
+  "sections": {"announcement": Section, "header": Section, "footer": Section},
+  "menus": {"header": MenuItem[], "footer": MenuItem[]},
+  "seo": {"title": string, "description": string}
+}
+MenuItem = {"id": "m…", "label": string(≤60), "link": Link, "children": MenuItem[] (one level, header only)}
+```
+Max 40 menu items per menu, depth 2. Menus are validated with the same link rules as fields.
+
+## 2. Tenant tables (new tenant migrations in `database/migrations/tenant/`, base folder: both kinds)
+
+- `site_pages`: id, title (≤120), slug (≤80, unique, `''` = home, `[a-z0-9]+(-[a-z0-9]+)*`), kind
+  (`home|page`), visible bool default true, `draft` jsonb, `published` jsonb null, seo_title (≤70),
+  seo_description (≤160), sort_order int, draft_saved_at, published_at, timestamps. Exactly one
+  `home`. Reserved slugs: account, cart, checkout, order, products, collections, work, blog,
+  search, tenancy, storage, build, images, up, api, admin.
+- `site_media`: id, path (largest copy), widths jsonb (`{"400":"…","800":"…",…}`), width, height,
+  bytes, mime, alt (≤200), uploaded_by (central user id), timestamps.
+- `site_revisions`: id, page_id null (null = theme), document jsonb, published_by, created_at;
+  keep the newest 30 per document.
+
+## 3. Public rendering
+
+- `GET /` home page, `GET /{slug}` other visible published pages (route defined after all fixed
+  tenant routes, slug regex as above). 404 when not published or hidden.
+- Draft preview (owner/admin only, noindex): `GET /sites/{tenantId}/preview/{pageId?}` on the
+  central host, `?editing=1` adds editing attributes (`RenderContext::editing`).
+- A page renders through `App\Site\Sections\Renderer::render($sections, $ctx)` inside view
+  `sites/page.blade.php` (extends `layouts.storefront`). The layout draws announcement, header
+  and footer with `Renderer::global('header', $theme['sections']['header'], $ctx)` and the menus
+  from `$ctx->theme['menus']`. Every storefront view (cart, checkout, account, product, project,
+  404) passes `$ctx` so header/footer are the site's real ones.
+- `RenderContext` is built by one factory (`App\Site\SiteRenderContextFactory`) from the site,
+  the theme (draft or published), the page slug map and request query.
+
+## 4. Editor API (central host, `auth` + `verified`, `TenantPolicy::manage`, JSON)
+
+| Method | Path | Does |
+|---|---|---|
+| GET | `/sites/{id}/editor` | Editor screen (Blade shell) |
+| GET | `/sites/{id}/editor/state` | `{site, pages[{id,title,slug,kind,visible,status:"live"|"changed"|"draft"}], theme (draft), definitions (Registry::definitions), accents, urls}` |
+| GET | `/sites/{id}/editor/pages/{page}` | `{page:{id,title,slug,kind,visible,seo_title,seo_description}, sections (draft)}` |
+| PUT | `/sites/{id}/editor/pages/{page}` | save draft sections + page fields → 200 `{saved_at}` or 422 `{errors}` |
+| POST | `/sites/{id}/editor/pages` | create `{title, slug?, from: "blank"|"copy", copy_of?}` |
+| DELETE | `/sites/{id}/editor/pages/{page}` | delete (not home) |
+| PUT | `/sites/{id}/editor/theme` | save theme draft (sections + menus + accent + seo) |
+| POST | `/sites/{id}/editor/publish` | publish theme + every page whose draft differs; writes revisions |
+| GET | `/sites/{id}/editor/revisions?page={id|theme}` | list `{id, published_at, by}` |
+| POST | `/sites/{id}/editor/revisions/{rev}/restore` | copy into the draft |
+| GET | `/sites/{id}/media?page=n` | `{data:[{id,url,thumb,alt,width,height,bytes}], next}` |
+| POST | `/sites/{id}/media` | multipart `file` (jpg/png/webp ≤ 8 MB) → media item |
+| PATCH | `/sites/{id}/media/{media}` | `{alt}` |
+| DELETE | `/sites/{id}/media/{media}` | 409 `{used_on:[page titles]}` when referenced |
+
+Every write: Controller → Form Request → Service (authorises, validates documents with
+`SectionValidator`) → Repository. Uploads are processed **before** tenancy starts (filesystem
+bootstrapper hazard) to `sites/{tenantId}/media/{uuid}-{w}.webp` on the central public disk,
+widths 400/800/1200/1600, never upscaled (`App\Support\ImageProcessor`).
+
+## 5. Section views
+
+`resources/views/sites/sections/{key}.blade.php` receives `$section, $settings, $blocks, $data,
+$ctx, $index`. Rules: escape every text with `{{ }}`; print rich text with `{!! $settings['body'] !!}`
+(already sanitised); images via `$ctx->image($settings['image'])` (null → a designed placeholder);
+links via `$ctx->href($settings['button_link'])` (null → no link/button); mark editable text
+with `{!! $ctx->edit('heading') !!}` / `{!! $ctx->edit('question', $i) !!}` on the element that
+shows exactly that text. Section root: `<section class="sf-section sf-sec-{key}" id="{anchor or
+section id}">`. Styles in `resources/css/parts/sf-sections.css`, per template via
+`[data-template]`, using the existing tokens in `storefront-core.css`. No inline `<script>`.
+
+## 6. Starter content (presets)
+
+`resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":
+[{"title","slug","kind","sections":[…]}]}` using `demo:` images. A new site is created from its
+template's preset; old sites are converted (`php artisan sites:convert-to-pages`): their words,
+pictures, accent, announcement and footer move into the preset structure, keeping the old
+`presentation` row untouched for rollback.
+
+## 7. Commands
+
+- `php artisan sites:migrate {--site=}` runs pending tenant migrations on every active site
+  (same steps as `ProvisionTenant`: set `search_path`, `migrate --path` base + category folder).
+- `php artisan sites:convert-to-pages {--site=} {--force}`.

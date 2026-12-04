@@ -46,7 +46,8 @@ class TenantController extends Controller
         $tenant = $this->tenantService->findOwned(request()->user(), $tenantId);
         abort_unless($tenant, 404);
 
-        $selected = request()->query('template');
+        // The template chosen at reservation is stored on the site; an explicit ?template= still wins.
+        $selected = request()->query('template') ?? $tenant->template_key;
         $manifest = is_string($selected) ? $this->templates->get($selected, $tenant->site_type) : null;
         $template = $manifest ? $selected : null;
         return view('tanent::tenant.provisioning-status', ['tenant' => $tenant, 'template' => $template, 'manifest' => $manifest]);

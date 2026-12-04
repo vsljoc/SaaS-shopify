@@ -1,0 +1,823 @@
+{
+    "theme": {
+        "template_version": "1.0.0",
+        "accent_token": "template",
+        "sections": {
+            "announcement": {
+                "id": "announcement",
+                "type": "announcement",
+                "hidden": false,
+                "settings": {
+                    "enabled": false,
+                    "text": "",
+                    "link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "header": {
+                "id": "header",
+                "type": "header",
+                "hidden": false,
+                "settings": {
+                    "brand": "Northline Studio",
+                    "cta_label": "Start a project",
+                    "cta_link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "logo": null,
+                    "logo_height": 40,
+                    "layout": "classic",
+                    "sticky": true,
+                    "show_menu": true,
+                    "search_link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "footer": {
+                "id": "footer",
+                "type": "footer",
+                "hidden": false,
+                "settings": {
+                    "heading": "Northline Studio",
+                    "text": "Architecture and interiors, Bengaluru.",
+                    "email": "studio@northline.example",
+                    "phone": "",
+                    "show_menu": true,
+                    "fine_print": ""
+                },
+                "blocks": [
+                    {
+                        "id": "north-in",
+                        "type": "social",
+                        "settings": {
+                            "network": "linkedin",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.linkedin.com/"
+                            }
+                        }
+                    },
+                    {
+                        "id": "north-ig",
+                        "type": "social",
+                        "settings": {
+                            "network": "instagram",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.instagram.com/"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "menus": {
+            "header": [
+                {
+                    "id": "north-m-services",
+                    "label": "Services",
+                    "link": {
+                        "kind": "page",
+                        "page": "services",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-m-work",
+                    "label": "Work",
+                    "link": {
+                        "kind": "page",
+                        "page": "projects",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-m-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-m-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ],
+            "footer": [
+                {
+                    "id": "north-f-services",
+                    "label": "Services",
+                    "link": {
+                        "kind": "page",
+                        "page": "services",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-f-work",
+                    "label": "Work",
+                    "link": {
+                        "kind": "page",
+                        "page": "projects",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-f-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "north-f-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ]
+        },
+        "seo": {
+            "title": "Northline Studio",
+            "description": "An architecture and interiors practice in Bengaluru designing new homes, small workplaces and careful restorations."
+        }
+    },
+    "pages": [
+        {
+            "title": "Home",
+            "slug": "",
+            "kind": "home",
+            "seo_title": "",
+            "seo_description": "",
+            "sections": [
+                {
+                    "id": "north-home-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Homes and offices, built to last.",
+                        "text": "Northline is an architecture and interiors practice in Bengaluru. We design new homes, small workplaces and careful restorations, and stay on site until handover.",
+                        "image": "demo:studio-window",
+                        "layout": "auto",
+                        "button_label": "Start a project",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#contact"
+                        },
+                        "button2_label": "See our work",
+                        "button2_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#work"
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-home-proof",
+                    "type": "proof",
+                    "hidden": false,
+                    "settings": {
+                        "count_note": "Read each one in full below",
+                        "count_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#work"
+                        },
+                        "latest_note": "Our latest project",
+                        "email": "studio@northline.example",
+                        "email_note": "Write to us directly"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-home-approach",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Our approach",
+                        "body": "<p>We take on six to eight projects a year, so a partner leads each one from the first site visit to handover.</p><p>Before drawing anything we spend a day on site, measuring, photographing and watching how the place is used. The brief we write from that day becomes the checklist for the whole project.</p><p>Architecture and interiors are drawn as one set. Joinery, lighting and furniture are decided alongside the structure, not added at the end.</p><p>During construction we visit every week and sign off each stage with the contractor, so decisions are made in person and written down.</p>",
+                        "layout": "beside",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "approach"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-home-work",
+                    "type": "projects",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Case studies",
+                        "text": "",
+                        "limit": 6,
+                        "layout": "featured",
+                        "card_icon": "arrow",
+                        "fit": "cover",
+                        "show_count": true,
+                        "background": "",
+                        "anchor": "work"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-home-contact",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Start a project",
+                        "text": "Tell us what you need and when you hope to begin, and we will reply by email.",
+                        "email": "studio@northline.example",
+                        "phone": "",
+                        "address": "",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "About",
+            "slug": "about",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "The partners and practice behind Northline Studio, Bengaluru.",
+            "sections": [
+                {
+                    "id": "north-about-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "A small practice that stays on site.",
+                        "text": "Three partners, eleven people and six to eight projects a year. A partner is on every project from the first site visit to the day we hand over the keys.",
+                        "image": null,
+                        "layout": "text",
+                        "button_label": "",
+                        "button_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-about-small",
+                    "type": "image-with-text",
+                    "hidden": false,
+                    "settings": {
+                        "image": "demo:paper-diptych",
+                        "heading": "Why we stay small",
+                        "body": "<p>We turn down more work than we take on. A practice of our size can give every client a partner’s attention and still visit every site each week.</p><p>It also means the people who draw your project are the people who answer the contractor’s questions on site.</p>",
+                        "button_label": "",
+                        "button_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "image_side": "left",
+                        "ratio": "auto",
+                        "fit": "cover",
+                        "background": "",
+                        "anchor": "practice"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-about-team",
+                    "type": "team",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "The partners",
+                        "text": "",
+                        "background": "surface",
+                        "anchor": "partners"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-t-kavya",
+                            "type": "member",
+                            "settings": {
+                                "photo": null,
+                                "name": "Kavya Rao",
+                                "role": "Partner, architecture",
+                                "bio": "Trained in Ahmedabad and spent eight years on public housing before founding Northline in 2014."
+                            }
+                        },
+                        {
+                            "id": "north-t-sid",
+                            "type": "member",
+                            "settings": {
+                                "photo": null,
+                                "name": "Siddharth Menon",
+                                "role": "Partner, interiors",
+                                "bio": "Leads interiors, joinery and furniture, and draws most of the details you will touch every day."
+                            }
+                        },
+                        {
+                            "id": "north-t-neha",
+                            "type": "member",
+                            "settings": {
+                                "photo": null,
+                                "name": "Neha Iyer",
+                                "role": "Partner, site and delivery",
+                                "bio": "A civil engineer who runs every construction stage and the weekly site visits."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "north-about-clients",
+                    "type": "logo-strip",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Clients we have worked with",
+                        "background": "",
+                        "anchor": "clients"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-l1",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Halli Press",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "north-l2",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Kaveri Learning Trust",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "north-l3",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Larkspur Design",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "north-l4",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Two Rivers Bakery",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "north-l5",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Aranya Clinic",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "north-l6",
+                            "type": "logo",
+                            "settings": {
+                                "image": null,
+                                "name": "Fernhill Studios",
+                                "link": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "north-about-quotes",
+                    "type": "testimonials",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "What clients say",
+                        "background": "surface",
+                        "anchor": "clients-say"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-q1",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "Neha was on site every Thursday for fourteen months. Nothing was decided over the phone.",
+                                "name": "Ashwin Kumar",
+                                "role": "Twin houses, Whitefield"
+                            }
+                        },
+                        {
+                            "id": "north-q2",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "They kept the old roof tiles and the red oxide floors when every contractor told us to replace them.",
+                                "name": "Lakshmi Raghavan",
+                                "role": "Bungalow restoration, Malleswaram"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Services",
+            "slug": "services",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "New homes, interiors, restoration and workplaces by Northline Studio.",
+            "sections": [
+                {
+                    "id": "north-svc-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Architecture, interiors and restoration.",
+                        "text": "Every project is drawn as one set, so the structure, joinery and lighting are decided together rather than one after another.",
+                        "image": null,
+                        "layout": "text",
+                        "button_label": "Start a project",
+                        "button_link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-svc-what",
+                    "type": "features",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "What we do",
+                        "text": "",
+                        "layout": "columns",
+                        "columns": 2,
+                        "background": "",
+                        "anchor": "services"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-s1",
+                            "type": "feature",
+                            "settings": {
+                                "title": "New homes",
+                                "text": "Family houses from 2,000 to 8,000 sq ft, from the site survey to handover.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-s2",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Interiors",
+                                "text": "Kitchens, joinery, lighting and furniture for new and existing homes, drawn alongside the architecture.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-s3",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Restoration",
+                                "text": "Careful repair of older houses: lime plaster, Mangalore tile roofs, red oxide and Athangudi floors.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-s4",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Workplaces",
+                                "text": "Offices and studios for up to sixty people, often fitted out while the building stays in use.",
+                                "image": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "north-svc-how",
+                    "type": "features",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "How a project runs",
+                        "text": "",
+                        "layout": "rows",
+                        "columns": 3,
+                        "background": "surface",
+                        "anchor": "process"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-h1",
+                            "type": "feature",
+                            "settings": {
+                                "title": "A day on site",
+                                "text": "We measure, photograph and watch how the place is used, then write a brief you can check line by line.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-h2",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Drawings and a fixed fee",
+                                "text": "You see the first drawings within three weeks, and agree a fixed fee before any work starts.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-h3",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Weekly site visits",
+                                "text": "A partner visits every week and signs off each stage with the contractor in writing.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "north-h4",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Handover",
+                                "text": "We walk through every room with you and stay on call for the first year.",
+                                "image": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "north-svc-faq",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Common questions",
+                        "text": "",
+                        "layout": "beside",
+                        "background": "",
+                        "anchor": "questions"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-q-where",
+                            "type": "question",
+                            "settings": {
+                                "question": "Where do you work?",
+                                "answer": "Bengaluru and within a three-hour drive, so a partner can be on site every week."
+                            }
+                        },
+                        {
+                            "id": "north-q-fees",
+                            "type": "question",
+                            "settings": {
+                                "question": "How are your fees set?",
+                                "answer": "As a fixed fee agreed after the site day, based on the size and kind of project. Most fall between 8 and 12 percent of the build cost."
+                            }
+                        },
+                        {
+                            "id": "north-q-time",
+                            "type": "question",
+                            "settings": {
+                                "question": "How long does a new home take?",
+                                "answer": "Usually four to six months of drawings and permissions, then twelve to eighteen months on site."
+                            }
+                        },
+                        {
+                            "id": "north-q-contractor",
+                            "type": "question",
+                            "settings": {
+                                "question": "Can we bring our own contractor?",
+                                "answer": "Yes. We can also introduce contractors we have built with before."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "north-svc-recent",
+                    "type": "featured-project",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "A recent project",
+                        "project": null,
+                        "button_label": "Read the case study",
+                        "image_side": "left",
+                        "fit": "cover",
+                        "background": "surface",
+                        "anchor": "recent"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "Work",
+            "slug": "projects",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Case studies of homes, workplaces and restorations by Northline Studio.",
+            "sections": [
+                {
+                    "id": "north-work-list",
+                    "type": "projects",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Case studies",
+                        "text": "Homes, workplaces and restorations in and around Bengaluru.",
+                        "limit": 24,
+                        "layout": "grid",
+                        "card_icon": "arrow",
+                        "fit": "cover",
+                        "show_count": true,
+                        "background": "",
+                        "anchor": "work"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-work-contact",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Start a project",
+                        "text": "Tell us what you need and when you hope to begin, and we will reply by email.",
+                        "email": "studio@northline.example",
+                        "phone": "",
+                        "address": "",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "Contact",
+            "slug": "contact",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Start a project with Northline Studio, Bengaluru.",
+            "sections": [
+                {
+                    "id": "north-contact-main",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Start a project",
+                        "text": "Tell us about the site, what you hope to build and when you would like to start. We reply within two working days.",
+                        "email": "studio@northline.example",
+                        "phone": "",
+                        "address": "Northline Studio, 14 Wood Street\nAshok Nagar, Bengaluru 560025",
+                        "map_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://www.google.com/maps/search/?api=1&query=Ashok+Nagar%2C+Bengaluru"
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "north-contact-faq",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Before you write",
+                        "text": "",
+                        "layout": "beside",
+                        "background": "surface",
+                        "anchor": "questions"
+                    },
+                    "blocks": [
+                        {
+                            "id": "north-c1",
+                            "type": "question",
+                            "settings": {
+                                "question": "What should I send?",
+                                "answer": "The site address, a few photographs, the rough size of what you want to build and your timeline. Drawings help but are not needed."
+                            }
+                        },
+                        {
+                            "id": "north-c2",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you charge for a first meeting?",
+                                "answer": "No. The first conversation is free; the site day is paid and counts towards the fee if we go ahead."
+                            }
+                        },
+                        {
+                            "id": "north-c3",
+                            "type": "question",
+                            "settings": {
+                                "question": "How soon could you start?",
+                                "answer": "We usually start new projects six to ten weeks after the first conversation."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Storefront\SubmitReviewRequest;
+use App\Services\Checkout\QuoteCalculator;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontOrderService;
 use App\Services\StorefrontReviewService;
@@ -48,6 +49,7 @@ class OrderController extends Controller
             'order' => $order,
             'customer' => $customer,
             'timeline' => $this->orders->timeline($order),
+            'eta' => $this->eta(),
             'canReview' => $this->reviews->canReview($order),
             'ratings' => $this->reviews->ratingsFor($customer, $order),
         ]);
@@ -63,6 +65,7 @@ class OrderController extends Controller
         return response()->view('storefront.orders.confirmation', $this->storefront->branding() + [
             'order' => $this->orders->find($customer, $orderNumber),
             'customer' => $customer,
+            'eta' => $this->eta(),
         ]);
     }
 
@@ -81,5 +84,14 @@ class OrderController extends Controller
     private function toSignIn(Request $request): RedirectResponse
     {
         return redirect()->route('storefront.login', ['redirect' => '/'.ltrim($request->path(), '/')]);
+    }
+
+    /** The store's delivery estimate (its own, or Studio shipping's). */
+    private function eta(): ?string
+    {
+        $quotes = app(QuoteCalculator::class);
+        $eta = $quotes->shipping()['mode'] === 'platform' ? $quotes->platform()['eta'] : $quotes->shipping()['eta'];
+
+        return $eta !== '' ? $eta : null;
     }
 }

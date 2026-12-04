@@ -1,0 +1,669 @@
+{
+    "theme": {
+        "template_version": "1.0.0",
+        "accent_token": "template",
+        "sections": {
+            "announcement": {
+                "id": "announcement",
+                "type": "announcement",
+                "hidden": false,
+                "settings": {
+                    "enabled": true,
+                    "text": "Free delivery on orders over ₹1,500 · Dispatched from Pune in 2 days",
+                    "link": {
+                        "kind": "page",
+                        "page": "shipping-returns",
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "header": {
+                "id": "header",
+                "type": "header",
+                "hidden": false,
+                "settings": {
+                    "brand": "Kora Ceramics",
+                    "search_link": {
+                        "kind": "url",
+                        "page": null,
+                        "url": "/search"
+                    },
+                    "logo": null,
+                    "logo_height": 40,
+                    "layout": "classic",
+                    "sticky": true,
+                    "show_menu": true,
+                    "cta_label": "",
+                    "cta_link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    }
+                },
+                "blocks": []
+            },
+            "footer": {
+                "id": "footer",
+                "type": "footer",
+                "hidden": false,
+                "settings": {
+                    "heading": "Kora Ceramics",
+                    "text": "Handmade stoneware from Pune. Prices include GST.",
+                    "email": "hello@kora.example",
+                    "phone": "",
+                    "show_menu": true,
+                    "fine_print": ""
+                },
+                "blocks": [
+                    {
+                        "id": "kora-ig",
+                        "type": "social",
+                        "settings": {
+                            "network": "instagram",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.instagram.com/"
+                            }
+                        }
+                    },
+                    {
+                        "id": "kora-pin",
+                        "type": "social",
+                        "settings": {
+                            "network": "pinterest",
+                            "link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.pinterest.com/"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "menus": {
+            "header": [
+                {
+                    "id": "kora-m-shop",
+                    "label": "Shop",
+                    "link": {
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-m-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-m-help",
+                    "label": "Help",
+                    "link": {
+                        "kind": "none",
+                        "page": null,
+                        "url": null
+                    },
+                    "children": [
+                        {
+                            "id": "kora-m-faq",
+                            "label": "Questions and answers",
+                            "link": {
+                                "kind": "page",
+                                "page": "faq",
+                                "url": null
+                            },
+                            "children": []
+                        },
+                        {
+                            "id": "kora-m-ship",
+                            "label": "Shipping and returns",
+                            "link": {
+                                "kind": "page",
+                                "page": "shipping-returns",
+                                "url": null
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "id": "kora-m-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ],
+            "footer": [
+                {
+                    "id": "kora-f-shop",
+                    "label": "Shop",
+                    "link": {
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-f-about",
+                    "label": "About",
+                    "link": {
+                        "kind": "page",
+                        "page": "about",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-f-faq",
+                    "label": "Questions and answers",
+                    "link": {
+                        "kind": "page",
+                        "page": "faq",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-f-ship",
+                    "label": "Shipping and returns",
+                    "link": {
+                        "kind": "page",
+                        "page": "shipping-returns",
+                        "url": null
+                    },
+                    "children": []
+                },
+                {
+                    "id": "kora-f-contact",
+                    "label": "Contact",
+                    "link": {
+                        "kind": "page",
+                        "page": "contact",
+                        "url": null
+                    },
+                    "children": []
+                }
+            ]
+        },
+        "seo": {
+            "title": "Kora Ceramics",
+            "description": "Stoneware bowls, cups and vases for the everyday table, thrown by hand in Pune and shipped across India."
+        }
+    },
+    "pages": [
+        {
+            "title": "Home",
+            "slug": "",
+            "kind": "home",
+            "seo_title": "",
+            "seo_description": "",
+            "sections": [
+                {
+                    "id": "kora-home-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Thrown by hand, glazed in small batches.",
+                        "text": "Stoneware bowls, cups and vases for the everyday table, made in our Pune studio and shipped across India.",
+                        "image": "demo:bowl-sage",
+                        "layout": "auto",
+                        "button_label": "Shop the collection",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "#shop"
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-home-shop",
+                    "type": "featured-products",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "The collection",
+                        "text": "",
+                        "source": "newest",
+                        "products": [],
+                        "limit": 8,
+                        "layout": "grid",
+                        "card_icon": "arrow",
+                        "fit": "cover",
+                        "show_search": true,
+                        "background": "",
+                        "anchor": "shop"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-home-about",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "About Kora Ceramics",
+                        "body": "<p>Kora is a two-person studio in Pune. Every piece is thrown on the wheel, trimmed by hand and fired twice in our own kiln, so no two glazes come out quite the same.</p><p>We make in small batches of forty to sixty pieces. When a batch sells out, the next one is usually ready within three weeks.</p>",
+                        "layout": "beside",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "about"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-home-contact",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Questions about an order or a piece?",
+                        "text": "",
+                        "email": "hello@kora.example",
+                        "phone": "",
+                        "address": "",
+                        "map_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "About",
+            "slug": "about",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "A two-person pottery studio in Pune making stoneware for the everyday table.",
+            "sections": [
+                {
+                    "id": "kora-about-hero",
+                    "type": "hero",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Two potters and one kiln in Pune.",
+                        "text": "Aarti Shah started Kora in 2019 in a rented garage in Aundh. Today the studio makes around four hundred pieces a month for kitchens across India.",
+                        "image": "demo:jug-stone",
+                        "layout": "auto",
+                        "button_label": "",
+                        "button_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button2_label": "",
+                        "button2_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "height": 440,
+                        "fit": "cover",
+                        "focus_x": 50,
+                        "focus_y": 50
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-about-make",
+                    "type": "image-with-text",
+                    "hidden": false,
+                    "settings": {
+                        "image": "demo:plate-clay",
+                        "heading": "How a piece is made",
+                        "body": "<p>Each piece starts as stoneware clay from Khurja, wedged by hand and thrown on the wheel. After a day or two it is trimmed, left to dry for a week and bisque fired.</p><p>Then it is dipped in one of our six glazes and fired again to 1,240 °C, which makes it hard, food safe and ready for daily use.</p>",
+                        "button_label": "See the collection",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
+                        },
+                        "image_side": "right",
+                        "ratio": "auto",
+                        "fit": "cover",
+                        "background": "surface",
+                        "anchor": "process"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-about-values",
+                    "type": "features",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "What we hold to",
+                        "text": "",
+                        "layout": "columns",
+                        "columns": 3,
+                        "background": "",
+                        "anchor": "values"
+                    },
+                    "blocks": [
+                        {
+                            "id": "kora-v-batch",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Small batches",
+                                "text": "We throw forty to sixty pieces at a time, so a new glaze is tested properly before it reaches your table.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "kora-v-seconds",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Honest seconds",
+                                "text": "Pieces with a small flaw are sold as seconds at a lower price, never mixed in with the rest.",
+                                "image": null
+                            }
+                        },
+                        {
+                            "id": "kora-v-pack",
+                            "type": "feature",
+                            "settings": {
+                                "title": "Plastic-free packing",
+                                "text": "Paper, card and starch peanuts only. Everything we send can be recycled or composted.",
+                                "image": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "kora-about-team",
+                    "type": "team",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "The studio",
+                        "text": "",
+                        "background": "surface",
+                        "anchor": "studio"
+                    },
+                    "blocks": [
+                        {
+                            "id": "kora-t-aarti",
+                            "type": "member",
+                            "settings": {
+                                "photo": null,
+                                "name": "Aarti Shah",
+                                "role": "Potter and founder",
+                                "bio": "Throws every piece and develops the glazes. Trained at a pottery in Himachal before starting Kora."
+                            }
+                        },
+                        {
+                            "id": "kora-t-rohan",
+                            "type": "member",
+                            "settings": {
+                                "photo": null,
+                                "name": "Rohan Mehta",
+                                "role": "Kiln and orders",
+                                "bio": "Loads the kiln, packs every order and answers most of your emails."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "kora-about-quotes",
+                    "type": "testimonials",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "From people who use them",
+                        "background": "",
+                        "anchor": "reviews"
+                    },
+                    "blocks": [
+                        {
+                            "id": "kora-q-priya",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "The sage bowls have survived two years of daily dal and the dishwasher. They still look new.",
+                                "name": "Priya Nair",
+                                "role": "Bengaluru"
+                            }
+                        },
+                        {
+                            "id": "kora-q-arjun",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "I ordered eight mugs for our café. Every one is slightly different, which our customers love.",
+                                "name": "Arjun Rao",
+                                "role": "Hyderabad"
+                            }
+                        },
+                        {
+                            "id": "kora-q-ritika",
+                            "type": "quote",
+                            "settings": {
+                                "quote": "Packed so well that a jug survived a monsoon courier all the way to Guwahati.",
+                                "name": "Ritika Das",
+                                "role": "Guwahati"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "kora-about-visit",
+                    "type": "image-banner",
+                    "hidden": false,
+                    "settings": {
+                        "image": "demo:cups-stack",
+                        "heading": "Visit the studio",
+                        "text": "Open on Saturdays from 11 am to 5 pm in Aundh, Pune. Seconds are on the shelf by the door.",
+                        "button_label": "Plan a visit",
+                        "button_link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "overlay": 45,
+                        "height": "medium",
+                        "align": "left",
+                        "focus_x": 50,
+                        "focus_y": 50,
+                        "anchor": "visit"
+                    },
+                    "blocks": []
+                }
+            ]
+        },
+        {
+            "title": "Contact",
+            "slug": "contact",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Write to Kora Ceramics about an order, a custom set or a studio visit.",
+            "sections": [
+                {
+                    "id": "kora-contact-main",
+                    "type": "contact",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Write to the studio",
+                        "text": "We reply within one working day. For café orders or a custom set, tell us the pieces and how many you need.",
+                        "email": "hello@kora.example",
+                        "phone": "",
+                        "address": "Studio 4, Sindh Society, Aundh\nPune 411007",
+                        "map_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://www.google.com/maps/search/?api=1&query=Aundh%2C+Pune"
+                        },
+                        "button_label": "Write to us",
+                        "background": "",
+                        "anchor": "contact"
+                    },
+                    "blocks": []
+                },
+                {
+                    "id": "kora-contact-faq",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Before you write",
+                        "text": "",
+                        "layout": "beside",
+                        "background": "",
+                        "anchor": "questions"
+                    },
+                    "blocks": [
+                        {
+                            "id": "kora-c-custom",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you take custom orders?",
+                                "answer": "Yes, for sets of six or more. Tell us the piece, the glaze and the quantity, and we will reply with a price and a date, usually four to six weeks away."
+                            }
+                        },
+                        {
+                            "id": "kora-c-visit",
+                            "type": "question",
+                            "settings": {
+                                "question": "Can I visit the studio?",
+                                "answer": "We are open on Saturdays from 11 am to 5 pm. On other days, write to us first so someone is there to open the door."
+                            }
+                        },
+                        {
+                            "id": "kora-c-trade",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you sell to shops and cafés?",
+                                "answer": "We supply a few cafés and shops in Pune, Mumbai and Bengaluru. Write with your address and the pieces you are interested in."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Questions and answers",
+            "slug": "faq",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Care, delivery, breakages and returns for Kora Ceramics stoneware.",
+            "sections": [
+                {
+                    "id": "kora-faq-list",
+                    "type": "faq",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Questions and answers",
+                        "text": "Cannot find your answer? Write to hello@kora.example and we will reply within a day.",
+                        "layout": "beside",
+                        "background": "",
+                        "anchor": "faq"
+                    },
+                    "blocks": [
+                        {
+                            "id": "kora-f1",
+                            "type": "question",
+                            "settings": {
+                                "question": "Can the pieces go in the dishwasher and microwave?",
+                                "answer": "Yes. Our stoneware is fired to 1,240 °C and the glazes are food safe, so both are fine. Hand washing keeps the glaze bright for longer. Avoid moving a piece straight from the fridge into a hot oven."
+                            }
+                        },
+                        {
+                            "id": "kora-f2",
+                            "type": "question",
+                            "settings": {
+                                "question": "Why does my piece look different from the photograph?",
+                                "answer": "Every piece is thrown and glazed by hand, so sizes vary by a few millimetres and glazes pool differently in each firing. We photograph a typical piece from each batch."
+                            }
+                        },
+                        {
+                            "id": "kora-f3",
+                            "type": "question",
+                            "settings": {
+                                "question": "How long does delivery take?",
+                                "answer": "We pack on Mondays, Wednesdays and Fridays. Most cities receive orders in 3 to 6 days; remote pin codes can take up to 10."
+                            }
+                        },
+                        {
+                            "id": "kora-f4",
+                            "type": "question",
+                            "settings": {
+                                "question": "What if something arrives broken?",
+                                "answer": "Send us a photograph of the piece and the box within 48 hours of delivery and we will send a replacement or refund it, whichever you prefer."
+                            }
+                        },
+                        {
+                            "id": "kora-f5",
+                            "type": "question",
+                            "settings": {
+                                "question": "Can I return a piece I do not like?",
+                                "answer": "Yes, within 7 days of delivery if it is unused. Shipping and returns explains how."
+                            }
+                        },
+                        {
+                            "id": "kora-f6",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you ship outside India?",
+                                "answer": "Not yet. We are testing packaging for international courier and hope to start next year."
+                            }
+                        },
+                        {
+                            "id": "kora-f7",
+                            "type": "question",
+                            "settings": {
+                                "question": "Do you wrap gifts?",
+                                "answer": "Every order is wrapped in paper. Add a note at checkout and we will hand-write it on a card."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Shipping and returns",
+            "slug": "shipping-returns",
+            "kind": "page",
+            "seo_title": "",
+            "seo_description": "Delivery times, breakages and returns at Kora Ceramics.",
+            "sections": [
+                {
+                    "id": "kora-ship-text",
+                    "type": "rich-text",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Shipping and returns",
+                        "body": "<p><strong>Sample wording.</strong> Replace this page with your own delivery and returns policy before you publish your store.</p><h2>Delivery</h2><ul><li>Free delivery on orders over ₹1,500. Smaller orders pay a flat ₹120.</li><li>We pack on Mondays, Wednesdays and Fridays and send every order by tracked courier.</li><li>Most cities receive orders in 3 to 6 days; remote pin codes can take up to 10.</li></ul><h2>Breakages</h2><p>If a piece arrives broken, send a photograph of it and the box to hello@kora.example within 48 hours of delivery. We will send a replacement or a full refund.</p><h2>Returns</h2><p>You can return unused pieces within 7 days of delivery. Write to us first and we will send the return address. Refunds go back to the original payment method within 5 working days of the return reaching us. Return postage is yours to pay unless the piece was damaged or not what you ordered.</p><h2>Questions</h2><p>Write to <a href=\"mailto:hello@kora.example\">hello@kora.example</a> and we will reply within two working days.</p>",
+                        "layout": "stacked",
+                        "width": "narrow",
+                        "align": "left",
+                        "background": "",
+                        "anchor": "policy"
+                    },
+                    "blocks": []
+                }
+            ]
+        }
+    ]
+}

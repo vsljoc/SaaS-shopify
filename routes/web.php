@@ -5,8 +5,16 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\WorkspaceInvitationController;
 use App\Http\Controllers\BillingPlanController;
+use App\Http\Controllers\PlatformTemplateController;
+use App\Http\Controllers\PlatformShippingController;
+use App\Http\Controllers\StoreShippingController;
 use App\Http\Controllers\PlatformWebhookController;
-use App\Http\Controllers\SitePresentationController;
+use App\Http\Controllers\SiteEditorController;
+use App\Http\Controllers\SiteMediaController;
+use App\Http\Controllers\SitePreviewController;
+use App\Http\Middleware\ForceJsonResponse;
+use App\Http\Controllers\SiteCategoryController;
+use App\Http\Controllers\SiteCollectionController;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteProjectController;
 use App\Http\Controllers\AccountSettingsController;
@@ -53,6 +61,27 @@ Route::middleware('central')->group(function () {
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
         });
+    // Studio shipping rate card (stores that choose Studio shipping charge these rates).
+    Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {
+        Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');
+        Route::put('/platform/shipping', [PlatformShippingController::class, 'update'])->name('platform.shipping.update');
+    });
+    // Site templates: authored in a workspace with the editor, released to the gallery.
+    Route::middleware(['auth', 'verified', 'can:manage-templates'])
+        ->prefix('platform/templates')->name('platform.templates.')->group(function () {
+            Route::get('/', [PlatformTemplateController::class, 'index'])->name('index');
+            Route::get('/create', [PlatformTemplateController::class, 'create'])->name('create');
+            Route::post('/', [PlatformTemplateController::class, 'store'])->middleware('throttle:20,1')->name('store');
+            Route::prefix('/{template}')->where(['template' => '[a-z][a-z0-9-]{2,39}'])->group(function () {
+                Route::get('/', [PlatformTemplateController::class, 'show'])->name('show');
+                Route::put('/', [PlatformTemplateController::class, 'update'])->name('update');
+                Route::post('/workspace', [PlatformTemplateController::class, 'workspace'])->middleware('throttle:10,1')->name('workspace');
+                Route::post('/release', [PlatformTemplateController::class, 'release'])->middleware('throttle:20,1')->name('release');
+                Route::post('/visibility', [PlatformTemplateController::class, 'visibility'])->name('visibility');
+                Route::post('/versions/{version}/restore', [PlatformTemplateController::class, 'restore'])
+                    ->whereNumber('version')->name('versions.restore');
+            });
+        });
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/sites/{tenantId}/projects', [SiteProjectController::class, 'index'])
             ->whereUuid('tenantId')->name('sites.projects');
@@ -74,14 +103,60 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.edit');
         Route::put('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'update'])
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.update');
-        Route::get('/sites/{tenantId}/design', [SitePresentationController::class, 'edit'])
+        // Catalogue: the category tree and collections of a store.
+        Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
+            Route::get('/categories', [SiteCategoryController::class, 'index'])->name('sites.categories');
+            Route::get('/categories/create', [SiteCategoryController::class, 'create'])->name('sites.categories.create');
+            Route::post('/categories', [SiteCategoryController::class, 'store'])->name('sites.categories.store');
+            Route::get('/categories/{categoryId}/edit', [SiteCategoryController::class, 'edit'])
+                ->whereNumber('categoryId')->name('sites.categories.edit');
+            Route::put('/categories/{categoryId}', [SiteCategoryController::class, 'update'])
+                ->whereNumber('categoryId')->name('sites.categories.update');
+            Route::post('/categories/{categoryId}/move', [SiteCategoryController::class, 'move'])
+                ->whereNumber('categoryId')->name('sites.categories.move');
+            Route::delete('/categories/{categoryId}', [SiteCategoryController::class, 'destroy'])
+                ->whereNumber('categoryId')->name('sites.categories.destroy');
+            Route::get('/collections', [SiteCollectionController::class, 'index'])->name('sites.collections');
+            Route::get('/collections/create', [SiteCollectionController::class, 'create'])->name('sites.collections.create');
+            Route::post('/collections', [SiteCollectionController::class, 'store'])->name('sites.collections.store');
+            Route::get('/collections/{collectionId}/edit', [SiteCollectionController::class, 'edit'])
+                ->whereNumber('collectionId')->name('sites.collections.edit');
+            Route::put('/collections/{collectionId}', [SiteCollectionController::class, 'update'])
+                ->whereNumber('collectionId')->name('sites.collections.update');
+            Route::delete('/collections/{collectionId}', [SiteCollectionController::class, 'destroy'])
+                ->whereNumber('collectionId')->name('sites.collections.destroy');
+        });
+        // The old design screen's address now opens the page builder.
+        Route::get('/sites/{tenantId}/design', [SiteEditorController::class, 'design'])
             ->whereUuid('tenantId')->name('sites.design');
-        Route::put('/sites/{tenantId}/design', [SitePresentationController::class, 'update'])
-            ->whereUuid('tenantId')->name('sites.design.update');
-        Route::get('/sites/{tenantId}/preview', [SitePresentationController::class, 'preview'])
-            ->whereUuid('tenantId')->name('sites.preview');
-        Route::post('/sites/{tenantId}/publish', [SitePresentationController::class, 'publish'])
-            ->whereUuid('tenantId')->name('sites.publish');
+
+        // Page builder: editor screen, draft preview and the editor's JSON API.
+        Route::get('/sites/{tenantId}/editor', [SiteEditorController::class, 'show'])
+            ->whereUuid('tenantId')->name('sites.editor');
+        Route::get('/sites/{tenantId}/preview/{pageId?}', SitePreviewController::class)
+            ->whereUuid('tenantId')->whereNumber('pageId')->name('sites.preview');
+        Route::middleware(ForceJsonResponse::class)->prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
+            Route::get('/editor/state', [SiteEditorController::class, 'state'])->name('sites.editor.state');
+            Route::get('/editor/products', [SiteEditorController::class, 'products'])->name('sites.editor.products');
+            Route::post('/editor/pages', [SiteEditorController::class, 'storePage'])->name('sites.editor.pages.store');
+            Route::get('/editor/pages/{pageId}', [SiteEditorController::class, 'page'])
+                ->whereNumber('pageId')->name('sites.editor.pages.show');
+            Route::put('/editor/pages/{pageId}', [SiteEditorController::class, 'updatePage'])
+                ->whereNumber('pageId')->name('sites.editor.pages.update');
+            Route::delete('/editor/pages/{pageId}', [SiteEditorController::class, 'destroyPage'])
+                ->whereNumber('pageId')->name('sites.editor.pages.destroy');
+            Route::put('/editor/theme', [SiteEditorController::class, 'updateTheme'])->name('sites.editor.theme');
+            Route::post('/editor/publish', [SiteEditorController::class, 'publish'])->name('sites.editor.publish');
+            Route::get('/editor/revisions', [SiteEditorController::class, 'revisions'])->name('sites.editor.revisions');
+            Route::post('/editor/revisions/{revisionId}/restore', [SiteEditorController::class, 'restore'])
+                ->whereNumber('revisionId')->name('sites.editor.revisions.restore');
+            Route::get('/media', [SiteMediaController::class, 'index'])->name('sites.media.index');
+            Route::post('/media', [SiteMediaController::class, 'store'])->middleware('throttle:60,1')->name('sites.media.store');
+            Route::patch('/media/{mediaId}', [SiteMediaController::class, 'update'])
+                ->whereNumber('mediaId')->name('sites.media.update');
+            Route::delete('/media/{mediaId}', [SiteMediaController::class, 'destroy'])
+                ->whereNumber('mediaId')->name('sites.media.destroy');
+        });
         Route::get('/sites/{tenantId}/team', [WorkspaceInvitationController::class, 'team'])
             ->whereUuid('tenantId')->name('sites.team');
         Route::post('/sites/{tenantId}/invitations', [WorkspaceInvitationController::class, 'store'])
@@ -107,5 +182,13 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->name('admin.payment-settings');
         Route::put('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'update'])
             ->whereUuid('tenantId')->name('admin.payment-settings.update');
+        Route::put('/sites/{tenantId}/payment-settings/cod', [StorePaymentSettingsController::class, 'updateCod'])
+            ->whereUuid('tenantId')->name('admin.payment-settings.cod');
+        Route::get('/sites/{tenantId}/shipping', [StoreShippingController::class, 'edit'])
+            ->whereUuid('tenantId')->name('admin.shipping-settings');
+        Route::put('/sites/{tenantId}/shipping', [StoreShippingController::class, 'update'])
+            ->whereUuid('tenantId')->name('admin.shipping-settings.update');
+        Route::post('/sites/{tenantId}/orders/{orderId}/ship', [StoreOrderController::class, 'ship'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.ship');
     });
 });

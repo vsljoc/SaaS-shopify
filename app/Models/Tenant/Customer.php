@@ -13,7 +13,10 @@ class Customer extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'phone'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'marketing_opt_in'];
+
+    /** Same as the PostgreSQL grammar's format, so dates still cast after tenancy ends. */
+    protected $dateFormat = 'Y-m-d H:i:s';
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -22,6 +25,8 @@ class Customer extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'marketing_opt_in' => 'boolean',
+            'deleted_at' => 'datetime',
         ];
     }
 
@@ -34,5 +39,17 @@ class Customer extends Authenticatable
     {
         return $this->addresses()->where('is_default', true)->first()
             ?? $this->addresses()->first();
+    }
+
+    /** Saved addresses, the default first, then the newest. */
+    public function orderedAddresses(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->addresses()->orderByDesc('is_default')->orderByDesc('updated_at')->orderByDesc('id')->get();
+    }
+
+    /** A short fingerprint of the password hash: sessions made before a password change stop working. */
+    public function sessionFingerprint(): string
+    {
+        return substr(hash('sha256', (string) $this->getAuthPassword()), 0, 32);
     }
 }

@@ -21,9 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Validation\ValidationException;
 use Modules\Tanent\Jobs\ProvisionTenant;
@@ -98,10 +96,14 @@ class TenantProvisioningTest extends TestCase
             try {
                 $this->assertSame($tenant->schema_name, DB::scalar('select current_schema()'));
                 $this->assertTrue(Gate::forUser($this->owner)->allows('manage', $tenant));
-                $expected = $tenant->site_type === 'ecommerce' ? 7 : 5;
+                // The shared tenant folder plus the site kind's own folder.
+                $expected = count(glob(database_path('migrations/tenant/*.php')))
+                    + count(glob(database_path('migrations/tenant/'.($tenant->site_type === 'ecommerce' ? 'Ecommerce' : 'Dynamicwebsite').'/*.php')));
                 $this->assertSame($expected, DB::table('migrations')->count());
                 $this->assertTrue(DB::table('migrations')->where('migration', $version.'_create_shample_table')->exists());
-                $this->assertSame(0, DB::table('site_settings')->count());
+                // Provisioning seeds the template preset: the theme document and draft pages.
+                $this->assertSame(['theme'], DB::table('site_settings')->pluck('key')->all());
+                $this->assertSame(1, DB::table('site_pages')->where('kind', 'home')->count());
                 DB::table('site_settings')->insert(['key' => 'site', 'value' => json_encode($tenant->slug)]);
             } finally {
                 tenancy()->end();
@@ -109,7 +111,7 @@ class TenantProvisioningTest extends TestCase
         }
         tenancy()->initialize($a);
         try {
-            $this->assertSame('"shop-one"', DB::table('site_settings')->value('value'));
+            $this->assertSame('"shop-one"', DB::table('site_settings')->where('key', 'site')->value('value'));
         } finally {
             tenancy()->end();
         }
@@ -594,80 +596,6 @@ class TenantProvisioningTest extends TestCase
         }
     }
 
-    public function test_owner_publishes_isolated_homepages_from_two_template_categories(): void
-    {
-        $templates = app(\App\Site\TemplateRegistry::class);
-        $this->assertCount(2, $templates->allFor('ecommerce'));
-        $this->assertCount(2, $templates->allFor('dynamic_website'));
-        $store = $this->reserve('visual-store');
-        $studio = $this->reserve('visual-studio', 'dynamic_website');
-        (new ProvisionTenant($store->id))->handle();
-        (new ProvisionTenant($studio->id))->handle();
-        $this->actingAs($this->owner);
-
-        $storeContent = [
-            'template_key' => 'ecommerce-modern-store', 'brand_name' => 'North Goods',
-            'headline' => 'Everyday things, thoughtfully made',
-            'intro' => 'A small independent shop.', 'about' => 'We make useful goods.',
-            'contact_email' => 'hello@example.test',
-            'accent_token' => 'template', 'show_about' => '1',
-        ];
-        $storeDesign = 'http://127.0.0.1/sites/'.$store->id.'/design';
-        $storePreview = 'http://127.0.0.1/sites/'.$store->id.'/preview';
-        $storePublish = 'http://127.0.0.1/sites/'.$store->id.'/publish';
-        $studioDesign = 'http://127.0.0.1/sites/'.$studio->id.'/design';
-        $studioPublish = 'http://127.0.0.1/sites/'.$studio->id.'/publish';
-        $this->get('http://'.$store->platform_host.'/')->assertNotFound();
-        $this->put($storeDesign, $storeContent)->assertRedirect();
-        $this->get($storePreview)
-            ->assertOk()->assertSee('North Goods')->assertSee('noindex,nofollow');
-        $this->get('http://'.$store->platform_host.'/')->assertNotFound();
-        $this->post($storePublish)->assertRedirect();
-        $this->get('http://'.$store->platform_host.'/')
-            ->assertOk()->assertSee('Everyday things, thoughtfully made')->assertSee('Catalogue coming soon');
-
-        $changed = $storeContent;
-        $changed['headline'] = 'A new draft only';
-        $changed['accent_token'] = 'plum';
-        $changed['show_about'] = '0';
-        $this->put($storeDesign, $changed)->assertRedirect();
-        $this->get('http://'.$store->platform_host.'/')->assertDontSee('A new draft only');
-        $this->get($storePreview)->assertSee('#623044')->assertDontSee('OUR STORY');
-        $this->post($storePublish)->assertRedirect();
-        $this->get('http://'.$store->platform_host.'/')->assertSee('A new draft only')->assertDontSee('OUR STORY');
-
-        $studioContent = [
-            'template_key' => 'dynamic-creative-portfolio', 'brand_name' => 'Field Studio',
-            'headline' => '<script>alert(1)</script> Ideas in motion',
-            'intro' => 'Independent creative practice.', 'about' => 'We create useful work.',
-            'contact_email' => 'studio@example.test',
-            'accent_token' => 'template', 'show_about' => '1',
-        ];
-        $this->put($studioDesign, $studioContent)->assertRedirect();
-        $this->post($studioPublish)->assertRedirect();
-        $this->get('http://'.$studio->platform_host.'/')
-            ->assertOk()->assertSee('Field Studio')->assertDontSee('<script>alert(1)</script>', false)
-            ->assertSee('dynamic-creative-portfolio')
-            // With no published projects the work section is hidden from visitors...
-            ->assertDontSee('id="work"', false);
-        // ...and the owner's private preview explains why and links to Projects.
-        $this->get('http://127.0.0.1/sites/'.$studio->id.'/preview')
-            ->assertOk()->assertSee('Your work will appear here')->assertSee('Add a project');
-        $this->get('http://'.$store->platform_host.'/')->assertDontSee('Field Studio');
-
-        $bad = $storeContent;
-        $bad['template_key'] = 'dynamic-business-professional';
-        $this->put($storeDesign, $bad)
-            ->assertSessionHasErrors('template_key');
-        $bad = $storeContent;
-        $bad['accent_token'] = 'url(javascript:alert(1))';
-        $this->put($storeDesign, $bad)->assertSessionHasErrors('accent_token');
-
-        $outsider = User::factory()->create(['role' => 'customer_owner']);
-        $this->actingAs($outsider)->get($storeDesign)->assertNotFound();
-        $this->get($storePreview)->assertNotFound();
-    }
-
     public function test_ecommerce_products_are_published_and_tenant_isolated(): void
     {
         $first = $this->reserve('products-one');
@@ -676,14 +604,9 @@ class TenantProvisioningTest extends TestCase
         (new ProvisionTenant($second->id))->handle();
         $first->refresh();
         $second->refresh();
-        $presentation = app(\App\Services\SitePresentationService::class);
+        // Both stores go live with their starter pages (the home page lists published products).
         foreach ([$first, $second] as $site) {
-            $presentation->save($this->owner, $site, [
-                'template_key' => 'ecommerce-modern-store', 'brand_name' => 'Test Store',
-                'headline' => 'Our collection', 'intro' => 'Browse our products.',
-                'about' => 'Independent shop.', 'contact_email' => 'shop@example.test',
-            ]);
-            $presentation->publish($this->owner, $site);
+            app(\App\Services\SitePageService::class)->publish($this->owner, $site);
         }
         config()->set('session.driver', 'database');
         $this->actingAs($this->owner);
@@ -695,8 +618,7 @@ class TenantProvisioningTest extends TestCase
         ];
         $this->post($firstUrl, $product)->assertRedirect();
         $this->get('http://'.$first->platform_host.'/')->assertSee('Handmade Notebook')->assertSee('₹499.50');
-        $this->get('http://127.0.0.1/sites/'.$first->id.'/preview')
-            ->assertSee('http://'.$first->platform_host.'/products/handmade-notebook');
+        $this->get('http://127.0.0.1/sites/'.$first->id.'/preview')->assertOk();
         $this->get('http://'.$first->platform_host.'/products/handmade-notebook')->assertOk()->assertSee('Only 4 left');
         $this->get('http://'.$second->platform_host.'/')->assertDontSee('Handmade Notebook');
         $this->get('http://'.$second->platform_host.'/products/handmade-notebook')->assertNotFound();
@@ -736,14 +658,9 @@ class TenantProvisioningTest extends TestCase
         (new ProvisionTenant($second->id))->handle();
         $first->refresh();
         $second->refresh();
-        $presentation = app(\App\Services\SitePresentationService::class);
+        // Both websites go live with their starter pages (the home page lists published projects).
         foreach ([$first, $second] as $site) {
-            $presentation->save($this->owner, $site, [
-                'template_key' => 'dynamic-creative-portfolio', 'brand_name' => 'Test Studio',
-                'headline' => 'Our work', 'intro' => 'Selected projects.',
-                'about' => 'Independent studio.', 'contact_email' => 'studio@example.test',
-            ]);
-            $presentation->publish($this->owner, $site);
+            app(\App\Services\SitePageService::class)->publish($this->owner, $site);
         }
         config()->set('session.driver', 'database');
         $this->actingAs($this->owner);
@@ -754,8 +671,7 @@ class TenantProvisioningTest extends TestCase
         ];
         $this->post($firstUrl, $project)->assertRedirect();
         $this->get('http://'.$first->platform_host.'/')->assertSee('A clearer identity');
-        $this->get('http://127.0.0.1/sites/'.$first->id.'/preview')
-            ->assertSee('http://'.$first->platform_host.'/work/a-clearer-identity');
+        $this->get('http://127.0.0.1/sites/'.$first->id.'/preview')->assertOk();
         $this->get('http://'.$first->platform_host.'/work/a-clearer-identity')->assertOk()->assertSee($project['body']);
         $this->get('http://'.$second->platform_host.'/')->assertDontSee('A clearer identity');
         $this->get('http://'.$second->platform_host.'/work/a-clearer-identity')->assertNotFound();
@@ -781,59 +697,6 @@ class TenantProvisioningTest extends TestCase
         $this->post($firstUrl, $project)->assertForbidden();
         $this->put($editUrl, $project)->assertForbidden();
         $this->assertSame(0, app(\App\Repositories\SiteProjectRepository::class)->all($second)->count());
-    }
-
-    public function test_hero_image_is_optimised_and_focal_point_and_accent_render_in_preview_and_published(): void
-    {
-        if (! \extension_loaded('gd')) {
-            $this->markTestSkipped('GD is required for image processing.');
-        }
-        Storage::fake('public');
-        $store = $this->reserve('focus-store');
-        (new ProvisionTenant($store->id))->handle();
-        $this->actingAs($this->owner);
-
-        $hero = imagecreatetruecolor(2400, 1800);
-        imagefilledrectangle($hero, 0, 0, 2400, 1800, imagecolorallocate($hero, 20, 90, 70));
-        ob_start();
-        imagejpeg($hero, null, 90);
-        $heroBytes = (string) ob_get_clean();
-        imagedestroy($hero);
-
-        $design = 'http://127.0.0.1/sites/'.$store->id.'/design';
-        $payload = [
-            'template_key' => 'ecommerce-modern-store', 'brand_name' => 'Focus Goods',
-            'headline' => 'Framed just right', 'intro' => 'A shop.', 'about' => 'About us.',
-            'contact_email' => 'hello@example.test', 'accent_token' => 'sunset', 'show_about' => '1',
-            'hero_focus_x' => '20', 'hero_focus_y' => '80',
-            'hero_image' => UploadedFile::fake()->createWithContent('hero.jpg', $heroBytes),
-        ];
-        $this->put($design, $payload)->assertRedirect();
-
-        // Upload was re-encoded to WebP and the focal point persisted on the draft.
-        // (On-disk byte/dimension checks live in ImageProcessorTest, which runs
-        // without the filesystem tenancy bootstrapper rebinding the public disk.)
-        $stored = $this->presentationDraft($store);
-        $this->assertArrayHasKey('hero_image_path', $stored);
-        $this->assertStringEndsWith('.webp', $stored['hero_image_path']);
-        $this->assertSame(20, $stored['hero_focus_x']);
-        $this->assertSame(80, $stored['hero_focus_y']);
-
-        $this->get('http://127.0.0.1/sites/'.$store->id.'/preview')
-            ->assertOk()
-            ->assertSee('object-position:20% 80%', false)
-            ->assertSee('#a23b1e', false);
-
-        $this->post('http://127.0.0.1/sites/'.$store->id.'/publish')->assertRedirect();
-        $this->get('http://'.$store->platform_host.'/')
-            ->assertOk()
-            ->assertSee('object-position:20% 80%', false)
-            ->assertSee('#a23b1e', false);
-    }
-
-    private function presentationDraft(Tenant $site): array
-    {
-        return app(\App\Repositories\SitePresentationRepository::class)->read($site)['draft'] ?? [];
     }
 
     public function test_template_preview_returns_to_the_editor_only_for_a_site_the_user_manages(): void

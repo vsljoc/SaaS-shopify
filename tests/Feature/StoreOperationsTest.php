@@ -9,6 +9,8 @@ use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Models\Tenant\OrderItem;
 use App\Models\Tenant\PaymentGatewaySetting;
+use App\Models\Tenant\SiteProductOption;
+use App\Models\Tenant\SiteProductVariant;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -87,20 +89,82 @@ class StoreOperationsTest extends TestCase
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'pending'])->assertSessionHasErrors('status');
         $this->assertSame('processing', $this->read($store, fn () => Order::find($orderId)->status));
 
-        // Cancelling puts the two pieces back.
+        // Cancelling puts the two pieces back on the variant bought and the product's total.
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'cancelled'])->assertRedirect();
         $this->assertSame('cancelled', $this->read($store, fn () => Order::find($orderId)->status));
-        $this->assertSame(7, $this->read($store, fn () => SiteProduct::find($productId)->stock_quantity));
+        $this->assertSame([7, 7], $this->stock($store, $productId));
 
         // Cancelled is final, and stock is not restored twice.
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'cancelled'])->assertSessionHasErrors('status');
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'confirmed'])->assertSessionHasErrors('status');
-        $this->assertSame(7, $this->read($store, fn () => SiteProduct::find($productId)->stock_quantity));
+        $this->assertSame([7, 7], $this->stock($store, $productId));
         $this->get($base.'/'.$orderId)->assertOk()->assertSee('Cancelled orders stay as they are.')->assertDontSee('Update status');
 
         $outsider = User::factory()->create(['role' => 'customer_owner']);
         $this->actingAs($outsider)->get($base)->assertForbidden();
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'confirmed'])->assertForbidden();
+    }
+
+    public function test_cancelling_restocks_each_variant_bought_and_the_desk_shows_variant_and_sku(): void
+    {
+        $store = $this->store('ops-variants');
+        ['product' => $productId, 'orders' => $orders] = $this->read($store, function (): array {
+            $product = SiteProduct::create([
+                'slug' => 'chanderi-saree', 'name' => 'Chanderi saree', 'description' => 'Saree', 'price_minor' => 185000,
+                'currency' => 'INR', 'stock_quantity' => 5, 'status' => 'published',
+            ]);
+            SiteProductOption::create(['product_id' => $product->id, 'name' => 'Colour', 'position' => 0, 'values' => [['label' => 'Indigo'], ['label' => 'Rust']]]);
+            SiteProductOption::create(['product_id' => $product->id, 'name' => 'Size', 'position' => 1, 'values' => [['label' => 'S'], ['label' => 'M']]]);
+            $variants = [];
+            // Rust / M is switched off: its stock is not part of the product's total.
+            foreach (['Indigo / M' => [1, true], 'Rust / S' => [4, true], 'Rust / M' => [6, false]] as $title => [$stock, $active]) {
+                [$colour, $size] = explode(' / ', $title);
+                $variants[$title] = SiteProductVariant::create([
+                    'product_id' => $product->id, 'title' => $title, 'option_values' => ['Colour' => $colour, 'Size' => $size],
+                    'sku' => 'VK-'.strtoupper(substr($colour, 0, 3)).'-'.$size, 'stock_quantity' => $stock, 'is_active' => $active,
+                ]);
+            }
+            $customer = Customer::create(['name' => 'Priya Nair', 'email' => 'priya@example.test', 'password' => 'not-used-here']);
+            $orders = [];
+            foreach (['ORD-VAR00001' => Order::STATUS_CONFIRMED, 'ORD-VAR00002' => Order::STATUS_DELIVERED] as $number => $status) {
+                $order = Order::create([
+                    'order_number' => $number, 'customer_id' => $customer->id, 'status' => $status, 'payment_status' => Order::PAYMENT_PAID,
+                    'payment_method' => 'mock_gateway', 'subtotal_minor' => 185000 * 5, 'total_minor' => 185000 * 5, 'currency' => 'INR',
+                    'shipping_name' => 'Priya Nair', 'shipping_city' => 'Bengaluru',
+                ]);
+                $lines = ['Indigo / M' => 2, 'Rust / S' => 1, 'Rust / M' => 1, 'Rust / L' => 1];
+                foreach ($lines as $title => $quantity) {
+                    [$colour, $size] = explode(' / ', $title);
+                    OrderItem::create([
+                        'order_id' => $order->id, 'product_id' => $product->id,
+                        // Rust / L was deleted after the order: its line keeps only the snapshot.
+                        'variant_id' => $variants[$title]->id ?? null, 'product_name' => 'Chanderi saree', 'variant_title' => $title,
+                        'sku' => 'VK-'.strtoupper(substr($colour, 0, 3)).'-'.$size,
+                        'quantity' => $quantity, 'unit_price_minor' => 185000, 'line_total_minor' => 185000 * $quantity,
+                    ]);
+                }
+                $order->addStatusEntry($status, null);
+                $orders[$number] = $order->id;
+            }
+
+            return ['product' => $product->id, 'orders' => $orders];
+        });
+        $base = 'http://127.0.0.1/sites/'.$store->id.'/orders';
+        $this->actingAs($this->owner);
+
+        $this->get($base)->assertOk()->assertSee('Chanderi saree, Indigo / M')->assertSee('5 items');
+        $this->get($base.'/'.$orders['ORD-VAR00001'])->assertOk()
+            ->assertSeeInOrder(['Chanderi saree', 'Indigo / M · SKU VK-IND-M', '2 × ₹1,850', 'Rust / S · SKU VK-RUS-S', 'Rust / L · SKU VK-RUS-L']);
+
+        // Cancelling: each variant gets its own pieces back (switched-off ones too); the total
+        // counts active variants; the deleted variant's line is skipped.
+        $this->patch($base.'/'.$orders['ORD-VAR00001'].'/status', ['status' => 'cancelled'])->assertSessionHasNoErrors();
+        $this->assertSame([8, 3, 5, 7], $this->stock($store, $productId));
+
+        // Returned orders do not restock: the owner checks the pieces and updates stock by hand.
+        $this->patch($base.'/'.$orders['ORD-VAR00002'].'/status', ['status' => 'returned'])->assertSessionHasNoErrors();
+        $this->assertSame('returned', $this->read($store, fn () => Order::find($orders['ORD-VAR00002'])->status));
+        $this->assertSame([8, 3, 5, 7], $this->stock($store, $productId));
     }
 
     public function test_only_unpaid_cash_on_delivery_orders_can_be_marked_paid(): void
@@ -132,7 +196,7 @@ class StoreOperationsTest extends TestCase
         $url = 'http://127.0.0.1/sites/'.$store->id.'/payment-settings';
         $this->actingAs($this->owner);
 
-        $this->get($url)->assertOk()->assertSee('Online payments are simulated')->assertSee('Not set up');
+        $this->get($url)->assertOk()->assertSee('PhonePe')->assertSee('Not set up');
         $this->assertSame(0, $this->read($store, fn () => PaymentGatewaySetting::count()), 'Viewing the page must not create rows.');
 
         $this->from($url)->put($url, [
@@ -217,6 +281,10 @@ class StoreOperationsTest extends TestCase
                 'name' => 'Sand bud vase', 'description' => 'Vase', 'price_minor' => 145000, 'currency' => 'INR',
                 'stock_quantity' => $stock, 'status' => 'published',
             ]);
+            // A product without options sells one "Default" variant that carries its stock.
+            $variant = SiteProductVariant::query()->firstOrCreate(['product_id' => $product->id], [
+                'title' => 'Default', 'stock_quantity' => $stock, 'position' => 0,
+            ]);
             $customer = Customer::query()->firstOrCreate(['email' => 'priya@example.test'], [
                 'name' => 'Priya Nair', 'password' => 'not-used-here', 'phone' => '+91 98450 31872',
             ]);
@@ -229,13 +297,22 @@ class StoreOperationsTest extends TestCase
                 'shipping_city' => 'Bengaluru', 'shipping_state' => 'Karnataka', 'shipping_postal_code' => '560038',
             ]);
             OrderItem::create([
-                'order_id' => $order->id, 'product_id' => $product->id, 'product_name' => $product->name,
+                'order_id' => $order->id, 'product_id' => $product->id, 'variant_id' => $variant->id, 'product_name' => $product->name,
                 'quantity' => $quantity, 'unit_price_minor' => 145000, 'line_total_minor' => 145000 * $quantity,
             ]);
             $order->addStatusEntry(Order::STATUS_PENDING, 'Order placed');
 
             return ['order' => $order->id, 'product' => $product->id];
         });
+    }
+
+    /** @return list<int> the product's total, then each variant's stock in id order */
+    private function stock(Tenant $store, int $productId): array
+    {
+        return $this->read($store, fn (): array => [
+            (int) SiteProduct::find($productId)->stock_quantity,
+            ...SiteProductVariant::where('product_id', $productId)->orderBy('id')->pluck('stock_quantity')->map(fn ($stock): int => (int) $stock)->all(),
+        ]);
     }
 
     private function read(Tenant $store, callable $callback): mixed

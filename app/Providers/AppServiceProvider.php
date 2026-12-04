@@ -22,6 +22,12 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(AuthInterface::class, AuthRepository::class);
+        // Page builder: one section library per request; the renderer resolves pictures from the
+        // current site's media library.
+        $this->app->singleton(\App\Site\Sections\Registry::class);
+        $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
+        // Templates are read from the central table once per request or queued job.
+        $this->app->scoped(\App\Site\TemplateRegistry::class);
     }
 
     /**
@@ -39,6 +45,12 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Model::preventLazyLoading();
+        // A shopper's session remembers their password fingerprint from sign-in (StorefrontSessionGuard).
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, static function (\Illuminate\Auth\Events\Login $event): void {
+            if ($event->guard === 'storefront' && method_exists($event->user, 'sessionFingerprint') && request()->hasSession()) {
+                request()->session()->put(\App\Http\Middleware\StorefrontSessionGuard::KEY, $event->user->sessionFingerprint());
+            }
+        });
         RateLimiter::for('central-login', static function (Request $request): array {
             $email = $request->input('email');
             $account = is_string($email) ? strtolower(trim($email)) : '';
@@ -52,6 +64,10 @@ class AppServiceProvider extends ServiceProvider
             $user->isAdmin() && $user->hasVerifiedEmail()
         );
         Gate::define('manage-billing-catalog', static fn (User $user): bool =>
+            $user->isSuperAdmin() && $user->hasVerifiedEmail()
+        );
+        // Site templates: create, edit in a workspace, release to the gallery.
+        Gate::define('manage-templates', static fn (User $user): bool =>
             $user->isSuperAdmin() && $user->hasVerifiedEmail()
         );
     }

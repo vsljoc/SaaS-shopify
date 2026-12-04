@@ -109,6 +109,7 @@ class AuthController extends Controller
         return response()->view('storefront.auth.account', $this->storefront->branding() + [
             'customer' => $customer,
             'address' => $customer->defaultAddress(),
+            'addressCount' => $customer->addresses()->count(),
             'recentOrders' => $this->orders->recent($customer),
         ]);
     }

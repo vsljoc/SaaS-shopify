@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account settings · Varnam Handlooms</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-editorial-boutique" style="--accent:#623044">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free shipping on orders over ₹7,500 · Handwoven in Chanderi, Varanasi and Maheshwar</div>
+<header class="sf-header sf-header--centered">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-editorial-home.html"><span>Varnam Handlooms</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-editorial-home--search.html" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Varnam Handlooms</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart</a></nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="sf-page">
+  <div class="wrap">
+    <h1 class="sf-page__title display">Account settings</h1>
+    <div class="sf-account">
+      <nav class="sf-account__nav sfc-account-nav" aria-label="Account">
+        <a href="store-account.html">Overview</a>
+        <a href="store-orders.html">Orders</a>
+        <a href="store-account-addresses.html">Addresses</a>
+        <a href="store-account-settings.html" aria-current="page">Settings</a>
+        <form action="store-editorial-home.html" method="get" data-backend="POST /account/logout"><button type="submit">Sign out</button></form>
+      </nav>
+      <div class="sfc-stack sfc-settings">
+        <section class="sf-panel sfc-setting" id="profile" aria-labelledby="profile-title">
+          <div class="sfc-setting__intro">
+            <h2 id="profile-title">Profile</h2>
+            <p>Your name and phone fill in the delivery details at checkout.</p>
+          </div>
+          <form class="sfc-form" action="store-account-settings.html" method="get" data-backend="PUT /account/settings/profile" novalidate>
+            <div class="sf-field">
+              <label class="sf-label" for="profile-name">Full name</label>
+              <input class="sf-input" id="profile-name" name="name" type="text" autocomplete="name" maxlength="120" required value="Priya Nair">
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="profile-phone">Phone <span class="sfc-optional">(optional)</span></label>
+              <input class="sf-input" id="profile-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" value="+91 98450 31872" aria-describedby="profile-phone-hint">
+              <p class="sf-hint" id="profile-phone-hint">For questions about your orders.</p>
+            </div>
+            <div class="sf-field">
+              <label class="sfc-switch" for="profile-marketing">
+                <span class="sfc-switch__text"><strong>Store news by email</strong><span class="sfc-fine" id="profile-marketing-hint">New arrivals and offers from Varnam Handlooms. Order updates come either way.</span></span>
+                <input type="checkbox" role="switch" id="profile-marketing" name="marketing_opt_in" value="1" checked aria-describedby="profile-marketing-hint">
+              </label>
+            </div>
+            <button class="sf-btn" type="submit">Save profile</button>
+          </form>
+        </section>
+
+        <section class="sf-panel sfc-setting" id="email" aria-labelledby="email-title">
+          <div class="sfc-setting__intro">
+            <h2 id="email-title">Email</h2>
+            <p>You sign in with <strong class="sfc-wrap-any">priya.nair@mailbox.in</strong>. Order updates go there too.</p>
+          </div>
+          <form class="sfc-form" action="store-account-settings.html" method="get" data-backend="PUT /account/settings/email" novalidate>
+            <div class="sf-field">
+              <label class="sf-label" for="email-email">New email</label>
+              <input class="sf-input" id="email-email" name="email" type="email" autocomplete="email" maxlength="254" required value="">
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="email-current_password">Current password</label>
+              <input class="sf-input" id="email-current_password" name="current_password" type="password" autocomplete="current-password" required aria-describedby="email-current_password-hint">
+              <p class="sf-hint" id="email-current_password-hint">To check it’s you.</p>
+            </div>
+            <button class="sf-btn sf-btn--ghost" type="submit">Change email</button>
+          </form>
+        </section>
+
+        <section class="sf-panel sfc-setting" id="password" aria-labelledby="password-title">
+          <div class="sfc-setting__intro">
+            <h2 id="password-title">Password</h2>
+            <p>Changing it signs you out on your other devices. This one stays signed in.</p>
+          </div>
+          <form class="sfc-form" action="store-account-settings.html" method="get" data-backend="PUT /account/settings/password" novalidate>
+            <input type="email" autocomplete="username" value="priya.nair@mailbox.in" readonly hidden>
+            <div class="sf-field">
+              <label class="sf-label" for="password-current_password">Current password</label>
+              <input class="sf-input" id="password-current_password" name="current_password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="password-password">New password</label>
+              <input class="sf-input" id="password-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-rules">
+              <ul class="sfc-rules" id="password-rules">
+                <li>At least 8 characters</li>
+                <li>Not your email address</li>
+                <li>Different from your current password</li>
+              </ul>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="password-password_confirmation">Type the new password again</label>
+              <input class="sf-input" id="password-password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button class="sf-btn sf-btn--ghost" type="submit">Change password</button>
+          </form>
+        </section>
+
+        <section class="sf-panel sfc-setting sfc-danger" id="delete" aria-labelledby="delete-title">
+          <div class="sfc-setting__intro">
+            <h2 id="delete-title">Delete account</h2>
+            <p>What happens when you delete it:</p>
+            <ul class="sfc-consequences">
+              <li>Your name, email, phone and saved addresses are removed.</li>
+              <li>Your orders stay with Varnam Handlooms for its records.</li>
+              <li>You are signed out, and you can’t undo it.</li>
+            </ul>
+          </div>
+          <form class="sfc-form" action="store-editorial-home.html" method="get" data-backend="DELETE /account" novalidate>
+            <div class="sf-field">
+              <label class="sf-label" for="delete-current_password">Current password</label>
+              <input class="sf-input" id="delete-current_password" name="current_password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="sf-field">
+              <label class="sf-label" for="delete-confirm">Type DELETE to confirm</label>
+              <input class="sf-input sfc-confirm-word" id="delete-confirm" name="confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+            </div>
+            <button class="sf-btn sfc-btn-bad" type="submit">Delete my account</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: after saving (each form returns here with a message)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack" style="max-width:980px">
+      <p class="sf-alert sf-alert--ok" role="status">Profile saved.</p>
+      <p class="sf-alert sf-alert--ok" role="status">Email changed. Use priya.n@workmail.in to sign in from now on.</p>
+      <p class="sf-alert sf-alert--ok" role="status">Password changed. You are signed out on your other devices.</p>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: no orders yet (what deleting keeps)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack" style="max-width:980px">
+      <ul class="sfc-consequences">
+        <li>Your name, email, phone and saved addresses are removed.</li>
+        <li>You have no orders here, so nothing else is kept.</li>
+        <li>You are signed out, and you can’t undo it.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Varnam Handlooms</p><p class="sf-footer__meta" style="margin-top:10px">Handloom sarees and home cloth from weavers in Chanderi, Varanasi and Maheshwar.</p></div>
+    <nav aria-label="Footer"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

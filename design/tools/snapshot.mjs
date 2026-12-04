@@ -104,8 +104,8 @@ const all = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).map((f) 
 const groups = [
   ['Public site and sign-in', (p) => /^(home|login|register|verify|accept|error)/.test(p)],
   ['Onboarding', (p) => /^(create-site|provisioning)/.test(p)],
-  ['Site admin', (p) => /^(dashboard|site-design|products|product-form|projects|project-form|team|account-settings|orders|order-detail|payment-settings)/.test(p)],
-  ['Platform console', (p) => /^(plans|plan-create|console)/.test(p)],
+  ['Site admin', (p) => /^(dashboard|site-design|products|product-form|projects|project-form|team|account-settings|orders|order-detail|payment-settings|admin-)/.test(p)],
+  ['Platform console', (p) => /^(plans|plan-create|console|platform-)/.test(p)],
   ['Online store templates', (p) => /^(store-|template-preview)/.test(p)],
   ['Website templates', (p) => /^site-(business|creative|project)/.test(p)],
 ];

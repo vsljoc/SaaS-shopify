@@ -33,8 +33,50 @@ class StoreOrderService
     public function find(User $actor, Tenant $site, int $orderId): array
     {
         $this->authorize($actor, $site);
+        $found = $this->orders->find($site, $orderId);
 
-        return $this->orders->find($site, $orderId);
+        return $found + [
+            'payments' => $found['order']->payments->map(static fn (\App\Models\Tenant\OrderPayment $p): array => [
+                'provider_label' => Order::PROVIDER_LABELS[$p->provider] ?? ucfirst($p->provider),
+                'status' => $p->status, 'amount_minor' => (int) $p->amount_minor, 'mode' => $p->mode,
+                'gateway_payment_id' => $p->gateway_payment_id, 'error' => $p->error, 'created_at' => $p->created_at,
+            ])->all(),
+            'couriers' => \App\Shipping\Couriers::forViews(),
+        ];
+    }
+
+    /**
+     * Mark as shipped (or correct the tracking of a shipped order): courier, tracking number and
+     * address; the shopper sees them on their order page.
+     *
+     * @param  array{courier: string, courier_other: ?string, tracking_number: ?string, tracking_url: ?string}  $data
+     */
+    public function ship(User $actor, Tenant $site, int $orderId, array $data): Order
+    {
+        $this->authorize($actor, $site);
+
+        return $this->orders->withLockedOrder($site, $orderId, function (Order $order) use ($actor, $data): Order {
+            $alreadyShipped = in_array($order->status, [Order::STATUS_SHIPPED, Order::STATUS_OUT_FOR_DELIVERY], true);
+            if (! $alreadyShipped && ! $order->canMoveTo(Order::STATUS_SHIPPED)) {
+                throw ValidationException::withMessages(['courier' => $this->refusal($order, Order::STATUS_SHIPPED)]);
+            }
+            if ($order->awaitsPayment()) {
+                throw ValidationException::withMessages(['courier' => 'This order is not paid yet. Ship it once the payment arrives.']);
+            }
+            $key = $data['courier'];
+            $courier = $key === 'other' ? trim((string) $data['courier_other']) : \App\Shipping\Couriers::LIST[$key][0];
+            $number = trim((string) ($data['tracking_number'] ?? ''));
+            $url = trim((string) ($data['tracking_url'] ?? '')) ?: \App\Shipping\Couriers::trackingUrl($key, $number);
+            $order->update(['courier' => $courier, 'tracking_number' => $number !== '' ? $number : null, 'tracking_url' => $url]);
+            $note = trim('Shipped with '.$courier.($number !== '' ? ', tracking number '.$number : '').'.');
+            if ($alreadyShipped) {
+                $order->addStatusEntry((string) $order->status, 'Tracking updated: '.$note, $actor->name);
+            } else {
+                $this->orders->setStatus($order, Order::STATUS_SHIPPED, $note, $actor->name);
+            }
+
+            return $order;
+        });
     }
 
     /** @throws ValidationException on status when the move is not allowed from the current status */

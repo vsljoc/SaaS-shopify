@@ -17,6 +17,14 @@ class SiteProjectRepository
         return $this->within($site, fn (): Collection => SiteProject::query()->orderByDesc('id')->get());
     }
 
+    /** Inside the current tenant: every project for the editor's project picker, newest first. */
+    public function pickerForCurrentTenant(int $limit = 200): array
+    {
+        return SiteProject::query()->orderByDesc('id')->limit($limit)->get(['id', 'title', 'status'])
+            ->map(static fn (SiteProject $p): array => ['id' => (int) $p->id, 'title' => (string) $p->title, 'status' => (string) $p->status])
+            ->all();
+    }
+
     public function create(Tenant $site, array $data): SiteProject
     {
         return $this->within($site, function () use ($data): SiteProject {

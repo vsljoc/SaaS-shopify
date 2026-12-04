@@ -41,6 +41,8 @@ class UpdatePaymentSettingsRequest extends FormRequest
             'api_key' => ['nullable', 'string', 'max:500'],
             'api_secret' => ['nullable', 'string', 'max:500'],
             'webhook_secret' => ['nullable', 'string', 'max:500'],
+            'client_version' => ['nullable', 'string', 'max:10', 'regex:/^\d{1,3}$/'],
+            'webhook_username' => ['nullable', 'string', 'max:100'],
         ];
     }
 
@@ -49,8 +51,9 @@ class UpdatePaymentSettingsRequest extends FormRequest
         $tooLong = 'Keep it under 500 characters. It looks like more than the key was pasted.';
 
         return [
-            'provider.required' => 'Choose Razorpay or Stripe.',
-            'provider.in' => 'Choose Razorpay or Stripe.',
+            'provider.required' => 'Choose Razorpay, Stripe or PhonePe.',
+            'provider.in' => 'Choose Razorpay, Stripe or PhonePe.',
+            'client_version.regex' => 'Enter the client version number from the PhonePe dashboard, like 1.',
             'is_active.boolean' => 'Choose whether to offer this provider at checkout.',
             'is_test_mode.boolean' => 'Choose test or live mode.',
             'api_key.max' => $tooLong,

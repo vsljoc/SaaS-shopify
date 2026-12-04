@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text formatting · Kora Ceramics · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#ed-canvas">Skip to the preview</a>
+<svg class="ed-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17"/><path d="M10.4 5.7A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.6 16.6 0 0 1-3 3.8M6.6 7.5A16.3 16.3 0 0 0 2.5 12S6 18.5 12 18.5a8.8 8.8 0 0 0 4.2-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v5H5V7h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-9 8.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-ul" viewBox="0 0 24 24"><path d="M9.5 7H20M9.5 12H20M9.5 17H20"/><g fill="currentColor" stroke="none"><circle cx="5" cy="7" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="17" r="1.3"/></g></symbol>
+  <symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 7h10M10 12h10M10 17h10"/><path d="M4 5.5l1.5-1V9.5M4 9.5h3M4 14.5c.4-.6 1-.9 1.6-.9.9 0 1.4.6 1.4 1.2 0 1-3 1.7-3 3.2h3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-underline" viewBox="0 0 24 24"><path d="M7 4.5V11a5 5 0 0 0 10 0V4.5M5.5 20h13"/></symbol>
+  <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16.5 7.5c-.5-1.8-2.2-3-4.5-3-2.7 0-4.5 1.5-4.5 3.4 0 1.3.7 2.3 2.3 3M4.5 12h15M8 16.3c.5 1.9 2.2 3.2 4.3 3.2 2.8 0 4.7-1.5 4.7-3.6 0-.8-.2-1.4-.7-2"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5zM10 12c0 3-1.5 5-4 6M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5zM19 12c0 3-1.5 5-4 6"/></symbol>
+  <symbol id="i-align-left" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-align-center" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-align-right" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-letter" viewBox="0 0 24 24"><path d="M6.5 17L12 4l5.5 13M8.6 12.5h6.8"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M15 4l5 5-8.5 8.5H6.5v-5z"/><path d="M12.5 6.5l5 5"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><path d="M3.5 7V5.5h10V7M8.5 5.5v13M13.5 12.5v-1h7v1M17 11.5v7"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 6.5V5h11v1.5M10.5 5L8 17M14 14l6 6M20 14l-6 6"/></symbol>
+</svg>
+<div class="ed" data-sheet="" data-panel="open">
+  <header class="ed-top">
+    <a class="ed-back" href="site-design.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span class="site-mark" style="background:#d9ece6;color:#075b50" aria-hidden="true">K</span><span class="ed-back__text"><span class="ed-back__name">Kora Ceramics</span><span class="ed-back__sub">Back to site admin</span></span><span class="sr-only"> (leave the editor)</span></a>
+    <h1 class="sr-only">Editing Home</h1>
+    <div class="ed-pagepick">
+      <label class="sr-only" for="ed-page">Page you are editing</label>
+      <select class="select" id="ed-page"><option selected>Home</option><option>About</option><option>Shipping and returns</option><option>Contact</option><option>Studio visits</option></select>
+    </div>
+    <p class="ed-state" data-state="dirty" role="status"><span class="ed-state__long">Unsaved changes</span><span class="ed-state__short">Unsaved</span></p>
+    <div class="ed-top__devices">
+      <div class="ed-devices" role="group" aria-label="Preview width">
+        <button class="ed-ib" type="button" aria-pressed="true" title="Desktop, 1280 px wide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-desktop"/></svg><span class="sr-only">Desktop</span></button>
+        <button class="ed-ib" type="button" aria-pressed="false" title="Tablet, 768 px wide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tablet"/></svg><span class="sr-only">Tablet</span></button>
+        <button class="ed-ib" type="button" aria-pressed="false" title="Phone, 390 px wide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="sr-only">Phone</span></button>
+        <span class="ed-devices__zoom" data-zoom title="The desktop page is scaled to fit">100%</span>
+      </div>
+    </div>
+    <div class="ed-top__right">
+      <div class="ed-top__history">
+        <button class="ed-ib" type="button" title="Undo (Ctrl+Z)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg><span class="sr-only">Undo</span></button>
+        <button class="ed-ib" type="button" title="Redo (Ctrl+Shift+Z)" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-redo"/></svg><span class="sr-only">Redo</span></button>
+      </div>
+      <a class="btn btn--ghost ed-top__preview" href="store-modern-home.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="ed-preview__text">Preview</span><span class="sr-only"> the saved draft (opens in a new tab)</span></a>
+      <button class="btn btn--secondary ed-save is-dirty" type="button" title="Save draft (Ctrl+S)"><span class="ed-save__long">Save draft</span><span class="ed-save__short">Save</span></button>
+      <button class="btn ed-publish" type="button" aria-haspopup="dialog">Publish<span class="count" aria-label="3 changes">3</span></button>
+      <details class="menu account-menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar">AS</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="dashboard.html">Your sites</a>
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+  <aside class="ed-left" id="ed-left" aria-label="Pages and sections">
+      <section class="ed-group" data-part="pages" aria-labelledby="ed-pages-h">
+        <div class="ed-group__head"><h2 id="ed-pages-h">Pages</h2>
+          <span><button class="ed-ib ed-ib--sm" type="button" title="Add a page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span class="sr-only">Add a page</span></button><button class="ed-ib ed-sheet-close" type="button" aria-label="Close pages"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></span></div>
+        <ul class="ed-pages" role="list">
+        <li class="ed-pg is-current">
+          <button class="ed-pg__main" type="button" title="Home · /" aria-current="page"><span class="ed-pg__title">Home</span></button>
+          <span class="badge badge--warn">Changed</span>
+          <details class="menu ed-more"><summary aria-label="Actions for Home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Page settings</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button>
+            
+          </div></details>
+        </li>
+        <li class="ed-pg">
+          <button class="ed-pg__main" type="button" title="About · /about"><span class="ed-pg__title">About</span></button>
+          
+          <details class="menu ed-more"><summary aria-label="Actions for About"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Page settings</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button>
+            <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Delete page</button>
+          </div></details>
+        </li>
+        <li class="ed-pg">
+          <button class="ed-pg__main" type="button" title="Shipping and returns · /shipping-and-returns"><span class="ed-pg__title">Shipping and returns</span></button>
+          
+          <details class="menu ed-more"><summary aria-label="Actions for Shipping and returns"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Page settings</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button>
+            <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Delete page</button>
+          </div></details>
+        </li>
+        <li class="ed-pg">
+          <button class="ed-pg__main" type="button" title="Contact · /contact"><span class="ed-pg__title">Contact</span></button>
+          
+          <details class="menu ed-more"><summary aria-label="Actions for Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Page settings</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button>
+            <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Delete page</button>
+          </div></details>
+        </li>
+        <li class="ed-pg">
+          <button class="ed-pg__main" type="button" title="Studio visits · /studio-visits"><span class="ed-pg__title">Studio visits</span></button>
+          <span class="ed-pg__hidden" title="Hidden from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg><span class="sr-only">Hidden from visitors</span></span><span class="badge">Not published</span>
+          <details class="menu ed-more"><summary aria-label="Actions for Studio visits"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>Page settings</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button>
+            <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Delete page</button>
+          </div></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ed-group" data-part="sections" aria-labelledby="ed-secs-h">
+        <div class="ed-group__head"><h2 id="ed-secs-h">Sections <span>on Home</span></h2><button class="ed-ib ed-sheet-close" type="button" aria-label="Close sections"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+        <ul class="ed-tree" role="list" aria-label="Above every page">
+        <li class="ed-sec ed-sec--global">
+          <span class="ed-sec__kind" title="Shown on every page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Announcement bar</span><span class="ed-sec__sub">Free delivery on orders over ₹1,500</span></button>
+        </li>
+        <li class="ed-sec ed-sec--global">
+          <span class="ed-sec__kind" title="Shown on every page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Header</span><span class="ed-sec__sub">Kora Ceramics · 4 menu links</span></button>
+        </li>
+        </ul>
+        <ol class="ed-tree" aria-label="Sections on Home">
+        <li class="ed-sec" draggable="true">
+          <button class="ed-sec__grip" type="button" aria-label="Reorder Hero, position 1 of 5. Press the up or down arrow to move it."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg></button>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Hero</span><span class="ed-sec__sub">Thrown by hand, glazed in small batches.</span></button>
+          <span class="ed-sec__tools">
+            <button class="ed-ib ed-move" type="button" aria-label="Move Hero up" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+            <button class="ed-ib ed-move" type="button" aria-label="Move Hero down"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+            <button class="ed-ib ed-eye" type="button" aria-pressed="false" title="Hide from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="sr-only">Hide Hero</span></button>
+            <details class="menu ed-more"><summary aria-label="More actions for Hero"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button>
+              <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button>
+            </div></details>
+          </span>
+        </li>
+        <li class="ed-sec" draggable="true">
+          <button class="ed-sec__grip" type="button" aria-label="Reorder Product grid, position 2 of 5. Press the up or down arrow to move it."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg></button>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Product grid</span><span class="ed-sec__sub">The collection · 8 products</span></button>
+          <span class="ed-sec__tools">
+            <button class="ed-ib ed-move" type="button" aria-label="Move Product grid up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+            <button class="ed-ib ed-move" type="button" aria-label="Move Product grid down"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+            <button class="ed-ib ed-eye" type="button" aria-pressed="false" title="Hide from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="sr-only">Hide Product grid</span></button>
+            <details class="menu ed-more"><summary aria-label="More actions for Product grid"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button>
+              <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button>
+            </div></details>
+          </span>
+        </li>
+        <li class="ed-sec is-current" draggable="true">
+          <button class="ed-sec__grip" type="button" aria-label="Reorder Text, position 3 of 5. Press the up or down arrow to move it."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg></button>
+          <button class="ed-sec__main" type="button" aria-current="true"><span class="ed-sec__name">Text</span><span class="ed-sec__sub">About Kora</span></button>
+          <span class="ed-sec__tools">
+            <button class="ed-ib ed-move" type="button" aria-label="Move Text up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+            <button class="ed-ib ed-move" type="button" aria-label="Move Text down"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+            <button class="ed-ib ed-eye" type="button" aria-pressed="false" title="Hide from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="sr-only">Hide Text</span></button>
+            <details class="menu ed-more"><summary aria-label="More actions for Text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button>
+              <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button>
+            </div></details>
+          </span>
+        </li>
+        <li class="ed-sec is-hidden" draggable="true">
+          <button class="ed-sec__grip" type="button" aria-label="Reorder Image with text, position 4 of 5. Press the up or down arrow to move it."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg></button>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Image with text</span><span class="ed-sec__sub">Hidden · Workshops this winter</span></button>
+          <span class="ed-sec__tools">
+            <button class="ed-ib ed-move" type="button" aria-label="Move Image with text up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+            <button class="ed-ib ed-move" type="button" aria-label="Move Image with text down"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+            <button class="ed-ib ed-eye" type="button" aria-pressed="true" title="Hidden from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg><span class="sr-only">Hide Image with text</span></button>
+            <details class="menu ed-more"><summary aria-label="More actions for Image with text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button>
+              <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button>
+            </div></details>
+          </span>
+        </li>
+        <li class="ed-sec" draggable="true">
+          <button class="ed-sec__grip" type="button" aria-label="Reorder Contact, position 5 of 5. Press the up or down arrow to move it."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg></button>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Contact</span><span class="ed-sec__sub">Questions about an order or a custom piece?</span></button>
+          <span class="ed-sec__tools">
+            <button class="ed-ib ed-move" type="button" aria-label="Move Contact up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+            <button class="ed-ib ed-move" type="button" aria-label="Move Contact down" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+            <button class="ed-ib ed-eye" type="button" aria-pressed="false" title="Hide from visitors"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="sr-only">Hide Contact</span></button>
+            <details class="menu ed-more"><summary aria-label="More actions for Contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu">
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button>
+              <button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button>
+              <hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button>
+            </div></details>
+          </span>
+        </li>
+        </ol>
+        <button class="ed-add" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add section</button>
+        <ul class="ed-tree" role="list" aria-label="Below every page">
+        <li class="ed-sec ed-sec--global">
+          <span class="ed-sec__kind" title="Shown on every page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>
+          <button class="ed-sec__main" type="button"><span class="ed-sec__name">Footer</span><span class="ed-sec__sub">Handmade stoneware from Pune</span></button>
+        </li>
+        </ul>
+      </section>
+      <section class="ed-group" data-part="site" aria-labelledby="ed-site-h">
+        <div class="ed-group__head"><h2 id="ed-site-h">Site</h2></div>
+        <ul class="ed-links" role="list">
+          <li><button class="ed-link-row" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menus<small>Header 4 · Footer 5</small></button></li>
+          <li><button class="ed-link-row" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-drop"/></svg>Theme<small>Modern Store</small></button></li>
+          <li><button class="ed-link-row" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Published versions</button></li>
+        </ul>
+      </section>
+      <section class="ed-group ed-account" data-part="account" aria-label="Account">
+        <ul class="ed-links" role="list">
+          <li><a class="ed-link-row" href="dashboard.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Your sites</a></li>
+          <li><a class="ed-link-row" href="account-settings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Account settings<small>Aarti Shah</small></a></li>
+        </ul>
+      </section>
+    </aside>
+  <div class="ed-work">
+      <main class="ed-canvas" id="ed-canvas" aria-label="Live preview of Home">
+        <div class="ed-stage"><div class="ed-device" data-width="1280"><iframe src="store-modern-home.html?editing=1" title="Home, editable preview"></iframe></div></div>
+      </main>
+      <aside class="ed-right" id="ed-right" aria-labelledby="ed-right-h">
+        <div class="ed-right__head">
+          <div class="ed-right__title"><h2 id="ed-right-h">Text</h2><p>Home · section 3 of 5</p></div>
+          <details class="menu ed-more"><summary aria-label="More actions for Text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu"><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button><hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button></div></details>
+          <button class="ed-ib ed-right__close" type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="ed-tabs" role="tablist" aria-label="Text settings"><button class="ed-tab" type="button" role="tab" id="ed-tab-content" aria-selected="true" aria-controls="ed-tp" tabindex="0">Content</button><button class="ed-tab" type="button" role="tab" id="ed-tab-style" aria-selected="false" aria-controls="ed-tp" tabindex="-1">Style</button></div>
+        <div class="ed-right__body" role="tabpanel" id="ed-tp" aria-labelledby="ed-tab-content" tabindex="0">
+          <div class="ed-fields"><div class="ed-field"><div class="field">
+            <div class="ed-label-row"><label class="label" for="t-heading">Heading</label><span class="ed-count">10 / 140</span></div>
+            
+            <input class="input" id="t-heading" value="About Kora" maxlength="140">
+            
+          </div></div><div class="ed-field"><div class="field"><p class="label" id="t-body-l">Text</p><div class="ed-rte"><div class="ed-rte__tools"><div class="ed-rte__bar" role="toolbar" aria-label="Formatting for Text" aria-controls="t-body"><span class="ed-rte__grp"><button type="button" tabindex="0" aria-pressed="false" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Underline (Ctrl+U)"><u aria-hidden="true">U</u><span class="sr-only">Underline</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Strikethrough"><s aria-hidden="true">S</s><span class="sr-only">Strikethrough</span></button><button type="button" tabindex="-1" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span class="sr-only">Link</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Heading 2"><span class="ed-rte__txt" aria-hidden="true">H2</span><span class="sr-only">Heading 2</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Heading 3"><span class="ed-rte__txt" aria-hidden="true">H3</span><span class="sr-only">Heading 3</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><span class="sr-only">Quote</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Bulleted list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Numbered list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Align left"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-left"/></svg><span class="sr-only">Align left</span></button><button type="button" tabindex="-1" aria-pressed="true" title="Align centre"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-center"/></svg><span class="sr-only">Align centre</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Align right"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-right"/></svg><span class="sr-only">Align right</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="true" title="Text colour"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-letter"/></svg><span class="ed-rte__swatch" style="--c:#075b50"></span></span><span class="sr-only">Text colour</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Highlight"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marker"/></svg><span class="ed-rte__swatch" style="--c:#fcefd2"></span></span><span class="sr-only">Highlight</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-size"/></svg><span class="sr-only">Text size</span></button><button type="button" tabindex="-1" title="Clear formatting"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clear"/></svg><span class="sr-only">Clear formatting</span></button></span></div><div class="ed-pop" role="dialog" aria-labelledby="pop-h"><p class="ed-pop__h" id="pop-h">Text colour</p><div class="ed-pop__sws"><button class="ed-sw ed-sw--none" type="button" aria-pressed="false" title="Default colour"><span class="sr-only">Default colour</span></button><button class="ed-sw" type="button" style="--c:#f7f9f7" aria-pressed="false" title="Background #f7f9f7"><span class="sr-only">Background, #f7f9f7</span></button><button class="ed-sw" type="button" style="--c:#ffffff" aria-pressed="false" title="Cards #ffffff"><span class="sr-only">Cards, #ffffff</span></button><button class="ed-sw" type="button" style="--c:#182623" aria-pressed="false" title="Text #182623"><span class="sr-only">Text, #182623</span></button><button class="ed-sw" type="button" style="--c:#075b50" aria-pressed="true" title="Accent #075b50"><span class="sr-only">Accent, #075b50</span></button></div><div class="ed-pop__custom"><span class="ed-well" style="--c:#075b50"><input type="color" value="#075b50" aria-label="Custom colour, picker"></span><label class="sr-only" for="pop-hex">Custom colour</label><input class="input" id="pop-hex" value="#075b50" maxlength="7" spellcheck="false"><button class="btn btn--sm" type="button">Apply</button></div></div></div><div class="ed-rte__area" id="t-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="t-body-l"><h3>Made in small batches</h3><p>Kora is a <strong>two-person studio in Pune</strong>. Every piece is thrown on the wheel, <u>trimmed by hand</u> and fired twice in our own kiln.</p><blockquote><p>No two glazes come out quite the same.</p></blockquote><p style="text-align:center"><span style="color:#075b50;font-size:1.25em">Next batch: <span style="background-color:#fcefd2">ready on 18 December</span></span></p><ul><li>Batches of forty to sixty pieces</li><li><s>Ships in two weeks</s> Ships in three days</li></ul></div></div><p class="hint">Ctrl+B, Ctrl+I and Ctrl+U work while you type. Pasted text loses its formatting.</p></div></div><div class="ed-field"><div class="field">
+            <label class="label" for="t-width">Width</label>
+            <select class="select" id="t-width"><option selected>Reading width</option><option>Full width</option></select>
+          </div></div></div>
+        </div>
+        <div class="ed-right__foot"><button class="btn btn--secondary" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg>Hide</button><button class="btn btn--secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button class="btn btn--danger" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove<span class="sr-only"> Text</span></button></div>
+      </aside>
+  </div>
+  
+  <nav class="ed-bottom" aria-label="Editor panels">
+    <button type="button" aria-controls="ed-left" aria-expanded="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-page"/></svg>Pages</button>
+    <button type="button" aria-controls="ed-left" aria-expanded="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Sections</button>
+    <button type="button" aria-controls="ed-right" aria-expanded="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg><span class="ed-bottom__sel">Settings</span><span class="sr-only"> for Hero</span></button>
+  </nav>
+  
+</div>
+<style>
+/* Design files only: full-height renders (a window taller than any screen) keep the editor one screen tall so the states below show. */
+@media (min-height: 1300px) { .ed { height: 900px; } }
+@media (min-height: 1300px) and (max-width: 749px) { .ed { height: 844px; } }
+</style><div class="ed-states"><p class="state-divider">State: size menu, highlight</p><div class="ed-states__row"><div class="ed" style="height:auto;display:block;background:none;contain:none"><p class="ed-mock__cap">Text size: four steps, Normal is the template’s</p><div class="ed-mock "><aside class="ed-right" id="ed-right" aria-labelledby="ed-right-h">
+        <div class="ed-right__head">
+          <div class="ed-right__title"><h2 id="ed-right-h">Text</h2><p>Home · section 3 of 5</p></div>
+          <details class="menu ed-more"><summary aria-label="More actions for Text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu"><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button><hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button></div></details>
+          <button class="ed-ib ed-right__close" type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="ed-tabs" role="tablist" aria-label="Text settings"><button class="ed-tab" type="button" role="tab" id="ed-tab-content" aria-selected="true" aria-controls="ed-tp" tabindex="0">Content</button><button class="ed-tab" type="button" role="tab" id="ed-tab-style" aria-selected="false" aria-controls="ed-tp" tabindex="-1">Style</button></div>
+        <div class="ed-right__body" role="tabpanel" id="ed-tp" aria-labelledby="ed-tab-content" tabindex="0">
+          <div class="ed-fields"><div class="ed-field"><div class="field">
+            <div class="ed-label-row"><label class="label" for="t-heading">Heading</label><span class="ed-count">10 / 140</span></div>
+            
+            <input class="input" id="t-heading" value="About Kora" maxlength="140">
+            
+          </div></div><div class="ed-field"><div class="field"><p class="label" id="t-body-l">Text</p><div class="ed-rte"><div class="ed-rte__tools"><div class="ed-rte__bar" role="toolbar" aria-label="Formatting for Text" aria-controls="t-body"><span class="ed-rte__grp"><button type="button" tabindex="0" aria-pressed="false" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Underline (Ctrl+U)"><u aria-hidden="true">U</u><span class="sr-only">Underline</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Strikethrough"><s aria-hidden="true">S</s><span class="sr-only">Strikethrough</span></button><button type="button" tabindex="-1" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span class="sr-only">Link</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Heading 2"><span class="ed-rte__txt" aria-hidden="true">H2</span><span class="sr-only">Heading 2</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Heading 3"><span class="ed-rte__txt" aria-hidden="true">H3</span><span class="sr-only">Heading 3</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><span class="sr-only">Quote</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Bulleted list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Numbered list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Align left"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-left"/></svg><span class="sr-only">Align left</span></button><button type="button" tabindex="-1" aria-pressed="true" title="Align centre"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-center"/></svg><span class="sr-only">Align centre</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Align right"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-right"/></svg><span class="sr-only">Align right</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text colour"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-letter"/></svg><span class="ed-rte__swatch" style="--c:#075b50"></span></span><span class="sr-only">Text colour</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Highlight"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marker"/></svg><span class="ed-rte__swatch" style="--c:#fcefd2"></span></span><span class="sr-only">Highlight</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="true" title="Text size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-size"/></svg><span class="sr-only">Text size</span></button><button type="button" tabindex="-1" title="Clear formatting"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clear"/></svg><span class="sr-only">Clear formatting</span></button></span></div><div class="ed-pop ed-pop--sizes" role="dialog" aria-label="Text size"><ul class="ed-pop__sizes" role="list"><li><button type="button" aria-pressed="false"><span style="font-size:12.25px">Small</span><small>0.875×</small></button></li><li><button type="button" aria-pressed="false"><span style="font-size:14px">Normal</span><small>Template</small></button></li><li><button type="button" aria-pressed="true"><span style="font-size:17.5px">Large</span><small>1.25×</small></button></li><li><button type="button" aria-pressed="false"><span style="font-size:24.5px">Huge</span><small>1.75×</small></button></li></ul></div></div><div class="ed-rte__area" id="t-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="t-body-l"><h3>Made in small batches</h3><p>Kora is a <strong>two-person studio in Pune</strong>. Every piece is thrown on the wheel, <u>trimmed by hand</u> and fired twice in our own kiln.</p><blockquote><p>No two glazes come out quite the same.</p></blockquote><p style="text-align:center"><span style="color:#075b50;font-size:1.25em">Next batch: <span style="background-color:#fcefd2">ready on 18 December</span></span></p><ul><li>Batches of forty to sixty pieces</li><li><s>Ships in two weeks</s> Ships in three days</li></ul></div></div><p class="hint">Ctrl+B, Ctrl+I and Ctrl+U work while you type. Pasted text loses its formatting.</p></div></div><div class="ed-field"><div class="field">
+            <label class="label" for="t-width">Width</label>
+            <select class="select" id="t-width"><option selected>Reading width</option><option>Full width</option></select>
+          </div></div></div>
+        </div>
+        <div class="ed-right__foot"><button class="btn btn--secondary" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg>Hide</button><button class="btn btn--secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button class="btn btn--danger" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove<span class="sr-only"> Text</span></button></div>
+      </aside></div></div><div class="ed" style="height:auto;display:block;background:none;contain:none"><p class="ed-mock__cap">Highlight: theme colours, soft tints and a custom colour</p><div class="ed-mock "><aside class="ed-right" id="ed-right" aria-labelledby="ed-right-h">
+        <div class="ed-right__head">
+          <div class="ed-right__title"><h2 id="ed-right-h">Text</h2><p>Home · section 3 of 5</p></div>
+          <details class="menu ed-more"><summary aria-label="More actions for Text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu"><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button><hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button></div></details>
+          <button class="ed-ib ed-right__close" type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="ed-tabs" role="tablist" aria-label="Text settings"><button class="ed-tab" type="button" role="tab" id="ed-tab-content" aria-selected="true" aria-controls="ed-tp" tabindex="0">Content</button><button class="ed-tab" type="button" role="tab" id="ed-tab-style" aria-selected="false" aria-controls="ed-tp" tabindex="-1">Style</button></div>
+        <div class="ed-right__body" role="tabpanel" id="ed-tp" aria-labelledby="ed-tab-content" tabindex="0">
+          <div class="ed-fields"><div class="ed-field"><div class="field">
+            <div class="ed-label-row"><label class="label" for="t-heading">Heading</label><span class="ed-count">10 / 140</span></div>
+            
+            <input class="input" id="t-heading" value="About Kora" maxlength="140">
+            
+          </div></div><div class="ed-field"><div class="field"><p class="label" id="t-body-l">Text</p><div class="ed-rte"><div class="ed-rte__tools"><div class="ed-rte__bar" role="toolbar" aria-label="Formatting for Text" aria-controls="t-body"><span class="ed-rte__grp"><button type="button" tabindex="0" aria-pressed="false" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Underline (Ctrl+U)"><u aria-hidden="true">U</u><span class="sr-only">Underline</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Strikethrough"><s aria-hidden="true">S</s><span class="sr-only">Strikethrough</span></button><button type="button" tabindex="-1" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span class="sr-only">Link</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Heading 2"><span class="ed-rte__txt" aria-hidden="true">H2</span><span class="sr-only">Heading 2</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Heading 3"><span class="ed-rte__txt" aria-hidden="true">H3</span><span class="sr-only">Heading 3</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><span class="sr-only">Quote</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Bulleted list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Numbered list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Align left"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-left"/></svg><span class="sr-only">Align left</span></button><button type="button" tabindex="-1" aria-pressed="true" title="Align centre"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-center"/></svg><span class="sr-only">Align centre</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Align right"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-right"/></svg><span class="sr-only">Align right</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text colour"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-letter"/></svg><span class="ed-rte__swatch" style="--c:#075b50"></span></span><span class="sr-only">Text colour</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="true" title="Highlight"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marker"/></svg><span class="ed-rte__swatch" style="--c:#fcefd2"></span></span><span class="sr-only">Highlight</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-size"/></svg><span class="sr-only">Text size</span></button><button type="button" tabindex="-1" title="Clear formatting"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clear"/></svg><span class="sr-only">Clear formatting</span></button></span></div><div class="ed-pop" role="dialog" aria-labelledby="pop-h"><p class="ed-pop__h" id="pop-h">Highlight</p><div class="ed-pop__sws"><button class="ed-sw ed-sw--none" type="button" aria-pressed="false" title="No highlight"><span class="sr-only">No highlight</span></button><button class="ed-sw" type="button" style="--c:#f7f9f7" aria-pressed="false" title="Background #f7f9f7"><span class="sr-only">Background, #f7f9f7</span></button><button class="ed-sw" type="button" style="--c:#ffffff" aria-pressed="false" title="Cards #ffffff"><span class="sr-only">Cards, #ffffff</span></button><button class="ed-sw" type="button" style="--c:#182623" aria-pressed="false" title="Text #182623"><span class="sr-only">Text, #182623</span></button><button class="ed-sw" type="button" style="--c:#075b50" aria-pressed="false" title="Accent #075b50"><span class="sr-only">Accent, #075b50</span></button><button class="ed-sw" type="button" style="--c:#fcefd2" aria-pressed="true" title="Pale yellow #fcefd2"><span class="sr-only">Pale yellow, #fcefd2</span></button><button class="ed-sw" type="button" style="--c:#d9ece6" aria-pressed="false" title="Pale green #d9ece6"><span class="sr-only">Pale green, #d9ece6</span></button><button class="ed-sw" type="button" style="--c:#e4f0fb" aria-pressed="false" title="Pale blue #e4f0fb"><span class="sr-only">Pale blue, #e4f0fb</span></button><button class="ed-sw" type="button" style="--c:#fde7e4" aria-pressed="false" title="Pale red #fde7e4"><span class="sr-only">Pale red, #fde7e4</span></button></div><div class="ed-pop__custom"><span class="ed-well" style="--c:#fcefd2"><input type="color" value="#fcefd2" aria-label="Custom colour, picker"></span><label class="sr-only" for="pop-hex">Custom colour</label><input class="input" id="pop-hex" value="#fcefd2" maxlength="7" spellcheck="false"><button class="btn btn--sm" type="button">Apply</button></div></div></div><div class="ed-rte__area" id="t-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="t-body-l"><h3>Made in small batches</h3><p>Kora is a <strong>two-person studio in Pune</strong>. Every piece is thrown on the wheel, <u>trimmed by hand</u> and fired twice in our own kiln.</p><blockquote><p>No two glazes come out quite the same.</p></blockquote><p style="text-align:center"><span style="color:#075b50;font-size:1.25em">Next batch: <span style="background-color:#fcefd2">ready on 18 December</span></span></p><ul><li>Batches of forty to sixty pieces</li><li><s>Ships in two weeks</s> Ships in three days</li></ul></div></div><p class="hint">Ctrl+B, Ctrl+I and Ctrl+U work while you type. Pasted text loses its formatting.</p></div></div><div class="ed-field"><div class="field">
+            <label class="label" for="t-width">Width</label>
+            <select class="select" id="t-width"><option selected>Reading width</option><option>Full width</option></select>
+          </div></div></div>
+        </div>
+        <div class="ed-right__foot"><button class="btn btn--secondary" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg>Hide</button><button class="btn btn--secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button class="btn btn--danger" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove<span class="sr-only"> Text</span></button></div>
+      </aside></div></div></div><p class="state-divider">State: the toolbar on a phone (390 px): bigger buttons, groups wrap whole</p><div class="ed-states__row"><div class="ed" style="height:auto;display:block;background:none;contain:none"><p class="ed-mock__cap">Settings sheet on a phone</p><div class="ed-mock ed-mock--phone ed-mock--touch"><aside class="ed-right" id="ed-right" aria-labelledby="ed-right-h">
+        <div class="ed-right__head">
+          <div class="ed-right__title"><h2 id="ed-right-h">Text</h2><p>Home · section 3 of 5</p></div>
+          <details class="menu ed-more"><summary aria-label="More actions for Text"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></summary><div class="menu__list" role="menu"><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add a section below</button><hr><button type="button" role="menuitem" class="is-bad"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove section</button></div></details>
+          <button class="ed-ib ed-right__close" type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="ed-tabs" role="tablist" aria-label="Text settings"><button class="ed-tab" type="button" role="tab" id="ed-tab-content" aria-selected="true" aria-controls="ed-tp" tabindex="0">Content</button><button class="ed-tab" type="button" role="tab" id="ed-tab-style" aria-selected="false" aria-controls="ed-tp" tabindex="-1">Style</button></div>
+        <div class="ed-right__body" role="tabpanel" id="ed-tp" aria-labelledby="ed-tab-content" tabindex="0">
+          <div class="ed-fields"><div class="ed-field"><div class="field">
+            <div class="ed-label-row"><label class="label" for="t-heading">Heading</label><span class="ed-count">10 / 140</span></div>
+            
+            <input class="input" id="t-heading" value="About Kora" maxlength="140">
+            
+          </div></div><div class="ed-field"><div class="field"><p class="label" id="t-body-l">Text</p><div class="ed-rte"><div class="ed-rte__tools"><div class="ed-rte__bar" role="toolbar" aria-label="Formatting for Text" aria-controls="t-body"><span class="ed-rte__grp"><button type="button" tabindex="0" aria-pressed="false" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Underline (Ctrl+U)"><u aria-hidden="true">U</u><span class="sr-only">Underline</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Strikethrough"><s aria-hidden="true">S</s><span class="sr-only">Strikethrough</span></button><button type="button" tabindex="-1" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span class="sr-only">Link</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Heading 2"><span class="ed-rte__txt" aria-hidden="true">H2</span><span class="sr-only">Heading 2</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Heading 3"><span class="ed-rte__txt" aria-hidden="true">H3</span><span class="sr-only">Heading 3</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><span class="sr-only">Quote</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Bulleted list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Numbered list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-pressed="false" title="Align left"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-left"/></svg><span class="sr-only">Align left</span></button><button type="button" tabindex="-1" aria-pressed="true" title="Align centre"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-center"/></svg><span class="sr-only">Align centre</span></button><button type="button" tabindex="-1" aria-pressed="false" title="Align right"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-align-right"/></svg><span class="sr-only">Align right</span></button></span><span class="ed-rte__grp"><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text colour"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-letter"/></svg><span class="ed-rte__swatch" style="--c:#075b50"></span></span><span class="sr-only">Text colour</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Highlight"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-marker"/></svg><span class="ed-rte__swatch" style="--c:#fcefd2"></span></span><span class="sr-only">Highlight</span></button><button type="button" tabindex="-1" aria-haspopup="dialog" aria-expanded="false" title="Text size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-size"/></svg><span class="sr-only">Text size</span></button><button type="button" tabindex="-1" title="Clear formatting"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clear"/></svg><span class="sr-only">Clear formatting</span></button></span></div></div><div class="ed-rte__area" id="t-body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="t-body-l"><h3>Made in small batches</h3><p>Kora is a <strong>two-person studio in Pune</strong>. Every piece is thrown on the wheel, <u>trimmed by hand</u> and fired twice in our own kiln.</p><blockquote><p>No two glazes come out quite the same.</p></blockquote><p style="text-align:center"><span style="color:#075b50;font-size:1.25em">Next batch: <span style="background-color:#fcefd2">ready on 18 December</span></span></p><ul><li>Batches of forty to sixty pieces</li><li><s>Ships in two weeks</s> Ships in three days</li></ul></div></div><p class="hint">Ctrl+B, Ctrl+I and Ctrl+U work while you type. Pasted text loses its formatting.</p></div></div><div class="ed-field"><div class="field">
+            <label class="label" for="t-width">Width</label>
+            <select class="select" id="t-width"><option selected>Reading width</option><option>Full width</option></select>
+          </div></div></div>
+        </div>
+        <div class="ed-right__foot"><button class="btn btn--secondary" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg>Hide</button><button class="btn btn--secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Duplicate</button><button class="btn btn--danger" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove<span class="sr-only"> Text</span></button></div>
+      </aside></div></div></div></div><style>.ed-mock--touch .ed-rte__bar button { min-width: 40px; height: 40px; } .ed-mock--phone .ed-right__close { display: inline-grid !important; }</style><script>
+(function () {
+  var frame = document.querySelector(".ed-device iframe"); if (!frame) return;
+  var device = frame.parentElement, stage = device.parentElement, zoom = document.querySelector("[data-zoom]");
+  function fit() { if (window.innerWidth < 990) { device.classList.remove("is-scaled"); device.removeAttribute("style"); return; } var cs = getComputedStyle(stage), w = 1280; var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); var s = Math.min(1, (aw - 2) / w); device.classList.toggle("is-scaled", s < 1); device.style.setProperty("--s", s); device.style.setProperty("--fw", w + "px"); device.style.setProperty("--fh", ((ah - 2) / s) + "px"); device.style.setProperty("--dw", Math.round(w * s + 2) + "px"); device.style.setProperty("--dh", ah + "px"); if (zoom) zoom.textContent = Math.round(s * 100) + "%"; }
+  fit(); window.addEventListener("resize", fit);
+  frame.addEventListener("load", function () {
+    var d = frame.contentDocument; if (!d) return; d.body.classList.add("is-editing");
+    var fonts = d.createElement("link"); fonts.rel = "stylesheet"; fonts.href = "https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700;800&display=swap"; d.head.appendChild(fonts);
+    function wrap(el, id, type, name, sx) { if (!el) return; var w = d.createElement("div"); w.className = "ed-section"; w.dataset.sectionId = id; w.dataset.sectionType = type; w.dataset.sectionName = name; var x = d.createElement("div"); x.className = (sx && sx.className) || (id === "header" ? "sf-sx sf-sx--contents" : "sf-sx"); if (sx && sx.style) x.setAttribute("style", sx.style); el.parentNode.insertBefore(w, el); w.appendChild(x); x.appendChild(el); }
+    function field(sel, path) { var el = d.querySelector(sel); if (el) el.setAttribute("data-field", path); }
+    field(".sf-hero h1", "heading"); field(".sf-hero p", "text"); field(".sf-hero__media img", "image"); field("#shop-title", "heading"); field("#about-title", "heading"); field("#contact-title", "heading");
+    var story = d.querySelector("#about .sf-story__text"); if (story) { var rt = d.createElement("div"); rt.className = "sf-rt sf-story__text"; rt.innerHTML = "<p>Kora is a <strong>two-person studio in Pune</strong>. Every piece is thrown on the wheel, <u>trimmed by hand</u> and fired twice in our own kiln.</p><blockquote><p>No two glazes come out quite the same.</p></blockquote><p style=\"text-align:center\"><span style=\"color:#075b50;font-size:1.25em\">Next batch: <span style=\"background-color:#fcefd2\">ready on 18 December</span></span></p><ul><li>Batches of forty to sixty pieces</li><li><s>Ships in two weeks</s> Ships in three days</li></ul>"; story.replaceWith(rt); }
+    wrap(d.querySelector(".sf-announce"), "announcement", "announcement", "Announcement bar");
+    wrap(d.querySelector(".sf-header"), "header", "header", "Header");
+    wrap(d.querySelector(".sf-hero"), "hero", "hero", "Hero", null);
+    wrap(d.querySelector("#shop"), "shop", "product-grid", "Product grid"); wrap(d.querySelector("#about"), "about", "rich-text", "Text"); wrap(d.querySelector("#contact"), "contact", "contact", "Contact"); wrap(d.querySelector(".sf-footer"), "footer", "footer", "Footer");
+    var s = d.createElement("script"); s.type = "module"; s.src = "../../resources/js/editor-frame.js";
+    s.onload = function () { setTimeout(function () { frame.contentWindow.postMessage({ type: "select", sectionId: "about", scroll: true }, location.origin); }, 80); };
+    d.head.appendChild(s);
+  });
+})();
+</script>
+
+</body>
+</html>

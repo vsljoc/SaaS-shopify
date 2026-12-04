@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment didn’t go through · Varnam Handlooms</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-editorial-boutique" style="--accent:#623044">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free shipping on orders over ₹7,500 · Handwoven in Chanderi, Varanasi and Maheshwar</div>
+<header class="sf-header sf-header--centered">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-editorial-home.html"><span>Varnam Handlooms</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-editorial-home--search.html" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Varnam Handlooms</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-listing.html">New arrivals</a><a href="store-listing.html">Wedding edit</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (0)</a></nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="sf-page">
+  <div class="wrap">
+    <div class="sfc-paypage">
+      <div class="sfc-paybox">
+        <!-- Blade: data-razorpay holds $razorpay as JSON (data-autoopen while the payment is new); storefront-checkout.js loads Checkout.js and opens it. -->
+        <h1 class="display">Payment didn’t go through</h1>
+        <div class="sf-alert sf-alert--bad" role="alert"><p><strong>Razorpay:</strong> Your bank declined the payment.</p><p>Your order ORD-3B7E0A54 is still saved. Try again, or pay another way below.</p></div>
+        <div class="sfc-paynow">
+          <button class="sf-btn" type="button" data-rzp-open>Try again · ₹5,240</button>
+          <p class="sfc-fine">Razorpay opens in a secure window on this page: UPI, cards, netbanking or wallets. We hold the pieces for you for 60 minutes.</p>
+          <p class="sf-alert sfc-paystatus" aria-live="polite" data-rzp-status></p>
+        </div>
+        <form method="post" action="store-confirmation.html" data-rzp-form hidden>
+          <input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_signature">
+        </form>
+        <section class="sfc-alt" aria-labelledby="alt-title">
+          <h2 id="alt-title">Pay another way</h2>
+          <!-- Blade: POST storefront.order.pay.switch with payment_method -->
+          <form action="store-pay.html" method="get">
+            <fieldset class="sfc-fieldset" style="border:0;padding:0">
+              <legend class="sr-only">Other ways to pay</legend>
+              <div class="sf-pay">
+                <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="phonepe" checked><span class="sfc-pay-text"><strong>PhonePe</strong><span class="sfc-fine">UPI, cards and net banking with PhonePe.</span></span></label>
+                <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="stripe"><span class="sfc-pay-text"><strong>Card payment</strong><span class="sfc-fine">Visa, Mastercard and American Express, through Stripe.</span></span></label>
+                <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="cod"><span class="sfc-pay-text"><strong>Cash on delivery</strong><span class="sfc-fine">Pay in cash when the parcel arrives · ₹49 cash-handling fee.</span></span></label>
+              </div>
+            </fieldset>
+            <button class="sf-btn sf-btn--ghost" type="submit">Use this way to pay</button>
+          </form>
+        </section>
+        <div class="sfc-cancel">
+          <!-- Blade: POST storefront.order.cancel -->
+          <form action="store-cart.html" method="get"><button type="submit">Cancel this order</button></form>
+          <p class="sfc-fine">The pieces go back on sale and nothing is charged.</p>
+        </div>
+      </div>
+      <aside class="sf-panel sfc-pay-side" aria-label="Order details">
+        <div>
+          <h2>Order ORD-3B7E0A54</h2>
+          <ul class="sf-lines sfc-mini" role="list">
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/png/dupatta-ivory.png" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Chanderi dupatta with zari stripes</h3><span class="num">₹2,450</span></div><p class="sf-line__meta sfc-variant">Ivory</p><p class="sf-line__meta">Qty 1</p></div>
+          </li>
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/png/cushion-indigo.png" alt="" width="112" height="112"></div>
+            <div><div class="sf-line__top"><h3>Block-printed cushion cover</h3><span class="num">₹2,700</span></div><p class="sf-line__meta sfc-variant">Indigo / 50 × 50 cm</p><p class="sf-line__meta">Qty 2</p></div>
+          </li>
+        </ul>
+          <dl class="sf-totals" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+            <div><dt>Subtotal</dt><dd>₹5,150</dd></div>
+            <div><dt>Shipping</dt><dd>₹90</dd></div>
+            <div class="total"><dt>Total</dt><dd>₹5,240</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Delivering to</h2>
+          <address class="sfc-address">Priya Nair
+14, 2nd Cross, Indiranagar
+Bengaluru, Karnataka 560038
++91 98450 31872</address>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Varnam Handlooms</p><p class="sf-footer__meta" style="margin-top:10px">Handloom sarees and home cloth from weavers in Chanderi, Varanasi and Maheshwar.</p></div>
+    <nav aria-label="Footer"><a href="store-listing.html">Vastra</a><a href="store-listing.html">Aangan</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

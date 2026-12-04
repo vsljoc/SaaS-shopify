@@ -30,6 +30,8 @@
         [$bg, $ink] = $markPairs[abs(crc32((string) $s->id)) % count($markPairs)];
         return 'background:'.$bg.';color:'.$ink;
     };
+    // Drawn like <x-icon> (24px grid, 1.7 stroke); the shared icon set has no van.
+    $shippingIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>';
     $siteHome = fn ($s) => $s->status === 'active'
         ? ($s->site_type === 'ecommerce' ? route('admin.orders.index', $s->id) : route('sites.projects', $s->id))
         : route('sites.provisioning', $s->id);
@@ -72,7 +74,12 @@
                 @if ($isStore)
                     <a class="nav-item" href="{{ route('admin.orders.index', $shellSite->id) }}" @if($nav === 'orders') aria-current="page" @endif><x-icon name="orders" />Orders @if(($navCounts['orders'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['orders'] }} {{ \Illuminate\Support\Str::plural('order', $navCounts['orders']) }} need action">{{ $navCounts['orders'] }}</span>@endif</a>
                     <a class="nav-item" href="{{ route('sites.products', $shellSite->id) }}" @if($nav === 'products') aria-current="page" @endif><x-icon name="products" />Products</a>
+                    <a class="nav-item" href="{{ route('sites.categories', $shellSite->id) }}" @if($nav === 'categories') aria-current="page" @endif><x-catalogue-icon name="categories" />Categories</a>
+                    <a class="nav-item" href="{{ route('sites.collections', $shellSite->id) }}" @if($nav === 'collections') aria-current="page" @endif><x-catalogue-icon name="collections" />Collections</a>
                     <a class="nav-item" href="{{ route('admin.payment-settings', $shellSite->id) }}" @if($nav === 'payments') aria-current="page" @endif><x-icon name="payments" />Payments</a>
+                    @if (app('router')->has('admin.shipping-settings'))
+                        <a class="nav-item" href="{{ route('admin.shipping-settings', $shellSite->id) }}" @if($nav === 'shipping') aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
+                    @endif
                 @else
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
                 @endif
@@ -99,12 +106,20 @@
             @endif
         @endif
 
-        @can('manage-billing-catalog')
+        @if (auth()->user()?->can('manage-billing-catalog') || auth()->user()?->can('manage-templates'))
             <nav class="nav-group" aria-label="Platform">
                 <p class="nav-group__label">Platform</p>
+                @can('manage-billing-catalog')
                 <a class="nav-item" href="{{ route('platform.plans.index') }}" @if($nav === 'plans') aria-current="page" @endif><x-icon name="plans" />Plans</a>
+                @endcan
+                @can('manage-templates')
+                <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
+                @if (app('router')->has('platform.shipping'))
+                <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
+                @endif
+                @endcan
             </nav>
-        @endcan
+        @endif
 
         @if ($shellSite)
             <div class="app-side__foot">

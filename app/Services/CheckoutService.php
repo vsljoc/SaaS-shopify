@@ -4,18 +4,25 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Models\SiteProduct;
 use App\Models\Tenant\Cart;
+use App\Models\Tenant\CartItem;
 use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Repositories\StorefrontOrderRepository;
+use App\Repositories\VariantStockRepository;
+use App\Payments\PaymentService;
+use App\Services\Checkout\QuoteCalculator;
+use App\Services\CustomerAccountService;
+use App\Support\CartLine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Turns the signed-in customer's cart into an order. Products are locked for the length of the
- * transaction so two shoppers cannot buy the last piece twice; a line that is unpublished, sold
- * out or over stock stops the whole order and nothing is written.
+ * Turns the signed-in customer's cart into an order. The cart row, then the cart's variants and
+ * then its products (each in id order) are locked for the length of the transaction, so two
+ * shoppers cannot buy the last piece of a variant twice; a line that is unpublished, switched
+ * off, sold out or over stock stops the whole order and nothing is written. Variant stock is
+ * taken off and the products' totals are brought in step in the same transaction.
  */
 class CheckoutService
 {
@@ -23,6 +30,9 @@ class CheckoutService
         private readonly CartService $carts,
         private readonly MockPaymentGateway $gateway,
         private readonly StorefrontOrderRepository $orders,
+        private readonly VariantStockRepository $stock,
+        private readonly QuoteCalculator $quotes,
+        private readonly PaymentService $payments,
     ) {}
 
     /**
@@ -33,43 +43,59 @@ class CheckoutService
     public function placeOrder(Customer $customer, Cart $cart, array $data): Order
     {
         $order = DB::transaction(function () use ($customer, $cart, $data): Order {
+            // The cart first (CartService::addItem locks it too): no line can be added between
+            // reading the lines and clearing the cart, and the two cannot deadlock.
+            Cart::query()->whereKey($cart->id)->lockForUpdate()->first();
             $items = $cart->items()->orderBy('id')->get();
             if ($items->isEmpty()) {
                 throw ValidationException::withMessages(['cart' => 'Your cart is empty.']);
             }
 
-            $products = SiteProduct::query()
-                ->whereIn('id', $items->pluck('product_id')->all())
-                ->orderBy('id')
-                ->lockForUpdate()
-                ->get()
-                ->keyBy('id');
+            $variants = $this->stock->lockVariants($items->pluck('variant_id')->all());
+            $products = $this->stock->lockProducts($items->pluck('product_id')->all());
+            foreach ($items as $item) {
+                $item->setRelation('product', $products->get($item->product_id));
+                $item->setRelation('variant', $item->variant_id !== null ? $variants->get($item->variant_id) : null);
+            }
 
             $problems = [];
             foreach ($items as $item) {
-                $product = $products->get($item->product_id);
-                $name = $product->name ?? 'An item';
-                if (! $product || $product->status !== 'published') {
-                    $problems['items.'.$item->id] = $name.' is no longer available. Remove it to check out.';
-                } elseif ($product->stock_quantity <= 0) {
-                    $problems['items.'.$item->id] = $name.' has sold out. Remove it to check out.';
-                } elseif ($item->quantity > $product->stock_quantity) {
-                    $problems['items.'.$item->id] = 'Only '.$product->stock_quantity.' left of '.$name.'. Lower the quantity to check out.';
+                $problem = $this->problem($item);
+                if ($problem !== null) {
+                    $problems['items.'.$item->id] = $problem;
                 }
             }
             if ($problems !== []) {
                 throw ValidationException::withMessages($problems);
             }
 
-            $subtotal = (int) $items->sum(fn ($item): int => $item->quantity * $item->unit_price_minor);
+            $pictures = $this->carts->picturePaths($items);
+            $subtotal = (int) $items->sum(fn (CartItem $item): int => $item->quantity * $item->unit_price_minor);
+
+            // Shipping, cash-on-delivery fee and total from the store's rules (PAYMENTS.md §2).
+            $method = (string) $data['payment_method'];
+            $quote = $this->quotes->quote($items->map(static fn (CartItem $item): CartLine => CartLine::for($item)), $data['shipping_state'] ?? null, $data['shipping_postal_code'] ?? null, $method);
+            if (! $quote->deliverable) {
+                throw ValidationException::withMessages(['shipping_postal_code' => (string) $quote->problem]);
+            }
+            if ($method === 'cod' && ! $quote->codAvailable) {
+                throw ValidationException::withMessages(['payment_method' => (string) $quote->codReason]);
+            }
+            if (in_array($method, Order::ONLINE_METHODS, true) && ! isset($this->payments->activeSettings()[$method])) {
+                throw ValidationException::withMessages(['payment_method' => 'This way of paying is not available right now. Choose another.']);
+            }
             $order = $this->orders->create([
                 'order_number' => Order::generateOrderNumber(),
                 'customer_id' => $customer->id,
                 'status' => Order::STATUS_PENDING,
                 'payment_status' => Order::PAYMENT_UNPAID,
-                'payment_method' => $data['payment_method'],
+                'payment_method' => $method,
+                'payment_provider' => $method,
                 'subtotal_minor' => $subtotal,
-                'total_minor' => $subtotal,
+                'shipping_minor' => $quote->shipping,
+                'cod_fee_minor' => $quote->codFee,
+                'shipping_mode' => $quote->mode,
+                'total_minor' => $quote->total,
                 'shipping_name' => $data['shipping_name'],
                 'shipping_phone' => $data['shipping_phone'],
                 'shipping_address' => $data['shipping_address'],
@@ -80,17 +106,22 @@ class CheckoutService
             ]);
 
             foreach ($items as $item) {
-                $product = $products->get($item->product_id);
+                $product = $item->product;
+                $variant = $item->variant;
                 $this->orders->addItem($order, [
                     'product_id' => $product->id,
+                    'variant_id' => $variant->id,
                     'product_name' => $product->name,
-                    'product_image_path' => $product->image_path,
+                    'variant_title' => CartLine::titleOf($variant) ?? '',
+                    'sku' => (string) ($variant->sku ?? ''),
+                    'product_image_path' => $pictures[$item->id] ?? null,
                     'quantity' => $item->quantity,
                     'unit_price_minor' => $item->unit_price_minor,
                     'line_total_minor' => $item->quantity * $item->unit_price_minor,
                 ]);
-                $product->decrement('stock_quantity', $item->quantity);
+                $this->stock->take($variant, $item->quantity);
             }
+            $this->stock->syncProductTotals($products->keys()->all());
 
             $order->addStatusEntry(Order::STATUS_PENDING, 'Order placed');
             $this->carts->clear($cart);
@@ -110,19 +141,36 @@ class CheckoutService
             $order->addStatusEntry(Order::STATUS_CONFIRMED, 'Payment received (mock gateway)');
         }
 
+        // Saved as a new address only when it differs from every saved one (ACCOUNT.md §3).
         if (! empty($data['save_address'])) {
-            $customer->addresses()->updateOrCreate(
-                ['label' => 'default'],
-                [
-                    'line_1' => $data['shipping_address'],
-                    'city' => $data['shipping_city'],
-                    'state' => $data['shipping_state'],
-                    'postal_code' => $data['shipping_postal_code'],
-                    'is_default' => true,
-                ]
-            );
+            app(CustomerAccountService::class)->rememberCheckoutAddress($customer, [
+                'name' => (string) $data['shipping_name'],
+                'phone' => (string) $data['shipping_phone'],
+                'address' => (string) $data['shipping_address'],
+                'city' => (string) $data['shipping_city'],
+                'state' => (string) $data['shipping_state'],
+                'postal_code' => (string) $data['shipping_postal_code'],
+            ]);
         }
 
         return $order;
+    }
+
+    /** What stops this line from being bought, read from the locked rows; null when it can be. */
+    private function problem(CartItem $item): ?string
+    {
+        $name = CartLine::labelFor($item->product, $item->variant);
+        if (! CartLine::buyable($item->product, $item->variant)) {
+            return $name.' is no longer available. Remove it to check out.';
+        }
+        $stock = (int) $item->variant->stock_quantity;
+        if ($stock <= 0) {
+            return $name.' has sold out. Remove it to check out.';
+        }
+        if ($item->quantity > $stock) {
+            return 'Only '.$stock.' left of '.$name.'. Lower the quantity to check out.';
+        }
+
+        return null;
     }
 }

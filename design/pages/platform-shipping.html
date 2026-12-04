@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping · Platform console · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app app--ops">
+  <div class="ops-env">Platform console<span class="sep" aria-hidden="true">·</span><b>Local</b></div>
+  <!-- Sidebar: platform console. Blade: layouts/admin.blade.php, nav key "shipping" (route platform.shipping, @can('manage-templates')). -->
+  <aside class="app-side" id="app-side" aria-label="Console navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="plans.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Platform">
+      <p class="nav-group__label">Platform</p>
+      <a class="nav-item" href="plans.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg>Plans</a>
+      <a class="nav-item" href="platform-templates.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="14" width="7.5" height="6" rx="1.5"/><rect x="14" y="14" width="6.5" height="6" rx="1.5"/></svg>Templates</a>
+      <a class="nav-item" href="platform-shipping.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Shipping</a>
+    </nav>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">Shipping</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar" style="background:var(--navy);color:var(--white)">PA</span><span class="who">Platform Admin</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Shipping</h1>
+          <p>Studio's rate card for stores that choose Studio shipping. New checkouts use it straight away; placed orders keep what they were charged.</p>
+        </div>
+      </div>
+
+      <!-- Blade: PUT platform.shipping, @csrf -->
+      <form action="platform-shipping.html" data-dirty-guard novalidate>
+        <input type="hidden" name="_method" value="PUT">
+        <div class="settings">
+          <section class="settings__row" aria-labelledby="rates-h">
+            <div class="settings__label">
+              <h2 id="rates-h">Rates per order</h2>
+              <p>In rupees, before GST. The store's own state comes from its shipping settings.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="within_state">Within the store's state</label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="within_state" name="within_state" type="text" inputmode="decimal" autocomplete="off" value="49" aria-describedby="within_state-hint"></div>
+                  <p class="hint" id="within_state-hint">For parcels up to 500 g.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="rest_of_india">Rest of India</label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rest_of_india" name="rest_of_india" type="text" inputmode="decimal" autocomplete="off" value="79" aria-describedby="rest_of_india-hint"></div>
+                  <p class="hint" id="rest_of_india-hint">For parcels up to 500 g.</p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="extra_per_500g">Each extra 500 g</label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="extra_per_500g" name="extra_per_500g" type="text" inputmode="decimal" autocomplete="off" value="30" aria-describedby="extra_per_500g-hint"></div>
+                  <p class="hint" id="extra_per_500g-hint">Per started 500 g over the first 500 g.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="free_over">Free shipping over <span class="opt">(optional)</span></label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="free_over" name="free_over" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="free_over-hint"></div>
+                  <p class="hint" id="free_over-hint">Order value before shipping. Leave empty to always charge.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="cod-h">
+            <div class="settings__label">
+              <h2 id="cod-h">Cash on delivery</h2>
+              <p>What the courier charges to collect cash, passed on to the shopper on Studio shipping.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field">
+                <label class="label" for="cod_fee">Cash on delivery fee</label>
+                <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod_fee" name="cod_fee" type="text" inputmode="decimal" autocomplete="off" value="40" aria-describedby="cod_fee-hint"></div>
+                <p class="hint" id="cod_fee-hint">0 for no fee.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings__row" aria-labelledby="eta-h">
+            <div class="settings__label">
+              <h2 id="eta-h">Delivery estimate</h2>
+              <p>Shown to shoppers at checkout and on their order page.</p>
+            </div>
+            <div class="settings__panel">
+              <div class="field">
+                <label class="label" for="eta">Estimate</label>
+                <input class="input" id="eta" name="eta" type="text" maxlength="60" value="4–7 working days" aria-describedby="eta-hint" style="max-width:320px">
+                <p class="hint" id="eta-hint">For example: 4–7 working days. Up to 60 characters.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="savebar">
+          <span class="state" data-save-state>Saved 1 Dec, 16:02 by Platform Admin</span>
+          <div class="form-actions" style="margin:0"><button class="btn" type="submit">Save rate card</button></div>
+        </div>
+      </form>
+
+      <div class="state-divider" role="separator">State: saved</div>
+      <div class="alert alert--ok" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Studio shipping rates saved. New checkouts use them now.</span></div>
+
+      <div class="state-divider" role="separator">State: an amount that is not a number</div>
+      <div class="settings__panel state-sample" style="max-width:560px">
+        <div class="errors-summary" role="alert" style="margin-bottom:18px"><p><strong>The rate card was not saved.</strong></p><ul><li><a href="#rest_of_india-e">Rest of India</a>: enter an amount in rupees, like 79 or 79.50.</li></ul></div>
+        <div class="field">
+          <label class="label" for="rest_of_india-e">Rest of India</label>
+          <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rest_of_india-e" name="rest_of_india" type="text" inputmode="decimal" autocomplete="off" value="seventy nine" aria-describedby="rest_of_india-e-err" aria-invalid="true"></div>
+          <p class="error" id="rest_of_india-e-err">Enter an amount in rupees, like 79 or 79.50.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

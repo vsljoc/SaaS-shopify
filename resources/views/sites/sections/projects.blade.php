@@ -1,0 +1,50 @@
+{{--
+    Projects: business case studies in white framed cards, creative selected work on a 12-column
+    spread. $data: projects (newest first), total (all published).
+--}}
+@php
+    use App\Site\Sections\SectionView as V;
+    use App\Support\SiteContent;
+    use Illuminate\Support\Str;
+
+    $t = V::tpl($ctx);
+    $business = $t === 'business';
+    $creative = $t === 'creative';
+    $id = V::anchor($section, $settings);
+    $tag = V::headingTag($index);
+    $heading = trim((string) $settings['heading']);
+    $workClass = ['grid' => '', 'horizontal' => 'tpl-work--rows', 'featured' => 'tpl-work--featured'][$settings['layout']] ?? '';
+    $cue = V::cue($settings['card_icon']);
+    $fit = $settings['fit'] === 'contain' ? 'contain' : 'cover';
+    $total = (int) $data['total'];
+    $bg = V::background($settings['background'], $business ? 'surface' : '');
+@endphp
+<section class="sf-section sf-sec-projects {{ $bg }} {{ $creative ? 'tpl-cr-work' : '' }}" id="{{ $id }}"@if ($heading !== '') aria-labelledby="{{ $id }}-title"@else aria-label="Projects"@endif>
+    <div class="wrap">
+        @if ($heading !== '' || $settings['show_count'] || filled($settings['text']))
+            <div class="sf-head">
+                @if ($heading !== '' || filled($settings['text']))
+                    <div>
+                        @if ($heading !== '')<{{ $tag }} class="sf-h2 display" id="{{ $id }}-title"{!! $ctx->edit('heading') !!}>{{ $heading }}</{{ $tag }}>@endif
+                        @if (filled($settings['text']))<p class="sf-head__text sf-pre"{!! $ctx->edit('text') !!}>{{ $settings['text'] }}</p>@endif
+                    </div>
+                @endif
+                @if ($settings['show_count'])<p class="tpl-count">{{ $total }} {{ Str::plural('project', $total) }}</p>@endif
+            </div>
+        @endif
+        <ul class="sf-work {{ $workClass }}" role="list">
+            @foreach ($data['projects'] as $project)
+                @php
+                    $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                    $img = SiteContent::imageUrl($project);
+                @endphp
+                <li class="sf-work__item">
+                    <div class="sf-work__media" style="--fit:{{ $fit }}">@if ($img)<img src="{{ $img }}" alt="{{ $project->title }}" width="1200" height="900" loading="lazy" decoding="async">@else<span class="sf-card__ph" aria-hidden="true">{{ V::initial($project->title) }}</span>@endif</div>
+                    <h3>@if ($url)<a href="{{ $url }}">{{ $project->title }}</a>@else{{ $project->title }}@endif @if ($creative && $cue)<span class="tpl-cr-cue" aria-hidden="true">{{ $cue }}</span>@endif</h3>
+                    @if (filled($project->summary ?? null))<p>{{ $project->summary }}</p>@endif
+                    @if ($business && $cue)<span class="tpl-cue" aria-hidden="true">Read the case study {{ $cue }}</span>@endif
+                </li>
+            @endforeach
+        </ul>
+    </div>
+</section>

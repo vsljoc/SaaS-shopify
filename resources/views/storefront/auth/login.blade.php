@@ -6,6 +6,8 @@
     $authError = $errors->first('email');
     $passwordError = $errors->first('password');
     $toCheckout = $redirect === route('storefront.checkout', [], false);
+    // e.g. "Your password was changed, so you were signed out." (StorefrontSessionGuard)
+    $status = session('status');
 @endphp
 
 @section('title', 'Sign in')
@@ -19,6 +21,9 @@
             <form class="sfc-form" method="POST" action="{{ route('storefront.login') }}" novalidate>
                 @csrf
                 @if ($redirect)<input type="hidden" name="redirect" value="{{ $redirect }}">@endif
+                @if ($status && ! $authError)
+                    <p class="sf-alert sf-alert--ok" role="status">{{ $status }}</p>
+                @endif
                 @if ($authError)
                     <p class="sf-alert sf-alert--bad" role="alert" id="login-error">{{ $authError }}</p>
                 @endif
@@ -30,6 +35,9 @@
                     <label class="sf-label" for="password">Password</label>
                     <input class="sf-input" id="password" name="password" type="password" autocomplete="current-password" required @if ($passwordError) aria-invalid="true" aria-describedby="password-error" @endif>
                     @if ($passwordError)<p class="sf-error" id="password-error">{{ $passwordError }}</p>@endif
+                    @if (Route::has('storefront.password.request'))
+                        <p class="sfc-forgot"><a class="sf-link" href="{{ route('storefront.password.request') }}">Forgot your password?</a></p>
+                    @endif
                 </div>
                 <label class="sf-check"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> <span>Keep me signed in on this device</span></label>
                 <button class="sf-btn sf-btn--block" type="submit">Sign in</button>

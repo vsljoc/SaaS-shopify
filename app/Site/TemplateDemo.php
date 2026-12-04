@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Site;
 
+use App\Site\Sections\RenderContext;
+
 /**
  * Sample content for /templates/{key}/preview. Each template gets its own invented brand, drawn
  * from the flat demo art in public/images/demo, so a visitor sees the layout the way a real owner
@@ -11,6 +13,66 @@ namespace App\Site;
  */
 final class TemplateDemo
 {
+    /**
+     * Sample products for a demo: the released template's own samples (snapshotted from its
+     * workspace) or the built-in samples of its style.
+     *
+     * @return list<object>
+     */
+    public static function products(RenderContext $ctx): array
+    {
+        $samples = $ctx->template['samples']['products'] ?? null;
+        if (! is_array($samples) || $samples === []) {
+            return self::for(self::styleOf($ctx))['products'];
+        }
+        $out = [];
+        foreach (array_values($samples) as $i => $sample) {
+            if (! is_array($sample)) {
+                continue;
+            }
+            $image = $ctx->image($sample['image'] ?? null);
+            $out[] = (object) [
+                'id' => $i + 1, 'slug' => 'sample-'.($i + 1),
+                'name' => (string) ($sample['name'] ?? ''), 'description' => (string) ($sample['description'] ?? ''),
+                'price_minor' => (int) ($sample['price_minor'] ?? 0),
+                'compare_at_minor' => isset($sample['compare_at_minor']) ? (int) $sample['compare_at_minor'] : null,
+                'stock_quantity' => (int) ($sample['stock_quantity'] ?? 0),
+                'image_path' => null, 'image_url' => $image['url'] ?? null,
+            ];
+        }
+
+        return $out;
+    }
+
+    /** @return list<object> */
+    public static function projects(RenderContext $ctx): array
+    {
+        $samples = $ctx->template['samples']['projects'] ?? null;
+        if (! is_array($samples) || $samples === []) {
+            return self::for(self::styleOf($ctx))['projects'];
+        }
+        $out = [];
+        $count = count($samples);
+        foreach (array_values($samples) as $i => $sample) {
+            if (! is_array($sample)) {
+                continue;
+            }
+            $image = $ctx->image($sample['image'] ?? null);
+            $out[] = (object) [
+                'id' => $count - $i, 'slug' => 'sample-'.($count - $i),
+                'title' => (string) ($sample['title'] ?? ''), 'summary' => (string) ($sample['summary'] ?? ''), 'body' => '',
+                'image_path' => null, 'image_url' => $image['url'] ?? null,
+            ];
+        }
+
+        return $out;
+    }
+
+    private static function styleOf(RenderContext $ctx): string
+    {
+        return (string) ($ctx->template['style'] ?? $ctx->template['key'] ?? '');
+    }
+
     /** @return array{content: array<string, mixed>, products: list<object>, projects: list<object>} */
     public static function for(string $key): array
     {

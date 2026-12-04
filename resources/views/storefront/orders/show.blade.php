@@ -7,7 +7,21 @@
     $statusTone = OrderLabels::statusTone($order->status);
     $paymentTone = OrderLabels::paymentTone($order->payment_status);
     $isCod = $order->payment_method === 'cod';
+    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe'];
+    $isOnline = isset($methodNames[$order->payment_method]);
+    $methodLabel = $methodNames[$order->payment_method] ?? OrderLabels::method($order->payment_method);
+    $isPaid = $order->payment_status === Order::PAYMENT_PAID;
+    $stopped = in_array($order->status, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED], true);
+    $awaitsPayment = $isOnline && ! $isPaid && ! $stopped;
+    $payUrl = app('router')->has('storefront.order.pay') ? route('storefront.order.pay', $order->order_number) : url('/order/'.$order->order_number.'/pay');
+    $paidOn = $order->paid_at ? \Illuminate\Support\Carbon::parse($order->paid_at)->format('j M Y') : null;
+    $codFee = (int) ($order->cod_fee_minor ?? 0);
+    $eta = filled($eta ?? null) ? (string) $eta : null;
+    $trackUrl = preg_match('#^https?://#i', (string) $order->tracking_url) ? (string) $order->tracking_url : null;
+    $hasParcel = filled($order->courier) || filled($order->tracking_number);
+    $brand = $content['brand_name'] ?? ($site->store_name ?? 'The shop');
     $reviewFor = (int) old('product_id');
+    $reviewPlaced = []; // product ids whose review form or rating is already shown
     $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 @endphp
 
@@ -36,6 +50,20 @@
             <div class="sfc-stack">
                 <section class="sf-panel" aria-labelledby="track-title">
                     <h2 id="track-title">Tracking</h2>
+                    @if ($hasParcel)
+                        <div class="sfc-parcel">
+                            <dl>
+                                @if (filled($order->courier))<dt>Courier</dt><dd>{{ $order->courier }}</dd>@endif
+                                @if (filled($order->tracking_number))<dt>Tracking number</dt><dd>{{ $order->tracking_number }}</dd>@endif
+                                @if ($eta && $order->status !== Order::STATUS_DELIVERED)<dt>Delivery</dt><dd>{{ $eta }}</dd>@endif
+                            </dl>
+                            @if ($trackUrl)
+                                <a class="sf-btn sf-btn--ghost" href="{{ $trackUrl }}" target="_blank" rel="noopener noreferrer">Track parcel <x-icon name="external" class="" /><span class="sr-only">@if (filled($order->courier)) on {{ $order->courier }}@endif (opens in a new tab)</span></a>
+                            @endif
+                        </div>
+                    @elseif (! $stopped && $order->status !== Order::STATUS_DELIVERED)
+                        <div class="sfc-parcel sfc-parcel--wait"><p>@if ($eta){{ $brand }} usually delivers in <strong>{{ $eta }}</strong>. @endif The courier and tracking number show here once your parcel leaves.</p></div>
+                    @endif
                     <ol class="sf-track sfc-track">
                         @foreach ($timeline as $step)
                             @php
@@ -63,9 +91,15 @@
                         @foreach ($order->items as $item)
                             @php
                                 $image = $item->product_image_path ? global_asset('storage/'.$item->product_image_path) : null;
-                                $link = $item->product && $item->product->status === 'published' ? route('tenant.products.show', $item->product->slug) : null;
-                                $rated = $item->product_id ? ($ratings[$item->product_id] ?? null) : null;
-                                $showForm = $canReview && $item->product_id && ! $rated;
+                                $variantLabel = $item->variantLabel();
+                                $link = $item->product && $item->product->status === 'published'
+                                    ? route('tenant.products.show', array_filter([$item->product->slug, 'variant' => $variantLabel !== null ? $item->variant_id : null]))
+                                    : null;
+                                // Reviews are per product: when several variants of one product were bought, the first line carries it.
+                                $reviewHere = $item->product_id && ! isset($reviewPlaced[$item->product_id]);
+                                if ($item->product_id) { $reviewPlaced[$item->product_id] = true; }
+                                $rated = $reviewHere ? ($ratings[$item->product_id] ?? null) : null;
+                                $showForm = $canReview && $reviewHere && ! $rated;
                                 $formErrors = $reviewFor === (int) $item->product_id && $errors->any();
                                 $fid = 'rv'.$item->id;
                             @endphp
@@ -73,6 +107,7 @@
                                 <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="176" height="176" loading="lazy">@else<div class="sf-card__ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</div>@endif</div>
                                 <div>
                                     <div class="sf-line__top"><h3>@if ($link)<a href="{{ $link }}">{{ $item->product_name }}</a>@else{{ $item->product_name }}@endif</h3><span class="num">{{ Money::format($item->line_total_minor) }}</span></div>
+                                    @if ($variantLabel !== null)<p class="sf-line__meta sfc-variant">{{ $variantLabel }}</p>@endif
                                     <p class="sf-line__meta">Qty {{ $item->quantity }} × {{ Money::format($item->unit_price_minor) }}</p>
                                 </div>
                                 @if ($rated)
@@ -112,7 +147,12 @@
                     </ul>
                     <dl class="sf-totals" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
                         <div><dt>Subtotal</dt><dd>{{ Money::format($order->subtotal_minor) }}</dd></div>
-                        @if ($order->shipping_minor > 0)<div><dt>Delivery</dt><dd>{{ Money::format($order->shipping_minor) }}</dd></div>@endif
+                        @if ($order->shipping_minor > 0)
+                            <div><dt>Shipping</dt><dd>{{ Money::format($order->shipping_minor) }}</dd></div>
+                        @elseif (filled($order->shipping_mode))
+                            <div><dt>Shipping</dt><dd class="sfc-free">Free</dd></div>
+                        @endif
+                        @if ($codFee > 0)<div><dt>Cash on delivery fee</dt><dd>{{ Money::format($codFee) }}</dd></div>@endif
                         @if ($order->tax_minor > 0)<div><dt>Tax</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
                         <div class="total"><dt>Total</dt><dd>{{ Money::format($order->total_minor) }}</dd></div>
                     </dl>
@@ -126,7 +166,17 @@
                 <section class="sf-panel" aria-labelledby="pay-title">
                     <div class="sfc-panel-head"><h2 id="pay-title">Payment</h2><span class="sf-status {{ $paymentTone ? 'sf-status--'.$paymentTone : '' }}">{{ OrderLabels::payment($order->payment_status) }}</span></div>
                     @if ($isCod)
-                        <p>Cash on delivery.@if ($order->payment_status !== Order::PAYMENT_PAID && ! in_array($order->status, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED], true)) Pay {{ Money::format($order->total_minor) }} when the parcel arrives.@endif</p>
+                        <p>Cash on delivery.@if (! $isPaid && ! $stopped) Pay {{ Money::format($order->total_minor) }} when the parcel arrives.@endif</p>
+                    @elseif ($isOnline)
+                        @if ($isPaid)
+                            <p>Paid with {{ $methodLabel }}{{ $paidOn ? ' on '.$paidOn : '' }}.</p>
+                        @elseif ($awaitsPayment)
+                            <p>{{ $methodLabel }}. We hold the pieces for 60 minutes after you order.</p>
+                            <a class="sf-btn sfc-paylink" href="{{ $payUrl }}">Pay {{ Money::format($order->total_minor) }}</a>
+                        @else
+                            <p>{{ $methodLabel }}. Nothing was charged.</p>
+                        @endif
+                        @if ($order->payment_reference)<p class="sfc-fine sfc-ref" style="margin-top:6px">Reference {{ $order->payment_reference }}</p>@endif
                     @else
                         <p>{{ OrderLabels::method($order->payment_method) }}. No money was charged.</p>
                         @if ($order->payment_reference)<p class="sfc-fine sfc-ref" style="margin-top:6px">Reference {{ $order->payment_reference }}</p>@endif

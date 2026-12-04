@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments · Varnam Handlooms · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+<script defer src="../../resources/js/admin-ops.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="app-side" id="app-side" aria-label="Main navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="dashboard.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <details class="menu site-switch">
+      <summary><span class="site-mark" style="background:#efe3e8;color:#623044" aria-hidden="true">V</span><span class="site-switch__text"><span class="sr-only">Current site: </span><span class="site-name">Varnam Handlooms</span><span class="site-host">varnam.studiosites.in</span></span><svg class="icon site-switch__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="sr-only">Switch site</span></summary>
+      <div class="menu__list" role="menu">
+        <a role="menuitem" href="orders.html"><span class="site-mark" style="background:#d9ece6;color:#075b50" aria-hidden="true">K</span><span class="site-switch__text"><span class="site-name">Kora Ceramics</span><span class="site-host">kora-ceramics.studiosites.in</span></span></a>
+        <a role="menuitem" href="site-design--website.html"><span class="site-mark" style="background:#e3eaf2;color:#194c71" aria-hidden="true">N</span><span class="site-switch__text"><span class="site-name">Northline Studio</span><span class="site-host">northline.studiosites.in</span></span></a>
+        <hr>
+        <a role="menuitem" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/></svg>All sites</a>
+      </div>
+    </details>
+    <nav class="nav-group" aria-label="Varnam Handlooms">
+      <a class="nav-item" href="orders.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Orders<span class="count" aria-label="2 orders need action">2</span></a>
+      <a class="nav-item" href="catalogue-products.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Products</a>
+      <a class="nav-item" href="catalogue-categories.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="7" height="5" rx="1.2"/><rect x="13.5" y="10" width="7" height="4.5" rx="1.2"/><rect x="13.5" y="16" width="7" height="4.5" rx="1.2"/><path d="M7 9v9.2h6.5M7 12.2h6.5"/></svg>Categories</a>
+      <a class="nav-item" href="catalogue-collections.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="8.5" width="16" height="11.5" rx="2"/><path d="M6.5 5.5h11M9 2.8h6"/></svg>Collections</a>
+      <a class="nav-item" href="admin-payments.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Payments</a>
+      <a class="nav-item" href="admin-shipping.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Shipping</a>
+      <a class="nav-item" href="editor.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Design</a>
+      <a class="nav-item" href="team.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M15.5 5.5a3.5 3.5 0 0 1 0 6.5M18 14.5c1.8.8 3 2.6 3.5 5.5"/></svg>Team</a>
+      <a class="nav-item" href="store-editorial-home.html" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v5H5V7h5"/></svg>View live site<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+    <div class="app-side__foot">
+      <nav aria-label="Account">
+        <a class="nav-item" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/></svg>All sites</a>
+        <a class="nav-item" href="account-settings.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account settings</a>
+      </nav>
+    </div>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">Varnam Handlooms</span>
+    <div class="app-top__right">
+      <span class="badge badge--ok">Live</span>
+      <a class="top-link" href="store-editorial-home.html" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v5H5V7h5"/></svg><span class="top-link__text">View site</span><span class="sr-only"> varnam.studiosites.in (opens in a new tab)</span></a>
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar">AS</span><span class="who">Aarti Shah</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="dashboard.html">Your sites</a>
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Payments</h1>
+          <p>How shoppers pay at checkout on <span class="nowrap">varnam.studiosites.in</span>. Online payments go straight to your own Razorpay, Stripe or PhonePe account.</p>
+        </div>
+      </div>
+
+      <div class="settings">
+        <section class="settings__row" aria-labelledby="checkout-h">
+          <div class="settings__label">
+            <h2 id="checkout-h">At checkout now</h2>
+            <p>What shoppers can pick when they place an order. Online orders wait as Unpaid until the gateway confirms the payment.</p>
+          </div>
+          <div class="settings__panel">
+            <ul class="list-rows method-list" role="list">
+              <li><div class="grow"><strong>Cash on delivery</strong><span class="sub">Fee <span class="num">₹49</span>, for orders up to <span class="num">₹10,000</span></span></div><span class="badge badge--ok">On</span></li>
+              <li><div class="grow"><strong>Razorpay</strong><span class="sub">UPI, cards, netbanking and wallets</span></div><span class="badge badge--ok">Live</span></li>
+              <li><div class="grow"><strong>PhonePe</strong><span class="sub">Test mode: shoppers can only pay with PhonePe's test app, and no money moves</span></div><span class="badge badge--warn">Test mode</span></li>
+              <li><div class="grow"><strong>Stripe</strong><span class="sub">Not set up</span></div><span class="badge badge--plain">Off</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="cod-h">
+          <div class="settings__label">
+            <h2 id="cod-h">Cash on delivery</h2>
+            <p>The shopper pays the courier in cash. Orders arrive as Pending and Unpaid; you mark them paid when the cash is in.</p>
+          </div>
+          <div class="settings__panel">
+            <!-- Blade: PUT /sites/{tenantId}/payment-settings/cod -->
+            <form action="admin-payments.html" data-dirty-guard>
+              <input type="hidden" name="_method" value="PUT">
+              <div class="switch-row">
+                <div><label class="label" for="cod-enabled">Offer cash on delivery</label><p class="hint" id="cod-enabled-hint">Only for PIN codes you deliver to.</p></div>
+                <span class="switch"><input type="hidden" name="enabled" value="0"><input type="checkbox" id="cod-enabled" name="enabled" value="1" aria-describedby="cod-enabled-hint" checked><span></span></span>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="cod-fee">Fee</label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-fee" name="fee" type="text" inputmode="decimal" autocomplete="off" value="49" aria-describedby="cod-fee-hint"></div>
+                  <p class="hint" id="cod-fee-hint">Added to the order when the shopper picks cash on delivery. 0 for no fee.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="cod-max">Largest order <span class="opt">(optional)</span></label>
+                  <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-max" name="max_order" type="text" inputmode="decimal" autocomplete="off" value="10000" aria-describedby="cod-max-hint"></div>
+                  <p class="hint" id="cod-max-hint">Orders above this, before the fee, must be paid online. Leave empty for no limit.</p>
+                </div>
+              </div>
+              <div class="form-actions"><button class="btn btn--secondary" type="submit">Save cash on delivery</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="razorpay-h">
+          <div class="settings__label">
+            <h2 id="razorpay-h">Razorpay</h2>
+            <p>UPI, cards, netbanking and wallets in rupees. Copy the keys from Account and settings, API keys in your Razorpay dashboard. Saved keys are never shown again.</p>
+          </div>
+          <div class="settings__panel">
+            <!-- Blade: PUT admin.payment-settings.update, provider=razorpay -->
+            <form action="admin-payments.html" data-dirty-guard>
+              <input type="hidden" name="_method" value="PUT">
+              <input type="hidden" name="provider" value="razorpay">
+              <div class="provider-state"><span class="badge badge--ok">Live mode</span><span class="badge badge--plain">3 of 3 keys saved</span><span class="badge badge--plain">On at checkout</span></div>
+
+              <div class="switch-row">
+                <div><label class="label" for="razorpay-active">Offer Razorpay at checkout</label><p class="hint" id="razorpay-active-hint">Needs the keys below. Shoppers see Razorpay as a way to pay.</p></div>
+                <span class="switch"><input type="hidden" name="is_active" value="0"><input type="checkbox" id="razorpay-active" name="is_active" value="1" aria-describedby="razorpay-active-hint" checked><span></span></span>
+              </div>
+
+              <fieldset class="field" aria-describedby="razorpay-mode-hint">
+                <legend class="label">Mode</legend>
+                <div class="seg-radio">
+                  <label><input type="radio" name="is_test_mode" value="1"><span>Test</span></label>
+                  <label><input type="radio" name="is_test_mode" value="0" checked><span>Live</span></label>
+                </div>
+                <p class="hint" id="razorpay-mode-hint">Use keys that start with rzp_test in test mode and rzp_live in live mode. Live mode and checkout need the key ID and key secret.</p>
+              </fieldset>
+
+              <div class="field">
+                <label class="label" for="razorpay-api-key">Key ID</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="razorpay-api-key" name="api_key" type="text" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="razorpay-api-key-hint">
+                    <p class="hint" id="razorpay-api-key-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+              <div class="field">
+                <label class="label" for="razorpay-api-secret">Key secret</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="razorpay-api-secret" name="api_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="razorpay-api-secret-hint">
+                    <p class="hint" id="razorpay-api-secret-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="hook">
+                <h3>Webhook</h3>
+                <p class="hint">Confirms payments even when a shopper closes the window before coming back to your shop. In Razorpay, open Webhooks, add this address with the events payment.captured and order.paid, and choose a secret.</p>
+                <div class="field">
+                  <label class="label" for="razorpay-webhook-url">Webhook address</label>
+                  <div class="copy-field">
+                    <input class="input" id="razorpay-webhook-url" type="text" readonly value="https://varnam.studiosites.in/webhooks/payments/razorpay" spellcheck="false">
+                    <button class="btn btn--secondary" type="button" data-copy="razorpay-webhook-url" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span data-copy-label>Copy</span><span class="sr-only"> webhook address</span></button>
+                  </div>
+                </div>
+                <div class="field">
+                <label class="label" for="razorpay-webhook-secret">Webhook secret</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="razorpay-webhook-secret" name="webhook_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="razorpay-webhook-secret-hint">
+                    <p class="hint" id="razorpay-webhook-secret-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+              </div>
+
+              <div class="form-actions"><button class="btn" type="submit">Save Razorpay settings</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="stripe-h">
+          <div class="settings__label">
+            <h2 id="stripe-h">Stripe</h2>
+            <p>Cards, including cards issued outside India. Copy the keys from Developers, API keys in your Stripe dashboard. Saved keys are never shown again.</p>
+          </div>
+          <div class="settings__panel">
+            <!-- Blade: PUT admin.payment-settings.update, provider=stripe -->
+            <form action="admin-payments.html" data-dirty-guard>
+              <input type="hidden" name="_method" value="PUT">
+              <input type="hidden" name="provider" value="stripe">
+              <div class="provider-state"><span class="badge badge--plain">Not set up</span></div>
+
+              <div class="switch-row">
+                <div><label class="label" for="stripe-active">Offer Stripe at checkout</label><p class="hint" id="stripe-active-hint">Needs the keys below. Shoppers see Stripe as a way to pay.</p></div>
+                <span class="switch"><input type="hidden" name="is_active" value="0"><input type="checkbox" id="stripe-active" name="is_active" value="1" aria-describedby="stripe-active-hint"><span></span></span>
+              </div>
+
+              <fieldset class="field" aria-describedby="stripe-mode-hint">
+                <legend class="label">Mode</legend>
+                <div class="seg-radio">
+                  <label><input type="radio" name="is_test_mode" value="1" checked><span>Test</span></label>
+                  <label><input type="radio" name="is_test_mode" value="0"><span>Live</span></label>
+                </div>
+                <p class="hint" id="stripe-mode-hint">Test keys start with pk_test and sk_test; live keys with pk_live and sk_live. Live mode and checkout need the publishable key and secret key.</p>
+              </fieldset>
+
+              <div class="field">
+                <label class="label" for="stripe-api-key">Publishable key</label>
+                <input class="input" id="stripe-api-key" name="api_key" type="text" autocomplete="off" spellcheck="false" maxlength="500" placeholder="pk_test_…" aria-describedby="stripe-api-key-hint">
+                <p class="hint" id="stripe-api-key-hint">Not saved yet. Once saved, it is never shown again.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="stripe-api-secret">Secret key</label>
+                <input class="input" id="stripe-api-secret" name="api_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="stripe-api-secret-hint">
+                <p class="hint" id="stripe-api-secret-hint">Not saved yet. Once saved, it is never shown again.</p>
+              </div>
+
+              <div class="hook">
+                <h3>Webhook</h3>
+                <p class="hint">In Stripe, open Developers, Webhooks and add an endpoint with this address for the event checkout.session.completed. Paste its signing secret below.</p>
+                <div class="field">
+                  <label class="label" for="stripe-webhook-url">Webhook address</label>
+                  <div class="copy-field">
+                    <input class="input" id="stripe-webhook-url" type="text" readonly value="https://varnam.studiosites.in/webhooks/payments/stripe" spellcheck="false">
+                    <button class="btn btn--secondary" type="button" data-copy="stripe-webhook-url" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span data-copy-label>Copy</span><span class="sr-only"> webhook address</span></button>
+                  </div>
+                </div>
+                <div class="field">
+                <label class="label" for="stripe-webhook-secret">Webhook signing secret <span class="opt">(optional)</span></label>
+                <input class="input" id="stripe-webhook-secret" name="webhook_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" placeholder="whsec_…" aria-describedby="stripe-webhook-secret-hint">
+                <p class="hint" id="stripe-webhook-secret-hint">Not saved yet. Shown as the signing secret on the endpoint in Stripe.</p>
+              </div>
+              </div>
+
+              <div class="form-actions"><button class="btn btn--secondary" type="submit">Save Stripe settings</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="phonepe-h">
+          <div class="settings__label">
+            <h2 id="phonepe-h">PhonePe</h2>
+            <p>UPI through PhonePe Standard Checkout. Copy the client ID, client secret and client version from Developer settings in your PhonePe business dashboard.</p>
+          </div>
+          <div class="settings__panel">
+            <!-- Blade: PUT admin.payment-settings.update, provider=phonepe -->
+            <form action="admin-payments.html" data-dirty-guard>
+              <input type="hidden" name="_method" value="PUT">
+              <input type="hidden" name="provider" value="phonepe">
+              <div class="provider-state"><span class="badge badge--warn">Test mode</span><span class="badge badge--plain">3 of 3 keys saved</span><span class="badge badge--plain">On at checkout</span></div>
+
+              <div class="switch-row">
+                <div><label class="label" for="phonepe-active">Offer PhonePe at checkout</label><p class="hint" id="phonepe-active-hint">Needs the keys below. Shoppers see PhonePe as a way to pay.</p></div>
+                <span class="switch"><input type="hidden" name="is_active" value="0"><input type="checkbox" id="phonepe-active" name="is_active" value="1" aria-describedby="phonepe-active-hint" checked><span></span></span>
+              </div>
+
+              <fieldset class="field" aria-describedby="phonepe-mode-hint">
+                <legend class="label">Mode</legend>
+                <div class="seg-radio">
+                  <label><input type="radio" name="is_test_mode" value="1" checked><span>Test</span></label>
+                  <label><input type="radio" name="is_test_mode" value="0"><span>Live</span></label>
+                </div>
+                <p class="hint" id="phonepe-mode-hint">Test mode uses PhonePe's sandbox and its test app; no money moves. Live mode and checkout need the client ID and client secret.</p>
+              </fieldset>
+
+              <div class="field">
+                <label class="label" for="phonepe-api-key">Client ID</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="phonepe-api-key" name="api_key" type="text" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="phonepe-api-key-hint">
+                    <p class="hint" id="phonepe-api-key-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+              <div class="field">
+                <label class="label" for="phonepe-api-secret">Client secret</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="phonepe-api-secret" name="api_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="phonepe-api-secret-hint">
+                    <p class="hint" id="phonepe-api-secret-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+              <div class="field">
+                <label class="label" for="phonepe-client-version">Client version</label>
+                <input class="input" id="phonepe-client-version" name="extra[client_version]" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="1" aria-describedby="phonepe-client-version-hint" style="max-width:160px">
+                <p class="hint" id="phonepe-client-version-hint">Shown next to the client ID in PhonePe, usually 1.</p>
+              </div>
+
+              <div class="hook">
+                <h3>Webhook</h3>
+                <p class="hint">In the PhonePe dashboard, add this address as the webhook for the event checkout.order.completed, with a username and password you choose. Enter the same two below.</p>
+                <div class="field">
+                  <label class="label" for="phonepe-webhook-url">Webhook address</label>
+                  <div class="copy-field">
+                    <input class="input" id="phonepe-webhook-url" type="text" readonly value="https://varnam.studiosites.in/webhooks/payments/phonepe" spellcheck="false">
+                    <button class="btn btn--secondary" type="button" data-copy="phonepe-webhook-url" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span data-copy-label>Copy</span><span class="sr-only"> webhook address</span></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="phonepe-webhook-username">Webhook username</label>
+                  <input class="input" id="phonepe-webhook-username" name="extra[webhook_username]" type="text" maxlength="100" autocomplete="off" spellcheck="false" value="varnam-phonepe">
+                </div>
+                <div class="field">
+                <label class="label" for="phonepe-webhook-secret">Webhook password</label>
+                <details class="secret">
+                  <summary><span class="secret__saved"><span class="secret__dots" aria-hidden="true">••••••••••••</span><span class="badge badge--ok">Saved</span></span><span class="secret__btn"><span class="when-closed">Replace key</span><span class="when-open">Keep saved key</span></span></summary>
+                  <div class="secret__new">
+                    <input class="input" id="phonepe-webhook-secret" name="webhook_secret" type="password" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="phonepe-webhook-secret-hint">
+                    <p class="hint" id="phonepe-webhook-secret-hint">Paste the new value. Leave empty to keep the saved one.</p>
+                  </div>
+                </details>
+              </div>
+              </div>
+
+              <div class="form-actions"><button class="btn btn--secondary" type="submit">Save PhonePe settings</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <div class="state-divider" role="separator">State: saved</div>
+      <div class="alert alert--ok" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>PhonePe settings saved. Test mode, 3 of 3 keys saved.</span></div>
+
+      <div class="state-divider" role="separator">State: a cash on delivery fee that is not an amount</div>
+      <div class="settings__panel state-sample" style="max-width:560px">
+        <div class="errors-summary" role="alert" style="margin-bottom:18px"><p><strong>Cash on delivery was not saved.</strong></p><ul><li><a href="#cod-fee-e">Fee</a>: enter an amount in rupees, like 49 or 49.50.</li></ul></div>
+        <div class="field">
+          <label class="label" for="cod-fee-e">Fee</label>
+          <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-fee-e" name="fee" type="text" inputmode="decimal" autocomplete="off" value="49 rupees" aria-describedby="cod-fee-e-err" aria-invalid="true"></div>
+          <p class="error" id="cod-fee-e-err">Enter an amount in rupees, like 49 or 49.50.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <div class="dialog__body">
+      <h2 id="confirm-title">Please confirm</h2>
+      <p data-confirm-text></p>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn btn--secondary" value="cancel" data-confirm-cancel data-no-pending>Cancel</button>
+      <button class="btn" value="ok" data-confirm-ok data-no-pending>Confirm</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
