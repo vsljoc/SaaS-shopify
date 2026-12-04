@@ -8,6 +8,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Site\PresetInstaller;
 use App\Site\SitePresets;
+use App\Site\TemplateAssets;
 use App\Site\TemplateRegistry;
 use App\Support\TenantMigrator;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -25,6 +26,9 @@ class ProvisionTenant implements ShouldQueue
     public int $tries = 4;
     public int $timeout = 60;
     public array $backoff = [5, 30, 120];
+
+    /** Template pictures copied during this attempt, removed again when it fails. */
+    private array $copiedFiles = [];
 
     public function __construct(public readonly string $tenantId) {}
 
@@ -47,9 +51,13 @@ class ProvisionTenant implements ShouldQueue
                 // activation atomic.
                 $tenant->database()->manager()->createDatabase($tenant);
                 $migrator->migrate($central, $tenant);
-                // Read before the search path moves to the tenant schema.
+                // Central reads (owner, template preset) happen before the search path moves to
+                // the tenant schema.
                 $ownerEmail = User::query()->whereKey($tenant->owner_id)->value('email');
-                $migrator->inSchema($central, $tenant, fn (Connection $schema) => $this->seedStarterContent($schema, $tenant, is_string($ownerEmail) ? $ownerEmail : null));
+                // A template workspace keeps the template's sample addresses (…@….example), so the
+                // platform owner's address never ends up in a released template.
+                $preset = $this->starterPreset($tenant, is_string($ownerEmail) && ! ($tenant->template_workspace ?? false) ? $ownerEmail : null);
+                $migrator->inSchema($central, $tenant, fn (Connection $schema) => $this->seedStarterContent($schema, $tenant, $preset));
 
                 $tenant->domains()->create(['domain' => $tenant->platform_host]);
                 $tenant->status = 'active';
@@ -57,6 +65,8 @@ class ProvisionTenant implements ShouldQueue
                 $tenant->save();
             });
         } catch (Throwable $failure) {
+            app(TemplateAssets::class)->deleteFiles($this->copiedFiles);
+            $this->copiedFiles = [];
             $incident = $this->recordFailure($failure);
             throw new RuntimeException('Site provisioning failed. Reference '.$incident);
         }
@@ -65,20 +75,29 @@ class ProvisionTenant implements ShouldQueue
     /**
      * The chosen template's preset (theme + draft pages, not published) with the site's name in
      * the header and footer and the owner's email in place of the sample addresses. A missing or
-     * invalid preset falls back to the minimal one.
+     * invalid preset falls back to the minimal one. Reads central tables: call it before the
+     * search path moves to the tenant schema.
      */
-    private function seedStarterContent(Connection $schema, Tenant $tenant, ?string $ownerEmail): void
+    private function starterPreset(Tenant $tenant, ?string $ownerEmail): array
     {
-        if ($schema->table('site_pages')->exists()) {
-            return;
-        }
         $templates = app(TemplateRegistry::class);
         $key = is_string($tenant->template_key ?? null) ? $tenant->template_key : '';
         if (! $templates->get($key, (string) $tenant->site_type)) {
             $key = (string) array_key_first($templates->allFor((string) $tenant->site_type));
         }
-        $preset = app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail]);
-        app(PresetInstaller::class)->install($schema, $preset);
+
+        return app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail]);
+    }
+
+    /** Installs the preset and copies the template's pictures into the site's media library. */
+    private function seedStarterContent(Connection $schema, Tenant $tenant, array $preset): void
+    {
+        if ($schema->table('site_pages')->exists()) {
+            return;
+        }
+        $copied = app(TemplateAssets::class)->copyToSite($tenant, $preset['assets'] ?? []);
+        $this->copiedFiles = $copied['files'];
+        app(PresetInstaller::class)->install($schema, $preset, null, $copied['rows']);
     }
 
     public function failed(?Throwable $failure): void

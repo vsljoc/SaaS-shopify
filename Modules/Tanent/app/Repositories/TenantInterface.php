@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface TenantInterface
 {
-    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null): Tenant;
+    /** $templateWorkspace marks the site as a template's workspace (Platform console → Templates). */
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false): Tenant;
 
     public function findOwned(User $owner, string $tenantId): ?Tenant;
 

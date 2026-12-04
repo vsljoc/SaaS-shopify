@@ -26,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
         // current site's media library.
         $this->app->singleton(\App\Site\Sections\Registry::class);
         $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
+        // Templates are read from the central table once per request or queued job.
+        $this->app->scoped(\App\Site\TemplateRegistry::class);
     }
 
     /**
@@ -56,6 +58,10 @@ class AppServiceProvider extends ServiceProvider
             $user->isAdmin() && $user->hasVerifiedEmail()
         );
         Gate::define('manage-billing-catalog', static fn (User $user): bool =>
+            $user->isSuperAdmin() && $user->hasVerifiedEmail()
+        );
+        // Site templates: create, edit in a workspace, release to the gallery.
+        Gate::define('manage-templates', static fn (User $user): bool =>
             $user->isSuperAdmin() && $user->hasVerifiedEmail()
         );
     }

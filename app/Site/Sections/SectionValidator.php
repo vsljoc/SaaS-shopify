@@ -24,7 +24,34 @@ final class SectionValidator
     /** Kind of site being validated (catalogue links and fields exist on stores only). */
     private string $siteKind = '';
 
+    /**
+     * Template pictures ("asset:<name>") an image field may hold while a template preset is
+     * validated (SitePresets); empty everywhere else, so a site's own saves never accept them.
+     *
+     * @var array<string, true>
+     */
+    private static array $assetNames = [];
+
     public function __construct(private readonly Registry $registry) {}
+
+    /**
+     * Runs $callback with image fields accepting "asset:<name>" for the given names.
+     *
+     * @template T
+     * @param  list<string>  $names
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    public static function allowingAssets(array $names, callable $callback): mixed
+    {
+        $previous = self::$assetNames;
+        self::$assetNames = array_fill_keys(array_map('strval', $names), true);
+        try {
+            return $callback();
+        } finally {
+            self::$assetNames = $previous;
+        }
+    }
 
     /**
      * A link into a store's catalogue ({kind: category|collection|product, id}), shared with the
@@ -200,6 +227,9 @@ final class SectionValidator
                     return (int) $value;
                 }
                 if (is_string($value) && preg_match('/^demo:[a-z0-9-]{1,60}$/', $value)) {
+                    return $value;
+                }
+                if (is_string($value) && str_starts_with($value, 'asset:') && isset(self::$assetNames[substr($value, 6)])) {
                     return $value;
                 }
 

@@ -21,6 +21,8 @@
     $adminUrl = $isStore && Route::has('admin.orders.index') ? route('admin.orders.index', $site->id)
         : (Route::has('sites.projects') && ! $isStore ? route('sites.projects', $site->id) : route('dashboard'));
     $bootJson = json_encode($bootData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: '{}';
+    // A template's workspace site (design/notes/TEMPLATES.md §3): null | {name, url, version_label}.
+    $workspaceTemplate = $workspaceTemplate ?? null;
 @endphp
 @section('title', 'Editor · '.$site->store_name)
 @push('head')
@@ -32,11 +34,19 @@
 <head>
 @include('partials.head')
 </head>
-<body class="ed-body">
+<body @class(['ed-body', 'ed-body--tpl' => $workspaceTemplate])>
 <a class="skip-link" href="#ed-panel">Skip to the settings</a>
 @include('editor.partials.icons')
 <noscript><div class="alert alert--warn" style="margin:16px"><span>The editor needs JavaScript. Turn it on in your browser, then reload this page.</span></div></noscript>
 <script type="application/json" id="editor-boot">{!! $bootJson !!}</script>
+
+@if ($workspaceTemplate)
+    {{-- This site is a template's workspace: say so, and point to where it is released. --}}
+    <aside class="ed-tpl" aria-label="Template workspace">
+        <p class="ed-tpl__text"><span class="ed-tpl__what">Template<span class="ed-tpl__wide"> workspace</span></span><span class="ed-tpl__sep" aria-hidden="true">·</span><span class="ed-tpl__name">{{ $workspaceTemplate['name'] ?? '' }}</span>@if (filled($workspaceTemplate['version_label'] ?? null))<span class="ed-tpl__sep ed-tpl__opt" aria-hidden="true">·</span><span class="ed-tpl__opt">{{ $workspaceTemplate['version_label'] }}</span>@endif</p>
+        <a class="ed-tpl__link" href="{{ $workspaceTemplate['url'] }}"><span class="ed-tpl__long">Release from the template page</span><span class="ed-tpl__short" aria-hidden="true">Template page</span><x-icon name="arrow-right" /></a>
+    </aside>
+@endif
 
 <div class="ed" id="editor" x-data="editor"
      :data-sheet="sheet" :data-panel="panelOpen ? 'open' : ''"

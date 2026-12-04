@@ -10,9 +10,11 @@ use App\Repositories\SitePageRepository;
 use App\Repositories\SiteThemeRepository;
 use App\Site\SectionWalker;
 use App\Site\SiteRenderContextFactory;
+use App\Site\TemplateRegistry;
 use App\Site\ThemeValidator;
 use App\Support\SiteAccess;
 use App\Support\TenantScope;
+use Illuminate\Validation\ValidationException;
 
 /**
  * The site-wide parts of the page builder: template, accent, announcement, header, footer, menus
@@ -26,6 +28,7 @@ class SiteThemeService
         private readonly ThemeValidator $validator,
         private readonly SectionWalker $walker,
         private readonly SiteRenderContextFactory $contexts,
+        private readonly TemplateRegistry $templates,
     ) {}
 
     /** The draft theme (the default one for a site that has none yet). */
@@ -54,9 +57,29 @@ class SiteThemeService
         if (is_array($input['menus'] ?? null)) {
             $merged['menus'] = array_replace(is_array($current['menus'] ?? null) ? $current['menus'] : [], $input['menus']);
         }
+        $this->assertTemplateSwitch($site, (string) ($current['template_key'] ?? ''), $merged['template_key'] ?? null);
         $theme = $this->validator->validate($merged, (string) $site->site_type, $this->pages->ids($site));
         $savedAt = $this->themes->saveDraft($site, $theme, $this->walker->themeMediaIds($theme));
 
         return ['saved_at' => $savedAt, 'theme' => $theme];
+    }
+
+    /**
+     * A site may switch only to a template in the gallery; a template workspace keeps its own
+     * template (its style and colours are changed on the template page).
+     */
+    private function assertTemplateSwitch(Tenant $site, string $current, mixed $next): void
+    {
+        if (! is_string($next) || $next === $current) {
+            return;
+        }
+        $workspaceOf = collect($this->templates->everyFor((string) $site->site_type))
+            ->first(static fn (array $t): bool => $t['workspace_tenant_id'] === (string) $site->getKey());
+        if ($workspaceOf !== null) {
+            throw ValidationException::withMessages(['template_key' => 'A template workspace keeps its own template. Change its style on the template page.']);
+        }
+        if (! $this->templates->selectable($next, (string) $site->site_type)) {
+            throw ValidationException::withMessages(['template_key' => 'Choose a template for this kind of site.']);
+        }
     }
 }

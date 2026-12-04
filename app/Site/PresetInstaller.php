@@ -15,6 +15,10 @@ use Illuminate\Database\ConnectionInterface;
  * The connection must already point at the tenant schema: the provisioning transaction (central
  * connection with a transaction-local search path) or the initialised `tenant` connection.
  * Run it inside a transaction.
+ *
+ * A template's pictures ("asset:<name>" values) become media rows: TemplateAssets::copyToSite()
+ * copies the files first (outside the tenant context) and passes the rows to install(), which
+ * inserts them and puts their ids in place of the asset values. Assets without a row are dropped.
  */
 final class PresetInstaller
 {
@@ -23,11 +27,13 @@ final class PresetInstaller
     /**
      * @param  array{theme: array, pages: list<array>, published_theme?: ?array}  $preset
      *         Each page: {id, title, slug, kind, seo_title?, seo_description?, sections, published?: ?list}
+     * @param  array<string, array>  $mediaRows  asset name => site_media values (TemplateAssets::copyToSite)
      * @return array<int, int> preset page id => stored page id
      */
-    public function install(ConnectionInterface $db, array $preset, ?int $publishedBy = null): array
+    public function install(ConnectionInterface $db, array $preset, ?int $publishedBy = null, array $mediaRows = []): array
     {
         $now = now();
+        $preset = $this->withMedia($preset, $this->insertMedia($db, $mediaRows, $publishedBy));
         $map = [];
         foreach (array_values($preset['pages']) as $order => $page) {
             $map[(int) $page['id']] = (int) $db->table('site_pages')->insertGetId([
@@ -79,6 +85,71 @@ final class PresetInstaller
         }
 
         return $map;
+    }
+
+    /**
+     * @param  array<string, array>  $rows
+     * @return array<string, int> asset name => media id
+     */
+    private function insertMedia(ConnectionInterface $db, array $rows, ?int $uploadedBy): array
+    {
+        $ids = [];
+        $now = now();
+        foreach ($rows as $name => $row) {
+            $ids[(string) $name] = (int) $db->table('site_media')->insertGetId([
+                'path' => $row['path'],
+                'name' => $row['name'] ?? null,
+                'widths' => json_encode((object) ($row['widths'] ?? []), JSON_THROW_ON_ERROR),
+                'width' => (int) $row['width'],
+                'height' => (int) $row['height'],
+                'bytes' => (int) ($row['bytes'] ?? 0),
+                'mime' => (string) ($row['mime'] ?? 'image/webp'),
+                'alt' => (string) ($row['alt'] ?? ''),
+                'uploaded_by' => $uploadedBy,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Puts media ids in place of "asset:<name>" image values (pages, published pages, theme).
+     *
+     * @param  array<string, int>  $ids
+     */
+    private function withMedia(array $preset, array $ids): array
+    {
+        $map = fn (array $sections): array => $this->walker->mapValues($sections, static function (Field $field, mixed $value) use ($ids): mixed {
+            if ($field->type !== 'image' || ! is_string($value) || ! str_starts_with($value, 'asset:')) {
+                return $value;
+            }
+
+            return $ids[substr($value, 6)] ?? null;
+        });
+        foreach ($preset['pages'] as $i => $page) {
+            $preset['pages'][$i]['sections'] = $map(is_array($page['sections'] ?? null) ? $page['sections'] : []);
+            if (isset($page['published']) && is_array($page['published'])) {
+                $preset['pages'][$i]['published'] = $map($page['published']);
+            }
+        }
+        foreach (['theme', 'published_theme'] as $key) {
+            if (! isset($preset[$key]) || ! is_array($preset[$key])) {
+                continue;
+            }
+            foreach (is_array($preset[$key]['sections'] ?? null) ? $preset[$key]['sections'] : [] as $type => $section) {
+                if (is_array($section)) {
+                    $preset[$key]['sections'][$type] = $map([['type' => $type] + $section])[0];
+                    unset($preset[$key]['sections'][$type]['type']);
+                    if (array_key_exists('type', $section)) {
+                        $preset[$key]['sections'][$type]['type'] = $section['type'];
+                    }
+                }
+            }
+        }
+
+        return $preset;
     }
 
     /** @param array<int, int> $map */

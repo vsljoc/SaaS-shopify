@@ -10,7 +10,7 @@
 @section('description', $project->summary)
 
 @php
-    $isBusiness = $template['key'] === 'dynamic-business-professional';
+    $isBusiness = ($template['style'] ?? $template['key']) === 'dynamic-business-professional';
     $email = (string) ($content['contact_email'] ?? '');
     $showContact = (bool) ($content['show_contact'] ?? true) && $email !== '';
     $fit = ($content['image_fit'] ?? 'cover') === 'contain' ? 'contain' : 'cover';

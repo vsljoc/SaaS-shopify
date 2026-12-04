@@ -66,7 +66,24 @@ final class SectionWalker
         return $sections;
     }
 
-    private function visit(mixed $section, string $path, callable $callback): mixed
+    /**
+     * Rewrites every value of the given field types (e.g. the catalogue pickers) with $map(Field, value).
+     *
+     * @param  list<array>  $sections
+     * @param  list<string>  $types
+     * @return list<array>
+     */
+    public function mapFields(array $sections, array $types, callable $map): array
+    {
+        foreach ($sections as $i => $section) {
+            $sections[$i] = $this->visit($section, (string) $i, static fn (Field $field, mixed $value): mixed => $map($field, $value), $types);
+        }
+
+        return $sections;
+    }
+
+    /** @param list<string> $types */
+    private function visit(mixed $section, string $path, callable $callback, array $types = ['image', 'link']): mixed
     {
         if (! is_array($section)) {
             return $section;
@@ -76,14 +93,14 @@ final class SectionWalker
             return $section;
         }
         if (is_array($section['settings'] ?? null)) {
-            $section['settings'] = $this->fields($type->fields(), $section['settings'], "$path.settings", $callback);
+            $section['settings'] = $this->fields($type->fields(), $section['settings'], "$path.settings", $callback, $types);
         }
         $definitions = $type->blocks();
         if ($definitions !== [] && is_array($section['blocks'] ?? null)) {
             foreach ($section['blocks'] as $j => $block) {
                 $definition = is_array($block) ? ($definitions[$block['type'] ?? ''] ?? null) : null;
                 if ($definition && is_array($block['settings'] ?? null)) {
-                    $section['blocks'][$j]['settings'] = $this->fields($definition['fields'], $block['settings'], "$path.blocks.$j.settings", $callback);
+                    $section['blocks'][$j]['settings'] = $this->fields($definition['fields'], $block['settings'], "$path.blocks.$j.settings", $callback, $types);
                 }
             }
         }
@@ -91,11 +108,14 @@ final class SectionWalker
         return $section;
     }
 
-    /** @param list<Field> $fields */
-    private function fields(array $fields, array $settings, string $path, callable $callback): array
+    /**
+     * @param  list<Field>  $fields
+     * @param  list<string>  $types
+     */
+    private function fields(array $fields, array $settings, string $path, callable $callback, array $types = ['image', 'link']): array
     {
         foreach ($fields as $field) {
-            if (! in_array($field->type, ['image', 'link'], true) || ! array_key_exists($field->key, $settings)) {
+            if (! in_array($field->type, $types, true) || ! array_key_exists($field->key, $settings)) {
                 continue;
             }
             $settings[$field->key] = $callback($field, $settings[$field->key], "$path.{$field->key}");

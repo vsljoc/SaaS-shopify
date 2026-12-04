@@ -8,6 +8,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Site\TemplateRegistry;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Modules\Tanent\Repositories\TenantInterface;
 
@@ -33,7 +34,11 @@ class TenantService implements TenantServiceInterface
             throw new InvalidArgumentException('Unknown site type.');
         }
 
-        $template = is_string($data['template_key'] ?? null) ? $this->templates->get($data['template_key'], $type) : null;
+        // Only templates in the gallery may start a site (drafts and hidden ones may not).
+        $template = is_string($data['template_key'] ?? null) && $data['template_key'] !== '' ? $this->templates->selectable($data['template_key'], $type) : null;
+        if ($template === null && is_string($data['template_key'] ?? null) && $data['template_key'] !== '') {
+            throw ValidationException::withMessages(['template_key' => 'Choose a template for this site category.']);
+        }
 
         return $this->tenants->reserve($owner, $data['store_name'], SiteSlug::normalize($data['slug'] ?? $data['domain']), $type, $template['key'] ?? null);
     }

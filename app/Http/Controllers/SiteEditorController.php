@@ -35,7 +35,9 @@ class SiteEditorController extends Controller
     {
         $site = $this->site($request, $tenantId);
 
-        return view('editor.index', ['site' => $site, 'boot' => $this->editor->state($request->user(), $site)]);
+        $boot = $this->editor->state($request->user(), $site);
+
+        return view('editor.index', ['site' => $site, 'boot' => $boot, 'workspaceTemplate' => $boot['workspace'] ?? null]);
     }
 
     /** The old design screen now lives in the editor. */

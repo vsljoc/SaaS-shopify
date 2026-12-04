@@ -101,12 +101,17 @@
             @endif
         @endif
 
-        @can('manage-billing-catalog')
+        @if (auth()->user()?->can('manage-billing-catalog') || auth()->user()?->can('manage-templates'))
             <nav class="nav-group" aria-label="Platform">
                 <p class="nav-group__label">Platform</p>
+                @can('manage-billing-catalog')
                 <a class="nav-item" href="{{ route('platform.plans.index') }}" @if($nav === 'plans') aria-current="page" @endif><x-icon name="plans" />Plans</a>
+                @endcan
+                @can('manage-templates')
+                <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
+                @endcan
             </nav>
-        @endcan
+        @endif
 
         @if ($shellSite)
             <div class="app-side__foot">

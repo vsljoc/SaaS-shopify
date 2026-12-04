@@ -551,3 +551,29 @@
 .ed-mock__cap { max-width: 340px; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
 .ed-states .dialog-stage { flex: 1 1 560px; }
 .ed-states .ed-dialog.dialog--static { display: flex; width: 100%; max-width: 560px; height: auto; max-height: none; }
+
+/* ---------- Template workspace bar ----------
+ * Shown when the site being edited is a template's workspace (design/notes/TEMPLATES.md §3).
+ * A slim navy strip above the editor, in the console's colours. It sits outside .ed, and .ed gives up
+ * exactly its height, so the full-height grid, the sheets and the scrim (all positioned against .ed,
+ * which has layout containment) stay where they were.
+ */
+.ed-body--tpl { --ed-tpl: 44px; }
+@media (min-width: 990px) and (hover: hover) { .ed-body--tpl { --ed-tpl: 36px; } }
+.ed-body--tpl .ed { height: calc(100vh - var(--ed-tpl)); height: calc(100svh - var(--ed-tpl)); }
+.ed-tpl { display: flex; align-items: center; gap: 12px; height: var(--ed-tpl); padding: 0 6px 0 16px; background: var(--navy); color: var(--white); font-size: 13px; line-height: 1.3; }
+.ed-tpl__text { display: flex; align-items: baseline; gap: 6px; flex: 1 1 auto; min-width: 0; margin: 0; white-space: nowrap; }
+.ed-tpl__what, .ed-tpl__opt { flex: none; color: #b7c7d6; }
+.ed-tpl__sep { flex: none; color: #8a9bab; }
+.ed-tpl__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.ed-tpl__link { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 100%; padding: 0 10px; border-radius: 6px; color: var(--white); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+.ed-tpl__link:hover { background: rgba(255, 255, 255, .1); }
+.ed-tpl__link:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+.ed-tpl__link .icon { width: 16px; height: 16px; }
+.ed-tpl__short { display: none; }
+@media (max-width: 749px) {
+  .ed-tpl { gap: 8px; padding-left: 12px; }
+  .ed-tpl__opt { display: none; }
+  .ed-tpl__long, .ed-tpl__wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ed-tpl__short { display: inline; }
+}

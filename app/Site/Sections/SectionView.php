@@ -20,7 +20,7 @@ final class SectionView
     /** Short name of the template in use: modern, editorial, business or creative. */
     public static function tpl(RenderContext $ctx): string
     {
-        return self::TEMPLATES[$ctx->template['key'] ?? ''] ?? 'modern';
+        return self::TEMPLATES[$ctx->template['style'] ?? $ctx->template['key'] ?? ''] ?? 'modern';
     }
 
     /** The first section's heading is the page title (h1); every later heading is an h2. */

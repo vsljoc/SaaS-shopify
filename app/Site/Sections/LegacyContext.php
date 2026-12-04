@@ -20,7 +20,7 @@ final class LegacyContext
     public static function make(Tenant $site, array $content, array $template, bool $preview = false, bool $demo = false): RenderContext
     {
         $isStore = $site->site_type === SectionType::KIND_STORE;
-        $key = (string) ($template['key'] ?? '');
+        $key = (string) ($template['style'] ?? $template['key'] ?? '');
         $brand = (string) ($content['brand_name'] ?? $site->store_name ?? '');
         // Live pages link to the home page's anchors; previews and demos stay on the page they show.
         $home = $preview || $demo ? '' : url('/');
@@ -92,7 +92,7 @@ final class LegacyContext
         $isStore = $site->site_type === SectionType::KIND_STORE;
         $menu = [self::item($isStore ? 'Shop' : 'Work', $home.($isStore ? '#shop' : '#work'))];
         if ((bool) ($content['show_about'] ?? true)) {
-            $menu[] = self::item(($template['key'] ?? '') === 'dynamic-business-professional' ? 'Approach' : 'About', $home.'#about');
+            $menu[] = self::item(($template['style'] ?? $template['key'] ?? '') === 'dynamic-business-professional' ? 'Approach' : 'About', $home.'#about');
         }
         if ((bool) ($content['show_contact'] ?? true)) {
             $menu[] = self::item('Contact', $home.'#contact');

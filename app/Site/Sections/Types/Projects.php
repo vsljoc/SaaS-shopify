@@ -50,7 +50,7 @@ final class Projects extends SectionType
     {
         $limit = max(1, min(24, (int) ($settings['limit'] ?? 6)));
         if ($context->demo) {
-            $all = collect(TemplateDemo::for((string) ($context->template['key'] ?? ''))['projects']);
+            $all = collect(TemplateDemo::projects($context));
             $projects = $all->take($limit)->values();
             $total = $all->count();
         } else {

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varnam Handlooms, not released · Templates · Platform console · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app app--ops">
+  <div class="ops-env">Platform console<span class="sep" aria-hidden="true">·</span><b>Local</b></div>
+  <aside class="app-side" id="app-side" aria-label="Console navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="plans.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Platform">
+      <p class="nav-group__label">Platform</p>
+      <a class="nav-item" href="plans.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg>Plans</a>
+      <a class="nav-item" href="platform-templates.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="14" width="7.5" height="6" rx="1.5"/><rect x="14" y="14" width="6.5" height="6" rx="1.5"/></svg>Templates</a>
+    </nav>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">Varnam Handlooms</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar" style="background:var(--navy);color:var(--white)">PA</span><span class="who">Platform Admin</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="platform-templates.html">Templates</a><span aria-hidden="true">/</span><span aria-current="page">Varnam Handlooms</span></nav>
+        <div>
+          <div class="tc-title"><h1>Varnam Handlooms</h1><span class="badge">Not released</span></div>
+          <p class="tc-lead">A warm editorial store for handwoven sarees, stoles and home linen.</p>
+          <ul class="tc-facts" role="list">
+            <li>Online store</li>
+            <li>Editorial style</li>
+            <li>Key varnam-handlooms</li>
+            <li>Started from Editorial Boutique</li>
+            <li>No sites yet</li>
+          </ul>
+        </div>
+        <div class="page-head__actions tc-actions">
+          <a class="btn btn--secondary" href="editor.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Open in editor</a>
+          <a class="btn btn--secondary" href="store-404--unavailable.html" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v5H5V7h5"/></svg>View workspace<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <div class="settings tc-settings">
+        <section class="settings__row" aria-labelledby="release-h">
+          <div class="settings__label">
+            <h2 id="release-h">Release</h2>
+            <p>A release copies the workspace's published pages, header, footer, menus, theme and pictures into a new version. New sites start from the latest version; sites already made keep their pages.</p>
+          </div>
+          <div class="settings__panel tc-release">
+            <p class="tc-source"><span class="badge badge--warn">Not published</span><span>Nothing published in the workspace yet</span><a href="store-404--unavailable.html" target="_blank" rel="noopener">tpl-varnam-handlooms.studiosites.in<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <form action="platform-template--blocked.html" novalidate>
+              <div class="alert alert--warn" id="release-blocked"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Publish the workspace in the editor first.</span></div>
+              <fieldset disabled>
+                <div class="field">
+                  <label class="label" for="note">Release note <span class="opt">(optional)</span></label>
+                  <input class="input" id="note" name="note" maxlength="200" autocomplete="off" value="" aria-describedby="note-hint">
+                  <p class="hint" id="note-hint">Up to 200 characters. Shown in the versions below.</p>
+                </div>
+                <div class="form-actions">
+                  <button class="btn" type="submit" disabled aria-describedby="release-blocked">Release version 1</button>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="gallery-h">
+          <div class="settings__label">
+            <h2 id="gallery-h">Gallery</h2>
+            <p>Templates in the gallery are offered to new online stores: in the setup picker, the editor's template switcher and the template previews.</p>
+          </div>
+          <div class="settings__panel">
+            <div class="tc-visible">
+              <div class="tc-visible__text">
+                <span><span class="badge">Not released</span></span>
+                <p>Release version 1 first. Only a released template can be shown in the gallery.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="versions-h">
+          <div class="settings__label">
+            <h2 id="versions-h">Versions</h2>
+            <p>Every release is kept. Restoring an older version releases it again as a new version, so nothing is overwritten.</p>
+          </div>
+          <div class="settings__panel">
+            <p class="tc-empty"><strong>No versions yet</strong>Version 1 appears here after the first release.</p>
+          </div>
+        </section>
+      </div>
+
+      <form class="settings tc-settings tc-details" action="platform-template--blocked.html" enctype="multipart/form-data" data-dirty-guard data-palette novalidate>
+        <section class="settings__row" aria-labelledby="details-h">
+          <div class="settings__label">
+            <h2 id="details-h">Details</h2>
+            <p>The name and description site owners see in the template picker, and its place in the gallery.</p>
+          </div>
+          <div class="settings__panel">
+            <div class="field">
+              <label class="label" for="name">Name</label>
+              <input class="input" id="name" name="name" maxlength="60" required value="Varnam Handlooms" aria-describedby="name-hint">
+              <p class="hint" id="name-hint">3 to 60 characters.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="description">Description</label>
+              <textarea class="textarea" id="description" name="description" maxlength="200" rows="3" aria-describedby="description-hint">A warm editorial store for handwoven sarees, stoles and home linen.</textarea>
+              <p class="hint" id="description-hint">Up to 200 characters.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="sort_order">Order in the gallery</label>
+              <input class="input num-input tc-order" id="sort_order" name="sort_order" type="number" min="0" max="999" step="1" inputmode="numeric" required value="100" aria-describedby="sort_order-hint">
+              <p class="hint" id="sort_order-hint">0 to 999. Lower numbers come first; templates with the same number sort by name.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="look-h">
+          <div class="settings__label">
+            <h2 id="look-h">Style and colours</h2>
+            <p>The style sets fonts, shapes and default colours. A custom palette replaces the colours only; owners can still pick their own accent later.</p>
+          </div>
+          <div class="settings__panel">
+            <div class="field">
+              <label class="label" for="style">Style</label>
+              <select class="select" id="style" name="style" data-style-select>
+                <option value="ecommerce-modern-store" data-canvas="#f7f9f7" data-ink="#182623" data-accent="#075b50" data-surface="#ffffff">Modern</option>
+                <option value="ecommerce-editorial-boutique" data-canvas="#faf6f1" data-ink="#302423" data-accent="#623044" data-surface="#fffdf9" selected>Editorial</option>
+                <option value="dynamic-business-professional" data-canvas="#f4f7fa" data-ink="#182b3b" data-accent="#194c71" data-surface="#ffffff">Business</option>
+                <option value="dynamic-creative-portfolio" data-canvas="#f8f5ed" data-ink="#25221f" data-accent="#493e77" data-surface="#fffdf8">Creative</option>
+              </select>
+            </div>
+            <div class="field">
+              <input type="hidden" name="custom_palette" value="0">
+              <label class="check" for="custom_palette"><input type="checkbox" id="custom_palette" name="custom_palette" value="1" data-palette-toggle aria-describedby="custom_palette-hint"><span><strong>Use a custom palette</strong></span></label>
+              <p class="hint tc-check-hint" id="custom_palette-hint">Off: the style's own colours. Each colour must keep text readable at 4.5:1 or more.</p>
+              <div class="tc-palette">
+                <div class="field"><label class="label" for="palette-canvas">Background</label><div class="tc-swatch"><input type="color" id="palette-canvas" name="palette[canvas]" value="#faf6f1" data-palette-input="canvas" disabled><output for="palette-canvas">#faf6f1</output></div></div>
+                <div class="field"><label class="label" for="palette-ink">Text</label><div class="tc-swatch"><input type="color" id="palette-ink" name="palette[ink]" value="#302423" data-palette-input="ink" disabled><output for="palette-ink">#302423</output></div></div>
+                <div class="field"><label class="label" for="palette-accent">Accent</label><div class="tc-swatch"><input type="color" id="palette-accent" name="palette[accent]" value="#623044" data-palette-input="accent" disabled><output for="palette-accent">#623044</output></div></div>
+                <div class="field"><label class="label" for="palette-surface">Cards</label><div class="tc-swatch"><input type="color" id="palette-surface" name="palette[surface]" value="#fffdf9" data-palette-input="surface" disabled><output for="palette-surface">#fffdf9</output></div></div>
+              </div>
+              <div class="tc-sample" data-palette-sample style="--s-canvas:#faf6f1;--s-ink:#302423;--s-accent:#623044;--s-surface:#fffdf9" aria-hidden="true">
+                <div class="tc-sample__card"><b>Handwoven cotton stole</b><span>₹1,450</span></div>
+                <span class="tc-sample__btn">Add to cart</span>
+              </div>
+              <div aria-live="polite" data-contrast>
+                <ul class="tc-contrast" role="list">
+                  <li class="is-pass"><span>Text on background</span><b>13.9:1</b><span class="verdict">Passes</span></li>
+                  <li class="is-pass"><span>Text on cards</span><b>14.7:1</b><span class="verdict">Passes</span></li>
+                  <li class="is-pass"><span>White text on accent</span><b>10.4:1</b><span class="verdict">Passes</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings__row" aria-labelledby="pic-h">
+          <div class="settings__label">
+            <h2 id="pic-h">Picture</h2>
+            <p>Shown on the template's card in the setup picker and the editor's template switcher.</p>
+          </div>
+          <div class="settings__panel">
+            <div class="upload tc-upload">
+              <img class="upload__thumb" src="../../public/images/templates/ecommerce-editorial-boutique.png" alt="Current picture: the Editorial style's picture" width="72" height="90">
+              <div class="upload__body">
+                <label class="label" for="thumbnail">Upload a picture</label>
+                <input type="file" id="thumbnail" name="thumbnail" accept="image/png,image/jpeg,image/webp" aria-describedby="thumbnail-hint">
+                <p class="hint" id="thumbnail-hint">PNG, JPG or WebP up to 4 MB. A 4:5 picture of the home page, 720 × 900 px or larger, works best. Until then the style's picture is shown.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="tc-savefoot">
+          <span class="state" data-save-state>No unsaved changes</span>
+          <button class="btn" type="submit">Save details</button>
+        </div>
+      </form>
+
+      <!-- State: the workspace site is still being provisioned (queued job) -->
+      <div class="state-divider" role="separator">State: right after creating, workspace still being set up</div>
+      <div class="alert alert--ok" role="status" style="margin-bottom:20px;max-width:760px"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Template created. Its workspace is being set up; open it in the editor when it is ready.</span></div>
+      <div class="tc-settings" style="max-width:760px"><div class="settings__panel tc-release">
+        <p class="tc-source"><span class="badge badge--info">Setting up</span><span>The workspace tpl-varnam-handlooms.studiosites.in is being set up. This takes about a minute; reload to check.</span></p>
+        <form action="platform-template--blocked.html" novalidate>
+          <div class="alert alert--info" id="release-busy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.5"/></svg><span>The workspace is still being set up.</span></div>
+          <fieldset disabled>
+            <div class="form-actions"><button class="btn" type="submit" disabled aria-describedby="release-busy">Release version 1</button></div>
+          </fieldset>
+        </form>
+      </div></div>
+
+      <!-- State: provisioning the workspace failed (status provisioning_failed) -->
+      <div class="state-divider" role="separator">State: workspace setup failed</div>
+      <div class="tc-settings" style="max-width:760px"><div class="settings__panel tc-release">
+        <p class="tc-source"><span class="badge badge--bad">Setup failed</span><span>The workspace tpl-varnam-handlooms.studiosites.in could not be set up.</span><a href="provisioning--failed.html">See what happened</a></p>
+        <!-- Blade: POST platform.templates.workspace (allowed again after a failed setup) -->
+        <form class="tc-cta" action="platform-template--blocked.html">
+          <p>The workspace could not be set up. Create it again. Nothing can be released until the template has a workspace; creating it again sets up a new site from the template's current version.</p>
+          <button class="btn" type="submit">Create the workspace again</button>
+        </form>
+      </div></div>
+    </main>
+  </div>
+</div>
+<script>
+/* Custom palette: the colour inputs follow the checkbox and the style, with a live contrast check. */
+(function () {
+  var form = document.querySelector('[data-palette]');
+  if (!form) return;
+  var toggle = form.querySelector('[data-palette-toggle]');
+  var style = form.querySelector('[data-style-select]');
+  var inputs = Array.prototype.slice.call(form.querySelectorAll('[data-palette-input]'));
+  var sample = form.querySelector('[data-palette-sample]');
+  var report = form.querySelector('[data-contrast]');
+  function lum(hex) {
+    var m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return null;
+    var n = parseInt(m[1], 16);
+    var c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) {
+    var x = lum(a), y = lum(b);
+    return x === null || y === null ? null : (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function value(role) {
+    var input = inputs.filter(function (i) { return i.dataset.paletteInput === role; })[0];
+    return input ? input.value : null;
+  }
+  function render() {
+    inputs.forEach(function (i) {
+      var out = form.querySelector('output[for="' + i.id + '"]');
+      if (out) out.textContent = i.value;
+      if (sample) sample.style.setProperty('--s-' + i.dataset.paletteInput, i.value);
+    });
+    if (!report) return;
+    var list = document.createElement('ul');
+    list.className = 'tc-contrast';
+    list.setAttribute('role', 'list');
+    [['Text on background', value('ink'), value('canvas')], ['Text on cards', value('ink'), value('surface')], ['White text on accent', '#ffffff', value('accent')]].forEach(function (check) {
+      var r = ratio(check[1], check[2]);
+      if (r === null) return;
+      var pass = r >= 4.5;
+      var li = document.createElement('li');
+      li.className = pass ? 'is-pass' : 'is-fail';
+      var name = document.createElement('span'); name.textContent = check[0];
+      var num = document.createElement('b'); num.textContent = (Math.floor(r * 10) / 10).toFixed(1) + ':1';
+      var verdict = document.createElement('span'); verdict.className = 'verdict'; verdict.textContent = pass ? 'Passes' : 'Below 4.5:1';
+      li.append(name, num, verdict);
+      list.append(li);
+    });
+    report.replaceChildren(list);
+  }
+  function fromStyle() {
+    if (!style || (toggle && toggle.checked)) return;
+    var option = style.options[style.selectedIndex];
+    inputs.forEach(function (i) { var v = option && option.dataset[i.dataset.paletteInput]; if (v) i.value = v; });
+  }
+  if (toggle) toggle.addEventListener('change', function () { inputs.forEach(function (i) { i.disabled = !toggle.checked; }); fromStyle(); render(); });
+  if (style) style.addEventListener('change', function () { fromStyle(); render(); });
+  inputs.forEach(function (i) { i.addEventListener('input', render); });
+  fromStyle();
+  render();
+})();
+</script>
+</body>
+</html>

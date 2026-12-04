@@ -48,7 +48,7 @@ final class FeaturedProject extends SectionType
     {
         $id = is_numeric($settings['project'] ?? null) ? (int) $settings['project'] : 0;
         if ($context->demo) {
-            $all = collect(TemplateDemo::for((string) ($context->template['key'] ?? ''))['projects']);
+            $all = collect(TemplateDemo::projects($context));
             $project = ($id > 0 ? $all->first(static fn (object $p) => (int) $p->id === $id) : null) ?? $all->first();
         } else {
             $published = SiteProject::query()->where('status', 'published');

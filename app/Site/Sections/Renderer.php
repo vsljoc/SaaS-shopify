@@ -124,6 +124,6 @@ final class Renderer
 
     private function empty(array $section, SectionType $type): string
     {
-        return '<div class="ed-section ed-section--empty" data-section-id="'.e((string) ($section['id'] ?? '')).'" data-section-type="'.e($type->key()).'" data-section-name="'.e($type->name()).'"><p>'.e($type->name()).' has nothing to show yet. Visitors will not see it.</p></div>';
+        return '<div class="ed-section ed-section--empty" data-section-id="'.e((string) ($section['id'] ?? '')).'" data-section-type="'.e($type->key()).'" data-section-name="'.e($type->name()).'"><p>'.e($type->name()).' has nothing to show yet. Visitors will not see it.'.(in_array($type->key(), ['featured-products', 'product-tabs', 'category-tiles', 'collection-row'], true) ? ' Add and publish products (and categories or collections) under Store in the site admin, and they appear here.' : '').'</p></div>';
     }
 }

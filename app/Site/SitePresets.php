@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Site;
 
+use App\Models\SiteTemplate;
 use App\Site\Sections\Field;
 use App\Site\Sections\Registry;
 use App\Site\Sections\SectionValidator;
@@ -14,9 +15,15 @@ use JsonException;
 use Throwable;
 
 /**
- * Starter content for a template: resources/templates/{template-key}.json
+ * Starter content for a template (design/notes/TEMPLATES.md §2): the template's released preset
+ * (site_templates.preset), for a built-in without a release resources/templates/{key}.json, for a
+ * new template not released yet the preset of the template it was based on.
  *
- *   {"theme": Theme without template_key, "pages": [{"title", "slug", "kind", "sections": [...]}]}
+ *   {"theme": Theme without template_key, "pages": [{"title", "slug", "kind", "sections": [...]}],
+ *    "assets": {name: {path, widths, width, height, alt, …}}, "samples": {products, projects}}
+ *
+ * Image values are "demo:<name>" (built-in sample art) or "asset:<name>" (a picture in assets,
+ * copied into the new site's media library by PresetInstaller).
  *
  * In a preset, a page link names the target page by slug: {"kind": "page", "page": "about"}
  * ("" is the home page); an integer is the 1-based position in "pages". build() validates the
@@ -69,16 +76,127 @@ final class SitePresets
     public function build(string $templateKey, string $kind, array $options = []): array
     {
         $template = $this->templates->get($templateKey, $kind) ?? throw new InvalidArgumentException('Unknown template for this kind of site.');
-        $file = self::path($template['key']);
-        if (! is_file($file)) {
-            throw new InvalidArgumentException('No preset file for '.$template['key'].'.');
-        }
-        $preset = json_decode((string) file_get_contents($file), true, 64, JSON_THROW_ON_ERROR);
-        if (! is_array($preset) || ! is_array($preset['pages'] ?? null) || $preset['pages'] === []) {
+
+        return $this->fromDocument($template['key'], $kind, $this->document($template['key']), $options);
+    }
+
+    /**
+     * Builds a preset document that is not stored yet (a release being prepared).
+     *
+     * @throws ValidationException|InvalidArgumentException
+     */
+    public function fromDocument(string $templateKey, string $kind, array $preset, array $options = []): array
+    {
+        if (! is_array($preset['pages'] ?? null) || $preset['pages'] === []) {
             throw new InvalidArgumentException('The preset has no pages.');
         }
+        $assets = self::assets($preset['assets'] ?? null);
+        $built = SectionValidator::allowingAssets(array_keys($assets), fn (): array => $this->normalise(
+            $templateKey, $kind, is_array($preset['theme'] ?? null) ? $preset['theme'] : [], $preset['pages'], $options, $assets,
+        ));
+        $built['assets'] = $assets;
+        $built['samples'] = self::samples($preset['samples'] ?? null, $assets);
 
-        return $this->normalise($template['key'], $kind, is_array($preset['theme'] ?? null) ? $preset['theme'] : [], $preset['pages'], $options);
+        return $built;
+    }
+
+    /**
+     * The stored preset document of a template: its release, else (built-ins) its JSON file, else
+     * the document of the template it was based on.
+     *
+     * @throws InvalidArgumentException|JsonException
+     */
+    public function document(string $templateKey, int $depth = 0): array
+    {
+        if ($depth > 5) {
+            throw new InvalidArgumentException('Templates are based on each other in a loop.');
+        }
+        $template = $this->templates->find($templateKey) ?? throw new InvalidArgumentException('Unknown template.');
+        $stored = $template['id'] > 0 ? SiteTemplate::query()->whereKey($template['id'])->value('preset') : null;
+        if (is_array($stored) && $stored !== []) {
+            return $stored;
+        }
+        if ($template['builtin']) {
+            $file = self::path($template['key']);
+            if (! is_file($file)) {
+                throw new InvalidArgumentException('No preset file for '.$template['key'].'.');
+            }
+            $preset = json_decode((string) file_get_contents($file), true, 64, JSON_THROW_ON_ERROR);
+
+            return is_array($preset) ? $preset : throw new InvalidArgumentException('The preset file is not an object.');
+        }
+        if (is_string($template['based_on']) && $template['based_on'] !== '' && $template['based_on'] !== $template['key']) {
+            return $this->document($template['based_on'], $depth + 1);
+        }
+
+        throw new InvalidArgumentException('The template has no preset yet.');
+    }
+
+    /**
+     * Valid template pictures: name => file data. Files must sit under templates/ on the public disk.
+     *
+     * @return array<string, array{path: string, widths: array<int, string>, width: int, height: int, alt: string, name: string, mime: string, bytes: int}>
+     */
+    public static function assets(mixed $assets): array
+    {
+        $out = [];
+        $safe = static fn (mixed $path): bool => is_string($path) && preg_match('#^templates/[a-z0-9][a-z0-9/_.-]{0,200}$#', $path) === 1 && ! str_contains($path, '..');
+        foreach (is_array($assets) ? $assets : [] as $name => $asset) {
+            if (! is_string($name) || ! preg_match('/^[a-z0-9]{1,24}$/', $name) || ! is_array($asset) || ! $safe($asset['path'] ?? null)) {
+                continue;
+            }
+            $widths = [];
+            foreach (is_array($asset['widths'] ?? null) ? $asset['widths'] : [] as $w => $path) {
+                if (is_numeric($w) && (int) $w > 0 && $safe($path)) {
+                    $widths[(int) $w] = $path;
+                }
+            }
+            $out[$name] = [
+                'path' => $asset['path'],
+                'widths' => $widths,
+                'width' => max(1, (int) ($asset['width'] ?? 1)),
+                'height' => max(1, (int) ($asset['height'] ?? 1)),
+                'alt' => mb_substr(is_string($asset['alt'] ?? null) ? $asset['alt'] : '', 0, 200),
+                'name' => mb_substr(is_string($asset['name'] ?? null) ? $asset['name'] : $name, 0, 255),
+                'mime' => is_string($asset['mime'] ?? null) && preg_match('#^image/[a-z0-9.+-]{1,30}$#', $asset['mime']) ? $asset['mime'] : 'image/webp',
+                'bytes' => max(0, (int) ($asset['bytes'] ?? 0)),
+            ];
+            if (count($out) >= 200) {
+                break;
+            }
+        }
+
+        return $out;
+    }
+
+    /** Preview samples: up to 8 products and 6 projects, pictures only from the template's assets. */
+    private static function samples(mixed $samples, array $assets): ?array
+    {
+        if (! is_array($samples)) {
+            return null;
+        }
+        $image = static fn (mixed $value): ?string => is_string($value) && ((str_starts_with($value, 'asset:') && isset($assets[substr($value, 6)])) || preg_match('/^demo:[a-z0-9-]{1,60}$/', $value)) ? $value : null;
+        $text = static fn (mixed $value, int $max): string => mb_substr(is_string($value) ? trim($value) : '', 0, $max);
+        $products = [];
+        foreach (array_slice(is_array($samples['products'] ?? null) ? array_values($samples['products']) : [], 0, 8) as $p) {
+            if (is_array($p) && $text($p['name'] ?? '', 120) !== '') {
+                $price = max(0, (int) ($p['price_minor'] ?? 0));
+                $compare = isset($p['compare_at_minor']) ? (int) $p['compare_at_minor'] : null;
+                $products[] = [
+                    'name' => $text($p['name'], 120), 'description' => $text($p['description'] ?? '', 300),
+                    'price_minor' => $price, 'compare_at_minor' => $compare !== null && $compare > $price ? $compare : null,
+                    'stock_quantity' => max(0, (int) ($p['stock_quantity'] ?? 0)), 'image' => $image($p['image'] ?? null),
+                ];
+            }
+        }
+        $projects = [];
+        foreach (array_slice(is_array($samples['projects'] ?? null) ? array_values($samples['projects']) : [], 0, 6) as $p) {
+            if (is_array($p) && $text($p['title'] ?? '', 120) !== '') {
+                $projects[] = ['title' => $text($p['title'], 120), 'summary' => $text($p['summary'] ?? '', 300), 'image' => $image($p['image'] ?? null)];
+            }
+        }
+
+        return ['products' => $products, 'projects' => $projects];
     }
 
     /** A home page with a hero and a text section, and a plain header and footer. */
@@ -107,7 +225,7 @@ final class SitePresets
         return $this->normalise($template['key'], $kind, $theme, $pages, $options);
     }
 
-    private function normalise(string $templateKey, string $kind, array $theme, array $pages, array $options): array
+    private function normalise(string $templateKey, string $kind, array $theme, array $pages, array $options, array $assets = []): array
     {
         $brand = trim((string) ($options['brand'] ?? ''));
         $email = is_string($options['email'] ?? null) ? trim($options['email']) : '';
@@ -175,12 +293,17 @@ final class SitePresets
 
             return $id === null ? ['kind' => 'none', 'page' => null, 'url' => null] : ['kind' => 'page', 'page' => $id, 'url' => null];
         };
-        $prepare = fn (array $sections): array => $this->walker->mapValues($sections, static function (Field $field, mixed $value) use ($resolve): mixed {
+        $prepare = fn (array $sections): array => $this->walker->mapValues($sections, static function (Field $field, mixed $value) use ($resolve, $assets): mixed {
             if ($field->type === 'link') {
                 return $resolve($value);
             }
 
-            // Presets carry sample art ("demo:name") only; a media id would point at another site's picture.
+            // Presets carry sample art ("demo:name") and their own pictures ("asset:name") only; a
+            // media id would point at another site's picture.
+            if (is_string($value) && str_starts_with($value, 'asset:')) {
+                return isset($assets[substr($value, 6)]) ? $value : null;
+            }
+
             return is_string($value) && str_starts_with($value, 'demo:') ? $value : null;
         });
 

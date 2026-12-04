@@ -21,6 +21,7 @@ final class RenderContext
      * @param array<int, string> $pageSlugs  page id => slug ('' is the home page)
      * @param array<int, array{url: string, srcset: string, alt: string, width: ?int, height: ?int}> $media  media id => resolved image
      * @param StoreCatalogue|null $catalogue  the store's public catalogue, loaded lazily inside the tenant
+     * @param array<string, array{url: string, srcset: string, alt: string, width: ?int, height: ?int}> $assets  template pictures ("asset:<name>" values) in template demos
      */
     public function __construct(
         public readonly Tenant $site,
@@ -34,6 +35,7 @@ final class RenderContext
         public readonly array $query = [],
         private readonly string $baseUrl = '',
         private readonly ?StoreCatalogue $catalogue = null,
+        private readonly array $assets = [],
     ) {}
 
     /** The store's catalogue, or null (websites, template demos). */
@@ -61,9 +63,12 @@ final class RenderContext
         return $clone;
     }
 
-    /** Resolved image for an image field value (media id or "demo:name"), or null. */
+    /** Resolved image for an image field value (media id, "demo:name" or a template's "asset:name"), or null. */
     public function image(mixed $value): ?array
     {
+        if (is_string($value) && str_starts_with($value, 'asset:')) {
+            return $this->assets[substr($value, 6)] ?? null;
+        }
         if (is_string($value) && preg_match('/^demo:([a-z0-9-]{1,60})$/', $value, $m)) {
             $url = global_asset('images/demo/'.$m[1].'.svg');
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\WorkspaceInvitationController;
 use App\Http\Controllers\BillingPlanController;
+use App\Http\Controllers\PlatformTemplateController;
 use App\Http\Controllers\PlatformWebhookController;
 use App\Http\Controllers\SiteEditorController;
 use App\Http\Controllers\SiteMediaController;
@@ -57,6 +58,22 @@ Route::middleware('central')->group(function () {
             Route::get('/', [BillingPlanController::class, 'index'])->name('index');
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
+        });
+    // Site templates: authored in a workspace with the editor, released to the gallery.
+    Route::middleware(['auth', 'verified', 'can:manage-templates'])
+        ->prefix('platform/templates')->name('platform.templates.')->group(function () {
+            Route::get('/', [PlatformTemplateController::class, 'index'])->name('index');
+            Route::get('/create', [PlatformTemplateController::class, 'create'])->name('create');
+            Route::post('/', [PlatformTemplateController::class, 'store'])->middleware('throttle:20,1')->name('store');
+            Route::prefix('/{template}')->where(['template' => '[a-z][a-z0-9-]{2,39}'])->group(function () {
+                Route::get('/', [PlatformTemplateController::class, 'show'])->name('show');
+                Route::put('/', [PlatformTemplateController::class, 'update'])->name('update');
+                Route::post('/workspace', [PlatformTemplateController::class, 'workspace'])->middleware('throttle:10,1')->name('workspace');
+                Route::post('/release', [PlatformTemplateController::class, 'release'])->middleware('throttle:20,1')->name('release');
+                Route::post('/visibility', [PlatformTemplateController::class, 'visibility'])->name('visibility');
+                Route::post('/versions/{version}/restore', [PlatformTemplateController::class, 'restore'])
+                    ->whereNumber('version')->name('versions.restore');
+            });
         });
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/sites/{tenantId}/projects', [SiteProjectController::class, 'index'])

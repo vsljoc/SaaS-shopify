@@ -88,7 +88,8 @@ class SiteEditorService
             'templates' => array_values(array_map(static fn (array $t): array => [
                 'key' => $t['key'], 'name' => $t['name'], 'description' => $t['description'],
                 'thumbnail' => global_asset($t['thumbnail']), 'accent' => $t['theme']['accent'],
-            ], array_map(fn (string $key): array => $this->templates->get($key, $kind), array_keys($this->templates->allFor($kind))))),
+            ], ($workspace = $this->workspaceTemplate($site)) !== null ? [$workspace] : array_values($this->templates->allFor($kind)))),
+            'workspace' => $workspace !== null ? self::workspaceSummary($workspace) : null,
             'urls' => $this->urls($site),
         ];
     }
@@ -120,6 +121,30 @@ class SiteEditorService
                 'status' => (string) $p->status,
             ])->values()->all();
         });
+    }
+
+    /** The template this site is the workspace of (Platform console → Templates), or null. */
+    public function workspaceTemplate(Tenant $site): ?array
+    {
+        foreach ($this->templates->everyFor((string) $site->site_type) as $template) {
+            if ($template['workspace_tenant_id'] === (string) $site->getKey()) {
+                return $template;
+            }
+        }
+
+        return null;
+    }
+
+    /** @return array{name: string, url: string, version_label: string} */
+    public static function workspaceSummary(array $template): array
+    {
+        $version = (int) $template['version'];
+
+        return [
+            'name' => $template['name'],
+            'url' => route('platform.templates.show', ['template' => $template['key']]),
+            'version_label' => $template['builtin'] && $version <= 1 ? 'Built in' : ($version >= 1 ? 'Version '.$version.' released' : 'Not released yet'),
+        ];
     }
 
     /** @return list<array{key: string, name: string, color: string}> */

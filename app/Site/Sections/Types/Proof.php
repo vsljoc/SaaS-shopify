@@ -53,7 +53,7 @@ final class Proof extends SectionType
     public function data(array $settings, array $blocks, RenderContext $context): ?array
     {
         if ($context->demo) {
-            $all = collect(TemplateDemo::for((string) ($context->template['key'] ?? ''))['projects']);
+            $all = collect(TemplateDemo::projects($context));
             $total = $all->count();
             $latest = $all->first();
         } else {

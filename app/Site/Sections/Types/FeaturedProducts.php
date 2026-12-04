@@ -78,7 +78,7 @@ final class FeaturedProducts extends SectionType
 
         if ($context->demo) {
             /** @var Collection $all */
-            $all = collect(TemplateDemo::for((string) ($context->template['key'] ?? ''))['products']);
+            $all = collect(TemplateDemo::products($context));
             if ($ids !== []) {
                 $all = $all->filter(static fn (object $p) => in_array((int) $p->id, $ids, true));
             }

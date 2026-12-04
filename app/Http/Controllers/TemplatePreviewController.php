@@ -8,18 +8,22 @@ use App\Models\Tenant;
 use App\Site\Sections\Renderer;
 use App\Site\SitePresets;
 use App\Site\SiteRenderContextFactory;
+use App\Site\TemplateAssets;
 use App\Site\TemplateRegistry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
- * Shows a template's starter site (resources/templates/{key}.json) with its sample pictures, in
- * memory: no site, no database. ?page=<slug> shows another page of the preset; menus and buttons
- * link between the preset's pages. Product and project sections show TemplateDemo's samples
- * (RenderContext::demo). The ribbon's two actions depend on where the owner came from:
+ * Shows a template's starter site (its released preset, SitePresets) with its pictures, in
+ * memory: no site is created. ?page=<slug> shows another page of the preset; menus and buttons
+ * link between the preset's pages. Product and project sections show the template's samples
+ * (snapshotted from its workspace) or TemplateDemo's (RenderContext::demo). Templates that are
+ * not in the gallery can be previewed by the platform owner only.
+ * The ribbon's two actions depend on where the owner came from:
  *   ?from=onboarding (default)           Back to templates / Use this template (new site form)
  *   ?from=editor&site={uuid they manage} Back to the editor / Switch to this template
+ *   ?from=console (platform owner)       Back to the template / Open in editor (its workspace)
  * Any other value, or a site the user cannot manage, falls back to the onboarding actions.
  */
 class TemplatePreviewController extends Controller
@@ -31,10 +35,11 @@ class TemplatePreviewController extends Controller
         SitePresets $presets,
         SiteRenderContextFactory $contexts,
         Renderer $renderer,
+        TemplateAssets $assets,
     ): View {
-        $category = str_starts_with($key, 'ecommerce-') ? 'ecommerce' : 'dynamic_website';
-        $template = $templates->get($key, $category);
-        abort_unless($template, 404);
+        $template = $templates->find($key);
+        abort_unless($template && ($template['status'] === 'published' || $request->user()?->can('manage-templates')), 404);
+        $category = $template['category'];
 
         $preset = $presets->buildOrFallback($key, $category);
         $slug = $request->query('page');
@@ -62,14 +67,14 @@ class TemplatePreviewController extends Controller
         $site->platform_host = $request->getHost();
         $site->store_name = (string) ($theme['sections']['header']['settings']['brand'] ?? $template['name']);
 
-        $ctx = $contexts->forDemo($site, $theme, $slugs);
+        $ctx = $contexts->forDemo($site, $theme, $slugs, [], $assets->resolve($preset['assets'] ?? []), $preset['samples'] ?? null);
 
         return view('sites.page', [
             'ctx' => $ctx,
             'html' => $renderer->render($page['sections'], $ctx),
             'page' => $page,
             'currentUrl' => '/'.$path($slug),
-            'ribbon' => $this->ribbon($request, $key, $category),
+            'ribbon' => $this->ribbon($request, $key, $category, $template),
         ]);
     }
 
@@ -80,6 +85,10 @@ class TemplatePreviewController extends Controller
         $site = $this->managedSite($request, $category);
         if ($site) {
             return ['from' => 'editor', 'site' => $site->id];
+        }
+
+        if ($request->query('from') === 'console' && $request->user()?->can('manage-templates')) {
+            return ['from' => 'console'];
         }
 
         return $request->query('from') === 'onboarding' ? ['from' => 'onboarding'] : [];
@@ -98,8 +107,18 @@ class TemplatePreviewController extends Controller
     }
 
     /** @return array{back: string, backLabel: string, use: string, useLabel: string} */
-    private function ribbon(Request $request, string $key, string $category): array
+    private function ribbon(Request $request, string $key, string $category, array $template): array
     {
+        if ($request->query('from') === 'console' && $request->user()?->can('manage-templates')) {
+            $back = route('platform.templates.show', ['template' => $key]);
+            $workspace = is_string($template['workspace_tenant_id'] ?? null) ? $template['workspace_tenant_id'] : null;
+
+            return [
+                'back' => $back, 'backLabel' => 'Back to the template',
+                'use' => $workspace ? route('sites.editor', ['tenantId' => $workspace]) : $back,
+                'useLabel' => $workspace ? 'Open in editor' : 'Template settings',
+            ];
+        }
         $site = $this->managedSite($request, $category);
         if ($site) {
             return [

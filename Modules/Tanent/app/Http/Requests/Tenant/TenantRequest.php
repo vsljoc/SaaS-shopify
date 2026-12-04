@@ -20,7 +20,7 @@ class TenantRequest extends FormRequest
             }],
             'template_key' => ['sometimes', 'string', function ($attribute, $value, $fail) {
                 $category = $this->routeIs('buildecommerce') ? 'ecommerce' : 'dynamic_website';
-                if (! app(TemplateRegistry::class)->get($value, $category)) $fail('Choose a template for this site category.');
+                if (! app(TemplateRegistry::class)->selectable($value, $category)) $fail('Choose a template for this site category.');
             }],
         ];
     }

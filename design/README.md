@@ -34,7 +34,7 @@ cannot drift apart: change a token once and both move.
 | Public site and sign-in | home, login (+ error, throttled), register (+ errors), verify-email (+ sent), accept-invitation (+ unavailable), error-403/404/419 |
 | Onboarding | create-site (+ website, errors), provisioning (+ ready, failed) |
 | Site admin | dashboard, site-design (+ error, first, website), products (+ empty), product-form (+ edit, error), projects, project-form, team (+ not owner), account-settings, orders (+ empty), order-detail (+ updated), payment-settings |
-| Platform console | plans (+ empty), plan-create (+ errors) |
+| Platform console | plans (+ empty), plan-create (+ errors), platform-templates, platform-template-new (+ errors), platform-template (+ blocked, built-in) |
 | Online store templates | store-modern-home, store-product (+ sold out), store-cart (+ empty), store-checkout (+ errors), store-confirmation, store-login, store-register, store-account, store-orders, store-order-detail (+ shipped), store-404 (+ unavailable), store-editorial-home (+ new, search), store-editorial-product (+ sold out, states), template-preview |
 | Website templates | site-business-home (+ new), site-business-project, site-creative-home (+ new), site-project-detail (+ no image) |
 

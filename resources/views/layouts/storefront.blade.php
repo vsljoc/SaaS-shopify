@@ -68,7 +68,7 @@
 @vite('resources/js/editor-frame.js')
 @endif
 </head>
-<body data-template="{{ $manifest['key'] }}"@if ($ctx->editing) class="is-editing"@endif style="--accent:{{ $accent }}">
+<body data-template="{{ $manifest['style'] ?? $manifest['key'] }}"@if ($ctx->editing) class="is-editing"@endif style="--accent:{{ $accent }}@if ($manifest['palette_custom'] ?? false);--canvas:{{ $manifest['theme']['canvas'] }};--ink:{{ $manifest['theme']['ink'] }};--surface:{{ $manifest['theme']['surface'] }}@endif">
 <a class="skip-link" href="#main">Skip to content</a>
 
 @if ($ctx->demo)

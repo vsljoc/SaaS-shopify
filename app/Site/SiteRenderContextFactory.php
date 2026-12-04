@@ -62,11 +62,14 @@ final class SiteRenderContextFactory
      * A template demo. $pageSlugs maps the preset's page ids to the paths their links should open
      * (e.g. "templates/{key}/preview?page=about"); the base URL is ''.
      *
+     * $assets are the template's pictures (TemplateAssets::resolve) and $samples its preview
+     * products and projects (null: the built-in samples of its style, TemplateDemo).
+     *
      * @param  array<int, string>  $pageSlugs
      */
-    public function forDemo(Tenant $site, array $theme, array $pageSlugs = [], array $query = []): RenderContext
+    public function forDemo(Tenant $site, array $theme, array $pageSlugs = [], array $query = [], array $assets = [], ?array $samples = null): RenderContext
     {
-        return $this->make($site, $theme, $pageSlugs, demo: true, query: $query);
+        return $this->make($site, $theme, $pageSlugs, demo: true, query: $query, assets: $assets, samples: $samples);
     }
 
     /** @param array<int, string> $pageSlugs */
@@ -79,11 +82,16 @@ final class SiteRenderContextFactory
         bool $demo = false,
         array $query = [],
         string $baseUrl = '',
+        array $assets = [],
+        ?array $samples = null,
     ): RenderContext {
         $kind = (string) $site->site_type;
         $template = $this->templates->forContent($theme, $kind)
             ?? $this->templates->get((string) array_key_first($this->templates->allFor($kind)), $kind)
             ?? throw new \InvalidArgumentException('No template for this kind of site.');
+        if ($samples !== null) {
+            $template['samples'] = $samples;
+        }
         // A store rendered inside its own tenant resolves category, collection and product links
         // from its catalogue (loaded on first use, once per render context).
         $catalogue = ! $demo && $kind === 'ecommerce' && tenancy()->initialized
@@ -102,6 +110,7 @@ final class SiteRenderContextFactory
             query: $query,
             baseUrl: $baseUrl,
             catalogue: $catalogue,
+            assets: $assets,
         );
     }
 

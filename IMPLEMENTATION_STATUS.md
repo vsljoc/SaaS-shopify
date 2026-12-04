@@ -336,3 +336,36 @@ same CSS, so they cannot drift.
 Still open: display time zone (times show in UTC), password reset, staff role permissions,
 real payment gateways in checkout, shipping and tax, product/project delete, unpublish, custom
 domains, and the rest of the roadmap phases.
+
+## Templates as data, authored in the editor (2026-12-06)
+
+Contract: `design/notes/TEMPLATES.md`.
+
+- **Central tables** `site_templates` (key, kind, name, description, style, palette overrides,
+  status draft/published/hidden, current version and preset, thumbnail, workspace site, based_on,
+  gallery order, builtin) and `site_template_versions` (every release kept). The four templates
+  that lived in code are built-in rows; their preset stays in `resources/templates/<key>.json`
+  until the first release from the editor.
+- **Styles** (`TemplateRegistry::STYLES`): the four design families the storefront CSS knows.
+  A template picks one and may override its colours (contrast-checked: white text on the accent,
+  text on background and cards); the storefront sets `data-template` from the style and the
+  colours inline. `TemplateRegistry` reads the rows once per request or job (scoped binding):
+  `get()` any template (sites keep working when theirs is hidden), `selectable()` and `allFor()`
+  gallery templates only (new sites, template switch, picker).
+- **Workspace**: each template is edited in a normal site (`tpl-<key>`) owned by the platform
+  owner, with the normal editor. The editor shows a workspace bar and offers no other template;
+  workspaces are left out of "My sites".
+- **Release** (`TemplateReleaseService`): the workspace's published pages and theme become a
+  portable preset: page links by slug, pictures copied to `templates/<key>/v<n>/` and referenced
+  as `asset:m<id>`, catalogue links to `/shop`, catalogue pickers emptied, up to 8 products or
+  6 projects kept as preview samples. Validated by building it before it is stored; files removed
+  on failure. Restore releases an old version again as a new one.
+- **New sites** (`ProvisionTenant`): the preset is built before the search path moves to the
+  tenant schema; `TemplateAssets::copyToSite` copies its pictures into the site's media folder and
+  `PresetInstaller` inserts them as media rows, so owners can replace them like any upload.
+- **Preview** `/templates/{key}/preview` renders the stored preset with its pictures and samples;
+  drafts only for the platform owner (`?from=console` ribbon: back to the template, open in editor).
+- **Console** (`/platform/templates`, `can:manage-templates`): list, new template (name, key,
+  kind, style, start from, description), template page (release with note, gallery visibility,
+  workspace, details, colours, thumbnail, versions with restore). Designs in
+  `design/pages/platform-template*.html`.
