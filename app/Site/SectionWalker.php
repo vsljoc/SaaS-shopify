@@ -95,6 +95,19 @@ final class SectionWalker
         if (is_array($section['settings'] ?? null)) {
             $section['settings'] = $this->fields($type->fields(), $section['settings'], "$path.settings", $callback, $types);
         }
+        // The style's background picture (design/notes/STYLE.md §1) counts as an image field; when
+        // the callback drops it, the background goes too.
+        if (in_array('image', $types, true) && array_key_exists('image', $section['style']['background'] ?? [])) {
+            $value = $callback(Field::image('style_background', 'Background picture'), $section['style']['background']['image'], "$path.style.background.image");
+            if ($value === null) {
+                unset($section['style']['background']);
+                if ($section['style'] === []) {
+                    unset($section['style']);
+                }
+            } else {
+                $section['style']['background']['image'] = $value;
+            }
+        }
         $definitions = $type->blocks();
         if ($definitions !== [] && is_array($section['blocks'] ?? null)) {
             foreach ($section['blocks'] as $j => $block) {

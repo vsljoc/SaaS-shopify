@@ -1,0 +1,74 @@
+/* sf-style: owner design controls (design/notes/STYLE.md).
+ *
+ * The renderer wraps a styled section in <div class="sf-sx ..." style="--vars">; the editor wraps
+ * every section so its frame can restyle them live. Classes and variables are produced by
+ * App\Site\Sections\SectionStyle::attributes() and its port resources/js/section-style.js.
+ * Owner choices win over template rules, hence the !important on the few properties a template
+ * also sets on the section root (background, padding, heading sizes).
+ */
+
+/* ---------- The box: re-derive the mixed tokens from the (possibly overridden) colours ---------- */
+.sf-sx {
+  --muted: color-mix(in srgb, var(--ink) 68%, var(--canvas));
+  --line: color-mix(in srgb, var(--ink) 14%, var(--canvas));
+  --tint: color-mix(in srgb, var(--ink) 5%, var(--canvas));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  position: relative;
+  font-family: var(--font-text);
+}
+.sf-sx--contents { display: contents; }
+.sf-sx--ink { color: var(--ink); }
+.sf-sx--ink :is(.muted, .sf-head__text) { color: var(--muted); }
+
+/* Background: colour, gradient or picture (with an overlay laid over it). */
+.sf-sx--bg { background: var(--sx-bg); }
+.sf-sx--img {
+  background-image: linear-gradient(var(--sx-overlay), var(--sx-overlay)), var(--sx-bg);
+  background-size: auto, var(--sx-bg-size, cover);
+  background-position: center, var(--sx-bg-pos, center);
+  background-repeat: no-repeat;
+}
+@media (min-width: 990px) and (hover: hover) { .sf-sx--fixed { background-attachment: scroll, fixed; } }
+.sf-sx--bg > * { background: transparent !important; }
+.sf-sx--contents.sf-sx--bg :is(.sf-header, .sf-header__bar) { background: var(--canvas) !important; }
+
+/* Colours */
+.sf-sx--hc :is(h1, h2, h3, .display) { color: var(--sx-heading); }
+
+/* Alignment */
+.sf-sx--align-left :is(.sf-section, .sf-head, .sf-rt, .sf-hero__text) { text-align: left; }
+.sf-sx--align-center :is(.sf-section, .sf-head, .sf-rt, .sf-hero__text) { text-align: center; }
+.sf-sx--align-center :is(.sf-head, .sf-head__text, .sf-rt) { margin-inline: auto; }
+.sf-sx--align-center :is(.sf-hero__actions, .sf-actions) { justify-content: center; }
+.sf-sx--align-right :is(.sf-section, .sf-head, .sf-rt, .sf-hero__text) { text-align: right; }
+.sf-sx--align-right :is(.sf-hero__actions, .sf-actions) { justify-content: flex-end; }
+
+/* Type: heading size scales down on small screens; body size and line height. */
+.sf-sx--hs :is(h1, h2, .display) { font-size: clamp(calc(var(--sx-h) * .62), calc(var(--sx-h) * .2 + 4.6vw), var(--sx-h)) !important; }
+.sf-sx--bs :is(p, li, blockquote, dd, .sf-rt) { font-size: var(--sx-b); }
+.sf-sx--lh :is(p, li, blockquote, dd) { line-height: var(--sx-lh); }
+
+/* Spacing and width */
+.sf-sx--pt > * { padding-top: clamp(calc(var(--sx-pt) * .55), 7vw, var(--sx-pt)) !important; }
+.sf-sx--pb > * { padding-bottom: clamp(calc(var(--sx-pb) * .55), 7vw, var(--sx-pb)) !important; }
+.sf-sx--w-narrow { --container: 760px; }
+.sf-sx--w-wide { --container: 1520px; }
+.sf-sx--w-full { --container: 100%; }
+
+/* Devices: hidden on the live site; dimmed in the editor so the owner can still select them. */
+@media (max-width: 749px) { body:not(.is-editing) .sf-sx--hide-phone { display: none; } }
+@media (min-width: 750px) and (max-width: 989px) { body:not(.is-editing) .sf-sx--hide-tablet { display: none; } }
+@media (min-width: 990px) { body:not(.is-editing) .sf-sx--hide-desktop { display: none; } }
+@media (max-width: 749px) { .is-editing .sf-sx--hide-phone { opacity: .45; } }
+@media (min-width: 750px) and (max-width: 989px) { .is-editing .sf-sx--hide-tablet { opacity: .45; } }
+@media (min-width: 990px) { .is-editing .sf-sx--hide-desktop { opacity: .45; } }
+
+/* ---------- Site style on <body> (STYLE.md §4) ---------- */
+body.sf-base-size { font-size: var(--sx-base); }
+body.sf-btn-pill .sf-btn { border-radius: 999px; }
+body.sf-btn-square .sf-btn { border-radius: 0; }
+
+/* ---------- Rich text formatting (STYLE.md §5) ---------- */
+.sf-rt h4 { margin: 1.2em 0 .4em; font: 600 1.05em/1.3 var(--font-text); }
+.sf-rt blockquote { margin: 1.2em 0; padding-left: 1em; border-left: 3px solid var(--line); font-style: italic; }
+.sf-rt span[style*="background-color"] { padding: 0 .15em; border-radius: 2px; }

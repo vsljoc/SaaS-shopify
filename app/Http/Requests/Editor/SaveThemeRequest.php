@@ -14,6 +14,7 @@ class SaveThemeRequest extends EditorRequest
             'sections' => ['sometimes', 'array'],
             'menus' => ['sometimes', 'array'],
             'seo' => ['sometimes', 'array'],
+            'style' => ['sometimes', 'nullable', 'array'],
         ];
     }
 
@@ -25,6 +26,7 @@ class SaveThemeRequest extends EditorRequest
             'sections.array' => 'The header, footer and announcement are not in the expected shape.',
             'menus.array' => 'The menus are not in the expected shape.',
             'seo.array' => 'The search settings are not in the expected shape.',
+            'style.array' => 'The site style is not in the expected shape.',
         ];
     }
 }

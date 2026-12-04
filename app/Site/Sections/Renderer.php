@@ -72,11 +72,42 @@ final class Renderer
             return $context->editing ? $this->missing($section) : '';
         }
 
+        $html = $this->styled($section, $type, $html, $context);
         if (! $context->editing) {
             return $html;
         }
 
         return '<div class="ed-section'.(($section['hidden'] ?? false) ? ' is-hidden' : '').'" data-section-id="'.e((string) ($section['id'] ?? '')).'" data-section-type="'.e($type->key()).'" data-section-name="'.e($type->name()).'">'.$html.'</div>';
+    }
+
+    /**
+     * Wraps the section in its style box (design/notes/STYLE.md §2). Unstyled sections are wrapped
+     * only in the editor, so the frame can restyle them live. Fonts used are remembered for the
+     * page's font link (usedFonts()).
+     */
+    private function styled(array $section, SectionType $type, string $html, RenderContext $context): string
+    {
+        $style = is_array($section['style'] ?? null) ? $section['style'] : [];
+        if ($style === [] && ! $context->editing) {
+            return $html;
+        }
+        $attributes = SectionStyle::attributes($style, $context->image(...));
+        foreach ($attributes['fonts'] as $font) {
+            self::$fonts[$font] = true;
+        }
+        $classes = ['sf-sx', ...($type->key() === 'header' ? ['sf-sx--contents'] : []), ...$attributes['classes']];
+        $inline = SectionStyle::inline($attributes['vars']);
+
+        return '<div class="'.e(implode(' ', $classes)).'"'.($inline !== '' ? ' style="'.e($inline).'"' : '').'>'.$html.'</div>';
+    }
+
+    /** @var array<string, true> fonts used by the sections rendered in this request */
+    private static array $fonts = [];
+
+    /** Font keys the sections rendered so far use (for the page's Google Fonts link). @return list<string> */
+    public static function usedFonts(): array
+    {
+        return array_keys(self::$fonts);
     }
 
     private function withMedia(array $sections, RenderContext $context): RenderContext
@@ -91,6 +122,10 @@ final class Renderer
                 continue;
             }
             $this->collectImages($type->fields(), $section['settings'] ?? [], $ids);
+            $styleImage = $section['style']['background']['image'] ?? null;
+            if (is_int($styleImage) && $styleImage > 0) {
+                $ids[$styleImage] = true;
+            }
             $definitions = $type->blocks();
             foreach (is_array($section['blocks'] ?? null) ? $section['blocks'] : [] as $block) {
                 $definition = $definitions[$block['type'] ?? ''] ?? null;

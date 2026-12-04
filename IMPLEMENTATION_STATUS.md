@@ -369,3 +369,29 @@ Contract: `design/notes/TEMPLATES.md`.
   kind, style, start from, description), template page (release with note, gallery visibility,
   workspace, details, colours, thumbnail, versions with restore). Designs in
   `design/pages/platform-template*.html`.
+
+## Design controls, Elementor-style (2026-12-06)
+
+Contract: `design/notes/STYLE.md`.
+
+- **Section style** (`section.style`, validated by `App\Site\Sections\SectionStyle`): background
+  colour, gradient (linear/radial, angle) or picture (fit, position, fixed on desktop, overlay
+  colour and strength); text, heading and button colours (auto light text on dark grounds,
+  readable button text picked by contrast); alignment; heading font, size (scales down on phones),
+  weight, capitals, letter spacing; body font, size, line height; space above/below, content
+  width, corner radius; hide on phone/tablet/desktop. The header takes colours, fonts and a
+  background colour only (it is sticky). Defaults are dropped, so unstyled sections store nothing.
+- **Rendering:** the renderer wraps styled sections in `.sf-sx` with classes and CSS variables
+  (`resources/css/parts/sf-style.css`); in the editor every section is wrapped so the frame
+  restyles it live through `resources/js/section-style.js`, the editor's port of
+  `SectionStyle::attributes()`. Pages load one Google Fonts link for the fonts they use
+  (`App\Site\Fonts`: 29 families, Hindi ones included).
+- **Site style** (Theme → Site style, `theme.style`): own colours (contrast warnings), heading and
+  body fonts, text size, corner radius, button shape (pill/square).
+- **Pictures:** a background picture counts as an image field everywhere (media in use, template
+  releases, new sites from templates, previews).
+- **Rich text:** underline, strike, H2–H4, quote, alignment, text colour, highlight, four sizes and
+  clear formatting; the sanitiser keeps only colour, highlight, size (10–96px / 0.5–4em),
+  alignment and underline/strike styles.
+- **Editor:** Content / Style tabs on every section, Site style panel, full rich-text toolbar;
+  designs `design/pages/editor--style*.html`, `editor--site-style.html`, `editor--text-toolbar.html`.

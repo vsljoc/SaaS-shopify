@@ -20,6 +20,9 @@
  *                    {type:'hidden', sectionId, hidden}
  *                    {type:'order', ids:[…]}                    page sections in their new order
  *                    {type:'remove', sectionId}
+ *                    {type:'style', id, className, style, fontUrls}   restyle a section's wrapper
+ *                         (<div data-section-id> > <div class="sf-sx …">, design/notes/STYLE.md §2)
+ *                    {type:'site-style', className, style, fontUrls}  site style on <body> (STYLE.md §4)
  */
 (function () {
   'use strict';
@@ -254,6 +257,42 @@
     redraw();
   }
 
+  /* ---------- Styles: section wrappers and the body (classes and CSS variables from the editor) ---------- */
+  const SITE_VARS = ['--canvas', '--ink', '--accent', '--surface', '--accent-ink', '--font-display', '--font-text', '--sx-base', '--radius'];
+  const SITE_CLASSES = ['sf-btn-pill', 'sf-btn-square', 'sf-base-size'];
+  function addFonts(urls) {
+    (Array.isArray(urls) ? urls : []).forEach((url) => {
+      if (typeof url !== 'string' || url.indexOf('https://fonts.googleapis.com/') !== 0) return;
+      if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some((l) => l.getAttribute('href') === url)) return;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = url;
+      document.head.appendChild(link);
+    });
+  }
+  function restyle(id, className, styleText) {
+    const host = sectionEl(id);
+    const box = host ? host.querySelector(':scope > .sf-sx') : null;
+    if (!box) return;
+    // Keep "sf-sx" first and the header's "sf-sx--contents"; take only style classes from the message.
+    const wanted = String(className || '').split(' ').filter((c) => /^sf-sx--[a-z0-9-]+$/.test(c));
+    if (box.classList.contains('sf-sx--contents') && !wanted.includes('sf-sx--contents')) wanted.unshift('sf-sx--contents');
+    box.className = ['sf-sx'].concat(wanted.filter((c, i) => wanted.indexOf(c) === i)).join(' ');
+    if (styleText) box.setAttribute('style', String(styleText)); else box.removeAttribute('style');
+  }
+  function siteStyle(className, styleText) {
+    const body = document.body;
+    SITE_CLASSES.forEach((c) => body.classList.remove(c));
+    String(className || '').split(' ').filter((c) => SITE_CLASSES.includes(c)).forEach((c) => body.classList.add(c));
+    SITE_VARS.forEach((v) => body.style.removeProperty(v));
+    String(styleText || '').split(';').forEach((part) => {
+      const at = part.indexOf(':');
+      if (at < 1) return;
+      const name = part.slice(0, at).trim();
+      if (SITE_VARS.includes(name)) body.style.setProperty(name, part.slice(at + 1).trim());
+    });
+  }
+
   /* ---------- Messages from the editor ---------- */
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || e.source !== parentWin) return;
@@ -302,6 +341,16 @@
         redraw();
         break;
       }
+      case 'style':
+        restyle(m.id, m.className, m.style);
+        addFonts(m.fontUrls);
+        redraw();
+        break;
+      case 'site-style':
+        siteStyle(m.className, m.style);
+        addFonts(m.fontUrls);
+        redraw();
+        break;
       case 'scroll':
         window.scrollTo(0, Number(m.y) || 0);
         break;

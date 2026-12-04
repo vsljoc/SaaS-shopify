@@ -36,4 +36,15 @@
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-underline" viewBox="0 0 24 24"><path d="M7 4.5V11a5 5 0 0 0 10 0V4.5M5.5 20h13"/></symbol>
+  <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16.5 7.5c-.5-1.8-2.2-3-4.5-3-2.7 0-4.5 1.5-4.5 3.4 0 1.3.7 2.3 2.3 3M4.5 12h15M8 16.3c.5 1.9 2.2 3.2 4.3 3.2 2.8 0 4.7-1.5 4.7-3.6 0-.8-.2-1.4-.7-2"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5zM10 12c0 3-1.5 5-4 6M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5zM19 12c0 3-1.5 5-4 6"/></symbol>
+  <symbol id="i-align-left" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-align-center" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-align-right" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-letter" viewBox="0 0 24 24"><path d="M6.5 17L12 4l5.5 13M8.6 12.5h6.8"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M15 4l5 5-8.5 8.5H6.5v-5z"/><path d="M12.5 6.5l5 5"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><path d="M3.5 7V5.5h10V7M8.5 5.5v13M13.5 12.5v-1h7v1M17 11.5v7"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 6.5V5h11v1.5M10.5 5L8 17M14 14l6 6M20 14l-6 6"/></symbol>
 </svg>

@@ -37,6 +37,7 @@ cannot drift apart: change a token once and both move.
 | Platform console | plans (+ empty), plan-create (+ errors), platform-templates, platform-template-new (+ errors), platform-template (+ blocked, built-in) |
 | Online store templates | store-modern-home, store-product (+ sold out), store-cart (+ empty), store-checkout (+ errors), store-confirmation, store-login, store-register, store-account, store-orders, store-order-detail (+ shipped), store-404 (+ unavailable), store-editorial-home (+ new, search), store-editorial-product (+ sold out, states), template-preview |
 | Website templates | site-business-home (+ new), site-business-project, site-creative-home (+ new), site-project-detail (+ no image) |
+| Visual editor | editor (+ phone, media, library, publish); design controls (`notes/STYLE.md`): editor--style (a section's Style tab: picture background with overlay, text and colours, typography, spacing, visibility, reset; states for the header, an unstyled section and a refused save), editor--style-gradient (gradient strip, angle, radial, plain colour), editor--style-phone (the Settings sheet at 390 px), editor--site-style (Theme → Site style: own colours with contrast warnings, fonts, text size, corners, buttons), editor--text-toolbar (full rich-text toolbar with the colour, highlight and size popovers) |
 
 ## Design system
 

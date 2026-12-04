@@ -96,6 +96,7 @@
         <ul class="ed-links" role="list">
             <li><button class="ed-link-row" type="button" x-on:click="showPanel('menus')" :aria-current="panel === 'menus' ? 'true' : false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Menus<small x-text="theme ? 'Header ' + menuCount('header') + ' · Footer ' + menuCount('footer') : ''"></small></button></li>
             <li><button class="ed-link-row" type="button" x-on:click="showPanel('theme')" :aria-current="panel === 'theme' ? 'true' : false"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>Theme<small x-text="theme ? templateName(theme.template_key) : ''"></small></button></li>
+            <li><button class="ed-link-row" type="button" x-on:click="showPanel('site-style')" :aria-current="panel === 'site-style' ? 'true' : false"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg>Site style<small x-text="theme ? siteSummary() : ''"></small></button></li>
             <li><button class="ed-link-row" type="button" x-on:click="showPanel('revisions')" :aria-current="panel === 'revisions' ? 'true' : false"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Published versions</button></li>
         </ul>
     </section>

@@ -20,10 +20,28 @@
         <button class="ed-ib ed-right__close" type="button" x-on:click="closePanel()"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close settings</span></button>
     </div>
 
+    {{-- Content / Style tabs for a section (arrow keys move between them) --}}
+    <template x-if="panel === 'section' && current && currentDef">
+        <div class="ed-tabs" role="tablist" :aria-label="defName(current.type) + ' settings'" x-on:keydown="tabKey($event)">
+            <button class="ed-tab" type="button" role="tab" id="ed-tab-content" :aria-selected="ptab !== 'style' ? 'true' : 'false'" :aria-controls="ptab !== 'style' ? 'ed-tp-content' : null" :tabindex="ptab !== 'style' ? 0 : -1" x-on:click="setTab('content')">
+                Content<template x-if="contentErrors()"><span class="ed-tab__dot is-bad" aria-hidden="true"></span></template><span class="sr-only" x-text="contentErrors() ? ', needs fixing' : ''"></span>
+            </button>
+            <button class="ed-tab" type="button" role="tab" id="ed-tab-style" :aria-selected="ptab === 'style' ? 'true' : 'false'" :aria-controls="ptab === 'style' ? 'ed-tp-style' : null" :tabindex="ptab === 'style' ? 0 : -1" x-on:click="setTab('style')">
+                Style<template x-if="styleErrors() || hasStyle(current)"><span class="ed-tab__dot" :class="{ 'is-bad': styleErrors() }" aria-hidden="true"></span></template><span class="sr-only" x-text="styleErrors() ? ', needs fixing' : hasStyle(current) ? ', changed' : ''"></span>
+            </button>
+        </div>
+    </template>
+
     <div class="ed-right__body">
         {{-- A section (page section or site-wide header, announcement, footer) --}}
         <template x-if="panel === 'section' && current">
             <div>
+                <template x-if="currentDef && ptab === 'style'">
+                    <div role="tabpanel" id="ed-tp-style" aria-labelledby="ed-tab-style">
+                        @include('editor.partials.style')
+                    </div>
+                </template>
+                <div x-show="!currentDef || ptab !== 'style'" :role="currentDef ? 'tabpanel' : null" id="ed-tp-content" :aria-labelledby="currentDef ? 'ed-tab-content' : null">
                 <template x-if="!currentDef">
                     <p class="alert alert--warn">This kind of section is not available any more. Remove it; it is left out when you save.</p>
                 </template>
@@ -68,6 +86,7 @@
                         </button>
                     </div>
                 </template>
+                </div>
             </div>
         </template>
 
@@ -132,6 +151,9 @@
                 <fieldset class="ed-fieldset" :class="{ 'ed-sub': templates.length > 1 }" aria-describedby="th-accent-hint">
                     <legend class="label">Accent colour</legend>
                     <p class="error" x-show="err('theme:accent_token')" x-text="err('theme:accent_token')"></p>
+                    <template x-if="theme.style && theme.style.palette">
+                        <p class="ed-warn"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Your own colours in Site style replace this accent. <button class="ed-reset" type="button" style="margin:0;color:inherit" x-on:click="showPanel('site-style')">Open Site style</button></span></p>
+                    </template>
                     <div class="accent-pick">
                         <template x-for="t in accentTokens()" :key="t">
                             <label class="swatch"><input type="radio" name="th-accent" :value="t" :checked="theme.accent_token === t" x-on:change="theme.accent_token = t; themeInput('theme:accent_token')"><span :style="'--c:' + accentHex(t)"></span><small x-text="accentName(t)"></small></label>
@@ -152,6 +174,49 @@
                         <p class="error" id="th-seo-description-err" x-show="err('theme:seo.description')" x-text="err('theme:seo.description')"></p>
                         <textarea class="textarea" id="th-seo-description" rows="3" maxlength="160" x-model="theme.seo.description" x-on:input="themeInput('theme:seo.description')" aria-describedby="th-seo-description-err" :aria-invalid="err('theme:seo.description') ? 'true' : false"></textarea>
                     </div>
+                </div>
+            </div>
+        </template>
+
+        {{-- Site style (theme.style, STYLE.md §4): own colours, fonts, text size, corners, buttons --}}
+        <template x-if="panel === 'site-style' && theme">
+            <div class="ed-site">
+                <p class="error" x-show="err('theme:style')" x-text="err('theme:style')" style="margin-bottom:12px"></p>
+                <div class="ed-sub">
+                    <h3>Colours</h3>
+                    <div class="ed-site__fields">
+                        <template x-for="c in siteRows('colours')" :key="c.id">
+                            @include('editor.partials.style-control')
+                        </template>
+                    </div>
+                    <template x-if="!(theme.style && theme.style.palette)">
+                        <p class="hint" style="margin-top:4px" x-text="'Using ' + templateName(theme.template_key) + '’s colours with the ' + accentName(theme.accent_token) + ' accent.'"></p>
+                    </template>
+                    <template x-if="siteWarnings().length">
+                        <div style="margin-top:14px">
+                            <template x-for="(w, wi) in siteWarnings()" :key="wi"><p class="ed-warn" role="status"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span x-text="w"></span></p></template>
+                        </div>
+                    </template>
+                </div>
+                <div class="ed-sub">
+                    <h3>Fonts</h3>
+                    <div class="ed-site__fields">
+                        <template x-for="c in siteRows('fonts')" :key="c.id">
+                            @include('editor.partials.style-control')
+                        </template>
+                    </div>
+                </div>
+                <div class="ed-sub">
+                    <h3>Size and shape</h3>
+                    <div class="ed-site__fields">
+                        <template x-for="c in siteRows('shape')" :key="c.id">
+                            @include('editor.partials.style-control')
+                        </template>
+                    </div>
+                </div>
+                <div class="ed-style__foot">
+                    <button class="btn btn--secondary" type="button" x-on:click="resetSiteStyle()" :disabled="!siteStyled()"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Reset site style</button>
+                    <p class="hint">Back to the template’s colours, fonts and shapes. Undo brings yours back.</p>
                 </div>
             </div>
         </template>

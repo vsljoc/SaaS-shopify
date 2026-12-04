@@ -44,6 +44,27 @@
     }
     $private = $ctx->preview || $ctx->demo || $ctx->editing;
 
+    // Colours and fonts: template palette, then the owner's site style (design/notes/STYLE.md §4).
+    $siteStyle = \App\Site\Sections\SectionStyle::siteAttributes(is_array($theme['style'] ?? null) ? $theme['style'] : []);
+    $bodyVars = ['--accent' => $accent];
+    if ($manifest['palette_custom'] ?? false) {
+        $bodyVars += ['--canvas' => $manifest['theme']['canvas'], '--ink' => $manifest['theme']['ink'], '--surface' => $manifest['theme']['surface']];
+    }
+    $bodyVars = array_merge($bodyVars, $siteStyle['vars']);
+    $bodyClasses = array_merge($ctx->editing ? ['is-editing'] : [], $siteStyle['classes']);
+    // Fonts chosen in styles: the site style, the page's sections (rendered before this layout)
+    // and the header, announcement and footer.
+    $fontKeys = array_merge($siteStyle['fonts'], \App\Site\Sections\Renderer::usedFonts());
+    foreach (['announcement', 'header', 'footer'] as $globalKey) {
+        foreach (['heading_font', 'body_font'] as $fontKey) {
+            $font = $theme['sections'][$globalKey]['style']['type'][$fontKey] ?? null;
+            if (is_string($font)) {
+                $fontKeys[] = $font;
+            }
+        }
+    }
+    $styleFontsUrl = \App\Site\Fonts::url($fontKeys);
+
     // Shared with the header and footer views, which the Renderer draws outside this view's scope.
     view()->share([
         'sfCart' => ['count' => (int) ($cartCount ?? 0), 'shopper' => $shopper ?? null],
@@ -60,6 +81,8 @@
 @if ($private)<meta name="robots" content="noindex,nofollow">@elseif ($noindex ?? false)<meta name="robots" content="noindex,follow">@endif
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{{ $manifest['fonts'] }}" rel="stylesheet">
+@if ($styleFontsUrl)<link href="{{ $styleFontsUrl }}" rel="stylesheet">
+@endif
 @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
 @if ($ctx->isStore())
 @vite('resources/js/storefront-catalogue.js')
@@ -68,7 +91,7 @@
 @vite('resources/js/editor-frame.js')
 @endif
 </head>
-<body data-template="{{ $manifest['style'] ?? $manifest['key'] }}"@if ($ctx->editing) class="is-editing"@endif style="--accent:{{ $accent }}@if ($manifest['palette_custom'] ?? false);--canvas:{{ $manifest['theme']['canvas'] }};--ink:{{ $manifest['theme']['ink'] }};--surface:{{ $manifest['theme']['surface'] }}@endif">
+<body data-template="{{ $manifest['style'] ?? $manifest['key'] }}"@if ($bodyClasses !== []) class="{{ implode(' ', $bodyClasses) }}"@endif style="{{ \App\Site\Sections\SectionStyle::inline($bodyVars) }}">
 <a class="skip-link" href="#main">Skip to content</a>
 
 @if ($ctx->demo)

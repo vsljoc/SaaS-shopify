@@ -49,7 +49,7 @@ class SiteThemeService
     {
         SiteAccess::authorizeManage($actor, $site);
         $current = TenantScope::run($site, fn (): array => $this->contexts->draftTheme($site));
-        $merged = array_replace($current, array_intersect_key($input, array_flip(['template_key', 'accent_token', 'sections', 'menus', 'seo'])));
+        $merged = array_replace($current, array_intersect_key($input, array_flip(['template_key', 'accent_token', 'sections', 'menus', 'seo', 'style'])));
         if (is_array($input['sections'] ?? null)) {
             // Global sections not sent keep their draft.
             $merged['sections'] = array_replace(is_array($current['sections'] ?? null) ? $current['sections'] : [], $input['sections']);

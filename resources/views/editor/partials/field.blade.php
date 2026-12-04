@@ -25,14 +25,67 @@
             <p class="label" :id="row.id + '-label'" x-text="row.f.label"></p>
             <p class="error" :id="row.id + '-err'" x-show="err(row.err)" x-text="err(row.err)"></p>
             <div class="ed-rte" :class="{ 'is-invalid': err(row.err) }">
-                <div class="ed-rte__bar" role="toolbar" :aria-label="'Formatting for ' + row.f.label" :aria-controls="row.id">
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('b', areaOf($el))" :aria-pressed="rteFor === row.id && rte.bold" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button>
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('i', areaOf($el))" :aria-pressed="rteFor === row.id && rte.italic" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button>
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteLink(row, areaOf($el))" :aria-expanded="linkBar.open === row.id" title="Link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span class="sr-only">Link</span></button>
-                    <span class="ed-sep" aria-hidden="true"></span>
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('ul', areaOf($el))" :aria-pressed="rteFor === row.id && rte.ul" title="Bulleted list"><svg class="icon" aria-hidden="true"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button>
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('ol', areaOf($el))" :aria-pressed="rteFor === row.id && rte.ol" title="Numbered list"><svg class="icon" aria-hidden="true"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button>
-                    <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('h', areaOf($el))" :aria-pressed="rteFor === row.id && rte.h" title="Heading"><span aria-hidden="true">H</span><span class="sr-only">Heading</span></button>
+                {{-- Toolbar (STYLE.md §5): one tab stop, arrow keys move along it. Buttons keep the text selection (mousedown.prevent). --}}
+                <div class="ed-rte__tools">
+                <div class="ed-rte__bar" role="toolbar" :aria-label="'Formatting for ' + row.f.label" :aria-controls="row.id"
+                     x-init="$el.querySelectorAll('button').forEach((b, i) => { b.tabIndex = i ? -1 : 0; })" x-on:keydown="rteBarKey($event)" x-on:focusin="rteBarFocus($event)">
+                    <span class="ed-rte__grp">
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('b', areaOf($el))" :aria-pressed="rteFor === row.id && rte.bold ? 'true' : 'false'" title="Bold (Ctrl+B)"><span aria-hidden="true">B</span><span class="sr-only">Bold</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('i', areaOf($el))" :aria-pressed="rteFor === row.id && rte.italic ? 'true' : 'false'" title="Italic (Ctrl+I)"><i aria-hidden="true">I</i><span class="sr-only">Italic</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('u', areaOf($el))" :aria-pressed="rteFor === row.id && rte.underline ? 'true' : 'false'" title="Underline (Ctrl+U)"><u aria-hidden="true">U</u><span class="sr-only">Underline</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('s', areaOf($el))" :aria-pressed="rteFor === row.id && rte.strike ? 'true' : 'false'" title="Strikethrough"><s aria-hidden="true">S</s><span class="sr-only">Strikethrough</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteLink(row, areaOf($el))" :aria-expanded="linkBar.open === row.id ? 'true' : 'false'" title="Link (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span class="sr-only">Link</span></button>
+                    </span>
+                    <span class="ed-rte__grp">
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('h2', areaOf($el))" :aria-pressed="rteFor === row.id && rte.h2 ? 'true' : 'false'" title="Heading 2"><span class="ed-rte__txt" aria-hidden="true">H2</span><span class="sr-only">Heading 2</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('h3', areaOf($el))" :aria-pressed="rteFor === row.id && rte.h3 ? 'true' : 'false'" title="Heading 3"><span class="ed-rte__txt" aria-hidden="true">H3</span><span class="sr-only">Heading 3</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('quote', areaOf($el))" :aria-pressed="rteFor === row.id && rte.quote ? 'true' : 'false'" title="Quote"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg><span class="sr-only">Quote</span></button>
+                    </span>
+                    <span class="ed-rte__grp">
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('ul', areaOf($el))" :aria-pressed="rteFor === row.id && rte.ul ? 'true' : 'false'" title="Bulleted list"><svg class="icon" aria-hidden="true"><use href="#i-ul"/></svg><span class="sr-only">Bulleted list</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('ol', areaOf($el))" :aria-pressed="rteFor === row.id && rte.ol ? 'true' : 'false'" title="Numbered list"><svg class="icon" aria-hidden="true"><use href="#i-ol"/></svg><span class="sr-only">Numbered list</span></button>
+                    </span>
+                    <span class="ed-rte__grp">
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('left', areaOf($el))" :aria-pressed="rteFor === row.id && rte.align === 'left' ? 'true' : 'false'" title="Align left"><svg class="icon" aria-hidden="true"><use href="#i-align-left"/></svg><span class="sr-only">Align left</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('center', areaOf($el))" :aria-pressed="rteFor === row.id && rte.align === 'center' ? 'true' : 'false'" title="Align centre"><svg class="icon" aria-hidden="true"><use href="#i-align-center"/></svg><span class="sr-only">Align centre</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('right', areaOf($el))" :aria-pressed="rteFor === row.id && rte.align === 'right' ? 'true' : 'false'" title="Align right"><svg class="icon" aria-hidden="true"><use href="#i-align-right"/></svg><span class="sr-only">Align right</span></button>
+                    </span>
+                    <span class="ed-rte__grp">
+                        <button type="button" :data-pop-btn="row.id + '-color'" x-on:mousedown.prevent x-on:click="rtePopOpen('color', row, areaOf($el))" aria-haspopup="dialog" :aria-expanded="rpop.open === row.id && rpop.kind === 'color' ? 'true' : 'false'" title="Text colour"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon"><use href="#i-letter"/></svg><span class="ed-rte__swatch" :style="rteFor === row.id && rte.color ? '--c:' + rte.color : ''"></span></span><span class="sr-only">Text colour</span></button>
+                        <button type="button" :data-pop-btn="row.id + '-hilite'" x-on:mousedown.prevent x-on:click="rtePopOpen('hilite', row, areaOf($el))" aria-haspopup="dialog" :aria-expanded="rpop.open === row.id && rpop.kind === 'hilite' ? 'true' : 'false'" title="Highlight"><span class="ed-rte__stack" aria-hidden="true"><svg class="icon"><use href="#i-marker"/></svg><span class="ed-rte__swatch" :style="'--c:' + (rteFor === row.id && rte.hilite ? rte.hilite : '#fcefd2')"></span></span><span class="sr-only">Highlight</span></button>
+                        <button type="button" :data-pop-btn="row.id + '-size'" x-on:mousedown.prevent x-on:click="rtePopOpen('size', row, areaOf($el))" aria-haspopup="dialog" :aria-expanded="rpop.open === row.id && rpop.kind === 'size' ? 'true' : 'false'" title="Text size"><svg class="icon" aria-hidden="true"><use href="#i-size"/></svg><span class="sr-only">Text size</span></button>
+                        <button type="button" x-on:mousedown.prevent x-on:click="rteCmd('clear', areaOf($el))" title="Clear formatting"><svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg><span class="sr-only">Clear formatting</span></button>
+                    </span>
+                </div>
+                {{-- Colour and highlight: the theme's colours (and soft tints), or a custom hex --}}
+                <template x-if="rpop.open === row.id && (rpop.kind === 'color' || rpop.kind === 'hilite')">
+                    <div class="ed-pop" role="dialog" :aria-labelledby="row.id + '-pop-h'" x-on:keydown.escape.prevent.stop="rpopClose(true)">
+                        <p class="ed-pop__h" :id="row.id + '-pop-h'" x-text="rpop.kind === 'hilite' ? 'Highlight' : 'Text colour'"></p>
+                        <div class="ed-pop__sws">
+                            <button class="ed-sw ed-sw--none" type="button" data-pop-first x-on:click="rteColor(areaOf($el), null)" :title="rpop.kind === 'hilite' ? 'No highlight' : 'Default colour'"><span class="sr-only" x-text="rpop.kind === 'hilite' ? 'No highlight' : 'Default colour'"></span></button>
+                            <template x-for="sw in rteSwatches(rpop.kind)" :key="sw.key">
+                                <button class="ed-sw" type="button" :style="'--c:' + sw.hex" :aria-pressed="(rpop.kind === 'hilite' ? rte.hilite : rte.color) === sw.hex ? 'true' : 'false'" :title="sw.name + ' ' + sw.hex" x-on:click="rteColor(areaOf($el), sw.hex)"><span class="sr-only" x-text="sw.name + ', ' + sw.hex"></span></button>
+                            </template>
+                        </div>
+                        <div class="ed-pop__custom">
+                            <span class="ed-well" :class="{ 'is-none': !isHex(rpop.hex) }" :style="isHex(rpop.hex) ? '--c:' + rpop.hex : ''"><input type="color" :value="isHex(rpop.hex) ? rpop.hex : '#075b50'" aria-label="Custom colour, picker" x-on:input="rpop.hex = $event.target.value.toLowerCase()"></span>
+                            <label class="sr-only" :for="row.id + '-pop-hex'">Custom colour</label>
+                            <input class="input" type="text" :id="row.id + '-pop-hex'" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#1a2b3c" :value="rpop.hex" x-on:input="rteHexInput($event.target.value)" x-on:keydown.enter.prevent="rteColor(areaOf($el), rpop.hex)" :aria-invalid="rpop.error ? 'true' : false" :aria-describedby="rpop.error ? row.id + '-pop-err' : null">
+                            <button class="btn btn--sm" type="button" x-on:click="rteColor(areaOf($el), rpop.hex)">Apply</button>
+                        </div>
+                        <p class="error" :id="row.id + '-pop-err'" x-show="rpop.error" x-text="rpop.error"></p>
+                    </div>
+                </template>
+                {{-- Size: four steps; Normal is the template's --}}
+                <template x-if="rpop.open === row.id && rpop.kind === 'size'">
+                    <div class="ed-pop ed-pop--sizes" role="dialog" aria-label="Text size" x-on:keydown.escape.prevent.stop="rpopClose(true)">
+                        <ul class="ed-pop__sizes" role="list">
+                            <template x-for="(o, oi) in [{ k: 'small', t: 'Small', px: 12.25, n: '0.875×' }, { k: 'normal', t: 'Normal', px: 14, n: 'Template' }, { k: 'large', t: 'Large', px: 17.5, n: '1.25×' }, { k: 'huge', t: 'Huge', px: 24.5, n: '1.75×' }]" :key="o.k">
+                                <li><button type="button" :data-pop-first="oi === 0 ? '' : null" :aria-pressed="rte.size === o.k ? 'true' : 'false'" x-on:click="rteSize(areaOf($el), o.k)"><span :style="'font-size:' + o.px + 'px'" x-text="o.t"></span><small x-text="o.n"></small></button></li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
                 </div>
                 <template x-if="linkBar.open === row.id">
                     <div class="ed-rte__link">
@@ -49,7 +102,7 @@
                      :aria-labelledby="row.id + '-label'" :aria-describedby="described(row)" :aria-invalid="err(row.err) ? 'true' : false"
                      x-effect="if (document.activeElement !== $el) $el.innerHTML = row.obj[row.f.key] || ''"
                      x-on:focus="rteFor = row.id; rteFocus($el)" x-on:input="rteInput(row, $el)" x-on:paste="rtePaste($event)"
-                     x-on:keydown.ctrl.k.prevent="rteLink(row, $el)" x-on:keydown.meta.k.prevent="rteLink(row, $el)"></div>
+                     x-on:keydown="rteKey($event, row, $el)"></div>
             </div>
             <p class="hint" :id="row.id + '-hint'" x-show="row.f.help" x-text="row.f.help"></p>
         </div>

@@ -92,6 +92,12 @@ final class ThemeValidator
             'description' => $this->plain($seo['description'] ?? '', self::MAX_SEO_DESCRIPTION, 'seo.description', 'The site description for search engines'),
         ];
 
+        // Site style: colours, fonts, sizes and button shape for the whole site (STYLE.md §4).
+        [$siteStyle, $styleErrors] = (new \App\Site\Sections\SectionStyle)->validateSite($input['style'] ?? null);
+        foreach ($styleErrors as $key => $message) {
+            $this->errors['style.'.$key] = $message;
+        }
+
         if ($this->errors !== []) {
             throw ValidationException::withMessages($this->errors);
         }
@@ -103,7 +109,7 @@ final class ThemeValidator
             'sections' => $normalSections,
             'menus' => $normalMenus,
             'seo' => $normalSeo,
-        ];
+        ] + ($siteStyle !== [] ? ['style' => $siteStyle] : []);
     }
 
     /** @return list<array{id: string, label: string, link: array, children: list<array>}> */

@@ -85,6 +85,8 @@ class SiteEditorService
             'collections' => $snapshot['catalogue']['collections'],
             'media' => $snapshot['media'],
             'accents' => $this->accents($template),
+            // Fonts for the Style tab and Site style (design/notes/STYLE.md §3).
+            'fonts' => \App\Site\Fonts::forEditor(),
             'templates' => array_values(array_map(static fn (array $t): array => [
                 'key' => $t['key'], 'name' => $t['name'], 'description' => $t['description'],
                 'thumbnail' => global_asset($t['thumbnail']), 'accent' => $t['theme']['accent'],

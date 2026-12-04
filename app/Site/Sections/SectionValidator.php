@@ -34,6 +34,25 @@ final class SectionValidator
 
     public function __construct(private readonly Registry $registry) {}
 
+    /** An image value as stored: media id, "demo:<name>", an allowed "asset:<name>", or null. */
+    public static function imageValue(mixed $value): int|string|null
+    {
+        if (is_int($value) && $value > 0) {
+            return $value;
+        }
+        if (is_string($value) && ctype_digit($value) && (int) $value > 0) {
+            return (int) $value;
+        }
+        if (is_string($value) && preg_match('/^demo:[a-z0-9-]{1,60}$/', $value)) {
+            return $value;
+        }
+        if (is_string($value) && str_starts_with($value, 'asset:') && isset(self::$assetNames[substr($value, 6)])) {
+            return $value;
+        }
+
+        return null;
+    }
+
     /**
      * Runs $callback with image fields accepting "asset:<name>" for the given names.
      *
@@ -169,13 +188,19 @@ final class SectionValidator
             }
         }
 
+        // Design controls (design/notes/STYLE.md); kept only when something is set.
+        [$style, $styleErrors] = (new SectionStyle)->validate($section['style'] ?? null, self::imageValue(...), $type->key() === 'header');
+        foreach ($styleErrors as $key => $message) {
+            $this->errors[$path.'.style.'.$key] = $message;
+        }
+
         return [
             'id' => $id,
             'type' => $type->key(),
             'hidden' => (bool) ($section['hidden'] ?? false),
             'settings' => $settings,
             'blocks' => $blocks,
-        ];
+        ] + ($style !== [] ? ['style' => $style] : []);
     }
 
     /** @param list<Field> $fields */
@@ -220,20 +245,7 @@ final class SectionValidator
                 return $html;
 
             case 'image':
-                if (is_int($value) && $value > 0) {
-                    return $value;
-                }
-                if (is_string($value) && ctype_digit($value) && (int) $value > 0) {
-                    return (int) $value;
-                }
-                if (is_string($value) && preg_match('/^demo:[a-z0-9-]{1,60}$/', $value)) {
-                    return $value;
-                }
-                if (is_string($value) && str_starts_with($value, 'asset:') && isset(self::$assetNames[substr($value, 6)])) {
-                    return $value;
-                }
-
-                return null;
+                return self::imageValue($value);
 
             case 'link':
                 return $this->link($field, $value, $pageIds, $path);

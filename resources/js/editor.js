@@ -9,6 +9,7 @@
  * Contract: design/notes/BUILDER.md (sections 1 and 4).
  */
 import Alpine from 'alpinejs';
+import { styleAttributes, siteStyleAttributes, contrast, isHex } from './section-style.js';
 
 const GLOBALS = ['announcement', 'header', 'footer'];
 const GROUPS = { intro: 'Intro', text: 'Text', media: 'Pictures', commerce: 'Shop', work: 'Work', people: 'People', contact: 'Contact', layout: 'Layout' };
@@ -124,6 +125,7 @@ function normSection(sec, def) {
     hidden: !!sec.hidden,
     settings: isObj(sec.settings) ? { ...sec.settings } : {},
     blocks: Array.isArray(sec.blocks) ? sec.blocks.filter(isObj) : [],
+    style: normStyle(sec.style),
   };
   if (!def) return s;
   def.fields.forEach((f) => { s.settings[f.key] = normValue(f, s.settings[f.key]); });
@@ -143,6 +145,167 @@ function normMenu(items, nested) {
     link: normLink(i.link),
     children: nested ? normMenu(i.children, false) : [],
   }));
+}
+
+/* ---------- Style documents (design/notes/STYLE.md §1 and §4) ----------
+ * The working copy keeps `style` sparse: a key exists only when the owner set it. cleanStyle() and
+ * cleanSite() build what is sent (and previewed): only the keys that matter for the chosen
+ * background, no defaults, so an unstyled section sends no style at all. */
+const STYLE_GROUPS = ['background', 'text', 'type', 'spacing', 'visibility'];
+function normStyle(v) {
+  const s = isObj(v) ? plain(v) : {};
+  Object.keys(s).forEach((k) => { if (!STYLE_GROUPS.includes(k) || !isObj(s[k])) delete s[k]; });
+  return s;
+}
+function normSiteStyle(v) {
+  const s = isObj(v) ? plain(v) : {};
+  if ('palette' in s && !isObj(s.palette)) delete s.palette;
+  return s;
+}
+const lc = (hex) => String(hex).toLowerCase();
+const isNum = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+const clampInt = (v, min, max) => Math.max(min, Math.min(max, Math.round(Number(v))));
+function cleanStyle(st, header = false) {
+  const s = isObj(st) ? st : {};
+  const out = {};
+  const bg = isObj(s.background) ? s.background : {};
+  if (bg.type === 'color' && isHex(bg.color)) {
+    out.background = { type: 'color', color: lc(bg.color) };
+  } else if (!header && bg.type === 'gradient' && isObj(bg.gradient) && isHex(bg.gradient.from) && isHex(bg.gradient.to)) {
+    const g = bg.gradient;
+    out.background = { type: 'gradient', gradient: { from: lc(g.from), to: lc(g.to), angle: isNum(g.angle) ? clampInt(g.angle, 0, 360) : 135, kind: g.kind === 'radial' ? 'radial' : 'linear' } };
+  } else if (!header && bg.type === 'image' && ((typeof bg.image === 'number' && bg.image > 0) || (typeof bg.image === 'string' && bg.image !== ''))) {
+    const b = { type: 'image', image: bg.image };
+    if (bg.size === 'contain') b.size = 'contain';
+    if (['top', 'bottom', 'left', 'right'].includes(bg.position)) b.position = bg.position;
+    if (bg.fixed === true) b.fixed = true;
+    const ov = isObj(bg.overlay) ? bg.overlay : {};
+    if (isNum(ov.opacity) && Number(ov.opacity) > 0) b.overlay = { color: isHex(ov.color) ? lc(ov.color) : '#000000', opacity: clampInt(ov.opacity, 0, 90) };
+    out.background = b;
+  }
+  const tx = isObj(s.text) ? s.text : {};
+  const text = {};
+  ['color', 'heading', 'accent'].forEach((k) => { if (isHex(tx[k])) text[k] = lc(tx[k]); });
+  if (['left', 'center', 'right'].includes(tx.align)) text.align = tx.align;
+  if (Object.keys(text).length) out.text = text;
+  const ty = isObj(s.type) ? s.type : {};
+  const type = {};
+  ['heading_font', 'body_font'].forEach((k) => { if (typeof ty[k] === 'string' && ty[k]) type[k] = ty[k]; });
+  [['heading_size', 16, 120], ['heading_weight', 300, 900], ['heading_spacing', -5, 20], ['body_size', 12, 24], ['line_height', 110, 200]].forEach(([k, min, max]) => { if (isNum(ty[k])) type[k] = clampInt(ty[k], min, max); });
+  if (type.heading_weight) type.heading_weight = Math.round(type.heading_weight / 100) * 100;
+  if (ty.heading_case === 'upper' || ty.heading_case === 'none') type.heading_case = ty.heading_case;
+  if (Object.keys(type).length) out.type = type;
+  if (!header) {
+    const sp = isObj(s.spacing) ? s.spacing : {};
+    const spacing = {};
+    [['top', 0, 240], ['bottom', 0, 240], ['radius', 0, 32]].forEach(([k, min, max]) => { if (isNum(sp[k])) spacing[k] = clampInt(sp[k], min, max); });
+    if (['narrow', 'wide', 'full'].includes(sp.width)) spacing.width = sp.width;
+    if (Object.keys(spacing).length) out.spacing = spacing;
+    const vis = isObj(s.visibility) ? s.visibility : {};
+    const hidden = {};
+    ['phone', 'tablet', 'desktop'].forEach((d) => { if (vis[d] === false) hidden[d] = false; });
+    if (Object.keys(hidden).length) out.visibility = hidden;
+  }
+  return out;
+}
+function cleanSite(st) {
+  const s = isObj(st) ? st : {};
+  const out = {};
+  const p = isObj(s.palette) ? s.palette : null;
+  if (p && ['canvas', 'ink', 'accent', 'surface'].every((r) => isHex(p[r]))) out.palette = { canvas: lc(p.canvas), ink: lc(p.ink), accent: lc(p.accent), surface: lc(p.surface) };
+  ['heading_font', 'body_font'].forEach((k) => { if (typeof s[k] === 'string' && s[k]) out[k] = s[k]; });
+  if (isNum(s.base_size)) out.base_size = clampInt(s.base_size, 14, 20);
+  if (isNum(s.radius)) out.radius = clampInt(s.radius, 0, 24);
+  if (s.button === 'pill' || s.button === 'square') out.button = s.button;
+  return out;
+}
+const getPath = (o, path) => path.split('.').reduce((v, k) => (isObj(v) ? v[k] : undefined), o);
+/* Sets a value by path, creating objects on the way; null/undefined/'' deletes it and prunes empty parents. */
+function setPath(root, path, value) {
+  const keys = path.split('.');
+  const chain = [root];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const cur = chain[i];
+    if (!isObj(cur[keys[i]])) {
+      if (value === null || value === undefined || value === '') return;
+      cur[keys[i]] = {};
+    }
+    chain.push(cur[keys[i]]);
+  }
+  const last = keys[keys.length - 1];
+  if (value === null || value === undefined || value === '') {
+    delete chain[chain.length - 1][last];
+    for (let i = chain.length - 1; i > 0; i--) { if (Object.keys(chain[i]).length) break; delete chain[i - 1][keys[i - 1]]; }
+  } else {
+    chain[chain.length - 1][last] = value;
+  }
+}
+const inlineVars = (vars) => Object.entries(vars).map(([k, v]) => k + ':' + v).join(';');
+const toHex = (css) => {
+  const v = String(css || '').trim().toLowerCase();
+  if (isHex(v)) return v;
+  if (/^#[0-9a-f]{3}$/.test(v)) return '#' + v.slice(1).split('').map((c) => c + c).join('');
+  const m = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,/]+([\d.]+%?))?\s*\)$/.exec(v);
+  if (!m) return null;
+  if (m[4] !== undefined && parseFloat(m[4]) === 0) return null;
+  return '#' + [m[1], m[2], m[3]].map((n) => Math.min(255, Number(n)).toString(16).padStart(2, '0')).join('');
+};
+
+/* ---------- Rich text (STYLE.md §5): what the server's sanitiser keeps ---------- */
+const RT_TAGS = ['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'A', 'UL', 'OL', 'LI', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'SPAN'];
+const RT_STYLED = ['SPAN', 'P', 'H2', 'H3', 'H4', 'LI'];
+const RT_SIZES = { small: '0.875em', normal: '', large: '1.25em', huge: '1.75em' };
+function rtCss(el) {
+  const st = el.style;
+  const out = [];
+  const color = toHex(st.getPropertyValue('color'));
+  if (color) out.push('color:' + color);
+  const bg = toHex(st.getPropertyValue('background-color'));
+  if (bg) out.push('background-color:' + bg);
+  const fs = st.getPropertyValue('font-size').trim();
+  const em = /^([\d.]+)em$/.exec(fs);
+  const px = /^([\d.]+)px$/.exec(fs);
+  if ((em && +em[1] >= 0.5 && +em[1] <= 4) || (px && +px[1] >= 10 && +px[1] <= 96)) out.push('font-size:' + fs);
+  const align = st.getPropertyValue('text-align').trim();
+  if (el.tagName !== 'SPAN' && ['left', 'center', 'right', 'justify'].includes(align)) out.push('text-align:' + align);
+  const deco = (st.getPropertyValue('text-decoration-line') || st.getPropertyValue('text-decoration')).split(/\s+/).filter((d) => d === 'underline' || d === 'line-through');
+  if (deco.length) out.push('text-decoration:' + deco.join(' '));
+  return out.join(';');
+}
+function rename(el, tag) {
+  const n = el.ownerDocument.createElement(tag);
+  while (el.firstChild) n.appendChild(el.firstChild);
+  if (el.getAttribute('style')) n.setAttribute('style', el.getAttribute('style'));
+  el.replaceWith(n);
+  return n;
+}
+const unwrap = (el) => { el.replaceWith(...el.childNodes); };
+/* Owner HTML from the editable area → the allowlist (tags, attributes, style properties). */
+function cleanRichHtml(html) {
+  const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+  const walk = (node) => {
+    Array.from(node.childNodes).forEach((ch) => {
+      if (ch.nodeType === 3) return;
+      if (ch.nodeType !== 1) { ch.remove(); return; }
+      walk(ch);
+      let el = ch;
+      const tag = el.tagName;
+      if (tag === 'DIV') el = rename(el, 'p');
+      else if (tag === 'STRIKE' || tag === 'DEL') el = rename(el, 's');
+      else if (tag === 'INS') el = rename(el, 'u');
+      else if (tag === 'H1') el = rename(el, 'h2');
+      else if (tag === 'H5' || tag === 'H6') el = rename(el, 'h4');
+      else if (tag === 'FONT') { if (el.getAttribute('color')) el.style.color = el.getAttribute('color'); el = rename(el, 'span'); }
+      else if (!RT_TAGS.includes(tag)) { unwrap(el); return; }
+      const css = RT_STYLED.includes(el.tagName) ? rtCss(el) : '';
+      Array.from(el.attributes).forEach((a) => { if (!(el.tagName === 'A' && (a.name === 'href' || a.name === 'title'))) el.removeAttribute(a.name); });
+      if (css) el.setAttribute('style', css);
+      else if (el.tagName === 'SPAN') unwrap(el);
+    });
+  };
+  walk(doc.body);
+  const out = doc.body.innerHTML;
+  return out === '<p><br></p>' || out === '<br>' ? '' : out;
 }
 
 /* ---------- HTTP ---------- */
@@ -202,6 +365,11 @@ Alpine.data('editor', () => {
   let keepScroll = 0;
   let resizeObs = null;
   let confirmResolve = null;
+  // What the preview frame shows: section id → "className|style", and the body's site style.
+  let frameAttrs = {};
+  let frameSite = '';
+  const fontsLoaded = new Set();
+  let rteRange = null; // the selection a toolbar popover acts on
 
   return {
     ready: false,
@@ -256,8 +424,13 @@ Alpine.data('editor', () => {
     announce: '',
     toast: null,
 
-    rte: { bold: false, italic: false, ul: false, ol: false, h: false, link: false },
+    rte: { bold: false, italic: false, underline: false, strike: false, ul: false, ol: false, h: false, h2: false, h3: false, quote: false, align: '', color: '', hilite: '', size: 'normal', link: false },
     linkBar: { open: null, url: '', error: '', range: null },
+    rpop: { open: null, kind: '', hex: '', error: '' }, // rich text popover: field id, color | hilite | size
+
+    fonts: [],          // [{key, name, category, category_name, stack, url}] (STYLE.md §3)
+    ptab: 'content',    // Content | Style tab of a selected section
+    sgOpen: { bg: true, text: false, type: false, space: false, vis: false },
 
     lib: { q: '', group: 'all', at: null },
     md: { mode: 'pick', items: [], next: null, page: 0, loading: false, error: '', sel: null, uploads: [], alt: '', altSaved: false, altBusy: false, usedOn: null, delBusy: false, over: false, target: null, label: '' },
@@ -293,6 +466,7 @@ Alpine.data('editor', () => {
       document.addEventListener('keydown', (e) => this.onKey(e));
       document.addEventListener('selectionchange', () => this.syncRte());
       document.addEventListener('pointerup', () => { gripDown = false; });
+      document.addEventListener('pointerdown', (e) => { if (this.rpop.open && !e.target.closest('.ed-pop, [data-pop-btn]')) this.rpopClose(false); });
       setInterval(() => { this.now = Date.now(); }, 30000);
       window.addEventListener('resize', () => this.refit());
       // Refs exist once Alpine has walked the children.
@@ -332,6 +506,7 @@ Alpine.data('editor', () => {
       if (s.site) this.site = { ...this.site, ...(s.site.kind || s.site.site_type ? { kind: s.site.kind || s.site.site_type } : {}) };
       if (Array.isArray(s.categories)) this.categories = s.categories.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), label: String(c.label ?? c.name ?? ''), depth: Number(c.depth) || 0, visible: c.visible !== false }));
       if (Array.isArray(s.collections)) this.collections = s.collections.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), slug: String(c.slug ?? ''), status: String(c.status ?? 'draft') }));
+      if (Array.isArray(s.fonts)) this.fonts = s.fonts.filter((f) => isObj(f) && typeof f.key === 'string').map((f) => ({ key: f.key, name: String(f.name ?? f.key), category: String(f.category ?? 'sans'), category_name: String(f.category_name ?? f.category ?? ''), stack: String(f.stack ?? ''), url: typeof f.url === 'string' ? f.url : '' }));
       if (s.theme_status) this.themeStatus = s.theme_status;
       if (s.theme && (!this.theme || !this.dirtyTheme)) {
         this.theme = this.normTheme(s.theme);
@@ -353,6 +528,7 @@ Alpine.data('editor', () => {
       theme.menus.header = normMenu(theme.menus.header, true);
       theme.menus.footer = normMenu(theme.menus.footer, false);
       theme.seo = isObj(theme.seo) ? { title: String(theme.seo.title ?? ''), description: String(theme.seo.description ?? '') } : { title: '', description: '' };
+      theme.style = normSiteStyle(theme.style);
       return theme;
     },
 
@@ -492,7 +668,7 @@ Alpine.data('editor', () => {
     },
     panelTitle() {
       if (this.panel === 'section') return this.current ? this.defName(this.current.type) : 'Section';
-      return { page: 'Page settings', theme: 'Theme', menus: 'Menus', revisions: 'Published versions' }[this.panel] || 'Settings';
+      return { page: 'Page settings', theme: 'Theme', 'site-style': 'Site style', menus: 'Menus', revisions: 'Published versions' }[this.panel] || 'Settings';
     },
     panelSub() {
       if (this.panel === 'section' && this.current) {
@@ -501,6 +677,7 @@ Alpine.data('editor', () => {
       }
       if (this.panel === 'page' && this.page) { const p = this.pageEntry(); return p.title + ' · ' + ({ live: 'live', changed: 'changed since it was published', draft: 'not published yet' }[p.status] || ''); }
       if (this.panel === 'theme') return 'Template, colour and search · every page';
+      if (this.panel === 'site-style') return 'Colours, fonts and shapes · every page';
       if (this.panel === 'menus') return 'Header and footer, on every page';
       if (this.panel === 'revisions') return this.revs.doc === 'theme' ? 'Header, footer, menus and colour' : this.pageTitle(this.revs.doc);
       return '';
@@ -607,10 +784,31 @@ Alpine.data('editor', () => {
       this.syncRte();
     },
     rteInput(row, el) {
-      let html = el.innerHTML.replace(/<div>/g, '<p>').replace(/<\/div>/g, '</p>').replace(/\s(style|class)="[^"]*"/g, '');
-      if (html === '<p><br></p>' || html === '<br>') html = '';
-      row.obj[row.f.key] = html;
+      row.obj[row.f.key] = cleanRichHtml(el.innerHTML);
       this.fieldInput(row);
+    },
+    rteKey(e, row, el) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'b' || k === 'i' || k === 'u') { e.preventDefault(); this.rteCmd(k, el); }
+      else if (k === 'k') { e.preventDefault(); this.rteLink(row, el); }
+    },
+    /* Arrow keys move along the toolbar (one tab stop for the whole bar). */
+    rteBarKey(e) {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const list = Array.from(e.currentTarget.querySelectorAll('button'));
+      const i = list.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const j = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
+      list.forEach((b, n) => { b.tabIndex = n === j ? 0 : -1; });
+      list[j].focus();
+    },
+    rteBarFocus(e) {
+      const b = e.target.closest('button');
+      if (!b) return;
+      e.currentTarget.querySelectorAll('button').forEach((x) => { x.tabIndex = x === b ? 0 : -1; });
     },
     rtePaste(e) {
       e.preventDefault();
@@ -620,14 +818,169 @@ Alpine.data('editor', () => {
     },
     rteCmd(cmd, area) {
       area.focus();
-      if (cmd === 'h') {
-        const block = String(document.queryCommandValue('formatBlock') || '').toLowerCase();
-        document.execCommand('formatBlock', false, block === 'h2' ? 'p' : 'h2');
+      try { document.execCommand('styleWithCSS', false, false); } catch (e) { /* older browsers */ }
+      const block = this.rteBlockOf(area);
+      if (cmd === 'h' || cmd === 'h2' || cmd === 'h3') {
+        const want = cmd === 'h3' ? 'h3' : 'h2';
+        document.execCommand('formatBlock', false, block && block.tagName.toLowerCase() === want ? 'p' : want);
+      } else if (cmd === 'quote') {
+        document.execCommand('formatBlock', false, this.rteInside(area, 'blockquote') ? 'p' : 'blockquote');
+      } else if (cmd === 'left' || cmd === 'center' || cmd === 'right') {
+        this.rteAlign(area, cmd);
+      } else if (cmd === 'clear') {
+        this.rteClear(area);
       } else {
-        document.execCommand({ b: 'bold', i: 'italic', ul: 'insertUnorderedList', ol: 'insertOrderedList' }[cmd], false, null);
+        document.execCommand({ b: 'bold', i: 'italic', u: 'underline', s: 'strikeThrough', ul: 'insertUnorderedList', ol: 'insertOrderedList' }[cmd], false, null);
       }
       area.dispatchEvent(new Event('input', { bubbles: true }));
       this.syncRte();
+    },
+    /* The block (p, h2–h4, li, blockquote) holding the caret. */
+    rteBlockOf(area) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !area.contains(sel.anchorNode)) return null;
+      const n = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+      const b = n ? n.closest('p, h2, h3, h4, li, blockquote') : null;
+      return b && area.contains(b) ? b : null;
+    },
+    rteInside(area, selector) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !area.contains(sel.anchorNode)) return false;
+      const n = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+      const hit = n ? n.closest(selector) : null;
+      return !!hit && area.contains(hit);
+    },
+    /* Blocks that may carry text-align (the sanitiser keeps it on p, h2–h4 and li) touched by the selection. */
+    rteBlocks(area) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return [];
+      const range = sel.getRangeAt(0);
+      const all = Array.from(area.querySelectorAll('p, h2, h3, h4, li')).filter((b) => range.intersectsNode(b) && !b.querySelector('p, li'));
+      const own = this.rteBlockOf(area);
+      if (own && own.matches('p, h2, h3, h4, li') && !all.includes(own)) all.push(own);
+      return all;
+    },
+    rteAlign(area, how) {
+      let blocks = this.rteBlocks(area);
+      if (!blocks.length) { document.execCommand('formatBlock', false, 'p'); blocks = this.rteBlocks(area); }
+      const off = blocks.length && blocks.every((b) => b.style.textAlign === how);
+      blocks.forEach((b) => {
+        b.style.textAlign = off ? '' : how;
+        if (!b.getAttribute('style')) b.removeAttribute('style');
+      });
+    },
+    rteClear(area) {
+      document.execCommand('removeFormat', false, null);
+      this.rteStrip(area, ['color', 'background-color', 'font-size', 'text-decoration']);
+      this.rteBlocks(area).forEach((b) => { b.style.textAlign = ''; if (!b.getAttribute('style')) b.removeAttribute('style'); });
+      const block = this.rteBlockOf(area);
+      if (block && /^(H2|H3|H4|BLOCKQUOTE)$/.test(block.tagName)) document.execCommand('formatBlock', false, 'p');
+    },
+    /* Removes style properties from spans the selection touches; spans left without style are unwrapped. */
+    rteStrip(area, props) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      const anchor = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      const spans = Array.from(area.querySelectorAll('span[style], font')).filter((s) => range.intersectsNode(s) || (anchor && s.contains(anchor)));
+      spans.forEach((s) => {
+        props.forEach((p) => s.style.removeProperty(p));
+        if (props.includes('color')) s.removeAttribute('color');
+        if (props.includes('font-size')) s.removeAttribute('size');
+        if (!s.getAttribute('style')) s.removeAttribute('style');
+        if (!s.attributes.length) unwrap(s);
+      });
+    },
+    /* execCommand writes <font color|size>; turn them into the spans the sanitiser keeps, then reselect them. */
+    rteFonts(area, size = null) {
+      const fonts = Array.from(area.querySelectorAll('font'));
+      if (!fonts.length) return;
+      const made = [];
+      fonts.forEach((f) => {
+        const span = document.createElement('span');
+        if (f.getAttribute('color')) span.style.color = f.getAttribute('color');
+        if (f.getAttribute('size') && size) span.style.fontSize = size;
+        if (f.getAttribute('style')) span.style.cssText += ';' + f.getAttribute('style');
+        while (f.firstChild) span.appendChild(f.firstChild);
+        f.replaceWith(span);
+        if (f.getAttribute('size')) span.querySelectorAll('span[style]').forEach((inner) => { inner.style.removeProperty('font-size'); if (!inner.getAttribute('style')) unwrap(inner); });
+        if (!span.getAttribute('style')) { made.push(...span.childNodes); unwrap(span); } else made.push(span);
+      });
+      if (made.length) {
+        const r = document.createRange();
+        r.setStartBefore(made[0]);
+        r.setEndAfter(made[made.length - 1]);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      }
+    },
+    /* Colour, highlight and size popovers on the toolbar */
+    rtePopOpen(kind, row, area) {
+      if (this.rpop.open === row.id && this.rpop.kind === kind) { this.rpopClose(true); return; }
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !area.contains(sel.anchorNode)) { area.focus(); }
+      const s2 = window.getSelection();
+      rteRange = s2 && s2.rangeCount && area.contains(s2.anchorNode) ? s2.getRangeAt(0).cloneRange() : null;
+      this.linkBar.open = null;
+      this.rpop = { open: row.id, kind, hex: kind === 'color' ? this.rte.color : kind === 'hilite' ? this.rte.hilite : '', error: '' };
+      this.$nextTick(() => document.querySelector('.ed-pop [data-pop-first]')?.focus());
+    },
+    rpopClose(refocus) {
+      const { open, kind } = this.rpop;
+      this.rpop = { open: null, kind: '', hex: '', error: '' };
+      if (refocus && open) this.$nextTick(() => document.querySelector('[data-pop-btn="' + open + '-' + kind + '"]')?.focus());
+    },
+    rteRestore(area) {
+      area.focus();
+      const sel = window.getSelection();
+      if (rteRange && sel) { sel.removeAllRanges(); sel.addRange(rteRange); }
+    },
+    rteColor(area, hex) {
+      const kind = this.rpop.kind;
+      if (hex !== null && !isHex(hex)) { this.rpop.error = 'Use a colour like #1a2b3c.'; return; }
+      this.rteRestore(area);
+      const sel = window.getSelection();
+      if (hex === null) {
+        this.rteStrip(area, [kind === 'hilite' ? 'background-color' : 'color']);
+      } else if (sel && !sel.isCollapsed) {
+        try { document.execCommand('styleWithCSS', false, kind === 'hilite'); } catch (e) { /* ignore */ }
+        document.execCommand(kind === 'hilite' ? 'hiliteColor' : 'foreColor', false, hex);
+        try { document.execCommand('styleWithCSS', false, false); } catch (e) { /* ignore */ }
+        this.rteFonts(area);
+      } else {
+        this.say('Select some text first, then choose a colour.');
+      }
+      this.rpopClose(false);
+      area.dispatchEvent(new Event('input', { bubbles: true }));
+      this.syncRte();
+    },
+    rteSize(area, step) {
+      this.rteRestore(area);
+      const sel = window.getSelection();
+      if (step === 'normal') {
+        this.rteStrip(area, ['font-size']);
+      } else if (sel && !sel.isCollapsed) {
+        try { document.execCommand('styleWithCSS', false, false); } catch (e) { /* ignore */ }
+        document.execCommand('fontSize', false, '7');
+        this.rteFonts(area, RT_SIZES[step]);
+      } else {
+        this.say('Select some text first, then choose a size.');
+      }
+      this.rpopClose(false);
+      area.dispatchEvent(new Event('input', { bubbles: true }));
+      this.syncRte();
+    },
+    rteHexInput(v) {
+      let s = String(v || '').trim().toLowerCase();
+      if (s && s[0] !== '#') s = '#' + s;
+      this.rpop.hex = s;
+      this.rpop.error = '';
+    },
+    rteSwatches(kind) {
+      const theme = this.themeSwatches();
+      if (kind !== 'hilite') return theme;
+      return [...theme, { key: 'y', name: 'Pale yellow', hex: '#fcefd2' }, { key: 'g', name: 'Pale green', hex: '#d9ece6' }, { key: 'b', name: 'Pale blue', hex: '#e4f0fb' }, { key: 'r', name: 'Pale red', hex: '#fde7e4' }];
     },
     rteLink(row, area) {
       const sel = window.getSelection();
@@ -653,8 +1006,21 @@ Alpine.data('editor', () => {
       const active = document.activeElement;
       if (!active || !active.classList || !active.classList.contains('ed-rte__area')) return;
       const q = (c) => { try { return document.queryCommandState(c); } catch (e) { return false; } };
-      const block = String(document.queryCommandValue('formatBlock') || '').toLowerCase();
-      this.rte = { bold: q('bold'), italic: q('italic'), ul: q('insertUnorderedList'), ol: q('insertOrderedList'), h: block === 'h2' || block === 'h3', link: false };
+      const b = this.rteBlockOf(active);
+      const tag = b ? b.tagName.toLowerCase() : '';
+      const sel = window.getSelection();
+      const node = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+      const span = (prop) => { let n = node; while (n && n !== active) { if (n.style && n.style.getPropertyValue(prop)) return n.style.getPropertyValue(prop); n = n.parentElement; } return ''; };
+      const fs = span('font-size');
+      const size = Object.keys(RT_SIZES).find((k) => RT_SIZES[k] && RT_SIZES[k] === fs) || 'normal';
+      const alignEl = node ? node.closest('p, h2, h3, h4, li') : null;
+      this.rte = {
+        bold: q('bold'), italic: q('italic'), underline: q('underline'), strike: q('strikeThrough'),
+        ul: q('insertUnorderedList'), ol: q('insertOrderedList'),
+        h: tag === 'h2' || tag === 'h3', h2: tag === 'h2', h3: tag === 'h3', quote: this.rteInside(active, 'blockquote'),
+        align: alignEl && active.contains(alignEl) ? alignEl.style.textAlign || '' : '',
+        color: toHex(span('color')) || '', hilite: toHex(span('background-color')) || '', size, link: false,
+      };
     },
 
     /* Images */
@@ -668,6 +1034,8 @@ Alpine.data('editor', () => {
       const next = { ...this.media };
       items.forEach((m) => { if (m && m.id != null) next[Number(m.id)] = { ...(next[Number(m.id)] || {}), ...m, id: Number(m.id) }; });
       this.media = next;
+      // A background picture may only now have its address: restyle what changed.
+      this.syncStyles();
     },
 
     /* Colour presets */
@@ -744,6 +1112,406 @@ Alpine.data('editor', () => {
       this.fieldInput(row);
     },
 
+    /* ---------- Style: section style (Style tab) and site style (STYLE.md §1, §4) ---------- */
+    isHex,
+    setTab(t) {
+      this.ptab = t;
+      this.rpop.open = null;
+      this.$nextTick(() => { const b = this.$el.querySelector('.ed-right__body'); if (b) b.scrollTop = 0; });
+    },
+    tabKey(e) {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 'content' : e.key === 'End' ? 'style' : this.ptab === 'content' ? 'style' : 'content';
+      this.setTab(next);
+      this.$nextTick(() => document.getElementById('ed-tab-' + next)?.focus());
+    },
+    isHeader() { return !!this.sel && this.sel.scope === 'global' && this.sel.id === 'header'; },
+    hasStyle(sec) { return !!sec && Object.keys(cleanStyle(sec.style, sec.type === 'header')).length > 0; },
+    styleErrors() { const k = this.curKey; return !!k && Object.keys(this.errors).some((e) => e.startsWith(k + ':style')); },
+    contentErrors() { const k = this.curKey; return !!k && Object.keys(this.errors).some((e) => e.startsWith(k + ':') && !e.startsWith(k + ':style')); },
+    /* The theme's four colours as swatches: the site style palette when set, else the template's with the accent. */
+    themeSwatches() {
+      const p = this.theme && isObj(this.theme.style) && isObj(this.theme.style.palette) ? this.theme.style.palette : null;
+      const hex = (k) => (p && isHex(p[k]) ? lc(p[k]) : lc(this.swatch(k) || '#ffffff'));
+      return [{ key: 'canvas', name: 'Background', hex: hex('canvas') }, { key: 'surface', name: 'Cards', hex: hex('surface') }, { key: 'ink', name: 'Text', hex: hex('ink') }, { key: 'accent', name: 'Accent', hex: hex('accent') }];
+    },
+    themeHex(key) { return (this.themeSwatches().find((s) => s.key === key) || {}).hex || '#000000'; },
+
+    /* Fonts: grouped by category for the selects; loaded into the editor for the sample line. */
+    fontInfo(key) { return this.fonts.find((f) => f.key === key) || null; },
+    fontGroups() {
+      const groups = [];
+      this.fonts.forEach((f) => {
+        let g = groups.find((x) => x.key === f.category);
+        if (!g) { g = { key: f.category, name: f.category_name || f.category, fonts: [] }; groups.push(g); }
+        g.fonts.push(f);
+      });
+      return groups;
+    },
+    fontSample(key) { const f = this.fontInfo(key); return f && f.category === 'devanagari' ? 'हाथ से बने बर्तन · Aa 123' : 'Thrown by hand, glazed'; },
+    loadFont(key) {
+      const f = this.fontInfo(key);
+      if (!f || !f.url || fontsLoaded.has(f.url) || !/^https:\/\/fonts\.googleapis\.com\//.test(f.url)) return;
+      fontsLoaded.add(f.url);
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = f.url;
+      document.head.appendChild(l);
+    },
+    fontUrls(keys) { return (keys || []).map((k) => this.fontInfo(k)?.url).filter((u) => typeof u === 'string' && u); },
+
+    /* Control descriptors. Every control: {kind, path, label, id, err, scope ('section' | 'site')} plus its options. */
+    sc(path, kind, label, extra = {}) {
+      const site = extra.scope === 'site';
+      const key = site ? 'site' : this.curKey;
+      return { kind, path, label, scope: site ? 'site' : 'section', id: 'st-' + key + '-' + path.replace(/\./g, '-'), err: (site ? 'theme' : key) + ':style.' + path, ...extra };
+    },
+    styleGroups() {
+      const sec = this.current;
+      if (!sec || !this.currentDef) return [];
+      const header = sec.type === 'header';
+      const st = sec.style || {};
+      const bg = isObj(st.background) ? st.background : {};
+      const type = header ? (bg.type === 'color' ? 'color' : 'none') : (['color', 'gradient', 'image'].includes(bg.type) ? bg.type : 'none');
+      const px = (v) => v + ' px';
+      const bgRows = [this.sc('background.type', 'seg', 'Background', { srLabel: true, options: header ? [{ v: 'none', t: 'None' }, { v: 'color', t: 'Colour' }] : [{ v: 'none', t: 'None' }, { v: 'color', t: 'Colour' }, { v: 'gradient', t: 'Gradient' }, { v: 'image', t: 'Picture' }], fallback: 'none' })];
+      if (type === 'color') {
+        bgRows.push(this.sc('background.color', 'color', 'Colour'));
+        if (header) bgRows.push({ kind: 'note', id: 'st-hnote', text: 'The header stays at the top while visitors scroll, so it takes a colour only.' });
+      } else if (type === 'gradient') {
+        bgRows.push({ kind: 'grad', id: 'st-' + this.curKey + '-grad' });
+        bgRows.push(this.sc('background.gradient.kind', 'seg', 'Shape', { options: [{ v: 'linear', t: 'Linear' }, { v: 'radial', t: 'Radial' }], fallback: 'linear' }));
+        bgRows.push(this.sc('background.gradient.from', 'color', 'Start colour'));
+        bgRows.push(this.sc('background.gradient.to', 'color', 'End colour'));
+        if (getPath(st, 'background.gradient.kind') !== 'radial') bgRows.push(this.sc('background.gradient.angle', 'slider', 'Angle', { min: 0, max: 360, step: 5, def: 135, fmt: (v) => v + '°', hint: '0° runs bottom to top, 90° left to right.' }));
+      } else if (type === 'image') {
+        bgRows.push(this.sc('background.image', 'image', 'Picture'));
+        if (bg.image != null) {
+          bgRows.push(this.sc('background.size', 'seg', 'Fit', { options: [{ v: 'cover', t: 'Fill the section' }, { v: 'contain', t: 'Whole picture' }], fallback: 'cover' }));
+          bgRows.push(this.sc('background.position', 'select', 'Keep in view', { options: [{ v: 'center', t: 'Centre' }, { v: 'top', t: 'Top' }, { v: 'bottom', t: 'Bottom' }, { v: 'left', t: 'Left side' }, { v: 'right', t: 'Right side' }], fallback: 'center' }));
+          bgRows.push(this.sc('background.fixed', 'toggle', 'Stays still while the page scrolls', { hint: 'On computers only. Phones scroll the picture with the page.' }));
+          bgRows.push(this.sc('background.overlay.color', 'color', 'Overlay colour', { base: '#000000' }));
+          bgRows.push(this.sc('background.overlay.opacity', 'slider', 'Overlay strength', { min: 0, max: 90, step: 5, def: 0, fmt: (v) => (v ? v + '%' : 'Off'), endFmt: (v) => v + '%', hint: 'A darker overlay keeps white text readable on a busy picture.' }));
+        }
+      }
+      const textRows = [
+        this.sc('text.color', 'color', 'Text colour', { optional: true, unset: 'Auto', hint: 'Auto turns text white on dark backgrounds and keeps the template’s colour on light ones.', warn: () => this.inkWarnings(sec) }),
+        this.sc('text.heading', 'color', 'Heading colour', { optional: true }),
+        this.sc('text.accent', 'color', 'Buttons and links', { optional: true, warn: () => { const a = getPath(sec.style, 'text.accent'); return isHex(a) && contrast(a, '#ffffff') < 4.5 ? ['White text is hard to read on this colour (' + contrast(a, '#ffffff').toFixed(1) + ':1), so buttons use dark text.'] : []; } }),
+        this.sc('text.align', 'seg', 'Alignment', { options: [{ v: '', t: 'Template' }, { v: 'left', t: 'Left', icon: 'align-left' }, { v: 'center', t: 'Centre', icon: 'align-center' }, { v: 'right', t: 'Right', icon: 'align-right' }], fallback: '' }),
+      ];
+      const typeRows = [
+        this.sc('type.heading_font', 'font', 'Heading font'),
+        this.sc('type.heading_size', 'slider', 'Heading size', { min: 16, max: 120, at: 48, fmt: px, hint: 'Shrinks on smaller screens so long headings still fit.' }),
+        this.sc('type.heading_weight', 'select', 'Heading weight', { num: true, options: [{ v: '', t: 'Template' }, { v: '300', t: 'Light' }, { v: '400', t: 'Regular' }, { v: '500', t: 'Medium' }, { v: '600', t: 'Semi-bold' }, { v: '700', t: 'Bold' }, { v: '800', t: 'Extra bold' }, { v: '900', t: 'Black' }], fallback: '' }),
+        this.sc('type.heading_case', 'seg', 'Heading letters', { options: [{ v: '', t: 'Template' }, { v: 'none', t: 'As typed' }, { v: 'upper', t: 'Capitals' }], fallback: '' }),
+        this.sc('type.heading_spacing', 'slider', 'Letter spacing', { min: -5, max: 20, at: 0, fmt: (v) => (v / 100).toFixed(2).replace(/0$/, '') + ' em' }),
+        this.sc('type.body_font', 'font', 'Text font'),
+        this.sc('type.body_size', 'slider', 'Text size', { min: 12, max: 24, at: 16, fmt: px }),
+        this.sc('type.line_height', 'slider', 'Line height', { min: 110, max: 200, step: 5, at: 150, fmt: (v) => String(Math.round(v) / 100) }),
+      ];
+      const groups = [
+        { key: 'bg', prefix: 'background', name: 'Background', rows: bgRows },
+        { key: 'text', prefix: 'text', name: 'Text and colours', rows: textRows },
+        { key: 'type', prefix: 'type', name: 'Typography', rows: typeRows },
+      ];
+      if (!header) {
+        groups.push({ key: 'space', prefix: 'spacing', name: 'Spacing and size', rows: [
+          this.sc('spacing.top', 'slider', 'Space above', { min: 0, max: 240, step: 4, at: 72, fmt: px }),
+          this.sc('spacing.bottom', 'slider', 'Space below', { min: 0, max: 240, step: 4, at: 72, fmt: px }),
+          this.sc('spacing.width', 'seg', 'Content width', { options: [{ v: '', t: 'Template' }, { v: 'narrow', t: 'Narrow' }, { v: 'wide', t: 'Wide' }, { v: 'full', t: 'Full' }], fallback: '' }),
+          this.sc('spacing.radius', 'slider', 'Corner radius', { min: 0, max: 32, at: 8, fmt: px, hint: 'Pictures, cards and buttons in this section.' }),
+        ] });
+        groups.push({ key: 'vis', prefix: 'visibility', name: 'Visibility', rows: [
+          { kind: 'note', id: 'st-visnote', text: 'Hidden parts stay in the editor, faded, so you can still change them.' },
+          this.sc('visibility.phone', 'toggle', 'Phones', { shown: true, icon: 'phone', hint: 'Screens narrower than 750 px' }),
+          this.sc('visibility.tablet', 'toggle', 'Tablets', { shown: true, icon: 'tablet', hint: '750 to 989 px' }),
+          this.sc('visibility.desktop', 'toggle', 'Computers', { shown: true, icon: 'desktop', hint: '990 px and wider' }),
+        ] });
+      }
+      const clean = cleanStyle(st, header);
+      groups.forEach((g) => {
+        g.bad = Object.keys(this.errors).some((k) => k.startsWith(this.curKey + ':style.' + g.prefix));
+        g.set = g.prefix in clean;
+        g.sum = g.bad ? 'Needs fixing' : this.groupSummary(g.prefix, clean, header);
+      });
+      return groups;
+    },
+    groupSummary(prefix, s, header) {
+      const font = (k) => this.fontInfo(k)?.name || k;
+      if (prefix === 'background') {
+        const b = s.background;
+        if (!b) return getPath(this.current?.style, 'background.type') === 'image' ? 'Picture · not chosen' : 'Template';
+        if (b.type === 'color') return 'Colour ' + b.color;
+        if (b.type === 'gradient') return b.gradient.kind === 'radial' ? 'Radial gradient' : 'Gradient';
+        return 'Picture' + (b.overlay ? ' · overlay ' + b.overlay.opacity + '%' : '');
+      }
+      if (prefix === 'text') {
+        const t = s.text;
+        if (!t) return 'Auto';
+        const bits = [];
+        if (t.color) bits.push('Text ' + t.color);
+        if (t.heading) bits.push('headings');
+        if (t.accent) bits.push('buttons');
+        if (t.align) bits.push({ left: 'left', center: 'centred', right: 'right' }[t.align]);
+        return bits.join(' · ').replace(/^./, (c) => c.toUpperCase());
+      }
+      if (prefix === 'type') {
+        const t = s.type;
+        if (!t) return 'Template';
+        const bits = [];
+        if (t.heading_font) bits.push(font(t.heading_font));
+        if (t.heading_size) bits.push(t.heading_size + ' px');
+        if (t.body_font && t.body_font !== t.heading_font) bits.push(font(t.body_font));
+        return bits.join(' · ') || 'Changed';
+      }
+      if (prefix === 'spacing') {
+        const t = s.spacing;
+        if (!t) return 'Template';
+        const bits = [];
+        if (t.top != null) bits.push(t.top + ' px above');
+        if (t.bottom != null) bits.push(t.bottom + ' px below');
+        if (t.width) bits.push(t.width + ' width');
+        if (t.radius != null && !bits.length) bits.push(t.radius + ' px corners');
+        return bits.slice(0, 2).join(' · ');
+      }
+      if (prefix === 'visibility') {
+        const v = s.visibility;
+        if (!v || header) return 'Every screen';
+        const names = { phone: 'phones', tablet: 'tablets', desktop: 'computers' };
+        return 'Hidden on ' + this.listWords(Object.keys(v).map((k) => names[k]));
+      }
+      return '';
+    },
+    /* Text on a custom colour over the section's background: warn below 4.5:1 (not blocking). */
+    inkWarnings(sec) {
+      const s = cleanStyle(sec.style, sec.type === 'header');
+      if (!s.text || !s.text.color || !s.background) return [];
+      const b = s.background;
+      const ground = b.type === 'color' ? b.color : b.type === 'gradient' ? b.gradient.from : b.overlay && b.overlay.opacity >= 40 ? b.overlay.color : null;
+      if (!ground) return [];
+      const r = contrast(s.text.color, ground);
+      return r < 4.5 ? ['Text and background have a contrast of ' + r.toFixed(1) + ':1. Aim for 4.5:1 so everyone can read it.'] : [];
+    },
+    styleTarget(c) {
+      if (c.scope === 'site') { if (!isObj(this.theme.style)) this.theme.style = {}; return this.theme.style; }
+      const sec = this.current;
+      if (!sec) return {};
+      if (!isObj(sec.style)) sec.style = {};
+      return sec.style;
+    },
+    sval(c) {
+      if (c.get) return c.get();
+      const v = getPath(c.scope === 'site' ? this.theme?.style : this.current?.style, c.path);
+      return v === undefined ? null : v;
+    },
+    sstr(c) { const v = this.sval(c); return v === null ? String(c.fallback ?? '') : String(v); },
+    snum(c) { const v = this.sval(c); return v === null ? (c.def ?? null) : Number(v); },
+    sset(c, v) {
+      if (c.set) c.set(v);
+      else if (c.path === 'background.type') this.setBgType(v);
+      else setPath(this.styleTarget(c), c.path, v === undefined ? null : v);
+      this.clearErr(c.err);
+      this.styleChanged(c);
+    },
+    setBgType(type) {
+      const st = this.styleTarget({ scope: 'section' });
+      if (type === 'none' || !type) { delete st.background; return; }
+      const bg = isObj(st.background) ? st.background : (st.background = {});
+      bg.type = type;
+      if (type === 'color' && !isHex(bg.color)) bg.color = this.themeHex('accent');
+      if (type === 'gradient' && !(isObj(bg.gradient) && isHex(bg.gradient.from) && isHex(bg.gradient.to))) bg.gradient = { from: this.themeHex('accent'), to: this.themeHex('ink'), angle: 135, kind: 'linear' };
+      if (type === 'image' && !isObj(bg.overlay)) bg.overlay = { color: '#000000', opacity: 30 };
+      Object.keys(this.errors).filter((k) => k.startsWith(this.curKey + ':style.background')).forEach((k) => this.clearErr(k));
+    },
+    styleChanged(c) {
+      this.touch('style:' + (c.scope === 'site' ? 'site' : this.curKey) + ':' + (c.path || ''));
+      if (c.scope === 'site') this.pushSiteStyle();
+      else this.pushStyle(this.curKey);
+    },
+    /* Colour fields: the hex box sets the colour once it reads as #rrggbb (or #rgb on leaving the box). */
+    hexInput(c, el) {
+      let v = el.value.trim().toLowerCase();
+      if (v === '' && c.optional) { this.sset(c, null); return; }
+      if (v && v[0] !== '#') v = '#' + v;
+      if (isHex(v) && v !== this.sval(c)) this.sset(c, v);
+    },
+    hexBlur(c, el) {
+      let v = el.value.trim().toLowerCase();
+      if (v && v[0] !== '#') v = '#' + v;
+      const full = toHex(v);
+      if (full && full !== this.sval(c)) this.sset(c, full);
+      else if (v && !full) this.say('Colours are written like #1a2b3c. The colour was not changed.');
+      el.value = this.sval(c) || '';
+    },
+    toggleOn(c) { return c.shown ? this.sval(c) !== false : !!this.sval(c); },
+    toggleSet(c, on, el) {
+      if (c.shown) {
+        if (!on) {
+          const vis = cleanStyle(this.current?.style).visibility || {};
+          if (Object.keys(vis).filter((d) => d !== c.path.split('.')[1]).length >= 2) {
+            el.checked = true;
+            this.notify('bad', 'Show the section on at least one kind of screen, or hide the whole section instead.');
+            return;
+          }
+        }
+        this.sset(c, on ? null : false);
+      } else {
+        this.sset(c, on ? true : null);
+      }
+    },
+    gradCss() {
+      const g = getPath(this.current?.style, 'background.gradient') || {};
+      if (!isHex(g.from) || !isHex(g.to)) return 'var(--panel)';
+      return g.kind === 'radial' ? 'radial-gradient(circle at center, ' + g.from + ', ' + g.to + ')' : 'linear-gradient(' + (isNum(g.angle) ? g.angle : 135) + 'deg, ' + g.from + ', ' + g.to + ')';
+    },
+    gradLabel() {
+      const g = getPath(this.current?.style, 'background.gradient') || {};
+      return 'Preview: ' + (g.kind === 'radial' ? 'radial' : 'linear') + ' gradient from ' + (g.from || '') + ' to ' + (g.to || '') + (g.kind === 'radial' ? '' : ' at ' + (isNum(g.angle) ? g.angle : 135) + ' degrees');
+    },
+    openStyleMedia(c) {
+      const current = this.sval(c);
+      this.md.target = (id) => { this.sset(c, id); };
+      this.md.label = (this.current ? this.defName(this.current.type) + ' · ' : '') + 'Background picture';
+      this.md.mode = 'pick';
+      this.md.sel = typeof current === 'number' ? current : null;
+      this.md.error = '';
+      this.md.usedOn = null;
+      this.mdSyncAlt();
+      this.openDialog('media', 'mediaUpload');
+      if (!this.md.items.length) this.loadMedia(true);
+    },
+    resetStyle() {
+      const sec = this.current;
+      if (!sec || !this.hasStyle(sec)) return;
+      sec.style = {};
+      this.dropErrors((k) => k.startsWith(this.curKey + ':style'));
+      this.commitNow();
+      this.pushStyle(this.curKey);
+      this.say(this.defName(sec.type) + ' is back to the template’s look. Undo brings your style back.');
+    },
+    /* Strays: style errors the server sent for a path no control shows. */
+    styleStrays() {
+      const k = this.curKey;
+      if (!k) return [];
+      const shown = new Set();
+      this.styleGroups().forEach((g) => g.rows.forEach((c) => { if (c.err) shown.add(c.err); }));
+      return Object.entries(this.errors).filter(([e]) => e.startsWith(k + ':style') && !shown.has(e)).map(([, m]) => m);
+    },
+
+    /* Site style (Theme → Site style) */
+    siteRows(part) {
+      const S = { scope: 'site' };
+      const px = (v) => v + ' px';
+      if (part === 'colours') {
+        const rows = [this.sc('palette', 'toggle', 'Use my own colours', { ...S, hint: 'They replace the template’s colours and the accent colour on every page.', get: () => isObj(this.theme?.style?.palette), set: (on) => this.setOwnPalette(on) })];
+        if (isObj(this.theme?.style?.palette)) {
+          rows.push(this.sc('palette.canvas', 'color', 'Background', S), this.sc('palette.surface', 'color', 'Cards and panels', S), this.sc('palette.ink', 'color', 'Text', S), this.sc('palette.accent', 'color', 'Accent: buttons and links', S));
+        }
+        return rows;
+      }
+      if (part === 'fonts') return [this.sc('heading_font', 'font', 'Headings', S), this.sc('body_font', 'font', 'Text', S)];
+      return [
+        this.sc('base_size', 'slider', 'Text size', { ...S, min: 14, max: 20, at: 16, fmt: px, hint: 'Body text on every page. Headings keep their sizes.' }),
+        this.sc('radius', 'slider', 'Corner radius', { ...S, min: 0, max: 24, at: 8, fmt: px }),
+        this.sc('button', 'seg', 'Buttons', { ...S, options: [{ v: '', t: 'Template' }, { v: 'pill', t: 'Rounded' }, { v: 'square', t: 'Square' }], fallback: '' }),
+      ];
+    },
+    setOwnPalette(on) {
+      const st = this.styleTarget({ scope: 'site' });
+      if (!on) { delete st.palette; return; }
+      const p = this.paletteNow();
+      st.palette = { canvas: lc(p.canvas || '#ffffff'), surface: lc(p.surface || '#ffffff'), ink: lc(p.ink || '#111111'), accent: lc(this.accentHex(this.theme.accent_token)) };
+    },
+    siteWarnings() {
+      const p = cleanSite(this.theme?.style).palette;
+      if (!p) return [];
+      const out = [];
+      const r1 = contrast(p.ink, p.canvas);
+      const r2 = contrast(p.ink, p.surface);
+      const r3 = contrast('#ffffff', p.accent);
+      if (r1 < 4.5) out.push('Text on the background has a contrast of ' + r1.toFixed(1) + ':1. Aim for 4.5:1 so everyone can read it.');
+      if (r2 < 4.5) out.push('Text on cards has a contrast of ' + r2.toFixed(1) + ':1. Aim for 4.5:1 so everyone can read it.');
+      if (r3 < 4.5) out.push('White text on the accent has a contrast of ' + r3.toFixed(1) + ':1, so buttons use dark text. Pick a darker accent to keep white text.');
+      return out;
+    },
+    siteStyled() { return Object.keys(cleanSite(this.theme?.style)).length > 0; },
+    siteSummary() {
+      const s = cleanSite(this.theme?.style);
+      const bits = [];
+      if (s.palette) bits.push('Own colours');
+      if (s.heading_font) bits.push(this.fontInfo(s.heading_font)?.name || s.heading_font);
+      if (!bits.length && Object.keys(s).length) bits.push('Changed');
+      return bits.join(' · ') || 'Template';
+    },
+    resetSiteStyle() {
+      if (!this.siteStyled()) return;
+      this.theme.style = {};
+      this.dropErrors((k) => k.startsWith('theme:style'));
+      this.commitNow();
+      this.pushSiteStyle();
+      this.say('Site style is back to the template’s. Undo brings yours back.');
+    },
+
+    /* Live preview: the frame restyles a section's wrapper and the body (resources/js/editor-frame.js). */
+    styleCtx(header = false) {
+      return {
+        header,
+        image: (v) => { const i = this.imageInfo(v); return i && i.url ? i.url : null; },
+        stack: (k) => this.fontInfo(k)?.stack || null,
+      };
+    },
+    styleKey(sec) {
+      const header = sec.type === 'header';
+      const a = styleAttributes(cleanStyle(sec.style, header), this.styleCtx(header));
+      return { a, key: a.className + '|' + a.style };
+    },
+    pushStyle(id) {
+      if (!this.frameReady || !id) return;
+      const sec = GLOBALS.includes(id) ? this.theme?.sections?.[id] : this.sections.find((s) => s.id === id);
+      if (!sec) return;
+      const { a, key } = this.styleKey(sec);
+      if (frameAttrs[id] === key) return;
+      frameAttrs[id] = key;
+      this.postFrame({ type: 'style', id, className: a.className, style: a.style, fontUrls: this.fontUrls(a.fonts) });
+    },
+    syncStyles() {
+      this.sections.forEach((s) => this.pushStyle(s.id));
+      GLOBALS.forEach((k) => { if (this.theme?.sections?.[k]) this.pushStyle(k); });
+      this.pushSiteStyle();
+    },
+    /* Body variables: what the storefront layout puts there (template palette, accent token) under the site style. */
+    siteKey(style, theme) {
+      const a = siteStyleAttributes(cleanSite(style), this.styleCtx());
+      const base = {};
+      ['canvas', 'ink', 'surface'].forEach((k) => { if (isHex(this.palette[k])) base['--' + k] = lc(this.palette[k]); });
+      base['--accent'] = this.accentHex(theme ? theme.accent_token : 'template');
+      const css = inlineVars({ ...base, ...a.vars });
+      return { a, css, key: a.className + '|' + css };
+    },
+    pushSiteStyle() {
+      if (!this.frameReady || !this.theme) return;
+      const { a, css, key } = this.siteKey(this.theme.style, this.theme);
+      if (frameSite === key) return;
+      frameSite = key;
+      this.postFrame({ type: 'site-style', className: a.className, style: css, fontUrls: this.fontUrls(a.fonts) });
+    },
+    /* At each frame load: what the server drew (the saved drafts), so only differences are pushed. */
+    rememberFrame() {
+      frameAttrs = {};
+      frameSite = '';
+      try {
+        const p = JSON.parse(savedPage || '{}');
+        (Array.isArray(p.sections) ? p.sections : []).forEach((s) => { frameAttrs[s.id] = this.styleKey(s).key; });
+      } catch (e) { /* nothing saved yet */ }
+      try {
+        const t = JSON.parse(savedTheme || '{}');
+        GLOBALS.forEach((g) => { if (isObj(t.sections?.[g])) frameAttrs[g] = this.styleKey(t.sections[g]).key; });
+        if (isObj(t)) frameSite = this.siteKey(t.style, t).key;
+      } catch (e) { /* nothing saved yet */ }
+    },
+
     /* ---------- Addresses ("{id}" templates from the state, else built from the base) ---------- */
     url(name, id) {
       const t = this.urls[name];
@@ -779,6 +1547,7 @@ Alpine.data('editor', () => {
       });
     },
     showPanel(name) {
+      if (this.panel !== name) this.$nextTick(() => { const b = this.$el.querySelector('.ed-right__body'); if (b) b.scrollTop = 0; });
       this.panel = name;
       this.panelOpen = true;
       if (name !== 'section') { this.sel = null; this.postFrame({ type: 'select', sectionId: null, scroll: false }); }
@@ -854,6 +1623,8 @@ Alpine.data('editor', () => {
         const def = this.defs[sec.type];
         if (!def) return;
         def.fields.forEach((f) => { if (f.type === 'image' && typeof sec.settings[f.key] === 'number') ids.add(sec.settings[f.key]); });
+        const styleImage = getPath(sec.style, 'background.image');
+        if (typeof styleImage === 'number') ids.add(styleImage);
         sec.blocks.forEach((b) => (blockDefs(def)[b.type]?.fields || []).forEach((f) => { if (f.type === 'image' && typeof b.settings[f.key] === 'number') ids.add(b.settings[f.key]); }));
       };
       this.sections.forEach(scan);
@@ -1201,7 +1972,8 @@ Alpine.data('editor', () => {
       const jobs = [];
       if (this.dirtyPage && this.page) {
         const sentSnap = this.pageSnapshot();
-        const sent = plain(this.sections);
+        // Styles go out cleaned (no defaults); an unstyled section sends no style at all.
+        const sent = plain(this.sections).map((s) => { const st = cleanStyle(s.style, false); if (Object.keys(st).length) s.style = st; else delete s.style; return s; });
         const pageId = this.page.id;
         const body = { title: this.page.title, visible: this.page.visible, seo_title: this.page.seo_title, seo_description: this.page.seo_description, sections: sent };
         // The home page has no address of its own (an empty slug would arrive as null and fail validation).
@@ -1224,7 +1996,9 @@ Alpine.data('editor', () => {
       if (this.dirtyTheme && this.theme) {
         const sentTheme = JSON.stringify(this.theme);
         const t = plain(this.theme);
-        jobs.push(api('PUT', this.urls.theme, { template_key: t.template_key, accent_token: t.accent_token, sections: t.sections, menus: t.menus, seo: t.seo }).then((r) => {
+        GLOBALS.forEach((g) => { const sec = t.sections[g]; if (!sec) return; const st = cleanStyle(sec.style, g === 'header'); if (Object.keys(st).length) sec.style = st; else delete sec.style; });
+        const siteStyle = cleanSite(t.style);
+        jobs.push(api('PUT', this.urls.theme, { template_key: t.template_key, accent_token: t.accent_token, sections: t.sections, menus: t.menus, seo: t.seo, style: Object.keys(siteStyle).length ? siteStyle : null }).then((r) => {
           anySaved = true;
           savedTheme = sentTheme;
           this.dropErrors((k) => k.startsWith('theme:') || k.startsWith('menus:') || GLOBALS.some((g) => k.startsWith(g + ':')));
@@ -1280,11 +2054,26 @@ Alpine.data('editor', () => {
       const k = keys[0];
       const [scope, path] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
       if (scope === 'page') { this.showPanel('page'); this.$nextTick(() => document.getElementById('pg-' + path.replace('seo_', 'seo-'))?.focus()); return; }
-      if (scope === 'theme') { this.showPanel('theme'); return; }
+      if (scope === 'theme') {
+        this.showPanel(path.startsWith('style') ? 'site-style' : 'theme');
+        if (path.startsWith('style.')) this.$nextTick(() => this.$nextTick(() => document.getElementById('st-site-' + path.slice(6).replace(/\./g, '-'))?.focus()));
+        return;
+      }
       if (scope === 'menus') { this.menusTab = path.startsWith('footer') ? 'footer' : 'header'; this.showPanel('menus'); return; }
       const global = GLOBALS.includes(scope);
       if (!global && !this.sections.some((s) => s.id === scope)) return;
       this.select(global ? 'global' : 'page', scope);
+      if (path.startsWith('style')) {
+        // A style value the server refused: open the Style tab and the group, then the control.
+        this.ptab = 'style';
+        const group = { background: 'bg', text: 'text', type: 'type', spacing: 'space', visibility: 'vis' }[path.split('.')[1]];
+        if (group) this.sgOpen[group] = true;
+        this.$nextTick(() => this.$nextTick(() => {
+          const el = document.getElementById('st-' + scope + '-' + path.slice(6).replace(/\./g, '-'));
+          if (el) { el.focus({ preventScroll: false }); el.scrollIntoView({ block: 'nearest' }); }
+        }));
+        return;
+      }
       const fm = /^settings\.(.+)$/.exec(path) || /^blocks\.(\d+)\.settings\.(.+)$/.exec(path);
       if (fm) this.focusField(fm.length === 3 ? 'blocks.' + fm[1] + '.' + fm[2] : fm[1]);
     },
@@ -1562,6 +2351,7 @@ Alpine.data('editor', () => {
       this.frameLoading = true;
       this.previewStale = false;
       frameIds = this.sections.map((s) => s.id);
+      this.rememberFrame();
       f.src = this.previewSrc();
     },
     reloadFrame() {
@@ -1572,6 +2362,7 @@ Alpine.data('editor', () => {
       this.frameLoading = true;
       this.previewStale = false;
       frameIds = this.sections.map((s) => s.id);
+      this.rememberFrame();
       f.src = this.previewSrc() + '&t=' + Date.now();
     },
     frameLoaded() {
@@ -1612,6 +2403,7 @@ Alpine.data('editor', () => {
       };
       this.sections.forEach((s) => push(s, s.id));
       GLOBALS.forEach((k) => { if (this.theme?.sections?.[k]) push(this.theme.sections[k], k); });
+      this.syncStyles();
     },
     onFrameMessage(e) {
       const f = this.$refs.frame;
@@ -1623,6 +2415,7 @@ Alpine.data('editor', () => {
           this.frameReady = true;
           this.frameLoading = false;
           this.postFrame({ type: 'init', fields: this.frameFields() });
+          this.syncStyles();
           try { if (keepScroll) f.contentWindow.scrollTo(0, keepScroll); } catch (err) { /* ignore */ }
           if (this.sel) this.postFrame({ type: 'select', sectionId: this.sel.id, scroll: !keepScroll });
           break;

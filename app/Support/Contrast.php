@@ -18,7 +18,8 @@ final class Contrast
         return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
     }
 
-    private static function luminance(string $hex): float
+    /** Relative luminance of #rrggbb (0 black … 1 white). */
+    public static function luminance(string $hex): float
     {
         $hex = ltrim($hex, '#');
         $channels = [];
