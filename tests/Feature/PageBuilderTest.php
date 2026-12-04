@@ -573,7 +573,9 @@ class PageBuilderTest extends TestCase
         $this->assertStringContainsString('migrate-shop: 4 migrated', $output);
         $this->inTenant($site, function (): void {
             $this->assertTrue(DB::getSchemaBuilder()->hasTable('site_pages'));
-            $this->assertSame(11, DB::table('migrations')->count());
+            // Every tenant migration a store has: the shared folder plus the store folder.
+            $expected = count(glob(database_path('migrations/tenant/*.php'))) + count(glob(database_path('migrations/tenant/Ecommerce/*.php')));
+            $this->assertSame($expected, DB::table('migrations')->count());
         });
         [$code, $output] = $this->command('sites:migrate');
         $this->assertSame(0, $code, $output);

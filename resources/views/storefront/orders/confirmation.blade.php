@@ -46,7 +46,7 @@
                             @php($image = $item->product_image_path ? global_asset('storage/'.$item->product_image_path) : null)
                             <li class="sf-line">
                                 <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="112" height="112">@else<div class="sf-card__ph" aria-hidden="true" style="font-size:22px">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</div>@endif</div>
-                                <div><div class="sf-line__top"><h3>{{ $item->product_name }}</h3><span class="num">{{ Money::format($item->line_total_minor) }}</span></div><p class="sf-line__meta">Qty {{ $item->quantity }} × {{ Money::format($item->unit_price_minor) }}</p></div>
+                                <div><div class="sf-line__top"><h3>{{ $item->product_name }}</h3><span class="num">{{ Money::format($item->line_total_minor) }}</span></div>@if ($item->variantLabel() !== null)<p class="sf-line__meta sfc-variant">{{ $item->variantLabel() }}</p>@endif<p class="sf-line__meta">Qty {{ $item->quantity }} × {{ Money::format($item->unit_price_minor) }}</p></div>
                             </li>
                         @endforeach
                     </ul>

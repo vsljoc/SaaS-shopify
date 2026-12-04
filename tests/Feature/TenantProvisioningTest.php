@@ -96,7 +96,9 @@ class TenantProvisioningTest extends TestCase
             try {
                 $this->assertSame($tenant->schema_name, DB::scalar('select current_schema()'));
                 $this->assertTrue(Gate::forUser($this->owner)->allows('manage', $tenant));
-                $expected = $tenant->site_type === 'ecommerce' ? 11 : 9;
+                // The shared tenant folder plus the site kind's own folder.
+                $expected = count(glob(database_path('migrations/tenant/*.php')))
+                    + count(glob(database_path('migrations/tenant/'.($tenant->site_type === 'ecommerce' ? 'Ecommerce' : 'Dynamicwebsite').'/*.php')));
                 $this->assertSame($expected, DB::table('migrations')->count());
                 $this->assertTrue(DB::table('migrations')->where('migration', $version.'_create_shample_table')->exists());
                 // Provisioning seeds the template preset: the theme document and draft pages.

@@ -12,7 +12,8 @@ namespace App\Site\Sections;
  *   text, textarea  string (plain; always escaped on output)
  *   richtext        string (sanitised HTML: p, br, strong, em, a, ul, ol, li, h2, h3)
  *   image           int media id, "demo:<name>" (template sample art) or null
- *   link            {kind: "page"|"url"|"none", page: ?int, url: ?string}
+ *   link            {kind: "page"|"url"|"none", page: ?int, url: ?string}, or on stores
+ *                   {kind: "category"|"collection"|"product", page: null, url: null, id: int}
  *   select          one of the option keys
  *   toggle          bool
  *   range           int clamped to min..max
@@ -20,10 +21,17 @@ namespace App\Site\Sections;
  *   products        list<int> product ids (max n)
  *   page            ?int page id
  *   project         ?int project id (null = the newest published project)
+ *   category        ?int category id (stores)
+ *   categories      list<int> category ids (max n, default 12; stores)
+ *   collection      ?int collection id (stores)
  */
 final class Field
 {
-    public const TYPES = ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page', 'project'];
+    public const TYPES = ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page', 'project', 'category', 'categories', 'collection'];
+
+    /** Link kinds; the last three point into a store's catalogue. */
+    public const LINK_KINDS = ['none', 'page', 'url', 'category', 'collection', 'product'];
+    public const CATALOGUE_LINK_KINDS = ['category', 'collection', 'product'];
 
     private bool $required = false;
     private ?string $help = null;
@@ -139,6 +147,28 @@ final class Field
     public static function project(string $key, string $label): self
     {
         return new self('project', $key, $label);
+    }
+
+    /** One category of a store (stored as its id); null when none is chosen. */
+    public static function category(string $key, string $label): self
+    {
+        return new self('category', $key, $label);
+    }
+
+    /** Categories of a store in the owner's order (ids, at most $max). */
+    public static function categories(string $key, string $label, int $max = 12): self
+    {
+        $f = new self('categories', $key, $label);
+        $f->max = $max;
+        $f->default = [];
+
+        return $f;
+    }
+
+    /** One collection of a store (stored as its id); null when none is chosen. */
+    public static function collection(string $key, string $label): self
+    {
+        return new self('collection', $key, $label);
     }
 
     public function required(bool $required = true): self

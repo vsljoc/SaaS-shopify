@@ -101,8 +101,11 @@ class SiteMediaRepository implements MediaLookup
     }
 
     /**
-     * Deletes the row unless a page (draft or live) or the theme uses the picture. Pages and the
-     * theme are locked while checking, so nothing can start using it in between.
+     * Deletes the row unless a page (draft or live), the theme, or the store catalogue (a product's
+     * gallery or variant picture, a category's tile or banner, a collection's picture) uses it.
+     * Pages and the theme are locked while checking; catalogue saves take a share lock on the
+     * pictures they point at (assertExistForCurrentTenant(..., share: true)), so nothing can start
+     * using the picture in between.
      *
      * @return array{deleted: bool, used_on: list<string>, files: list<string>}
      */
@@ -127,6 +130,7 @@ class SiteMediaRepository implements MediaLookup
                         }
                     }
                 }
+                $usedOn += $this->catalogueUses($db, (int) $media->id);
                 if ($usedOn !== []) {
                     return ['deleted' => false, 'used_on' => array_values($usedOn), 'files' => []];
                 }
@@ -145,12 +149,14 @@ class SiteMediaRepository implements MediaLookup
      *
      * @throws ValidationException
      */
-    public function assertExistForCurrentTenant(array $mediaIds): void
+    public function assertExistForCurrentTenant(array $mediaIds, bool $share = false): void
     {
         if ($mediaIds === []) {
             return;
         }
-        $found = array_map('intval', SiteMedia::query()->whereIn('id', array_values(array_unique($mediaIds)))->pluck('id')->all());
+        // share: hold the rows until the caller's transaction ends, so a delete waits for it.
+        $found = array_map('intval', SiteMedia::query()->whereIn('id', array_values(array_unique($mediaIds)))
+            ->when($share, fn ($q) => $q->sharedLock())->pluck('id')->all());
         $errors = [];
         foreach ($mediaIds as $path => $id) {
             if (! in_array($id, $found, true)) {
@@ -160,5 +166,37 @@ class SiteMediaRepository implements MediaLookup
         if ($errors !== []) {
             throw ValidationException::withMessages($errors);
         }
+    }
+
+    /**
+     * Store catalogue places that use the picture, named for the owner ("Product: Chanderi saree").
+     * Websites (no catalogue tables) have none. At most 10 of each kind are named.
+     *
+     * @return array<string, string>
+     */
+    private function catalogueUses(\Illuminate\Database\ConnectionInterface $db, int $mediaId): array
+    {
+        if (! $db->getSchemaBuilder()->hasTable('site_product_images')) {
+            return [];
+        }
+        $uses = [];
+        $kinds = [
+            'product' => ['Product', $db->table('site_products as p')->where(fn ($q) => $q
+                ->whereExists(fn ($s) => $s->selectRaw('1')->from('site_product_images as i')->whereColumn('i.product_id', 'p.id')->where('i.media_id', $mediaId))
+                ->orWhereExists(fn ($s) => $s->selectRaw('1')->from('site_product_variants as v')->whereColumn('v.product_id', 'p.id')->where('v.media_id', $mediaId)))],
+            'category' => ['Category', $db->table('site_categories as p')->where(fn ($q) => $q->where('p.image_media_id', $mediaId)->orWhere('p.banner_media_id', $mediaId))],
+            'collection' => ['Collection', $db->table('site_collections as p')->where('p.image_media_id', $mediaId)],
+        ];
+        foreach ($kinds as $key => [$label, $query]) {
+            $total = (clone $query)->count();
+            foreach ($query->orderBy('p.name')->orderBy('p.id')->limit(10)->get(['p.id', 'p.name']) as $row) {
+                $uses[$key.$row->id] = $label.': '.$row->name;
+            }
+            if ($total > 10) {
+                $uses[$key.'-more'] = ($total - 10).' more '.strtolower($label === 'Category' ? 'categories' : $label.'s');
+            }
+        }
+
+        return $uses;
     }
 }

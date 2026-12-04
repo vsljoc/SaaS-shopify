@@ -11,6 +11,8 @@ use App\Repositories\SiteProjectRepository;
 use App\Services\SitePreviewService;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontReviewService;
+use App\Site\Catalogue\ProductPage;
+use App\Site\Catalogue\StoreCatalogue;
 use App\Site\Sections\Renderer;
 use App\Site\SiteRenderContextFactory;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -80,22 +82,39 @@ class PublicSiteController extends Controller
         // Render a missing product while the tenant is still initialised, so the store-styled 404 applies.
         return $initialize->handle($request, function () use ($request, $slug): Response {
             try {
-                return $this->publishedProduct($slug);
+                return $this->publishedProduct($request, $slug);
             } catch (NotFoundHttpException|ModelNotFoundException $e) {
                 return app(ExceptionHandler::class)->render($request, $e);
             }
         });
     }
 
-    private function publishedProduct(string $slug): Response
+    /**
+     * The product page: gallery, variant pickers (?variant= preselects one), MRP and discount,
+     * details table, reviews, breadcrumbs by primary category and related products.
+     */
+    private function publishedProduct(Request $request, string $slug): Response
     {
         $site = tenancy()->tenant;
         abort_unless($site->site_type === 'ecommerce' && $this->storefront->isPublished(), 404);
-        $product = $this->products->publishedBySlugForCurrentTenant($slug);
-        $reviews = app(StorefrontReviewService::class)->forProduct($product->id);
-        $moreProducts = $this->products->publishedExceptForCurrentTenant($product->id, 3);
+        $ctx = $this->contexts->forPublic($site, $request);
+        $page = new ProductPage($ctx->catalogue() ?? StoreCatalogue::current());
+        $product = $page->find($slug);
+        abort_unless($product, 404);
+        $gallery = $page->gallery($product);
+        $variants = $page->variantData($product, $gallery, $page->preselect($product, $request->query('variant')));
 
-        return response()->view('sites.product-detail', $this->storefront->branding() + compact('product', 'reviews', 'moreProducts'));
+        return response()->view('sites.product-detail', $this->storefront->branding($ctx) + [
+            'product' => $product,
+            'gallery' => $gallery,
+            'variantData' => $variants,
+            'details' => ProductPage::details($product),
+            'crumbs' => $page->breadcrumbs($product, $ctx),
+            'primary' => $page->primaryCategory($product),
+            'related' => $page->related($product),
+            'reviews' => app(StorefrontReviewService::class)->forProduct($product->id),
+            'currentUrl' => $ctx->pageUrl('products/'.$product->slug),
+        ]);
     }
 
     public function project(Request $request, InitializeActiveTenant $initialize, string $slug): Response

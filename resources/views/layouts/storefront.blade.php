@@ -18,6 +18,7 @@
     if ($legacy) {
         $ctx = \App\Site\Sections\LegacyContext::make($site, $content ?? [], $template, (bool) ($preview ?? false), (bool) ($templateDemo ?? false));
     }
+    // Optional $noindex (filtered or sorted listings, search) keeps the page out of search engines.
     $theme = $ctx->theme;
     $manifest = $ctx->template;
     $renderer = app(\App\Site\Sections\Renderer::class);
@@ -56,10 +57,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $docTitle }}</title>
 @if ($description !== '')<meta name="description" content="{{ $description }}">@endif
-@if ($private)<meta name="robots" content="noindex,nofollow">@endif
+@if ($private)<meta name="robots" content="noindex,nofollow">@elseif ($noindex ?? false)<meta name="robots" content="noindex,follow">@endif
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{{ $manifest['fonts'] }}" rel="stylesheet">
 @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
+@if ($ctx->isStore())
+@vite('resources/js/storefront-catalogue.js')
+@endif
 @if ($ctx->editing)
 @vite('resources/js/editor-frame.js')
 @endif

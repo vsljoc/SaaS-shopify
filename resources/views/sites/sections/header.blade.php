@@ -1,9 +1,14 @@
 {{--
     Site header (site-wide): logo or name, the header menu (one level of children as a disclosure
     dropdown on desktop, nested in the drawer on phones), store icons, an optional button.
+    On stores, a menu item that links to a category with sub-categories opens a mega menu on
+    desktop (its sub-categories as columns, their own sub-categories as links, the category
+    picture) and an accordion in the phone drawer (design/pages/store-mega-menu.html); both are
+    disclosures that open with Enter or Space and close with Escape.
     Shared by the layout before this renders: $sfCart ['count', 'shopper'] and $sfCurrentUrl.
 --}}
 @php
+    use App\Site\Catalogue\StoreMenu;
     use App\Site\Sections\SectionView as V;
     use Illuminate\Support\Str;
 
@@ -12,7 +17,7 @@
     $brand = trim((string) $settings['brand']) !== '' ? trim((string) $settings['brand']) : (string) $ctx->site->store_name;
     $logo = $ctx->image($settings['logo']);
     $home = $ctx->theme['_home'] ?? $ctx->pageUrl('');
-    $items = $settings['show_menu'] ? V::menu($ctx, 'header', $sfCurrentUrl ?? null) : [];
+    $items = $settings['show_menu'] ? StoreMenu::header($ctx, $sfCurrentUrl ?? null) : [];
     $cart = $sfCart ?? ['count' => 0, 'shopper' => null];
     $count = (int) ($cart['count'] ?? 0);
     $signedIn = ! empty($cart['shopper']);
@@ -38,8 +43,32 @@
             <nav class="sf-nav" aria-label="Main">
                 <ul class="sf-menu" role="list">
                     @foreach ($items as $n => $item)
-                        <li class="sf-menu__item{{ $item['children'] ? ' sf-menu__item--parent' : '' }}">
-                            @if ($item['children'])
+                        <li class="sf-menu__item{{ $item['children'] || $item['mega'] ? ' sf-menu__item--parent' : '' }}{{ $item['mega'] ? ' cat-mega-item' : '' }}">
+                            @if ($item['mega'])
+                                @php($mega = $item['mega'])
+                                <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
+                                <button class="sf-menu__toggle" type="button" aria-expanded="false" aria-controls="sf-sub-{{ $n }}" data-sf-sub><span class="sr-only">More in {{ $item['label'] }}</span><x-icon name="chevron-down" class="" /></button>
+                                <div class="cat-mega" id="sf-sub-{{ $n }}">
+                                    <div class="wrap cat-mega__inner">
+                                        <div>
+                                            <div class="cat-mega__cols">
+                                                @foreach ($mega['columns'] as $column)
+                                                    <div class="cat-mega__col">
+                                                        <a class="cat-mega__head" href="{{ $column['href'] }}"@if ($column['current']) aria-current="page"@endif>{{ $column['label'] }}</a>
+                                                        @if ($column['links'] !== [])
+                                                            <ul role="list">@foreach ($column['links'] as $link)<li><a href="{{ $link['href'] }}"@if ($link['current']) aria-current="page"@endif>{{ $link['label'] }}</a></li>@endforeach</ul>
+                                                        @endif
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                            <a class="cat-mega__all" href="{{ $item['href'] }}">{{ $mega['all'] }} @include('sites.catalogue.glyph', ['name' => 'arrow'])</a>
+                                        </div>
+                                        @if ($mega['image'] || $mega['tagline'] !== '')
+                                            <div class="cat-mega__feature"><a href="{{ $item['href'] }}">@if ($mega['image'])<span class="cat-mega__pic"><img src="{{ $mega['image']['url'] }}"@if (($mega['image']['srcset'] ?? '') !== '') srcset="{{ $mega['image']['srcset'] }}" sizes="300px"@endif alt="" width="{{ $mega['image']['width'] ?? 800 }}" height="{{ $mega['image']['height'] ?? 600 }}" loading="lazy"></span>@endif<strong>{{ $mega['name'] }}</strong>@if ($mega['tagline'] !== '')<span>{{ $mega['tagline'] }}</span>@endif</a></div>
+                                        @endif
+                                    </div>
+                                </div>
+                            @elseif ($item['children'])
                                 @if ($item['href'])
                                     <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
                                     <button class="sf-menu__toggle" type="button" aria-expanded="false" aria-controls="sf-sub-{{ $n }}" data-sf-sub><span class="sr-only">More in {{ $item['label'] }}</span><x-icon name="chevron-down" class="" /></button>
@@ -80,6 +109,28 @@
             <div class="sf-drawer__head"><strong>{{ $brand }}</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><x-icon name="close" class="" /></button></div>
             <nav aria-label="Mobile">
                 @foreach ($items as $item)
+                    @if ($item['mega'])
+                        <details class="cat-acc"@if ($item['current']) open @endif>
+                            <summary>{{ $item['label'] }}</summary>
+                            <div class="cat-acc__body">
+                                <a class="cat-acc__all" href="{{ $item['href'] }}"@if (rtrim((string) $item['href'], '/') === rtrim((string) ($sfCurrentUrl ?? ''), '/')) aria-current="page"@endif>{{ $item['mega']['all'] }}</a>
+                                @foreach ($item['mega']['columns'] as $column)
+                                    @if ($column['links'] !== [])
+                                        <details class="cat-acc cat-acc--sub"@if ($column['current'] || in_array(true, array_column($column['links'], 'current'), true)) open @endif>
+                                            <summary>{{ $column['label'] }}</summary>
+                                            <div class="cat-acc__body">
+                                                <a class="cat-acc__all" href="{{ $column['href'] }}"@if ($column['current']) aria-current="page"@endif>All {{ mb_strtolower($column['label']) }}</a>
+                                                @foreach ($column['links'] as $link)<a href="{{ $link['href'] }}"@if ($link['current']) aria-current="page"@endif>{{ $link['label'] }}</a>@endforeach
+                                            </div>
+                                        </details>
+                                    @else
+                                        <a href="{{ $column['href'] }}"@if ($column['current']) aria-current="page"@endif>{{ $column['label'] }}</a>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </details>
+                        @continue
+                    @endif
                     @if ($item['href'])
                         <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
                     @else

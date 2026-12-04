@@ -32,7 +32,11 @@ class StorefrontOrderRepository
         return Order::query()
             ->where('order_number', $orderNumber)
             ->where('customer_id', $customerId)
-            ->with(['items.product:id,slug,status', 'statusHistory' => fn ($query) => $query->reorder()->orderBy('created_at')->orderBy('id')])
+            ->with([
+                'items' => fn ($query) => $query->orderBy('id'),
+                'items.product:id,slug,status',
+                'statusHistory' => fn ($query) => $query->reorder()->orderBy('created_at')->orderBy('id'),
+            ])
             ->firstOrFail();
     }
 

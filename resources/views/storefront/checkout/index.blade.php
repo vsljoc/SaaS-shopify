@@ -122,10 +122,10 @@
                 <div class="sfc-panel-head"><h2 id="sum-title">Order summary</h2><a class="sf-link" href="{{ route('storefront.cart') }}">Edit cart</a></div>
                 <ul class="sf-lines sfc-mini" role="list">
                     @foreach ($lines as $line)
-                        @php($image = $line->product?->image_path ? global_asset('storage/'.$line->product->image_path) : null)
+                        @php($image = $line->imageUrl())
                         <li class="sf-line">
                             <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="112" height="112" loading="lazy">@else<div class="sf-card__ph" aria-hidden="true" style="font-size:22px">{{ mb_strtoupper(mb_substr($line->name(), 0, 1)) }}</div>@endif</div>
-                            <div><div class="sf-line__top"><h3>{{ $line->name() }}</h3><span class="num">{{ Money::format($line->totalMinor()) }}</span></div><p class="sf-line__meta">Qty {{ $line->item->quantity }}</p></div>
+                            <div><div class="sf-line__top"><h3>{{ $line->name() }}</h3><span class="num">{{ Money::format($line->totalMinor()) }}</span></div>@if ($line->variantTitle() !== null)<p class="sf-line__meta sfc-variant">{{ $line->variantTitle() }}</p>@endif<p class="sf-line__meta">Qty {{ $line->item->quantity }}</p></div>
                         </li>
                     @endforeach
                 </ul>

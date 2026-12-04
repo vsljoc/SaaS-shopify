@@ -8,6 +8,7 @@ use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Middleware\InitializeActiveTenant;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\StorefrontCatalogueController;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Controllers\TenantAssetsController;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
@@ -23,6 +24,16 @@ Route::get('/', [PublicSiteController::class, 'home'])->middleware('web')->name(
 Route::get('/products/{slug}', [PublicSiteController::class, 'product'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->middleware('web')->name('tenant.products.show');
+// The catalogue (STORE.md §2). Like the product page, the controller starts tenancy itself so a
+// missing category or collection renders the store-styled 404.
+Route::get('/shop', [StorefrontCatalogueController::class, 'shop'])->middleware('web')->name('tenant.shop');
+Route::get('/shop/{path}', [StorefrontCatalogueController::class, 'category'])
+    ->where('path', '[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,3}')
+    ->middleware('web')->name('tenant.shop.category');
+Route::get('/collections/{slug}', [StorefrontCatalogueController::class, 'collection'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->middleware('web')->name('tenant.collections.show');
+Route::get('/search', [StorefrontCatalogueController::class, 'search'])->middleware('web')->name('tenant.search');
 Route::get('/work/{slug}', [PublicSiteController::class, 'project'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->middleware('web')->name('tenant.projects.show');

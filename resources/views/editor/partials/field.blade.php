@@ -198,6 +198,56 @@
         </div>
     </template>
 
+    {{-- One of the store's categories (hidden ones are marked; they show nothing on the live site) --}}
+    <template x-if="row.f.type === 'category'">
+        <div class="field">
+            <label class="label" :for="row.id" x-text="row.f.label"></label>
+            <p class="error" :id="row.id + '-err'" x-show="err(row.err)" x-text="err(row.err)"></p>
+            <select class="select" :id="row.id" x-on:change="setValue(row, $event.target.value === '' ? null : Number($event.target.value))" :aria-describedby="described(row)" :disabled="!categories.length">
+                <option value="" :selected="row.obj[row.f.key] == null" x-text="categories.length ? 'No category' : 'No categories yet'"></option>
+                <template x-for="c in categories" :key="c.id"><option :value="c.id" x-text="c.label + (c.visible ? '' : ' (hidden)')" :selected="c.id === row.obj[row.f.key]"></option></template>
+            </select>
+            <p class="hint" :id="row.id + '-hint'" x-text="categories.length ? (row.f.help || '') : 'Add categories under Categories in the site admin.'" x-show="row.f.help || !categories.length"></p>
+        </div>
+    </template>
+
+    {{-- Several categories in order (tabs, tiles) --}}
+    <template x-if="row.f.type === 'categories'">
+        <div class="field">
+            <div class="ed-label-row"><p class="label" :id="row.id + '-label'" x-text="row.f.label"></p><span class="ed-count" x-text="row.obj[row.f.key].length + ' of ' + (row.f.max || 12)"></span></div>
+            <p class="error" :id="row.id + '-err'" x-show="err(row.err)" x-text="err(row.err)"></p>
+            <ol class="ed-prods" :aria-labelledby="row.id + '-label'" x-show="row.obj[row.f.key].length">
+                <template x-for="(cid, ci) in row.obj[row.f.key]" :key="cid">
+                    <li class="ed-prod">
+                        <span class="ed-prod__text"><span class="ed-prod__name" x-text="categoryLabel(cid) || 'A deleted category'"></span><span class="ed-prod__meta" x-text="categoryVisible(cid) ? '' : 'Hidden from shoppers'"></span></span>
+                        <button class="ed-ib" type="button" x-on:click="moveListValue(row, ci, -1)" :disabled="ci === 0" :aria-label="'Move ' + (categoryLabel(cid) || 'category') + ' up'"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+                        <button class="ed-ib" type="button" x-on:click="moveListValue(row, ci, 1)" :disabled="ci === row.obj[row.f.key].length - 1" :aria-label="'Move ' + (categoryLabel(cid) || 'category') + ' down'"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+                        <button class="ed-ib ed-ib--bad" type="button" x-on:click="removeListValue(row, ci)" :aria-label="'Remove ' + (categoryLabel(cid) || 'category')"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+                    </li>
+                </template>
+            </ol>
+            <label class="sr-only" :for="row.id">Add a category</label>
+            <select class="select" :id="row.id" x-on:change="addListValue(row, $event.target.value); $event.target.value = ''" :disabled="!categories.length || row.obj[row.f.key].length >= (row.f.max || 12)" :aria-describedby="described(row)">
+                <option value="" x-text="categories.length ? 'Add a category…' : 'No categories yet'"></option>
+                <template x-for="c in categories.filter((x) => !row.obj[row.f.key].includes(x.id))" :key="c.id"><option :value="c.id" x-text="c.label + (c.visible ? '' : ' (hidden)')"></option></template>
+            </select>
+            <p class="hint" :id="row.id + '-hint'" x-text="row.f.help || 'Shown in this order. Hidden categories are left out on the live site.'"></p>
+        </div>
+    </template>
+
+    {{-- One of the store's collections (drafts are marked; they show nothing on the live site) --}}
+    <template x-if="row.f.type === 'collection'">
+        <div class="field">
+            <label class="label" :for="row.id" x-text="row.f.label"></label>
+            <p class="error" :id="row.id + '-err'" x-show="err(row.err)" x-text="err(row.err)"></p>
+            <select class="select" :id="row.id" x-on:change="setValue(row, $event.target.value === '' ? null : Number($event.target.value))" :aria-describedby="described(row)" :disabled="!collections.length">
+                <option value="" :selected="row.obj[row.f.key] == null" x-text="collections.length ? 'No collection' : 'No collections yet'"></option>
+                <template x-for="c in collections" :key="c.id"><option :value="c.id" x-text="c.name + (c.status === 'published' ? '' : ' (draft)')" :selected="c.id === row.obj[row.f.key]"></option></template>
+            </select>
+            <p class="hint" :id="row.id + '-hint'" x-text="collections.length ? (row.f.help || '') : 'Add collections under Collections in the site admin.'" x-show="row.f.help || !collections.length"></p>
+        </div>
+    </template>
+
     <template x-if="!knownType(row.f.type)">
         <p class="hint" x-text="row.f.label + ': this setting cannot be changed in the editor yet.'"></p>
     </template>

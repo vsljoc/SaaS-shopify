@@ -20,7 +20,7 @@ final class PageSlugs
 
     public const RESERVED = [
         'account', 'cart', 'checkout', 'order', 'products', 'collections', 'work', 'blog',
-        'search', 'tenancy', 'storage', 'build', 'images', 'up', 'api', 'admin',
+        'search', 'shop', 'tenancy', 'storage', 'build', 'images', 'up', 'api', 'admin',
     ];
 
     private static ?array $routeSegments = null;

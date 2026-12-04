@@ -72,6 +72,8 @@
 /* ---------- Cart ---------- */
 .sfc-flash { margin-bottom: clamp(16px, 2.4vw, 24px); }
 .sf-line__top .num { white-space: nowrap; font-weight: 600; }
+/* The variant bought ("Indigo / M") reads in ink, above the muted price line. */
+.sf-line__meta.sfc-variant { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
 .sf-line__actions .sf-qty.sfc-qty { width: 140px; }
 .sf-line__actions form { display: contents; }
 .sfc-line-warn { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 600; color: #7a4f00; }

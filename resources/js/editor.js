@@ -18,7 +18,7 @@ const MEDIA_MAX = 8 * 1024 * 1024;
 const MENU_MAX = 40;
 const LINK_URL = /^(\/[^\s]*|https?:\/\/[^\s]+|mailto:[^\s]+|tel:[+0-9 ()-]+|#[a-z0-9_-]+)$/i;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const RESERVED = ['account', 'cart', 'checkout', 'order', 'products', 'collections', 'work', 'blog', 'search', 'tenancy', 'storage', 'build', 'images', 'up', 'api', 'admin'];
+const RESERVED = ['account', 'cart', 'checkout', 'order', 'products', 'collections', 'work', 'blog', 'search', 'shop', 'tenancy', 'storage', 'build', 'images', 'up', 'api', 'admin'];
 
 /* ---------- Small helpers ---------- */
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -74,10 +74,14 @@ const artFor = (def) => {
 };
 
 /* ---------- Document normalising (stored shapes in BUILDER.md §1) ---------- */
+/* Links: none, page, url; on stores also category, collection and product, which carry an id. */
+const CATALOGUE_KINDS = ['category', 'collection', 'product'];
 function normLink(v, fallback) {
   const d = isObj(v) ? v : isObj(fallback) ? fallback : {};
-  const kind = d.kind === 'page' || d.kind === 'url' ? d.kind : 'none';
-  return { kind, page: kind === 'page' && d.page != null ? Number(d.page) : null, url: kind === 'url' && typeof d.url === 'string' ? d.url : null };
+  const kind = d.kind === 'page' || d.kind === 'url' || CATALOGUE_KINDS.includes(d.kind) ? d.kind : 'none';
+  const link = { kind, page: kind === 'page' && d.page != null ? Number(d.page) : null, url: kind === 'url' && typeof d.url === 'string' ? d.url : null };
+  if (CATALOGUE_KINDS.includes(kind)) link.id = Number(d.id) > 0 ? Number(d.id) : null;
+  return link;
 }
 function normValue(f, v) {
   switch (f.type) {
@@ -104,6 +108,10 @@ function normValue(f, v) {
       return Array.isArray(v) ? v.map(Number).filter((n) => n > 0) : [];
     case 'page':
       return v == null || v === '' ? null : Number(v);
+    case 'category': case 'collection':
+      return Number(v) > 0 ? Number(v) : null;
+    case 'categories':
+      return Array.isArray(v) ? v.map(Number).filter((n) => n > 0) : [];
     default:
       return v ?? plain(f.default) ?? null;
   }
@@ -214,6 +222,8 @@ Alpine.data('editor', () => {
     themeStatus: null,
     media: {},
     products: {},
+    categories: [],     // stores: [{id, name, label ("Cloth › Wear"), depth, visible}] in tree order
+    collections: [],    // stores: [{id, name, slug, status}]
 
     sel: null,          // {scope: 'page'|'global', id}
     panel: 'page',      // section | page | theme | menus | revisions
@@ -256,6 +266,7 @@ Alpine.data('editor', () => {
     dlg: { title: '', text: '', ok: 'Confirm', cancel: 'Cancel', alt: '', danger: false },
     revs: { doc: null, list: [], loading: false, error: '', busy: null },
     psearch: { key: null, q: '', results: [], loading: false, error: '' },
+    lsearch: { key: null, q: '', results: [], loading: false, error: '' }, // product links
 
     /* ---------- Start ---------- */
     init() {
@@ -319,6 +330,8 @@ Alpine.data('editor', () => {
       this.palette = isObj(s.template_theme) ? s.template_theme : isObj(s.template?.theme) ? s.template.theme : isObj(s.palette) ? s.palette : {};
       this.pages = (Array.isArray(s.pages) ? s.pages : []).map((p) => ({ id: Number(p.id), title: String(p.title ?? ''), slug: String(p.slug ?? ''), kind: p.kind === 'home' ? 'home' : 'page', visible: p.visible !== false, status: p.status || 'draft' }));
       if (s.site) this.site = { ...this.site, ...(s.site.kind || s.site.site_type ? { kind: s.site.kind || s.site.site_type } : {}) };
+      if (Array.isArray(s.categories)) this.categories = s.categories.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), label: String(c.label ?? c.name ?? ''), depth: Number(c.depth) || 0, visible: c.visible !== false }));
+      if (Array.isArray(s.collections)) this.collections = s.collections.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), slug: String(c.slug ?? ''), status: String(c.status ?? 'draft') }));
       if (s.theme_status) this.themeStatus = s.theme_status;
       if (s.theme && (!this.theme || !this.dirtyTheme)) {
         this.theme = this.normTheme(s.theme);
@@ -426,8 +439,16 @@ Alpine.data('editor', () => {
     pageTitle(id) { return this.pages.find((p) => p.id === Number(id))?.title || 'a page that no longer exists'; },
     linkText(link) {
       if (!isObj(link) || link.kind === 'none') return 'No link';
-      return link.kind === 'page' ? this.pageTitle(link.page) + ' page' : link.url || 'No address';
+      if (link.kind === 'page') return this.pageTitle(link.page) + ' page';
+      if (link.kind === 'category') return link.id ? (this.categoryLabel(link.id) || 'A deleted category') : 'No category chosen';
+      if (link.kind === 'collection') return link.id ? (this.collectionName(link.id) || 'A deleted') + ' collection' : 'No collection chosen';
+      if (link.kind === 'product') return link.id ? (this.productInfo(link.id)?.name || 'Product #' + link.id) : 'No product chosen';
+      return link.url || 'No address';
     },
+    isStore() { return this.site.kind === 'ecommerce'; },
+    categoryLabel(id) { return this.categories.find((c) => c.id === Number(id))?.label || ''; },
+    categoryVisible(id) { return this.categories.find((c) => c.id === Number(id))?.visible !== false; },
+    collectionName(id) { return this.collections.find((c) => c.id === Number(id))?.name || ''; },
     blockLabel(sec, b, i) {
       const def = this.defs[sec.type];
       const bd = blockDefs(def)[b.type];
@@ -452,7 +473,7 @@ Alpine.data('editor', () => {
     options(f) { return optionList(f.options); },
     plural,
     art: artFor,
-    knownType(t) { return ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page'].includes(t); },
+    knownType(t) { return ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page', 'category', 'categories', 'collection'].includes(t); },
     hasInline(sec) { const def = sec && this.defs[sec.type]; return !!def && def.fields.some((f) => f.inline || f.type === 'text' || f.type === 'textarea'); },
     hasErrorPrefix(prefix) { return Object.keys(this.errors).some((k) => k.startsWith(prefix)); },
     areaOf(el) { return el.closest('.ed-rte').querySelector('.ed-rte__area'); },
@@ -515,13 +536,67 @@ Alpine.data('editor', () => {
 
     /* Links */
     setLinkKind(link, kind, errKey) {
+      const was = link.kind;
       link.kind = kind;
       if (kind === 'page') { link.url = null; if (!link.page || !this.pages.some((p) => p.id === link.page)) link.page = this.pages[0]?.id ?? null; }
       else if (kind === 'url') { link.page = null; link.url = link.url || ''; }
       else { link.page = null; link.url = null; }
+      if (CATALOGUE_KINDS.includes(kind)) {
+        // Keep the id only when the kind did not change; a category id is not a collection id.
+        const keep = was === kind && Number(link.id) > 0;
+        link.id = keep ? Number(link.id) : kind === 'category' ? this.categories[0]?.id ?? null : kind === 'collection' ? this.collections[0]?.id ?? null : null;
+      } else if ('id' in link) {
+        delete link.id;
+      }
       this.clearErr(errKey);
       this.touch('link:' + errKey);
       this.previewStale = true;
+    },
+    setLinkId(link, value, errKey) {
+      link.id = Number(value) > 0 ? Number(value) : null;
+      this.clearErr(errKey);
+      this.touch('link:' + errKey);
+      this.previewStale = true;
+    },
+    searchLinkProducts(key) {
+      this.lsearch.key = key;
+      clearTimeout(searchTimer);
+      const q = this.lsearch.q.trim();
+      searchTimer = setTimeout(async () => {
+        if (!this.urls.products) { this.lsearch.error = 'Product search is not available for this site.'; return; }
+        this.lsearch.loading = true;
+        this.lsearch.error = '';
+        try {
+          const data = await api('GET', this.urls.products + '?q=' + encodeURIComponent(q));
+          const list = data.data || data;
+          this.cacheProducts(list);
+          this.lsearch.results = (Array.isArray(list) ? list : []).slice(0, 20).map((p) => Number(p.id));
+        } catch (e) {
+          this.lsearch.error = e.message;
+          this.lsearch.results = [];
+        }
+        this.lsearch.loading = false;
+      }, q ? 250 : 0);
+    },
+    /* Ordered id lists (the categories field) */
+    addListValue(row, value) {
+      const id = Number(value);
+      const list = row.obj[row.f.key];
+      if (!(id > 0) || list.includes(id)) return;
+      if (list.length >= (row.f.max || 12)) { this.say('This holds up to ' + (row.f.max || 12) + '.'); return; }
+      list.push(id);
+      this.fieldInput(row);
+    },
+    moveListValue(row, i, d) {
+      const list = row.obj[row.f.key];
+      const j = i + d;
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      this.fieldInput(row);
+    },
+    removeListValue(row, i) {
+      row.obj[row.f.key].splice(i, 1);
+      this.fieldInput(row);
     },
     linkUrlProblem(link) { return link && link.kind === 'url' && link.url && !LINK_URL.test(link.url.trim()) ? 'Use a web address starting with https://, a path starting with /, mailto: or tel:.' : ''; },
 

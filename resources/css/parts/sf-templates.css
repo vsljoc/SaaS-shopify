@@ -395,3 +395,9 @@ body[data-template="dynamic-creative-portfolio"] .sf-hero h1[data-len="long"] { 
 /* The creative "Menu" text button is a phone control like the shared icon button */
 @media (min-width: 990px) { body[data-template] .tpl-menu-text { display: none; } }
 body[data-template="ecommerce-editorial-boutique"] .sf-footer nav, body[data-template="dynamic-creative-portfolio"] .sf-footer nav { align-items: center; }
+
+/* Phones: long brand names shrink and truncate instead of running into the icons. */
+@media (max-width: 749px) {
+  body[data-template="ecommerce-editorial-boutique"] .sf-brand { font-size: 20px; }
+  .sf-header .sf-brand { max-width: 100%; }
+}

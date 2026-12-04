@@ -7,6 +7,7 @@ namespace App\Site;
 use App\Models\Tenant;
 use App\Repositories\SitePageRepository;
 use App\Repositories\SiteThemeRepository;
+use App\Site\Catalogue\StoreCatalogue;
 use App\Site\Sections\RenderContext;
 use Illuminate\Http\Request;
 use Throwable;
@@ -19,8 +20,11 @@ use Throwable;
  *                 relative to the site host ('/about').
  *   forPreview()  owner's draft preview on the central host, inside the tenant: draft theme, every
  *                 page; page links open that page's preview (/sites/{id}/preview/{pageId}). Other
- *                 paths ($ctx->pageUrl()) have base URL '' and do not work on the central host.
- *   forDemo()     template demo on the central host: base URL '', page slugs as given.
+ *                 addresses on the store (url links such as /shop, catalogue links,
+ *                 $ctx->pageUrl()) open the store's real address (Tenant::publicUrl).
+ *   forDemo()     template demo on the central host: base URL '', page slugs as given. /shop and
+ *                 /search go to the demo home's product section (theme '_home' + #shop); other
+ *                 addresses on the store are not links (RenderContext::siteHref).
  */
 final class SiteRenderContextFactory
 {
@@ -80,6 +84,11 @@ final class SiteRenderContextFactory
         $template = $this->templates->forContent($theme, $kind)
             ?? $this->templates->get((string) array_key_first($this->templates->allFor($kind)), $kind)
             ?? throw new \InvalidArgumentException('No template for this kind of site.');
+        // A store rendered inside its own tenant resolves category, collection and product links
+        // from its catalogue (loaded on first use, once per render context).
+        $catalogue = ! $demo && $kind === 'ecommerce' && tenancy()->initialized
+            && (string) tenancy()->tenant?->getTenantKey() === (string) $site->getKey()
+            ? StoreCatalogue::current() : null;
 
         return new RenderContext(
             site: $site,
@@ -92,6 +101,7 @@ final class SiteRenderContextFactory
             media: [],
             query: $query,
             baseUrl: $baseUrl,
+            catalogue: $catalogue,
         );
     }
 

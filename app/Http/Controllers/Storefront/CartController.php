@@ -32,7 +32,12 @@ class CartController extends Controller
 
     public function add(AddToCartRequest $request): RedirectResponse
     {
-        $this->cartService->addToCart($request, (int) $request->input('product_id'), (int) ($request->input('quantity') ?? 1));
+        $this->cartService->addToCart(
+            $request,
+            (int) $request->input('product_id'),
+            $request->variantId(),
+            (int) ($request->input('quantity') ?? 1),
+        );
 
         return redirect()->route('storefront.cart')->with('success', 'Item added to cart.');
     }

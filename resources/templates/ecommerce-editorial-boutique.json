@@ -11,9 +11,9 @@
                     "enabled": true,
                     "text": "New this month: madder-printed napkins and a moon print on cotton rag paper",
                     "link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
                     }
                 },
                 "blocks": []
@@ -26,9 +26,9 @@
                     "brand": "Maison Lune",
                     "layout": "centered",
                     "search_link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/search"
                     },
                     "logo": null,
                     "logo_height": 40,
@@ -89,9 +89,9 @@
                     "id": "lune-m-shop",
                     "label": "Shop",
                     "link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
                     },
                     "children": []
                 },
@@ -152,9 +152,9 @@
                     "id": "lune-f-shop",
                     "label": "Shop",
                     "link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
                     },
                     "children": []
                 },
@@ -299,34 +299,6 @@
             ]
         },
         {
-            "title": "Shop",
-            "slug": "shop",
-            "kind": "page",
-            "seo_title": "",
-            "seo_description": "Block-printed napkins, runners and throws, and handmade paper goods from Jaipur.",
-            "sections": [
-                {
-                    "id": "lune-shop-list",
-                    "type": "featured-products",
-                    "hidden": false,
-                    "settings": {
-                        "heading": "Shop",
-                        "text": "Every run is printed by hand in Jaipur, so colours shift a little from batch to batch.",
-                        "source": "newest",
-                        "products": [],
-                        "limit": 24,
-                        "layout": "grid",
-                        "card_icon": "none",
-                        "fit": "cover",
-                        "show_search": true,
-                        "background": "",
-                        "anchor": "shop"
-                    },
-                    "blocks": []
-                }
-            ]
-        },
-        {
             "title": "About",
             "slug": "about",
             "kind": "page",
@@ -371,9 +343,9 @@
                         "body": "<p>Our blocks are carved from sheesham wood in Bagru. A single napkin design needs three blocks, one for each colour, and each block is pressed by hand a few hundred times a run.</p><p>Once printed, the cloth is left in the sun to fix the dyes, then washed until the water runs clear. It softens with every wash after that.</p>",
                         "button_label": "Shop napkins and throws",
                         "button_link": {
-                            "kind": "page",
-                            "page": "shop",
-                            "url": null
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
                         },
                         "image_side": "right",
                         "ratio": "auto",

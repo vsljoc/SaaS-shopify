@@ -72,6 +72,8 @@
                 @if ($isStore)
                     <a class="nav-item" href="{{ route('admin.orders.index', $shellSite->id) }}" @if($nav === 'orders') aria-current="page" @endif><x-icon name="orders" />Orders @if(($navCounts['orders'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['orders'] }} {{ \Illuminate\Support\Str::plural('order', $navCounts['orders']) }} need action">{{ $navCounts['orders'] }}</span>@endif</a>
                     <a class="nav-item" href="{{ route('sites.products', $shellSite->id) }}" @if($nav === 'products') aria-current="page" @endif><x-icon name="products" />Products</a>
+                    <a class="nav-item" href="{{ route('sites.categories', $shellSite->id) }}" @if($nav === 'categories') aria-current="page" @endif><x-catalogue-icon name="categories" />Categories</a>
+                    <a class="nav-item" href="{{ route('sites.collections', $shellSite->id) }}" @if($nav === 'collections') aria-current="page" @endif><x-catalogue-icon name="collections" />Collections</a>
                     <a class="nav-item" href="{{ route('admin.payment-settings', $shellSite->id) }}" @if($nav === 'payments') aria-current="page" @endif><x-icon name="payments" />Payments</a>
                 @else
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>

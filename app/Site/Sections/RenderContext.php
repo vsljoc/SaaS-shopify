@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Site\Sections;
 
 use App\Models\Tenant;
+use App\Site\Catalogue\StoreCatalogue;
 
 /**
  * Everything a section view needs besides its own settings: the site, its template and theme,
  * how to turn stored image and link values into URLs, and whether the page is being edited.
+ * Stores also carry their catalogue (categories, collections, product addresses; null in
+ * template demos), which resolves category, collection and product links.
  */
 final class RenderContext
 {
@@ -17,6 +20,7 @@ final class RenderContext
      * @param array $theme     the theme document in use (draft in previews, published otherwise)
      * @param array<int, string> $pageSlugs  page id => slug ('' is the home page)
      * @param array<int, array{url: string, srcset: string, alt: string, width: ?int, height: ?int}> $media  media id => resolved image
+     * @param StoreCatalogue|null $catalogue  the store's public catalogue, loaded lazily inside the tenant
      */
     public function __construct(
         public readonly Tenant $site,
@@ -29,7 +33,14 @@ final class RenderContext
         private array $media = [],
         public readonly array $query = [],
         private readonly string $baseUrl = '',
+        private readonly ?StoreCatalogue $catalogue = null,
     ) {}
+
+    /** The store's catalogue, or null (websites, template demos). */
+    public function catalogue(): ?StoreCatalogue
+    {
+        return $this->catalogue;
+    }
 
     public function kind(): string
     {
@@ -65,26 +76,73 @@ final class RenderContext
         return null;
     }
 
-    /** href for a link field value, or null when it points nowhere. */
+    /**
+     * href for a link field value, or null when it points nowhere: a page that is not published,
+     * a hidden category, a draft collection or an unpublished product all point nowhere.
+     * Addresses on the store itself ("/shop", "/products/mug") follow siteHref().
+     */
     public function href(mixed $link): ?string
     {
         if (! is_array($link)) {
             return null;
         }
+        $id = is_numeric($link['id'] ?? null) ? (int) $link['id'] : 0;
 
         return match ($link['kind'] ?? 'none') {
             'page' => array_key_exists((int) ($link['page'] ?? 0), $this->pageSlugs)
                 ? $this->baseUrl.'/'.ltrim($this->pageSlugs[(int) $link['page']], '/')
                 : null,
-            'url' => is_string($link['url'] ?? null) && $link['url'] !== '' ? $link['url'] : null,
+            'url' => is_string($link['url'] ?? null) && $link['url'] !== '' ? $this->siteHref($link['url']) : null,
+            'category' => ($path = $id > 0 ? $this->catalogue?->categoryPath($id) : null) !== null ? $this->siteHref($this->baseUrl.'/shop/'.$path) : null,
+            'collection' => ($collection = $id > 0 ? $this->catalogue?->collection($id) : null) !== null ? $this->siteHref($this->baseUrl.'/collections/'.$collection['slug']) : null,
+            'product' => ($slug = $id > 0 ? $this->catalogue?->productSlug($id) : null) !== null ? $this->siteHref($this->baseUrl.'/products/'.$slug) : null,
             default => null,
         };
     }
 
-    /** URL of a page by slug on this site (respects previews and demos, which have no real host). */
+    /**
+     * An address on the store itself ("/shop", "/search?q=…", "/products/mug") as this context can
+     * open it. The live site keeps it. An owner's draft preview runs on the central host, so it
+     * opens the store's real address. A template demo has no store: /shop and /search go to the
+     * demo home's product section, the home page ("/", "/#about") to the demo home, and anything
+     * else is not a link (null), never a 404 on the central host. Other URLs (https://, mailto:,
+     * tel:, #anchor) are kept as they are.
+     */
+    public function siteHref(string $url): ?string
+    {
+        if (! str_starts_with($url, '/') || str_starts_with($url, '//')) {
+            return $url;
+        }
+        if ($this->demo) {
+            $home = is_string($this->theme['_home'] ?? null) && $this->theme['_home'] !== '' ? $this->theme['_home'] : null;
+            $path = (string) parse_url($url, PHP_URL_PATH);
+            $fragment = (string) parse_url($url, PHP_URL_FRAGMENT);
+            if ($home === null) {
+                return null;
+            }
+            if (in_array(rtrim($path, '/'), ['/shop', '/search'], true)) {
+                return $home.'#shop';
+            }
+
+            return $path === '/' ? $home.($fragment !== '' ? '#'.$fragment : '') : null;
+        }
+        if ($this->preview) {
+            return $this->site->publicUrl($url);
+        }
+
+        return $url;
+    }
+
+    /**
+     * URL of a path on this site ("products/mug", "shop/cloth"; '' is the home page). An owner's
+     * draft preview opens the store's real address; demos keep the path as is (their views check
+     * RenderContext::demo before linking).
+     */
     public function pageUrl(string $slug = ''): string
     {
-        return $this->baseUrl.'/'.ltrim($slug, '/');
+        $path = $this->baseUrl.'/'.ltrim($slug, '/');
+
+        return $this->preview && ! $this->demo ? $this->site->publicUrl($path) : $path;
     }
 
     /**

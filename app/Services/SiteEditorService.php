@@ -11,6 +11,7 @@ use App\Repositories\SitePageRepository;
 use App\Repositories\SiteProductRepository;
 use App\Repositories\SiteProjectRepository;
 use App\Models\SiteProduct;
+use App\Site\Catalogue\CataloguePicker;
 use App\Support\SiteContent;
 use App\Site\Sections\Registry;
 use App\Site\SiteRenderContextFactory;
@@ -45,6 +46,8 @@ class SiteEditorService
             $snapshot['draft'] = is_array($snapshot['theme']['draft'] ?? null) ? $snapshot['theme']['draft'] : $this->contexts->defaultTheme($site);
             $snapshot['media'] = $this->pageService->mediaFor([], $snapshot['draft']);
             $snapshot['projects'] = $kind === 'dynamic_website' ? $this->projects->pickerForCurrentTenant() : [];
+            // Stores: every category and collection, for link pickers and catalogue fields.
+            $snapshot['catalogue'] = $kind === 'ecommerce' ? CataloguePicker::forCurrentTenant() : ['categories' => [], 'collections' => []];
 
             return $snapshot;
         });
@@ -78,6 +81,8 @@ class SiteEditorService
             // The current template's colours with the chosen accent applied.
             'template_theme' => array_intersect_key($template['theme'] ?? [], array_flip(['canvas', 'ink', 'accent', 'surface'])),
             'projects' => $snapshot['projects'],
+            'categories' => $snapshot['catalogue']['categories'],
+            'collections' => $snapshot['catalogue']['collections'],
             'media' => $snapshot['media'],
             'accents' => $this->accents($template),
             'templates' => array_values(array_map(static fn (array $t): array => [
@@ -102,14 +107,19 @@ class SiteEditorService
         $search = $search !== null ? mb_substr(trim($search), 0, 100) : null;
         $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id) => $id > 0))), 0, 50);
 
-        return TenantScope::run($site, fn (): array => $this->products->pickerForCurrentTenant($search, $ids, 20)
-            ->map(static fn (SiteProduct $p): array => [
+        return TenantScope::run($site, function () use ($search, $ids): array {
+            $products = $this->products->pickerForCurrentTenant($search, $ids, 20);
+            // The main gallery picture for the whole page in two queries; the old single picture otherwise.
+            $thumbs = $this->products->galleryThumbsForCurrentTenant($products->pluck('id')->all());
+
+            return $products->map(static fn (SiteProduct $p): array => [
                 'id' => (int) $p->id,
                 'name' => (string) $p->name,
                 'price_minor' => (int) $p->price_minor,
-                'thumb' => SiteContent::imageUrl($p),
+                'thumb' => $thumbs[(int) $p->id] ?? SiteContent::imageUrl($p),
                 'status' => (string) $p->status,
-            ])->values()->all());
+            ])->values()->all();
+        });
     }
 
     /** @return list<array{key: string, name: string, color: string}> */

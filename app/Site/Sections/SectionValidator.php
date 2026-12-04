@@ -21,7 +21,35 @@ final class SectionValidator
     /** @var array<string, string> */
     private array $errors = [];
 
+    /** Kind of site being validated (catalogue links and fields exist on stores only). */
+    private string $siteKind = '';
+
     public function __construct(private readonly Registry $registry) {}
+
+    /**
+     * A link into a store's catalogue ({kind: category|collection|product, id}), shared with the
+     * theme's menus. Returns [normal link or null, error message or null]. The id is checked for
+     * shape only: the editor offers the store's own categories, collections and products, and a
+     * link whose target is hidden, a draft or deleted renders as no link (RenderContext::href).
+     *
+     * @return array{0: ?array, 1: ?string}
+     */
+    public static function catalogueLink(mixed $value, string $siteKind): array
+    {
+        $kind = is_array($value) ? ($value['kind'] ?? null) : null;
+        if (! in_array($kind, Field::CATALOGUE_LINK_KINDS, true)) {
+            return [null, null];
+        }
+        if ($siteKind !== SectionType::KIND_STORE) {
+            return [null, 'Links to categories, collections and products are for online stores.'];
+        }
+        $id = is_numeric($value['id'] ?? null) ? (int) $value['id'] : 0;
+        if ($id <= 0) {
+            return [null, ['category' => 'Choose a category to link to.', 'collection' => 'Choose a collection to link to.', 'product' => 'Choose a product to link to.'][$kind]];
+        }
+
+        return [['kind' => $kind, 'page' => null, 'url' => null, 'id' => $id], null];
+    }
 
     /**
      * @param  mixed  $sections  list of sections from the editor
@@ -33,6 +61,7 @@ final class SectionValidator
     public function page(mixed $sections, string $kind, array $pageIds = []): array
     {
         $this->errors = [];
+        $this->siteKind = $kind;
         if (! is_array($sections) || ! array_is_list($sections)) {
             throw ValidationException::withMessages(['sections' => 'The page content is not in the expected shape.']);
         }
@@ -61,6 +90,7 @@ final class SectionValidator
     public function global(string $key, mixed $section, string $kind, array $pageIds = []): array
     {
         $this->errors = [];
+        $this->siteKind = $kind;
         $section = is_array($section) ? ['type' => $key] + $section : ['type' => $key];
         $normal = $this->section($section, $kind, $pageIds, $key, allowGlobal: true) ?? [];
         $this->throwIfErrors();
@@ -210,6 +240,18 @@ final class SectionValidator
                 $id = is_numeric($value) ? (int) $value : 0;
 
                 return $id > 0 ? $id : null;
+
+            case 'category':
+            case 'collection':
+                // Ids only (the editor offers the store's own); a hidden or deleted target shows nothing.
+                $id = is_numeric($value) ? (int) $value : 0;
+
+                return $id > 0 && $this->siteKind === SectionType::KIND_STORE ? $id : null;
+
+            case 'categories':
+                $ids = array_values(array_unique(array_filter(array_map('intval', is_array($value) ? $value : []), static fn (int $id) => $id > 0)));
+
+                return $this->siteKind === SectionType::KIND_STORE ? array_slice($ids, 0, (int) $field->max()) : [];
         }
 
         return null;
@@ -244,6 +286,14 @@ final class SectionValidator
             }
 
             return ['kind' => 'url', 'page' => null, 'url' => $url];
+        }
+        if (in_array($kind, Field::CATALOGUE_LINK_KINDS, true)) {
+            [$link, $error] = self::catalogueLink($value, $this->siteKind);
+            if ($error !== null) {
+                $this->errors[$path] = $error;
+            }
+
+            return $link ?? $none;
         }
 
         return $none;

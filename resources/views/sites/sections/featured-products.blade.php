@@ -1,12 +1,11 @@
 {{--
     Products: search and sort, product cards (grid, rows or first-larger) and the no-results state.
-    $data: products, total (published, ignoring the search), search, sort, searchable.
+    $data: products, total (published, ignoring the search), search, sort, searchable, more
+    (a link to the whole category or collection when there are more than shown).
 --}}
 @php
+    use App\Site\Catalogue\ProductCard;
     use App\Site\Sections\SectionView as V;
-    use App\Support\Money;
-    use App\Support\SiteContent;
-    use App\Support\Stock;
     use Illuminate\Support\Str;
 
     $t = V::tpl($ctx);
@@ -61,24 +60,12 @@
         @else
             <ul class="sf-grid {{ $gridClass }}" role="list">
                 @foreach ($products as $product)
-                    @php
-                        $url = $ctx->demo ? null : $ctx->pageUrl('products/'.$product->slug);
-                        $img = SiteContent::imageUrl($product);
-                        $stock = Stock::state((int) $product->stock_quantity);
-                    @endphp
-                    <li><article class="sf-card">
-                        <div class="sf-card__media" style="--fit:{{ $fit }}">
-                            @if ($img)<img src="{{ $img }}" alt="{{ $product->name }}" width="800" height="800" loading="lazy" decoding="async">@else<span class="sf-card__ph" aria-hidden="true">{{ V::initial($product->name) }}</span>@endif
-                            @if ($stock !== 'in')<span class="sf-card__flag {{ $stock === 'out' ? 'sf-card__flag--out' : '' }}">{{ Stock::label((int) $product->stock_quantity) }}</span>@endif
-                        </div>
-                        <div class="sf-card__body">
-                            <h3>@if ($url)<a href="{{ $url }}">{{ $product->name }}</a>@else{{ $product->name }}@endif</h3>
-                            @if ($editorial && filled($product->description ?? null))<p class="tpl-excerpt">{{ SiteContent::excerpt($product->description, 120) }}</p>@endif
-                            <p class="sf-card__price"><span>{{ Money::format($product->price_minor, $product->currency ?? 'INR') }}</span>@if ($cue)<span class="sf-card__cue" aria-hidden="true">{{ $cue }}</span>@endif</p>
-                        </div>
-                    </article></li>
+                    @include('sites.catalogue.card', ['card' => ProductCard::make($product, $ctx), 'excerpt' => $editorial, 'fit' => $fit, 'cue' => $cue])
                 @endforeach
             </ul>
+            @if (! empty($data['more']))
+                <div class="cat-tabs__foot"><a class="tpl-textlink" href="{{ $data['more']['url'] }}">{{ $data['more']['label'] }}</a></div>
+            @endif
         @endif
     </div>
 </section>

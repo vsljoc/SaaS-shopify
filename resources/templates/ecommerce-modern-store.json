@@ -25,9 +25,9 @@
                 "settings": {
                     "brand": "Kora Ceramics",
                     "search_link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/search"
                     },
                     "logo": null,
                     "logo_height": 40,
@@ -89,9 +89,9 @@
                     "id": "kora-m-shop",
                     "label": "Shop",
                     "link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
                     },
                     "children": []
                 },
@@ -152,9 +152,9 @@
                     "id": "kora-f-shop",
                     "label": "Shop",
                     "link": {
-                        "kind": "page",
-                        "page": "shop",
-                        "url": null
+                        "kind": "url",
+                        "page": null,
+                        "url": "/shop"
                     },
                     "children": []
                 },
@@ -299,76 +299,6 @@
             ]
         },
         {
-            "title": "Shop",
-            "slug": "shop",
-            "kind": "page",
-            "seo_title": "",
-            "seo_description": "Stoneware bowls, mugs, plates, jugs and vases, thrown by hand in Pune.",
-            "sections": [
-                {
-                    "id": "kora-shop-list",
-                    "type": "featured-products",
-                    "hidden": false,
-                    "settings": {
-                        "heading": "Shop",
-                        "text": "Every piece is thrown, trimmed and glazed by hand, so each one varies a little from its photograph.",
-                        "source": "newest",
-                        "products": [],
-                        "limit": 24,
-                        "layout": "grid",
-                        "card_icon": "arrow",
-                        "fit": "cover",
-                        "show_search": true,
-                        "background": "",
-                        "anchor": "shop"
-                    },
-                    "blocks": []
-                },
-                {
-                    "id": "kora-shop-promise",
-                    "type": "features",
-                    "hidden": false,
-                    "settings": {
-                        "heading": "Before you order",
-                        "text": "",
-                        "layout": "columns",
-                        "columns": 3,
-                        "background": "",
-                        "anchor": "delivery"
-                    },
-                    "blocks": [
-                        {
-                            "id": "kora-p-free",
-                            "type": "feature",
-                            "settings": {
-                                "title": "Free delivery over ₹1,500",
-                                "text": "Smaller orders pay a flat ₹120. Every piece is wrapped in paper and corrugated card, never plastic.",
-                                "image": null
-                            }
-                        },
-                        {
-                            "id": "kora-p-fast",
-                            "type": "feature",
-                            "settings": {
-                                "title": "Dispatched in 2 days",
-                                "text": "We pack on Mondays, Wednesdays and Fridays. Most cities receive orders in 3 to 6 days.",
-                                "image": null
-                            }
-                        },
-                        {
-                            "id": "kora-p-safe",
-                            "type": "feature",
-                            "settings": {
-                                "title": "Made for daily use",
-                                "text": "Lead-free glazes fired to 1,240 °C, safe in the dishwasher and microwave.",
-                                "image": null
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "title": "About",
             "slug": "about",
             "kind": "page",
@@ -413,9 +343,9 @@
                         "body": "<p>Each piece starts as stoneware clay from Khurja, wedged by hand and thrown on the wheel. After a day or two it is trimmed, left to dry for a week and bisque fired.</p><p>Then it is dipped in one of our six glazes and fired again to 1,240 °C, which makes it hard, food safe and ready for daily use.</p>",
                         "button_label": "See the collection",
                         "button_link": {
-                            "kind": "page",
-                            "page": "shop",
-                            "url": null
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
                         },
                         "image_side": "right",
                         "ratio": "auto",

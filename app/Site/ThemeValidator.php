@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Site;
 
+use App\Site\Sections\Field;
 use App\Site\Sections\Registry;
 use App\Site\Sections\SectionValidator;
 use Illuminate\Validation\ValidationException;
@@ -34,6 +35,8 @@ final class ThemeValidator
     /** @var array<string, string> */
     private array $errors = [];
 
+    private string $siteKind = '';
+
     public function __construct(
         private readonly SectionValidator $sections,
         private readonly Registry $registry,
@@ -48,6 +51,7 @@ final class ThemeValidator
     public function validate(mixed $input, string $kind, array $pageIds = []): array
     {
         $this->errors = [];
+        $this->siteKind = $kind;
         if (! is_array($input)) {
             throw ValidationException::withMessages(['theme' => 'The site settings are not in the expected shape.']);
         }
@@ -191,6 +195,15 @@ final class ThemeValidator
             }
 
             return ['kind' => 'url', 'page' => null, 'url' => $url];
+        }
+        if (in_array($kind, Field::CATALOGUE_LINK_KINDS, true)) {
+            // Category, collection or product (stores): the same rules as link fields.
+            [$link, $error] = SectionValidator::catalogueLink($value, $this->siteKind);
+            if ($error !== null) {
+                $this->errors[$path] = $error;
+            }
+
+            return $link ?? $none;
         }
 
         return $none;

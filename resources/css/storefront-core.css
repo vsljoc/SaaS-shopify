@@ -79,7 +79,7 @@ button { cursor: pointer; }
 .sf-announce { padding: 9px 16px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; text-align: center; }
 @media (max-width: 749px) { .sf-announce { overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 12px; } .sf-announce::-webkit-scrollbar { display: none; } }
 .sf-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--canvas) 94%, transparent); border-bottom: 1px solid var(--line); }
-.sf-header .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 64px; }
+.sf-header .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 64px; }
 .sf-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font: var(--display-weight) 22px/1.05 var(--font-display); letter-spacing: var(--display-track); text-decoration: none; }
 .sf-brand img { max-height: 40px; width: auto; }
 .sf-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

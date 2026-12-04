@@ -80,9 +80,10 @@
                         <caption class="sr-only">Items in this order with quantity, unit price and line total</caption>
                         <tbody>
                             @foreach ($order->items as $item)
+                                @php($variantDetail = collect([$item->variantLabel(), $item->skuLabel() !== null ? 'SKU '.$item->skuLabel() : null])->filter()->implode(' · '))
                                 <tr>
                                     <td style="width:64px">@if ($item->product_image_path)<img class="thumb" src="{{ global_asset('storage/'.$item->product_image_path) }}" alt="" width="52" height="52" loading="lazy">@else<span class="thumb-ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</span>@endif</td>
-                                    <td><span class="name">{{ $item->product_name }}</span><span class="qty">{{ $item->quantity }} × {{ $money($item->unit_price_minor) }}</span></td>
+                                    <td><span class="name">{{ $item->product_name }}</span>@if ($variantDetail !== '')<span class="variant">{{ $variantDetail }}</span>@endif<span class="qty">{{ $item->quantity }} × {{ $money($item->unit_price_minor) }}</span></td>
                                     <td class="r">{{ $money($item->line_total_minor) }}</td>
                                 </tr>
                             @endforeach

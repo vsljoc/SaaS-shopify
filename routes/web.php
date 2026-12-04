@@ -10,6 +10,8 @@ use App\Http\Controllers\SiteEditorController;
 use App\Http\Controllers\SiteMediaController;
 use App\Http\Controllers\SitePreviewController;
 use App\Http\Middleware\ForceJsonResponse;
+use App\Http\Controllers\SiteCategoryController;
+use App\Http\Controllers\SiteCollectionController;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteProjectController;
 use App\Http\Controllers\AccountSettingsController;
@@ -77,6 +79,29 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.edit');
         Route::put('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'update'])
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.update');
+        // Catalogue: the category tree and collections of a store.
+        Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
+            Route::get('/categories', [SiteCategoryController::class, 'index'])->name('sites.categories');
+            Route::get('/categories/create', [SiteCategoryController::class, 'create'])->name('sites.categories.create');
+            Route::post('/categories', [SiteCategoryController::class, 'store'])->name('sites.categories.store');
+            Route::get('/categories/{categoryId}/edit', [SiteCategoryController::class, 'edit'])
+                ->whereNumber('categoryId')->name('sites.categories.edit');
+            Route::put('/categories/{categoryId}', [SiteCategoryController::class, 'update'])
+                ->whereNumber('categoryId')->name('sites.categories.update');
+            Route::post('/categories/{categoryId}/move', [SiteCategoryController::class, 'move'])
+                ->whereNumber('categoryId')->name('sites.categories.move');
+            Route::delete('/categories/{categoryId}', [SiteCategoryController::class, 'destroy'])
+                ->whereNumber('categoryId')->name('sites.categories.destroy');
+            Route::get('/collections', [SiteCollectionController::class, 'index'])->name('sites.collections');
+            Route::get('/collections/create', [SiteCollectionController::class, 'create'])->name('sites.collections.create');
+            Route::post('/collections', [SiteCollectionController::class, 'store'])->name('sites.collections.store');
+            Route::get('/collections/{collectionId}/edit', [SiteCollectionController::class, 'edit'])
+                ->whereNumber('collectionId')->name('sites.collections.edit');
+            Route::put('/collections/{collectionId}', [SiteCollectionController::class, 'update'])
+                ->whereNumber('collectionId')->name('sites.collections.update');
+            Route::delete('/collections/{collectionId}', [SiteCollectionController::class, 'destroy'])
+                ->whereNumber('collectionId')->name('sites.collections.destroy');
+        });
         // The old design screen's address now opens the page builder.
         Route::get('/sites/{tenantId}/design', [SiteEditorController::class, 'design'])
             ->whereUuid('tenantId')->name('sites.design');

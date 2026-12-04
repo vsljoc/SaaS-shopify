@@ -8,6 +8,7 @@
     $paymentTone = OrderLabels::paymentTone($order->payment_status);
     $isCod = $order->payment_method === 'cod';
     $reviewFor = (int) old('product_id');
+    $reviewPlaced = []; // product ids whose review form or rating is already shown
     $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 @endphp
 
@@ -63,9 +64,15 @@
                         @foreach ($order->items as $item)
                             @php
                                 $image = $item->product_image_path ? global_asset('storage/'.$item->product_image_path) : null;
-                                $link = $item->product && $item->product->status === 'published' ? route('tenant.products.show', $item->product->slug) : null;
-                                $rated = $item->product_id ? ($ratings[$item->product_id] ?? null) : null;
-                                $showForm = $canReview && $item->product_id && ! $rated;
+                                $variantLabel = $item->variantLabel();
+                                $link = $item->product && $item->product->status === 'published'
+                                    ? route('tenant.products.show', array_filter([$item->product->slug, 'variant' => $variantLabel !== null ? $item->variant_id : null]))
+                                    : null;
+                                // Reviews are per product: when several variants of one product were bought, the first line carries it.
+                                $reviewHere = $item->product_id && ! isset($reviewPlaced[$item->product_id]);
+                                if ($item->product_id) { $reviewPlaced[$item->product_id] = true; }
+                                $rated = $reviewHere ? ($ratings[$item->product_id] ?? null) : null;
+                                $showForm = $canReview && $reviewHere && ! $rated;
                                 $formErrors = $reviewFor === (int) $item->product_id && $errors->any();
                                 $fid = 'rv'.$item->id;
                             @endphp
@@ -73,6 +80,7 @@
                                 <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="176" height="176" loading="lazy">@else<div class="sf-card__ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</div>@endif</div>
                                 <div>
                                     <div class="sf-line__top"><h3>@if ($link)<a href="{{ $link }}">{{ $item->product_name }}</a>@else{{ $item->product_name }}@endif</h3><span class="num">{{ Money::format($item->line_total_minor) }}</span></div>
+                                    @if ($variantLabel !== null)<p class="sf-line__meta sfc-variant">{{ $variantLabel }}</p>@endif
                                     <p class="sf-line__meta">Qty {{ $item->quantity }} × {{ Money::format($item->unit_price_minor) }}</p>
                                 </div>
                                 @if ($rated)
