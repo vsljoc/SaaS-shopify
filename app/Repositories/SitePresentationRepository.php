@@ -28,6 +28,7 @@ class SitePresentationRepository
             $db->transaction(function () use ($db, $draft): void {
                 $current = $this->current($db);
                 $current['draft'] = $draft;
+                $current['draft_saved_at'] = now()->toIso8601String();
                 $db->table('site_settings')->updateOrInsert(
                     ['key' => 'presentation'], ['value' => json_encode($current, JSON_THROW_ON_ERROR)]
                 );

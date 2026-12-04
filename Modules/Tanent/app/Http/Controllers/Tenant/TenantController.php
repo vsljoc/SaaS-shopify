@@ -47,8 +47,9 @@ class TenantController extends Controller
         abort_unless($tenant, 404);
 
         $selected = request()->query('template');
-        $template = is_string($selected) && $this->templates->get($selected, $tenant->site_type) ? $selected : null;
-        return view('tanent::tenant.provisioning-status', ['tenant' => $tenant, 'template' => $template]);
+        $manifest = is_string($selected) ? $this->templates->get($selected, $tenant->site_type) : null;
+        $template = $manifest ? $selected : null;
+        return view('tanent::tenant.provisioning-status', ['tenant' => $tenant, 'template' => $template, 'manifest' => $manifest]);
     }
 
     private function provision(TenantRequest $request, string $type): JsonResponse|RedirectResponse
@@ -76,6 +77,11 @@ class TenantController extends Controller
             Log::error('Site reservation failed', [
                 'incident_id' => $incident, 'actor_id' => $owner->getKey(), 'exception_type' => $failure::class,
             ]);
+
+            if (! $request->expectsJson()) {
+                // Form posts go back to the form with what was typed and a reference, never the exception.
+                return back()->withInput()->with('error', "We couldn't reserve your site just now, so nothing was created. Try again in a minute. If it keeps happening, quote reference {$incident}.");
+            }
 
             return response()->json([
                 'status' => false, 'message' => 'Unable to queue site provisioning.', 'incident_id' => $incident,

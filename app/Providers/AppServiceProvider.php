@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 use App\Repositories\Auth\{AuthInterface, AuthRepository};
+use App\View\Composers\AdminShellComposer;
+use App\View\Composers\StorefrontComposer;
+use Illuminate\Support\Facades\View;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -26,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Tenancy rewrites asset() to per-tenant storage on site hosts; built CSS/JS are global.
+        \Illuminate\Support\Facades\Vite::createAssetPathsUsing(static fn (string $path, ?bool $secure = null): string => global_asset($path));
+        View::composer('layouts.admin', AdminShellComposer::class);
+        View::composer('layouts.storefront', StorefrontComposer::class);
 
         if ($this->app->environment('production')) {
             ProductionMailConfiguration::assertReady();

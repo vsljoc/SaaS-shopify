@@ -22,7 +22,7 @@ class SiteProjectRepository
         return $this->within($site, function () use ($data): SiteProject {
             $slug = Str::slug($data['title']);
             if ($slug === '' || strlen($slug) > 100 || SiteProject::query()->where('slug', $slug)->exists()) {
-                throw ValidationException::withMessages(['title' => 'Choose a unique project title.']);
+                throw ValidationException::withMessages(['title' => 'You already have a project with this title, or the title has no letters or numbers. Choose a different title.']);
             }
             return SiteProject::create([
                 'slug' => $slug, 'title' => $data['title'], 'summary' => $data['summary'],
@@ -57,6 +57,27 @@ class SiteProjectRepository
     public function publishedBySlugForCurrentTenant(string $slug): SiteProject
     {
         return SiteProject::query()->where('status', 'published')->where('slug', $slug)->firstOrFail();
+    }
+
+    public function publishedCountForCurrentTenant(): int
+    {
+        return SiteProject::query()->where('status', 'published')->count();
+    }
+
+    /** Other published projects, newest first (the "more case studies" list). */
+    public function publishedExceptForCurrentTenant(int $exceptId, int $limit = 2): Collection
+    {
+        return SiteProject::query()->where('status', 'published')->whereKeyNot($exceptId)
+            ->orderByDesc('id')->limit($limit)->get();
+    }
+
+    /** The project after this one in the home page order (newest first), wrapping to the newest. */
+    public function nextPublishedForCurrentTenant(SiteProject $project): ?SiteProject
+    {
+        $published = SiteProject::query()->where('status', 'published');
+
+        return (clone $published)->where('id', '<', $project->id)->orderByDesc('id')->first()
+            ?? (clone $published)->whereKeyNot($project->id)->orderByDesc('id')->first();
     }
 
     private function within(Tenant $site, callable $callback): mixed

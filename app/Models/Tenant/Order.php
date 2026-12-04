@@ -7,9 +7,13 @@ namespace App\Models\Tenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
+    /** Same as the PostgreSQL grammar's format; set here so dates still cast after tenancy ends (admin views render on the central connection). */
+    protected $dateFormat = 'Y-m-d H:i:s';
+
     protected $fillable = [
         'order_number', 'customer_id', 'status', 'payment_status', 'payment_method',
         'payment_reference', 'subtotal_minor', 'shipping_minor', 'tax_minor', 'total_minor',
@@ -40,6 +44,51 @@ class Order extends Model
         ];
     }
 
+    /** Orders the merchant still has to act on before they leave the shop. */
+    public static function openStatuses(): array
+    {
+        return [self::STATUS_PENDING, self::STATUS_CONFIRMED, self::STATUS_PROCESSING];
+    }
+
+    /** The steps an order takes after it is placed, in order. */
+    public const FLOW = [
+        self::STATUS_PENDING, self::STATUS_CONFIRMED, self::STATUS_PROCESSING,
+        self::STATUS_SHIPPED, self::STATUS_OUT_FOR_DELIVERY, self::STATUS_DELIVERED,
+    ];
+
+    /**
+     * Where an order may go from $from: any later step (skipping is allowed), Cancelled until it
+     * has shipped, Returned once it has left the shop. Cancelled and Returned are final.
+     *
+     * @return list<string>
+     */
+    public static function nextStatuses(string $from): array
+    {
+        $position = array_search($from, self::FLOW, true);
+        if ($position === false) {
+            return [];
+        }
+        $next = array_slice(self::FLOW, $position + 1);
+        $next[] = $position <= array_search(self::STATUS_PROCESSING, self::FLOW, true)
+            ? self::STATUS_CANCELLED
+            : self::STATUS_RETURNED;
+
+        return $next;
+    }
+
+    public function canMoveTo(string $status): bool
+    {
+        return in_array($status, self::nextStatuses((string) $this->status), true);
+    }
+
+    /** Cash on delivery is collected by hand, so the merchant records the payment. */
+    public function canBeMarkedPaid(): bool
+    {
+        return $this->payment_method === 'cod'
+            && $this->payment_status === self::PAYMENT_UNPAID
+            && ! in_array($this->status, [self::STATUS_CANCELLED, self::STATUS_RETURNED], true);
+    }
+
     public static function generateOrderNumber(): string
     {
         return 'ORD-' . strtoupper(substr(md5(uniqid((string) mt_rand(), true)), 0, 8));
@@ -55,9 +104,16 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    /** The first line of the order, for a thumbnail in lists. */
+    public function firstItem(): HasOne
+    {
+        return $this->hasOne(OrderItem::class)->oldestOfMany();
+    }
+
+    /** Newest first; entries written in the same second keep the order they were written in. */
     public function statusHistory(): HasMany
     {
-        return $this->hasMany(OrderStatusHistory::class)->orderByDesc('created_at');
+        return $this->hasMany(OrderStatusHistory::class)->orderByDesc('created_at')->orderByDesc('id');
     }
 
     public function reviews(): HasMany
@@ -65,12 +121,18 @@ class Order extends Model
         return $this->hasMany(Review::class);
     }
 
+    /**
+     * The entry's time comes from the app clock, like the order's own timestamps, not from the
+     * column default (database server time), so "placed" and "since" read in the same zone.
+     */
     public function addStatusEntry(string $status, ?string $note = null, ?string $changedBy = null): void
     {
-        $this->statusHistory()->create([
+        $entry = new OrderStatusHistory([
             'status' => $status,
             'note' => $note,
             'changed_by' => $changedBy,
         ]);
+        $entry->created_at = $this->freshTimestamp();
+        $this->statusHistory()->save($entry);
     }
 }

@@ -38,6 +38,12 @@ class SiteProjectService
         return $this->projects->update($site, $projectId, $data);
     }
 
+    /** For pages that show no project data yet (the empty create form). */
+    public function ensureCanManage(User $actor, Tenant $site): void
+    {
+        $this->authorize($actor, $site);
+    }
+
     private function authorize(User $actor, Tenant $site): void
     {
         abort_unless($site->site_type === 'dynamic_website' && $actor->can('manage', $site), 404);

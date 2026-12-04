@@ -1,0 +1,76 @@
+<!--meta {"title":"Create account · Kora Ceramics","cart":2,"noindex":true}-->
+<main id="main">
+  <div class="wrap"><div class="sf-auth sfc-auth">
+    <div class="sf-auth__card">
+      <h1 class="display">Create an account</h1>
+      <p>An account lets you check out and follow your orders.</p>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/register">
+        <div class="sf-field">
+          <label class="sf-label" for="name">Full name</label>
+          <input class="sf-input" id="name" name="name" type="text" autocomplete="name" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="email">Email</label>
+          <input class="sf-input" id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="phone">Phone <span class="sfc-optional">(optional)</span></label>
+          <input class="sf-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-hint">
+          <p class="sf-hint" id="phone-hint">Fills in your delivery details at checkout.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password">Password</label>
+          <input class="sf-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+          <p class="sf-hint" id="password-hint">At least 8 characters.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password_confirmation">Confirm password</label>
+          <input class="sf-input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="sf-btn sf-btn--block" type="submit">Create account</button>
+      </form>
+      <p class="sfc-auth-alt">Already have an account? <a class="sf-link" href="store-login.html">Sign in</a></p>
+    </div>
+  </div></div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: validation errors (summary and fields)</p></div></div>
+  <div class="wrap"><div class="sf-auth sfc-auth" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="sf-auth__card">
+      <h2 class="display" style="font-size:clamp(32px,4vw,48px)">Create an account</h2>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/register">
+        <div class="sf-alert sf-alert--bad sfc-errors" role="alert" tabindex="-1" aria-labelledby="reg-error-title">
+          <h3 id="reg-error-title" style="margin:0 0 6px;font:600 16px/1.4 var(--font-text)">Check 2 fields to create your account</h3>
+          <ul>
+            <li><a href="#email-2">An account with this email already exists</a></li>
+            <li><a href="#password_confirmation-2">The passwords don't match</a></li>
+          </ul>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="name-2">Full name</label>
+          <input class="sf-input" id="name-2" name="name" type="text" autocomplete="name" maxlength="255" required value="Arjun Rao">
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="email-2">Email</label>
+          <input class="sf-input" id="email-2" name="email" type="email" autocomplete="email" maxlength="255" required value="arjun.rao@fastmail.in" aria-invalid="true" aria-describedby="email-2-error">
+          <p class="sf-error" id="email-2-error">An account with this email already exists. <a class="sf-link" href="store-login.html" style="color:inherit">Sign in instead</a></p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="phone-2">Phone <span class="sfc-optional">(optional)</span></label>
+          <input class="sf-input" id="phone-2" name="phone" type="tel" autocomplete="tel" maxlength="20" value="+91 99000 31842" aria-describedby="phone-2-hint">
+          <p class="sf-hint" id="phone-2-hint">Fills in your delivery details at checkout.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password-2">Password</label>
+          <input class="sf-input" id="password-2" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-2-hint">
+          <p class="sf-hint" id="password-2-hint">At least 8 characters.</p>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password_confirmation-2">Confirm password</label>
+          <input class="sf-input" id="password_confirmation-2" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required aria-invalid="true" aria-describedby="confirm-2-error">
+          <p class="sf-error" id="confirm-2-error">The passwords don't match. Type the same password twice.</p>
+        </div>
+        <button class="sf-btn sf-btn--block" type="submit">Create account</button>
+      </form>
+    </div>
+  </div></div>
+</main>

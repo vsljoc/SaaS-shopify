@@ -56,6 +56,8 @@ Route::middleware('central')->group(function () {
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/sites/{tenantId}/projects', [SiteProjectController::class, 'index'])
             ->whereUuid('tenantId')->name('sites.projects');
+        Route::get('/sites/{tenantId}/projects/create', [SiteProjectController::class, 'create'])
+            ->whereUuid('tenantId')->name('sites.projects.create');
         Route::post('/sites/{tenantId}/projects', [SiteProjectController::class, 'store'])
             ->whereUuid('tenantId')->name('sites.projects.store');
         Route::get('/sites/{tenantId}/projects/{projectId}/edit', [SiteProjectController::class, 'edit'])
@@ -64,6 +66,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.update');
         Route::get('/sites/{tenantId}/products', [SiteProductController::class, 'index'])
             ->whereUuid('tenantId')->name('sites.products');
+        Route::get('/sites/{tenantId}/products/create', [SiteProductController::class, 'create'])
+            ->whereUuid('tenantId')->name('sites.products.create');
         Route::post('/sites/{tenantId}/products', [SiteProductController::class, 'store'])
             ->whereUuid('tenantId')->name('sites.products.store');
         Route::get('/sites/{tenantId}/products/{productId}/edit', [SiteProductController::class, 'edit'])
@@ -82,6 +86,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->name('sites.team');
         Route::post('/sites/{tenantId}/invitations', [WorkspaceInvitationController::class, 'store'])
             ->middleware('throttle:10,1')->whereUuid('tenantId')->name('sites.invitations.store');
+        Route::post('/sites/{tenantId}/invitations/{invitationId}/revoke', [WorkspaceInvitationController::class, 'revoke'])
+            ->whereUuid('tenantId')->whereNumber('invitationId')->name('sites.invitations.revoke');
         Route::post('/sites/{tenantId}/team/{memberId}/remove', [WorkspaceInvitationController::class, 'remove'])
             ->whereUuid('tenantId')->whereNumber('memberId')->name('sites.team.remove');
         Route::get('/invitations/{token}', [WorkspaceInvitationController::class, 'showAccept'])
@@ -95,6 +101,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.show');
         Route::patch('/sites/{tenantId}/orders/{orderId}/status', [StoreOrderController::class, 'updateStatus'])
             ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.update-status');
+        Route::patch('/sites/{tenantId}/orders/{orderId}/paid', [StoreOrderController::class, 'markPaid'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.mark-paid');
         Route::get('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'edit'])
             ->whereUuid('tenantId')->name('admin.payment-settings');
         Route::put('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'update'])

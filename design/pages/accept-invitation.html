@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Kora Ceramics · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="auth">
+  <div class="auth__form">
+    <header class="auth__top">
+      <a class="wordmark" href="home.html" aria-label="Studio home">Studio<i>.</i></a>
+      <form method="post" action="login.html"><button class="auth-linkbtn" type="submit">Log out</button></form>
+    </header>
+    <main class="auth__body" id="main">
+      <h1>Join Kora Ceramics</h1>
+      <p>Aarti Shah invited you to help run this store on Studio.</p>
+      <!-- Needs backend: showAccept() passes only the token today. Look the invitation up by token_hash
+           and pass the site name and address, role, inviter, expires_at and the signed-in email. -->
+      <div class="panel panel--flat auth-facts">
+        <dl class="dl">
+          <dt>Site</dt><dd><strong>Kora Ceramics</strong><br>kora-ceramics.studiosites.in</dd>
+          <dt>Your role</dt><dd><strong>Admin</strong><br>Edit the design, products, orders and payment settings. Only the owner invites or removes people.</dd>
+          <dt>Invited by</dt><dd>Aarti Shah</dd>
+          <dt>Expires</dt><dd><span class="num">10 December 2026, 6:40 pm</span></dd>
+          <dt>Signed in as</dt><dd>rohan@koraceramics.in</dd>
+        </dl>
+      </div>
+      <form method="post" action="dashboard.html">
+        <!-- @csrf · POST /invitations/{token} (invitations.accept), throttle:10,1 -->
+        <div class="form-actions">
+          <button class="btn btn--action btn--lg" type="submit">Accept and join</button>
+          <a class="btn btn--ghost btn--lg" href="dashboard.html">Not now</a>
+        </div>
+      </form>
+      <p class="auth-note">Kora Ceramics will appear in your sites next to any of your own. You keep one login for all of them.</p>
+    </main>
+    <footer class="auth__foot"><p>© 2026 Studio · Stores and websites on your own address</p></footer>
+  </div>
+  <aside class="auth__aside" aria-label="The invitation email">
+    <p class="auth-say">One login works for every site you help run.</p>
+    <div class="mail-ui" data-ui role="img" aria-label="The invitation email from Studio, subject Invitation to Kora Ceramics, with a Review invitation button">
+        <div class="mail-ui__head">
+          <p class="mail-ui__subject">Invitation to Kora Ceramics</p>
+          <p><span>From</span> Studio</p>
+          <p><span>To</span> rohan@koraceramics.in</p>
+        </div>
+        <div class="mail-ui__body">
+          <p class="mail-ui__brand">Studio</p>
+          <div class="mail-ui__card">
+            <p class="mail-ui__hello">Hello!</p>
+            <p>You have been invited to join a workspace.</p>
+            <span class="mail-ui__btn">Review invitation</span>
+            <p>The invitation expires in seven days. Sign in with this email address and verify it first.</p>
+            <p>Regards,<br>Studio</p>
+          </div>
+        </div>
+      </div>
+  </aside>
+</div>
+</body>
+</html>

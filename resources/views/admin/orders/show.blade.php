@@ -1,95 +1,225 @@
-@extends('layouts.app')
-@section('title', 'Order ' . $order->order_number)
+@extends('layouts.admin', ['shellSite' => $tenant, 'nav' => 'orders', 'navCounts' => ['orders' => $openOrders]])
+@use('App\Models\Tenant\Order')
+@use('App\Support\Money')
+@use('App\Support\OrderLabels')
+@section('title', $order->order_number.' · Orders · '.$tenant->store_name)
+@section('top', $tenant->store_name)
+
+@php
+    $currency = $order->currency ?: 'INR';
+    $money = fn ($minor): string => Money::format($minor, $currency);
+    $name = $order->customer?->name ?: ($order->shipping_name ?: 'The customer');
+    $firstName = explode(' ', trim($name))[0] ?: $name;
+    $initials = collect(preg_split('/\s+/', trim($name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+    $units = (int) $order->items->sum('quantity');
+    $unitsText = $units.' '.($units === 1 ? 'item' : 'items');
+
+    $next = Order::nextStatuses((string) $order->status);
+    $forward = array_values(array_diff($next, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED]));
+    $canCancel = in_array(Order::STATUS_CANCELLED, $next, true);
+    $canReturn = in_array(Order::STATUS_RETURNED, $next, true);
+    $primary = $forward[0] ?? null;
+    $isPaid = $order->payment_status === Order::PAYMENT_PAID;
+
+    // When the order entered its current status: the oldest entry of the newest run with that status.
+    $since = null;
+    foreach ($order->statusHistory as $entry) {
+        if ($entry->status !== $order->status) {
+            break;
+        }
+        $since = $entry->created_at;
+    }
+    $since ??= $order->updated_at;
+
+    $reference = (string) $order->payment_reference;
+    if (strlen($reference) > 8) {
+        $cut = strrpos(substr($reference, 0, -4), '_');
+        $reference = ($cut !== false ? substr($reference, 0, $cut + 1) : '').'••••••••'.substr($reference, -4);
+    }
+    $countries = ['IN' => 'India'];
+
+    $cancelText = 'Cancelling puts the '.$unitsText.' back in stock and changes the status '.$firstName.' sees.'
+        .($isPaid ? ' It does not refund the '.$money($order->total_minor).' already paid.' : '');
+@endphp
+
 @section('content')
-<div class="studio-shell">
-    <nav class="studio-nav">
-        <a class="studio-logo" href="{{ route('dashboard') }}">Studio</a>
-        <div class="studio-links">
-            <a href="{{ route('admin.orders.index', $tenant->id) }}">← All orders</a>
-        </div>
-    </nav>
-
-    <div class="mt-8">
-        @if(session('success'))<div class="bg-green-100 text-green-800 px-4 py-3 rounded-lg mb-6 font-semibold text-sm">{{ session('success') }}</div>@endif
-
-        <div class="flex items-start justify-between flex-wrap gap-4 mb-6">
-            <div>
-                <h1 class="text-2xl font-bold">{{ $order->order_number }}</h1>
-                <p class="studio-muted text-sm">{{ $order->created_at->format('d M Y, h:i A') }}</p>
-            </div>
-            <span class="px-3 py-1 rounded text-sm font-bold uppercase
-                {{ match($order->status) { 'pending' => 'bg-orange-100 text-orange-800', 'confirmed' => 'bg-green-100 text-green-800', 'shipped','out_for_delivery' => 'bg-blue-100 text-blue-800', 'delivered' => 'bg-green-200 text-green-900', 'cancelled' => 'bg-red-100 text-red-800', default => 'bg-gray-100 text-gray-700' } }}">
-                {{ str_replace('_',' ',$order->status) }}
-            </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 space-y-6">
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Items</h2>
-                    @foreach($order->items as $item)
-                        <div class="flex items-center gap-4 py-3 border-b border-gray-100 last:border-0">
-                            <div class="w-12 h-12 rounded bg-gray-100 flex items-center justify-center overflow-hidden shrink-0">
-                                @if($item->product_image_path)<img src="{{ global_asset('storage/'.$item->product_image_path) }}" class="w-full h-full object-cover">@else<span class="text-lg font-bold text-green-700">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</span>@endif
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="font-semibold text-sm truncate">{{ $item->product_name }}</div>
-                                <div class="text-xs studio-muted">{{ $item->quantity }} × ₹{{ number_format($item->unit_price_minor / 100, 2) }}</div>
-                            </div>
-                            <div class="font-bold text-sm">₹{{ number_format($item->line_total_minor / 100, 2) }}</div>
-                        </div>
-                    @endforeach
-                    <div class="flex justify-between pt-4 font-bold text-lg border-t-2 border-gray-900 mt-2">
-                        <span>Total</span><span>₹{{ number_format($order->total_minor / 100, 2) }}</span>
-                    </div>
-                </div>
-
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Customer</h2>
-                    <p class="text-sm"><strong>{{ $order->customer->name ?? 'N/A' }}</strong><br>{{ $order->customer->email ?? '' }}@if($order->customer->phone)<br>{{ $order->customer->phone }}@endif</p>
-                </div>
-
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Shipping address</h2>
-                    <p class="text-sm">{{ $order->shipping_name }}<br>{{ $order->shipping_address }}<br>{{ $order->shipping_city }}, {{ $order->shipping_state }} {{ $order->shipping_postal_code }}<br>Phone: {{ $order->shipping_phone }}</p>
-                </div>
-            </div>
-
-            <div class="space-y-6">
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Update status</h2>
-                    <form method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
-                        @csrf @method('PATCH')
-                        <select name="status" class="studio-input mb-3">
-                            @foreach($statuses as $s)
-                                <option value="{{ $s }}" {{ $order->status === $s ? 'selected' : '' }}>{{ ucfirst(str_replace('_',' ',$s)) }}</option>
-                            @endforeach
-                        </select>
-                        <input type="text" name="note" placeholder="Add a note (optional)" class="studio-input mb-3">
-                        <button type="submit" class="studio-button w-full">Update status</button>
-                    </form>
-                </div>
-
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Payment</h2>
-                    <p class="text-sm">{{ $order->payment_method === 'cod' ? 'Cash on delivery' : 'Online payment' }}<br><strong>{{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}</strong></p>
-                    @if($order->payment_reference)<p class="text-xs studio-muted mt-1">Ref: {{ $order->payment_reference }}</p>@endif
-                </div>
-
-                <div class="studio-card p-6">
-                    <h2 class="font-bold mb-4">Timeline</h2>
-                    <div class="space-y-4">
-                        @foreach($order->statusHistory as $entry)
-                            <div class="border-l-2 border-green-700 pl-3">
-                                <div class="text-sm font-bold capitalize">{{ str_replace('_',' ',$entry->status) }}</div>
-                                @if($entry->note)<div class="text-xs studio-muted">{{ $entry->note }}</div>@endif
-                                <div class="text-xs studio-muted">{{ $entry->created_at->format('d M Y, h:i A') }}@if($entry->changed_by) · {{ $entry->changed_by }}@endif</div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
+    <div class="page-head order-detail-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('admin.orders.index', $tenant->id) }}">Orders</a><span aria-hidden="true">/</span><span aria-current="page">{{ $order->order_number }}</span></nav>
+        <div>
+            <h1>{{ $order->order_number }}</h1>
+            <div class="order-meta">
+                @include('admin.orders.partials.status', ['status' => $order->status])
+                <span class="badge {{ $isPaid ? 'badge--ok' : ($order->payment_status === Order::PAYMENT_FAILED ? 'badge--bad' : '') }}">{{ OrderLabels::payment($order->payment_status) }}</span>
+                <span>Placed {{ $order->created_at->format('j M Y, H:i') }} by {{ $name }}</span>
             </div>
         </div>
+        @if ($primary)
+            <div class="page-head__actions">
+                <form method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
+                    @csrf @method('PATCH')
+                    <input type="hidden" name="status" value="{{ $primary }}">
+                    <button class="btn" type="submit">Mark as {{ mb_strtolower(OrderLabels::status($primary)) }}</button>
+                </form>
+            </div>
+        @elseif ($order->canBeMarkedPaid())
+            <div class="page-head__actions">
+                <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="Record that you have received {{ $money($order->total_minor) }} in cash for {{ $order->order_number }}?">
+                    @csrf @method('PATCH')
+                    <button class="btn" type="submit">Mark as paid</button>
+                </form>
+            </div>
+        @endif
     </div>
-</div>
+
+    <div class="grid-rail">
+        <div class="stack">
+            <section class="panel" aria-labelledby="items-h">
+                <div class="panel__head"><h2 id="items-h">{{ $unitsText }}</h2></div>
+                <div class="panel__body">
+                    <table class="line-items">
+                        <caption class="sr-only">Items in this order with quantity, unit price and line total</caption>
+                        <tbody>
+                            @foreach ($order->items as $item)
+                                <tr>
+                                    <td style="width:64px">@if ($item->product_image_path)<img class="thumb" src="{{ global_asset('storage/'.$item->product_image_path) }}" alt="" width="52" height="52" loading="lazy">@else<span class="thumb-ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</span>@endif</td>
+                                    <td><span class="name">{{ $item->product_name }}</span><span class="qty">{{ $item->quantity }} × {{ $money($item->unit_price_minor) }}</span></td>
+                                    <td class="r">{{ $money($item->line_total_minor) }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    <dl class="totals">
+                        <div><dt>Subtotal</dt><dd>{{ $money($order->subtotal_minor) }}</dd></div>
+                        <div><dt>Shipping</dt><dd>{{ $money($order->shipping_minor) }}</dd></div>
+                        <div><dt>Tax</dt><dd>{{ $money($order->tax_minor) }}</dd></div>
+                        <div class="grand"><dt>Total</dt><dd>{{ $money($order->total_minor) }}</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <div class="grid-2 order-people">
+                <section class="panel" aria-labelledby="cust-h">
+                    <div class="panel__head"><h2 id="cust-h">Customer</h2></div>
+                    <div class="panel__body">
+                        <div class="who-cell" style="margin-bottom:12px"><span class="avatar tint-{{ crc32($name) % 6 }}" aria-hidden="true">{{ $initials }}</span><div><strong>{{ $name }}</strong><span>{{ $order->customer ? 'Signed in at checkout' : 'Account removed' }}</span></div></div>
+                        <div class="contact-lines">
+                            @if ($order->customer?->email)<a href="mailto:{{ $order->customer->email }}">{{ $order->customer->email }}</a>@endif
+                            @if ($order->customer?->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->customer->phone) }}">{{ $order->customer->phone }}</a>@endif
+                        </div>
+                        @if (filled($order->notes))
+                            <div class="cust-note">
+                                <strong>Note from {{ $firstName }} at checkout</strong>
+                                <p>{{ $order->notes }}</p>
+                            </div>
+                        @endif
+                    </div>
+                </section>
+                <section class="panel" aria-labelledby="ship-h">
+                    <div class="panel__head"><h2 id="ship-h">Ship to</h2></div>
+                    <div class="panel__body">
+                        <address class="address">
+                            {{ $order->shipping_name ?: '—' }}<br>
+                            @if (filled($order->shipping_address))<span class="lines">{{ $order->shipping_address }}</span><br>@endif
+                            {{ collect([$order->shipping_city, trim(($order->shipping_state ?? '').' '.($order->shipping_postal_code ?? ''))])->filter()->implode(', ') ?: '—' }}<br>
+                            {{ $countries[$order->shipping_country] ?? $order->shipping_country }}
+                            @if (filled($order->shipping_phone))<br><a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->shipping_phone) }}">{{ $order->shipping_phone }}</a>@endif
+                        </address>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <aside class="stack rail" aria-label="Status, payment and history">
+            <section class="panel" aria-labelledby="status-h">
+                <div class="panel__head"><h2 id="status-h">Status</h2></div>
+                <div class="panel__body">
+                    <p class="status-now">@include('admin.orders.partials.status', ['status' => $order->status])since {{ $since->format('j M, H:i') }}</p>
+
+                    @if ($next === [])
+                        <p class="status-final">{{ OrderLabels::status($order->status) }} orders stay as they are. {{ $firstName }} can see this status on their order page.</p>
+                        @error('status')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
+                    @else
+                        @if ($forward !== [])
+                            <form class="status-form" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
+                                @csrf @method('PATCH')
+                                <div class="field">
+                                    <label class="label" for="status">New status</label>
+                                    <select class="select" id="status" name="status" aria-describedby="{{ $errors->has('status') ? 'status-err ' : '' }}status-hint" @error('status') aria-invalid="true" @enderror>
+                                        @foreach ($forward as $i => $s)
+                                            <option value="{{ $s }}" @selected(old('status', $primary) === $s)>{{ OrderLabels::status($s) }}{{ $i === 0 ? ' (next step)' : '' }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('status')<p class="error" id="status-err">{{ $message }}</p>@enderror
+                                    <p class="hint" id="status-hint">Only the steps after {{ OrderLabels::status($order->status) }} are listed.</p>
+                                </div>
+                                <div class="field">
+                                    <label class="label" for="note">Note for {{ $firstName }} <span class="opt">(optional)</span></label>
+                                    <textarea class="textarea" id="note" name="note" maxlength="500" rows="3" aria-describedby="{{ $errors->has('note') ? 'note-err ' : '' }}note-hint" placeholder="For example: packed today, ships on Monday" @error('note') aria-invalid="true" @enderror>{{ old('note') }}</textarea>
+                                    @error('note')<p class="error" id="note-err">{{ $message }}</p>@enderror
+                                    <p class="hint" id="note-hint">{{ $firstName }} sees this on their order page next to the new status. Up to 500 characters.</p>
+                                </div>
+                                <div class="form-actions"><button class="btn btn--secondary btn--block" type="submit">Update status</button></div>
+                            </form>
+                        @endif
+
+                        @if ($canCancel)
+                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="{{ $cancelText }}" data-confirm-danger data-confirm-title="Cancel this order?" data-confirm-ok-label="Cancel order" data-confirm-cancel-label="Keep order">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="status" value="{{ Order::STATUS_CANCELLED }}">
+                                <p>Cancelling puts the items back in stock. It does not refund a payment.</p>
+                                <button class="btn btn--danger btn--sm" type="submit">Cancel order</button>
+                            </form>
+                        @elseif ($canReturn)
+                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="Mark {{ $order->order_number }} as returned? This does not refund the payment or put the items back in stock. Update stock in Products if they can be sold again." data-confirm-danger data-confirm-title="Mark as returned?" data-confirm-ok-label="Mark as returned" data-confirm-cancel-label="Keep as is">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="status" value="{{ Order::STATUS_RETURNED }}">
+                                <p>For an order that came back. It does not refund the payment or restock the items.</p>
+                                <button class="btn btn--danger btn--sm" type="submit">Mark as returned</button>
+                            </form>
+                        @endif
+                    @endif
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="pay-h">
+                <div class="panel__head"><h2 id="pay-h">Payment</h2></div>
+                <div class="panel__body">
+                    <dl class="dl">
+                        <dt>Status</dt><dd>@include('admin.orders.partials.payment', ['order' => $order, 'withMethod' => false])</dd>
+                        <dt>Method</dt><dd>{{ $order->payment_method ? OrderLabels::method($order->payment_method) : '—' }}</dd>
+                        <dt>Amount</dt><dd class="num">{{ $money($order->total_minor) }}</dd>
+                        <dt>Reference</dt><dd class="masked">@if ($reference !== '')<span aria-label="Reference ending in {{ substr($reference, -4) }}">{{ $reference }}</span>@else<span class="muted">—</span>@endif</dd>
+                    </dl>
+                    @if ($order->payment_method === 'mock_gateway')
+                        <p class="test-note">Paid through Studio's test gateway. No money moved; see <a href="{{ route('admin.payment-settings', $tenant->id) }}">Payments</a>.</p>
+                    @elseif ($order->canBeMarkedPaid())
+                        <p class="test-note">Collect {{ $money($order->total_minor) }} in cash on delivery, then record it here.</p>
+                        @if ($primary)
+                            <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="Record that you have received {{ $money($order->total_minor) }} in cash for {{ $order->order_number }}?" style="margin-top:12px">
+                                @csrf @method('PATCH')
+                                <button class="btn btn--secondary btn--sm" type="submit">Mark as paid</button>
+                            </form>
+                        @endif
+                    @endif
+                    @error('payment')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="hist-h">
+                <div class="panel__head"><h2 id="hist-h">History</h2></div>
+                <div class="panel__body">
+                    @if ($order->statusHistory->isEmpty())
+                        <p class="muted" style="font-size:14px">No status changes recorded.</p>
+                    @else
+                        <ol class="timeline">
+                            @foreach ($order->statusHistory as $entry)
+                                <li class="{{ $loop->first ? ($entry->status === Order::STATUS_CANCELLED ? 'is-failed' : 'is-now') : 'is-done' }}"><div><strong>{{ OrderLabels::status($entry->status) }}</strong>@if (filled($entry->note))<span class="note">{{ $entry->note }}</span>@endif<span class="by">{{ $entry->created_at?->format('j M Y, H:i') }} · {{ $entry->changed_by ?: 'Automatic' }}</span></div></li>
+                            @endforeach
+                        </ol>
+                        <p class="hint">{{ $firstName }} sees these notes on their order page too.</p>
+                    @endif
+                </div>
+            </section>
+        </aside>
+    </div>
 @endsection

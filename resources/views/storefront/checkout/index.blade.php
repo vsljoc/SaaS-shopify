@@ -1,83 +1,146 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Checkout · {{ $content['brand_name'] }}</title>
-    <style>
-        :root{--canvas:{{ $template['theme']['canvas'] }};--ink:{{ $template['theme']['ink'] }};--accent:{{ $template['theme']['accent'] }};--surface:{{ $template['theme']['surface'] }}}
-        *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-        a{color:var(--accent)}.wrap{width:min(100% - 32px,960px);margin:0 auto}
-        header{padding:20px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-        .brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
-        main{padding:40px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
-        h1{font-size:28px;margin:0 0 24px}h2{font-size:18px;margin:20px 0 12px}
-        label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-        input[type=text],input[type=tel],textarea{width:100%;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;font:inherit;background:var(--canvas);color:var(--ink);margin-bottom:16px}
-        input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-        .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .radio-group{margin-bottom:20px}.radio-group label{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--surface);border-radius:6px;margin-bottom:8px;cursor:pointer;font-weight:400;border:2px solid transparent}
-        .radio-group input:checked+label,.radio-group label:has(input:checked){border-color:var(--accent)}
-        .radio-group input[type=radio]{accent-color:var(--accent)}
-        .radio-group .desc{font-size:13px;opacity:.6;margin-left:24px}
-        .order-summary{background:var(--surface);padding:28px;border-radius:8px;position:sticky;top:20px}
-        .os-item{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
-        .os-item .name{flex:1}
-        .os-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:12px;padding-top:12px;border-top:2px solid var(--ink)}
-        .btn{display:block;width:100%;padding:14px;background:var(--accent);color:#fff;border:0;border-radius:6px;font:600 16px system-ui;cursor:pointer;margin-top:20px}
-        .btn:hover{opacity:.9}
-        .error{background:#fee;color:#c00;padding:10px 14px;border-radius:6px;font-size:14px;margin-bottom:18px}
-        .save-addr{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px}
-        footer{padding:20px 0;text-align:center;font-size:13px;opacity:.6;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-        @media(max-width:700px){main{grid-template-columns:1fr}.order-summary{position:static}}
-    </style>
-</head>
-<body>
-    <header class="wrap"><a class="brand" href="/">{{ $content['brand_name'] }}</a><a href="{{ route('storefront.cart') }}">← Back to cart</a></header>
-    <main class="wrap">
-        <div>
-            <h1>Checkout</h1>
-            @if($errors->any())<div class="error">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
-            <form method="POST" action="{{ route('storefront.checkout.place') }}">
-                @csrf
-                <h2>Shipping address</h2>
-                <label for="shipping_name">Full name</label>
-                <input id="shipping_name" type="text" name="shipping_name" value="{{ old('shipping_name', $address->line_1 ?? $customer->name) }}" required>
-                <label for="shipping_phone">Phone</label>
-                <input id="shipping_phone" type="tel" name="shipping_phone" value="{{ old('shipping_phone', $customer->phone) }}" required>
-                <label for="shipping_address">Address</label>
-                <textarea id="shipping_address" name="shipping_address" rows="2" required>{{ old('shipping_address', $address->line_1 ?? '') }}</textarea>
-                <div class="row2">
-                    <div><label for="shipping_city">City</label><input id="shipping_city" type="text" name="shipping_city" value="{{ old('shipping_city', $address->city ?? '') }}" required></div>
-                    <div><label for="shipping_state">State</label><input id="shipping_state" type="text" name="shipping_state" value="{{ old('shipping_state', $address->state ?? '') }}" required></div>
-                </div>
-                <label for="shipping_postal_code">PIN code</label>
-                <input id="shipping_postal_code" type="text" name="shipping_postal_code" value="{{ old('shipping_postal_code', $address->postal_code ?? '') }}" required style="max-width:200px">
-                <label class="save-addr"><input type="checkbox" name="save_address" value="1" checked> Save this address for next time</label>
+@extends('layouts.storefront')
+@use('App\Support\Money')
+@use('Illuminate\Support\Str')
 
-                <h2>Payment method</h2>
-                <div class="radio-group">
-                    <label><input type="radio" name="payment_method" value="mock_gateway" checked> Pay online (test mode)</label>
-                    <p class="desc">Simulated payment — no real charges</p>
-                    <label><input type="radio" name="payment_method" value="cod"> Cash on delivery</label>
-                    <p class="desc">Pay when your order arrives</p>
-                </div>
+@php
+    $units = (int) $lines->sum(fn ($line) => $line->item->quantity);
+    $total = (int) $lines->sum(fn ($line) => $line->totalMinor());
+    $payment = old('payment_method', 'mock_gateway');
+    // The hidden 0 means an unticked box comes back as '0' after a validation error.
+    $saveAddress = old('save_address') !== null ? old('save_address') === '1' : true;
+    $fieldAnchors = ['payment_method' => 'payment-options'];
+    $err = fn (string $field) => $errors->first($field);
+    $describe = fn (string $field, ?string $hint = null) => trim(($err($field) ? $field.'-error ' : '').($hint ?? ''));
+@endphp
 
-                <label for="notes">Order notes <span style="font-weight:400;opacity:.6">(optional)</span></label>
-                <textarea id="notes" name="notes" rows="2">{{ old('notes') }}</textarea>
+@section('title', 'Checkout')
 
-                <button class="btn" type="submit">Place order · ₹{{ number_format($cart->totalMinor() / 100, 2) }}</button>
-            </form>
+@section('content')
+<div class="sf-page">
+    <div class="wrap">
+        <div class="sfc-title-row">
+            <h1 class="sf-page__title display">Checkout</h1>
+            <ol class="sf-steps sfc-steps" aria-label="Checkout progress">
+                <li><a href="{{ route('storefront.cart') }}">Cart</a></li>
+                <li aria-current="step">Delivery and payment</li>
+                <li>Confirmation</li>
+            </ol>
         </div>
-        <div>
-            <div class="order-summary">
-                <h2 style="margin-top:0">Order summary</h2>
-                @foreach($items as $item)
-                    <div class="os-item"><span class="name">{{ $item->product->name ?? 'Item' }} × {{ $item->quantity }}</span><span>₹{{ number_format(($item->quantity * $item->unit_price_minor) / 100, 2) }}</span></div>
-                @endforeach
-                <div class="os-total"><span>Total</span><span>₹{{ number_format($cart->totalMinor() / 100, 2) }}</span></div>
+
+        <div class="sf-two">
+            <div class="sfc-stack">
+                @if ($errors->any())
+                    <div class="sf-alert sf-alert--bad sfc-errors" id="error-summary" role="alert" tabindex="-1" aria-labelledby="error-title">
+                        <h2 id="error-title">Check {{ count($errors->keys()) }} {{ Str::plural('field', count($errors->keys())) }} to place your order</h2>
+                        <ul>
+                            @foreach ($errors->keys() as $field)
+                                <li><a href="#{{ $fieldAnchors[$field] ?? $field }}">{{ $errors->first($field) }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <section class="sf-panel" aria-labelledby="who-title">
+                    <h2 id="who-title">Contact</h2>
+                    <div class="sfc-who">
+                        <p>{{ $customer->name }} · {{ $customer->email }}</p>
+                        <form method="POST" action="{{ route('storefront.logout') }}">
+                            @csrf
+                            <button type="submit">Not you? Sign out</button>
+                        </form>
+                    </div>
+                </section>
+
+                <form class="sfc-stack sfc-form" id="checkout" method="POST" action="{{ route('storefront.checkout.place') }}" novalidate>
+                    @csrf
+                    <fieldset class="sf-panel sfc-fieldset">
+                        <legend>Delivery address</legend>
+                        <div class="sf-field">
+                            <label class="sf-label" for="shipping_name">Full name</label>
+                            <input class="sf-input" id="shipping_name" name="shipping_name" type="text" autocomplete="name" maxlength="255" required value="{{ old('shipping_name', $customer->name) }}" @if ($err('shipping_name')) aria-invalid="true" aria-describedby="shipping_name-error" @endif>
+                            @if ($err('shipping_name'))<p class="sf-error" id="shipping_name-error">{{ $err('shipping_name') }}</p>@endif
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label" for="shipping_phone">Phone</label>
+                            <input class="sf-input" id="shipping_phone" name="shipping_phone" type="tel" autocomplete="tel" maxlength="20" required value="{{ old('shipping_phone', $customer->phone) }}" @if ($err('shipping_phone')) aria-invalid="true" @endif aria-describedby="{{ $describe('shipping_phone', 'phone-hint') }}">
+                            @if ($err('shipping_phone'))<p class="sf-error" id="shipping_phone-error">{{ $err('shipping_phone') }}</p>@endif
+                            <p class="sf-hint" id="phone-hint">Used only for questions about this delivery.</p>
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label" for="shipping_address">Address</label>
+                            <textarea class="sf-textarea" id="shipping_address" name="shipping_address" rows="3" autocomplete="street-address" maxlength="255" required @if ($err('shipping_address')) aria-invalid="true" @endif aria-describedby="{{ $describe('shipping_address', 'address-hint') }}" style="min-height:96px">{{ old('shipping_address', $address->line_1 ?? '') }}</textarea>
+                            @if ($err('shipping_address'))<p class="sf-error" id="shipping_address-error">{{ $err('shipping_address') }}</p>@endif
+                            <p class="sf-hint" id="address-hint">House or flat number, building, street and area.</p>
+                        </div>
+                        <div class="sf-fields">
+                            <div>
+                                <label class="sf-label" for="shipping_city">City</label>
+                                <input class="sf-input" id="shipping_city" name="shipping_city" type="text" autocomplete="address-level2" maxlength="100" required value="{{ old('shipping_city', $address->city ?? '') }}" @if ($err('shipping_city')) aria-invalid="true" aria-describedby="shipping_city-error" @endif>
+                                @if ($err('shipping_city'))<p class="sf-error" id="shipping_city-error">{{ $err('shipping_city') }}</p>@endif
+                            </div>
+                            <div>
+                                <label class="sf-label" for="shipping_state">State</label>
+                                <input class="sf-input" id="shipping_state" name="shipping_state" type="text" autocomplete="address-level1" maxlength="100" required value="{{ old('shipping_state', $address->state ?? '') }}" @if ($err('shipping_state')) aria-invalid="true" aria-describedby="shipping_state-error" @endif>
+                                @if ($err('shipping_state'))<p class="sf-error" id="shipping_state-error">{{ $err('shipping_state') }}</p>@endif
+                            </div>
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label" for="shipping_postal_code">PIN code</label>
+                            <input class="sf-input sfc-postal" id="shipping_postal_code" name="shipping_postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="20" required value="{{ old('shipping_postal_code', $address->postal_code ?? '') }}" @if ($err('shipping_postal_code')) aria-invalid="true" aria-describedby="shipping_postal_code-error" @endif>
+                            @if ($err('shipping_postal_code'))<p class="sf-error" id="shipping_postal_code-error">{{ $err('shipping_postal_code') }}</p>@endif
+                        </div>
+                        <div class="sf-field">
+                            <input type="hidden" name="save_address" value="0">
+                            <label class="sf-check"><input type="checkbox" name="save_address" value="1" @checked($saveAddress)> <span>Save this address to my account for next time</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="sf-panel sfc-fieldset" id="payment-options" @if ($err('payment_method')) aria-describedby="payment_method-error" @endif>
+                        <legend>Payment</legend>
+                        <div class="sf-pay">
+                            <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="mock_gateway" @checked($payment === 'mock_gateway') required><span class="sfc-pay-text"><strong>Pay online <span class="sf-status sf-status--warn">Test mode</span></strong><span class="sfc-fine">Online payment on this store is simulated. You won't be asked for card details, nothing is charged, and the order is marked as paid.</span></span></label>
+                            <label class="sfc-pay-opt"><input type="radio" name="payment_method" value="cod" @checked($payment === 'cod')><span class="sfc-pay-text"><strong>Cash on delivery</strong><span class="sfc-fine">Pay {{ Money::format($total) }} in cash when the parcel arrives.</span></span></label>
+                        </div>
+                        @if ($err('payment_method'))<p class="sf-error" id="payment_method-error">{{ $err('payment_method') }}</p>@endif
+                    </fieldset>
+
+                    <div class="sf-panel">
+                        <label class="sf-label" for="notes">Order notes <span class="sfc-optional">(optional)</span></label>
+                        <textarea class="sf-textarea" id="notes" name="notes" rows="3" maxlength="1000" @if ($err('notes')) aria-invalid="true" @endif aria-describedby="{{ $describe('notes', 'notes-hint') }}" style="min-height:96px">{{ old('notes') }}</textarea>
+                        @if ($err('notes'))<p class="sf-error" id="notes-error">{{ $err('notes') }}</p>@endif
+                        <p class="sf-hint" id="notes-hint">Anything the shop should know, such as a gift message. Up to 1,000 characters.</p>
+                    </div>
+
+                    <div class="sfc-stack" style="gap:10px">
+                        <button class="sf-btn sf-btn--block sfc-place" type="submit">Place order · {{ Money::format($total) }}</button>
+                        <p class="sfc-fine" style="text-align:center">You can follow the order from your account once it's placed.</p>
+                    </div>
+                </form>
             </div>
+
+            <aside class="sf-panel sf-summary" aria-labelledby="sum-title">
+                <div class="sfc-panel-head"><h2 id="sum-title">Order summary</h2><a class="sf-link" href="{{ route('storefront.cart') }}">Edit cart</a></div>
+                <ul class="sf-lines sfc-mini" role="list">
+                    @foreach ($lines as $line)
+                        @php($image = $line->product?->image_path ? global_asset('storage/'.$line->product->image_path) : null)
+                        <li class="sf-line">
+                            <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="112" height="112" loading="lazy">@else<div class="sf-card__ph" aria-hidden="true" style="font-size:22px">{{ mb_strtoupper(mb_substr($line->name(), 0, 1)) }}</div>@endif</div>
+                            <div><div class="sf-line__top"><h3>{{ $line->name() }}</h3><span class="num">{{ Money::format($line->totalMinor()) }}</span></div><p class="sf-line__meta">Qty {{ $line->item->quantity }}</p></div>
+                        </li>
+                    @endforeach
+                </ul>
+                <dl class="sf-totals">
+                    <div><dt>Subtotal, {{ $units }} {{ Str::plural('item', $units) }}</dt><dd>{{ Money::format($total) }}</dd></div>
+                    <div class="total"><dt>Total</dt><dd>{{ Money::format($total) }}</dd></div>
+                </dl>
+            </aside>
         </div>
-    </main>
-    <footer class="wrap">&copy; {{ date('Y') }} {{ $content['brand_name'] }}</footer>
-</body>
-</html>
+    </div>
+</div>
+@endsection
+
+@if ($errors->any())
+    @push('scripts')
+        <script>document.getElementById('error-summary')?.focus();</script>
+    @endpush
+@endif

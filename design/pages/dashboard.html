@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your sites · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <!-- Sidebar: account level (no site selected) -->
+  <aside class="app-side" id="app-side" aria-label="Main navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="dashboard.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Account">
+      <a class="nav-item" href="dashboard.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/></svg>Your sites</a>
+      <a class="nav-item" href="account-settings.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account settings</a>
+    </nav>
+    <div class="nav-group">
+      <p class="nav-group__label">Your sites</p>
+      <a class="nav-item" href="orders.html"><span class="avatar" style="width:22px;height:22px;font-size:11px;border-radius:6px;background:#d9ece6;color:#075b50">K</span>Kora Ceramics<span class="count" aria-label="3 orders to pack">3</span></a>
+      <a class="nav-item" href="site-design.html"><span class="avatar" style="width:22px;height:22px;font-size:11px;border-radius:6px;background:#e3eaf2;color:#194c71">N</span>Northline Studio</a>
+      <a class="nav-item" href="provisioning.html"><span class="avatar" style="width:22px;height:22px;font-size:11px;border-radius:6px;background:#f1e6d6;color:#7a4f00">H</span>Hari Tea</a>
+    </div>
+    <div class="app-side__foot">
+      <a class="btn btn--secondary btn--block" href="create-site.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New site</a>
+    </div>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">Your sites</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar">AS</span><span class="who">Aarti Shah</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Your sites</h1>
+          <p>3 sites in your workspace. Kora Ceramics has 3 paid orders waiting to be packed.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" href="create-site--website.html">New website</a>
+          <a class="btn" href="create-site.html">New store</a>
+        </div>
+      </div>
+
+      <div class="alert alert--ok" role="status" style="margin-bottom:20px"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your email address is confirmed. You can create and publish sites.</span></div>
+
+      <div class="grid-rail">
+        <div class="site-list">
+          <article class="site-row">
+            <a class="site-row__shot" href="site-design.html" tabindex="-1" aria-hidden="true"><img src="../../public/images/templates/ecommerce-modern-store.png" alt="" width="440" height="275"></a>
+            <div>
+              <h2>Kora Ceramics</h2>
+              <div class="meta"><span class="badge badge--ok">Live</span><span>Online store · Modern Store</span><a href="store-modern-home.html">kora-ceramics.studiosites.in</a></div>
+              <div class="meta"><span class="num">24 products</span><span class="num">3 orders to pack</span><span>Owner</span></div>
+            </div>
+            <div class="site-row__actions"><a class="btn btn--sm" href="orders.html">Orders</a><a class="btn btn--secondary btn--sm" href="products.html">Products</a><a class="btn btn--secondary btn--sm" href="site-design.html">Design</a></div>
+          </article>
+          <article class="site-row">
+            <a class="site-row__shot" href="site-design.html" tabindex="-1" aria-hidden="true"><img src="../../public/images/templates/dynamic-business-professional.png" alt="" width="440" height="275"></a>
+            <div>
+              <h2>Northline Studio</h2>
+              <div class="meta"><span class="badge badge--warn">Not published</span><span>Business website · Business Professional</span><span>northline.studiosites.in</span></div>
+              <div class="meta"><span class="num">2 projects, 1 in draft</span><span>Owner</span></div>
+            </div>
+            <div class="site-row__actions"><a class="btn btn--sm" href="site-design.html">Finish design</a><a class="btn btn--secondary btn--sm" href="projects.html">Projects</a><a class="btn btn--secondary btn--sm" href="team.html">Team</a></div>
+          </article>
+          <article class="site-row">
+            <div class="site-row__shot" aria-hidden="true" style="display:grid;place-items:center"><span class="skeleton" style="width:70%;height:12px"></span></div>
+            <div>
+              <h2>Hari Tea</h2>
+              <div class="meta"><span class="badge badge--info">Setting up</span><span>Online store · Editorial Boutique</span><span>hari-tea.studiosites.in</span></div>
+              <div class="meta"><span>Started 40 seconds ago. Usually ready within a minute.</span></div>
+            </div>
+            <div class="site-row__actions"><a class="btn btn--secondary btn--sm" href="provisioning.html">See progress</a></div>
+          </article>
+        </div>
+
+        <aside class="rail stack" aria-label="Start something new">
+          <div>
+            <h2>Start something new</h2>
+            <div class="panel"><div class="panel__body" style="display:grid;gap:12px">
+              <a class="choice" href="create-site.html"><span class="choice__title">Online store</span><span class="choice__text">Products, cart, checkout and orders.</span></a>
+              <a class="choice" href="create-site--website.html"><span class="choice__title">Business website</span><span class="choice__text">Services or portfolio, projects and contact.</span></a>
+            </div></div>
+          </div>
+          <div>
+            <h2>Account</h2>
+            <div class="panel"><div class="panel__body">
+              <dl class="dl"><dt>Signed in as</dt><dd>aarti@koraceramics.in</dd><dt>Email</dt><dd><span class="badge badge--ok">Confirmed</span></dd><dt>Role</dt><dd>Site owner</dd></dl>
+            </div></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

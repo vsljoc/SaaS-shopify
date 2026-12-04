@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
+    /** Same as the PostgreSQL grammar's format; set here so dates still cast after tenancy ends (admin views render on the central connection). */
+    protected $dateFormat = 'Y-m-d H:i:s';
+
     protected $fillable = [
         'order_id', 'product_id', 'product_name', 'product_image_path',
         'quantity', 'unit_price_minor', 'line_total_minor',

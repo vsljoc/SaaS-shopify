@@ -37,8 +37,26 @@ class TenantRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'store_name'=> 'Store Name',
-            'domain'=> 'Domain'
+            'store_name' => $this->routeIs('buildecommerce') ? 'store name' : 'website name',
+            'domain' => 'address',
+            'template_key' => 'template',
+        ];
+    }
+
+    /** Plain messages shown beside each field and in the form's error summary. */
+    public function messages(): array
+    {
+        $noun = $this->routeIs('buildecommerce') ? 'store' : 'website';
+
+        return [
+            'store_name.required' => "Enter a name for your {$noun}.",
+            'store_name.string' => "Enter a name for your {$noun}.",
+            'store_name.min' => 'Use at least 3 characters.',
+            'store_name.max' => 'Use 20 characters or fewer.',
+            'domain.required' => 'Choose an address.',
+            'domain.string' => 'Choose an address.',
+            'domain.max' => 'Use 63 characters or fewer.',
+            'template_key.string' => 'Choose a template for this site category.',
         ];
     }
 }

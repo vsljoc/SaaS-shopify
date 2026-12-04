@@ -1,0 +1,42 @@
+<!--meta {"title":"Sign in · Kora Ceramics","cart":2,"noindex":true}-->
+<main id="main">
+  <div class="wrap"><div class="sf-auth sfc-auth">
+    <div class="sf-auth__card">
+      <h1 class="display">Sign in</h1>
+      <p>Sign in to check out and follow your orders.</p>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/login">
+        <div class="sf-field">
+          <label class="sf-label" for="email">Email</label>
+          <input class="sf-input" id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password">Password</label>
+          <input class="sf-input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="sf-check"><input type="checkbox" name="remember" value="1"> <span>Keep me signed in on this device</span></label>
+        <button class="sf-btn sf-btn--block" type="submit">Sign in</button>
+      </form>
+      <p class="sfc-auth-alt">New to Kora Ceramics? <a class="sf-link" href="store-register.html">Create an account</a></p>
+    </div>
+  </div></div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: email and password don't match</p></div></div>
+  <div class="wrap"><div class="sf-auth sfc-auth" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="sf-auth__card">
+      <h2 class="display" style="font-size:clamp(32px,4vw,48px)">Sign in</h2>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/login">
+        <p class="sf-alert sf-alert--bad" role="alert" id="login-error">These credentials do not match our records. Check the email and password and try again.</p>
+        <div class="sf-field">
+          <label class="sf-label" for="email-2">Email</label>
+          <input class="sf-input" id="email-2" name="email" type="email" autocomplete="email" maxlength="255" required value="priya@nairhome.in" aria-invalid="true" aria-describedby="login-error">
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password-2">Password</label>
+          <input class="sf-input" id="password-2" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="sf-check"><input type="checkbox" name="remember" value="1"> <span>Keep me signed in on this device</span></label>
+        <button class="sf-btn sf-btn--block" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div></div>
+</main>

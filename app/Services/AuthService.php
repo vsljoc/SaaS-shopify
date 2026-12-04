@@ -12,6 +12,9 @@ use App\Models\User;
 
 class AuthService
 {
+    /** Generic on purpose: never say which of the two was wrong. The login view shows it above the form. */
+    public const INVALID_CREDENTIALS = 'That email and password do not match an account. Check both and try again.';
+
     protected AuthInterface $authRepository;
     public function __construct(AuthInterface $authRepository)
     {
@@ -29,7 +32,7 @@ class AuthService
             'password' => $data['password']
         ])) {
             throw ValidationException::withMessages([
-                'email' => 'Invalid credentials',
+                'email' => self::INVALID_CREDENTIALS,
             ]);
         }
 

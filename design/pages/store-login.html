@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Kora Ceramics</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/storefront.css">
+<script defer src="../../resources/js/storefront.js"></script>
+</head>
+<body data-template="ecommerce-modern-store" style="--accent:#075b50">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="sf-announce">Free delivery on orders over ₹1,500 · Dispatched from Pune in 2 days</div>
+<header class="sf-header">
+  <div class="wrap">
+    <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="sf-brand" href="store-modern-home.html"><span>Kora Ceramics</span></a>
+    <nav class="sf-nav" aria-label="Main"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a></nav>
+    <div class="sf-tools">
+      <a class="sf-icon" href="store-modern-home.html#shop-search" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="sf-icon" href="store-account.html" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="sf-icon" href="store-cart.html" aria-label="Cart, 2 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">2</span></a>
+    </div>
+  </div>
+</header>
+<div class="sf-drawer" id="sf-menu" hidden>
+  <div class="sf-drawer__scrim" data-sf-close></div>
+  <div class="sf-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sf-drawer__head"><strong>Kora Ceramics</strong><button class="sf-icon" type="button" data-sf-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav aria-label="Mobile"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><a href="store-cart.html">Cart (2)</a></nav>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap"><div class="sf-auth sfc-auth">
+    <div class="sf-auth__card">
+      <h1 class="display">Sign in</h1>
+      <p>Sign in to check out and follow your orders.</p>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/login">
+        <div class="sf-field">
+          <label class="sf-label" for="email">Email</label>
+          <input class="sf-input" id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password">Password</label>
+          <input class="sf-input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="sf-check"><input type="checkbox" name="remember" value="1"> <span>Keep me signed in on this device</span></label>
+        <button class="sf-btn sf-btn--block" type="submit">Sign in</button>
+      </form>
+      <p class="sfc-auth-alt">New to Kora Ceramics? <a class="sf-link" href="store-register.html">Create an account</a></p>
+    </div>
+  </div></div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: email and password don't match</p></div></div>
+  <div class="wrap"><div class="sf-auth sfc-auth" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="sf-auth__card">
+      <h2 class="display" style="font-size:clamp(32px,4vw,48px)">Sign in</h2>
+      <form class="sfc-form" action="store-account.html" method="get" data-backend="POST /account/login">
+        <p class="sf-alert sf-alert--bad" role="alert" id="login-error">These credentials do not match our records. Check the email and password and try again.</p>
+        <div class="sf-field">
+          <label class="sf-label" for="email-2">Email</label>
+          <input class="sf-input" id="email-2" name="email" type="email" autocomplete="email" maxlength="255" required value="priya@nairhome.in" aria-invalid="true" aria-describedby="login-error">
+        </div>
+        <div class="sf-field">
+          <label class="sf-label" for="password-2">Password</label>
+          <input class="sf-input" id="password-2" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="sf-check"><input type="checkbox" name="remember" value="1"> <span>Keep me signed in on this device</span></label>
+        <button class="sf-btn sf-btn--block" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div></div>
+</main>
+
+<footer class="sf-footer">
+  <div class="wrap">
+    <div><p class="sf-footer__brand">Kora Ceramics</p><p class="sf-footer__meta" style="margin-top:10px">Handmade stoneware from Pune. Prices include GST.</p></div>
+    <nav aria-label="Footer"><a href="store-modern-home.html#shop">Shop</a><a href="store-modern-home.html#about">About</a><a href="store-modern-home.html#contact">Contact</a><a href="store-account.html">Account</a><span class="sf-footer__meta">Made with Studio</span></nav>
+  </div>
+</footer>
+</body>
+</html>

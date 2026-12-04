@@ -1,61 +1,72 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Create account · {{ $content['brand_name'] }}</title>
-    <style>
-        :root{--canvas:{{ $template['theme']['canvas'] }};--ink:{{ $template['theme']['ink'] }};--accent:{{ $template['theme']['accent'] }};--surface:{{ $template['theme']['surface'] }}}
-        *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-        a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-        .wrap{width:min(100% - 32px,440px);margin:0 auto}
-        header{padding:20px 0;text-align:center;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-        .brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
-        main{flex:1;display:flex;align-items:center;padding:40px 0}
-        .card{width:100%;background:var(--surface);padding:clamp(28px,5vw,48px);border-radius:8px}
-        h1{font-size:24px;margin:0 0 8px;font-weight:700}
-        .sub{margin:0 0 28px;opacity:.7;font-size:14px}
-        label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-        input[type=text],input[type=email],input[type=password],input[type=tel]{width:100%;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;font:inherit;background:var(--canvas);color:var(--ink);margin-bottom:18px}
-        input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-        .btn{display:block;width:100%;padding:12px;background:var(--accent);color:#fff;border:0;border-radius:6px;font:600 16px system-ui,sans-serif;cursor:pointer}
-        .btn:hover{opacity:.9}
-        .error{background:#fee;color:#c00;padding:10px 14px;border-radius:6px;font-size:14px;margin-bottom:18px}
-        .link{text-align:center;margin-top:24px;font-size:14px}
-        footer{padding:20px 0;text-align:center;font-size:13px;opacity:.6;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-    </style>
-</head>
-<body>
-    <header><a class="brand" href="/">{{ $content['brand_name'] }}</a></header>
-    <main>
-        <div class="wrap">
-            <div class="card">
-                <h1>Create account</h1>
-                <p class="sub">Join {{ $content['brand_name'] }} to shop and track orders</p>
+@extends('layouts.storefront')
+@use('Illuminate\Support\Str')
+
+@php
+    $redirect = $redirect ?? null;
+    $err = fn (string $field) => $errors->first($field);
+    $labels = ['name' => 'name', 'email' => 'email', 'phone' => 'phone', 'password' => 'password', 'password_confirmation' => 'password_confirmation'];
+@endphp
+
+@section('title', 'Create an account')
+
+@section('content')
+<div class="wrap">
+    <div class="sf-auth sfc-auth">
+        <div class="sf-auth__card">
+            <h1 class="display">Create an account</h1>
+            <p>An account lets you check out and follow your orders.</p>
+            <form class="sfc-form" method="POST" action="{{ route('storefront.register') }}" novalidate>
+                @csrf
+                @if ($redirect)<input type="hidden" name="redirect" value="{{ $redirect }}">@endif
                 @if ($errors->any())
-                    <div class="error">
-                        @foreach ($errors->all() as $error)
-                            <div>{{ $error }}</div>
-                        @endforeach
+                    <div class="sf-alert sf-alert--bad sfc-errors" id="error-summary" role="alert" tabindex="-1" aria-labelledby="reg-error-title">
+                        <h2 id="reg-error-title">Check {{ count($errors->keys()) }} {{ Str::plural('field', count($errors->keys())) }} to create your account</h2>
+                        <ul>
+                            @foreach ($errors->keys() as $field)
+                                <li><a href="#{{ $labels[$field] ?? 'name' }}">{{ $errors->first($field) }}</a></li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
-                <form method="POST" action="{{ route('storefront.register') }}">
-                    @csrf
-                    <label for="name">Full name</label>
-                    <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
-                    <label for="email">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-                    <label for="phone">Phone <span style="font-weight:400;opacity:.6">(optional)</span></label>
-                    <input id="phone" type="tel" name="phone" value="{{ old('phone') }}">
-                    <label for="password">Password</label>
-                    <input id="password" type="password" name="password" required>
-                    <label for="password_confirmation">Confirm password</label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" required>
-                    <button class="btn" type="submit">Create account</button>
-                </form>
-                <p class="link">Already have an account? <a href="{{ route('storefront.login') }}">Sign in</a></p>
-            </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="name">Full name</label>
+                    <input class="sf-input" id="name" name="name" type="text" autocomplete="name" maxlength="255" required value="{{ old('name') }}" @if ($err('name')) aria-invalid="true" aria-describedby="name-error" @endif>
+                    @if ($err('name'))<p class="sf-error" id="name-error">{{ $err('name') }}</p>@endif
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="email">Email</label>
+                    <input class="sf-input" id="email" name="email" type="email" autocomplete="email" maxlength="255" required value="{{ old('email') }}" @if ($err('email')) aria-invalid="true" aria-describedby="email-error" @endif>
+                    @if ($err('email'))
+                        <p class="sf-error" id="email-error">{{ $err('email') }}@if (Str::contains($err('email'), 'already exists')) <a class="sf-link" href="{{ route('storefront.login', $redirect ? ['redirect' => $redirect] : []) }}" style="color:inherit">Sign in instead</a>@endif</p>
+                    @endif
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="phone">Phone <span class="sfc-optional">(optional)</span></label>
+                    <input class="sf-input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" value="{{ old('phone') }}" @if ($err('phone')) aria-invalid="true" @endif aria-describedby="{{ $err('phone') ? 'phone-error ' : '' }}phone-hint">
+                    @if ($err('phone'))<p class="sf-error" id="phone-error">{{ $err('phone') }}</p>@endif
+                    <p class="sf-hint" id="phone-hint">Fills in your delivery details at checkout.</p>
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="password">Password</label>
+                    <input class="sf-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required @if ($err('password')) aria-invalid="true" @endif aria-describedby="{{ $err('password') ? 'password-error ' : '' }}password-hint">
+                    @if ($err('password'))<p class="sf-error" id="password-error">{{ $err('password') }}</p>@endif
+                    <p class="sf-hint" id="password-hint">At least 8 characters.</p>
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="password_confirmation">Confirm password</label>
+                    <input class="sf-input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required @if ($err('password_confirmation')) aria-invalid="true" aria-describedby="password_confirmation-error" @endif>
+                    @if ($err('password_confirmation'))<p class="sf-error" id="password_confirmation-error">{{ $err('password_confirmation') }}</p>@endif
+                </div>
+                <button class="sf-btn sf-btn--block" type="submit">Create account</button>
+            </form>
+            <p class="sfc-auth-alt">Already have an account? <a class="sf-link" href="{{ route('storefront.login', $redirect ? ['redirect' => $redirect] : []) }}">Sign in</a></p>
         </div>
-    </main>
-    <footer>&copy; {{ date('Y') }} {{ $content['brand_name'] }}</footer>
-</body>
-</html>
+    </div>
+</div>
+@endsection
+
+@if ($errors->any())
+    @push('scripts')
+        <script>document.getElementById('error-summary')?.focus();</script>
+    @endpush
+@endif

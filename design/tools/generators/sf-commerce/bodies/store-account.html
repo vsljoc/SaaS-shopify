@@ -1,0 +1,70 @@
+<!--meta {"title":"Your account · Kora Ceramics","cart":0,"noindex":true}-->
+<main id="main" class="sf-page">
+  <div class="wrap">
+    <h1 class="sf-page__title display">Your account</h1>
+    <div class="sf-account">
+      <nav class="sf-account__nav" aria-label="Account">
+        <a href="store-account.html" aria-current="page">Overview</a>
+        <a href="store-orders.html">Orders</a>
+        <form action="store-modern-home.html" method="get" data-backend="POST /account/logout"><button type="submit">Sign out</button></form>
+      </nav>
+      <div class="sfc-stack">
+        <section class="sf-panel" aria-labelledby="recent-title">
+          <div class="sfc-panel-head"><h2 id="recent-title">Recent orders</h2><a class="sf-link" href="store-orders.html">All orders</a></div>
+          <table class="sf-table sfc-table">
+            <caption class="sr-only">Your three most recent orders</caption>
+            <thead><tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Status</th><th scope="col" class="r">Total</th></tr></thead>
+            <tbody>
+              <tr><td><a href="store-order-detail.html">ORD-7C2E91A4</a></td><td data-label="Placed">4 Dec 2026</td><td data-label="Status"><span class="sf-status">Confirmed</span></td><td class="r" data-label="Total">₹2,340</td></tr>
+              <tr><td><a href="store-order-detail--shipped.html">ORD-A91D5E07</a></td><td data-label="Placed">27 Nov 2026</td><td data-label="Status"><span class="sf-status">Shipped</span></td><td class="r" data-label="Total">₹4,400</td></tr>
+              <tr><td><a href="store-order-detail.html">ORD-3F08B6D2</a></td><td data-label="Placed">18 Nov 2026</td><td data-label="Status"><span class="sf-status sf-status--ok">Delivered</span></td><td class="r" data-label="Total">₹3,640</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="sfc-cols">
+          <section class="sf-panel" aria-labelledby="profile-title">
+            <h2 id="profile-title">Profile</h2>
+            <dl class="sf-notes">
+              <div><dt>Name</dt><dd>Priya Nair</dd></div>
+              <div><dt>Email</dt><dd style="overflow-wrap:anywhere">priya@nairhome.in</dd></div>
+              <div><dt>Phone</dt><dd>+91 98201 44617</dd></div>
+              <div><dt>Member since</dt><dd>Sep 2026</dd></div>
+            </dl>
+          </section>
+          <section class="sf-panel" aria-labelledby="address-title">
+            <h2 id="address-title">Saved address</h2>
+            <address class="sfc-address">Flat 3B, Sunflower Apartments, 14 Lane 6, Koregaon Park<br>Pune, Maharashtra 411001</address>
+            <p class="sfc-fine" style="margin-top:14px">Filled in for you at checkout. To change it, enter a new address at checkout and keep "Save this address" ticked.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: new account (no orders, no phone, no saved address)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <div class="sfc-stack" style="max-width:820px">
+      <section class="sf-panel" aria-labelledby="recent-title-2">
+        <h2 id="recent-title-2">Recent orders</h2>
+        <p class="muted">No orders yet. When you place one, it shows up here with its delivery progress.</p>
+        <a class="sf-link sfc-continue" href="store-modern-home.html#shop">Start shopping</a>
+      </section>
+      <div class="sfc-cols">
+        <section class="sf-panel" aria-labelledby="profile-title-2">
+          <h2 id="profile-title-2">Profile</h2>
+          <dl class="sf-notes">
+            <div><dt>Name</dt><dd>Arjun Rao</dd></div>
+            <div><dt>Email</dt><dd style="overflow-wrap:anywhere">arjun.rao@fastmail.in</dd></div>
+            <div><dt>Phone</dt><dd><span class="sfc-dash" aria-label="Not given">—</span></dd></div>
+            <div><dt>Member since</dt><dd>Dec 2026</dd></div>
+          </dl>
+        </section>
+        <section class="sf-panel" aria-labelledby="address-title-2">
+          <h2 id="address-title-2">Saved address</h2>
+          <p class="muted">No saved address yet. Tick "Save this address" at checkout to keep one here.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

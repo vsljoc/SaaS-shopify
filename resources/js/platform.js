@@ -1,0 +1,225 @@
+/*
+ * Studio platform behaviour. Plain script with no imports so design/pages/*.html can load it
+ * from disk and Vite can bundle it for the app. Every enhancement degrades to plain HTML.
+ */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  root.classList.add('js');
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  /* ---------- Drawers (public menu) and the app sidebar ---------- */
+  let lastOpener = null;
+  function openDrawer(drawer, opener) {
+    lastOpener = opener || document.activeElement;
+    drawer.hidden = false;
+    drawer.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+    const focusable = $('a, button, input', drawer.querySelector('.drawer__panel') || drawer);
+    if (focusable) focusable.focus();
+  }
+  function closeDrawer(drawer) {
+    drawer.classList.remove('is-open');
+    drawer.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if (lastOpener) lastOpener.focus();
+  }
+  $$('[data-drawer-open]').forEach((btn) => btn.addEventListener('click', () => {
+    const drawer = document.getElementById(btn.dataset.drawerOpen);
+    if (drawer) { openDrawer(drawer, btn); btn.setAttribute('aria-expanded', 'true'); }
+  }));
+  $$('[data-drawer-close]').forEach((btn) => btn.addEventListener('click', () => {
+    const drawer = btn.closest('.drawer');
+    if (drawer) closeDrawer(drawer);
+    $$('[data-drawer-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }));
+
+  const side = $('.app-side');
+  function setSide(open) {
+    if (!side) return;
+    side.classList.toggle('is-open', open);
+    document.body.classList.toggle('no-scroll', open && window.innerWidth < 990);
+    $$('[data-side-toggle]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    if (open) { const first = $('.nav-item, a, button', side); if (first) first.focus(); }
+  }
+  $$('[data-side-toggle]').forEach((btn) => btn.addEventListener('click', () => setSide(!side.classList.contains('is-open'))));
+  if (side) side.addEventListener('click', (e) => { if (e.target === side) setSide(false); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    $$('.drawer.is-open').forEach(closeDrawer);
+    if (side && side.classList.contains('is-open')) setSide(false);
+    $$('details.menu[open]').forEach((d) => { d.open = false; const s = $('summary', d); if (s) s.focus(); });
+  });
+  document.addEventListener('click', (e) => {
+    $$('details.menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+  });
+
+  /* ---------- Password reveal and live rules ---------- */
+  $$('[data-reveal]').forEach((btn) => btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.reveal);
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+    btn.setAttribute('aria-pressed', String(show));
+  }));
+  $$('[data-pw-rules]').forEach((list) => {
+    const input = document.getElementById(list.dataset.pwRules);
+    const confirm = list.dataset.pwConfirm ? document.getElementById(list.dataset.pwConfirm) : null;
+    if (!input) return;
+    const check = () => {
+      $$('li[data-rule]', list).forEach((li) => {
+        const rule = li.dataset.rule;
+        let met = false;
+        if (rule.startsWith('min:')) met = input.value.length >= Number(rule.slice(4));
+        if (rule === 'match' && confirm) met = input.value !== '' && input.value === confirm.value;
+        // Same classes as Laravel's Password rule: letters by case, digits, and \p{Z}\p{S}\p{P}.
+        if (rule === 'mixed') met = /\p{Ll}/u.test(input.value) && /\p{Lu}/u.test(input.value);
+        if (rule === 'number') met = /\p{N}/u.test(input.value);
+        if (rule === 'symbol') met = /[\p{Z}\p{S}\p{P}]/u.test(input.value);
+        li.classList.toggle('is-met', met);
+      });
+    };
+    input.addEventListener('input', check);
+    if (confirm) confirm.addEventListener('input', check);
+    check();
+  });
+
+  /* ---------- Forms: confirm, pending state, dirty guard ---------- */
+  const dialog = document.getElementById('confirm-dialog');
+  function askConfirm(message, danger, title, okLabel, cancelLabel) {
+    if (!dialog || typeof dialog.showModal !== 'function') return Promise.resolve(window.confirm(message));
+    $('[data-confirm-text]', dialog).textContent = message;
+    const heading = $('#confirm-title', dialog);
+    if (heading) heading.textContent = title || 'Please confirm';
+    const ok = $('[data-confirm-ok]', dialog);
+    ok.textContent = okLabel || 'Confirm';
+    ok.className = danger ? 'btn btn--danger' : 'btn';
+    const cancel = $('[data-confirm-cancel]', dialog);
+    cancel.textContent = cancelLabel || 'Cancel';
+    dialog.showModal();
+    $('[data-confirm-cancel]', dialog).focus();
+    return new Promise((resolve) => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
+    });
+  }
+  $$('form:not([method="dialog"])').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      if (form.dataset.confirm && !form.dataset.confirmed) {
+        e.preventDefault();
+        askConfirm(form.dataset.confirm, form.dataset.confirmDanger !== undefined, form.dataset.confirmTitle, form.dataset.confirmOkLabel, form.dataset.confirmCancelLabel).then((yes) => {
+          if (yes) { form.dataset.confirmed = '1'; form.requestSubmit(e.submitter || undefined); }
+        });
+        return;
+      }
+      if (form.dataset.pending === '1') { e.preventDefault(); return; }
+      form.dataset.pending = '1';
+      form.dataset.dirty = '';
+      const btn = e.submitter || $('button[type="submit"], button:not([type])', form);
+      if (btn && !btn.hasAttribute('data-no-pending')) { btn.classList.add('is-pending'); btn.setAttribute('aria-busy', 'true'); }
+      window.setTimeout(() => { form.dataset.pending = ''; if (btn) { btn.classList.remove('is-pending'); btn.removeAttribute('aria-busy'); } }, 8000);
+    });
+    if (form.hasAttribute('data-dirty-guard')) {
+      form.addEventListener('input', () => { form.dataset.dirty = '1'; const st = $('[data-save-state]', form); if (st) st.textContent = 'Unsaved changes'; });
+    }
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if ($$('form[data-dirty-guard]').some((f) => f.dataset.dirty === '1')) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  /* ---------- Live address preview (sign-up hero, new site form) ---------- */
+  const slugify = (v) => v.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63);
+  $$('[data-address-input]').forEach((input) => {
+    const key = input.dataset.addressInput;
+    const outs = $$('[data-address-out="' + key + '"]');
+    const names = $$('[data-name-out="' + key + '"]');
+    const fallback = input.dataset.fallback || 'yourname';
+    const update = () => {
+      const slug = slugify(input.value) || fallback;
+      outs.forEach((o) => { o.textContent = slug; });
+      names.forEach((n) => { n.textContent = input.value.trim() || n.dataset.default || ''; });
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+  $$('[data-slug-from]').forEach((slugInput) => {
+    const source = document.getElementById(slugInput.dataset.slugFrom);
+    if (!source) return;
+    let touched = slugInput.value !== '';
+    slugInput.addEventListener('input', () => { touched = true; slugInput.value = slugify(slugInput.value); slugInput.dispatchEvent(new Event('change')); });
+    source.addEventListener('input', () => { if (!touched) { slugInput.value = slugify(source.value); slugInput.dispatchEvent(new Event('input')); touched = false; } });
+  });
+
+  /* ---------- Editor: viewport, focal point, section order, range readouts ---------- */
+  $$('[data-viewport]').forEach((btn) => btn.addEventListener('click', () => {
+    const frame = $(btn.dataset.target || '.canvas-frame');
+    if (!frame) return;
+    frame.classList.toggle('is-mobile', btn.dataset.viewport === 'mobile');
+    $$('[data-viewport]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+  $$('[data-readout]').forEach((input) => {
+    const out = document.getElementById(input.dataset.readout);
+    const sync = () => { if (out) out.textContent = input.value; };
+    input.addEventListener('input', sync); sync();
+  });
+  $$('[data-focal]').forEach((stage) => {
+    const fx = document.getElementById(stage.dataset.focalX);
+    const fy = document.getElementById(stage.dataset.focalY);
+    const dot = $('.focal__dot', stage);
+    if (!fx || !fy || !dot) return;
+    const render = () => { dot.style.left = fx.value + '%'; dot.style.top = fy.value + '%'; };
+    stage.addEventListener('click', (e) => {
+      const r = stage.getBoundingClientRect();
+      fx.value = Math.round(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)));
+      fy.value = Math.round(Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)));
+      fx.dispatchEvent(new Event('input', { bubbles: true })); fy.dispatchEvent(new Event('input', { bubbles: true }));
+      render();
+    });
+    fx.addEventListener('input', render); fy.addEventListener('input', render); render();
+  });
+  $$('[data-order-list]').forEach((list) => {
+    const input = document.getElementById(list.dataset.orderList);
+    if (!input) return;
+    const labels = JSON.parse(list.dataset.labels || '{}');
+    const render = () => {
+      const items = input.value.split(',').filter(Boolean);
+      list.replaceChildren();
+      items.forEach((block, i) => {
+        const li = document.createElement('li');
+        const name = document.createElement('span');
+        name.textContent = labels[block] || block.replace(/_/g, ' ');
+        li.append(name);
+        [['Move up', -1, '↑'], ['Move down', 1, '↓']].forEach(([label, d, glyph]) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = glyph; b.setAttribute('aria-label', label + ': ' + name.textContent);
+          b.disabled = i + d < 0 || i + d >= items.length;
+          b.addEventListener('click', () => {
+            const next = items.slice(); [next[i], next[i + d]] = [next[i + d], next[i]];
+            input.value = next.join(','); input.dispatchEvent(new Event('input', { bubbles: true })); render();
+            const again = $$('button', list)[(i + d) * 2 + (d < 0 ? 0 : 1)]; if (again && !again.disabled) again.focus();
+          });
+          li.append(b);
+        });
+        list.append(li);
+      });
+    };
+    $$('input[name="template_key"][data-blocks]').forEach((radio) => radio.addEventListener('change', () => { input.value = radio.dataset.blocks; render(); }));
+    render();
+  });
+
+  /* ---------- Section entrances on public pages ---------- */
+  const reveal = $$('.reveal-ready');
+  if (reveal.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    reveal.forEach((sec) => $$('.reveal', sec).forEach((el, i) => { el.style.setProperty('--i', String(i % 6)); io.observe(el); }));
+  } else {
+    reveal.forEach((sec) => sec.classList.remove('reveal-ready'));
+  }
+
+  /* ---------- Flash toasts disappear after a while ---------- */
+  $$('.toast[data-autohide]').forEach((t) => window.setTimeout(() => { t.hidden = true; }, 6000));
+})();

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans · Platform console · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app app--ops">
+  <div class="ops-env">Platform console<span class="sep" aria-hidden="true">·</span><b>Local</b></div>
+  <!-- Sidebar: platform console (super admin). Only destinations with a route: platform.plans.* -->
+  <aside class="app-side" id="app-side" aria-label="Console navigation">
+    <div class="app-side__brand">
+      <a class="wordmark" href="plans.html">Studio<i>.</i></a>
+      <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav-group" aria-label="Billing">
+      <p class="nav-group__label">Billing</p>
+      <a class="nav-item" href="plans.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/><path d="M3.5 16.5l8.5 4.5 8.5-4.5"/></svg>Plans</a>
+    </nav>
+  </aside>
+
+  <header class="app-top">
+    <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="app-top__title">Plans</span>
+    <div class="app-top__right">
+      <details class="menu">
+        <summary class="account-btn" aria-label="Account menu"><span class="avatar" style="background:var(--navy);color:var(--white)">PA</span><span class="who">Platform Admin</span></summary>
+        <div class="menu__list" role="menu">
+          <a role="menuitem" href="account-settings.html">Account settings</a>
+          <hr>
+          <form action="login.html"><button type="submit" role="menuitem">Log out</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="app-sheet">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Plans</h1>
+          <p>4 plans in 5 versions. A site keeps the version it subscribed to, so a price changes only through a new version.</p>
+        </div>
+        <div class="page-head__actions"><a class="btn" href="plan-create.html">New plan version</a></div>
+      </div>
+
+      <section class="plan-cat" aria-labelledby="cat-web">
+        <div class="plan-cat__head"><h2 id="cat-web">Business websites</h2><p><span class="num">2</span> plans, <span class="num">2</span> versions</p></div>
+        <div class="table-wrap">
+          <table class="table table--stack plans-table">
+            <caption class="sr-only">Business websites: plan versions with prices and included features</caption>
+            <colgroup><col class="col-ver"><col class="col-status"><col class="col-inr"><col class="col-usd"><col></colgroup>
+            <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col" class="r">INR</th><th scope="col" class="r">USD</th><th scope="col">Includes</th></tr></thead>
+            <tbody>
+              <tr class="plan-row"><th colspan="5" scope="rowgroup">Website Basic<span>site-basic</span></th></tr>
+              <tr>
+                <td class="ver" data-label="Version">Version 1<span>Since 30 Nov 2026</span></td>
+                <td data-label="Status"><span class="badge badge--ok">Active</span></td>
+                <td class="r" data-label="INR"><div class="price"><b class="num">₹299</b><span>a month</span><b class="num">₹2,990</b><span>a year</span></div></td>
+                <td class="r" data-label="USD"><div class="price"><b class="num">$5</b><span>a month</span><b class="num">$50</b><span>a year</span></div></td>
+                <td class="feat-cell" data-label="Includes"><div class="feat-sum"><span class="limits">1 staff seat · 1 GB media</span><details><summary><span class="num">9</span> of 20 features</summary><ul role="list"><li><span>Business website</span><span>On</span></li><li><span>Visual editor</span><span>On</span></li><li><span>Basic SEO</span><span>On</span></li><li><span>Basic analytics</span><span>On</span></li><li><span>Media storage</span><span>1 GB</span></li><li><span>Database storage</span><span>256 MB</span></li><li><span>Staff seats</span><span>1 seat</span></li><li><span>Backups</span><span>1 per period</span></li><li><span>Data exports</span><span>On</span></li></ul><p class="hint" style="margin-top:6px">Not included: Online store, Custom sections, Premium templates, Advanced SEO, Advanced analytics, AI content writing, AI admin assistant, AI shop assistant, Products, Custom domains, Ads platform.</p></details></div></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="plan-row"><th colspan="5" scope="rowgroup">Website Pro<span>site-pro</span></th></tr>
+              <tr>
+                <td class="ver" data-label="Version">Version 1<span>Since 3 Dec 2026</span></td>
+                <td data-label="Status"><span class="badge">Inactive</span></td>
+                <td class="r" data-label="INR"><div class="price"><b class="num">₹799</b><span>a month</span><b class="num">₹7,990</b><span>a year</span></div></td>
+                <td class="r" data-label="USD"><div class="price"><b class="num">$15</b><span>a month</span><b class="num">$150</b><span>a year</span></div></td>
+                <td class="feat-cell" data-label="Includes"><div class="feat-sum"><span class="limits">3 staff seats · 5 GB media</span><details><summary><span class="num">15</span> of 20 features</summary><ul role="list"><li><span>Business website</span><span>On</span></li><li><span>Visual editor</span><span>On</span></li><li><span>Custom sections</span><span>On</span></li><li><span>Premium templates</span><span>On</span></li><li><span>Basic SEO</span><span>On</span></li><li><span>Advanced SEO</span><span>On</span></li><li><span>Basic analytics</span><span>On</span></li><li><span>Advanced analytics</span><span>On</span></li><li><span>AI content writing</span><span>On</span></li><li><span>Media storage</span><span>5 GB</span></li><li><span>Database storage</span><span>1 GB</span></li><li><span>Staff seats</span><span>3 seats</span></li><li><span>Custom domains</span><span>1 domain</span></li><li><span>Backups</span><span>7 per period</span></li><li><span>Data exports</span><span>On</span></li></ul><p class="hint" style="margin-top:6px">Not included: Online store, AI admin assistant, AI shop assistant, Products, Ads platform.</p></details></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="plan-cat" aria-labelledby="cat-store">
+        <div class="plan-cat__head"><h2 id="cat-store">Online stores</h2><p><span class="num">2</span> plans, <span class="num">3</span> versions</p></div>
+        <div class="table-wrap">
+          <table class="table table--stack plans-table">
+            <caption class="sr-only">Online stores: plan versions with prices and included features</caption>
+            <colgroup><col class="col-ver"><col class="col-status"><col class="col-inr"><col class="col-usd"><col></colgroup>
+            <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col" class="r">INR</th><th scope="col" class="r">USD</th><th scope="col">Includes</th></tr></thead>
+            <tbody>
+              <tr class="plan-row"><th colspan="5" scope="rowgroup">Store Growth<span>store-growth</span></th></tr>
+              <tr>
+                <td class="ver" data-label="Version">Version 1<span>Since 30 Nov 2026</span></td>
+                <td data-label="Status"><span class="badge badge--ok">Active</span></td>
+                <td class="r" data-label="INR"><div class="price"><b class="num">₹1,299</b><span>a month</span><b class="num">₹12,990</b><span>a year</span></div></td>
+                <td class="r" data-label="USD"><div class="price"><b class="num">$24</b><span>a month</span><b class="num">$240</b><span>a year</span></div></td>
+                <td class="feat-cell" data-label="Includes"><div class="feat-sum"><span class="limits">Unlimited products · 5 staff seats · 10 GB media</span><details><summary><span class="num">17</span> of 20 features</summary><ul role="list"><li><span>Online store</span><span>On</span></li><li><span>Visual editor</span><span>On</span></li><li><span>Custom sections</span><span>On</span></li><li><span>Premium templates</span><span>On</span></li><li><span>Basic SEO</span><span>On</span></li><li><span>Advanced SEO</span><span>On</span></li><li><span>Basic analytics</span><span>On</span></li><li><span>Advanced analytics</span><span>On</span></li><li><span>AI content writing</span><span>On</span></li><li><span>AI admin assistant</span><span>On</span></li><li><span>Media storage</span><span>10 GB</span></li><li><span>Database storage</span><span>2 GB</span></li><li><span>Products</span><span>Unlimited</span></li><li><span>Staff seats</span><span>5 seats</span></li><li><span>Custom domains</span><span>1 domain</span></li><li><span>Backups</span><span>7 per period</span></li><li><span>Data exports</span><span>On</span></li></ul><p class="hint" style="margin-top:6px">Not included: Business website, AI shop assistant, Ads platform.</p></details></div></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="plan-row"><th colspan="5" scope="rowgroup">Store Starter<span>store-starter</span></th></tr>
+              <tr>
+                <td class="ver" data-label="Version">Version 2<span>Since 3 Dec 2026</span></td>
+                <td data-label="Status"><span class="badge badge--ok">Active</span></td>
+                <td class="r" data-label="INR"><div class="price"><b class="num">₹499</b><span>a month</span><b class="num">₹4,990</b><span>a year</span></div></td>
+                <td class="r" data-label="USD"><div class="price"><b class="num">$9</b><span>a month</span><b class="num">$90</b><span>a year</span></div></td>
+                <td class="feat-cell" data-label="Includes"><div class="feat-sum"><span class="limits">100 products · 2 staff seats · 2 GB media</span><details><summary><span class="num">10</span> of 20 features</summary><ul role="list"><li><span>Online store</span><span>On</span></li><li><span>Visual editor</span><span>On</span></li><li><span>Basic SEO</span><span>On</span></li><li><span>Basic analytics</span><span>On</span></li><li><span>Media storage</span><span>2 GB</span></li><li><span>Database storage</span><span>512 MB</span></li><li><span>Products</span><span>100 products</span></li><li><span>Staff seats</span><span>2 seats</span></li><li><span>Backups</span><span>1 per period</span></li><li><span>Data exports</span><span>On</span></li></ul><p class="hint" style="margin-top:6px">Not included: Business website, Custom sections, Premium templates, Advanced SEO, Advanced analytics, AI content writing, AI admin assistant, AI shop assistant, Custom domains, Ads platform.</p></details></div></td>
+              </tr>
+              <tr>
+                <td class="ver" data-label="Version">Version 1<span>Since 30 Nov 2026</span></td>
+                <td data-label="Status"><span class="badge">Inactive</span></td>
+                <td class="r" data-label="INR"><div class="price"><b class="num">₹399</b><span>a month</span><b class="num">₹3,990</b><span>a year</span></div></td>
+                <td class="r" data-label="USD"><div class="price"><b class="num">$7</b><span>a month</span><b class="num">$70</b><span>a year</span></div></td>
+                <td class="feat-cell" data-label="Includes"><div class="feat-sum"><span class="limits">50 products · 1 staff seat · 1 GB media</span><details><summary><span class="num">9</span> of 20 features</summary><ul role="list"><li><span>Online store</span><span>On</span></li><li><span>Visual editor</span><span>On</span></li><li><span>Basic SEO</span><span>On</span></li><li><span>Basic analytics</span><span>On</span></li><li><span>Media storage</span><span>1 GB</span></li><li><span>Database storage</span><span>256 MB</span></li><li><span>Products</span><span>50 products</span></li><li><span>Staff seats</span><span>1 seat</span></li><li><span>Backups</span><span>1 per period</span></li></ul><p class="hint" style="margin-top:6px">Not included: Business website, Custom sections, Premium templates, Advanced SEO, Advanced analytics, AI content writing, AI admin assistant, AI shop assistant, Custom domains, Data exports, Ads platform.</p></details></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- State: redirected back after creating a version -->
+      <div class="state-divider" role="separator">State: after creating a version</div>
+      <div class="alert alert--ok" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Plan version created.</strong> Store Starter version 2 is active for new online stores.</span></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -4,80 +4,66 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateOrderStatusRequest;
 use App\Models\Tenant;
 use App\Models\Tenant\Order;
+use App\Services\StoreOrderService;
+use App\Support\OrderLabels;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use Stancl\Tenancy\Tenancy;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\View\View;
 
+/**
+ * The merchant's orders. Data is read inside the store's schema by StoreOrderService and the
+ * views render afterwards on the central connection.
+ */
 class StoreOrderController extends Controller
 {
-    public function __construct(private readonly Tenancy $tenancy) {}
+    public function __construct(private readonly StoreOrderService $orders) {}
 
-    public function index(Request $request, string $tenantId): Response
+    public function index(Request $request, string $tenantId): View
     {
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
 
-        return $this->withinTenant($tenant, function () use ($tenant, $request) {
-            $status = $request->query('status');
-            $query = Order::with('customer')->orderByDesc('created_at');
-            if ($status && in_array($status, Order::statuses())) {
-                $query->where('status', $status);
-            }
-            $orders = $query->paginate(20);
-            $counts = Order::selectRaw('status, count(*) as cnt')->groupBy('status')->pluck('cnt', 'status');
+        $status = $request->query('status');
+        $status = is_string($status) && in_array($status, Order::statuses(), true) ? $status : null;
 
-            return response()->view('admin.orders.index', compact('tenant', 'orders', 'counts', 'status'));
-        });
+        return view('admin.orders.index', ['tenant' => $tenant, 'status' => $status]
+            + $this->orders->overview($request->user(), $tenant, $status));
     }
 
-    public function show(Request $request, string $tenantId, int $orderId): Response
+    public function show(Request $request, string $tenantId, int $orderId): View
     {
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
 
-        return $this->withinTenant($tenant, function () use ($tenant, $orderId) {
-            $order = Order::with(['items', 'customer', 'statusHistory'])->findOrFail($orderId);
-            $statuses = Order::statuses();
-
-            return response()->view('admin.orders.show', compact('tenant', 'order', 'statuses'));
-        });
+        return view('admin.orders.show', ['tenant' => $tenant]
+            + $this->orders->find($request->user(), $tenant, $orderId));
     }
 
-    public function updateStatus(Request $request, string $tenantId, int $orderId): RedirectResponse
+    public function updateStatus(UpdateOrderStatusRequest $request, string $tenantId, int $orderId): RedirectResponse
     {
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
 
-        $request->validate([
-            'status' => ['required', 'in:' . implode(',', Order::statuses())],
-            'note' => ['nullable', 'string', 'max:500'],
-        ]);
+        $order = $this->orders->changeStatus(
+            $request->user(), $tenant, $orderId, $request->validated('status'), $request->validated('note'),
+        );
 
-        return $this->withinTenant($tenant, function () use ($request, $tenant, $orderId) {
-            $order = Order::findOrFail($orderId);
-            $newStatus = $request->input('status');
-            $order->update(['status' => $newStatus]);
-            $order->addStatusEntry($newStatus, $request->input('note'), Auth::user()->name ?? 'Admin');
-
-            return redirect()->route('admin.orders.show', [$tenant->id, $order->id])
-                ->with('success', 'Order status updated');
-        });
+        return redirect()->route('admin.orders.show', [$tenant->id, $order->id])
+            ->with('status', $order->order_number.' is now '.OrderLabels::status($order->status).'.');
     }
 
-    private function withinTenant(Tenant $tenant, \Closure $callback): mixed
+    public function markPaid(Request $request, string $tenantId, int $orderId): RedirectResponse
     {
-        try {
-            $this->tenancy->initialize($tenant);
-            return $callback();
-        } finally {
-            if ($this->tenancy->initialized) {
-                $this->tenancy->end();
-            }
-        }
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+
+        $order = $this->orders->markPaid($request->user(), $tenant, $orderId);
+
+        return redirect()->route('admin.orders.show', [$tenant->id, $order->id])
+            ->with('status', $order->order_number.' is marked as paid.');
     }
 }

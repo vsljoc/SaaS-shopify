@@ -1,0 +1,114 @@
+<!--meta {"title":"Cart · Kora Ceramics","cart":2,"noindex":true}-->
+<main id="main" class="sf-page">
+  <div class="wrap">
+    <h1 class="sf-page__title display">Your cart</h1>
+    <p class="sf-alert sf-alert--ok sfc-flash" role="status">Item added to cart.</p>
+    <div class="sf-two">
+      <section aria-labelledby="lines-title">
+        <h2 class="sr-only" id="lines-title">Items in your cart</h2>
+        <ul class="sf-lines" role="list">
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/vase-sand.svg" alt="" width="176" height="176"></div>
+            <div>
+              <div class="sf-line__top"><h3><a href="store-product.html">Sand bud vase</a></h3><span class="num">₹1,450</span></div>
+              <p class="sf-line__meta">₹1,450 each</p>
+              <p class="sfc-line-warn">Only 2 left</p>
+              <div class="sf-line__actions">
+                <form action="store-cart.html" method="get" data-backend="PATCH /cart/items/41">
+                  <div class="sf-qty sfc-qty">
+                    <button type="button" data-step="-1" aria-label="One fewer Sand bud vase" aria-controls="q41" disabled>−</button>
+                    <label class="sr-only" for="q41">Quantity of Sand bud vase</label>
+                    <input id="q41" name="quantity" type="number" inputmode="numeric" min="1" max="2" value="1" data-autosubmit>
+                    <button type="button" data-step="1" aria-label="One more Sand bud vase" aria-controls="q41">+</button>
+                  </div>
+                </form>
+                <form action="store-cart.html" method="get" data-backend="DELETE /cart/items/41"><button class="sf-remove" type="submit">Remove<span class="sr-only"> Sand bud vase</span></button></form>
+              </div>
+            </div>
+          </li>
+          <li class="sf-line">
+            <div class="sf-line__img"><img src="../../public/images/demo/mug-ink.svg" alt="" width="176" height="176"></div>
+            <div>
+              <div class="sf-line__top"><h3><a href="store-product.html">Ink mug</a></h3><span class="num">₹890</span></div>
+              <p class="sf-line__meta">₹890 each</p>
+              <div class="sf-line__actions">
+                <form action="store-cart.html" method="get" data-backend="PATCH /cart/items/42">
+                  <div class="sf-qty sfc-qty">
+                    <button type="button" data-step="-1" aria-label="One fewer Ink mug" aria-controls="q42" disabled>−</button>
+                    <label class="sr-only" for="q42">Quantity of Ink mug</label>
+                    <input id="q42" name="quantity" type="number" inputmode="numeric" min="1" max="20" value="1" data-autosubmit>
+                    <button type="button" data-step="1" aria-label="One more Ink mug" aria-controls="q42">+</button>
+                  </div>
+                </form>
+                <form action="store-cart.html" method="get" data-backend="DELETE /cart/items/42"><button class="sf-remove" type="submit">Remove<span class="sr-only"> Ink mug</span></button></form>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <a class="sf-link sfc-continue" href="store-modern-home.html#shop">Continue shopping</a>
+      </section>
+
+      <aside class="sf-panel sf-summary" aria-labelledby="sum-title">
+        <h2 id="sum-title">Order summary</h2>
+        <dl class="sf-totals">
+          <div><dt>Subtotal, 2 items</dt><dd>₹2,340</dd></div>
+          <div class="total"><dt>Total</dt><dd>₹2,340</dd></div>
+        </dl>
+        <div class="sfc-summary-actions">
+          <a class="sf-btn sf-btn--block" href="store-login.html">Sign in to check out</a>
+          <p>New here? <a href="store-register.html">Create an account</a>. You need one to place an order and follow it.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: signed in, summary panel only</p></div></div>
+  <div class="wrap sfc-state-body">
+    <aside class="sf-panel" aria-labelledby="sum-title-2" style="max-width:380px">
+      <h2 id="sum-title-2">Order summary</h2>
+      <dl class="sf-totals">
+        <div><dt>Subtotal, 2 items</dt><dd>₹2,340</dd></div>
+        <div class="total"><dt>Total</dt><dd>₹2,340</dd></div>
+      </dl>
+      <div class="sfc-summary-actions">
+        <a class="sf-btn sf-btn--block" href="store-checkout.html">Check out</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sfc-state"><div class="wrap"><p>State: stock warnings (more in the cart than in stock, sold out since added)</p></div></div>
+  <div class="wrap sfc-state-body">
+    <ul class="sf-lines" role="list" style="max-width:720px">
+      <li class="sf-line">
+        <div class="sf-line__img"><img src="../../public/images/demo/jug-stone.svg" alt="" width="176" height="176"></div>
+        <div>
+          <div class="sf-line__top"><h3><a href="store-product.html">Stone pouring jug</a></h3><span class="num">₹3,960</span></div>
+          <p class="sf-line__meta">₹1,980 each</p>
+          <p class="sfc-line-warn sfc-line-warn--bad" id="warn-43">Only 1 left. Lower the quantity to 1 to check out.</p>
+          <div class="sf-line__actions">
+            <form action="store-cart.html" method="get" data-backend="PATCH /cart/items/43">
+              <div class="sf-qty sfc-qty">
+                <button type="button" data-step="-1" aria-label="One fewer Stone pouring jug" aria-controls="q43">−</button>
+                <label class="sr-only" for="q43">Quantity of Stone pouring jug</label>
+                <input id="q43" name="quantity" type="number" inputmode="numeric" min="1" max="1" value="2" aria-invalid="true" aria-describedby="warn-43" data-autosubmit>
+                <button type="button" data-step="1" aria-label="One more Stone pouring jug" aria-controls="q43" disabled>+</button>
+              </div>
+            </form>
+            <form action="store-cart.html" method="get" data-backend="DELETE /cart/items/43"><button class="sf-remove" type="submit">Remove<span class="sr-only"> Stone pouring jug</span></button></form>
+          </div>
+        </div>
+      </li>
+      <li class="sf-line">
+        <div class="sf-line__img"><img src="../../public/images/demo/cups-stack.svg" alt="" width="176" height="176"></div>
+        <div>
+          <div class="sf-line__top"><h3><a href="store-product--soldout.html">Stacking cups, set of 3</a></h3><span class="num">₹1,650</span></div>
+          <p class="sf-line__meta">₹1,650 each</p>
+          <p class="sfc-line-warn sfc-line-warn--bad">Sold out since you added it. Remove it to check out.</p>
+          <div class="sf-line__actions">
+            <form action="store-cart.html" method="get" data-backend="DELETE /cart/items/44"><button class="sf-remove" type="submit">Remove<span class="sr-only"> Stacking cups, set of 3</span></button></form>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</main>

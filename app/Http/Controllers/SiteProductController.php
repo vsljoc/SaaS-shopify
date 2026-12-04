@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SiteProductRequest;
 use App\Models\Tenant;
+use App\Services\SitePresentationService;
 use App\Services\SiteProductService;
 use App\Support\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +18,7 @@ class SiteProductController extends Controller
     public function __construct(
         private readonly SiteProductService $products,
         private readonly ImageProcessor $images,
+        private readonly SitePresentationService $presentations,
     ) {}
 
     public function index(Request $request, string $tenantId): View
@@ -25,17 +27,25 @@ class SiteProductController extends Controller
         return view('sites.products', [
             'site' => $site,
             'products' => $this->products->all($request->user(), $site),
-            'editing' => null,
         ]);
+    }
+
+    public function create(Request $request, string $tenantId): View
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $this->products->ensureCanManage($request->user(), $site);
+        return view('sites.product-form', ['site' => $site, 'editing' => null]);
     }
 
     public function edit(Request $request, string $tenantId, int $productId): View
     {
         $site = Tenant::query()->findOrFail($tenantId);
-        return view('sites.products', [
+        $product = $this->products->find($request->user(), $site, $productId);
+        return view('sites.product-form', [
             'site' => $site,
-            'products' => $this->products->all($request->user(), $site),
-            'editing' => $this->products->find($request->user(), $site, $productId),
+            'editing' => $product,
+            // A product page is public only when the product and the homepage are both published.
+            'sitePublished' => $this->presentations->editorState($request->user(), $site)['published'] !== null,
         ]);
     }
 

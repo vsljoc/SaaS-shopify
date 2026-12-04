@@ -1,25 +1,104 @@
-@extends('layouts.app')
+@extends('layouts.admin', ['console' => true, 'nav' => 'plans'])
+@use('App\Billing\FeatureCatalog')
+@use('App\Support\Money')
+@section('title', 'Plans')
 
-@section('title', 'Billing plans')
+@php
+    $categories = ['dynamic_website' => 'Business websites', 'ecommerce' => 'Online stores'];
+    $byCategory = $plans->groupBy('category');
+    $codeCount = $plans->map(fn ($p) => $p->category.'/'.$p->code)->unique()->count();
+    $plural = fn (int $n, string $one, string $many): string => $n.' '.($n === 1 ? $one : $many);
+    $price = function ($plan, string $currency, string $interval): string {
+        $minor = $plan->priceFor($currency, $interval);
+
+        return $minor === null ? '—' : Money::format($minor, $currency);
+    };
+@endphp
 
 @section('content')
-<main class="mx-auto max-w-5xl px-4 py-10 text-[#172321]">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <h1 class="text-3xl font-semibold">Billing plans</h1>
-        <a class="rounded-md bg-[#075b50] px-5 py-3 font-medium text-white" href="{{ route('platform.plans.create') }}">Create plan version</a>
+    <div class="page-head">
+        <div>
+            <h1>Plans</h1>
+            @if ($plans->isNotEmpty())
+                <p>{{ $plural($codeCount, 'plan', 'plans') }} in {{ $plural($plans->count(), 'version', 'versions') }}. A site keeps the version it subscribed to, so a price changes only through a new version.</p>
+            @else
+                <p>Versioned plans for online stores and business websites, priced in INR and USD.</p>
+            @endif
+        </div>
+        @if ($plans->isNotEmpty())
+            <div class="page-head__actions"><a class="btn" href="{{ route('platform.plans.create') }}">New plan version</a></div>
+        @endif
     </div>
-    @if (session('status'))<p role="status" class="mt-6 rounded-md bg-green-100 p-4">{{ session('status') }}</p>@endif
+
     @if ($plans->isEmpty())
-        <p class="mt-8 rounded-md bg-white p-6">No plans have been configured.</p>
-    @else
-        <div class="mt-8 overflow-x-auto rounded-md border border-[#d7dfdc] bg-white">
-            <table class="w-full min-w-[600px] text-left">
-                <thead><tr class="border-b border-[#d7dfdc] bg-[#f5f6f4]"><th class="p-4">Plan</th><th class="p-4">Category</th><th class="p-4">Version</th><th class="p-4">Status</th></tr></thead>
-                <tbody>@foreach ($plans as $plan)
-                    <tr class="border-b border-[#d7dfdc]"><td class="p-4">{{ $plan->name }} <span class="block text-sm text-[#4b5a57]">{{ $plan->code }}</span></td><td class="p-4">{{ $plan->category }}</td><td class="p-4">{{ $plan->version }}</td><td class="p-4">{{ $plan->active ? 'Active' : 'Draft' }}</td></tr>
-                @endforeach</tbody>
-            </table>
+        <div class="empty">
+            <h2>No plans yet</h2>
+            <p>A plan version fixes four prices (INR and USD, monthly and annual) and the 20 feature grants and limits it includes. Start with version 1 of a plan for online stores or business websites.</p>
+            <a class="btn" href="{{ route('platform.plans.create') }}">Create the first plan version</a>
         </div>
     @endif
-</main>
+
+    @foreach ($categories as $category => $title)
+        @php
+            $versions = $byCategory->get($category, collect());
+            $codes = $versions->groupBy('code');
+        @endphp
+        <section class="plan-cat" @if ($plans->isEmpty()) style="margin-top:32px" @endif aria-labelledby="cat-{{ $category }}">
+            <div class="plan-cat__head"><h2 id="cat-{{ $category }}">{{ $title }}</h2><p>{{ $plural($codes->count(), 'plan', 'plans') }}@if ($versions->isNotEmpty()), {{ $plural($versions->count(), 'version', 'versions') }}@endif</p></div>
+            @if ($versions->isEmpty())
+                <p class="muted" style="padding:14px 0;border-top:1px solid var(--rule);font-size:14px">No versions for {{ mb_strtolower($title) }}.</p>
+            @else
+                <div class="table-wrap">
+                    <table class="table table--stack plans-table">
+                        <caption class="sr-only">{{ $title }}: plan versions with prices and included features</caption>
+                        <colgroup><col class="col-ver"><col class="col-status"><col class="col-inr"><col class="col-usd"><col></colgroup>
+                        <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col" class="r">INR</th><th scope="col" class="r">USD</th><th scope="col">Includes</th></tr></thead>
+                        @foreach ($codes as $code => $planVersions)
+                            <tbody>
+                                <tr class="plan-row"><th colspan="5" scope="rowgroup">{{ $planVersions->first()->name }}<span>{{ $code }}</span></th></tr>
+                                @foreach ($planVersions as $plan)
+                                    @php
+                                        $features = $plan->features->keyBy('feature_key');
+                                        $on = collect(FeatureCatalog::DEFINITIONS)->filter(fn ($d, $key) => (bool) $features->get($key)?->enabled);
+                                        $off = collect(FeatureCatalog::DEFINITIONS)->reject(fn ($d, $key) => (bool) $features->get($key)?->enabled);
+                                        $limits = collect(['products.count', 'staff.seats', 'storage.media_bytes'])
+                                            ->filter(fn ($key) => $on->has($key))
+                                            ->map(fn ($key) => match ($key) {
+                                                'storage.media_bytes' => FeatureCatalog::formatLimit($key, $features[$key]->limit_quantity).' media',
+                                                'staff.seats' => $features[$key]->limit_quantity === null ? 'Unlimited staff seats' : $plural($features[$key]->limit_quantity, 'staff seat', 'staff seats'),
+                                                default => $features[$key]->limit_quantity === null ? 'Unlimited products' : FeatureCatalog::formatLimit($key, $features[$key]->limit_quantity),
+                                            });
+                                    @endphp
+                                    <tr>
+                                        <td class="ver" data-label="Version">Version {{ $plan->version }}<span>{{ $plan->effective_at ? 'Since '.$plan->effective_at->format('j M Y') : 'Created '.$plan->created_at?->format('j M Y') }}</span></td>
+                                        <td data-label="Status">@if ($plan->active)<span class="badge badge--ok">Active</span>@else<span class="badge">Inactive</span>@endif</td>
+                                        <td class="r" data-label="INR"><div class="price"><b class="num">{{ $price($plan, 'INR', 'monthly') }}</b><span>a month</span><b class="num">{{ $price($plan, 'INR', 'annual') }}</b><span>a year</span></div></td>
+                                        <td class="r" data-label="USD"><div class="price"><b class="num">{{ $price($plan, 'USD', 'monthly') }}</b><span>a month</span><b class="num">{{ $price($plan, 'USD', 'annual') }}</b><span>a year</span></div></td>
+                                        <td class="feat-cell" data-label="Includes">
+                                            <div class="feat-sum">
+                                                @if ($limits->isNotEmpty())<span class="limits">{{ $limits->implode(' · ') }}</span>@endif
+                                                <details>
+                                                    <summary><span class="num">{{ $on->count() }}</span> of {{ count(FeatureCatalog::KEYS) }} features</summary>
+                                                    @if ($on->isNotEmpty())
+                                                        <ul role="list">
+                                                            @foreach ($on as $key => $definition)
+                                                                <li><span>{{ $definition['label'] }}</span><span>{{ FeatureCatalog::formatLimit($key, $features[$key]->limit_quantity) }}</span></li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @endif
+                                                    @if ($off->isNotEmpty())
+                                                        <p class="hint" style="margin-top:6px">Not included: {{ $off->pluck('label')->implode(', ') }}.</p>
+                                                    @endif
+                                                </details>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        @endforeach
+                    </table>
+                </div>
+            @endif
+        </section>
+    @endforeach
 @endsection

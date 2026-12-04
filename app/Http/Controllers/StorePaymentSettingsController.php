@@ -4,57 +4,52 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Middleware\InitializeActiveTenant;
+use App\Http\Requests\UpdatePaymentSettingsRequest;
 use App\Models\Tenant;
-use App\Models\Tenant\PaymentGatewaySetting;
+use App\Services\PaymentSettingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
+/**
+ * Razorpay and Stripe keys for one store. The store comes from the route (the admin runs on the
+ * central host), and the page only ever receives "saved" flags for the secrets.
+ */
 class StorePaymentSettingsController extends Controller
 {
-    public function edit(Request $request, InitializeActiveTenant $initialize, string $tenantId): Response
+    public function __construct(private readonly PaymentSettingsService $settings) {}
+
+    public function edit(Request $request, string $tenantId): View
     {
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
 
-        return $initialize->handle($request, function () use ($tenant) {
-            $razorpay = PaymentGatewaySetting::firstOrCreate(['provider' => 'razorpay'], ['is_test_mode' => true]);
-            $stripe = PaymentGatewaySetting::firstOrCreate(['provider' => 'stripe'], ['is_test_mode' => true]);
-
-            return response()->view('admin.payment-settings', compact('tenant', 'razorpay', 'stripe'));
-        });
+        return view('admin.payment-settings', [
+            'tenant' => $tenant,
+            'providers' => $this->settings->overview($request->user(), $tenant),
+        ]);
     }
 
-    public function update(Request $request, InitializeActiveTenant $initialize, string $tenantId): RedirectResponse
+    public function update(UpdatePaymentSettingsRequest $request, string $tenantId): RedirectResponse
     {
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
+        $provider = (string) $request->validated('provider');
 
-        $request->validate([
-            'provider' => ['required', 'in:razorpay,stripe'],
-            'is_active' => ['nullable', 'boolean'],
-            'is_test_mode' => ['nullable', 'boolean'],
-            'api_key' => ['nullable', 'string', 'max:500'],
-            'api_secret' => ['nullable', 'string', 'max:500'],
-            'webhook_secret' => ['nullable', 'string', 'max:500'],
-        ]);
-
-        return $initialize->handle($request, function () use ($request, $tenant) {
-            PaymentGatewaySetting::updateOrCreate(
-                ['provider' => $request->input('provider')],
-                [
-                    'is_active' => $request->boolean('is_active'),
-                    'is_test_mode' => $request->boolean('is_test_mode', true),
-                    'api_key' => $request->input('api_key'),
-                    'api_secret' => $request->input('api_secret'),
-                    'webhook_secret' => $request->input('webhook_secret'),
-                ]
-            );
-
+        try {
+            $summary = $this->settings->save($request->user(), $tenant, $request->validated());
+        } catch (ValidationException $invalid) {
+            // Same as a failed form request: errors in the provider's bag, secrets never flashed.
             return redirect()->route('admin.payment-settings', $tenant->id)
-                ->with('success', 'Payment settings saved');
-        });
+                ->withErrors($invalid->errors(), $provider)
+                ->withInput($request->except(PaymentSettingsService::SECRETS));
+        }
+
+        return redirect()->route('admin.payment-settings', $tenant->id)->with('status', sprintf(
+            '%s settings saved. %s mode, %d of 3 keys saved.',
+            $summary['label'], $summary['is_test_mode'] ? 'Test' : 'Live', $summary['saved_count'],
+        ));
     }
 }

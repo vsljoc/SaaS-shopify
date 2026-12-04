@@ -15,7 +15,7 @@ class BillingPlanRepository
 {
     public function list(): Collection
     {
-        return BillingPlan::query()->orderBy('category')->orderBy('code')
+        return BillingPlan::query()->with(['prices', 'features'])->orderBy('category')->orderBy('code')
             ->orderByDesc('version')->get();
     }
 
@@ -57,7 +57,10 @@ class BillingPlanRepository
                     return $plan;
                 });
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['version' => 'This plan version already exists.']);
+            throw ValidationException::withMessages(['version' => sprintf(
+                'Version %d of %s already exists for %s. Use the next version number.',
+                $data['version'], $data['code'], $data['category'] === 'ecommerce' ? 'online stores' : 'business websites',
+            )]);
         }
     }
 }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your inbox · Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../resources/css/platform.css">
+<script defer src="../../resources/js/platform.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="auth">
+  <div class="auth__form">
+    <header class="auth__top">
+      <a class="wordmark" href="home.html" aria-label="Studio home">Studio<i>.</i></a>
+      <form method="post" action="login.html"><button class="auth-linkbtn" type="submit">Log out</button></form>
+    </header>
+    <main class="auth__body" id="main">
+      <h1>Check your inbox</h1>
+      <p>Open the link we sent to confirm your email. Then you can create your first site.</p>
+      <div class="alert alert--ok auth-flash" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Verification link sent.</strong> A new one is on its way. Earlier links still work until they expire.</span></div>
+      <div class="verify-mail">
+        <span class="muted">Sent to</span>
+        <strong>aarti@koraceramics.in</strong>
+        <span class="hint">The link works for 60 minutes. Check spam if it has not arrived.</span>
+      </div>
+      <form class="auth-resend" method="post" action="verify-email--sent.html">
+        <!-- @csrf · POST /email/verification-notification (verification.send), throttle:6,1 -->
+        <button class="btn btn--secondary" type="submit">Send a new link</button>
+      </form>
+      <form class="auth-wrong" method="post" action="register.html">
+        <!-- @csrf · POST /auth/logout -->
+        <span>Wrong address?</span> <button class="auth-linkbtn" type="submit">Log out and sign up again</button>
+      </form>
+
+      <!-- Only when app()->environment('local') && config('mail.default') === 'log' -->
+      <section class="local-tool" aria-labelledby="local-title">
+        <h2 id="local-title">Local testing</h2>
+        <p>This copy of Studio writes email to the log instead of sending it, so you can skip the inbox.</p>
+        <form method="post" action="dashboard.html">
+          <!-- @csrf · POST /email/verify-local (verification.local) -->
+          <button class="btn btn--secondary" type="submit">Verify for local testing</button>
+        </form>
+        <p class="local-tool__why">Shown because APP_ENV is local and MAIL_MAILER is log.</p>
+      </section>
+    </main>
+    <footer class="auth__foot"><p>© 2026 Studio · Stores and websites on your own address</p></footer>
+  </div>
+  <aside class="auth__aside" aria-label="The email to look for">
+    <p class="auth-say">Look for this email from Studio.</p>
+    <div class="mail-ui" data-ui role="img" aria-label="The confirmation email from Studio, subject Verify Email Address, with a Verify Email Address button">
+        <div class="mail-ui__head">
+          <p class="mail-ui__subject">Verify Email Address</p>
+          <p><span>From</span> Studio</p>
+          <p><span>To</span> aarti@koraceramics.in</p>
+        </div>
+        <div class="mail-ui__body">
+          <p class="mail-ui__brand">Studio</p>
+          <div class="mail-ui__card">
+            <p class="mail-ui__hello">Hello!</p>
+            <p>Please click the button below to verify your email address.</p>
+            <span class="mail-ui__btn">Verify Email Address</span>
+            <p>If you did not create an account, no further action is required.</p>
+            <p>Regards,<br>Studio</p>
+          </div>
+        </div>
+      </div>
+  </aside>
+</div>
+</body>
+</html>

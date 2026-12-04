@@ -1,24 +1,70 @@
-@extends('layouts.app')
+{{--
+    Check your inbox (verification.notice). Resend is throttled (6 a minute); the only status that
+    lands here is the resend confirmation. The local tool shows only when APP_ENV is local and mail
+    goes to the log, matching AuthController::verifyLocal().
+--}}
+@extends('layouts.auth')
 
-@section('title', 'Verify your email')
+@php
+    $user = auth()->user();
+    $verified = $user->hasVerifiedEmail();
+    $fromName = config('mail.from.name', config('platform.name'));
+@endphp
+
+@section('title', $verified ? 'Email confirmed' : 'Check your inbox')
+
+@section('top')
+    <form method="POST" action="{{ route('logout') }}">@csrf<button class="auth-linkbtn" type="submit">Log out</button></form>
+@endsection
+
+@section('say', 'Look for this email from '.$fromName.'.')
+@section('aside_label', 'The email to look for')
+@section('aside')
+    @include('auth.partials.mail-fragment', [
+        'label' => 'The confirmation email from '.$fromName.', subject Verify Email Address, with a Verify Email Address button',
+        'subject' => 'Verify Email Address',
+        'to' => $user->email,
+        'lines' => ['Please click the button below to verify your email address.'],
+        'button' => 'Verify Email Address',
+        'after' => ['If you did not create an account, no further action is required.'],
+    ])
+@endsection
 
 @section('content')
-<main class="min-h-screen bg-[#f5f6f4] px-4 py-16 text-[#172321]">
-    <div class="mx-auto max-w-xl rounded-lg bg-white p-8">
-        <h1 class="text-3xl font-semibold">Verify your email</h1>
-        @if (auth()->user()->hasVerifiedEmail())
-            <p class="mt-4">Your email is verified. You can create a site now.</p>
-            <a class="mt-6 inline-block text-[#075b50] underline" href="{{ route('dashboard') }}">Go to my sites</a>
-        @else
-            <p class="mt-4">We sent a verification link to <strong>{{ auth()->user()->email }}</strong>. Open the email and click its link to unlock site creation.</p><p class="mt-3 text-sm text-[#4b5a57]">You are signed in, but your account is waiting for email verification. If you are testing locally, check the configured mail inbox or the local mail log. After clicking the link, return to My sites.</p>
-            @if (session('status')) <p role="status" class="mt-4 text-green-900">{{ session('status') }}</p> @endif
-            <form class="mt-6" method="POST" action="{{ route('verification.send') }}">
-                @csrf
-                <button class="min-h-11 rounded-md bg-[#075b50] px-5 font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1759a8]" type="submit">Resend verification link</button>
-            </form>
-            @if(app()->environment('local') && config('mail.default') === 'log')<div class="mt-6 rounded-lg bg-[#eaf4f1] p-5"><p class="font-semibold">Local testing</p><p class="mt-2 text-sm">This app writes email to the local log. You can continue testing without opening an inbox.</p><form method="POST" action="{{ route('verification.local') }}" class="mt-4">@csrf<button type="submit" class="studio-button">Verify for local testing →</button></form></div>@endif
-            <form class="mt-4" method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="text-[#075b50] underline">Use another email address</button></form>
+    @if ($verified)
+        <h1>Your email is confirmed</h1>
+        <p>You can create and publish sites now.</p>
+        <div class="form-actions"><a class="btn btn--action btn--lg" href="{{ route('dashboard') }}">Go to your sites</a></div>
+    @else
+        <h1>Check your inbox</h1>
+        <p>Open the link we sent to confirm your email. Then you can create your first site.</p>
+        @if (session('status'))
+            <div class="alert alert--ok auth-flash" role="status"><x-icon name="check" /><span><strong>{{ session('status') }}</strong> Earlier links still work until they expire.</span></div>
         @endif
-    </div>
-</main>
+        <div class="verify-mail">
+            <span class="muted">Sent to</span>
+            <strong>{{ $user->email }}</strong>
+            <span class="hint">The link works for {{ (int) config('auth.verification.expire', 60) }} minutes. Check spam if it has not arrived.</span>
+        </div>
+        <form class="auth-resend" method="POST" action="{{ route('verification.send') }}">
+            @csrf
+            <button class="btn btn--secondary" type="submit">Send a new link</button>
+        </form>
+        <form class="auth-wrong" method="POST" action="{{ route('logout') }}">
+            @csrf
+            <span>Wrong address?</span> <button class="auth-linkbtn" type="submit">Log out and sign up again</button>
+        </form>
+
+        @if (app()->environment('local') && config('mail.default') === 'log')
+            <section class="local-tool" aria-labelledby="local-title">
+                <h2 id="local-title">Local testing</h2>
+                <p>This copy of {{ config('platform.name') }} writes email to the log instead of sending it, so you can skip the inbox.</p>
+                <form method="POST" action="{{ route('verification.local') }}">
+                    @csrf
+                    <button class="btn btn--secondary" type="submit">Verify for local testing</button>
+                </form>
+                <p class="local-tool__why">Shown because APP_ENV is local and MAIL_MAILER is log.</p>
+            </section>
+        @endif
+    @endif
 @endsection

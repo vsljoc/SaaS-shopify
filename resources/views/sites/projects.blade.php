@@ -1,30 +1,72 @@
-@extends('layouts.app')
+@extends('layouts.admin', ['shellSite' => $site, 'nav' => 'projects'])
 
-@section('title', 'Projects')
+@section('title', 'Projects · '.$site->store_name)
+
+@php
+    // Design: design/pages/projects.html. Every project, newest first; the homepage shows the six
+    // newest published ones (SiteProjectRepository::publishedForCurrentTenant).
+    $total = $projects->count();
+    $published = $projects->where('status', 'published')->count();
+    $drafts = $total - $published;
+    $updated = function ($at): string {
+        if (! $at) { return '—'; }
+        // Raw column value: the tenant connection is closed by now, so the date cast cannot run.
+        $t = \Illuminate\Support\Carbon::parse($at, 'UTC')->timezone(config('app.timezone'));
+        return $t->isToday() ? 'Today, '.$t->format('H:i') : ($t->isYesterday() ? 'Yesterday, '.$t->format('H:i') : $t->format('j M'));
+    };
+@endphp
 
 @section('content')
-<main class="min-h-screen bg-[#f5f6f4] px-4 py-10 text-[#172321] sm:px-6">
-    <div class="mx-auto max-w-5xl">
-        <a class="text-sm font-medium text-[#075b50] underline" href="{{ route('sites.design', ['tenantId' => $site->id]) }}">← Site design</a>
-        <h1 class="mt-6 text-3xl font-semibold">Projects for {{ $site->store_name }}</h1>
-        <p class="mt-2 text-[#4b5a57]">Publish real work or case studies to show visitors on your website.</p>
-        @if (session('status')) <p role="status" class="mt-5 rounded-lg bg-green-100 p-4 text-green-900">{{ session('status') }}</p> @endif
-        @if ($errors->any())<div role="alert" class="mt-5 rounded-lg bg-red-100 p-4 text-red-900"><p class="font-semibold">Please fix these fields:</p><ul class="mt-2 list-disc pl-5">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-            <section class="rounded-xl bg-white p-6 shadow-sm"><h2 class="text-xl font-semibold">Your work</h2>
-                @if ($projects->isEmpty())<p class="mt-4 text-[#4b5a57]">No projects yet. Add one using the form.</p>
-                @else<ul class="mt-5 divide-y divide-[#d7dfdc]">@foreach ($projects as $project)<li class="py-4"><h3 class="font-semibold">{{ $project->title }}</h3><p class="mt-1 text-sm text-[#4b5a57]">{{ $project->status === 'published' ? 'Published' : 'Draft' }} · {{ $project->summary }}</p><a class="mt-1 inline-block text-sm font-medium text-[#075b50] underline" href="{{ route('sites.projects.edit', ['tenantId' => $site->id, 'projectId' => $project->id]) }}">Edit project</a></li>@endforeach</ul>@endif
-            </section>
-            <form method="POST" enctype="multipart/form-data" action="{{ $editing ? route('sites.projects.update', ['tenantId' => $site->id, 'projectId' => $editing->id]) : route('sites.projects.store', ['tenantId' => $site->id]) }}" class="h-fit rounded-xl bg-white p-6 shadow-sm">@csrf @if($editing) @method('PUT') @endif
-                <h2 class="text-xl font-semibold">{{ $editing ? 'Edit project' : 'Add project' }}</h2><div class="mt-5 space-y-4"><label class="block"><span class="font-medium">Project image</span><span class="mt-1 block text-sm text-[#4b5a57]">JPG, PNG or WebP, up to 5 MB.</span>@if($editing?->image_path)<img class="mt-2 h-32 w-full rounded-lg object-cover" src="{{ asset('storage/'.$editing->image_path) }}" alt="Current project image">@endif<input class="mt-2 w-full" type="file" name="image" accept="image/jpeg,image/png,image/webp">@error('image')<span class="studio-error">{{ $message }}</span>@enderror</label>
-                    <label class="block"><span class="font-medium">Title</span><input class="mt-1 w-full rounded-md border border-[#6d7976] p-3" name="title" maxlength="160" required value="{{ old('title', $editing?->title) }}"></label>
-                    <label class="block"><span class="font-medium">Short summary</span><textarea class="mt-1 w-full rounded-md border border-[#6d7976] p-3" name="summary" maxlength="360" rows="2" required>{{ old('summary', $editing?->summary) }}</textarea></label>
-                    <label class="block"><span class="font-medium">Project story</span><textarea class="mt-1 w-full rounded-md border border-[#6d7976] p-3" name="body" maxlength="10000" rows="6" required>{{ old('body', $editing?->body) }}</textarea></label>
-                    <label class="block"><span class="font-medium">Visibility</span><select class="mt-1 w-full rounded-md border border-[#6d7976] p-3" name="status"><option value="draft" {{ old('status', $editing?->status) === 'draft' ? 'selected' : '' }}>Draft</option><option value="published" {{ old('status', $editing?->status) === 'published' ? 'selected' : '' }}>Published</option></select></label>
-                </div><button class="mt-6 min-h-11 rounded-md bg-[#075b50] px-5 py-2 font-semibold text-white" type="submit">{{ $editing ? 'Update project' : 'Save project' }}</button>
-                @if($editing)<a class="mt-3 inline-block text-sm text-[#075b50] underline" href="{{ route('sites.projects', ['tenantId' => $site->id]) }}">Cancel editing</a>@endif
-            </form>
+    <div class="page-head">
+        <div>
+            <h1>Projects</h1>
+            <p>The newest published projects appear on your homepage. Every published project gets its own page.</p>
         </div>
+        @if ($total > 0)
+            <div class="page-head__actions"><a class="btn" href="{{ route('sites.projects.create', $site->id) }}"><x-icon name="plus" />Add project</a></div>
+        @endif
     </div>
-</main>
+
+    @unless ($sitePublished)
+        <div class="alert page-flash" role="note"><x-icon name="info" /><span>{{ $site->store_name }} is not published yet, so nobody can see these projects. <a class="link" href="{{ route('sites.design', $site->id) }}">Publish from Design</a> when the homepage is ready.</span></div>
+    @endunless
+
+    @if ($total > 0)
+        <div class="toolbar">
+            <p class="count-line"><span class="num">{{ $total }}</span> {{ \Illuminate\Support\Str::plural('project', $total) }} · <span class="num">{{ $published }}</span> published, <span class="num">{{ $drafts }}</span> {{ \Illuminate\Support\Str::plural('draft', $drafts) }} · newest first</p>
+        </div>
+    @endif
+
+    <div class="catalog-wrap">
+        <table class="table table--catalog table--projects{{ $total === 0 ? ' table--empty' : '' }}">
+            <caption class="sr-only">All projects in {{ $site->store_name }}, newest first</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" class="r">Updated</th></tr></thead>
+            <tbody>
+                @forelse ($projects as $project)
+                    <tr>
+                        <td class="c-id"><div class="id-cell id-cell--wide">
+                            @if ($project->image_path)
+                                <img class="thumb thumb--wide" src="{{ asset('storage/'.$project->image_path) }}" alt="" width="72" height="48" loading="lazy">
+                            @else
+                                <span class="thumb thumb--wide thumb--empty" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-9 8.5"/></svg></span>
+                            @endif
+                            <div><a class="row-link" href="{{ route('sites.projects.edit', [$site->id, $project->id]) }}">{{ $project->title }}</a><span class="clamp">{{ $project->summary }}</span><span>/work/{{ $project->slug }}</span></div>
+                        </div></td>
+                        <td class="c-status" data-label="Status">
+                            @if ($project->status === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif
+                        </td>
+                        <td class="c-upd r" data-label="Updated">{{ $updated($project->getRawOriginal('updated_at')) }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="3">
+                        <div class="empty empty--row">
+                            <h2>Add your first project</h2>
+                            <p>A title, a two-line summary and the story of the work. Until one is published, visitors do not see a projects section on your homepage.</p>
+                            <a class="btn" href="{{ route('sites.projects.create', $site->id) }}"><x-icon name="plus" />Add project</a>
+                        </div>
+                    </td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

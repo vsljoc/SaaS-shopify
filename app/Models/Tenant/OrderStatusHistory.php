@@ -13,6 +13,9 @@ class OrderStatusHistory extends Model
 
     protected $table = 'order_status_history';
 
+    /** Same as the PostgreSQL grammar's format; set here so dates still cast after tenancy ends (admin views render on the central connection). */
+    protected $dateFormat = 'Y-m-d H:i:s';
+
     protected $fillable = ['order_id', 'status', 'note', 'changed_by'];
 
     protected function casts(): array

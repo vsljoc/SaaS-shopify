@@ -1,144 +1,149 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Order {{ $order->order_number }} · {{ $content['brand_name'] }}</title>
-    <style>
-        :root{--canvas:{{ $template['theme']['canvas'] }};--ink:{{ $template['theme']['ink'] }};--accent:{{ $template['theme']['accent'] }};--surface:{{ $template['theme']['surface'] }}}
-        *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-        a{color:var(--accent)}.wrap{width:min(100% - 32px,900px);margin:0 auto}
-        header{padding:20px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-        .brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
-        nav{display:flex;gap:16px;font-size:14px;font-weight:600}nav a{text-decoration:none}
-        main{padding:40px 0}
-        h1{font-size:24px;margin:0 0 4px}
-        .order-meta{font-size:14px;opacity:.7;margin-bottom:24px}
-        .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;text-transform:uppercase}
-        .badge-pending{background:#fff3e0;color:#e65100}.badge-confirmed{background:#e8f5e9;color:#2e7d32}
-        .badge-shipped{background:#e3f2fd;color:#1565c0}.badge-delivered{background:#e8f5e9;color:#1b5e20}
-        .badge-cancelled{background:#fce4ec;color:#c62828}.badge-processing{background:#f3e5f5;color:#6a1b9a}
-        .badge-out_for_delivery{background:#e3f2fd;color:#0d47a1}
-        .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
-        .section{background:var(--surface);padding:24px;border-radius:8px;margin-bottom:20px}
-        .section h2{font-size:16px;margin:0 0 16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
-        .item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);align-items:center}
-        .item:last-child{border:none}
-        .item-img{width:60px;height:60px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:6px;overflow:hidden;display:grid;place-items:center}
-        .item-img img{width:100%;height:100%;object-fit:cover}
-        .item-img span{font:700 24px system-ui;color:var(--accent)}
-        .item-name{font-weight:600;font-size:14px;margin-bottom:2px}
-        .item-detail{font-size:13px;opacity:.7}
-        .item-total{font-weight:700;font-size:14px}
-        .total-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
-        .total-row.final{font-weight:700;font-size:17px;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px}
-        .timeline{position:relative;padding-left:28px}
-        .timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
-        .tl-entry{position:relative;padding-bottom:18px}
-        .tl-entry:last-child{padding-bottom:0}
-        .tl-dot{position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--canvas)}
-        .tl-entry:not(:first-child) .tl-dot{background:color-mix(in srgb,var(--ink) 30%,transparent)}
-        .tl-status{font-weight:700;font-size:14px;text-transform:capitalize}
-        .tl-note{font-size:13px;opacity:.7}
-        .tl-time{font-size:12px;opacity:.5}
-        .addr{font-size:14px;line-height:1.7}
-        .success{background:#e8f5e9;color:#2e7d32;padding:10px 14px;border-radius:6px;font-size:14px;margin-bottom:18px}
-        .review-form{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-        .review-form h3{font-size:14px;margin:0 0 8px}
-        .stars{display:flex;gap:4px;margin-bottom:8px}
-        .stars label{cursor:pointer;font-size:24px;color:color-mix(in srgb,var(--ink) 25%,transparent)}
-        .stars input{display:none}
-        .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--accent)}
-        .review-input{width:100%;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:4px;font:14px system-ui;margin-bottom:8px;background:var(--canvas);color:var(--ink)}
-        .review-btn{padding:6px 16px;background:var(--accent);color:#fff;border:none;border-radius:4px;font:600 13px system-ui;cursor:pointer}
-        footer{padding:20px 0;text-align:center;font-size:13px;opacity:.6;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);margin-top:40px}
-        @media(max-width:700px){.grid{grid-template-columns:1fr}}
-    </style>
-</head>
-<body>
-    <header class="wrap">
-        <a class="brand" href="/">{{ $content['brand_name'] }}</a>
-        <nav><a href="{{ route('storefront.orders') }}">My orders</a><a href="{{ route('storefront.account') }}">Account</a></nav>
-    </header>
-    <main class="wrap">
-        @if(session('success'))<div class="success">{{ session('success') }}</div>@endif
-        <h1>Order {{ $order->order_number }}</h1>
-        <p class="order-meta">Placed {{ $order->created_at->format('d M Y, h:i A') }} · <span class="badge badge-{{ $order->status }}">{{ str_replace('_', ' ', $order->status) }}</span></p>
+@extends('layouts.storefront')
+@use('App\Support\Money')
+@use('App\Support\OrderLabels')
+@use('App\Models\Tenant\Order')
 
-        <div class="grid">
-            <div>
-                <div class="section">
-                    <h2>Items</h2>
-                    @foreach($order->items as $item)
-                        <div class="item">
-                            <div class="item-img">
-                                @if($item->product_image_path)<img src="{{ global_asset('storage/'.$item->product_image_path) }}" alt="">@else<span>{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</span>@endif
-                            </div>
-                            <div>
-                                <div class="item-name">{{ $item->product_name }}</div>
-                                <div class="item-detail">Qty: {{ $item->quantity }} × ₹{{ number_format($item->unit_price_minor / 100, 2) }}</div>
-                            </div>
-                            <div class="item-total">₹{{ number_format($item->line_total_minor / 100, 2) }}</div>
-                        </div>
-                        @if(in_array($order->status, ['delivered','returned']) && $item->product_id)
-                            @php($hasReview = \App\Models\Tenant\Review::where('product_id', $item->product_id)->where('customer_id', $customer->id)->exists())
-                            @unless($hasReview)
-                                <div class="review-form">
-                                    <h3>Rate this product</h3>
-                                    <form method="POST" action="{{ route('storefront.order.review', $order->order_number) }}">
-                                        @csrf
-                                        <input type="hidden" name="product_id" value="{{ $item->product_id }}">
-                                        <div class="stars" style="direction:rtl;justify-content:flex-end">
-                                            @for($i = 5; $i >= 1; $i--)
-                                                <input type="radio" name="rating" value="{{ $i }}" id="star{{ $item->id }}_{{ $i }}" {{ $i === 5 ? 'checked' : '' }}>
-                                                <label for="star{{ $item->id }}_{{ $i }}">★</label>
-                                            @endfor
-                                        </div>
-                                        <input class="review-input" type="text" name="title" placeholder="Review title (optional)">
-                                        <textarea class="review-input" name="body" rows="2" placeholder="Write your review..."></textarea>
-                                        <button class="review-btn" type="submit">Submit review</button>
-                                    </form>
+@php
+    $statusTone = OrderLabels::statusTone($order->status);
+    $paymentTone = OrderLabels::paymentTone($order->payment_status);
+    $isCod = $order->payment_method === 'cod';
+    $reviewFor = (int) old('product_id');
+    $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+@endphp
+
+@section('title', 'Order '.$order->order_number)
+
+@section('content')
+<div class="sf-page" style="padding-top:clamp(8px,2vw,20px)">
+    <div class="wrap">
+        <nav aria-label="Breadcrumb">
+            <ol class="sf-crumbs sfc-crumbs">
+                <li><a href="{{ route('storefront.account') }}">Account</a></li>
+                <li><a href="{{ route('storefront.orders') }}">Orders</a></li>
+                <li><span aria-current="page">{{ $order->order_number }}</span></li>
+            </ol>
+        </nav>
+
+        @if (session('success'))<p class="sf-alert sf-alert--ok sfc-flash" role="status">{{ session('success') }}</p>@endif
+        @if ($errors->first('review') || $errors->first('product_id'))<p class="sf-alert sf-alert--bad sfc-flash" role="alert">{{ $errors->first('review') ?: $errors->first('product_id') }}</p>@endif
+
+        <div class="sfc-od-head">
+            <h1 class="display">Order {{ $order->order_number }}</h1>
+            <div class="sfc-actions"><span class="sf-status {{ $statusTone ? 'sf-status--'.$statusTone : '' }}">{{ OrderLabels::status($order->status) }}</span><span class="muted">Placed {{ $order->created_at->format('j M Y, g:i A') }}</span></div>
+        </div>
+
+        <div class="sf-two">
+            <div class="sfc-stack">
+                <section class="sf-panel" aria-labelledby="track-title">
+                    <h2 id="track-title">Tracking</h2>
+                    <ol class="sf-track sfc-track">
+                        @foreach ($timeline as $step)
+                            @php
+                                $classes = match ($step['state']) {
+                                    'done' => 'is-done',
+                                    'current' => 'is-done is-current',
+                                    'stopped' => 'is-done is-current is-bad',
+                                    default => '',
+                                };
+                            @endphp
+                            <li class="{{ $classes }}" @if (in_array($step['state'], ['current', 'stopped'], true)) aria-current="step" @endif>
+                                <div>
+                                    <strong>{{ $step['label'] }}</strong>
+                                    @if (filled($step['note']))<p>{{ $step['note'] }}</p>@endif
+                                    <span>{{ $step['at'] ? $step['at']->format('j M Y, g:i A') : 'Not yet' }}</span>
                                 </div>
-                            @endunless
-                        @endif
-                    @endforeach
-                    <div class="total-row"><span>Subtotal</span><span>₹{{ number_format($order->subtotal_minor / 100, 2) }}</span></div>
-                    @if($order->shipping_minor > 0)<div class="total-row"><span>Shipping</span><span>₹{{ number_format($order->shipping_minor / 100, 2) }}</span></div>@endif
-                    @if($order->tax_minor > 0)<div class="total-row"><span>Tax</span><span>₹{{ number_format($order->tax_minor / 100, 2) }}</span></div>@endif
-                    <div class="total-row final"><span>Total</span><span>₹{{ number_format($order->total_minor / 100, 2) }}</span></div>
-                </div>
-
-                <div class="section">
-                    <h2>Shipping address</h2>
-                    <div class="addr">
-                        {{ $order->shipping_name }}<br>
-                        {{ $order->shipping_address }}<br>
-                        {{ $order->shipping_city }}, {{ $order->shipping_state }} {{ $order->shipping_postal_code }}<br>
-                        @if($order->shipping_phone)Phone: {{ $order->shipping_phone }}@endif
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="section">
-                    <h2>Payment</h2>
-                    <p style="font-size:14px;margin:0">{{ $order->payment_method === 'cod' ? 'Cash on delivery' : 'Online payment' }}<br><strong>{{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}</strong></p>
-                    @if($order->payment_reference)<p style="font-size:12px;opacity:.5;margin:8px 0 0">Ref: {{ $order->payment_reference }}</p>@endif
-                </div>
-                <div class="section">
-                    <h2>Delivery timeline</h2>
-                    <div class="timeline">
-                        @foreach($order->statusHistory as $entry)
-                            <div class="tl-entry">
-                                <div class="tl-dot"></div>
-                                <div class="tl-status">{{ str_replace('_', ' ', $entry->status) }}</div>
-                                @if($entry->note)<div class="tl-note">{{ $entry->note }}</div>@endif
-                                <div class="tl-time">{{ $entry->created_at->format('d M Y, h:i A') }}</div>
-                            </div>
+                            </li>
                         @endforeach
-                    </div>
-                </div>
+                    </ol>
+                </section>
+
+                <section class="sf-panel" aria-labelledby="items-title">
+                    <h2 id="items-title">Items</h2>
+                    <ul class="sf-lines" role="list">
+                        @foreach ($order->items as $item)
+                            @php
+                                $image = $item->product_image_path ? global_asset('storage/'.$item->product_image_path) : null;
+                                $link = $item->product && $item->product->status === 'published' ? route('tenant.products.show', $item->product->slug) : null;
+                                $rated = $item->product_id ? ($ratings[$item->product_id] ?? null) : null;
+                                $showForm = $canReview && $item->product_id && ! $rated;
+                                $formErrors = $reviewFor === (int) $item->product_id && $errors->any();
+                                $fid = 'rv'.$item->id;
+                            @endphp
+                            <li class="sf-line">
+                                <div class="sf-line__img">@if ($image)<img src="{{ $image }}" alt="" width="176" height="176" loading="lazy">@else<div class="sf-card__ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($item->product_name, 0, 1)) }}</div>@endif</div>
+                                <div>
+                                    <div class="sf-line__top"><h3>@if ($link)<a href="{{ $link }}">{{ $item->product_name }}</a>@else{{ $item->product_name }}@endif</h3><span class="num">{{ Money::format($item->line_total_minor) }}</span></div>
+                                    <p class="sf-line__meta">Qty {{ $item->quantity }} × {{ Money::format($item->unit_price_minor) }}</p>
+                                </div>
+                                @if ($rated)
+                                    <p class="sfc-reviewed"><span class="sfc-rating" style="--r:{{ $rated }}" role="img" aria-label="Rated {{ $rated }} out of 5"></span>You reviewed this piece.</p>
+                                @elseif ($showForm)
+                                    <details class="sfc-review" @if ($formErrors) open @endif>
+                                        <summary>Review the {{ $item->product_name }}</summary>
+                                        <form class="sfc-form" method="POST" action="{{ route('storefront.order.review', $order->order_number) }}" novalidate>
+                                            @csrf
+                                            <input type="hidden" name="product_id" value="{{ $item->product_id }}">
+                                            <fieldset @if ($formErrors && $errors->first('rating')) aria-describedby="{{ $fid }}-rating-error" @endif>
+                                                <legend>Your rating</legend>
+                                                <div class="sf-stars">
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <label><input type="radio" name="rating" value="{{ $i }}" @checked($formErrors && (int) old('rating') === $i)>{!! $star !!}<span class="sr-only">{{ $i }} {{ $i === 1 ? 'star' : 'stars' }}</span></label>
+                                                    @endfor
+                                                </div>
+                                                @if ($formErrors && $errors->first('rating'))<p class="sf-error" id="{{ $fid }}-rating-error">{{ $errors->first('rating') }}</p>@endif
+                                            </fieldset>
+                                            <div class="sf-field">
+                                                <label class="sf-label" for="{{ $fid }}-title">Title <span class="sfc-optional">(optional)</span></label>
+                                                <input class="sf-input" id="{{ $fid }}-title" name="title" type="text" maxlength="255" value="{{ $formErrors ? old('title') : '' }}" @if ($formErrors && $errors->first('title')) aria-invalid="true" aria-describedby="{{ $fid }}-title-error" @endif>
+                                                @if ($formErrors && $errors->first('title'))<p class="sf-error" id="{{ $fid }}-title-error">{{ $errors->first('title') }}</p>@endif
+                                            </div>
+                                            <div class="sf-field">
+                                                <label class="sf-label" for="{{ $fid }}-body">Review <span class="sfc-optional">(optional)</span></label>
+                                                <textarea class="sf-textarea" id="{{ $fid }}-body" name="body" rows="4" maxlength="2000" @if ($formErrors && $errors->first('body')) aria-invalid="true" @endif aria-describedby="{{ $formErrors && $errors->first('body') ? $fid.'-body-error ' : '' }}{{ $fid }}-hint">{{ $formErrors ? old('body') : '' }}</textarea>
+                                                @if ($formErrors && $errors->first('body'))<p class="sf-error" id="{{ $fid }}-body-error">{{ $errors->first('body') }}</p>@endif
+                                                <p class="sf-hint" id="{{ $fid }}-hint">Up to 2,000 characters. Your name and review appear on the product page.</p>
+                                            </div>
+                                            <button class="sf-btn" type="submit">Post review</button>
+                                        </form>
+                                    </details>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                    <dl class="sf-totals" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+                        <div><dt>Subtotal</dt><dd>{{ Money::format($order->subtotal_minor) }}</dd></div>
+                        @if ($order->shipping_minor > 0)<div><dt>Delivery</dt><dd>{{ Money::format($order->shipping_minor) }}</dd></div>@endif
+                        @if ($order->tax_minor > 0)<div><dt>Tax</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
+                        <div class="total"><dt>Total</dt><dd>{{ Money::format($order->total_minor) }}</dd></div>
+                    </dl>
+                    @if (! $canReview && ! in_array($order->status, [Order::STATUS_CANCELLED], true))
+                        <p class="sfc-fine" style="margin-top:16px">You can review these pieces once the order is delivered.</p>
+                    @endif
+                </section>
+            </div>
+
+            <div class="sfc-stack">
+                <section class="sf-panel" aria-labelledby="pay-title">
+                    <div class="sfc-panel-head"><h2 id="pay-title">Payment</h2><span class="sf-status {{ $paymentTone ? 'sf-status--'.$paymentTone : '' }}">{{ OrderLabels::payment($order->payment_status) }}</span></div>
+                    @if ($isCod)
+                        <p>Cash on delivery.@if ($order->payment_status !== Order::PAYMENT_PAID && ! in_array($order->status, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED], true)) Pay {{ Money::format($order->total_minor) }} when the parcel arrives.@endif</p>
+                    @else
+                        <p>{{ OrderLabels::method($order->payment_method) }}. No money was charged.</p>
+                        @if ($order->payment_reference)<p class="sfc-fine sfc-ref" style="margin-top:6px">Reference {{ $order->payment_reference }}</p>@endif
+                    @endif
+                </section>
+                <section class="sf-panel" aria-labelledby="addr-title">
+                    <h2 id="addr-title">{{ $order->status === Order::STATUS_DELIVERED ? 'Delivered to' : 'Delivering to' }}</h2>
+                    <address class="sfc-address">{{ $order->shipping_name }}<br>{{ $order->shipping_address }}<br>{{ $order->shipping_city }}, {{ $order->shipping_state }} {{ $order->shipping_postal_code }}@if ($order->shipping_phone)<br>{{ $order->shipping_phone }}@endif</address>
+                </section>
+                @if (filled($order->notes))
+                    <section class="sf-panel" aria-labelledby="notes-title">
+                        <h2 id="notes-title">Your note</h2>
+                        <p class="sfc-note">{{ $order->notes }}</p>
+                    </section>
+                @endif
             </div>
         </div>
-    </main>
-    <footer class="wrap">&copy; {{ date('Y') }} {{ $content['brand_name'] }}</footer>
-</body>
-</html>
+    </div>
+</div>
+@endsection

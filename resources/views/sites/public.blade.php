@@ -1,67 +1,91 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ $content['brand_name'] }}</title>
-    <meta name="description" content="{{ $content['intro'] }}">
-    @if ($preview)<meta name="robots" content="noindex,nofollow">@endif
-    <style>
-        :root{--canvas:{{ $template['theme']['canvas'] }};--ink:{{ $template['theme']['ink'] }};--accent:{{ $template['theme']['accent'] }};--surface:{{ $template['theme']['surface'] }};--display:{{ $template['theme']['display'] }}}
-        *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(100% - 40px,1160px);margin:auto}.preview{background:#142b30;color:white;padding:12px 20px;text-align:center;font-size:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-bottom:1px solid currentColor}.brand{font-family:var(--display),serif;font-weight:700;font-size:23px;text-decoration:none;line-height:1.1}.top nav{display:flex;gap:24px;font-size:14px;font-weight:600}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}.section{padding:80px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}.hero{min-height:520px;display:grid;align-items:center}.hero h1{font-family:var(--display),serif;font-size:clamp(48px,7vw,96px);line-height:1.03;letter-spacing:-.035em;max-width:900px;margin:16px 0 22px}.hero p{font-size:clamp(18px,2vw,23px);max-width:620px}.button{display:inline-flex;align-items:center;min-height:48px;background:var(--accent);color:#fff;text-decoration:none;padding:12px 22px;font-weight:650;margin-top:22px}.section h2{font:700 clamp(32px,4vw,58px)/1.1 var(--display),serif;letter-spacing:-.025em;margin:12px 0 20px}.section p{max-width:680px}.panel{background:var(--surface);padding:clamp(28px,5vw,64px)}.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.number{font:700 clamp(100px,16vw,220px)/.8 var(--display),serif;color:var(--accent);opacity:.16}.portfolio-board{background:var(--ink);color:var(--canvas);padding:clamp(32px,7vw,100px);min-height:420px;display:flex;flex-direction:column;justify-content:space-between}.portfolio-board span{font:700 clamp(90px,14vw,190px)/1 var(--display),serif;opacity:.25}.portfolio-board h2{max-width:550px}.contact{background:var(--ink);color:var(--canvas)}.contact a{color:var(--canvas)}footer{padding:32px 0;font-size:14px}.announcement{padding:9px 20px;background:var(--accent);color:#fff;text-align:center;font-size:13px;font-weight:650}.ecommerce-editorial-boutique .hero{grid-template-columns:1.2fr .8fr;gap:30px}.ecommerce-editorial-boutique .hero:after{content:'01 / COLLECTION';display:grid;place-items:end start;min-height:400px;padding:25px;background:var(--ink);color:var(--canvas);font:18px var(--display),serif}.dynamic-creative-portfolio .hero h1{font-style:italic;max-width:1100px}.dynamic-creative-portfolio .section{padding-block:110px}.dynamic-business-professional .hero{min-height:450px}.dynamic-business-professional .hero h1{max-width:800px}.dynamic-business-professional .panel{border-left:5px solid var(--accent)}@media(max-width:700px){.wrap{width:min(100% - 32px,1160px)}.top{align-items:flex-start}.top nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.section{padding:56px 0}.hero{min-height:440px}.split,.ecommerce-editorial-boutique .hero{grid-template-columns:1fr}.ecommerce-editorial-boutique .hero:after{min-height:190px}.dynamic-creative-portfolio .section{padding-block:65px}.portfolio-board{min-height:330px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    </style>
-    <style>.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:30px}.product-card{display:block;background:var(--surface);text-decoration:none}.product-art{aspect-ratio:4/3;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font:700 80px var(--display),serif}.product-info{padding:20px}.product-info h3{font:700 21px var(--display),serif;margin:0 0 8px}.product-info p{margin:0;font-weight:700}.product-card:hover h3{text-decoration:underline}.ecommerce-editorial-boutique .product-art{aspect-ratio:4/5}.ecommerce-editorial-boutique .product-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}</style>
-    <style>.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:30px}.project-card{display:block;background:var(--surface);padding:30px;min-height:230px;text-decoration:none;border-top:4px solid var(--accent)}.project-card span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.project-card h3{font:700 29px/1.15 var(--display),serif;margin:28px 0 15px}.project-card p{margin:0}.project-card:hover h3{text-decoration:underline}.dynamic-creative-portfolio .project-card{background:var(--ink);color:var(--canvas);border:0;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}.dynamic-creative-portfolio .project-card h3{font-size:clamp(32px,4vw,50px)}</style>
-    <style>.top.centered{flex-direction:column;justify-content:center;text-align:center}.top.centered nav{justify-content:center}.brand img{display:block;max-width:180px;max-height:65px;object-fit:contain;margin-bottom:6px}.hero.with-image{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:40px}.hero-image{width:100%;height:clamp(300px,40vw,520px);object-fit:cover}.card-layout-horizontal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card-layout-horizontal>*{flex:0 0 min(82vw,320px);scroll-snap-align:start}.card-layout-featured>:first-child{grid-column:span 2}.card-layout-featured>:first-child .product-art{aspect-ratio:16/9}.card-layout-featured>:first-child.project-card{min-height:420px}.product-art img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.hero.with-image{grid-template-columns:1fr}.card-layout-featured>:first-child{grid-column:auto}}</style>
-</head>
-<body class="{{ $template['key'] }}">
-    @php($siteOrigin = request()->getScheme().'://'.$site->platform_host.(request()->getPort() && ! in_array(request()->getPort(), [80, 443]) ? ':'.request()->getPort() : ''))
-    @php($focusX = max(0, min(100, (int) ($content['hero_focus_x'] ?? 50))))
-    @php($focusY = max(0, min(100, (int) ($content['hero_focus_y'] ?? 50))))
-    @php($imageFit = ($content['image_fit'] ?? 'cover') === 'contain' ? 'contain' : 'cover')
-    @if ($preview)<div class="preview">{{ ($templateDemo ?? false) ? 'Template demo · sample content only' : 'Private draft preview · visitors still see the last published version' }}</div>@endif
-    <header class="wrap top {{ ($content['header_style'] ?? 'classic') === 'centered' ? 'centered' : '' }}"><a class="brand" href="#top">@if($content['logo_path'] ?? null)<img src="{{ global_asset('storage/'.$content['logo_path']) }}" alt="">@endif{{ $content['brand_name'] }}</a>@if($content['show_sidebar'] ?? true)<nav aria-label="Main navigation">@if ($content['show_about'] ?? true)<a href="#about">About</a>@endif<a href="{{ $site->site_type === 'ecommerce' ? '#collection' : ($template['key'] === 'dynamic-creative-portfolio' ? '#portfolio' : '#services') }}">{{ $site->site_type === 'ecommerce' ? 'Collection' : ($template['key'] === 'dynamic-creative-portfolio' ? 'Work' : 'Services') }}</a>@if($content['show_contact'] ?? true)<a href="#contact">Contact</a>@endif @if($site->site_type === 'ecommerce')<a href="/cart">Cart</a><a href="/account">{{ auth('storefront')->check() ? 'Account' : 'Sign in' }}</a>@endif</nav>@endif</header>
-    <main id="top">
-        @foreach ((isset($content['block_order']) && is_array($content['block_order']) && count($content['block_order']) === count($template['blocks']) && !array_diff($content['block_order'], $template['blocks']) && !array_diff($template['blocks'], $content['block_order']) ? $content['block_order'] : $template['blocks']) as $block)
-            @if ($block === 'story' && ! ($content['show_about'] ?? true)) @continue @endif
-            @if ($block === 'contact' && ! ($content['show_contact'] ?? true)) @continue @endif
-            @if ($block === 'announcement' && ! ($content['show_announcement'] ?? true)) @continue @endif
-            @switch($block)
-                @case('announcement')<div class="announcement">{{ ($content['announcement_text'] ?? '') ?: $content['brand_name'].' · Explore our store' }}</div>@break
-                @case('hero')<section class="wrap section hero {{ ($content['hero_image_path'] ?? null) ? 'with-image' : '' }}"><div><span class="eyebrow">{{ $site->site_type === 'ecommerce' ? 'Independent storefront' : 'Welcome' }}</span><h1>{{ $content['headline'] }}</h1><p>{{ $content['intro'] }}</p><a class="button" href="{{ ($content['show_contact'] ?? true) ? '#contact' : ($site->site_type === 'ecommerce' ? '#collection' : '#services') }}">Explore <span aria-hidden="true">&nbsp;↗</span></a></div>@if($content['hero_image_path'] ?? null)<img class="hero-image" style="height:{{ (int) ($content['hero_height'] ?? 440) }}px;object-fit:{{ $imageFit }};object-position:{{ $focusX }}% {{ $focusY }}%" src="{{ global_asset('storage/'.$content['hero_image_path']) }}" alt="{{ $content['brand_name'] }} homepage image">@endif</section>@break
-                @case('collection')
-                    <section id="collection" class="wrap section"><span class="eyebrow">Collection</span>
-                        @if ($products->isEmpty())
-                            <div class="panel"><h2>Catalogue coming soon</h2><p>Products are being prepared. Contact {{ $content['brand_name'] }} for details while the catalogue is built.</p><a href="mailto:{{ $content['contact_email'] }}">Email the store ↗</a></div>
-                        @else
-                            <h2>Explore the collection</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><form method="GET" action="#collection" style="display:flex;gap:8px;flex:1;min-width:200px"><input type="text" name="q" value="{{ request('q') }}" placeholder="Search products..." style="flex:1;padding:9px 14px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:6px;font:14px system-ui;background:var(--canvas);color:var(--ink)"><button type="submit" style="padding:9px 16px;background:var(--accent);color:#fff;border:0;border-radius:6px;font:600 14px system-ui;cursor:pointer">Search</button></form><select onchange="location.href='?sort='+this.value+(location.search.includes('q=') ? '&q={{ request('q') }}' : '')+'#collection'" style="padding:9px 14px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:6px;font:14px system-ui;background:var(--canvas);color:var(--ink)"><option value="newest" {{ request('sort','newest')==='newest' ? 'selected' : '' }}>Newest</option><option value="price_low" {{ request('sort')==='price_low' ? 'selected' : '' }}>Price: Low to High</option><option value="price_high" {{ request('sort')==='price_high' ? 'selected' : '' }}>Price: High to Low</option><option value="name" {{ request('sort')==='name' ? 'selected' : '' }}>Name: A-Z</option></select></div><div class="product-grid card-layout-{{ $content['card_layout'] ?? 'grid' }}">
-                                @foreach ($products as $product)
-                                    <a class="product-card" href="{{ ($templateDemo ?? false) ? '#collection' : (($preview ? $siteOrigin : '').'/products/'.$product->slug) }}"><div class="product-art" style="overflow:hidden">@if($product->image_path)<img src="{{ global_asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ $focusX }}% {{ $focusY }}%" loading="lazy">@else<span aria-hidden="true">{{ mb_strtoupper(mb_substr($product->name, 0, 1)) }}</span>@endif</div><div class="product-info"><h3>{{ $product->name }} @if(($content['card_icon'] ?? 'arrow') !== 'none')<span aria-hidden="true">{{ ($content['card_icon'] ?? 'arrow') === 'plus' ? '+' : '↗' }}</span>@endif</h3><p>₹{{ number_format($product->price_minor / 100, 2) }}</p><small>{{ $product->stock_quantity > 0 ? 'Available' : 'Out of stock' }}</small>@if($product->stock_quantity > 0 && !($templateDemo ?? false))<form method="POST" action="/cart/add" onclick="event.stopPropagation()" style="margin-top:8px">@csrf<input type="hidden" name="product_id" value="{{ $product->id }}"><input type="hidden" name="quantity" value="1"><button type="submit" style="width:100%;padding:8px;background:var(--accent);color:#fff;border:0;border-radius:4px;font:600 13px system-ui;cursor:pointer">Add to cart</button></form>@endif</div></a>
-                                @endforeach
-                            </div>
-                        @endif
-                    </section>
-                    @break
-                @case('services')<section id="services" class="wrap section"><span class="eyebrow">What we do</span><div class="panel"><h2>Our approach</h2><p>{{ $content['about'] }}</p></div></section>@break
-                @case('portfolio')
-                @case('projects')
-                    <section id="{{ $block === 'portfolio' ? 'portfolio' : 'projects' }}" class="wrap section"><span class="eyebrow">Selected work</span>
-                        @if ($projects->isEmpty())
-                            <div class="portfolio-board"><span aria-hidden="true">01</span><div><h2>Projects coming soon</h2><p>Selected projects will appear here when {{ $content['brand_name'] }} adds them.</p></div></div>
-                        @else
-                            <h2>{{ $block === 'portfolio' ? 'Selected projects' : 'Case studies' }}</h2><div class="project-grid card-layout-{{ $content['card_layout'] ?? 'grid' }}">
-                                @foreach ($projects as $project)
-                                    <a class="project-card" href="{{ ($templateDemo ?? false) ? ($block === 'portfolio' ? '#portfolio' : '#projects') : (($preview ? $siteOrigin : '').'/work/'.$project->slug) }}">@if($project->image_path)<img src="{{ global_asset('storage/'.$project->image_path) }}" alt="{{ $project->title }}" loading="lazy" style="width:100%;height:190px;object-fit:{{ $imageFit }};object-position:{{ $focusX }}% {{ $focusY }}%;margin-bottom:16px">@endif<span>Project @if(($content['card_icon'] ?? 'arrow') !== 'none')<span aria-hidden="true">{{ ($content['card_icon'] ?? 'arrow') === 'plus' ? '+' : '↗' }}</span>@endif</span><h3>{{ $project->title }}</h3><p>{{ $project->summary }}</p></a>
-                                @endforeach
-                            </div>
-                        @endif
-                    </section>
-                    @break
-                @case('proof')<section class="wrap section split"><div><span class="eyebrow">A closer look</span><h2>Start a conversation</h2><p>{{ $content['intro'] }}</p></div><div class="number" aria-hidden="true">01</div></section>@break
-                @case('story')<section id="about" class="wrap section split"><div><span class="eyebrow">Our story</span><h2>About {{ $content['brand_name'] }}</h2><p>{{ $content['about'] }}</p></div><div class="number" aria-hidden="true">{{ $site->site_type === 'ecommerce' ? '02' : '01' }}</div></section>@break
-                @case('contact')<section id="contact" class="section contact"><div class="wrap"><span class="eyebrow">Contact</span><h2>Let's talk.</h2><p>Reach {{ $content['brand_name'] }} directly.</p><a class="button" href="mailto:{{ $content['contact_email'] }}">{{ $content['contact_email'] }} ↗</a></div></section>@break
-            @endswitch
-        @endforeach
-    </main>
-    <footer class="wrap">© {{ date('Y') }} {{ $content['brand_name'] }} @if($content['footer_text'] ?? null) · {{ $content['footer_text'] }} @endif</footer>
-</body>
-</html>
+{{--
+    Home page renderer for all four templates. Sections follow the owner's block_order (or the
+    template default); each block lives in sites/blocks/*. The announcement is rendered by the layout.
+
+    Data: $site, $content, $template, $products, $projects; optional $preview (owner's draft
+    preview), $templateDemo (sample content at /templates/{key}/preview), $search, $sort,
+    $productTotal, $projectTotal (published counts that ignore the search), $ownerAddUrl.
+
+    Empty sections: a store always keeps its collection block (shoppers get a contact line); a
+    website hides an empty projects block from visitors and shows the owner a hint in the preview.
+--}}
+@extends('layouts.storefront')
+
+@php
+    $key = $template['key'];
+    $isStore = $site->site_type === 'ecommerce';
+    $isModern = $key === 'ecommerce-modern-store';
+    $isEditorial = $key === 'ecommerce-editorial-boutique';
+    $isBusiness = $key === 'dynamic-business-professional';
+    $isCreative = $key === 'dynamic-creative-portfolio';
+    $preview = $preview ?? false;
+    $templateDemo = $templateDemo ?? false;
+    $ownerView = $preview && ! $templateDemo;
+    $live = ! $preview && ! $templateDemo;
+
+    $brand = $content['brand_name'] ?? $site->store_name;
+    $email = (string) ($content['contact_email'] ?? '');
+    $showAbout = (bool) ($content['show_about'] ?? true);
+    $showContact = (bool) ($content['show_contact'] ?? true) && $email !== '';
+    $aboutParas = \App\Support\SiteContent::paragraphs($content['about'] ?? '');
+    $headlineLength = \App\Support\SiteContent::headlineLength($content['headline'] ?? '');
+
+    $fit = ($content['image_fit'] ?? 'cover') === 'contain' ? 'contain' : 'cover';
+    $focusX = max(0, min(100, (int) ($content['hero_focus_x'] ?? 50)));
+    $focusY = max(0, min(100, (int) ($content['hero_focus_y'] ?? 50)));
+    $heroHeight = max(280, min(700, (int) ($content['hero_height'] ?? 440)));
+    $heroUrl = \App\Support\SiteContent::heroUrl($content);
+    $cardLayout = in_array($content['card_layout'] ?? 'grid', ['grid', 'horizontal', 'featured'], true) ? ($content['card_layout'] ?? 'grid') : 'grid';
+    $cardIcon = in_array($content['card_icon'] ?? 'arrow', ['arrow', 'plus', 'none'], true) ? ($content['card_icon'] ?? 'arrow') : 'arrow';
+    $cue = ['arrow' => '→', 'plus' => '+', 'none' => null][$cardIcon];
+
+    $search = $search ?? '';
+    $sort = $sort ?? 'newest';
+    $productTotal = $productTotal ?? $products->count();
+    $projectTotal = $projectTotal ?? $projects->count();
+
+    // Links: live pages are relative; the owner's preview links to the live site; demos do not link.
+    $productUrl = fn ($p): ?string => $templateDemo ? null : ($preview ? $site->publicUrl('/products/'.$p->slug) : url('/products/'.$p->slug));
+    $projectUrl = fn ($p): ?string => $templateDemo ? null : ($preview ? $site->publicUrl('/work/'.$p->slug) : url('/work/'.$p->slug));
+
+    $sections = \App\Support\SiteContent::blockOrder($content, $template);
+@endphp
+
+@section('content')
+@foreach ($sections as $block)
+    @switch($block)
+        @case('hero')
+            @include('sites.blocks.hero')
+            @break
+        @case('collection')
+            @include('sites.blocks.collection')
+            @break
+        @case('story')
+            {{-- Business shows the about text once, in its approach block. --}}
+            @if ($showAbout && $aboutParas && ! $isBusiness)
+                @include('sites.blocks.story')
+            @endif
+            @break
+        @case('services')
+            {{-- Creative shows the about text in its story block, so services adds nothing there. --}}
+            @if ($showAbout && $aboutParas && $isBusiness)
+                @include('sites.blocks.approach')
+            @endif
+            @break
+        @case('proof')
+            @if ($projects->isNotEmpty())
+                @include('sites.blocks.proof')
+            @endif
+            @break
+        @case('projects')
+        @case('portfolio')
+            @include('sites.blocks.work')
+            @break
+        @case('contact')
+            @if ($showContact)
+                @include('sites.blocks.contact')
+            @endif
+            @break
+    @endswitch
+@endforeach
+@endsection
