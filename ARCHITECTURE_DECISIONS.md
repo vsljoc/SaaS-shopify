@@ -71,3 +71,19 @@ Dynamic Website projects are separate tenant-schema records with draft/published
 Product and project edit routes use the site ID to initialize only that tenant schema and policy-check the actor. An update changes editable content and publication status but retains the original slug, preserving public links and preventing an implicit URL change. Unpublishing immediately removes the record from public list and detail queries. There is no destructive delete route in this slice.
 
 Site appearance overrides use named, contrast-checked accent presets rather than arbitrary CSS. The draft/published snapshot boundary applies to the accent and About-section visibility just as it does to homepage copy. The renderer resolves the preset through `TemplateRegistry`, falls back to the template default for legacy snapshots and never concatenates a request-provided style string. Preview detail links deliberately target the owning tenant domain because product/project public routes do not exist on the central host.
+## Local Docker topology (2026-12-05)
+
+The team development stack builds application code and Vite assets into an image
+instead of bind mounting the Windows workspace. This avoids host PHP/Node version
+differences and keeps Composer dependencies consistent. A one-shot `init` service
+waits for PostgreSQL health, discovers Laravel packages and runs central
+migrations before web and queue services start. Uploaded media and Laravel package
+cache are shared through named volumes; PostgreSQL data has a separate volume.
+
+PostgreSQL 14 initializes with a dedicated administrator secret and creates a
+separate application role that owns the central database. Schema-per-tenant
+provisioning therefore works without granting the application superuser access.
+The local runtime uses `PLATFORM_DOMAIN=localhost` and `DB_HOST=db`; browser
+requests use `*.localhost` with a configurable host port. The ignored
+`.env.docker` contains machine-specific random secrets and is excluded from image
+build context. Production SMTP/payment settings are outside this local stack.

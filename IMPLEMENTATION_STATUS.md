@@ -432,3 +432,30 @@ Contract: `design/notes/ACCOUNT.md`.
   one email a minute, the same answer for unknown addresses); resetting signs the shopper in.
 - **Delete account:** current password + typing DELETE; name, email, phone, addresses and cart
   are removed, the orders stay with the store with their delivery details.
+
+## Team Docker setup — 2026-12-05
+
+Added `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.docker.example`,
+`DOCKER_SETUP.md`, and `docker/` startup scripts. The image builds PHP 8.3,
+Composer production dependencies and Vite assets. Compose provisions PostgreSQL
+14, Apache, one central migration init job, a provisioning queue worker, a
+default queue worker and the Laravel scheduler. It preserves database, uploads
+and package cache in named volumes. The application database role owns its
+database and may create tenant schemas; the separate PostgreSQL administrator
+password is not passed to Laravel. Host database access is bound to loopback.
+
+`docker/setup-env.ps1` creates an ignored `.env.docker` with unique random
+`APP_KEY`, application role password and database administrator password. The
+local machine's existing `.env` and XAMPP/PostgreSQL installation remain
+untouched. Compose required-variable interpolation rejects missing secrets before
+startup; `docker/check-env.php` validates local runtime settings before Laravel
+boots. SMTP/payment credentials remain optional and unset in this local template.
+
+**Verified:** Compose config with generated env passed; blank example secrets
+were rejected; PHP env validator passed with resolved Compose environment;
+`php -l docker/check-env.php`, `git diff --check`, and `npm run build` passed.
+Docker Desktop service could be started, but its Docker Engine pipe was not
+available in this session. Consequently image build, container startup,
+PostgreSQL role initialization, migrations, queue provisioning and browser smoke
+checks remain **untested**. Next agent should run the commands in
+`DOCKER_SETUP.md` once Docker Engine is running and fix any observed failures.
