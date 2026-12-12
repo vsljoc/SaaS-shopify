@@ -5,6 +5,8 @@
       business   the statement across the top, copy and a framed picture below
       creative   the headline is the picture; copy and links on a rule; picture below
     The other layouts (split, stacked, overlay, text) are the same in every template's voice.
+    full_screen (overlay only) makes the picture fill the first screen edge to edge; zoom adds a slow,
+    continuous zoom on the picture (CSS, off while editing and with reduced motion).
 --}}
 @php
     use App\Site\Sections\SectionView as V;
@@ -31,6 +33,14 @@
     if ($layout === 'overlay' && $img) {
         $classes[] = 'sf-on-media';
     }
+    // Full screen: the overlay picture fills the first screen edge to edge (the header may sit on it).
+    $full = $layout === 'overlay' && $img && ($settings['full_screen'] ?? false);
+    if ($full) {
+        $classes[] = 'sf-hero--full';
+    }
+    if ($img && $layout !== 'text' && ($settings['zoom'] ?? false)) {
+        $classes[] = 'sf-zoom';
+    }
     $len = SiteContent::headlineLength($settings['heading']);
     $fit = $settings['fit'] === 'contain' ? 'contain' : 'cover';
     $fx = (int) $settings['focus_x'];
@@ -48,7 +58,7 @@
     };
     $text = trim((string) $settings['text']);
 @endphp
-<section class="{{ implode(' ', $classes) }}" id="{{ $id }}" aria-labelledby="{{ $id }}-title"@if ($layout === 'overlay' && $img) style="--hero-h:{{ $height }}px"@endif>
+<section class="{{ implode(' ', $classes) }}" id="{{ $id }}" aria-labelledby="{{ $id }}-title"@if ($layout === 'overlay' && $img) style="--hero-h:{{ $height }}px"@endif @if ($full) data-sf-bleed @endif>
     <div class="wrap"{!! $img || $placeholder ? '' : $ctx->edit('image') !!}>
         @if ($layout === 'statement')
             <{{ $tag }} class="display" id="{{ $id }}-title" data-len="{{ $len }}"{!! $ctx->edit('heading') !!}>{{ $settings['heading'] }}</{{ $tag }}>

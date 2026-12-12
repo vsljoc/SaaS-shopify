@@ -1,4 +1,5 @@
-/* Storefront behaviour: menu drawer, quantity steppers, sort auto-submit, double-submit guard. */
+/* Storefront behaviour: menu drawer, quantity steppers, sort auto-submit, double-submit guard,
+   scroll animations, header on scroll, slideshows, carousels and parallax pictures. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -69,6 +70,7 @@
     const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
+      if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
       const lists = $$(groups, section).filter((list) => !list.parentElement.closest(groups));
       if (!lists.length) {
         const wrap = section.querySelector(':scope > .wrap') || section;
@@ -88,6 +90,164 @@
       el.style.setProperty('--sf-reveal-delay', Math.min(i, 6) * 90 + 'ms');
       io.observe(el);
     });
+  }
+
+  // ── Motion helpers ────────────────────────────────────────────────────────────────────────────
+  // In the editor nothing moves by itself (sections stay put while the owner edits them) and a
+  // visitor who asked for reduced motion gets no autoplay, zoom or parallax: only plain changes.
+  const editing = document.body.classList.contains('is-editing');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onScroll = (fn) => {
+    let queued = false;
+    const run = () => { queued = false; fn(); };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+    window.addEventListener('resize', () => requestAnimationFrame(fn));
+    fn();
+  };
+
+  // Header on scroll (header settings `transparent` and `hide_on_scroll`). See-through: when the page
+  // opens with a full-bleed picture ([data-sf-bleed]) the header sits on it in white, then turns
+  // solid once the visitor scrolls. Auto-hide: it slides away going down and returns going up.
+  const header = document.querySelector('.sf-header');
+  if (header && !editing) {
+    const first = document.querySelector('#main .sf-section');
+    const over = header.hasAttribute('data-sf-over') && first && first.hasAttribute('data-sf-bleed');
+    const autohide = header.hasAttribute('data-sf-autohide');
+    if (over) {
+      header.classList.add('is-over');
+      document.body.classList.add('sf-has-over');
+    }
+    if (over || autohide) {
+      let lastY = window.scrollY;
+      onScroll(() => {
+        const y = window.scrollY;
+        const h = header.offsetHeight;
+        document.documentElement.style.setProperty('--sf-header-h', h + 'px');
+        header.classList.toggle('is-solid', y > 24);
+        if (autohide) {
+          const busy = header.contains(document.activeElement) || document.body.classList.contains('no-scroll');
+          if (y > lastY + 4 && y > h * 2 && !busy) header.classList.add('is-hidden');
+          else if (y < lastY - 4 || y <= h) header.classList.remove('is-hidden');
+        }
+        lastY = y;
+      });
+    }
+  }
+
+  // Slideshow and showcase panel ([data-sf-slideshow]): one slide at a time, arrows, swipe, dots that fill while the
+  // next slide nears, and a pause button when it plays by itself. It pauses while the pointer or
+  // keyboard focus is on it and while the tab is hidden.
+  $$('[data-sf-slideshow]').forEach((show) => {
+    const slides = $$('[data-sf-slide]', show);
+    const controls = show.querySelector('.sf-slideshow__controls');
+    if (slides.length < 2 || !controls) return;
+    const dots = $$('[data-sf-go]', show);
+    const pause = show.querySelector('[data-sf-pause]');
+    const pauseLabel = pause ? pause.getAttribute('aria-label') || 'Pause' : '';
+    const secs = Number(show.dataset.autoplay) || 0;
+    const auto = secs > 0 && !editing && !still;
+    let current = 0;
+    let timer = null;
+    let stopped = !auto;
+    let hold = false;
+    show.classList.add('is-ready');
+    controls.hidden = false;
+    if (pause && !auto) pause.hidden = true;
+    show.style.setProperty('--sf-autoplay', secs + 's');
+    const schedule = () => {
+      clearTimeout(timer);
+      const playing = !stopped && !hold && !document.hidden;
+      show.classList.toggle('is-playing', playing);
+      if (playing) timer = setTimeout(() => go(current + 1), secs * 1000);
+    };
+    const go = (n) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const on = i === current;
+        slide.classList.toggle('is-active', on);
+        slide.inert = !on;
+        slide.setAttribute('aria-hidden', String(!on));
+      });
+      dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      show.classList.remove('is-playing'); void show.offsetWidth; // restart the dot's fill
+      schedule();
+    };
+    $$('[data-sf-step]', controls).forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.sfStep))));
+    dots.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.sfGo))));
+    if (pause) pause.addEventListener('click', () => {
+      stopped = !stopped;
+      pause.setAttribute('aria-pressed', String(stopped));
+      pause.setAttribute('aria-label', stopped ? pauseLabel.replace(/^Pause/, 'Play') : pauseLabel);
+      schedule();
+    });
+    const holdOn = () => { hold = true; schedule(); };
+    const holdOff = () => { hold = false; schedule(); };
+    show.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') holdOn(); });
+    show.addEventListener('pointerleave', holdOff);
+    show.addEventListener('focusin', holdOn);
+    show.addEventListener('focusout', (e) => { if (!show.contains(e.relatedTarget)) holdOff(); });
+    document.addEventListener('visibilitychange', schedule);
+    let startX = null;
+    show.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    show.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 48) go(current + (dx < 0 ? 1 : -1));
+    });
+    go(0);
+  });
+
+  // Carousel ([data-sf-carousel]): a strip that scrolls and snaps one item to the middle; the item
+  // in the middle is marked .is-active (it grows and shows its caption). Arrows move one item.
+  $$('[data-sf-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('.sf-carousel__track');
+    const nav = carousel.querySelector('.sf-carousel__nav');
+    const items = track ? Array.from(track.children) : [];
+    if (items.length < 2) return;
+    carousel.classList.add('is-ready');
+    if (nav) nav.hidden = false;
+    const middle = () => {
+      const box = track.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      let best = 0; let gap = Infinity;
+      items.forEach((item, i) => {
+        const r = item.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < gap) { gap = d; best = i; }
+      });
+      return best;
+    };
+    const mark = () => { const m = middle(); items.forEach((item, i) => item.classList.toggle('is-active', i === m)); };
+    const to = (i) => {
+      const item = items[Math.max(0, Math.min(items.length - 1, i))];
+      track.scrollTo({ left: item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    };
+    let queued = false;
+    track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    $$('[data-sf-step]', carousel).forEach((b) => b.addEventListener('click', () => to(middle() + Number(b.dataset.sfStep))));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); to(middle() + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    // A click on a neighbour brings it to the middle instead of following its link.
+    items.forEach((item, i) => item.addEventListener('click', (e) => {
+      if (item.classList.contains('is-active') || editing) return;
+      e.preventDefault(); to(i);
+    }));
+    mark();
+  });
+
+  // Parallax ([data-sf-parallax], picture banner setting): the picture drifts a little slower than
+  // the page. The picture is drawn taller than its frame, so its edges never show.
+  const drifting = editing || still ? [] : $$('[data-sf-parallax]');
+  if (drifting.length) {
+    drifting.forEach((el) => el.classList.add('is-parallax'));
+    onScroll(() => drifting.forEach((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      const progress = (box.top + box.height / 2 - window.innerHeight / 2) / (window.innerHeight + box.height);
+      el.style.setProperty('--sf-par', (progress * box.height * -0.2).toFixed(1) + 'px');
+    }));
   }
 
   // Video: nothing loads from YouTube or Vimeo until the visitor presses play. The embed address is

@@ -6,6 +6,9 @@
     picture) and an accordion in the phone drawer (design/pages/store-mega-menu.html); both are
     disclosures that open with Enter or Space and close with Escape.
     Shared by the layout before this renders: $sfCart ['count', 'shopper'] and $sfCurrentUrl.
+    data-sf-autohide: storefront.js slides the header away while scrolling down and back on the way up.
+    data-sf-over: when the page starts with a full-bleed picture (a section marked data-sf-bleed),
+    storefront.js lays the header over it in white until the visitor scrolls past the top.
 --}}
 @php
     use App\Site\Catalogue\StoreMenu;
@@ -29,7 +32,7 @@
     $ctaShort = $ctaHref && mb_strlen((string) $settings['cta_label']) <= 12;
     $hasDrawer = $items !== [] || $isStore || $ctaHref;
 @endphp
-<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}">
+<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
     <div class="wrap">
         @if ($hasDrawer)
             @if ($t === 'creative')

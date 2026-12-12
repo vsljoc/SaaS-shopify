@@ -32,6 +32,29 @@
                 @if ($settings['show_count'])<p class="tpl-count">{{ $total }} {{ Str::plural('project', $total) }}</p>@endif
             </div>
         @endif
+        @if ($settings['layout'] === 'carousel')
+            {{-- Carousel: one project large in the middle with its neighbours peeking; its title,
+                 summary and link show under it (storefront.js marks the middle one .is-active). --}}
+            <div class="sf-carousel sf-carousel--center" data-sf-carousel>
+                <ul class="sf-carousel__track" id="{{ $id }}-track" role="list" tabindex="0" aria-label="{{ $heading !== '' ? $heading : 'Projects' }}">
+                    @foreach ($data['projects'] as $n => $project)
+                        @php
+                            $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                            $img = SiteContent::imageUrl($project);
+                        @endphp
+                        <li class="sf-carousel__slide{{ $n === 0 ? ' is-active' : '' }}">
+                            <div class="sf-carousel__media" style="--fit:{{ $fit }}">@if ($img)<img src="{{ $img }}" alt="{{ $project->title }}" width="1600" height="900" loading="lazy" decoding="async">@else<span class="sf-card__ph" aria-hidden="true">{{ V::initial($project->title) }}</span>@endif</div>
+                            <div class="sf-carousel__caption">
+                                <h3>{{ $project->title }}</h3>
+                                @if (filled($project->summary ?? null))<p>{{ $project->summary }}</p>@endif
+                                @if ($url)<a class="sf-btn" href="{{ $url }}">Discover {{ $project->title }}</a>@endif
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+                @include('sites.sections.partials.carousel-nav', ['track' => $id.'-track'])
+            </div>
+        @else
         <ul class="sf-work {{ $workClass }}" role="list">
             @foreach ($data['projects'] as $project)
                 @php
@@ -46,5 +69,6 @@
                 </li>
             @endforeach
         </ul>
+        @endif
     </div>
 </section>

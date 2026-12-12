@@ -18,6 +18,7 @@ final class Registry
         Types\Header::class,
         Types\Footer::class,
         Types\Hero::class,
+        Types\Slideshow::class,
         Types\RichText::class,
         Types\ImageWithText::class,
         Types\ImageBanner::class,

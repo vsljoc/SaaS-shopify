@@ -22,7 +22,7 @@ final class Gallery extends SectionType
         return [
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading', 300),
-            Field::select('layout', 'Layout', ['grid' => 'Even grid', 'mosaic' => 'First picture larger']),
+            Field::select('layout', 'Layout', ['grid' => 'Even grid', 'mosaic' => 'First picture larger', 'carousel' => 'Carousel, one at a time in the middle']),
             Field::range('columns', 'Pictures per row on a computer', 2, 4, 3),
             Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'square' => 'Square', 'portrait' => 'Portrait', 'landscape' => 'Landscape']),
             Field::color('background', 'Background'),

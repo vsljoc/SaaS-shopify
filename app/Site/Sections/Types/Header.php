@@ -25,6 +25,8 @@ final class Header extends SectionType
             Field::text('brand', 'Site name', 80)->required(),
             Field::select('layout', 'Layout', ['classic' => 'Logo left, menu right', 'centered' => 'Logo and menu centred']),
             Field::toggle('sticky', 'Keep the header at the top while scrolling', true),
+            Field::toggle('hide_on_scroll', 'Hide while scrolling down, show again when scrolling up', false)->help('Needs the header to stay at the top while scrolling.'),
+            Field::toggle('transparent', 'See-through over a full-width first picture', false)->help('When a page starts with a full-width picture or slideshow, the header sits on it in white and turns solid once visitors scroll.'),
             Field::toggle('show_menu', 'Show the menu', true),
             Field::text('cta_label', 'Button label (optional)', 40),
             Field::link('cta_link', 'Button link'),

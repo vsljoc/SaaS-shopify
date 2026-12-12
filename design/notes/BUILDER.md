@@ -98,6 +98,25 @@ shows exactly that text. Section root: `<section class="sf-section sf-sec-{key}"
 section id}">`. Styles in `resources/css/parts/sf-sections.css`, per template via
 `[data-template]`, using the existing tokens in `storefront-core.css`. No inline `<script>`.
 
+### Motion and full-bleed options
+
+Plain settings on existing sections plus one section type; `resources/js/storefront.js` runs them
+and `sf-sections.css` ("Motion & full-bleed") styles them. Nothing moves by itself in the editor
+(`body.is-editing`) or for visitors who prefer reduced motion; without script everything still shows.
+
+| Where | Setting | Effect |
+|---|---|---|
+| Header | `hide_on_scroll` (needs `sticky`) | `data-sf-autohide`: slides away going down, back going up |
+| Header | `transparent` | `data-sf-over`: white and see-through on a page whose first section has `data-sf-bleed`, solid after scrolling |
+| Hero | `full_screen` (overlay layout + picture) | `.sf-hero--full`, `data-sf-bleed`: picture fills the first screen edge to edge |
+| Hero | `zoom` | `.sf-zoom`: slow continuous zoom on the picture |
+| Slideshow (new) | `height`, `autoplay` 0–12 s, `transition` fade/slide, `zoom`, `overlay`, `align`; blocks `slide` ×6 | `data-sf-slideshow`, `data-sf-bleed`: arrows, swipe, dots that fill, pause button (autoplay pauses on hover/focus and in hidden tabs) |
+| Projects, Gallery | layout `carousel` | `data-sf-carousel`: scroll-snap strip, the middle item large with its caption, arrows and ←/→ |
+| Picture banner | height `full`, `full_width`, `parallax` | `.sf-banner--bleed` (+ `data-sf-bleed`), `data-sf-parallax` |
+| Features | block `link` | the item becomes one link with an arrow (quick links) |
+
+With site style `motion` on, card pictures also lean in a little on hover.
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

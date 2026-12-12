@@ -39,6 +39,7 @@ final class Features extends SectionType
                     Field::text('title', 'Title', 80)->required(),
                     Field::textarea('text', 'Text', 400),
                     Field::image('image', 'Picture (optional)'),
+                    Field::link('link', 'Link (optional)')->help('Makes the whole item a link, with an arrow after the title.'),
                 ],
             ],
         ];
