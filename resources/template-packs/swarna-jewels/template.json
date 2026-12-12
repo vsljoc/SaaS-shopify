@@ -1,0 +1,1110 @@
+{
+    "format": 1,
+    "key": "swarna-jewels",
+    "kind": "ecommerce",
+    "name": "Swarna",
+    "description": "A warm, classic jewellery store: category tiles, shop by budget, bridal edit and store visits.",
+    "style": "ecommerce-editorial-boutique",
+    "palette": {
+        "ink": "#2b1a1b",
+        "accent": "#7b1e2b",
+        "canvas": "#fbf7f2",
+        "surface": "#ffffff"
+    },
+    "based_on": "ecommerce-editorial-boutique",
+    "sort_order": 11,
+    "version": 1,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "sections": [
+                    {
+                        "id": "sw-hero",
+                        "type": "hero",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Gold, diamond and bridal jewellery, hallmarked and made to be worn for years. Shop online or visit us to try it on.",
+                            "image": "asset:m1",
+                            "height": 640,
+                            "layout": "split",
+                            "focus_x": 50,
+                            "focus_y": 30,
+                            "heading": "Jewellery for every moment",
+                            "button_link": {
+                                "url": "/shop",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button2_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "contact"
+                            },
+                            "button_label": "Shop jewellery",
+                            "button2_label": "Book a store visit"
+                        }
+                    },
+                    {
+                        "id": "sw-cats",
+                        "type": "category-tiles",
+                        "style": {
+                            "text": {
+                                "align": "center"
+                            },
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "From everyday studs to bridal sets.",
+                            "anchor": "categories",
+                            "layout": "grid",
+                            "source": "top",
+                            "heading": "Shop by category",
+                            "background": "",
+                            "categories": [],
+                            "show_children": false
+                        }
+                    },
+                    {
+                        "id": "sw-budget",
+                        "type": "rich-text",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#7b1e2b"
+                            },
+                            "spacing": {
+                                "top": 64,
+                                "bottom": 64
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f5ede4"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p style=\"text-align:center\">Find something lovely at every price.</p><p style=\"text-align:center\"><a href=\"/shop?max=25000\">Under ₹25,000</a>  ·  <a href=\"/shop?min=25000&amp;max=50000\">₹25,000 to ₹50,000</a>  ·  <a href=\"/shop?min=50000&amp;max=100000\">₹50,000 to ₹1 lakh</a>  ·  <a href=\"/shop?min=100000\">Above ₹1 lakh</a></p>",
+                            "align": "center",
+                            "width": "wide",
+                            "anchor": "budget",
+                            "layout": "stacked",
+                            "heading": "Shop by budget",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "sw-new",
+                        "type": "product-tabs",
+                        "style": {
+                            "text": {
+                                "align": "center"
+                            },
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "sort": "newest",
+                            "text": "The latest pieces in each category.",
+                            "limit": 8,
+                            "anchor": "new",
+                            "heading": "New arrivals",
+                            "show_link": true,
+                            "background": "",
+                            "categories": []
+                        }
+                    },
+                    {
+                        "id": "sw-bridal",
+                        "type": "image-banner",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Necklace sets, kadas and maang tikkas for the wedding and every ceremony around it.",
+                            "align": "left",
+                            "image": "asset:m2",
+                            "anchor": "bridal",
+                            "height": "large",
+                            "focus_x": 50,
+                            "focus_y": 35,
+                            "heading": "The bridal edit",
+                            "overlay": 35,
+                            "button_link": {
+                                "url": "/shop",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "See bridal jewellery"
+                        }
+                    },
+                    {
+                        "id": "sw-gifting",
+                        "type": "image-with-text",
+                        "style": {
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Light, everyday pieces for birthdays, anniversaries and thank-yous. Every order comes gift-wrapped with a handwritten note.</p>",
+                            "image": "asset:m7",
+                            "ratio": "portrait",
+                            "anchor": "gifting",
+                            "heading": "Gifts they will keep",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": "/shop?max=30000",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "Gifts under ₹30,000"
+                        }
+                    },
+                    {
+                        "id": "sw-promise",
+                        "type": "features",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#7b1e2b"
+                            },
+                            "spacing": {
+                                "top": 72,
+                                "bottom": 72
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f5ede4"
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "sw-p1",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Every gold piece carries a BIS hallmark and its purity in KT.",
+                                    "image": null,
+                                    "title": "Hallmarked gold"
+                                }
+                            },
+                            {
+                                "id": "sw-p2",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Diamonds above 0.30 ct come with a lab certificate.",
+                                    "image": null,
+                                    "title": "Certified diamonds"
+                                }
+                            },
+                            {
+                                "id": "sw-p3",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Bring any piece back and exchange it at today's gold rate.",
+                                    "image": null,
+                                    "title": "Lifetime exchange"
+                                }
+                            },
+                            {
+                                "id": "sw-p4",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Free, insured delivery across India in a sealed box.",
+                                    "image": null,
+                                    "title": "Insured delivery"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Every piece comes with these, online or in store.",
+                            "anchor": "promise",
+                            "layout": "columns",
+                            "columns": 4,
+                            "heading": "Our promise",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "sw-exchange",
+                        "type": "image-with-text",
+                        "style": {
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Turn old or broken jewellery into something you will wear. We test the purity in front of you and give you today's rate against any new piece.</p>",
+                            "image": "asset:m6",
+                            "ratio": "landscape",
+                            "anchor": "exchange",
+                            "heading": "Exchange your old gold",
+                            "background": "",
+                            "image_side": "left",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "faq"
+                            },
+                            "button_label": "How exchange works"
+                        }
+                    },
+                    {
+                        "id": "sw-store",
+                        "type": "image-with-text",
+                        "style": {
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f5ede4"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Try pieces on, check sizes and talk to our designers about custom work. Book a time and we will keep your favourites ready.</p>",
+                            "image": "asset:m5",
+                            "ratio": "landscape",
+                            "anchor": "store",
+                            "heading": "Visit our store",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "contact"
+                            },
+                            "button_label": "Book a store visit"
+                        }
+                    }
+                ],
+                "seo_title": "Swarna | Gold, diamond and bridal jewellery",
+                "seo_description": "Hallmarked gold, certified diamonds and bridal sets. Shop online or book a store visit."
+            },
+            {
+                "kind": "page",
+                "slug": "about",
+                "title": "Our story",
+                "sections": [
+                    {
+                        "id": "sw-about-hero",
+                        "type": "hero",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Three generations of jewellers, one counter at a time.",
+                            "image": "asset:m3",
+                            "height": 520,
+                            "layout": "split",
+                            "focus_x": 50,
+                            "focus_y": 30,
+                            "heading": "Our story",
+                            "button_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button2_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": "",
+                            "button2_label": ""
+                        }
+                    },
+                    {
+                        "id": "sw-about-text",
+                        "type": "rich-text",
+                        "style": {
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Write how the store started, who runs it today and what you are known for. Two or three short paragraphs work best.</p><p>Mention your karigars, the craft you specialise in, such as kundan, filigree or diamond setting, and the cities you serve.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "begin",
+                            "layout": "stacked",
+                            "heading": "Where it began",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "sw-about-craft",
+                        "type": "image-with-text",
+                        "style": {
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f5ede4"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Describe how a piece is made, from the sketch to the final polish, and how long it takes.</p>",
+                            "image": "asset:m4",
+                            "ratio": "portrait",
+                            "anchor": "craft",
+                            "heading": "Made by hand",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": "/shop",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "Shop jewellery"
+                        }
+                    }
+                ],
+                "seo_title": "Our story",
+                "seo_description": "Three generations of jewellers and the craft behind every piece."
+            },
+            {
+                "kind": "page",
+                "slug": "contact",
+                "title": "Visit our store",
+                "sections": [
+                    {
+                        "id": "sw-contact",
+                        "type": "contact",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#7b1e2b"
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Tell us a day and time, and what you would like to see. We will keep it ready.",
+                            "email": "hello@yourstore.in",
+                            "phone": "+91 00000 00000",
+                            "anchor": "visit",
+                            "address": "Shop number, street, city, PIN",
+                            "heading": "Book a store visit",
+                            "map_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "background": "",
+                            "button_label": "Write to us"
+                        }
+                    }
+                ],
+                "seo_title": "Book a store visit",
+                "seo_description": "Book a time to try pieces on, check sizes and talk about custom work."
+            },
+            {
+                "kind": "page",
+                "slug": "faq",
+                "title": "Questions and answers",
+                "sections": [
+                    {
+                        "id": "sw-faq",
+                        "type": "faq",
+                        "style": {
+                            "text": {
+                                "heading": "#7b1e2b"
+                            },
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "sw-q1",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Every gold piece is BIS hallmarked. The hallmark shows the purity, such as 22K916 or 18K750, and a unique ID you can check.",
+                                    "question": "How do I know the purity of my gold?"
+                                }
+                            },
+                            {
+                                "id": "sw-q2",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Bring your old jewellery to the store. We test the purity in front of you and give you today's rate against a new piece.",
+                                    "question": "How does the old gold exchange work?"
+                                }
+                            },
+                            {
+                                "id": "sw-q3",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Visit us to be measured, or compare with a ring or bangle you already wear. Write to us and we will send a size guide.",
+                                    "question": "How do I find my ring or bangle size?"
+                                }
+                            },
+                            {
+                                "id": "sw-q4",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Yes. Every order is insured until it reaches you, in a sealed, tamper-proof box.",
+                                    "question": "Is delivery insured?"
+                                }
+                            },
+                            {
+                                "id": "sw-q5",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Write your return and exchange rules here: the number of days, the condition and how refunds are paid.",
+                                    "question": "Can I return a piece?"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "faq",
+                            "layout": "beside",
+                            "heading": "Questions and answers",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Questions and answers",
+                "seo_description": "Purity, old gold exchange, sizing, insured delivery and returns."
+            },
+            {
+                "kind": "page",
+                "slug": "shipping-returns",
+                "title": "Shipping and returns",
+                "sections": [
+                    {
+                        "id": "sw-ship",
+                        "type": "rich-text",
+                        "style": {
+                            "text": {
+                                "heading": "#7b1e2b"
+                            },
+                            "spacing": {
+                                "top": 88,
+                                "bottom": 88
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Write your delivery areas, timelines and charges here.</p><p>Explain how insured delivery works, what to do if a parcel looks tampered with, and your return rules.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "shipping",
+                            "layout": "stacked",
+                            "heading": "Shipping and returns",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Shipping and returns",
+                "seo_description": "Delivery areas, timelines, insured shipping and returns."
+            }
+        ],
+        "theme": {
+            "seo": {
+                "title": "Swarna",
+                "description": "Gold, diamond and bridal jewellery, hallmarked and made to last."
+            },
+            "menus": {
+                "footer": [
+                    {
+                        "id": "sw-f-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-f-visit",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "contact"
+                        },
+                        "label": "Visit our store",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-f-faq",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "faq"
+                        },
+                        "label": "Questions and answers",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-f-ship",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "shipping-returns"
+                        },
+                        "label": "Shipping and returns",
+                        "children": []
+                    }
+                ],
+                "header": [
+                    {
+                        "id": "sw-m-all",
+                        "link": {
+                            "url": "/shop",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "All jewellery",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-m-budget",
+                        "link": {
+                            "url": null,
+                            "kind": "none",
+                            "page": null
+                        },
+                        "label": "Shop by budget",
+                        "children": [
+                            {
+                                "id": "sw-m-b1",
+                                "link": {
+                                    "url": "/shop?max=25000",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "label": "Under ₹25,000",
+                                "children": []
+                            },
+                            {
+                                "id": "sw-m-b2",
+                                "link": {
+                                    "url": "/shop?min=25000&max=50000",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "label": "₹25,000 to ₹50,000",
+                                "children": []
+                            },
+                            {
+                                "id": "sw-m-b3",
+                                "link": {
+                                    "url": "/shop?min=50000&max=100000",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "label": "₹50,000 to ₹1 lakh",
+                                "children": []
+                            },
+                            {
+                                "id": "sw-m-b4",
+                                "link": {
+                                    "url": "/shop?min=100000",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "label": "Above ₹1 lakh",
+                                "children": []
+                            }
+                        ]
+                    },
+                    {
+                        "id": "sw-m-bridal",
+                        "link": {
+                            "url": "/#bridal",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Bridal",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-m-gift",
+                        "link": {
+                            "url": "/#gifting",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Gifting",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-m-ex",
+                        "link": {
+                            "url": "/#exchange",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Gold exchange",
+                        "children": []
+                    },
+                    {
+                        "id": "sw-m-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    }
+                ]
+            },
+            "style": {
+                "button": "pill",
+                "motion": "fade-up",
+                "radius": 4,
+                "body_font": "dm-sans",
+                "heading_font": "playfair-display"
+            },
+            "sections": {
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "style": {
+                        "text": {
+                            "heading": "#f3d9a4"
+                        },
+                        "background": {
+                            "type": "color",
+                            "color": "#3a1418"
+                        }
+                    },
+                    "blocks": [
+                        {
+                            "id": "lune-ig",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.instagram.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "instagram"
+                            }
+                        },
+                        {
+                            "id": "lune-pin",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.youtube.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "youtube"
+                            }
+                        }
+                    ],
+                    "hidden": false,
+                    "settings": {
+                        "text": "Gold, diamond and bridal jewellery, hallmarked and made to last.",
+                        "email": "hello@yourstore.in",
+                        "phone": "+91 00000 00000",
+                        "heading": "Swarna",
+                        "show_menu": true,
+                        "fine_print": "Gold prices change with the daily rate. Product weights are approximate."
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "style": {
+                        "text": {
+                            "heading": "#7b1e2b"
+                        },
+                        "type": {
+                            "heading_font": "playfair-display",
+                            "heading_spacing": 6
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "logo": null,
+                        "brand": "SWARNA",
+                        "layout": "classic",
+                        "sticky": true,
+                        "cta_link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "contact"
+                        },
+                        "cta_label": "Book a visit",
+                        "show_menu": true,
+                        "logo_height": 40,
+                        "search_link": {
+                            "url": "/search",
+                            "kind": "url",
+                            "page": null
+                        }
+                    }
+                },
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "style": {
+                        "background": {
+                            "type": "color",
+                            "color": "#7b1e2b"
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "link": {
+                            "url": "/shop",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "text": "Free insured delivery across India. Every gold piece is BIS hallmarked.",
+                        "enabled": true
+                    }
+                }
+            },
+            "accent_token": "template"
+        },
+        "assets": {
+            "m1": {
+                "path": "assets/m1-1600.webp",
+                "widths": {
+                    "400": "assets/m1-400.webp",
+                    "800": "assets/m1-800.webp",
+                    "1200": "assets/m1-1200.webp",
+                    "1600": "assets/m1-1600.webp"
+                },
+                "alt": "A bride in red and gold wearing a maang tikka and kundan jewellery",
+                "mime": "image/webp",
+                "name": "h2.jpg",
+                "bytes": 281396,
+                "width": 1600,
+                "height": 2400
+            },
+            "m2": {
+                "path": "assets/m2-1600.webp",
+                "widths": {
+                    "400": "assets/m2-400.webp",
+                    "800": "assets/m2-800.webp",
+                    "1200": "assets/m2-1200.webp",
+                    "1600": "assets/m2-1600.webp"
+                },
+                "alt": "A smiling bride in gold bridal jewellery",
+                "mime": "image/webp",
+                "name": "h1.jpg",
+                "bytes": 388338,
+                "width": 1600,
+                "height": 2398
+            },
+            "m3": {
+                "path": "assets/m3-1600.webp",
+                "widths": {
+                    "400": "assets/m3-400.webp",
+                    "800": "assets/m3-800.webp",
+                    "1200": "assets/m3-1200.webp",
+                    "1600": "assets/m3-1600.webp"
+                },
+                "alt": "A bride adjusting her jewellery",
+                "mime": "image/webp",
+                "name": "h3.jpg",
+                "bytes": 122054,
+                "width": 1600,
+                "height": 1067
+            },
+            "m4": {
+                "path": "assets/m4-1600.webp",
+                "widths": {
+                    "400": "assets/m4-400.webp",
+                    "800": "assets/m4-800.webp",
+                    "1200": "assets/m4-1200.webp",
+                    "1600": "assets/m4-1600.webp"
+                },
+                "alt": "A woman in a gold kundan necklace and earrings",
+                "mime": "image/webp",
+                "name": "h4.jpg",
+                "bytes": 479720,
+                "width": 1600,
+                "height": 2399
+            },
+            "m5": {
+                "path": "assets/m5-1600.webp",
+                "widths": {
+                    "400": "assets/m5-400.webp",
+                    "800": "assets/m5-800.webp",
+                    "1200": "assets/m5-1200.webp",
+                    "1600": "assets/m5-1600.webp"
+                },
+                "alt": "Rings and necklaces on display stands in a jewellery store",
+                "mime": "image/webp",
+                "name": "g1.jpg",
+                "bytes": 57164,
+                "width": 1600,
+                "height": 1069
+            },
+            "m6": {
+                "path": "assets/m6-1600.webp",
+                "widths": {
+                    "400": "assets/m6-400.webp",
+                    "800": "assets/m6-800.webp",
+                    "1200": "assets/m6-1200.webp",
+                    "1600": "assets/m6-1600.webp"
+                },
+                "alt": "Gold rings scattered on dark cloth",
+                "mime": "image/webp",
+                "name": "g2.jpg",
+                "bytes": 83938,
+                "width": 1600,
+                "height": 1067
+            },
+            "m7": {
+                "path": "assets/m7-1600.webp",
+                "widths": {
+                    "400": "assets/m7-400.webp",
+                    "800": "assets/m7-800.webp",
+                    "1200": "assets/m7-1200.webp",
+                    "1600": "assets/m7-1600.webp"
+                },
+                "alt": "Rose gold necklaces, rings and a bracelet on cream cloth",
+                "mime": "image/webp",
+                "name": "n3.jpg",
+                "bytes": 97492,
+                "width": 1600,
+                "height": 1068
+            },
+            "m9": {
+                "path": "assets/m9-1600.webp",
+                "widths": {
+                    "400": "assets/m9-400.webp",
+                    "800": "assets/m9-800.webp",
+                    "1200": "assets/m9-1200.webp",
+                    "1600": "assets/m9-1600.webp"
+                },
+                "alt": "Stacked gold rings with diamond tops",
+                "mime": "image/webp",
+                "name": "r2.jpg",
+                "bytes": 56462,
+                "width": 1600,
+                "height": 1067
+            },
+            "m10": {
+                "path": "assets/m10-1600.webp",
+                "widths": {
+                    "400": "assets/m10-400.webp",
+                    "800": "assets/m10-800.webp",
+                    "1200": "assets/m10-1200.webp",
+                    "1600": "assets/m10-1600.webp"
+                },
+                "alt": "A gold solitaire ring with an emerald-cut stone",
+                "mime": "image/webp",
+                "name": "r3.jpg",
+                "bytes": 88918,
+                "width": 1600,
+                "height": 1600
+            },
+            "m12": {
+                "path": "assets/m12-1600.webp",
+                "widths": {
+                    "400": "assets/m12-400.webp",
+                    "800": "assets/m12-800.webp",
+                    "1200": "assets/m12-1200.webp",
+                    "1600": "assets/m12-1600.webp"
+                },
+                "alt": "A pear diamond halo ring on black",
+                "mime": "image/webp",
+                "name": "p1.jpg",
+                "bytes": 68982,
+                "width": 1600,
+                "height": 1600
+            },
+            "m14": {
+                "path": "assets/m14-1600.webp",
+                "widths": {
+                    "400": "assets/m14-400.webp",
+                    "800": "assets/m14-800.webp",
+                    "1200": "assets/m14-1200.webp",
+                    "1600": "assets/m14-1600.webp"
+                },
+                "alt": "Diamond stud earrings in gold",
+                "mime": "image/webp",
+                "name": "e2.jpg",
+                "bytes": 67838,
+                "width": 1600,
+                "height": 1600
+            },
+            "m18": {
+                "path": "assets/m18-1600.webp",
+                "widths": {
+                    "400": "assets/m18-400.webp",
+                    "800": "assets/m18-800.webp",
+                    "1200": "assets/m18-1200.webp",
+                    "1600": "assets/m18-1600.webp"
+                },
+                "alt": "A gold necklace with green stones and a chandbali earring",
+                "mime": "image/webp",
+                "name": "n4.jpg",
+                "bytes": 136934,
+                "width": 1600,
+                "height": 2399
+            },
+            "m19": {
+                "path": "assets/m19-1600.webp",
+                "widths": {
+                    "400": "assets/m19-400.webp",
+                    "800": "assets/m19-800.webp",
+                    "1200": "assets/m19-1200.webp",
+                    "1600": "assets/m19-1600.webp"
+                },
+                "alt": "A stack of gold bangles",
+                "mime": "image/webp",
+                "name": "b1.jpg",
+                "bytes": 184506,
+                "width": 1600,
+                "height": 1067
+            },
+            "m20": {
+                "path": "assets/m20-1600.webp",
+                "widths": {
+                    "400": "assets/m20-400.webp",
+                    "800": "assets/m20-800.webp",
+                    "1200": "assets/m20-1200.webp",
+                    "1600": "assets/m20-1600.webp"
+                },
+                "alt": "Two gold bangles with red stones",
+                "mime": "image/webp",
+                "name": "b2.jpg",
+                "bytes": 209438,
+                "width": 1600,
+                "height": 1600
+            },
+            "m22": {
+                "path": "assets/m22-1600.webp",
+                "widths": {
+                    "400": "assets/m22-400.webp",
+                    "800": "assets/m22-800.webp",
+                    "1200": "assets/m22-1200.webp",
+                    "1600": "assets/m22-1600.webp"
+                },
+                "alt": "A teal gemstone pendant on a gold chain",
+                "mime": "image/webp",
+                "name": "p2.jpg",
+                "bytes": 125228,
+                "width": 1600,
+                "height": 2400
+            }
+        },
+        "samples": {
+            "products": [
+                {
+                    "name": "Filigree Gold Bangles, Set of 6",
+                    "image": "asset:m19",
+                    "description": "Fine filigree bangles to stack.",
+                    "price_minor": 9650000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Kundan Necklace with Chandbalis",
+                    "image": "asset:m18",
+                    "description": "A green-stone necklace with matching chandbali earrings.",
+                    "price_minor": 18600000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Round Diamond Studs",
+                    "image": "asset:m14",
+                    "description": "Classic studs in 18 KT gold.",
+                    "price_minor": 4200000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Pear Diamond Halo Ring",
+                    "image": "asset:m12",
+                    "description": "A pear-shaped diamond inside a double halo.",
+                    "price_minor": 8900000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Emerald-Cut Solitaire Ring",
+                    "image": "asset:m10",
+                    "description": "A single stone on a pavé band, made to propose with.",
+                    "price_minor": 12400000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Stacked Diamond Rings",
+                    "image": "asset:m9",
+                    "description": "Three gold bands with diamond tops.",
+                    "price_minor": 4690000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": 5200000
+                },
+                {
+                    "name": "Teal Gemstone Pendant",
+                    "image": "asset:m22",
+                    "description": "An octagon of teal stone on a gold chain.",
+                    "price_minor": 2950000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Ruby-Set Gold Kadas, Pair",
+                    "image": "asset:m20",
+                    "description": "Two broad kadas with red stones.",
+                    "price_minor": 11200000,
+                    "stock_quantity": 6,
+                    "compare_at_minor": null
+                }
+            ],
+            "projects": []
+        }
+    }
+}
