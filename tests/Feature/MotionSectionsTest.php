@@ -150,4 +150,58 @@ class MotionSectionsTest extends TestCase
         $this->assertStringNotContainsString('data-sf-over', $html);
         $this->assertStringNotContainsString('data-sf-autohide', $html);
     }
+    public function test_a_showcase_puts_words_beside_pictures_that_take_turns(): void
+    {
+        $pic = fn (string $caption) => ['type' => 'picture', 'settings' => ['image' => 'demo:mug-ink', 'caption' => $caption]];
+        $show = $this->section('showcase', ['heading' => 'Train with us', 'body' => '<ul><li>Daily plan</li></ul>', 'autoplay' => 30, 'button_label' => 'Join', 'button_link' => ['kind' => 'url', 'page' => null, 'url' => '#join'], 'background' => 'accent'], [$pic('One'), $pic('Two'), $pic('Three')]);
+        $this->assertSame(12, $show['settings']['autoplay']);
+
+        $html = $this->render($show);
+        $this->assertStringContainsString('data-sf-slideshow data-autoplay="12"', $html);
+        $this->assertSame(3, substr_count($html, 'data-sf-slide>'));
+        $this->assertSame(3, substr_count($html, 'data-sf-go='));
+        $this->assertStringContainsString('aria-label="Pause the pictures"', $html);
+        $this->assertStringContainsString('sf-checks', $html);
+        $this->assertStringContainsString('--panel:color-mix(in srgb, var(--accent) 16%, var(--canvas))', $html);
+        $this->assertStringContainsString('href="#join"', $html);
+        $this->assertStringNotContainsString('data-sf-bleed', $html);
+
+        $one = $this->render($this->section('showcase', [], [$pic('Only')]));
+        $this->assertStringContainsString('data-autoplay="0"', $one);
+        $this->assertStringNotContainsString('sf-showcase__controls', $one);
+    }
+
+    public function test_heading_links_picture_shapes_and_the_spotlight_layout(): void
+    {
+        $link = ['kind' => 'url', 'page' => null, 'url' => '#all'];
+        $projects = $this->render($this->section('projects', ['heading' => 'Programs', 'link_label' => 'View all programs', 'link' => $link, 'ratio' => 'tall', 'show_count' => false]));
+        $this->assertStringContainsString('class="sf-head__link" href="#all"', $projects);
+        $this->assertStringContainsString('sf-work__media sf-ratio--tall', $projects);
+
+        $three = $this->render($this->section('projects', ['layout' => 'grid', 'columns' => '3']));
+        $this->assertStringContainsString('sf-work--cols-3', $three);
+        $this->assertStringNotContainsString('sf-work--cols-', $this->render($this->section('projects', ['layout' => 'horizontal', 'columns' => '3'])));
+
+        // A label without a working link shows nothing; an unknown shape falls back to the template's.
+        $bare = $this->render($this->section('projects', ['heading' => 'Programs', 'link_label' => 'View all', 'ratio' => 'oval']));
+        $this->assertStringNotContainsString('sf-head__link', $bare);
+        $this->assertStringNotContainsString('sf-ratio--', $bare);
+
+        $item = fn (string $title) => ['type' => 'feature', 'settings' => ['title' => $title, 'text' => '', 'image' => 'demo:mug-ink', 'link' => $link]];
+        $spot = $this->render($this->section('features', ['layout' => 'spotlight', 'ratio' => 'portrait', 'link_label' => 'More recipes', 'link' => $link], [$item('Lead'), $item('Second'), $item('Third')]));
+        $this->assertStringContainsString('sf-features--spotlight', $spot);
+        $this->assertSame(1, substr_count($spot, 'sf-feature__media sf-ratio--portrait'), 'Only the lead item takes the shape; the list keeps small squares.');
+        $this->assertStringContainsString('More recipes', $spot);
+
+        $gallery = $this->render($this->section('gallery', ['heading' => 'Merch', 'link_label' => 'Visit store', 'link' => $link]));
+        $this->assertStringContainsString('class="sf-head__link"', $gallery);
+    }
+
+    public function test_a_hero_picture_can_float(): void
+    {
+        $html = $this->render($this->section('hero', ['layout' => 'split', 'image' => 'demo:mug-ink', 'float' => true]));
+        $this->assertStringContainsString('sf-float', $html);
+        $this->assertStringNotContainsString('sf-float', $this->render($this->section('hero', ['layout' => 'text', 'float' => true])));
+        $this->assertStringNotContainsString('sf-float', $this->render($this->section('hero', ['layout' => 'split', 'image' => 'demo:mug-ink'])));
+    }
 }

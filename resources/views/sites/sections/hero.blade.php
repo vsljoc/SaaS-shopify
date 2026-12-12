@@ -6,7 +6,8 @@
       creative   the headline is the picture; copy and links on a rule; picture below
     The other layouts (split, stacked, overlay, text) are the same in every template's voice.
     full_screen (overlay only) makes the picture fill the first screen edge to edge; zoom adds a slow,
-    continuous zoom on the picture (CSS, off while editing and with reduced motion).
+    continuous zoom on the picture and float a gentle drift up and down (CSS, off while editing and
+    with reduced motion).
 --}}
 @php
     use App\Site\Sections\SectionView as V;
@@ -40,6 +41,9 @@
     }
     if ($img && $layout !== 'text' && ($settings['zoom'] ?? false)) {
         $classes[] = 'sf-zoom';
+    }
+    if ($img && $layout !== 'text' && ! $full && ($settings['float'] ?? false)) {
+        $classes[] = 'sf-float';
     }
     $len = SiteContent::headlineLength($settings['heading']);
     $fit = $settings['fit'] === 'contain' ? 'contain' : 'cover';

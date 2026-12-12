@@ -114,8 +114,14 @@ and `sf-sections.css` ("Motion & full-bleed") styles them. Nothing moves by itse
 | Projects, Gallery | layout `carousel` | `data-sf-carousel`: scroll-snap strip, the middle item large with its caption, arrows and ←/→ |
 | Picture banner | height `full`, `full_width`, `parallax` | `.sf-banner--bleed` (+ `data-sf-bleed`), `data-sf-parallax` |
 | Features | block `link` | the item becomes one link with an arrow (quick links) |
+| Features | layout `spotlight` | the first item large, the others as a list with small square pictures beside it |
+| Projects | `columns` auto/2/3/4 (grid layout) | `.sf-work--cols-N` |
+| Features, Projects | `ratio` auto/portrait/tall/square/landscape/wide | picture shape (`.sf-ratio--*`); in a spotlight only the lead item takes it |
+| Features, Projects, Gallery | `link_label` + `link` | a "View all" pill at the right of the heading (`partials/head-link`) |
+| Showcase (new) | label, heading, line, rich text (a list shows with check marks), button, picture side, `autoplay` 0–12 s, panel colour token; blocks `picture` ×8 | words beside a panel of pictures that take turns, on the slideshow's script (dots, pause, swipe) |
+| Hero | `float` (not full screen) | the picture drifts gently up and down |
 
-With site style `motion` on, card pictures also lean in a little on hover.
+With site style `motion` on, card pictures also lean in a little on hover and linked cards lift.
 
 ## 6. Starter content (presets)
 
