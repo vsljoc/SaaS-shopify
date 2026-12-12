@@ -9,7 +9,7 @@
  * Contract: design/notes/BUILDER.md (sections 1 and 4).
  */
 import Alpine from 'alpinejs';
-import { styleAttributes, siteStyleAttributes, contrast, isHex } from './section-style.js';
+import { styleAttributes, siteStyleAttributes, contrast, isHex, MOTIONS } from './section-style.js';
 
 const GLOBALS = ['announcement', 'header', 'footer'];
 const GROUPS = { intro: 'Intro', text: 'Text', media: 'Pictures', commerce: 'Shop', work: 'Work', people: 'People', contact: 'Contact', layout: 'Layout' };
@@ -217,6 +217,7 @@ function cleanSite(st) {
   if (isNum(s.base_size)) out.base_size = clampInt(s.base_size, 14, 20);
   if (isNum(s.radius)) out.radius = clampInt(s.radius, 0, 24);
   if (s.button === 'pill' || s.button === 'square') out.button = s.button;
+  if (MOTIONS.includes(s.motion)) out.motion = s.motion;
   return out;
 }
 const getPath = (o, path) => path.split('.').reduce((v, k) => (isObj(v) ? v[k] : undefined), o);
@@ -1416,6 +1417,7 @@ Alpine.data('editor', () => {
         this.sc('base_size', 'slider', 'Text size', { ...S, min: 14, max: 20, at: 16, fmt: px, hint: 'Body text on every page. Headings keep their sizes.' }),
         this.sc('radius', 'slider', 'Corner radius', { ...S, min: 0, max: 24, at: 8, fmt: px }),
         this.sc('button', 'seg', 'Buttons', { ...S, options: [{ v: '', t: 'Template' }, { v: 'pill', t: 'Rounded' }, { v: 'square', t: 'Square' }], fallback: '' }),
+        this.sc('motion', 'seg', 'Animation on scroll', { ...S, options: [{ v: '', t: 'Off' }, { v: 'fade-up', t: 'Fade up' }, { v: 'fade', t: 'Fade in' }, { v: 'zoom', t: 'Zoom in' }], fallback: '', hint: 'Sections and cards ease in as visitors scroll. Shows in Preview and on the live site, not while editing.' }),
       ];
     },
     setOwnPalette(on) {

@@ -60,6 +60,36 @@
     subToggles.forEach((btn) => { if (btn.getAttribute('aria-expanded') === 'true') closeSub(btn, btn.closest('.sf-menu__item')?.contains(document.activeElement)); });
   });
 
+  // Animation on scroll (site style `motion`, design/notes/STYLE.md §4): each section's heading and
+  // content, and the cards of a grid one after another, ease in as they reach the screen. Only script
+  // hides them, so without script, in the editor or with reduced motion everything simply shows.
+  const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
+  if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid';
+    const targets = [];
+    $$('main .sf-section').forEach((section) => {
+      const lists = $$(groups, section).filter((list) => !list.parentElement.closest(groups));
+      if (!lists.length) {
+        const wrap = section.querySelector(':scope > .wrap') || section;
+        Array.from(wrap.children).forEach((el, i) => targets.push([el, i]));
+        return;
+      }
+      $$('.sf-head, .sf-faq__head, .sf-logos__title', section).forEach((el) => targets.push([el, 0]));
+      lists.forEach((list) => Array.from(list.children).forEach((el, i) => targets.push([el, i + 1])));
+    });
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    targets.forEach(([el, i]) => {
+      el.classList.add('sf-reveal');
+      el.style.setProperty('--sf-reveal-delay', Math.min(i, 6) * 90 + 'ms');
+      io.observe(el);
+    });
+  }
+
   // Video: nothing loads from YouTube or Vimeo until the visitor presses play. The embed address is
   // built on the server from a validated id; without script the cover links to the video's own page.
   $$('[data-sf-video]').forEach((cover) => cover.addEventListener('click', (e) => {
