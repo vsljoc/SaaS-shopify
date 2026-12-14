@@ -19,6 +19,9 @@ final class SectionStyle
 
     private const POSITIONS = ['center', 'top', 'bottom', 'left', 'right'];
 
+    /** Site style "Animation on scroll": how sections and their cards enter the screen (none when unset). */
+    public const MOTIONS = ['fade-up', 'fade', 'zoom'];
+
     /** @var array<string, string> path => message */
     private array $errors = [];
 
@@ -358,6 +361,9 @@ final class SectionStyle
         if (in_array($input['button'] ?? null, ['pill', 'square'], true)) {
             $out['button'] = $input['button'];
         }
+        if (in_array($input['motion'] ?? null, self::MOTIONS, true)) {
+            $out['motion'] = $input['motion'];
+        }
 
         return [$out, $this->errors];
     }
@@ -393,6 +399,9 @@ final class SectionStyle
         }
         if (isset($site['button'])) {
             $classes[] = 'sf-btn-'.$site['button'];
+        }
+        if (in_array($site['motion'] ?? null, self::MOTIONS, true)) {
+            $classes[] = 'sf-motion--'.$site['motion'];
         }
 
         return ['classes' => $classes, 'vars' => $vars, 'fonts' => $fonts];

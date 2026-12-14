@@ -20,6 +20,25 @@
                 </div>
             </div>
         @endif
+        @if ($settings['layout'] === 'carousel')
+            <div class="sf-carousel sf-carousel--center sf-carousel--gallery" data-sf-carousel>
+                <ul class="sf-carousel__track" id="{{ $id }}-track" role="list" tabindex="0" aria-label="{{ $heading !== '' ? $heading : 'Gallery' }}">
+                    @foreach ($blocks as $i => $block)
+                        @php
+                            $caption = trim((string) ($block['settings']['caption'] ?? ''));
+                            $img = $ctx->image($block['settings']['image'] ?? null);
+                        @endphp
+                        <li class="sf-carousel__slide{{ $i === 0 ? ' is-active' : '' }}">
+                            <figure>
+                                <div class="sf-carousel__media">@include('sites.sections.partials.img', ['img' => $img, 'alt' => $caption, 'sizes' => '(min-width: 990px) 70vw, 88vw', 'ph' => '', 'field' => $ctx->edit('image', $i)])</div>
+                                @if ($caption !== '')<figcaption class="sf-carousel__caption"{!! $ctx->edit('caption', $i) !!}>{{ $caption }}</figcaption>@endif
+                            </figure>
+                        </li>
+                    @endforeach
+                </ul>
+                @include('sites.sections.partials.carousel-nav', ['track' => $id.'-track'])
+            </div>
+        @else
         <ul class="sf-gallery sf-gallery--{{ $settings['layout'] === 'mosaic' && $count >= 3 ? 'mosaic' : 'grid' }} sf-cols-{{ $columns }}" role="list">
             @foreach ($blocks as $i => $block)
                 @php
@@ -36,5 +55,6 @@
                 </li>
             @endforeach
         </ul>
+        @endif
     </div>
 </section>

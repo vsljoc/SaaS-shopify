@@ -417,3 +417,129 @@ body[data-template] .sf-pre { white-space: pre-line; }
 /* The header scrolls away and sits under nothing, so it never covers the first section's outline. */
 body.is-editing .sf-header { position: relative; z-index: auto; }
 body.is-editing .sf-faq--beside .sf-faq__head { position: static; }
+
+/* ── Motion & full-bleed (header on scroll, full-screen hero, slideshow, carousel, parallax) ──────
+   Scripts live in storefront.js; everything here still reads well without script, in the editor
+   and with reduced motion (no zoom, no parallax, no autoplay). */
+
+/* Header: see-through over a full-bleed opener, solid after scrolling, hides going down. */
+.sf-header { transition: transform .45s cubic-bezier(.2, .7, .2, 1), background-color .35s, border-color .35s, color .35s; }
+body[data-template] .sf-header.is-hidden { transform: translateY(-100%); }
+body[data-template] .sf-header.is-over { margin-bottom: calc(var(--sf-header-h, 64px) * -1); background: transparent; border-bottom-color: transparent; color: #fff; }
+body[data-template] .sf-header.is-over:not(.is-solid) { background: linear-gradient(rgba(0, 0, 0, .45), transparent); }
+body[data-template] .sf-header.is-over :is(.sf-brand, .sf-menu > li > a, .sf-menu__toggle, .sf-icon, .sf-menu-btn) { color: inherit; }
+body[data-template] .sf-header.is-over .sf-brand img { filter: brightness(0) invert(1); }
+body[data-template] .sf-header.is-over.is-solid { background: color-mix(in srgb, #0d0d0d 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body[data-template] .sf-header.is-over:not(.is-solid) .tpl-cta { background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff; }
+
+/* Shared: a round icon button on pictures, the small line above a heading. */
+.sf-round { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .2s, color .2s; }
+.sf-round:hover { background: currentColor; }
+.sf-round:hover svg { stroke: var(--ink); }
+.sf-on-media .sf-round:hover svg, .sf-slideshow .sf-round:hover svg { stroke: #111; }
+.sf-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sf-eyebrow { margin: 0; font-size: clamp(12px, .7rem + .3vw, 15px); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+
+/* Full-screen hero: the overlay picture fills the first screen, edge to edge. */
+body[data-template] .sf-section.sf-hero--full { padding: 0; }
+body[data-template] .sf-hero--full > .wrap { max-width: none; padding: 0; }
+body[data-template] .sf-hero--full .sf-hero__media { border-radius: 0; }
+body[data-template] .sf-hero--full .sf-hero__text { min-height: 100svh; padding: calc(var(--sf-header-h, 64px) + 32px) max(clamp(16px, 4vw, 40px), (100vw - var(--container)) / 2 + 40px) clamp(48px, 10vh, 112px); }
+body[data-template] .sf-hero--full .sf-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .05) 40%, rgba(0, 0, 0, .55)); }
+
+/* Slow zoom on a picture (hero `zoom`, slideshow `zoom`). */
+@keyframes sf-zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes sf-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-editing) .sf-hero.sf-zoom .sf-hero__media img { animation: sf-zoom 22s ease-out both alternate infinite; }
+  body:not(.is-editing) .sf-slideshow.sf-zoom .sf-slide.is-active img { animation: sf-zoom calc(var(--sf-autoplay, 8s) + 3s) linear both; }
+  body:not(.is-editing) .sf-hero--full .sf-hero__text > * { animation: sf-rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+  body:not(.is-editing) .sf-hero--full .sf-hero__text > :nth-child(2) { animation-delay: .15s; }
+  body:not(.is-editing) .sf-hero--full .sf-hero__text > :nth-child(3) { animation-delay: .3s; }
+  body:not(.is-editing) .sf-slideshow.is-ready .sf-slide.is-active .sf-slide__text > * { animation: sf-rise 1s cubic-bezier(.2, .7, .2, 1) .25s both; }
+  body:not(.is-editing) .sf-slideshow.is-ready .sf-slide.is-active .sf-slide__text > :nth-child(2) { animation-delay: .4s; }
+  body:not(.is-editing) .sf-slideshow.is-ready .sf-slide.is-active .sf-slide__text > :nth-child(3) { animation-delay: .55s; }
+  body:not(.is-editing) .sf-slideshow.is-ready .sf-slide.is-active .sf-slide__text > :nth-child(4) { animation-delay: .7s; }
+}
+
+/* Slideshow. Without script: a strip of slides that scrolls. With script: slides stacked, one shown. */
+body[data-template] .sf-section.sf-slideshow { position: relative; padding: 0; overflow: hidden; background: #0b0b0c; color: #fff; }
+.sf-slideshow--full { --show-h: 100svh; }
+.sf-slideshow--large { --show-h: clamp(480px, 80svh, 820px); }
+.sf-slideshow--medium { --show-h: clamp(380px, 60svh, 600px); }
+.sf-slides { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sf-slide { position: relative; display: grid; min-height: var(--show-h); scroll-snap-align: start; overflow: hidden; }
+.sf-slide__media { position: absolute; inset: 0; }
+.sf-slide__media img, .sf-slide__media .sf-ph { width: 100%; height: 100%; object-fit: cover; }
+.sf-slide__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, calc(var(--scrim) * .6)), rgba(0, 0, 0, calc(var(--scrim) * .3)) 45%, rgba(0, 0, 0, calc(var(--scrim) + .2))); }
+.sf-slide__text { position: relative; z-index: 1; display: grid; gap: 14px; align-content: end; justify-items: start; padding-top: calc(var(--sf-header-h, 64px) + 32px); padding-bottom: clamp(104px, 16vh, 168px); }
+.sf-slideshow--center .sf-slide__text { align-content: center; justify-items: center; text-align: center; }
+.sf-slide__text :is(h1, h2) { max-width: 18ch; margin: 0; color: #fff; font-size: clamp(38px, 6.2vw, 96px); line-height: .98; text-wrap: balance; }
+.sf-slide__lede { max-width: 52ch; margin: 0; color: rgba(255, 255, 255, .88); font-size: clamp(16px, 1rem + .3vw, 20px); line-height: 1.5; }
+.sf-slide__text .sf-btn { margin-top: 10px; }
+.js .sf-slideshow.is-ready .sf-slides { display: grid; grid-auto-flow: row; grid-template-columns: 100%; overflow: hidden; }
+.js .sf-slideshow.is-ready .sf-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .9s ease, visibility 0s .9s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.js .sf-slideshow.is-ready .sf-slide.is-active { visibility: visible; opacity: 1; transition: opacity .9s ease, visibility 0s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.js .sf-slideshow--slide.is-ready .sf-slide { opacity: 1; transform: translateX(100%); }
+.js .sf-slideshow--slide.is-ready .sf-slide.is-active { transform: none; }
+.sf-slideshow__controls { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(24px, 5vh, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.sf-slideshow__controls[hidden] { display: none; }
+.sf-slideshow__dots { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sf-slideshow__dots button { position: relative; display: block; width: clamp(36px, 6vw, 72px); height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sf-slideshow__dots button::before, .sf-slideshow__fill { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(255, 255, 255, .35); }
+.sf-slideshow__fill { right: auto; width: 0; background: #fff; }
+.sf-slideshow__dots [aria-current] .sf-slideshow__fill { width: 100%; }
+.sf-slideshow.is-playing .sf-slideshow__dots [aria-current] .sf-slideshow__fill { animation: sf-fill var(--sf-autoplay, 6s) linear both; }
+@keyframes sf-fill { from { width: 0; } to { width: 100%; } }
+.sf-slideshow__arrows { display: flex; gap: 10px; color: #fff; }
+[data-sf-pause] .sf-i-play, [data-sf-pause][aria-pressed="true"] .sf-i-pause { display: none; }
+[data-sf-pause][aria-pressed="true"] .sf-i-play { display: inline; }
+.sf-slideshow :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Carousel (projects, gallery): one item large in the middle, the neighbours peeking. */
+.sf-carousel { --slide-w: min(78vw, 1080px); position: relative; }
+.sf-carousel--gallery { --slide-w: min(80vw, 1120px); }
+body[data-template] .sf-section:has(> .wrap > .sf-carousel) > .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+body[data-template] .sf-section:has(> .wrap > .sf-carousel) .sf-head { max-width: var(--container); margin-left: auto; margin-right: auto; padding: 0 clamp(16px, 4vw, 40px); }
+.sf-carousel__track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--slide-w); gap: clamp(12px, 2vw, 28px); margin: 0; padding: 0 calc((100% - var(--slide-w)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; overscroll-behavior-x: contain; }
+.sf-carousel__track::-webkit-scrollbar, .sf-slides::-webkit-scrollbar { display: none; }
+.sf-carousel__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sf-carousel__slide { scroll-snap-align: center; min-width: 0; }
+.sf-carousel__slide figure { margin: 0; }
+.sf-carousel__media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--tint); transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .7s; }
+.sf-carousel__media img, .sf-carousel__media .sf-ph { width: 100%; height: 100%; object-fit: var(--fit, cover); }
+.sf-carousel__caption { display: grid; gap: 10px; justify-items: center; padding: clamp(20px, 3vw, 36px) 16px 0; text-align: center; transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.sf-carousel__caption h3 { margin: 0; font: var(--display-weight) clamp(26px, 3.4vw, 48px)/1.05 var(--font-display); letter-spacing: var(--display-track); }
+.sf-carousel__caption p { max-width: 52ch; margin: 0; color: var(--muted); }
+.sf-carousel__caption .sf-btn { margin-top: 8px; }
+.js .sf-carousel.is-ready .sf-carousel__slide:not(.is-active) .sf-carousel__media { transform: scale(.9); opacity: .55; cursor: pointer; }
+.js .sf-carousel.is-ready .sf-carousel__slide:not(.is-active) .sf-carousel__caption { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.sf-carousel__nav { position: absolute; top: calc(var(--slide-w) * 9 / 32); left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 clamp(8px, 2vw, 24px); pointer-events: none; transform: translateY(-50%); }
+.sf-carousel__nav[hidden] { display: none; }
+.sf-carousel__nav .sf-round { pointer-events: auto; background: color-mix(in srgb, var(--canvas) 80%, transparent); color: var(--ink); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (max-width: 640px) { .sf-carousel { --slide-w: 86vw; } .sf-carousel__nav { display: none; } }
+
+/* Picture banner: edge to edge, fill the screen, parallax. */
+.sf-banner--full { --banner-h: 100svh; }
+body[data-template] .sf-section.sf-banner--bleed { padding: 0; }
+body[data-template] .sf-banner--bleed > .wrap { max-width: none; padding: 0; }
+.sf-banner--bleed .sf-banner__frame { border-radius: 0; }
+.sf-banner--bleed .sf-banner__text { width: 100%; max-width: var(--container); margin: 0 auto; }
+.sf-banner__media.is-parallax img { position: absolute; left: 0; top: -10%; height: 120%; transform: translate3d(0, var(--sf-par, 0), 0); will-change: transform; }
+
+/* Feature items that are links (quick links). */
+.sf-feature--link .sf-feature__title a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: inherit; text-decoration: none; }
+.sf-feature--link .sf-feature__title a::after { content: ""; position: absolute; inset: 0; }
+.sf-feature--link { position: relative; }
+.sf-feature__arrow { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.sf-feature--link:hover .sf-feature__arrow, .sf-feature--link:focus-within .sf-feature__arrow { transform: translateX(6px); }
+
+/* With animation on scroll switched on, pictures in cards lean in a touch on hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body[class*="sf-motion--"]:not(.is-editing) :is(.sf-work__media, .sf-gallery__media, .sf-feature__media, .sf-iwt__media, .sf-carousel__slide.is-active .sf-carousel__media) img { transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  body[class*="sf-motion--"]:not(.is-editing) :is(.sf-work__item, .sf-gallery__item, .sf-feature, .sf-carousel__slide.is-active):hover img { transform: scale(1.05); }
+}
+
+/* A light button on a picture stays light whatever the palette (a dark canvas would vanish there). */
+:is(.sf-on-media, .sf-slideshow) .sf-btn--invert { background: #fff; color: #111; border-color: #fff; }
+:is(.sf-on-media, .sf-slideshow) .sf-btn--invert:hover { background: #ececec; }

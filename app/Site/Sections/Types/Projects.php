@@ -32,7 +32,7 @@ final class Projects extends SectionType
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading', 300),
             Field::range('limit', 'How many projects', 1, 24, 6),
-            Field::select('layout', 'Layout', ['grid' => 'Template style', 'horizontal' => 'One per row, picture beside the text', 'featured' => 'Newest project larger']),
+            Field::select('layout', 'Layout', ['grid' => 'Template style', 'horizontal' => 'One per row, picture beside the text', 'featured' => 'Newest project larger', 'carousel' => 'Carousel, one at a time in the middle']),
             Field::select('card_icon', 'Link cue', ['arrow' => 'Arrow', 'plus' => 'Plus', 'none' => 'None']),
             Field::select('fit', 'Picture fit', ['cover' => 'Fill the area', 'contain' => 'Show the whole picture']),
             Field::toggle('show_count', 'Show how many projects there are', true),

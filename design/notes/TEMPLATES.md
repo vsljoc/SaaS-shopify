@@ -116,3 +116,22 @@ Route names and the data each view receives:
   above, `resources/css/parts/templates.css` (imported from `platform.css`), the sidebar entry in
   `layouts/admin.blade.php`, and the editor workspace bar in `resources/views/editor/index.blade.php`
   (`$workspaceTemplate`: `null | {name, url, version_label}`) + its CSS in `parts/editor.css`.
+
+## 6. Template packs (templates in git)
+
+A released template lives in the database and on the public disk, so it does not travel with the
+code. A **pack** carries it: `resources/template-packs/<key>/template.json` (format 1: key, kind,
+name, description, style, palette, based_on, sort_order, the version it was exported from, and the
+released preset with picture paths as `assets/<file>`) plus `assets/` (every width of every
+picture). `App\Services\TemplatePackService` does both directions:
+
+- `php artisan templates:export <key>…` writes the current release. Built-in templates are refused
+  (they already ship in `resources/templates/`).
+- `php artisan templates:import <key>…` stores the pack as a release: a new key becomes a published
+  template at v1 (no workspace; create one from the console to edit it); an existing key changes
+  only with `--replace`, which releases the pack as its next version and takes its name, style and
+  palette. Pictures are copied to `templates/<key>/v<n>/`, the preset is validated like a release,
+  and on any failure the copied files are removed and nothing is stored. Picture paths must be
+  plain file names inside `assets/`; anything else is dropped. Built-in keys are never replaced.
+
+Packs in this repo: one branch per template (`template/<name>`), each adding its pack.

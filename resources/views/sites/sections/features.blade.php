@@ -1,4 +1,5 @@
-{{-- Features: titled points side by side (columns) or as ruled rows. No numbering, no icon tiles. --}}
+{{-- Features: titled points side by side (columns) or as ruled rows. No numbering, no icon tiles.
+     An item with a link becomes one link (its title carries an arrow), e.g. a row of quick links. --}}
 @php
     use App\Site\Sections\SectionView as V;
 
@@ -20,10 +21,17 @@
         @endif
         <ul class="sf-features__list {{ $rows ? '' : 'sf-cols-'.$columns }}" role="list">
             @foreach ($blocks as $i => $block)
-                @php $img = $ctx->image($block['settings']['image'] ?? null); @endphp
-                <li class="sf-feature{{ $img ? ' sf-feature--media' : '' }}"{!! $img ? '' : $ctx->edit('image', $i) !!}>
+                @php
+                    $img = $ctx->image($block['settings']['image'] ?? null);
+                    $href = $ctx->href($block['settings']['link'] ?? null);
+                @endphp
+                <li class="sf-feature{{ $img ? ' sf-feature--media' : '' }}{{ $href ? ' sf-feature--link' : '' }}"{!! $img ? '' : $ctx->edit('image', $i) !!}>
                     @if ($img)<div class="sf-feature__media">@include('sites.sections.partials.img', ['img' => $img, 'alt' => '', 'sizes' => '(min-width: 990px) 30vw, 100vw', 'field' => $ctx->edit('image', $i)])</div>@endif
-                    <h3 class="sf-feature__title"{!! $ctx->edit('title', $i) !!}>{{ $block['settings']['title'] ?? '' }}</h3>
+                    @if ($href)
+                        <h3 class="sf-feature__title"><a href="{{ $href }}"><span{!! $ctx->edit('title', $i) !!}>{{ $block['settings']['title'] ?? '' }}</span> <span class="sf-feature__arrow" aria-hidden="true">→</span></a></h3>
+                    @else
+                        <h3 class="sf-feature__title"{!! $ctx->edit('title', $i) !!}>{{ $block['settings']['title'] ?? '' }}</h3>
+                    @endif
                     @if (filled($block['settings']['text'] ?? ''))<p class="sf-feature__text sf-pre"{!! $ctx->edit('text', $i) !!}>{{ $block['settings']['text'] }}</p>@endif
                 </li>
             @endforeach
