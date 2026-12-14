@@ -34,6 +34,7 @@ final class Projects extends SectionType
             Field::range('limit', 'How many projects', 1, 24, 6),
             Field::select('layout', 'Layout', ['grid' => 'Template style', 'horizontal' => 'One per row, picture beside the text', 'featured' => 'Newest project larger', 'carousel' => 'Carousel, one at a time in the middle']),
             Field::select('card_icon', 'Link cue', ['arrow' => 'Arrow', 'plus' => 'Plus', 'none' => 'None']),
+            Field::text('cue_label', 'Link text on each card', 40)->default('Read the case study')->help('Shown under each project in templates that print it, e.g. "View the room".'),
             Field::select('columns', 'Projects per row on a computer (grid)', ['auto' => 'Template style', '2' => '2', '3' => '3', '4' => '4']),
             Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'portrait' => 'Portrait', 'tall' => 'Tall portrait', 'square' => 'Square', 'landscape' => 'Landscape', 'wide' => 'Wide (16:9)']),
             Field::select('fit', 'Picture fit', ['cover' => 'Fill the area', 'contain' => 'Show the whole picture']),

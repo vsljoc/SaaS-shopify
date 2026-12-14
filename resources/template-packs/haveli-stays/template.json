@@ -42,7 +42,7 @@
                                 "id": "hv-s1",
                                 "type": "slide",
                                 "settings": {
-                                    "image": null,
+                                    "image": "asset:hero1",
                                     "eyebrow": "Welcome to Haveli",
                                     "heading": "Where every stay feels like a celebration",
                                     "text": "Heritage rooms, slow mornings and warm hospitality in the heart of the old city.",
@@ -58,7 +58,7 @@
                                 "id": "hv-s2",
                                 "type": "slide",
                                 "settings": {
-                                    "image": null,
+                                    "image": "asset:hero2",
                                     "eyebrow": "Courtyards and gardens",
                                     "heading": "A palace of quiet corners",
                                     "text": "Sunlit courtyards, carved arches and evenings by the pool.",
@@ -113,7 +113,7 @@
                                 "settings": {
                                     "title": "Stay longer, save more",
                                     "text": "Up to 20% off on stays of three nights or more, with breakfast included.",
-                                    "image": null,
+                                    "image": "asset:offer1",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -128,7 +128,7 @@
                                 "settings": {
                                     "title": "Weekend escape",
                                     "text": "Two nights, a candle-lit dinner and late check-out for two.",
-                                    "image": null,
+                                    "image": "asset:offer2",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -143,7 +143,7 @@
                                 "settings": {
                                     "title": "Spa retreat",
                                     "text": "A 60-minute massage for two with every suite booking.",
-                                    "image": null,
+                                    "image": "asset:offer3",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -158,7 +158,7 @@
                                 "settings": {
                                     "title": "Celebrate with us",
                                     "text": "Birthdays and anniversaries with cake, flowers and a room upgrade when available.",
-                                    "image": null,
+                                    "image": "asset:offer4",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -195,7 +195,7 @@
                                 "settings": {
                                     "title": "Heritage walks",
                                     "text": "Morning walks through the old city with a local storyteller.",
-                                    "image": null,
+                                    "image": "asset:exp1",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -210,7 +210,7 @@
                                 "settings": {
                                     "title": "Poolside evenings",
                                     "text": "Music, lanterns and light bites by the courtyard pool.",
-                                    "image": null,
+                                    "image": "asset:exp2",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -225,7 +225,7 @@
                                 "settings": {
                                     "title": "Royal dining",
                                     "text": "A multi-course dinner served on the terrace under the stars.",
-                                    "image": null,
+                                    "image": "asset:exp3",
                                     "link": {
                                         "kind": "page",
                                         "page": "dining",
@@ -246,6 +246,7 @@
                             "limit": 3,
                             "layout": "grid",
                             "card_icon": "arrow",
+                            "cue_label": "View the room",
                             "columns": "3",
                             "ratio": "portrait",
                             "fit": "cover",
@@ -266,7 +267,7 @@
                         "type": "image-with-text",
                         "hidden": false,
                         "settings": {
-                            "image": null,
+                            "image": "asset:dining",
                             "heading": "Dining at Haveli",
                             "body": "<p>From slow-cooked family recipes to fresh, light plates, our kitchen cooks with seasonal produce from nearby farms. Breakfast in the courtyard, dinner on the terrace.</p>",
                             "button_label": "See dining",
@@ -309,7 +310,7 @@
                                 "settings": {
                                     "title": "Spa",
                                     "text": "Traditional therapies with warm oils and herbs.",
-                                    "image": null,
+                                    "image": "asset:spa",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -322,9 +323,9 @@
                                 "id": "hv-w2",
                                 "type": "feature",
                                 "settings": {
-                                    "title": "Yoga at sunrise",
-                                    "text": "Gentle classes on the rooftop every morning.",
-                                    "image": null,
+                                    "title": "Steam and sauna",
+                                    "text": "A warm cedar sauna and steam room to unwind after a long day.",
+                                    "image": "asset:yoga",
                                     "link": {
                                         "kind": "none",
                                         "page": null,
@@ -339,7 +340,7 @@
                                 "settings": {
                                     "title": "Pool",
                                     "text": "A heated courtyard pool, open from 7 am to 9 pm.",
-                                    "image": null,
+                                    "image": "asset:pool",
                                     "link": {
                                         "kind": "none",
                                         "page": null,
@@ -355,7 +356,7 @@
                         "type": "image-banner",
                         "hidden": false,
                         "settings": {
-                            "image": null,
+                            "image": "asset:events",
                             "heading": "Weddings and celebrations",
                             "text": "Courtyards, lawns and halls for 20 to 400 guests, with a team that takes care of every detail.",
                             "button_label": "Plan an event",
@@ -430,7 +431,7 @@
                         "settings": {
                             "heading": "Rooms and suites",
                             "text": "Carved wood, hand-block prints, soft beds and quiet views of the courtyard.",
-                            "image": null,
+                            "image": "asset:room1",
                             "layout": "auto",
                             "button_label": "Book a stay",
                             "button_link": {
@@ -464,6 +465,7 @@
                             "limit": 6,
                             "layout": "horizontal",
                             "card_icon": "arrow",
+                            "cue_label": "View the room",
                             "columns": "auto",
                             "ratio": "landscape",
                             "fit": "cover",
@@ -577,7 +579,7 @@
                         "settings": {
                             "heading": "Dining",
                             "text": "Family recipes, seasonal produce and tables with a view.",
-                            "image": null,
+                            "image": "asset:dining",
                             "layout": "auto",
                             "button_label": "Reserve a table",
                             "button_link": {
@@ -627,7 +629,7 @@
                                 "settings": {
                                     "title": "The Courtyard",
                                     "text": "All-day dining with Indian and world favourites.",
-                                    "image": null,
+                                    "image": "asset:rest1",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -642,7 +644,7 @@
                                 "settings": {
                                     "title": "Terrace Grill",
                                     "text": "Dinner under the stars, from the tandoor and the grill.",
-                                    "image": null,
+                                    "image": "asset:rest2",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -657,7 +659,7 @@
                                 "settings": {
                                     "title": "The Library Bar",
                                     "text": "Teas by day, cocktails and quiet music by night.",
-                                    "image": null,
+                                    "image": "asset:rest3",
                                     "link": {
                                         "kind": "page",
                                         "page": "contact",
@@ -692,7 +694,7 @@
                                 "id": "hv-g1",
                                 "type": "image",
                                 "settings": {
-                                    "image": null,
+                                    "image": "asset:food1",
                                     "caption": "Slow-cooked curries"
                                 }
                             },
@@ -700,7 +702,7 @@
                                 "id": "hv-g2",
                                 "type": "image",
                                 "settings": {
-                                    "image": null,
+                                    "image": "asset:food2",
                                     "caption": "Breakfast in the courtyard"
                                 }
                             },
@@ -708,7 +710,7 @@
                                 "id": "hv-g3",
                                 "type": "image",
                                 "settings": {
-                                    "image": null,
+                                    "image": "asset:food3",
                                     "caption": "Sweets from the old city"
                                 }
                             }
@@ -1021,22 +1023,368 @@
                 }
             }
         },
-        "assets": {},
+        "assets": {
+            "hero1": {
+                "path": "assets/hero1-1600.webp",
+                "widths": {
+                    "400": "assets/hero1-400.webp",
+                    "800": "assets/hero1-800.webp",
+                    "1200": "assets/hero1-1200.webp",
+                    "1600": "assets/hero1-1600.webp"
+                },
+                "alt": "A sunlit garden terrace with domed pavilions and tall trees",
+                "mime": "image/webp",
+                "name": "hero1.jpg",
+                "bytes": 729648,
+                "width": 1600,
+                "height": 2000
+            },
+            "hero2": {
+                "path": "assets/hero2-1600.webp",
+                "widths": {
+                    "400": "assets/hero2-400.webp",
+                    "800": "assets/hero2-800.webp",
+                    "1200": "assets/hero2-1200.webp",
+                    "1600": "assets/hero2-1600.webp"
+                },
+                "alt": "A carved stone pavilion in a palace courtyard under a blue sky",
+                "mime": "image/webp",
+                "name": "hero2.jpg",
+                "bytes": 554590,
+                "width": 1600,
+                "height": 2844
+            },
+            "offer1": {
+                "path": "assets/offer1-1600.webp",
+                "widths": {
+                    "400": "assets/offer1-400.webp",
+                    "800": "assets/offer1-800.webp",
+                    "1200": "assets/offer1-1200.webp",
+                    "1600": "assets/offer1-1600.webp"
+                },
+                "alt": "A bright hotel room with a large bed and a garden view",
+                "mime": "image/webp",
+                "name": "offer1.jpg",
+                "bytes": 82250,
+                "width": 1600,
+                "height": 1067
+            },
+            "offer2": {
+                "path": "assets/offer2-1600.webp",
+                "widths": {
+                    "400": "assets/offer2-400.webp",
+                    "800": "assets/offer2-800.webp",
+                    "1200": "assets/offer2-1200.webp",
+                    "1600": "assets/offer2-1600.webp"
+                },
+                "alt": "A dinner table set with flowers and candles",
+                "mime": "image/webp",
+                "name": "offer2.jpg",
+                "bytes": 115974,
+                "width": 1600,
+                "height": 2400
+            },
+            "offer3": {
+                "path": "assets/offer3-1600.webp",
+                "widths": {
+                    "400": "assets/offer3-400.webp",
+                    "800": "assets/offer3-800.webp",
+                    "1200": "assets/offer3-1200.webp",
+                    "1600": "assets/offer3-1600.webp"
+                },
+                "alt": "Towels folded into swans on a massage table",
+                "mime": "image/webp",
+                "name": "offer3.jpg",
+                "bytes": 148360,
+                "width": 1600,
+                "height": 2400
+            },
+            "offer4": {
+                "path": "assets/offer4-1600.webp",
+                "widths": {
+                    "400": "assets/offer4-400.webp",
+                    "800": "assets/offer4-800.webp",
+                    "1200": "assets/offer4-1200.webp",
+                    "1600": "assets/offer4-1600.webp"
+                },
+                "alt": "A long celebration table with candles and plants",
+                "mime": "image/webp",
+                "name": "offer4.jpg",
+                "bytes": 220812,
+                "width": 1600,
+                "height": 2400
+            },
+            "exp1": {
+                "path": "assets/exp1-1600.webp",
+                "widths": {
+                    "400": "assets/exp1-400.webp",
+                    "800": "assets/exp1-800.webp",
+                    "1200": "assets/exp1-1200.webp",
+                    "1600": "assets/exp1-1600.webp"
+                },
+                "alt": "A palace courtyard with arched walkways",
+                "mime": "image/webp",
+                "name": "exp1.jpg",
+                "bytes": 303694,
+                "width": 1600,
+                "height": 2413
+            },
+            "exp2": {
+                "path": "assets/exp2-1600.webp",
+                "widths": {
+                    "400": "assets/exp2-400.webp",
+                    "800": "assets/exp2-800.webp",
+                    "1200": "assets/exp2-1200.webp",
+                    "1600": "assets/exp2-1600.webp"
+                },
+                "alt": "A resort pool with lounge chairs and palm trees",
+                "mime": "image/webp",
+                "name": "exp2.jpg",
+                "bytes": 210892,
+                "width": 1600,
+                "height": 901
+            },
+            "exp3": {
+                "path": "assets/exp3-1600.webp",
+                "widths": {
+                    "400": "assets/exp3-400.webp",
+                    "800": "assets/exp3-800.webp",
+                    "1200": "assets/exp3-1200.webp",
+                    "1600": "assets/exp3-1600.webp"
+                },
+                "alt": "A long candle-lit dinner table at night",
+                "mime": "image/webp",
+                "name": "exp3.jpg",
+                "bytes": 202900,
+                "width": 1600,
+                "height": 1067
+            },
+            "dining": {
+                "path": "assets/dining-1600.webp",
+                "widths": {
+                    "400": "assets/dining-400.webp",
+                    "800": "assets/dining-800.webp",
+                    "1200": "assets/dining-1200.webp",
+                    "1600": "assets/dining-1600.webp"
+                },
+                "alt": "An Indian thali with curries, rice and bread on a silver plate",
+                "mime": "image/webp",
+                "name": "dining.jpg",
+                "bytes": 259322,
+                "width": 1600,
+                "height": 1200
+            },
+            "spa": {
+                "path": "assets/spa-1600.webp",
+                "widths": {
+                    "400": "assets/spa-400.webp",
+                    "800": "assets/spa-800.webp",
+                    "1200": "assets/spa-1200.webp",
+                    "1600": "assets/spa-1600.webp"
+                },
+                "alt": "A quiet spa treatment room with a massage bed",
+                "mime": "image/webp",
+                "name": "spa.jpg",
+                "bytes": 112458,
+                "width": 1600,
+                "height": 2400
+            },
+            "yoga": {
+                "path": "assets/yoga-1600.webp",
+                "widths": {
+                    "400": "assets/yoga-400.webp",
+                    "800": "assets/yoga-800.webp",
+                    "1200": "assets/yoga-1200.webp",
+                    "1600": "assets/yoga-1600.webp"
+                },
+                "alt": "A warm wooden sauna with a towel on the bench",
+                "mime": "image/webp",
+                "name": "yoga.jpg",
+                "bytes": 86472,
+                "width": 1600,
+                "height": 1067
+            },
+            "pool": {
+                "path": "assets/pool-1600.webp",
+                "widths": {
+                    "400": "assets/pool-400.webp",
+                    "800": "assets/pool-800.webp",
+                    "1200": "assets/pool-1200.webp",
+                    "1600": "assets/pool-1600.webp"
+                },
+                "alt": "A lounge chair in striped shade beside a pool",
+                "mime": "image/webp",
+                "name": "pool.jpg",
+                "bytes": 182706,
+                "width": 1600,
+                "height": 2845
+            },
+            "events": {
+                "path": "assets/events-1600.webp",
+                "widths": {
+                    "400": "assets/events-400.webp",
+                    "800": "assets/events-800.webp",
+                    "1200": "assets/events-1200.webp",
+                    "1600": "assets/events-1600.webp"
+                },
+                "alt": "A wedding ceremony under a canopy of pink flowers",
+                "mime": "image/webp",
+                "name": "events.jpg",
+                "bytes": 195342,
+                "width": 1600,
+                "height": 1067
+            },
+            "room1": {
+                "path": "assets/room1-1600.webp",
+                "widths": {
+                    "400": "assets/room1-400.webp",
+                    "800": "assets/room1-800.webp",
+                    "1200": "assets/room1-1200.webp",
+                    "1600": "assets/room1-1600.webp"
+                },
+                "alt": "A warm hotel room with wooden panels and a king bed",
+                "mime": "image/webp",
+                "name": "room1.jpg",
+                "bytes": 99582,
+                "width": 1600,
+                "height": 898
+            },
+            "room2": {
+                "path": "assets/room2-1600.webp",
+                "widths": {
+                    "400": "assets/room2-400.webp",
+                    "800": "assets/room2-800.webp",
+                    "1200": "assets/room2-1200.webp",
+                    "1600": "assets/room2-1600.webp"
+                },
+                "alt": "A suite with a marble wall, a large bed and a mountain view",
+                "mime": "image/webp",
+                "name": "room2.jpg",
+                "bytes": 110678,
+                "width": 1600,
+                "height": 900
+            },
+            "room3": {
+                "path": "assets/room3-1600.webp",
+                "widths": {
+                    "400": "assets/room3-400.webp",
+                    "800": "assets/room3-800.webp",
+                    "1200": "assets/room3-1200.webp",
+                    "1600": "assets/room3-1600.webp"
+                },
+                "alt": "A crisp white bed with blue cushions",
+                "mime": "image/webp",
+                "name": "room3.jpg",
+                "bytes": 152068,
+                "width": 1600,
+                "height": 1067
+            },
+            "rest1": {
+                "path": "assets/rest1-1600.webp",
+                "widths": {
+                    "400": "assets/rest1-400.webp",
+                    "800": "assets/rest1-800.webp",
+                    "1200": "assets/rest1-1200.webp",
+                    "1600": "assets/rest1-1600.webp"
+                },
+                "alt": "A restaurant table set with candles and flowers",
+                "mime": "image/webp",
+                "name": "rest1.jpg",
+                "bytes": 133436,
+                "width": 1600,
+                "height": 1067
+            },
+            "rest2": {
+                "path": "assets/rest2-1600.webp",
+                "widths": {
+                    "400": "assets/rest2-400.webp",
+                    "800": "assets/rest2-800.webp",
+                    "1200": "assets/rest2-1200.webp",
+                    "1600": "assets/rest2-1600.webp"
+                },
+                "alt": "Flatbread being rolled and cooked in a kitchen",
+                "mime": "image/webp",
+                "name": "rest2.jpg",
+                "bytes": 139350,
+                "width": 1600,
+                "height": 1004
+            },
+            "rest3": {
+                "path": "assets/rest3-1600.webp",
+                "widths": {
+                    "400": "assets/rest3-400.webp",
+                    "800": "assets/rest3-800.webp",
+                    "1200": "assets/rest3-1200.webp",
+                    "1600": "assets/rest3-1600.webp"
+                },
+                "alt": "A curved bar glowing in a dim lounge",
+                "mime": "image/webp",
+                "name": "rest3.jpg",
+                "bytes": 818270,
+                "width": 1600,
+                "height": 2387
+            },
+            "food1": {
+                "path": "assets/food1-1600.webp",
+                "widths": {
+                    "400": "assets/food1-400.webp",
+                    "800": "assets/food1-800.webp",
+                    "1200": "assets/food1-1200.webp",
+                    "1600": "assets/food1-1600.webp"
+                },
+                "alt": "A thali with dal, rice and roti on a leaf plate",
+                "mime": "image/webp",
+                "name": "food1.jpg",
+                "bytes": 475396,
+                "width": 1600,
+                "height": 1877
+            },
+            "food2": {
+                "path": "assets/food2-1600.webp",
+                "widths": {
+                    "400": "assets/food2-400.webp",
+                    "800": "assets/food2-800.webp",
+                    "1200": "assets/food2-1200.webp",
+                    "1600": "assets/food2-1600.webp"
+                },
+                "alt": "A South Indian thali with dosa and chutneys",
+                "mime": "image/webp",
+                "name": "food2.jpg",
+                "bytes": 193980,
+                "width": 1600,
+                "height": 1080
+            },
+            "food3": {
+                "path": "assets/food3-1600.webp",
+                "widths": {
+                    "400": "assets/food3-400.webp",
+                    "800": "assets/food3-800.webp",
+                    "1200": "assets/food3-1200.webp",
+                    "1600": "assets/food3-1600.webp"
+                },
+                "alt": "Round sweets topped with pistachios",
+                "mime": "image/webp",
+                "name": "food3.jpg",
+                "bytes": 75814,
+                "width": 1600,
+                "height": 1200
+            }
+        },
         "samples": {
             "products": [],
             "projects": [
                 {
-                    "image": null,
+                    "image": "asset:room1",
                     "title": "Courtyard Room",
                     "summary": "A calm room facing the courtyard, with a king bed, carved wood and a rain shower."
                 },
                 {
-                    "image": null,
+                    "image": "asset:room2",
                     "title": "Heritage Suite",
                     "summary": "A sitting room and bedroom under painted ceilings, with a private balcony."
                 },
                 {
-                    "image": null,
+                    "image": "asset:room3",
                     "title": "Garden Villa",
                     "summary": "A private villa with its own garden and plunge pool, for families and long stays."
                 }
