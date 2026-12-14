@@ -96,6 +96,14 @@ content, and a grid's cards with a stagger, the class `sf-reveal` and adds `is-i
 screen (`resources/css/parts/sf-style.css`). It does nothing in the editor (`is-editing`), without
 script, or when the visitor prefers reduced motion.
 
+Product cards (online stores; editor "Badge on products on sale" and "Add to cart on product cards"):
+`"card_badge": "sale | off | hot"` puts "Sale", "34% off" or "Hot pick" in the picture's corner of
+every card whose product has an MRP above its price (not when sold out). `"quick_add": true` adds the
+body class `sf-quick-add` and an "Add to cart" button on each card (`sites/catalogue/card.blade.php`):
+a product without options posts straight to `/cart/add`; one with options opens its page ("Choose
+options"). On computers the button shows when the card is pointed at or focused and the card lifts;
+in the editor, previews and the template gallery the button shows but goes nowhere.
+
 ## 5. Rich text
 
 Allowed HTML grows to: p, br, strong, b, em, i, u, s, a[href|title], ul, ol, li, h2, h3, h4,

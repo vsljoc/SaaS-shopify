@@ -123,6 +123,19 @@ and `sf-sections.css` ("Motion & full-bleed") styles them. Nothing moves by itse
 
 With site style `motion` on, card pictures also lean in a little on hover and linked cards lift.
 
+### Food store options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Header | layout `storebar` (stores), `search_hint`, `category_menu`, `support_label` + `support_phone`, `bar_color` | logo, a search box (to `/search?q=`) and round icons, then a coloured bar: "All categories" (top-level categories with their pictures, a disclosure), the menu and a support phone; `data-sf-shrink` tightens the top row on scroll. Phones: search under the logo, categories in the drawer |
+| Category tiles | `shape` `round` | small round pictures, names centred; with layout `row`, a strip with arrows (`data-sf-strip`) |
+| Promo banners (new) | heading, `height`, `overlay`, `align`; blocks `banner` ×3 (picture, small line, heading, line, button, colour without a picture) | offer banners side by side; a linked banner is one link and its picture leans in on hover |
+| Offer countdown (new) | small line, heading, text, `mode` week/day/date, `ends_at`, `zone`, `ended_text`, button, picture, picture side | days/hours/minutes/seconds to Sunday night, midnight or a set date; `data-sf-countdown` ticks (not in the editor) and starts the next week or day; a passed date shows the ended line |
+| Footer | `layout` `columns`, `logo`, `menu_heading`, `show_categories` + `categories_heading`, `address`; blocks `column` ×3 (heading, six links) | logo and text, then headed columns (footer menu, link columns, top categories, contact with round social icons and the address) |
+| Footer | `whatsapp` + `whatsapp_message`, `back_to_top` | a round WhatsApp chat button (wa.me, gently pulsing) and a back-to-top button fixed in the corner of every page |
+
+Product card badge and quick add are site style keys (`card_badge`, `quick_add`, STYLE.md §4).
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

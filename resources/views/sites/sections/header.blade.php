@@ -9,6 +9,9 @@
     data-sf-autohide: storefront.js slides the header away while scrolling down and back on the way up.
     data-sf-over: when the page starts with a full-bleed picture (a section marked data-sf-bleed),
     storefront.js lays the header over it in white until the visitor scrolls past the top.
+    Layout storebar (stores): a search box between the logo and the icons, then a coloured bar with
+    "All categories" ($data['categories'], a disclosure like the menu dropdowns), the menu and a
+    support phone. data-sf-shrink: storefront.js tightens the top row once the visitor scrolls.
 --}}
 @php
     use App\Site\Catalogue\StoreMenu;
@@ -31,8 +34,14 @@
     $ctaHref = filled($settings['cta_label']) ? $ctx->href($settings['cta_link']) : null;
     $ctaShort = $ctaHref && mb_strlen((string) $settings['cta_label']) <= 12;
     $hasDrawer = $items !== [] || $isStore || $ctaHref;
+    $storebar = $isStore && $settings['layout'] === 'storebar';
+    $categories = $storebar ? ($data['categories'] ?? []) : [];
+    $searchAction = $inert ? '#' : $ctx->pageUrl('search');
+    $hint = trim((string) ($settings['search_hint'] ?? '')) !== '' ? trim((string) $settings['search_hint']) : 'Search products';
+    $supportTel = $storebar ? V::tel($settings['support_phone'] ?? '') : null;
+    $barClass = V::background(($settings['bar_color'] ?? '') !== '' ? $settings['bar_color'] : 'accent');
 @endphp
-<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
+<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $storebar ? ' sf-header--storebar' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($storebar && $settings['sticky']) data-sf-shrink @endif @if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
     <div class="wrap">
         @if ($hasDrawer)
             @if ($t === 'creative')
@@ -42,59 +51,20 @@
             @endif
         @endif
         <a class="sf-brand" href="{{ $home }}"{!! $logo ? '' : $ctx->edit('logo') !!}>@if ($logo)<img src="{{ $logo['url'] }}"@if (($logo['srcset'] ?? '') !== '') srcset="{{ $logo['srcset'] }}" sizes="240px"@endif alt="{{ $brand }}" width="{{ $logo['width'] ?? 160 }}" height="{{ $logo['height'] ?? 40 }}" style="--logo-h:{{ (int) $settings['logo_height'] }}px"{!! $ctx->edit('logo') !!}>@else<span{!! $ctx->edit('brand') !!}>{{ $brand }}</span>@endif</a>
-        @if ($items !== [])
-            <nav class="sf-nav" aria-label="Main">
-                <ul class="sf-menu" role="list">
-                    @foreach ($items as $n => $item)
-                        <li class="sf-menu__item{{ $item['children'] || $item['mega'] ? ' sf-menu__item--parent' : '' }}{{ $item['mega'] ? ' cat-mega-item' : '' }}">
-                            @if ($item['mega'])
-                                @php($mega = $item['mega'])
-                                <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
-                                <button class="sf-menu__toggle" type="button" aria-expanded="false" aria-controls="sf-sub-{{ $n }}" data-sf-sub><span class="sr-only">More in {{ $item['label'] }}</span><x-icon name="chevron-down" class="" /></button>
-                                <div class="cat-mega" id="sf-sub-{{ $n }}">
-                                    <div class="wrap cat-mega__inner">
-                                        <div>
-                                            <div class="cat-mega__cols">
-                                                @foreach ($mega['columns'] as $column)
-                                                    <div class="cat-mega__col">
-                                                        <a class="cat-mega__head" href="{{ $column['href'] }}"@if ($column['current']) aria-current="page"@endif>{{ $column['label'] }}</a>
-                                                        @if ($column['links'] !== [])
-                                                            <ul role="list">@foreach ($column['links'] as $link)<li><a href="{{ $link['href'] }}"@if ($link['current']) aria-current="page"@endif>{{ $link['label'] }}</a></li>@endforeach</ul>
-                                                        @endif
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                            <a class="cat-mega__all" href="{{ $item['href'] }}">{{ $mega['all'] }} @include('sites.catalogue.glyph', ['name' => 'arrow'])</a>
-                                        </div>
-                                        @if ($mega['image'] || $mega['tagline'] !== '')
-                                            <div class="cat-mega__feature"><a href="{{ $item['href'] }}">@if ($mega['image'])<span class="cat-mega__pic"><img src="{{ $mega['image']['url'] }}"@if (($mega['image']['srcset'] ?? '') !== '') srcset="{{ $mega['image']['srcset'] }}" sizes="300px"@endif alt="" width="{{ $mega['image']['width'] ?? 800 }}" height="{{ $mega['image']['height'] ?? 600 }}" loading="lazy"></span>@endif<strong>{{ $mega['name'] }}</strong>@if ($mega['tagline'] !== '')<span>{{ $mega['tagline'] }}</span>@endif</a></div>
-                                        @endif
-                                    </div>
-                                </div>
-                            @elseif ($item['children'])
-                                @if ($item['href'])
-                                    <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
-                                    <button class="sf-menu__toggle" type="button" aria-expanded="false" aria-controls="sf-sub-{{ $n }}" data-sf-sub><span class="sr-only">More in {{ $item['label'] }}</span><x-icon name="chevron-down" class="" /></button>
-                                @else
-                                    <button class="sf-menu__toggle sf-menu__toggle--label" type="button" aria-expanded="false" aria-controls="sf-sub-{{ $n }}" data-sf-sub>{{ $item['label'] }}<x-icon name="chevron-down" class="" /></button>
-                                @endif
-                                <ul class="sf-sub" id="sf-sub-{{ $n }}" role="list">
-                                    @foreach ($item['children'] as $child)
-                                        <li><a href="{{ $child['href'] }}"@if ($child['current']) aria-current="page"@endif>{{ $child['label'] }}</a></li>
-                                    @endforeach
-                                </ul>
-                            @else
-                                <a href="{{ $item['href'] }}"@if ($item['current']) aria-current="page"@endif>{{ $item['label'] }}</a>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
-            </nav>
+        @unless ($storebar)
+            @include('sites.sections.partials.header-nav')
+        @endunless
+        @if ($storebar)
+            <form class="sf-header__search" role="search" method="get" action="{{ $searchAction }}">
+                <label class="sr-only" for="sf-header-q">Search products</label>
+                <input id="sf-header-q" type="search" name="q" placeholder="{{ $hint }}" autocomplete="off" maxlength="100"{!! $ctx->edit('search_hint') !!}>
+                <button class="sf-btn" type="submit"><x-icon name="search" class="" /><span class="sf-header__search-label">Search</span></button>
+            </form>
         @endif
         @if ($isStore || $ctaHref)
             <div class="sf-tools">
                 @if ($isStore)
-                    @if ($search)<a class="sf-icon" href="{{ $search }}" aria-label="Search products"><x-icon name="search" class="" /></a>@endif
+                    @if ($search && ! $storebar)<a class="sf-icon" href="{{ $search }}" aria-label="Search products"><x-icon name="search" class="" /></a>@endif
                     <a class="sf-icon" href="{{ $accountUrl }}" aria-label="{{ $signedIn ? 'Your account' : 'Sign in' }}"><x-icon name="user" class="" /></a>
                     <a class="sf-icon" href="{{ $cartUrl }}" aria-label="Cart, {{ $count }} {{ Str::plural('item', $count) }}"><x-icon name="bag" class="" />@if ($count > 0)<span class="badge">{{ $count }}</span>@endif</a>
                 @endif
@@ -104,6 +74,29 @@
             </div>
         @endif
     </div>
+    @if ($storebar)
+        <div class="sf-header__bar {{ $barClass }}">
+            <div class="wrap">
+                @if ($categories !== [])
+                    <div class="sf-menu__item sf-catmenu">
+                        <button class="sf-catmenu__btn" type="button" aria-expanded="false" aria-controls="sf-catmenu" data-sf-sub><x-icon name="menu" class="" /><span>All categories</span><x-icon name="chevron-down" class="" /></button>
+                        <ul class="sf-sub sf-catmenu__list" id="sf-catmenu" role="list">
+                            @foreach ($categories as $cat)
+                                <li><a href="{{ $cat['url'] }}">@if ($cat['image'])<img src="{{ $cat['image']['url'] }}" alt="" width="32" height="32" loading="lazy">@else<span class="sf-catmenu__dot" aria-hidden="true">{{ mb_strtoupper(mb_substr($cat['label'], 0, 1)) }}</span>@endif<span>{{ $cat['label'] }}</span></a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                @include('sites.sections.partials.header-nav')
+                @if (filled($settings['support_label'] ?? '') || $supportTel)
+                    <p class="sf-header__support">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13h3v6H5a1 1 0 0 1-1-1v-5zM20 13h-3v6h2a1 1 0 0 0 1-1v-5z"/><path d="M17 19c0 1.5-2 2-5 2"/></svg>
+                        <span>@if (filled($settings['support_label'] ?? ''))<span class="sf-header__support-label"{!! $ctx->edit('support_label') !!}>{{ $settings['support_label'] }}</span>@endif @if ($supportTel)<a href="{{ $supportTel }}"{!! $ctx->edit('support_phone') !!}>{{ $settings['support_phone'] }}</a>@endif</span>
+                    </p>
+                @endif
+            </div>
+        </div>
+    @endif
 </header>
 @if ($hasDrawer)
     <div class="sf-drawer" id="sf-menu" hidden>
@@ -147,6 +140,12 @@
                         </div>
                     @endif
                 @endforeach
+                @if ($categories !== [])
+                    <p class="sf-drawer__group">All categories</p>
+                    <div class="sf-drawer__sub">
+                        @foreach ($categories as $cat)<a href="{{ $cat['url'] }}">{{ $cat['label'] }}</a>@endforeach
+                    </div>
+                @endif
                 @if ($isStore && ! $inert)
                     <a href="{{ $accountUrl }}">{{ $signedIn ? 'Your account' : 'Sign in' }}</a>
                     <a href="{{ $cartUrl }}">Cart ({{ $count }})</a>

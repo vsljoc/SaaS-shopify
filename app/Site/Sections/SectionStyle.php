@@ -22,6 +22,9 @@ final class SectionStyle
     /** Site style "Animation on scroll": how sections and their cards enter the screen (none when unset). */
     public const MOTIONS = ['fade-up', 'fade', 'zoom'];
 
+    /** Site style "Badge on products on sale": the corner label of a product card with an MRP (none when unset). */
+    public const CARD_BADGES = ['sale', 'off', 'hot'];
+
     /** @var array<string, string> path => message */
     private array $errors = [];
 
@@ -364,6 +367,12 @@ final class SectionStyle
         if (in_array($input['motion'] ?? null, self::MOTIONS, true)) {
             $out['motion'] = $input['motion'];
         }
+        if (in_array($input['card_badge'] ?? null, self::CARD_BADGES, true)) {
+            $out['card_badge'] = $input['card_badge'];
+        }
+        if (($input['quick_add'] ?? null) === true) {
+            $out['quick_add'] = true;
+        }
 
         return [$out, $this->errors];
     }
@@ -402,6 +411,9 @@ final class SectionStyle
         }
         if (in_array($site['motion'] ?? null, self::MOTIONS, true)) {
             $classes[] = 'sf-motion--'.$site['motion'];
+        }
+        if (($site['quick_add'] ?? false) === true) {
+            $classes[] = 'sf-quick-add';
         }
 
         return ['classes' => $classes, 'vars' => $vars, 'fonts' => $fonts];

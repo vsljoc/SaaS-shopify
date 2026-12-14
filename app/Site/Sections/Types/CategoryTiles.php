@@ -39,6 +39,7 @@ final class CategoryTiles extends SectionType
             Field::select('source', 'Show', ['top' => 'My top-level categories', 'featured' => 'Categories marked as featured', 'chosen' => 'Categories I choose']),
             Field::categories('categories', 'Categories to show', self::MAX)->help('Used when "Categories I choose" is selected.'),
             Field::select('layout', 'Layout', ['grid' => 'Grid', 'row' => 'One row (swipes on phones)']),
+            Field::select('shape', 'Pictures', ['auto' => 'Template style', 'round' => 'Small and round, like dishes on a menu'])->help('Round pictures in one row scroll sideways with arrows when there are more than fit.'),
             Field::toggle('show_children', 'List sub-categories under each picture', false),
             Field::color('background', 'Background'),
             Field::text('anchor', 'Section link name (optional)', 40),

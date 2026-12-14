@@ -22,7 +22,8 @@ final class ProductCard
     /**
      * @return array{name: string, url: ?string, image: ?array{src: string, srcset: string, alt: string, width: int, height: int},
      *     initial: string, price: string, from: bool, compare: ?string, off: ?int, stock: string, stock_label: string,
-     *     dots: list<string>, dots_more: int, dot_name: string, dot_count: int, excerpt: string}
+     *     dots: list<string>, dots_more: int, dot_name: string, dot_count: int, excerpt: string,
+ *     id: ?int, simple: bool}
      */
     public static function make(object $product, RenderContext $ctx): array
     {
@@ -97,6 +98,9 @@ final class ProductCard
             'dot_name' => $dotName,
             'dot_count' => $dotCount,
             'excerpt' => $short !== '' ? $short : SiteContent::excerpt((string) ($product->description ?? ''), 120),
+            // Quick add (site style quick_add): a real product without options goes straight to the cart.
+            'id' => $isModel ? (int) $product->id : null,
+            'simple' => $isModel && $product->relationLoaded('options') && $product->options->isEmpty(),
         ];
     }
 

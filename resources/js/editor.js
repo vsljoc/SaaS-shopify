@@ -9,7 +9,7 @@
  * Contract: design/notes/BUILDER.md (sections 1 and 4).
  */
 import Alpine from 'alpinejs';
-import { styleAttributes, siteStyleAttributes, contrast, isHex, MOTIONS } from './section-style.js';
+import { styleAttributes, siteStyleAttributes, contrast, isHex, MOTIONS, CARD_BADGES } from './section-style.js';
 
 const GLOBALS = ['announcement', 'header', 'footer'];
 const GROUPS = { intro: 'Intro', text: 'Text', media: 'Pictures', commerce: 'Shop', work: 'Work', people: 'People', contact: 'Contact', layout: 'Layout' };
@@ -218,6 +218,8 @@ function cleanSite(st) {
   if (isNum(s.radius)) out.radius = clampInt(s.radius, 0, 24);
   if (s.button === 'pill' || s.button === 'square') out.button = s.button;
   if (MOTIONS.includes(s.motion)) out.motion = s.motion;
+  if (CARD_BADGES.includes(s.card_badge)) out.card_badge = s.card_badge;
+  if (s.quick_add === true) out.quick_add = true;
   return out;
 }
 const getPath = (o, path) => path.split('.').reduce((v, k) => (isObj(v) ? v[k] : undefined), o);
@@ -1418,6 +1420,8 @@ Alpine.data('editor', () => {
         this.sc('radius', 'slider', 'Corner radius', { ...S, min: 0, max: 24, at: 8, fmt: px }),
         this.sc('button', 'seg', 'Buttons', { ...S, options: [{ v: '', t: 'Template' }, { v: 'pill', t: 'Rounded' }, { v: 'square', t: 'Square' }], fallback: '' }),
         this.sc('motion', 'seg', 'Animation on scroll', { ...S, options: [{ v: '', t: 'Off' }, { v: 'fade-up', t: 'Fade up' }, { v: 'fade', t: 'Fade in' }, { v: 'zoom', t: 'Zoom in' }], fallback: '', hint: 'Sections and cards ease in as visitors scroll. Shows in Preview and on the live site, not while editing.' }),
+        this.sc('card_badge', 'seg', 'Badge on products on sale', { ...S, options: [{ v: '', t: 'None' }, { v: 'sale', t: 'Sale' }, { v: 'off', t: '% off' }, { v: 'hot', t: 'Hot pick' }], fallback: '', hint: 'Online stores: a corner label on product cards that have an MRP above the price.' }),
+        this.sc('quick_add', 'toggle', 'Add to cart on product cards', { ...S, hint: 'Online stores: products without options go straight to the cart; the others open their page to choose.' }),
       ];
     },
     setOwnPalette(on) {

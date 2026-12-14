@@ -1,5 +1,6 @@
 /* Storefront behaviour: menu drawer, quantity steppers, sort auto-submit, double-submit guard,
-   scroll animations, header on scroll, slideshows, carousels and parallax pictures. */
+   scroll animations, header on scroll, slideshows, carousels, parallax pictures, category strips,
+   offer countdowns and the back-to-top button. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -67,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -266,4 +267,74 @@
     cover.replaceWith(frame);
     frame.focus();
   }));
+
+  // Strip ([data-sf-strip], round category tiles in one row): arrows scroll it a screenful at a time
+  // and hide at either end; without script (or on phones) it simply swipes.
+  $$('[data-sf-strip]').forEach((strip) => {
+    const track = strip.querySelector('.sf-strip__track');
+    const nav = strip.querySelector('.sf-carousel__nav');
+    if (!track || !nav) return;
+    const steps = $$('[data-sf-step]', nav);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      nav.hidden = max < 4;
+      steps.forEach((b) => { b.disabled = Number(b.dataset.sfStep) < 0 ? track.scrollLeft < 4 : track.scrollLeft > max - 4; });
+    };
+    steps.forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.sfStep) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', () => requestAnimationFrame(update));
+    update();
+  });
+
+  // Offer countdown ([data-sf-countdown]): ticks every second; a weekly or daily offer starts its next
+  // round when one ends (data-repeat), a set date shows the "ended" line. Still in the editor.
+  if (!editing) $$('[data-sf-countdown]').forEach((clock) => {
+    let end = Number(clock.dataset.end) * 1000;
+    const repeat = Number(clock.dataset.repeat) * 1000;
+    const nums = $$('[data-unit]', clock);
+    if (!end || nums.length !== 4) return;
+    let last = [];
+    const tick = () => {
+      let left = end - Date.now();
+      if (left <= 0 && repeat > 0) { while (end <= Date.now()) end += repeat; left = end - Date.now(); }
+      if (left <= 0) {
+        clearInterval(timer);
+        const done = document.createElement('p');
+        done.className = 'sf-deal__ended';
+        done.textContent = clock.dataset.ended || '';
+        clock.replaceWith(done);
+        return;
+      }
+      const s = Math.floor(left / 1000);
+      const parts = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+      nums.forEach((el, i) => {
+        const text = String(parts[i]).padStart(2, '0');
+        if (el.textContent === text) return;
+        el.textContent = text;
+        if (last.length && !still) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); }
+      });
+      last = parts;
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  });
+
+  // Store bar header (data-sf-shrink): the top row tightens once the visitor scrolls.
+  const shrink = document.querySelector('.sf-header[data-sf-shrink]');
+  if (shrink && !editing) onScroll(() => shrink.classList.toggle('is-scrolled', window.scrollY > 40));
+
+  // Back to top ([data-sf-to-top]): shows after a screen of scrolling and glides up.
+  const toTop = document.querySelector('[data-sf-to-top]');
+  if (toTop) {
+    if (!editing) onScroll(() => toTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.8));
+    else toTop.classList.add('is-shown');
+    toTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      const main = document.getElementById('main');
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+  }
 })();
