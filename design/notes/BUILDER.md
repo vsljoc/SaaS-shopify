@@ -136,6 +136,18 @@ With site style `motion` on, card pictures also lean in a little on hover and li
 
 Product card badge and quick add are site style keys (`card_badge`, `quick_add`, STYLE.md §4).
 
+### Hotel options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Slideshow | `video` (an https link to an .mp4 or .webm file) | plays muted and looped behind the first slide; the slide's picture is the poster and stays when the video cannot play, the visitor prefers less motion or saves data, and in the editor |
+| Features | layout `overlap` | pictures with the title, text and button on a box over their lower edge |
+| Features | layout `slider` | those cards in one row with arrows (`data-sf-strip`) |
+| Features | layout `carousel` | one wide card in the middle, its box over the picture's corner, the neighbours dimmed (`data-sf-carousel`) |
+| Features | block `button_label` | with a link, a button (e.g. "Book now") in place of the title's arrow |
+
+Lines on section headings are the site style key `heading_line` (STYLE.md §4). Cinzel is in the font list.
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

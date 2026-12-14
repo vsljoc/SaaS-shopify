@@ -104,6 +104,10 @@ a product without options posts straight to `/cart/add`; one with options opens 
 options"). On computers the button shows when the card is pointed at or focused and the card lifts;
 in the editor, previews and the template gallery the button shows but goes nowhere.
 
+Section headings (editor "Section headings"): `"heading_line": "before | split | sides"` adds the body
+class `sf-heads--<value>`: a short line before each section heading, the heading with a line before it
+and its text beside it on computers, or the heading centred between two lines.
+
 ## 5. Rich text
 
 Allowed HTML grows to: p, br, strong, b, em, i, u, s, a[href|title], ul, ol, li, h2, h3, h4,

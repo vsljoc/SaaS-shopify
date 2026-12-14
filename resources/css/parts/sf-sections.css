@@ -800,3 +800,55 @@ body:not(.is-editing) .sf-float-btn--wa::before { content: ""; position: absolut
 @media (prefers-reduced-motion: reduce) { .sf-float-btn--wa::before { animation: none !important; display: none; } }
 @media (max-width: 749px) { body:has(.cat-dock) .sf-float-btns { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 body[data-template] .sf-foot--columns .sf-foot__col { display: block; }
+
+/* ---------- Site style "Section headings" (heading_line): fine lines with section headings ---------- */
+:is(.sf-heads--before, .sf-heads--split) .sf-head .sf-h2::before { content: ""; display: inline-block; width: clamp(28px, 3.5vw, 48px); height: 1px; margin-right: 18px; background: currentColor; vertical-align: .32em; opacity: .7; }
+@media (min-width: 990px) {
+  .sf-heads--split .sf-head > div:first-child { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 12px clamp(32px, 5vw, 80px); }
+  .sf-heads--split .sf-head > div:first-child > .sf-head__text { justify-self: end; margin: 0; }
+}
+.sf-heads--sides .sf-head { justify-content: center; text-align: center; }
+.sf-heads--sides .sf-head > div:first-child { display: grid; justify-items: center; }
+.sf-heads--sides .sf-head .sf-h2 { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 24px); }
+.sf-heads--sides .sf-head .sf-h2::before, .sf-heads--sides .sf-head .sf-h2::after { content: ""; flex: 0 0 clamp(28px, 5vw, 72px); height: 1px; background: currentColor; opacity: .7; }
+.sf-heads--sides .sf-head__text { margin-inline: auto; }
+
+/* ---------- Hotel (Haveli): background video, feature cards ---------- */
+.sf-slide__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.sf-slide__video.is-playing { opacity: 1; }
+.sf-slide__video[hidden], body.is-editing .sf-slide__video { display: none; }
+.sf-slide__media:has(.sf-slide__video)::after { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .sf-slide__video { display: none; } }
+
+/* Feature cards: picture with the words on a box over its lower edge */
+.sf-feature--card { position: relative; gap: 0; padding: 0; border: 0; }
+.sf-feature--card .sf-feature__media { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--tint); }
+.sf-feature--card .sf-feature__media img, .sf-feature--card .sf-feature__media .sf-ph { width: 100%; height: 100%; object-fit: cover; }
+.sf-feature__card { position: relative; z-index: 1; display: grid; gap: 10px; justify-items: start; margin: -64px clamp(12px, 1.6vw, 20px) 0; padding: clamp(18px, 2vw, 26px); border-radius: var(--radius); background: var(--canvas); color: var(--ink); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .35); }
+.sf-feature__card .sf-feature__text { color: var(--muted); }
+.sf-feature__btn { margin-top: 6px; }
+.sf-features--overlap .sf-features__list { row-gap: clamp(28px, 4vw, 48px); }
+
+/* Slider: those cards in one row with arrows */
+.sf-strip--cards .sf-strip__track { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0 0 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; list-style: none; }
+.sf-strip--cards .sf-strip__track::-webkit-scrollbar { display: none; }
+.sf-strip--cards .sf-strip__track > li { scroll-snap-align: start; }
+@media (min-width: 750px) { .sf-strip--cards .sf-strip__track { grid-auto-columns: calc((100% - 24px) / 2.4); } }
+@media (min-width: 990px) { .sf-strip--cards .sf-strip__track { grid-auto-columns: calc((100% - 2 * 28px) / 3); } }
+.sf-strip--cards .sf-carousel__nav { top: 38%; }
+
+/* Carousel: one card in the middle, its words on a white box over the picture */
+.sf-carousel--cards .sf-feature--card .sf-feature__media { aspect-ratio: 16 / 9; }
+.sf-carousel--cards .sf-feature__card { max-width: 440px; margin: -56px auto 0; text-align: center; justify-items: center; transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+@media (min-width: 990px) {
+  .sf-carousel--cards { --slide-w: min(80vw, 1180px); }
+  .sf-carousel--cards .sf-feature--card .sf-feature__media { aspect-ratio: 21 / 9; }
+  .sf-carousel--cards .sf-feature__card { position: absolute; right: clamp(24px, 4vw, 56px); bottom: clamp(24px, 4vw, 56px); margin: 0; text-align: left; justify-items: start; }
+  .sf-carousel--cards .sf-carousel__nav { top: calc(var(--slide-w) * 9 / 42); }
+}
+.js .sf-carousel--cards.is-ready .sf-carousel__slide:not(.is-active) .sf-feature__card { opacity: 0; transform: translateY(12px); pointer-events: none; }
+/* The card box keeps the light palette in dark sections: accent button, muted text */
+:is(.sf-section--ink, .sf-section--accent) .sf-feature__card { --muted: color-mix(in srgb, var(--ink) 62%, var(--canvas)); --line: color-mix(in srgb, var(--ink) 14%, var(--canvas)); }
+.sf-feature__card .sf-btn.sf-feature__btn:not(.sf-btn--ghost):not(.tpl-btn-invert) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* Centred headings with lines: the text and the head link sit centred under the heading */
+.sf-heads--sides .sf-head { flex-direction: column; align-items: center; text-align: center; }

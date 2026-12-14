@@ -288,6 +288,18 @@
     update();
   });
 
+  // Background video ([data-sf-bgvideo], first slide of a slideshow): loads only when motion is welcome
+  // and the visitor is not saving data; the picture under it stays as the poster and the fallback.
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!editing && !still && !saveData) $$('[data-sf-bgvideo]').forEach((video) => {
+    const drop = () => { video.hidden = true; video.removeAttribute('src'); };
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    video.addEventListener('error', drop, { once: true });
+    video.src = video.dataset.sfBgvideo;
+    const play = video.play();
+    if (play && play.catch) play.catch(drop);
+  });
+
   // Offer countdown ([data-sf-countdown]): ticks every second; a weekly or daily offer starts its next
   // round when one ends (data-repeat), a set date shows the "ended" line. Still in the editor.
   if (!editing) $$('[data-sf-countdown]').forEach((clock) => {

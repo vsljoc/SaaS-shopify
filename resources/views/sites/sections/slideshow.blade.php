@@ -3,7 +3,9 @@
     slide at a time with arrows, swipe, dots that fill as the next slide nears, and a pause button
     whenever it plays by itself. Without script (and in the editor's first paint) the slides sit side
     by side in a strip that scrolls, so every slide stays reachable. data-sf-bleed lets a see-through
-    header sit on it.
+    header sit on it. `video`: an https MP4/WebM that storefront.js ([data-sf-bgvideo]) plays muted and
+    on repeat behind the first slide (not in the editor, on data saver or with reduced motion); the
+    slide's picture stays underneath as its poster.
 --}}
 @php
     use App\Site\Sections\SectionView as V;
@@ -23,6 +25,7 @@
     if ($settings['zoom']) {
         $classes[] = 'sf-zoom';
     }
+    $video = \App\Site\Sections\Types\Slideshow::videoUrl($settings['video'] ?? null);
 @endphp
 <section class="{{ implode(' ', $classes) }}" id="{{ $id }}" aria-roledescription="carousel" aria-label="{{ $first !== '' ? $first : 'Slideshow' }}" data-sf-slideshow data-autoplay="{{ $count > 1 ? $autoplay : 0 }}" data-sf-bleed style="--scrim:{{ $overlay }}">
     <div class="sf-slides" id="{{ $id }}-slides" aria-live="{{ $autoplay > 0 ? 'off' : 'polite' }}">
@@ -43,6 +46,7 @@
                     @else
                         <span class="sf-ph" aria-hidden="true"{!! $ctx->edit('image', $i) !!}></span>
                     @endif
+                    @if ($i === 0 && $video && ! $ctx->editing)<video class="sf-slide__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-sf-bgvideo="{{ $video }}"></video>@endif
                 </div>
                 <div class="wrap sf-slide__text">
                     @if ($eyebrow !== '')<p class="sf-eyebrow"{!! $ctx->edit('eyebrow', $i) !!}>{{ $eyebrow }}</p>@endif

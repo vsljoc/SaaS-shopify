@@ -27,6 +27,7 @@ final class Fonts
         'fraunces' => ['Fraunces', 'serif', '"Fraunces", Georgia, serif', 'Fraunces:wght@300;400;500;600;700;800'],
         'playfair-display' => ['Playfair Display', 'serif', '"Playfair Display", Georgia, serif', 'Playfair+Display:wght@400;500;600;700;800'],
         'lora' => ['Lora', 'serif', '"Lora", Georgia, serif', 'Lora:wght@400;500;600;700'],
+        'cinzel' => ['Cinzel', 'serif', '"Cinzel", Georgia, serif', 'Cinzel:wght@400;500;600;700'],
         'merriweather' => ['Merriweather', 'serif', '"Merriweather", Georgia, serif', 'Merriweather:wght@300;400;700;900'],
         'cormorant-garamond' => ['Cormorant Garamond', 'serif', '"Cormorant Garamond", Georgia, serif', 'Cormorant+Garamond:wght@300;400;500;600;700'],
         'libre-baskerville' => ['Libre Baskerville', 'serif', '"Libre Baskerville", Georgia, serif', 'Libre+Baskerville:wght@400;700'],

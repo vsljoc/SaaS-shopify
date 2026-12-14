@@ -1,0 +1,1046 @@
+{
+    "format": 1,
+    "key": "haveli-stays",
+    "kind": "dynamic_website",
+    "name": "Haveli",
+    "description": "A heritage hotel site: full-screen slideshow with an optional video, offer cards, an experiences carousel, rooms, dining, wellness and events.",
+    "style": "dynamic-business-professional",
+    "palette": {
+        "canvas": "#fffdf8",
+        "surface": "#f6f1e7",
+        "ink": "#1b1a17",
+        "accent": "#ad8b3a"
+    },
+    "based_on": "dynamic-business-professional",
+    "sort_order": 14,
+    "version": 0,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "seo_title": "Haveli | Heritage hotel and stays",
+                "seo_description": "Heritage rooms, fine dining, spa and celebrations in the heart of the old city.",
+                "sections": [
+                    {
+                        "id": "hv-hero",
+                        "type": "slideshow",
+                        "hidden": false,
+                        "settings": {
+                            "height": "full",
+                            "autoplay": 7,
+                            "transition": "fade",
+                            "zoom": true,
+                            "video": "",
+                            "overlay": 40,
+                            "align": "center",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-s1",
+                                "type": "slide",
+                                "settings": {
+                                    "image": null,
+                                    "eyebrow": "Welcome to Haveli",
+                                    "heading": "Where every stay feels like a celebration",
+                                    "text": "Heritage rooms, slow mornings and warm hospitality in the heart of the old city.",
+                                    "button_label": "Book a stay",
+                                    "button_link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "hv-s2",
+                                "type": "slide",
+                                "settings": {
+                                    "image": null,
+                                    "eyebrow": "Courtyards and gardens",
+                                    "heading": "A palace of quiet corners",
+                                    "text": "Sunlit courtyards, carved arches and evenings by the pool.",
+                                    "button_label": "Explore the rooms",
+                                    "button_link": {
+                                        "kind": "page",
+                                        "page": "rooms",
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "hv-intro",
+                        "type": "rich-text",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "A home of many stories",
+                            "body": "<p>For over a century these walls have welcomed travellers, families and friends. Today Haveli brings together heritage architecture, thoughtful comfort and food cooked with care, so every visit becomes a memory.</p>"
+                        },
+                        "blocks": [],
+                        "style": {
+                            "text": {
+                                "align": "center"
+                            }
+                        }
+                    },
+                    {
+                        "id": "hv-offers",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Offers",
+                            "text": "Stay longer, dine better and unwind more with our seasonal offers.",
+                            "layout": "slider",
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "See all offers",
+                            "link": {
+                                "kind": "page",
+                                "page": "contact",
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "offers"
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-o1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Stay longer, save more",
+                                    "text": "Up to 20% off on stays of three nights or more, with breakfast included.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Book now"
+                                }
+                            },
+                            {
+                                "id": "hv-o2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Weekend escape",
+                                    "text": "Two nights, a candle-lit dinner and late check-out for two.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Book now"
+                                }
+                            },
+                            {
+                                "id": "hv-o3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Spa retreat",
+                                    "text": "A 60-minute massage for two with every suite booking.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Book now"
+                                }
+                            },
+                            {
+                                "id": "hv-o4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Celebrate with us",
+                                    "text": "Birthdays and anniversaries with cake, flowers and a room upgrade when available.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Enquire"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "hv-destinations",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Experiences",
+                            "text": "",
+                            "layout": "carousel",
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "ink",
+                            "anchor": "experiences"
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-e1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Heritage walks",
+                                    "text": "Morning walks through the old city with a local storyteller.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Plan your visit"
+                                }
+                            },
+                            {
+                                "id": "hv-e2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Poolside evenings",
+                                    "text": "Music, lanterns and light bites by the courtyard pool.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Plan your visit"
+                                }
+                            },
+                            {
+                                "id": "hv-e3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Royal dining",
+                                    "text": "A multi-course dinner served on the terrace under the stars.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "dining",
+                                        "url": null
+                                    },
+                                    "button_label": "See dining"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "hv-rooms",
+                        "type": "projects",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Rooms and suites",
+                            "text": "Each room is different, with carved wood, hand-block prints and every modern comfort.",
+                            "limit": 3,
+                            "layout": "grid",
+                            "card_icon": "arrow",
+                            "columns": "3",
+                            "ratio": "portrait",
+                            "fit": "cover",
+                            "link_label": "All rooms",
+                            "link": {
+                                "kind": "page",
+                                "page": "rooms",
+                                "url": null
+                            },
+                            "show_count": false,
+                            "background": "",
+                            "anchor": "rooms"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-dining",
+                        "type": "image-with-text",
+                        "hidden": false,
+                        "settings": {
+                            "image": null,
+                            "heading": "Dining at Haveli",
+                            "body": "<p>From slow-cooked family recipes to fresh, light plates, our kitchen cooks with seasonal produce from nearby farms. Breakfast in the courtyard, dinner on the terrace.</p>",
+                            "button_label": "See dining",
+                            "button_link": {
+                                "kind": "page",
+                                "page": "dining",
+                                "url": null
+                            },
+                            "image_side": "right",
+                            "ratio": "portrait",
+                            "fit": "cover",
+                            "background": "surface",
+                            "anchor": "dining"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-wellness",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Wellness",
+                            "text": "",
+                            "layout": "overlap",
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "wellness"
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-w1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Spa",
+                                    "text": "Traditional therapies with warm oils and herbs.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Book a treatment"
+                                }
+                            },
+                            {
+                                "id": "hv-w2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Yoga at sunrise",
+                                    "text": "Gentle classes on the rooftop every morning.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            },
+                            {
+                                "id": "hv-w3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Pool",
+                                    "text": "A heated courtyard pool, open from 7 am to 9 pm.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "hv-events",
+                        "type": "image-banner",
+                        "hidden": false,
+                        "settings": {
+                            "image": null,
+                            "heading": "Weddings and celebrations",
+                            "text": "Courtyards, lawns and halls for 20 to 400 guests, with a team that takes care of every detail.",
+                            "button_label": "Plan an event",
+                            "button_link": {
+                                "kind": "page",
+                                "page": "contact",
+                                "url": null
+                            },
+                            "overlay": 45,
+                            "height": "large",
+                            "full_width": true,
+                            "parallax": true,
+                            "align": "center",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "anchor": "events"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-love",
+                        "type": "testimonials",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Guest stories",
+                            "background": "",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-t1",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "The staff remembered how we take our tea by the second morning. It felt like staying with family.",
+                                    "name": "A guest from Mumbai",
+                                    "role": ""
+                                }
+                            },
+                            {
+                                "id": "hv-t2",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "Beautiful rooms, quiet courtyards and the best dinner of our trip.",
+                                    "name": "A couple on holiday",
+                                    "role": ""
+                                }
+                            },
+                            {
+                                "id": "hv-t3",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "We held our daughter’s wedding here and every detail was perfect.",
+                                    "name": "A family from Delhi",
+                                    "role": ""
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "rooms",
+                "title": "Rooms",
+                "seo_title": "Rooms and suites | Haveli",
+                "seo_description": "Heritage rooms and suites with every modern comfort.",
+                "sections": [
+                    {
+                        "id": "hv-r-hero",
+                        "type": "hero",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Rooms and suites",
+                            "text": "Carved wood, hand-block prints, soft beds and quiet views of the courtyard.",
+                            "image": null,
+                            "layout": "auto",
+                            "button_label": "Book a stay",
+                            "button_link": {
+                                "kind": "page",
+                                "page": "contact",
+                                "url": null
+                            },
+                            "button2_label": "",
+                            "button2_link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "height": 520,
+                            "full_screen": false,
+                            "float": false,
+                            "zoom": true,
+                            "fit": "cover",
+                            "focus_x": 50,
+                            "focus_y": 50
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-r-list",
+                        "type": "projects",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Choose your room",
+                            "text": "",
+                            "limit": 6,
+                            "layout": "horizontal",
+                            "card_icon": "arrow",
+                            "columns": "auto",
+                            "ratio": "landscape",
+                            "fit": "cover",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "show_count": false,
+                            "background": "",
+                            "anchor": "rooms"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-r-incl",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Every stay includes",
+                            "text": "",
+                            "layout": "columns",
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "surface",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-i1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Breakfast",
+                                    "text": "A full breakfast in the courtyard, cooked to order.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            },
+                            {
+                                "id": "hv-i2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Wi-Fi",
+                                    "text": "Fast internet in every room and common area.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            },
+                            {
+                                "id": "hv-i3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Airport pick-up",
+                                    "text": "On request, for suites and stays of three nights or more.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            },
+                            {
+                                "id": "hv-i4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Pool and gym",
+                                    "text": "Open every day from 7 am to 9 pm.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": ""
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "dining",
+                "title": "Dining",
+                "seo_title": "Dining | Haveli",
+                "seo_description": "Restaurants, terrace dinners and private dining.",
+                "sections": [
+                    {
+                        "id": "hv-d-hero",
+                        "type": "hero",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Dining",
+                            "text": "Family recipes, seasonal produce and tables with a view.",
+                            "image": null,
+                            "layout": "auto",
+                            "button_label": "Reserve a table",
+                            "button_link": {
+                                "kind": "page",
+                                "page": "contact",
+                                "url": null
+                            },
+                            "button2_label": "",
+                            "button2_link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "height": 520,
+                            "full_screen": false,
+                            "float": false,
+                            "zoom": true,
+                            "fit": "cover",
+                            "focus_x": 50,
+                            "focus_y": 50
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "hv-d-list",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Restaurants and bars",
+                            "text": "",
+                            "layout": "overlap",
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "restaurants"
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-d1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "The Courtyard",
+                                    "text": "All-day dining with Indian and world favourites.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Reserve"
+                                }
+                            },
+                            {
+                                "id": "hv-d2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Terrace Grill",
+                                    "text": "Dinner under the stars, from the tandoor and the grill.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Reserve"
+                                }
+                            },
+                            {
+                                "id": "hv-d3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "The Library Bar",
+                                    "text": "Teas by day, cocktails and quiet music by night.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "contact",
+                                        "url": null
+                                    },
+                                    "button_label": "Reserve"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "hv-d-gal",
+                        "type": "gallery",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "From our kitchen",
+                            "text": "",
+                            "layout": "carousel",
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "surface",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "hv-g1",
+                                "type": "image",
+                                "settings": {
+                                    "image": null,
+                                    "caption": "Slow-cooked curries"
+                                }
+                            },
+                            {
+                                "id": "hv-g2",
+                                "type": "image",
+                                "settings": {
+                                    "image": null,
+                                    "caption": "Breakfast in the courtyard"
+                                }
+                            },
+                            {
+                                "id": "hv-g3",
+                                "type": "image",
+                                "settings": {
+                                    "image": null,
+                                    "caption": "Sweets from the old city"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "contact",
+                "title": "Book a stay",
+                "seo_title": "Book a stay | Haveli",
+                "seo_description": "Write or call to book a room, a table or an event.",
+                "sections": [
+                    {
+                        "id": "hv-contact",
+                        "type": "contact",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Book a stay or ask us anything",
+                            "text": "Tell us your dates, the number of guests and anything we can arrange. We reply within a few hours.",
+                            "email": "stay@yourhotel.in",
+                            "phone": "+91 98765 43210",
+                            "address": "Your street\nYour city",
+                            "map_link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "button_label": "Send enquiry",
+                            "background": "",
+                            "anchor": "contact"
+                        },
+                        "blocks": []
+                    }
+                ]
+            }
+        ],
+        "theme": {
+            "accent_token": "template",
+            "seo": {
+                "title": "Haveli",
+                "description": "A heritage hotel with rooms, dining, spa and celebrations."
+            },
+            "style": {
+                "palette": {
+                    "canvas": "#fffdf8",
+                    "surface": "#f6f1e7",
+                    "ink": "#1b1a17",
+                    "accent": "#ad8b3a"
+                },
+                "heading_font": "cinzel",
+                "body_font": "inter",
+                "radius": 2,
+                "button": "square",
+                "motion": "fade-up",
+                "heading_line": "sides"
+            },
+            "menus": {
+                "header": [
+                    {
+                        "id": "hv-m-rooms",
+                        "label": "Rooms",
+                        "link": {
+                            "kind": "page",
+                            "page": "rooms",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-m-dining",
+                        "label": "Dining",
+                        "link": {
+                            "kind": "page",
+                            "page": "dining",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-m-offers",
+                        "label": "Offers",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#offers"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-m-well",
+                        "label": "Wellness",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#wellness"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-m-events",
+                        "label": "Events",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#events"
+                        },
+                        "children": []
+                    }
+                ],
+                "footer": [
+                    {
+                        "id": "hv-f-home",
+                        "label": "Home",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-f-rooms",
+                        "label": "Rooms",
+                        "link": {
+                            "kind": "page",
+                            "page": "rooms",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-f-dining",
+                        "label": "Dining",
+                        "link": {
+                            "kind": "page",
+                            "page": "dining",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "hv-f-contact",
+                        "label": "Book a stay",
+                        "link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            "sections": {
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "hidden": true,
+                    "blocks": [],
+                    "settings": {
+                        "enabled": false,
+                        "text": "",
+                        "link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        }
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "logo": null,
+                        "logo_height": 44,
+                        "brand": "HAVELI",
+                        "layout": "classic",
+                        "sticky": true,
+                        "hide_on_scroll": false,
+                        "transparent": true,
+                        "show_menu": true,
+                        "cta_label": "Book a stay",
+                        "cta_link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "search_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        }
+                    }
+                },
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "HAVELI",
+                        "text": "A heritage hotel in the heart of the old city: rooms, dining, wellness and celebrations, with hospitality that feels like home.",
+                        "email": "stay@yourhotel.in",
+                        "phone": "+91 98765 43210",
+                        "show_menu": true,
+                        "fine_print": "",
+                        "layout": "columns",
+                        "logo": null,
+                        "menu_heading": "Explore",
+                        "show_categories": false,
+                        "categories_heading": "",
+                        "address": "Your street\nYour city",
+                        "whatsapp": "+91 98765 43210",
+                        "whatsapp_message": "Hi! I would like to book a stay.",
+                        "back_to_top": true
+                    },
+                    "blocks": [
+                        {
+                            "id": "hv-fc1",
+                            "type": "column",
+                            "settings": {
+                                "heading": "Experiences",
+                                "label_1": "Offers",
+                                "link_1": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "/#offers"
+                                },
+                                "label_2": "Wellness",
+                                "link_2": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "/#wellness"
+                                },
+                                "label_3": "Weddings and events",
+                                "link_3": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "/#events"
+                                },
+                                "label_4": "",
+                                "link_4": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_5": "",
+                                "link_5": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_6": "",
+                                "link_6": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "hv-fs1",
+                            "type": "social",
+                            "settings": {
+                                "network": "instagram",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.instagram.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "hv-fs2",
+                            "type": "social",
+                            "settings": {
+                                "network": "facebook",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.facebook.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "hv-fs3",
+                            "type": "social",
+                            "settings": {
+                                "network": "youtube",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.youtube.com/"
+                                }
+                            }
+                        }
+                    ],
+                    "style": {
+                        "background": {
+                            "type": "color",
+                            "color": "#1b1a17"
+                        },
+                        "text": {
+                            "body": "#e9e3d6",
+                            "heading": "#d8bd78"
+                        }
+                    }
+                }
+            }
+        },
+        "assets": {},
+        "samples": {
+            "products": [],
+            "projects": [
+                {
+                    "image": null,
+                    "title": "Courtyard Room",
+                    "summary": "A calm room facing the courtyard, with a king bed, carved wood and a rain shower."
+                },
+                {
+                    "image": null,
+                    "title": "Heritage Suite",
+                    "summary": "A sitting room and bedroom under painted ceilings, with a private balcony."
+                },
+                {
+                    "image": null,
+                    "title": "Garden Villa",
+                    "summary": "A private villa with its own garden and plunge pool, for families and long stays."
+                }
+            ]
+        }
+    }
+}

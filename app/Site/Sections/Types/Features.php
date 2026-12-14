@@ -22,7 +22,7 @@ final class Features extends SectionType
         return [
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading', 300),
-            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row', 'spotlight' => 'First one large, the rest as a list beside it']),
+            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row', 'spotlight' => 'First one large, the rest as a list beside it', 'overlap' => 'Pictures with the words on a card over their lower edge', 'slider' => 'Those cards in one row, with arrows', 'carousel' => 'Carousel: one card in the middle, the others dimmed beside it']),
             Field::range('columns', 'Items per row on a computer', 2, 4, 3),
             Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'portrait' => 'Portrait', 'tall' => 'Tall portrait', 'square' => 'Square', 'landscape' => 'Landscape', 'wide' => 'Wide (16:9)']),
             Field::text('link_label', 'Link beside the heading (optional)', 40)->help('A small "View all" style link at the right of the heading.'),
@@ -43,6 +43,7 @@ final class Features extends SectionType
                     Field::textarea('text', 'Text', 400),
                     Field::image('image', 'Picture (optional)'),
                     Field::link('link', 'Link (optional)')->help('Makes the whole item a link, with an arrow after the title.'),
+                    Field::text('button_label', 'Button label (optional)', 30)->help('With a link: shows a button such as "Book now" instead of the arrow.'),
                 ],
             ],
         ];
