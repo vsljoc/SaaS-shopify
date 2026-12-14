@@ -9,15 +9,17 @@
     $ratio = $settings['ratio'] === 'auto' ? (['editorial' => 'portrait', 'business' => 'landscape', 'creative' => 'landscape'][$t] ?? 'square') : $settings['ratio'];
     $columns = max(2, min(4, (int) $settings['columns']));
     $count = count($blocks);
+    $hasHeadLink = filled($settings['link_label'] ?? '') && $ctx->href($settings['link'] ?? null) !== null;
 @endphp
 <section class="sf-section sf-sec-gallery {{ V::background($settings['background']) }}" id="{{ $id }}"@if ($heading !== '') aria-labelledby="{{ $id }}-title"@else aria-label="Gallery"@endif>
     <div class="wrap">
-        @if ($heading !== '' || filled($settings['text']))
+        @if ($heading !== '' || filled($settings['text']) || $hasHeadLink)
             <div class="sf-head">
                 <div>
                     @if ($heading !== '')<{{ $tag }} class="sf-h2 display" id="{{ $id }}-title"{!! $ctx->edit('heading') !!}>{{ $heading }}</{{ $tag }}>@endif
                     @if (filled($settings['text']))<p class="sf-head__text sf-pre"{!! $ctx->edit('text') !!}>{{ $settings['text'] }}</p>@endif
                 </div>
+                @include('sites.sections.partials.head-link')
             </div>
         @endif
         @if ($settings['layout'] === 'carousel')

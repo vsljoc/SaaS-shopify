@@ -23,6 +23,7 @@ final class Registry
         Types\ImageWithText::class,
         Types\ImageBanner::class,
         Types\Gallery::class,
+        Types\Showcase::class,
         Types\Video::class,
         Types\Features::class,
         Types\Faq::class,

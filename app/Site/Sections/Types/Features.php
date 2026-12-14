@@ -22,8 +22,11 @@ final class Features extends SectionType
         return [
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading', 300),
-            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row']),
+            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row', 'spotlight' => 'First one large, the rest as a list beside it']),
             Field::range('columns', 'Items per row on a computer', 2, 4, 3),
+            Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'portrait' => 'Portrait', 'tall' => 'Tall portrait', 'square' => 'Square', 'landscape' => 'Landscape', 'wide' => 'Wide (16:9)']),
+            Field::text('link_label', 'Link beside the heading (optional)', 40)->help('A small "View all" style link at the right of the heading.'),
+            Field::link('link', 'That link opens'),
             Field::color('background', 'Background'),
             Field::text('anchor', 'Section link name (optional)', 40),
         ];
