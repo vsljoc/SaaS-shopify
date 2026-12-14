@@ -21,9 +21,9 @@ class TemplatePackTest extends TestCase
 {
     private array $schemas = [];
 
-    private string $diskRoot;
+    private string $diskRoot = '';
 
-    private string $packs;
+    private string $packs = '';
 
     protected function setUp(): void
     {
@@ -51,8 +51,12 @@ class TemplatePackTest extends TestCase
             foreach (array_reverse($this->schemas) as $schema) {
                 DB::statement('drop schema if exists '.$schema.' cascade');
             }
-            File::deleteDirectory($this->diskRoot);
-            File::deleteDirectory($this->packs);
+            if ($this->diskRoot !== '') {
+                File::deleteDirectory($this->diskRoot);
+            }
+            if ($this->packs !== '') {
+                File::deleteDirectory($this->packs);
+            }
         } finally {
             parent::tearDown();
         }

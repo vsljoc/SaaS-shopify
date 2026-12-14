@@ -56,9 +56,10 @@
     $waHref = strlen((string) $wa) >= 8 ? 'https://wa.me/'.$wa.(filled($settings['whatsapp_message'] ?? '') ? '?text='.rawurlencode((string) $settings['whatsapp_message']) : '') : null;
     $menuHeading = trim((string) ($settings['menu_heading'] ?? '')) !== '' ? trim((string) $settings['menu_heading']) : 'Pages';
     $catHeading = trim((string) ($settings['categories_heading'] ?? '')) !== '' ? trim((string) $settings['categories_heading']) : 'Shop by category';
+    $colCount = max(1, ($items !== [] ? 1 : 0) + ($categories !== [] ? 1 : 0) + count($linkColumns) + ($email || $tel || $social || $address !== '' ? 1 : 0));
 @endphp
 @if ($columns)
-<footer class="sf-footer sf-sec-footer sf-foot sf-foot--columns">
+<footer class="sf-footer sf-sec-footer sf-foot sf-foot--columns" style="--foot-cols:{{ $colCount }}">
     <div class="wrap">
         <div class="sf-foot__id">
             @if ($logo)

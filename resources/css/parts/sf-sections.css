@@ -15,7 +15,7 @@ body[data-template] .sf-section--accent { --muted: color-mix(in srgb, var(--acce
 :is(.sf-section--ink, .sf-section--accent) .sf-btn--ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 
 /* A page that does not open with a hero starts closer to the header. */
-#main > .sf-section:first-child:not(.sf-hero) { padding-top: clamp(32px, 6vw, 72px); }
+#main > .sf-section:first-child:not(.sf-hero):not(.sf-slideshow) { padding-top: clamp(32px, 6vw, 72px); }
 
 .sf-head__text { margin-top: 14px; }
 body[data-template] .sf-head .sf-head__text { max-width: 52ch; }
@@ -768,7 +768,8 @@ body:not(.is-editing) .sf-count__num.is-tick { animation: sf-tick .45s cubic-bez
 /* Footer layout `columns`. */
 body[data-template] .sf-footer.sf-foot--columns .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 @media (min-width: 750px) { body[data-template] .sf-footer.sf-foot--columns .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 990px) { body[data-template] .sf-footer.sf-foot--columns .wrap { grid-template-columns: minmax(0, 1.6fr) repeat(auto-fit, minmax(150px, 1fr)); column-gap: clamp(24px, 3vw, 48px); } }
+@media (min-width: 990px) { body[data-template] .sf-footer.sf-foot--columns .wrap { grid-template-columns: minmax(0, 1.6fr) repeat(var(--foot-cols, 3), minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); } }
+body[data-template] .sf-foot--columns .sf-footer__brand { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
 .sf-foot--columns .sf-foot__id { display: grid; gap: 14px; align-content: start; }
 .sf-foot__logo { width: auto; height: auto; max-width: 220px; max-height: 80px; }
 .sf-foot__head { margin: 0 0 10px; font: 700 18px/1.2 var(--font-text); }
@@ -798,3 +799,4 @@ body:not(.is-editing) .sf-float-btn--wa::before { content: ""; position: absolut
 @keyframes sf-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sf-float-btn--wa::before { animation: none !important; display: none; } }
 @media (max-width: 749px) { body:has(.cat-dock) .sf-float-btns { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+body[data-template] .sf-foot--columns .sf-foot__col { display: block; }
