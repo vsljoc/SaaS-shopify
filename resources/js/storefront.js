@@ -68,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -78,7 +78,7 @@
         Array.from(wrap.children).forEach((el, i) => targets.push([el, i]));
         return;
       }
-      $$('.sf-head, .sf-faq__head, .sf-logos__title', section).forEach((el) => targets.push([el, 0]));
+      $$('.sf-head, .sf-faq__head, .sf-logos__title, .sf-linklist__head', section).forEach((el) => targets.push([el, 0]));
       lists.forEach((list) => Array.from(list.children).forEach((el, i) => targets.push([el, i + 1])));
     });
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -299,6 +299,82 @@
     const play = video.play();
     if (play && play.catch) play.catch(drop);
   });
+
+  // Stay search ([data-sf-stay-search]): check-out can't be before check-in (moved a day on when it
+  // is), and a bar without a target page (or in the editor) sends nothing.
+  $$('[data-sf-stay-search]').forEach((form) => {
+    if (form.hasAttribute('data-sf-inert')) form.addEventListener('submit', (e) => e.preventDefault());
+    const inField = form.querySelector('[data-sf-check-in]');
+    const outField = form.querySelector('[data-sf-check-out]');
+    if (!inField || !outField) return;
+    const sync = () => {
+      if (!inField.value) return;
+      const next = new Date(inField.value + 'T00:00:00');
+      next.setDate(next.getDate() + 1);
+      const min = next.getFullYear() + '-' + String(next.getMonth() + 1).padStart(2, '0') + '-' + String(next.getDate()).padStart(2, '0');
+      outField.min = min;
+      if (!outField.value || outField.value < min) outField.value = min;
+    };
+    inField.addEventListener('change', sync);
+    sync();
+  });
+
+  // Typed suggestions ([data-sf-hints] on an empty search box): each hint is typed, held, then erased
+  // and the next one follows; it stops for good once the visitor focuses or types in the box.
+  if (!editing && !still) $$('[data-sf-hints]').forEach((input) => {
+    let hints = [];
+    try { hints = JSON.parse(input.dataset.sfHints); } catch (e) { return; }
+    if (!Array.isArray(hints) || !hints.length) return;
+    const base = input.placeholder;
+    let stopped = false;
+    let timer;
+    const stop = () => { stopped = true; clearTimeout(timer); input.placeholder = base; };
+    input.addEventListener('focus', stop, { once: true });
+    input.addEventListener('input', stop, { once: true });
+    const run = (h, n, back) => {
+      if (stopped || input.value) return;
+      const text = hints[h];
+      input.placeholder = text.slice(0, n) || base;
+      if (!back && n < text.length) timer = setTimeout(() => run(h, n + 1, false), 55);
+      else if (!back) timer = setTimeout(() => run(h, n, true), 1800);
+      else if (n > 0) timer = setTimeout(() => run(h, n - 1, true), 25);
+      else timer = setTimeout(() => run((h + 1) % hints.length, 0, false), 350);
+    };
+    timer = setTimeout(() => run(0, 0, false), 1200);
+  });
+
+  // Counting figures ([data-sf-count]): "4,10,000+" counts up from 0 once it is seen, keeping its
+  // grouping (Indian or international) and the words around the number. The real figure is in the
+  // page; script only animates it.
+  if (!editing && !still && 'IntersectionObserver' in window) {
+    const counters = $$('[data-sf-count]');
+    const format = (n, sample, indian) => {
+      if (!sample.includes(',')) return String(n);
+      return n.toLocaleString(indian ? 'en-IN' : 'en-US');
+    };
+    const countIo = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      countIo.unobserve(entry.target);
+      const el = entry.target;
+      const full = el.dataset.sfCount;
+      const match = full.match(/^(\D*)([\d,]*\d)(.*)$/);
+      if (!match) return;
+      const [, before, digits, after] = match;
+      const target = Number(digits.replace(/,/g, ''));
+      if (!Number.isFinite(target) || target < 10) return;
+      const indian = /^\d{1,2}(,\d{2})*,\d{3}$/.test(digits) && digits.split(',').length > 2;
+      const start = performance.now();
+      const span = 1400;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / span);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = before + format(Math.round(target * eased), digits, indian) + after;
+        if (t < 1) requestAnimationFrame(tick); else el.textContent = full;
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    counters.forEach((el) => countIo.observe(el));
+  }
 
   // Offer countdown ([data-sf-countdown]): ticks every second; a weekly or daily offer starts its next
   // round when one ends (data-repeat), a set date shows the "ended" line. Still in the editor.

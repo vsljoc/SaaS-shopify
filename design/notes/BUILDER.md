@@ -148,6 +148,26 @@ Product card badge and quick add are site style keys (`card_badge`, `quick_add`,
 
 Lines on section headings are the site style key `heading_line` (STYLE.md §4). Cinzel is in the font list.
 
+### Stays options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Stay search (new, Intro) | heading + `dot`, `text`, `placeholder`, `hints` (one per line), `show_dates`, `show_guests`, `button_label`, `search_link`; blocks `tab` ×4 (icon, label, link, `active`), `picture` ×5 | a rounded panel: heading with an accent dot, icon tabs, a search bar (where, check-in/out, guests, rooms) sending a GET to `search_link`, and a collage whose pictures pop in one by one; `data-sf-hints` types the suggestions into the empty box |
+| Stay enquiry (new, Contact) | heading, text, `empty_text`, `email`, `whatsapp`, button labels, `change_label` + `change_link` | on the page the search opens: the searched place, dates and guests, with an email and a WhatsApp message filled in; "Change search" goes back with the values kept |
+| Trust cards (new, Text) | `count_up`; blocks `card` ×4 (four round pictures, `stars`, `figure`, `text`, `link`) | small outlined cards; overlapping round pictures or stars pop in, a figure with digits counts up (`data-sf-count`, keeps Indian or international grouping) |
+| Link directory (new, Text) | heading, `subheading`, `text`, `columns`; blocks `entry` ×36 (title, title link, six links) | columns of entries; an entry with links is a `<details>` with a turning chevron |
+| Features | layout `cards`, `picture_below`; block `price` | white rounded cards in a row with arrows (`data-sf-strip`), the price line bold at the foot; with `picture_below` the picture sits under the words |
+| Footer | `app_heading`, `app_ios`, `app_android` | App Store / Google Play buttons under the footer text, each only when linked |
+
+**Stay search contract (for a booking backend).** The search bar sends `destination`, `check_in`,
+`check_out` (Y-m-d), `guests` (1–20) and `rooms` (1–10, at most `guests`) as a GET query.
+`App\Site\Stays\StaySearch::fromQuery()` reads them leniently (bad dates dropped, numbers clamped) and
+`StaySearch::rules()` gives the matching Laravel rules. To take bookings, register a POST route named
+`tenant.stays.enquiry` (routes/tenant.php): the Stay enquiry section then renders a form to it on live
+sites (CSRF token, the search as hidden fields, plus `name`, `email`, `phone`, `message`) instead of the
+email and WhatsApp buttons; template demos, previews and the editor never post. Pointing the search bar
+at a results page later is only a change of its `search_link`.
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

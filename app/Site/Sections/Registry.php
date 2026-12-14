@@ -19,6 +19,7 @@ final class Registry
         Types\Footer::class,
         Types\Hero::class,
         Types\Slideshow::class,
+        Types\StaySearch::class,
         Types\RichText::class,
         Types\ImageWithText::class,
         Types\ImageBanner::class,
@@ -28,7 +29,9 @@ final class Registry
         Types\Video::class,
         Types\Features::class,
         Types\Faq::class,
+        Types\LinkList::class,
         Types\Testimonials::class,
+        Types\TrustCards::class,
         Types\Team::class,
         Types\LogoStrip::class,
         Types\FeaturedProducts::class,
@@ -40,6 +43,7 @@ final class Registry
         Types\FeaturedProject::class,
         Types\Proof::class,
         Types\Contact::class,
+        Types\StayEnquiry::class,
         Types\Spacer::class,
     ];
 

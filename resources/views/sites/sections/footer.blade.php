@@ -68,6 +68,7 @@
                 <p class="sf-footer__brand"{!! trim((string) $settings['heading']) !== '' ? $ctx->edit('heading') : '' !!}>{{ $brand }}</p>
             @endif
             @if (filled($settings['text']))<p class="sf-footer__meta sf-foot__text sf-pre"{!! $ctx->edit('text') !!}>{{ $settings['text'] }}</p>@endif
+            @include('sites.sections.partials.app-badges')
         </div>
         @if ($items !== [])
             <nav class="sf-foot__col" aria-labelledby="sf-foot-pages">
@@ -118,6 +119,7 @@
         <div class="sf-foot__id">
             <p class="sf-footer__brand"{!! trim((string) $settings['heading']) !== '' ? $ctx->edit('heading') : '' !!}>{{ $brand }}</p>
             @if (filled($settings['text']))<p class="sf-footer__meta sf-foot__text sf-pre"{!! $ctx->edit('text') !!}>{{ $settings['text'] }}</p>@endif
+            @include('sites.sections.partials.app-badges')
             @if ($address !== '')<address class="sf-footer__meta sf-foot__address sf-pre"{!! $ctx->edit('address') !!}>{{ $address }}</address>@endif
         </div>
         @if ($items !== [])
