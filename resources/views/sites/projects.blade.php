@@ -27,6 +27,17 @@
         @endif
     </div>
 
+
+    @if ($projects->where('sample', true)->count() > 0)
+        <div class="alert alert--info sample-note" role="status">
+            <p><strong>{{ $projects->where('sample', true)->count() }} sample {{ \Illuminate\Support\Str::plural('project', $projects->where('sample', true)->count()) }} from your template</strong> make the site look ready. Edit them into your own, or remove them all when you have added yours.</p>
+            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="Remove all {{ $projects->where('sample', true)->count() }} sample {{ \Illuminate\Support\Str::plural('project', $projects->where('sample', true)->count()) }}? Your own projects stay.">
+                @csrf @method('DELETE')
+                <button class="btn btn--secondary btn--sm" type="submit">Remove samples</button>
+            </form>
+        </div>
+    @endif
+
     @unless ($sitePublished)
         <div class="alert page-flash" role="note"><x-icon name="info" /><span>{{ $site->store_name }} is not published yet, so nobody can see these projects. <a class="link" href="{{ route('sites.design', $site->id) }}">Publish from Design</a> when the homepage is ready.</span></div>
     @endunless
@@ -54,6 +65,7 @@
                         </div></td>
                         <td class="c-status" data-label="Status">
                             @if ($project->status === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif
+                            @if ($project->sample ?? false)<span class="badge badge--warn" title="From your template. Replace it with your own project or remove all samples.">Sample</span>@endif
                         </td>
                         <td class="c-upd r" data-label="Updated">{{ $updated($project->getRawOriginal('updated_at')) }}</td>
                     </tr>

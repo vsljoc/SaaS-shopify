@@ -25,12 +25,12 @@ class SiteProduct extends Model
     protected $dateFormat = 'Y-m-d H:i:s';
 
     protected $fillable = ['slug', 'name', 'description', 'short_description', 'price_minor', 'compare_at_minor', 'currency',
-        'stock_quantity', 'status', 'image_path', 'tags', 'details', 'featured', 'seo_title', 'seo_description'];
+        'stock_quantity', 'status', 'image_path', 'tags', 'details', 'featured', 'seo_title', 'seo_description', 'sample'];
 
     protected $attributes = ['short_description' => '', 'tags' => '[]', 'details' => '[]', 'seo_title' => '', 'seo_description' => ''];
 
     protected $casts = ['price_minor' => 'integer', 'compare_at_minor' => 'integer', 'stock_quantity' => 'integer',
-        'tags' => 'array', 'details' => 'array', 'featured' => 'boolean'];
+        'tags' => 'array', 'details' => 'array', 'featured' => 'boolean', 'sample' => 'boolean'];
 
     public function images(): HasMany
     {

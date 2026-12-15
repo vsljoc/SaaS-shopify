@@ -145,6 +145,7 @@ class SiteProductRepository
                     'thumb' => $first ? SiteMedia::urlFor($first->thumbPath()) : ($p->image_path ? SiteMedia::urlFor($p->image_path) : null),
                     'category' => $primary && isset($byId[(int) $primary->id]) ? implode(' › ', $byId[(int) $primary->id]['trail']) : null,
                     'updated_at' => $p->updated_at,
+                    'sample' => (bool) ($p->sample ?? false),
                 ];
             }
 
@@ -159,6 +160,7 @@ class SiteProductRepository
                 'counts' => [
                     'all' => SiteProduct::query()->count(),
                     'published' => SiteProduct::query()->where('status', 'published')->count(),
+                    'samples' => \Illuminate\Support\Facades\Schema::connection('tenant')->hasColumn('site_products', 'sample') ? SiteProduct::query()->where('sample', true)->count() : 0,
                 ],
             ];
         });
@@ -239,6 +241,10 @@ class SiteProductRepository
         $existing = $creating ? collect() : SiteProductVariant::query()->where('product_id', $productId)->orderBy('id')->lockForUpdate()->get();
         if ($creating) {
             $slug = Str::slug((string) $d['name']);
+            if ($slug !== '' && \Illuminate\Support\Facades\Schema::connection('tenant')->hasColumn('site_products', 'sample')
+                && SiteProduct::query()->where('slug', $slug)->where('sample', true)->exists()) {
+                throw ValidationException::withMessages(['name' => 'A sample product from your template has this name. Edit that sample into your product, or remove the samples first.']);
+            }
             if ($slug === '' || strlen($slug) > 100 || SiteProduct::query()->where('slug', $slug)->exists()) {
                 throw ValidationException::withMessages(['name' => 'You already have a product with this name, or the name has no letters or numbers. Choose a different name.']);
             }

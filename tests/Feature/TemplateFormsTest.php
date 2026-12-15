@@ -8,7 +8,6 @@ use App\Models\Tenant\SiteLead;
 use App\Models\Tenant\SitePage;
 use App\Models\User;
 use App\Repositories\SiteThemeRepository;
-use App\Site\Sections\SectionView;
 use DOMDocument;
 use DOMXPath;
 use Illuminate\Support\Facades\Artisan;
@@ -47,12 +46,6 @@ class TemplateFormsTest extends TestCase
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
-    /** Sections that only show once the site has products or projects. */
-    private const CATALOGUE_SECTIONS = ['featured-products', 'product-tabs', 'collection-row', 'category-tiles', 'projects', 'featured-project'];
-
-    /** Links that point at such a section on a new, empty site (printed by tearDownAfterClass). */
-    private static array $waitingLinks = [];
-
     private const STORE_PATHS = ['shop', 'search', 'cart', 'account', 'checkout', 'order', 'products', 'collections', 'work'];
 
     private array $schemas = [];
@@ -80,6 +73,7 @@ class TemplateFormsTest extends TestCase
         config(['filesystems.disks.public.root' => $this->diskRoot]);
         Storage::forgetDisk('public');
         $this->withoutVite();
+        config(['starter.samples' => true]);
         $this->withoutDefer();
         Mail::fake();
     }
@@ -97,14 +91,6 @@ class TemplateFormsTest extends TestCase
         } finally {
             parent::tearDown();
         }
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        foreach (self::$waitingLinks as $key => $links) {
-            fwrite(STDERR, "\n[waits for products/projects] ".$key.': '.implode('; ', array_unique($links)));
-        }
-        parent::tearDownAfterClass();
     }
 
     public static function templates(): array
@@ -169,19 +155,9 @@ class TemplateFormsTest extends TestCase
             $html[$page->slug] = $this->get($host.'/'.$page->slug)->assertOk()->getContent();
         }
         $ids = array_map(fn (string $h) => array_flip($this->ids($h)), $html);
-        // Sections that wait for the owner's products or projects are not drawn on a new site, so a
-        // link to them has no target yet. They are allowed (and listed in waiting()) but nothing else.
-        $waiting = [];
-        foreach ($pages as $page) {
-            foreach ($page->published ?? [] as $section) {
-                if (empty($section['hidden']) && in_array($section['type'], self::CATALOGUE_SECTIONS, true)) {
-                    $waiting[$page->slug][SectionView::anchor($section, $section['settings'] ?? [])] = $section['type'];
-                }
-            }
-        }
         foreach ($html as $slug => $page) {
             foreach ($this->links($page) as [$href, $text]) {
-                $this->assertLinkWorks($key, $slug === '' ? 'home' : $slug, $href, $text, $host, $ids, $waiting);
+                $this->assertLinkWorks($key, $slug === '' ? 'home' : $slug, $href, $text, $host, $ids);
             }
         }
 
@@ -227,7 +203,7 @@ class TemplateFormsTest extends TestCase
 
     // ── helpers ────────────────────────────────────────────────────────────────────────────
 
-    private function assertLinkWorks(string $key, string $page, string $href, string $text, string $host, array $ids, array $waiting): void
+    private function assertLinkWorks(string $key, string $page, string $href, string $text, string $host, array $ids): void
     {
         $where = $key.' '.$page.' "'.$text.'" → '.$href;
         $this->assertNotSame('', $href, $where.': a link without an address');
@@ -251,11 +227,6 @@ class TemplateFormsTest extends TestCase
                 return;
             }
             $this->assertArrayHasKey($slug, $ids, $where.': no such page');
-        }
-        if ($fragment !== '' && ! isset($ids[$slug][$fragment]) && isset($waiting[$slug][$fragment])) {
-            self::$waitingLinks[$key][] = $page.' "'.$text.'" → #'.$fragment.' ('.$waiting[$slug][$fragment].')';
-
-            return;
         }
         if ($fragment !== '') {
             $this->assertArrayHasKey($fragment, $ids[$slug], $where.': no such section on '.($slug === '' ? 'home' : $slug));

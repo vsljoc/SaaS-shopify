@@ -280,3 +280,7 @@
 .lead-preview { color: var(--ink-2, inherit); }
 .lead-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 .lead-details { margin-top: 16px; }
+
+/* Sample products or projects a new site started with (StarterContent) */
+.sample-note { justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
+.sample-note p { margin: 0; flex: 1 1 320px; }

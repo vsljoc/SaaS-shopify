@@ -8,6 +8,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Site\PresetInstaller;
 use App\Site\SitePresets;
+use App\Site\StarterContent;
 use App\Site\TemplateAssets;
 use App\Site\TemplateRegistry;
 use App\Support\TenantMigrator;
@@ -57,7 +58,9 @@ class ProvisionTenant implements ShouldQueue
                 // A template workspace keeps the template's sample addresses (…@….example), so the
                 // platform owner's address never ends up in a released template.
                 $preset = $this->starterPreset($tenant, is_string($ownerEmail) && ! ($tenant->template_workspace ?? false) ? $ownerEmail : null);
-                $migrator->inSchema($central, $tenant, fn (Connection $schema) => $this->seedStarterContent($schema, $tenant, $preset));
+                // Samples read the template registry (central), so they are picked here too.
+                $samples = app(StarterContent::class)->samples($preset, (string) ($preset['theme']['template_key'] ?? $tenant->template_key ?? ''), (string) $tenant->site_type);
+                $migrator->inSchema($central, $tenant, fn (Connection $schema) => $this->seedStarterContent($schema, $tenant, $preset, $samples));
 
                 $tenant->domains()->create(['domain' => $tenant->platform_host]);
                 $tenant->status = 'active';
@@ -89,15 +92,21 @@ class ProvisionTenant implements ShouldQueue
         return app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail]);
     }
 
-    /** Installs the preset and copies the template's pictures into the site's media library. */
-    private function seedStarterContent(Connection $schema, Tenant $tenant, array $preset): void
+    /** Installs the preset, copies the template's pictures into the media library and adds the sample products or projects. */
+    private function seedStarterContent(Connection $schema, Tenant $tenant, array $preset, array $samples): void
     {
         if ($schema->table('site_pages')->exists()) {
             return;
         }
         $copied = app(TemplateAssets::class)->copyToSite($tenant, $preset['assets'] ?? []);
         $this->copiedFiles = $copied['files'];
+        // Sample products or projects, the same ones the template's preview shows (StarterContent).
+        $starter = app(StarterContent::class);
+        $kind = (string) $tenant->site_type;
+        $art = $starter->copyArt($tenant, $samples);
+        $this->copiedFiles = array_merge($this->copiedFiles, $art['files']);
         app(PresetInstaller::class)->install($schema, $preset, null, $copied['rows']);
+        $starter->seed($schema, $kind, $samples, $copied['rows'], $art['paths']);
     }
 
     public function failed(?Throwable $failure): void

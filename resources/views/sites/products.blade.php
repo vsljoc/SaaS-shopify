@@ -35,6 +35,17 @@
         @endif
     </div>
 
+
+    @if (($list['counts']['samples'] ?? 0) > 0)
+        <div class="alert alert--info sample-note" role="status">
+            <p><strong>{{ ($list['counts']['samples'] ?? 0) }} sample {{ \Illuminate\Support\Str::plural('product', ($list['counts']['samples'] ?? 0)) }} from your template</strong> make the site look ready. Edit them into your own, or remove them all when you have added yours.</p>
+            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="Remove all {{ ($list['counts']['samples'] ?? 0) }} sample {{ \Illuminate\Support\Str::plural('product', ($list['counts']['samples'] ?? 0)) }}? Your own products stay.">
+                @csrf @method('DELETE')
+                <button class="btn btn--secondary btn--sm" type="submit">Remove samples</button>
+            </form>
+        </div>
+    @endif
+
     @if ($all > 0)
         <form class="cat-filters" method="get" action="{{ route('sites.products', $site->id) }}" role="search" aria-label="Find products">
             <div class="field cat-filters__search">
@@ -110,6 +121,7 @@
                             </div></td>
                             <td class="c-status" data-label="Status">
                                 @if ($product['status'] === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif
+                                @if ($product['sample'] ?? false)<span class="badge badge--warn" title="From your template. Replace it with your own product or remove all samples.">Sample</span>@endif
                                 <span class="cat-varcount">{{ $product['variants'] }} {{ \Illuminate\Support\Str::plural('variant', $product['variants']) }}</span>
                             </td>
                             <td class="c-price r" data-label="Price">{{ \App\Support\Money::format($product['price_minor'], $product['currency']) }}@if ($off !== null)<span class="cat-note"><s class="cat-was">{{ \App\Support\Money::format($mrp, $product['currency']) }}</s> {{ $off }}% off</span>@endif</td>

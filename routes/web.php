@@ -127,6 +127,9 @@ Route::middleware('central')->group(function () {
             Route::delete('/collections/{collectionId}', [SiteCollectionController::class, 'destroy'])
                 ->whereNumber('collectionId')->name('sites.collections.destroy');
         });
+        // The sample products or projects a new site started with (StarterContent).
+        Route::delete('/sites/{tenantId}/samples', [\App\Http\Controllers\SiteSampleController::class, 'destroy'])
+            ->whereUuid('tenantId')->name('sites.samples.destroy');
         // Leads: messages visitors send through the site's forms (design/notes/LEADS.md).
         Route::prefix('/sites/{tenantId}/leads')->whereUuid('tenantId')->group(function () {
             Route::get('/', [SiteLeadController::class, 'index'])->name('sites.leads');

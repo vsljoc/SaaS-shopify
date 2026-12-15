@@ -172,6 +172,9 @@ class TemplatePackService
                     $template->forceFill($details)->save();
                 }
 
+                // The preset names its own template (theme.template_key): the registry must know the row
+                // that was just written, or a long-running process validates against a stale list.
+                $this->registry->refresh();
                 $version = $template->version + 1;
                 $preset = $pack['preset'];
                 $preset['assets'] = $this->copyPictures($preset['assets'] ?? [], $folder, $key, $version, $written);
