@@ -68,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -317,6 +317,64 @@
     };
     inField.addEventListener('change', sync);
     sync();
+  });
+
+  // Site forms ([data-sf-lead-form]: Contact, Sign-up, Stay enquiry; design/notes/LEADS.md). Sent
+  // with fetch: errors show under their fields and the form gives way to its thank-you line. Without
+  // script it posts and the server sends the visitor back with the same states. In the editor,
+  // previews and template demos (data-sf-inert) it sends nothing.
+  $$('[data-sf-lead-form]').forEach((form) => {
+    if (form.hasAttribute('data-sf-inert')) { form.addEventListener('submit', (e) => e.preventDefault()); return; }
+    const box = form.closest('[data-sf-lead]');
+    const done = box && box.querySelector('[data-sf-lead-done]');
+    const general = form.querySelector('[data-sf-lead-error]');
+    const button = form.querySelector('button[type="submit"]');
+    const clear = () => {
+      form.querySelectorAll('[data-sf-lead-err]').forEach((el) => { el.hidden = true; el.textContent = ''; });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+      if (general) { general.hidden = true; general.textContent = ''; }
+    };
+    const show = (errors) => {
+      let first = null;
+      Object.entries(errors || {}).forEach(([name, list]) => {
+        const text = Array.isArray(list) ? list[0] : String(list);
+        const slot = form.querySelector('[data-sf-lead-err="' + name + '"]');
+        const field = form.querySelector('[name="' + name + '"]');
+        if (slot && field) {
+          slot.textContent = text; slot.hidden = false;
+          field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', slot.id);
+          first = first || field;
+        } else if (general) { general.textContent = text; general.hidden = false; }
+      });
+      if (first) first.focus();
+    };
+    form.addEventListener('submit', (e) => {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      if (button && button.getAttribute('aria-busy') === 'true') return;
+      clear();
+      if (button) button.setAttribute('aria-busy', 'true');
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+        .then((res) => res.json().catch(() => ({})).then((body) => ({ res, body })))
+        .then(({ res, body }) => {
+          if (res.ok && body.ok) {
+            if (done) {
+              const line = done.querySelector('span');
+              if (line && body.message) line.textContent = body.message;
+              form.hidden = true; done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus();
+            }
+            return;
+          }
+          if (res.status === 422) { show(body.errors); return; }
+          if (res.status === 419) { show({ form: 'This page was open a long time. Please reload it and send again.' }); return; }
+          if (res.status === 429) { show({ form: 'Too many messages in a short time. Please wait a minute and try again.' }); return; }
+          show({ form: 'Something went wrong. Please try again in a moment.' });
+        })
+        .catch(() => show({ form: 'We could not reach the site. Check your connection and try again.' }))
+        .finally(() => { if (button) button.removeAttribute('aria-busy'); });
+    });
+    // Back from the server with errors (no script path): start at the first field to fix.
+    if (form.hasAttribute('data-sf-lead-errors')) { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus({ preventScroll: true }); }
   });
 
   // Typed suggestions ([data-sf-hints] on an empty search box): each hint is typed, held, then erased

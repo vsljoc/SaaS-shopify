@@ -805,7 +805,7 @@
                         "hidden": false,
                         "settings": {
                             "text": "Tell us which model you would like to drive and when suits you. We will bring the car to you or meet you at the showroom.",
-                            "email": "drive@yourbrand.in",
+                            "email": "drive@corsa.example",
                             "phone": "+91 00000 00000",
                             "anchor": "",
                             "address": "Your showroom address\nCity, State PIN",
@@ -816,7 +816,13 @@
                                 "page": null
                             },
                             "background": "",
-                            "button_label": "Send request"
+                            "button_label": "Send request",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send request",
+                            "success_text": "Thank you! We will call you to fix a time for your test drive.",
+                            "notify_email": ""
                         }
                     }
                 ],
@@ -966,7 +972,7 @@
                     "hidden": false,
                     "settings": {
                         "text": "Grand tourers, roadsters and electric cars, built to order.",
-                        "email": "hello@yourbrand.in",
+                        "email": "hello@corsa.example",
                         "phone": "+91 00000 00000",
                         "heading": "Corsa",
                         "show_menu": true,

@@ -45,6 +45,7 @@ final class Registry
         Types\FeaturedProject::class,
         Types\Proof::class,
         Types\Contact::class,
+        Types\Signup::class,
         Types\StayEnquiry::class,
         Types\Spacer::class,
     ];

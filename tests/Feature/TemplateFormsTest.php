@@ -1,0 +1,350 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\NewLead;
+use App\Models\Tenant;
+use App\Models\Tenant\SiteLead;
+use App\Models\Tenant\SitePage;
+use App\Models\User;
+use App\Repositories\SiteThemeRepository;
+use App\Site\Sections\SectionView;
+use DOMDocument;
+use DOMXPath;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Modules\Tanent\Jobs\ProvisionTenant;
+use Modules\Tanent\Services\TenantServiceInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+/**
+ * Every template, end to end (design/notes/LEADS.md): its demo shows the forms but never sends;
+ * a site made from it has no sample addresses left, every button and link on its published pages
+ * opens a page or a section that exists, and every form takes a message into Leads and emails
+ * the owner. Same disposable PostgreSQL setup as PageBuilderTest.
+ */
+class TemplateFormsTest extends TestCase
+{
+    /** Template key => [kind, forms the published site shows (with a searched stay for Hotel 2)]. */
+    public const TEMPLATES = [
+        'dynamic-business-professional' => ['dynamic_website', 3],
+        'dynamic-creative-portfolio' => ['dynamic_website', 2],
+        'ecommerce-modern-store' => ['ecommerce', 2],
+        'ecommerce-editorial-boutique' => ['ecommerce', 2],
+        'handloom-boutique' => ['ecommerce', 2],
+        'noir-reserve' => ['ecommerce', 2],
+        'swarna-jewels' => ['ecommerce', 1],
+        'corsa-motors' => ['dynamic_website', 1],
+        'pulse-fitness' => ['dynamic_website', 1],
+        'tadka-kitchen' => ['ecommerce', 1],
+        'haveli-stays' => ['dynamic_website', 1],
+        'hotel-2' => ['dynamic_website', 2],
+        'food-2' => ['dynamic_website', 1],
+    ];
+
+    /** First path segments the store answers itself (not page-builder pages). */
+    /** Sections that only show once the site has products or projects. */
+    private const CATALOGUE_SECTIONS = ['featured-products', 'product-tabs', 'collection-row', 'category-tiles', 'projects', 'featured-project'];
+
+    /** Links that point at such a section on a new, empty site (printed by tearDownAfterClass). */
+    private static array $waitingLinks = [];
+
+    private const STORE_PATHS = ['shop', 'search', 'cart', 'account', 'checkout', 'order', 'products', 'collections', 'work'];
+
+    private array $schemas = [];
+    private User $owner;
+    private string $diskRoot = '';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $database = getenv('PROVISIONING_TEST_DATABASE');
+        if (! $database) {
+            $this->markTestSkipped('Set PROVISIONING_TEST_DATABASE to opt into disposable PostgreSQL tests.');
+        }
+        $this->assertSame('pgsql', DB::getDefaultConnection());
+        $this->assertStringEndsWith('_test', $database);
+        $schema = 'provision_test_'.bin2hex(random_bytes(12));
+        DB::statement('create schema '.$schema);
+        $this->schemas[] = $schema;
+        DB::statement('set search_path to '.$schema);
+        $this->assertSame(0, Artisan::call('migrate', ['--force' => true]), Artisan::output());
+        $this->owner = User::factory()->create([
+            'role' => 'admin', 'email' => 'owner@brand.test', 'city' => 'A', 'state' => 'B', 'country' => 'C', 'postal_code' => '123456',
+        ]);
+        $this->diskRoot = storage_path('framework/testing/disks/template-forms-'.bin2hex(random_bytes(6)));
+        config(['filesystems.disks.public.root' => $this->diskRoot]);
+        Storage::forgetDisk('public');
+        $this->withoutVite();
+        $this->withoutDefer();
+        Mail::fake();
+    }
+
+    protected function tearDown(): void
+    {
+        try {
+            tenancy()->end();
+            foreach (array_reverse($this->schemas) as $schema) {
+                DB::statement('drop schema if exists '.$schema.' cascade');
+            }
+            if ($this->diskRoot !== '') {
+                File::deleteDirectory($this->diskRoot);
+            }
+        } finally {
+            parent::tearDown();
+        }
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        foreach (self::$waitingLinks as $key => $links) {
+            fwrite(STDERR, "\n[waits for products/projects] ".$key.': '.implode('; ', array_unique($links)));
+        }
+        parent::tearDownAfterClass();
+    }
+
+    public static function templates(): array
+    {
+        return array_combine(array_keys(self::TEMPLATES), array_map(fn ($k) => [$k], array_keys(self::TEMPLATES)));
+    }
+
+    public function test_every_template_is_covered(): void
+    {
+        $packs = array_map('basename', glob(resource_path('template-packs/*'), GLOB_ONLYDIR));
+        $builtIns = array_map(fn ($f) => basename($f, '.json'), glob(resource_path('templates/*.json')));
+        $this->assertEqualsCanonicalizing(array_merge($packs, $builtIns), array_keys(self::TEMPLATES), 'a new template gets a line in TEMPLATES');
+    }
+
+    #[DataProvider('templates')]
+    public function test_the_demo_shows_the_forms_but_never_sends(string $key): void
+    {
+        $this->install($key);
+        $this->actingAs($this->owner);
+        $forms = 0;
+        foreach ($this->slugs($key) as $slug) {
+            $html = $this->get('http://127.0.0.1/templates/'.$key.'/preview'.($slug === '' ? '' : '?page='.$slug))->assertOk()->getContent();
+            $this->assertStringNotContainsString('action="/forms/', $html, $key.' '.$slug.': a demo never posts');
+            $count = substr_count($html, 'data-sf-lead-form');
+            $this->assertSame($count, preg_match_all('/data-sf-lead-form\s+data-sf-inert/', $html), $key.' '.$slug.': every demo form is inert');
+            $forms += $count;
+        }
+        // Hotel 2's enquiry form needs a searched stay, which a demo page link does not carry.
+        $this->assertSame(self::TEMPLATES[$key][1] - ($key === 'hotel-2' ? 1 : 0), $forms, $key.': forms in the demo');
+    }
+
+    #[DataProvider('templates')]
+    public function test_a_site_from_the_template_has_working_links_and_forms(string $key): void
+    {
+        [$kind, $expectedForms] = self::TEMPLATES[$key];
+        $this->install($key);
+        $site = $this->site($key, $kind);
+
+        // No sample address is left: …@….example became the owner's email.
+        [$theme, $pages] = $this->inTenant($site, fn () => [
+            app(SiteThemeRepository::class)->readCurrentTenant()['published'],
+            SitePage::query()->orderBy('sort_order')->get(),
+        ]);
+        $everything = json_encode([$theme, $pages->pluck('published')->all()]);
+        $this->assertStringNotContainsString('.example', $everything, $key);
+        $this->assertDoesNotMatchRegularExpression('/@your[a-z]+\.in/', $everything, $key.': pack sample emails are @….example');
+        $this->assertStringContainsString('owner@brand.test', $everything);
+
+        // Every page opens, and every link on it goes somewhere real.
+        $host = 'http://'.$site->platform_host;
+        $html = [];
+        foreach ($pages as $page) {
+            $html[$page->slug] = $this->get($host.'/'.$page->slug)->assertOk()->getContent();
+        }
+        $ids = array_map(fn (string $h) => array_flip($this->ids($h)), $html);
+        // Sections that wait for the owner's products or projects are not drawn on a new site, so a
+        // link to them has no target yet. They are allowed (and listed in waiting()) but nothing else.
+        $waiting = [];
+        foreach ($pages as $page) {
+            foreach ($page->published ?? [] as $section) {
+                if (empty($section['hidden']) && in_array($section['type'], self::CATALOGUE_SECTIONS, true)) {
+                    $waiting[$page->slug][SectionView::anchor($section, $section['settings'] ?? [])] = $section['type'];
+                }
+            }
+        }
+        foreach ($html as $slug => $page) {
+            foreach ($this->links($page) as [$href, $text]) {
+                $this->assertLinkWorks($key, $slug === '' ? 'home' : $slug, $href, $text, $host, $ids, $waiting);
+            }
+        }
+
+        // Every form posts to Leads; each message is kept and emailed to the owner.
+        $sent = 0;
+        foreach ($html as $slug => $page) {
+            $url = $host.'/'.$slug;
+            if (str_contains($page, 'sf-sec-enquiry')) {
+                $url .= '?destination=Goa&check_in='.now('Asia/Kolkata')->addDays(4)->format('Y-m-d').'&check_out='.now('Asia/Kolkata')->addDays(6)->format('Y-m-d').'&guests=2&rooms=1';
+                $page = $this->get($url)->assertOk()->getContent();
+            }
+            foreach ($this->forms($page) as $form) {
+                $this->assertStringNotContainsString('data-sf-inert', $form['tag'], $key.': live forms send');
+                $this->travel(5)->seconds();
+                $input = ['_t' => $form['token'], 'email' => 'visitor'.$sent.'@client.test'];
+                foreach (['name' => 'Ravi Kumar', 'phone' => '+91 98200 11111', 'message' => 'Hello from the '.$key.' test'] as $field => $value) {
+                    if (str_contains($form['html'], 'name="'.$field.'"')) {
+                        $input[$field] = $value;
+                    }
+                }
+                $input += $form['hidden'];
+                $this->from($url)->post($host.$form['action'], $input)->assertRedirect()->assertSessionHas('lead_sent', $form['section']);
+                $this->travel(15)->seconds(); // stays under the 5-a-minute limit of the form route
+                $sent++;
+            }
+        }
+        $this->assertSame($expectedForms, $sent, $key.': forms on the published site');
+        $leads = $this->inTenant($site, fn () => SiteLead::query()->get());
+        $this->assertCount($expectedForms, $leads, $key.': every message is kept');
+        Mail::assertSent(NewLead::class, $expectedForms);
+        Mail::assertSent(NewLead::class, fn (NewLead $m) => $m->hasTo('owner@brand.test'));
+        if ($key === 'hotel-2') {
+            $this->assertSame('Goa', $leads->firstWhere('kind', 'enquiry')?->fields['Where']);
+        }
+        if ($key === 'noir-reserve') {
+            $this->assertSame(['contact', 'signup'], $leads->pluck('kind')->sort()->values()->all());
+        }
+
+        // The owner finds them in the inbox.
+        $this->actingAs($this->owner)->get('http://127.0.0.1/sites/'.$site->id.'/leads')->assertOk()
+            ->assertSee('aria-label="'.$expectedForms.' new '.($expectedForms === 1 ? 'message' : 'messages').'"', false);
+    }
+
+    // ── helpers ────────────────────────────────────────────────────────────────────────────
+
+    private function assertLinkWorks(string $key, string $page, string $href, string $text, string $host, array $ids, array $waiting): void
+    {
+        $where = $key.' '.$page.' "'.$text.'" → '.$href;
+        $this->assertNotSame('', $href, $where.': a link without an address');
+        $this->assertNotSame('#', $href, $where.': a link to nowhere');
+        if (str_starts_with($href, $host)) {
+            $href = substr($href, strlen($host)) ?: '/';
+        }
+        if (preg_match('#^(https?:|mailto:|tel:|//)#i', $href)) {
+            $this->assertDoesNotMatchRegularExpression('#^mailto:[^?]*@(your[a-z]+\.in|[a-z0-9.-]*\.example)\b#i', $href, $where.': sample email');
+
+            return;
+        }
+        $path = (string) parse_url($href, PHP_URL_PATH);
+        $fragment = (string) parse_url($href, PHP_URL_FRAGMENT);
+        if (str_starts_with($href, '#')) {
+            $slug = $page === 'home' ? '' : $page;
+        } else {
+            $slug = trim($path, '/');
+            $first = explode('/', $slug)[0];
+            if (in_array($first, self::STORE_PATHS, true)) {
+                return;
+            }
+            $this->assertArrayHasKey($slug, $ids, $where.': no such page');
+        }
+        if ($fragment !== '' && ! isset($ids[$slug][$fragment]) && isset($waiting[$slug][$fragment])) {
+            self::$waitingLinks[$key][] = $page.' "'.$text.'" → #'.$fragment.' ('.$waiting[$slug][$fragment].')';
+
+            return;
+        }
+        if ($fragment !== '') {
+            $this->assertArrayHasKey($fragment, $ids[$slug], $where.': no such section on '.($slug === '' ? 'home' : $slug));
+        }
+    }
+
+    /** Imports the template's pack (built-in templates are in the database already). */
+    private function install(string $key): void
+    {
+        if (is_dir(resource_path('template-packs/'.$key))) {
+            $this->assertSame(0, Artisan::call('templates:import', ['keys' => [$key]]), Artisan::output());
+        }
+    }
+
+    /** Page slugs of the template's preset, in order. */
+    private function slugs(string $key): array
+    {
+        $file = is_dir(resource_path('template-packs/'.$key))
+            ? json_decode((string) file_get_contents(resource_path('template-packs/'.$key.'/template.json')), true)['preset']
+            : json_decode((string) file_get_contents(resource_path('templates/'.$key.'.json')), true);
+
+        return array_map(fn (array $p) => (string) $p['slug'], $file['pages']);
+    }
+
+    private function site(string $key, string $kind): Tenant
+    {
+        $tenant = app(TenantServiceInterface::class)->createTenant($this->owner, [
+            'store_name' => 'Brand', 'domain' => 'tf-'.substr(md5($key), 0, 10), 'template_key' => $key,
+        ], $kind);
+        $this->schemas[] = $tenant->schema_name;
+        (new ProvisionTenant($tenant->id))->handle();
+        $site = Tenant::query()->findOrFail($tenant->id);
+        $this->actingAs($this->owner)->postJson('http://127.0.0.1/sites/'.$site->id.'/editor/publish')->assertOk();
+        auth()->logout();
+
+        return $site;
+    }
+
+    /** @return list<string> */
+    private function ids(string $html): array
+    {
+        preg_match_all('/\sid="([^"]+)"/', $html, $m);
+
+        return $m[1];
+    }
+
+    /** Links in the page's header, main content and footer. @return list<array{0: string, 1: string}> */
+    private function links(string $html): array
+    {
+        $xp = $this->xpath($html);
+        $links = [];
+        foreach ($xp->query('//header//a | //main//a | //footer//a | //*[contains(@class, "sf-announce")]//a') as $a) {
+            $links[] = [$a->hasAttribute('href') ? $a->getAttribute('href') : '', trim((string) preg_replace('/\s+/', ' ', $a->textContent))];
+        }
+
+        return $links;
+    }
+
+    /** Live site forms on a page. @return list<array{action: string, section: string, token: string, tag: string, html: string, hidden: array}> */
+    private function forms(string $html): array
+    {
+        $xp = $this->xpath($html);
+        $forms = [];
+        foreach ($xp->query('//form[@data-sf-lead-form]') as $form) {
+            $action = $form->getAttribute('action');
+            $this->assertMatchesRegularExpression('#^/forms/\d+/[A-Za-z0-9_-]+$#', $action);
+            $hidden = [];
+            foreach ($xp->query('.//input[@type="hidden"]', $form) as $input) {
+                $hidden[$input->getAttribute('name')] = $input->getAttribute('value');
+            }
+            $markup = $form->ownerDocument->saveHTML($form);
+            $forms[] = [
+                'action' => $action, 'section' => explode('/', $action)[3], 'token' => $hidden['_t'] ?? '',
+                'tag' => substr($markup, 0, (int) strpos($markup, '>') + 1), 'html' => $markup,
+                'hidden' => array_diff_key($hidden, ['_t' => 1, '_token' => 1]),
+            ];
+        }
+
+        return $forms;
+    }
+
+    private function xpath(string $html): DOMXPath
+    {
+        $dom = new DOMDocument;
+        libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8"?>'.$html);
+        libxml_clear_errors();
+
+        return new DOMXPath($dom);
+    }
+
+    private function inTenant(Tenant $site, callable $callback): mixed
+    {
+        tenancy()->initialize($site);
+        try {
+            return $callback();
+        } finally {
+            tenancy()->end();
+        }
+    }
+}

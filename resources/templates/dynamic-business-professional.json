@@ -276,7 +276,13 @@
                         },
                         "button_label": "Write to us",
                         "background": "",
-                        "anchor": "contact"
+                        "anchor": "contact",
+                        "form": true,
+                        "form_phone": true,
+                        "form_message": true,
+                        "submit_label": "Send message",
+                        "success_text": "Thank you! We will reply within one working day.",
+                        "notify_email": ""
                     },
                     "blocks": []
                 }
@@ -745,7 +751,13 @@
                         },
                         "button_label": "Write to us",
                         "background": "",
-                        "anchor": "contact"
+                        "anchor": "contact",
+                        "form": true,
+                        "form_phone": true,
+                        "form_message": true,
+                        "submit_label": "Send message",
+                        "success_text": "Thank you! We will reply within one working day.",
+                        "notify_email": ""
                     },
                     "blocks": []
                 }
@@ -775,7 +787,13 @@
                         },
                         "button_label": "Write to us",
                         "background": "",
-                        "anchor": "contact"
+                        "anchor": "contact",
+                        "form": true,
+                        "form_phone": true,
+                        "form_message": true,
+                        "submit_label": "Send message",
+                        "success_text": "Thank you! We will reply within one working day.",
+                        "notify_email": ""
                     },
                     "blocks": []
                 },

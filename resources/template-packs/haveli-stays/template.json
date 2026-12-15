@@ -732,7 +732,7 @@
                         "settings": {
                             "heading": "Book a stay or ask us anything",
                             "text": "Tell us your dates, the number of guests and anything we can arrange. We reply within a few hours.",
-                            "email": "stay@yourhotel.in",
+                            "email": "stay@haveli.example",
                             "phone": "+91 98765 43210",
                             "address": "Your street\nYour city",
                             "map_link": {
@@ -742,7 +742,13 @@
                             },
                             "button_label": "Send enquiry",
                             "background": "",
-                            "anchor": "contact"
+                            "anchor": "contact",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send enquiry",
+                            "success_text": "Thank you! Our reservations team will reply about your stay soon.",
+                            "notify_email": ""
                         },
                         "blocks": []
                     }
@@ -915,7 +921,7 @@
                     "settings": {
                         "heading": "HAVELI",
                         "text": "A heritage hotel in the heart of the old city: rooms, dining, wellness and celebrations, with hospitality that feels like home.",
-                        "email": "stay@yourhotel.in",
+                        "email": "stay@haveli.example",
                         "phone": "+91 98765 43210",
                         "show_menu": true,
                         "fine_print": "",

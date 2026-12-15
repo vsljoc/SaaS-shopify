@@ -38,6 +38,30 @@ final class RenderContext
         private readonly array $assets = [],
     ) {}
 
+    /** Id of the published page being rendered on the live site (set by PublicSiteController). */
+    private ?int $pageId = null;
+
+    public function withPage(?int $pageId): self
+    {
+        $clone = clone $this;
+        $clone->pageId = $pageId;
+
+        return $clone;
+    }
+
+    /**
+     * Where a section's form sends its messages (design/notes/LEADS.md), or null when it must not
+     * send: the editor, previews, template demos and pages that are not a live published page.
+     */
+    public function leadAction(string $sectionId): ?string
+    {
+        if ($this->editing || $this->preview || $this->demo || $this->pageId === null) {
+            return null;
+        }
+
+        return route('tenant.leads.store', ['pageId' => $this->pageId, 'sectionId' => $sectionId], false);
+    }
+
     /** The store's catalogue, or null (websites, template demos). */
     public function catalogue(): ?StoreCatalogue
     {

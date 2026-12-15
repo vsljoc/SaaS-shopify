@@ -67,7 +67,7 @@ class PublicSiteController extends Controller
         $site = tenancy()->tenant;
         $page = $this->hasPageBuilder() ? $this->pages->publishedBySlugForCurrentTenant($slug) : null;
         abort_unless($page, 404);
-        $ctx = $this->contexts->forPublic($site, $request);
+        $ctx = $this->contexts->forPublic($site, $request)->withPage((int) $page->id);
 
         return response()->view('sites.page', [
             'page' => SitePreviewService::pageData($page),

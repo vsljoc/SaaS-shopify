@@ -200,3 +200,10 @@ pictures, accent, announcement and footer move into the preset structure, keepin
 - `php artisan sites:migrate {--site=}` runs pending tenant migrations on every active site
   (same steps as `ProvisionTenant`: set `search_path`, `migrate --path` base + category folder).
 - `php artisan sites:convert-to-pages {--site=} {--force}`.
+
+**Forms and Leads.** Contact (with `form` on), Sign-up and Stay enquiry (with `form` on, once a stay is
+searched) send visitors' messages to `POST /forms/{page}/{section}`. The messages are kept under Leads
+and emailed to the owner. Contact adds `form`, `form_phone`, `form_message`, `submit_label`,
+`success_text` and `notify_email`. Sign-up has `eyebrow`, `heading`, `text`, `ask_name`, `submit_label`,
+`note`, `success_text`, `notify_email`, `align` (centre or split), `background` and `anchor`. Stay
+enquiry adds `form`, `success_text` and `notify_email`. The whole contract is in LEADS.md.

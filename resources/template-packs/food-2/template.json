@@ -1657,7 +1657,7 @@
                         "settings": {
                             "heading": "Order or ask the kitchen",
                             "text": "Open every day, 11 am to 11 pm.",
-                            "email": "orders@yourdomain.in",
+                            "email": "orders@khaana.example",
                             "phone": "+91 98765 43210",
                             "address": "Shop 4, Food Street\nYour city",
                             "map_link": {
@@ -1667,7 +1667,13 @@
                             },
                             "button_label": "Write to us",
                             "background": "surface",
-                            "anchor": "contact"
+                            "anchor": "contact",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you! The kitchen will reply to you soon.",
+                            "notify_email": ""
                         },
                         "blocks": []
                     }
@@ -1837,7 +1843,7 @@
                     "settings": {
                         "heading": "Khaana",
                         "text": "Food from your city's favourite kitchens, delivered hot.",
-                        "email": "orders@yourdomain.in",
+                        "email": "orders@khaana.example",
                         "phone": "+91 98765 43210",
                         "show_menu": true,
                         "fine_print": "",

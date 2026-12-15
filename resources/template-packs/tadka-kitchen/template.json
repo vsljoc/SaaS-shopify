@@ -372,9 +372,15 @@
                         "settings": {
                             "heading": "Order or ask us anything",
                             "text": "We take orders every day from 10 am to 11 pm.",
-                            "email": "hello@yourkitchen.in",
+                            "email": "hello@tadka.example",
                             "phone": "+91 98765 43210",
-                            "address": "Your street\nYour city"
+                            "address": "Your street\nYour city",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you! We will get back to you soon.",
+                            "notify_email": ""
                         },
                         "blocks": []
                     }
@@ -644,7 +650,7 @@
                     "settings": {
                         "heading": "Tadka Kitchen",
                         "text": "Home-style food cooked fresh every day, with clean ingredients and honest portions. A kitchen like home for people away from home and for busy days.",
-                        "email": "hello@yourkitchen.in",
+                        "email": "hello@tadka.example",
                         "phone": "+91 98765 43210",
                         "show_menu": true,
                         "fine_print": "",

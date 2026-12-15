@@ -83,6 +83,7 @@
                 @else
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
                 @endif
+                <a class="nav-item" href="{{ route('sites.leads', $shellSite->id) }}" @if($nav === 'leads') aria-current="page" @endif><x-icon name="mail" />Leads @if(($navCounts['leads'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['leads'] }} new {{ \Illuminate\Support\Str::plural('message', $navCounts['leads']) }}">{{ $navCounts['leads'] }}</span>@endif</a>
                 <a class="nav-item" href="{{ route('sites.design', $shellSite->id) }}" @if($nav === 'design') aria-current="page" @endif><x-icon name="design" />Design</a>
                 <a class="nav-item" href="{{ route('sites.team', $shellSite->id) }}" @if($nav === 'team') aria-current="page" @endif><x-icon name="team" />Team @cannot('invite', $shellSite)<span class="nav-note">Owner only</span>@endcannot</a>
                 @if ($isLive === false)

@@ -1,0 +1,74 @@
+# Site forms and Leads
+
+Visitors reach a site's owner through three kinds of form. Each message is kept in the site's own
+schema and emailed to the owner, who reads it under **Leads** in the dashboard.
+
+| Section | Kind | Asks for | Turned on by |
+|---|---|---|---|
+| Contact | `contact` | name, email, phone (optional, `form_phone`), message (`form_message`) | `form` |
+| Sign-up | `signup` | email, name (optional, `ask_name`) | always |
+| Stay enquiry | `enquiry` | name, email, phone and message (both optional), plus the searched stay | `form`, once a stay was searched |
+
+`form` defaults to **off** on Contact and Stay enquiry, so sections saved before forms existed keep their
+look. A new section from the builder and every template switch it on.
+
+## How a message travels
+
+1. The page renders `partials/lead-form` with `action = RenderContext::leadAction(section id)`:
+   `POST /forms/{pageId}/{sectionId}` (route `tenant.leads.store`). Only a live published page has an
+   action. In the editor, previews and template demos the form is `data-sf-inert` and sends nothing.
+2. `LeadController` → `LeadService::locate()` finds the **published, visible** section of a
+   `CollectsLeads` type on a published page. Anything else is a 404. The fields, the thank-you line and
+   the recipient come from that section's saved settings, never from the request.
+3. `LeadService::capture()` checks the following:
+   - The hidden `website` field must be empty.
+   - The `_t` token (`FormToken`, the encrypted render time) must be at least 3 s old.
+   - Bots and repeats (same section, visitor, email and message within 10 minutes) get the normal
+     thank-you, but nothing is stored.
+   - The visitor's values are validated; a mistake returns a 422 or the `lead_<section id>` error bag.
+   - Limits: 5 posts a minute per visitor (route throttle) and 60 a site per hour.
+4. The `site_leads` row stores kind, page, section, form title, name, email, phone, message, `fields`
+   (extra values, e.g. a stay's Where/When/Who), source path, status `new|read|archived`, and
+   `ip_hash`, an HMAC of the IP with the app key. The IP itself is never stored.
+5. `NewLead` is sent **after the response** (`defer`), not queued: the queue's connection follows the
+   tenant connection, and the tenant schema has no jobs table.
+   - The recipient is the section's `notify_email`; for a stay enquiry, then its `email`; else the site
+     owner's account email.
+   - Reply-To is the visitor.
+   - Visitor text is escaped for Markdown (`NewLead::plain`) and HTML.
+6. The response:
+   - Without script, a redirect back to the page at the section's anchor, with the session flash
+     `lead_sent`. The form gives way to its thank-you line.
+   - With script, `storefront.js` (`[data-sf-lead-form]`) posts with fetch and gets JSON:
+     - `{ok, message}` on success;
+     - `422 {errors}` shown under each field;
+     - 419, 429 and network errors as one line.
+
+## The inbox
+
+`/sites/{tenantId}/leads` (`SiteLeadController`, `SiteLeadService`, gate `manage`):
+- **List:** the Inbox (new and read), New and Archived tabs, a search box and a form filter.
+- **Message:** opening one marks it read. It has buttons to reply by email or on WhatsApp, archive it,
+  mark it as new, or delete it.
+- **CSV download:** follows the filters. Cells that start with `= + - @` are written as text.
+
+A site whose schema has no `site_leads` yet (`sites:migrate` not run) shows "almost ready" instead of
+failing.
+
+## Templates
+
+Every template's Contact sections have the form on, with their own button and thank-you text. Noir
+Reserve's waitlist is a Sign-up section, and Hotel 2's enquiry page has the enquiry form.
+
+Pack sample emails use `@….example`, so `SitePresets` replaces them with the owner's email on a new site.
+
+`tests/Feature/TemplateFormsTest.php` checks every template in two ways.
+- **Demo:** it shows the forms but never sends.
+- **New site from the template:**
+  - No sample email is left.
+  - Every link opens a page or section that exists.
+  - Every form stores a lead and emails the owner.
+
+On a new, empty site, links to a products or projects section (`#shop`, `#work`, `#collection`) have no
+target until the owner adds products or projects, because those sections are hidden while empty. The
+test allows these links and prints them.

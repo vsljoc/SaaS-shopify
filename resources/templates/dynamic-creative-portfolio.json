@@ -247,7 +247,7 @@
                     "type": "contact",
                     "hidden": false,
                     "settings": {
-                        "heading": "Have a project in mind? Write to",
+                        "heading": "Have a project in mind?",
                         "text": "",
                         "email": "hi@ishaanverma.example",
                         "phone": "",
@@ -259,7 +259,13 @@
                         },
                         "button_label": "",
                         "background": "",
-                        "anchor": "contact"
+                        "anchor": "contact",
+                        "form": true,
+                        "form_phone": false,
+                        "form_message": true,
+                        "submit_label": "Send message",
+                        "success_text": "Thank you! I will reply soon.",
+                        "notify_email": ""
                     },
                     "blocks": []
                 }
@@ -623,7 +629,7 @@
                     "type": "contact",
                     "hidden": false,
                     "settings": {
-                        "heading": "Have a project in mind? Write to",
+                        "heading": "Have a project in mind?",
                         "text": "I take on a small number of commissions each year. Tell me what you need and when, and I will reply within a week.",
                         "email": "hi@ishaanverma.example",
                         "phone": "",
@@ -635,7 +641,13 @@
                         },
                         "button_label": "",
                         "background": "",
-                        "anchor": "contact"
+                        "anchor": "contact",
+                        "form": true,
+                        "form_phone": false,
+                        "form_message": true,
+                        "submit_label": "Send message",
+                        "success_text": "Thank you! I will reply soon.",
+                        "notify_email": ""
                     },
                     "blocks": []
                 }

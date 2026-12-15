@@ -2068,7 +2068,7 @@
                             "heading": "Your stay",
                             "text": "Check the details below and send them to us. We reply with the best rooms and prices within a few hours.",
                             "empty_text": "Search for a place and dates to start an enquiry.",
-                            "email": "stays@yourdomain.in",
+                            "email": "stays@stays.example",
                             "whatsapp": "+91 98765 43210",
                             "email_label": "Email us about this stay",
                             "whatsapp_label": "Ask on WhatsApp",
@@ -2080,7 +2080,10 @@
                                 "url": "/"
                             },
                             "background": "",
-                            "anchor": "enquiry"
+                            "anchor": "enquiry",
+                            "form": true,
+                            "success_text": "Thank you! We got your enquiry and will reply soon.",
+                            "notify_email": ""
                         },
                         "blocks": []
                     },
@@ -2091,7 +2094,7 @@
                         "settings": {
                             "heading": "Talk to a stay expert",
                             "text": "Every day from 9 am to 9 pm.",
-                            "email": "stays@yourdomain.in",
+                            "email": "stays@stays.example",
                             "phone": "+91 98765 43210",
                             "address": "Your street\nYour city",
                             "map_link": {
@@ -2101,7 +2104,13 @@
                             },
                             "button_label": "Write to us",
                             "background": "surface",
-                            "anchor": "contact"
+                            "anchor": "contact",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you! A stay expert will reply to you soon.",
+                            "notify_email": ""
                         },
                         "blocks": []
                     }
@@ -2253,7 +2262,7 @@
                     "settings": {
                         "heading": "STAYS",
                         "text": "Hotels, homestays and resorts across India, compared and booked with care.",
-                        "email": "stays@yourdomain.in",
+                        "email": "stays@stays.example",
                         "phone": "+91 98765 43210",
                         "show_menu": true,
                         "fine_print": "",

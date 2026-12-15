@@ -7,12 +7,10 @@ use App\Site\Sections\RenderContext;
 use App\Site\Sections\Registry;
 use App\Site\Sections\Renderer;
 use App\Site\Sections\SectionValidator;
-use App\Site\Sections\Types\StayEnquiry;
 use App\Site\SiteRenderContextFactory;
 use App\Site\Stays\StaySearch;
 use DateTimeImmutable;
 use DateTimeZone;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -103,7 +101,7 @@ class StaysSectionsTest extends TestCase
 
     public function test_the_enquiry_shows_the_search_with_email_and_whatsapp_messages(): void
     {
-        $section = $this->section('stay-enquiry', ['email' => 'stay@example.com', 'whatsapp' => '+91 98765 43210', 'change_link' => $this->url('/')]);
+        $section = $this->section('stay-enquiry', ['email' => 'stay@example.com', 'whatsapp' => '+91 98765 43210', 'change_link' => $this->url('/'), 'form' => false]);
         $query = ['destination' => 'Jaipur', 'check_in' => now('Asia/Kolkata')->addDays(3)->format('Y-m-d'), 'check_out' => now('Asia/Kolkata')->addDays(5)->format('Y-m-d'), 'guests' => '2', 'rooms' => '1'];
         $html = $this->render($section, $this->ctx($query));
         $this->assertStringContainsString('<dd>Jaipur</dd>', $html);
@@ -121,20 +119,28 @@ class StaysSectionsTest extends TestCase
         $this->section('stay-enquiry', ['whatsapp' => '123']);
     }
 
-    public function test_a_registered_booking_route_turns_the_enquiry_into_a_form(): void
+    public function test_with_the_form_on_a_searched_stay_gets_an_enquiry_form(): void
     {
-        Route::post('/stays/enquiry', fn () => 'ok')->name(StayEnquiry::ROUTE);
-        app('router')->getRoutes()->refreshNameLookups();
+        // Sending is covered by LeadsTest; here: what the form carries, and that it only sends on a live page.
         $section = $this->section('stay-enquiry', ['email' => 'stay@example.com']);
+        $this->assertTrue($section['settings']['form'], 'new enquiry sections have the form on');
         $query = ['destination' => 'Goa', 'check_in' => now('Asia/Kolkata')->addDay()->format('Y-m-d')];
 
         $html = $this->render($section, $this->ctx($query));
-        $this->assertStringContainsString('method="post"', $html);
+        $this->assertStringContainsString('data-sf-lead-form', $html);
         $this->assertStringContainsString('name="_token"', $html);
         $this->assertStringContainsString('<input type="hidden" name="destination" value="Goa">', $html);
         $this->assertStringContainsString('name="email"', $html);
+        $this->assertStringContainsString('name="website"', $html, 'the bot trap');
+        $this->assertStringContainsString('Or ask directly', $html, 'email stays as the other way to ask');
+        $this->assertMatchesRegularExpression('/data-sf-lead-form\s+data-sf-inert/', $html, 'not a live page: it sends nothing');
 
-        $this->assertStringNotContainsString('<form', $this->render($section, $this->ctx($query, demo: true)), 'template demos never post');
+        $live = $this->render($section, $this->ctx($query)->withPage(7));
+        $this->assertStringContainsString('action="/forms/7/'.$section['id'].'"', $live);
+        $this->assertStringNotContainsString('data-sf-inert', $live);
+        $this->assertStringContainsString('data-sf-inert', $this->render($section, $this->ctx($query, demo: true)->withPage(7)), 'template demos never post');
+
+        $this->assertStringNotContainsString('<form', $this->render($section, $this->ctx()), 'nothing searched, nothing to ask about');
     }
 
     public function test_trust_cards_count_up_figures_with_digits(): void
