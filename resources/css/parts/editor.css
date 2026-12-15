@@ -697,3 +697,15 @@
   .ed-tpl__long, .ed-tpl__wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ed-tpl__short { display: inline; }
 }
+
+/* Apply a template: the three ways in the dialog, and the undo line in Theme */
+.ed-tpl-modes { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.ed-tpl-mode { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.ed-tpl-mode:hover { border-color: var(--ink-3, #9aa3ad); }
+.ed-tpl-mode:has(input:checked) { border-color: var(--ink); background: var(--surface, #f6f7f9); box-shadow: inset 0 0 0 1px var(--ink); }
+.ed-tpl-mode input { margin-top: 3px; flex: none; accent-color: var(--ink); }
+.ed-tpl-mode span { display: grid; gap: 4px; }
+.ed-tpl-mode strong { font-size: 14px; }
+.ed-tpl-mode small { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.ed-tpl-undo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface, #f6f7f9); font-size: 13px; }
+.ed-tpl-undo p { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--muted); }

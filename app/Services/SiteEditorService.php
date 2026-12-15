@@ -48,6 +48,7 @@ class SiteEditorService
             $snapshot['projects'] = $kind === 'dynamic_website' ? $this->projects->pickerForCurrentTenant() : [];
             // Stores: every category and collection, for link pickers and catalogue fields.
             $snapshot['catalogue'] = $kind === 'ecommerce' ? CataloguePicker::forCurrentTenant() : ['categories' => [], 'collections' => []];
+            $snapshot['template_undo'] = app(SiteTemplateApplyService::class)->undoInfoForCurrentTenant();
 
             return $snapshot;
         });
@@ -92,6 +93,8 @@ class SiteEditorService
                 'thumbnail' => global_asset($t['thumbnail']), 'accent' => $t['theme']['accent'],
             ], ($workspace = $this->workspaceTemplate($site)) !== null ? [$workspace] : array_values($this->templates->allFor($kind)))),
             'workspace' => $workspace !== null ? self::workspaceSummary($workspace) : null,
+            // The last template put on the site that can still be undone (SiteTemplateApplyService).
+            'template_undo' => $snapshot['template_undo'],
             'urls' => $this->urls($site),
         ];
     }
@@ -173,6 +176,8 @@ class SiteEditorService
             'pages' => route('sites.editor.pages.store', $id),
             'page' => $base.'/pages/{id}',
             'theme' => route('sites.editor.theme', $id),
+            'template' => route('sites.editor.template', $id),
+            'template_undo' => route('sites.editor.template.undo', $id),
             'publish' => route('sites.editor.publish', $id),
             'revisions' => route('sites.editor.revisions', $id),
             'restore' => $base.'/revisions/{id}/restore',

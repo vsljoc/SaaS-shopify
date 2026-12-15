@@ -142,10 +142,16 @@
                         <p class="error" x-show="err('theme:template_key')" x-text="err('theme:template_key')"></p>
                         <div class="tpl-pick tpl-pick--compact">
                             <template x-for="t in templates" :key="t.key">
-                                <label class="tpl-card"><input type="radio" name="th-template" :value="t.key" :checked="theme.template_key === t.key" x-on:change="theme.template_key = t.key; themeInput('theme:template_key')"><span class="tpl-card__shot" :style="t.thumbnail ? 'background-image:url(' + JSON.stringify(t.thumbnail) + ')' : ''" aria-hidden="true"></span><span class="tpl-card__body"><strong><span x-text="t.name"></span><span class="tpl-card__tick">In use</span></strong><span x-text="t.description"></span></span></label>
+                                <label class="tpl-card" x-on:click.prevent="chooseTemplate(t)" x-on:keydown.enter.prevent="chooseTemplate(t)" x-on:keydown.space.prevent="chooseTemplate(t)"><input type="radio" name="th-template" :value="t.key" :checked="theme.template_key === t.key" x-on:change.prevent="chooseTemplate(t)"><span class="tpl-card__shot" :style="t.thumbnail ? 'background-image:url(' + JSON.stringify(t.thumbnail) + ')' : ''" aria-hidden="true"></span><span class="tpl-card__body"><strong><span x-text="t.name"></span><span class="tpl-card__tick">In use</span></strong><span x-text="t.description"></span></span></label>
                             </template>
                         </div>
-                        <p class="hint" id="th-template-hint">Changes the fonts, colours and layout of every page. Your words and pictures stay.</p>
+                        <p class="hint" id="th-template-hint">Choose a template to put its pages and sections on your site, add its pages, or use only its look. You can undo it.</p>
+                        <template x-if="templateUndo">
+                            <div class="ed-tpl-undo">
+                                <p><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span x-text="(templateUndo.template || 'A template') + (templateUndo.mode === 'add' ? ' pages were added' : ' was applied') + (templateUndo.at ? ' ' + when(templateUndo.at) : '') + '.'"></span></p>
+                                <button class="btn btn--secondary btn--sm" type="button" x-on:click="undoTemplate()">Undo it</button>
+                            </div>
+                        </template>
                     </fieldset>
                 </template>
                 <fieldset class="ed-fieldset" :class="{ 'ed-sub': templates.length > 1 }" aria-describedby="th-accent-hint">

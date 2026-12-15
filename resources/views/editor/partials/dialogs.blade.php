@@ -145,6 +145,36 @@
     </div>
 </dialog>
 
+{{-- Apply a template (SiteTemplateApplyService): its whole site, its pages, or only its look --}}
+<dialog class="dialog ed-dialog" x-ref="dlg_template" aria-labelledby="tpl-h" aria-describedby="tpl-sub" x-on:close="dialogClosed('template')">
+    <form class="ed-dialog__inner" method="dialog" novalidate x-on:submit.prevent="applyTemplate()">
+        <div class="ed-dialog__head">
+            <div style="flex:1;min-width:0">
+                <h2 id="tpl-h" x-text="'Use ' + tpl.name + '?'"></h2>
+                <p id="tpl-sub">Choose how much of the template to bring in. Only your drafts change: visitors see it after you publish.</p>
+            </div>
+            <button class="ed-ib" type="button" x-on:click="closeDialog('template')"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close</span></button>
+        </div>
+        <div class="ed-dialog__body">
+            <fieldset class="ed-tpl-modes">
+                <legend class="sr-only">How to use the template</legend>
+                <label class="ed-tpl-mode"><input type="radio" name="tpl-mode" value="replace" x-model="tpl.mode"><span><strong>Make the whole site like this template</strong><small>Its pages, sections, header, footer, menus and style become your drafts. Pages with the same address are replaced; your other pages stay. Products, projects and messages are not touched.</small></span></label>
+                <label class="ed-tpl-mode"><input type="radio" name="tpl-mode" value="add" x-model="tpl.mode"><span><strong>Only add its pages</strong><small>The template’s pages (all but its home page) are added as new draft pages. Everything you have stays as it is.</small></span></label>
+                <label class="ed-tpl-mode"><input type="radio" name="tpl-mode" value="look" x-model="tpl.mode"><span><strong>Only use its look</strong><small>Fonts, colours and layout change. Your pages and sections stay as they are.</small></span></label>
+            </fieldset>
+            <div class="ed-publish-note">
+                <p x-show="tpl.mode !== 'look'"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>You can undo it from Theme until you apply another template.</span></p>
+                <p x-show="dirty && tpl.mode !== 'look'"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Your unsaved edits are saved first.</span></p>
+            </div>
+            <p class="alert alert--bad" role="alert" x-show="tpl.error" x-text="tpl.error" style="margin-top:14px"></p>
+        </div>
+        <div class="dialog__foot">
+            <button class="btn btn--secondary" type="button" x-on:click="closeDialog('template')">Cancel</button>
+            <button class="btn" type="submit" :class="{ 'is-pending': tpl.busy }" :aria-busy="tpl.busy ? 'true' : false" :disabled="tpl.busy" x-text="tpl.mode === 'replace' ? 'Use ' + tpl.name : (tpl.mode === 'add' ? 'Add its pages' : 'Use its look')"></button>
+        </div>
+    </form>
+</dialog>
+
 {{-- Add a page (blank or a copy) --}}
 <dialog class="dialog ed-dialog" x-ref="dlg_addPage" aria-labelledby="add-h" x-on:close="dialogClosed('addPage')">
     <form class="ed-dialog__inner" method="dialog" novalidate x-on:submit.prevent="submitAddPage()">

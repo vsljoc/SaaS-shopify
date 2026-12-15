@@ -33,7 +33,7 @@ final class PresetInstaller
     public function install(ConnectionInterface $db, array $preset, ?int $publishedBy = null, array $mediaRows = []): array
     {
         $now = now();
-        $preset = $this->withMedia($preset, $this->insertMedia($db, $mediaRows, $publishedBy));
+        $preset = $this->withMediaRows($db, $preset, $mediaRows, $publishedBy);
         $map = [];
         foreach (array_values($preset['pages']) as $order => $page) {
             $map[(int) $page['id']] = (int) $db->table('site_pages')->insertGetId([
@@ -85,6 +85,17 @@ final class PresetInstaller
         }
 
         return $map;
+    }
+
+    /**
+     * Inserts the copied template pictures as media rows and puts their ids in place of the
+     * preset's "asset:<name>" values (also used when a template is applied to an existing site).
+     *
+     * @param  array<string, array>  $mediaRows  asset name => site_media values (TemplateAssets::copyToSite)
+     */
+    public function withMediaRows(ConnectionInterface $db, array $preset, array $mediaRows, ?int $uploadedBy = null): array
+    {
+        return $this->withMedia($preset, $this->insertMedia($db, $mediaRows, $uploadedBy));
     }
 
     /**

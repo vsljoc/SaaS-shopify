@@ -155,6 +155,8 @@ Route::middleware('central')->group(function () {
             Route::delete('/editor/pages/{pageId}', [SiteEditorController::class, 'destroyPage'])
                 ->whereNumber('pageId')->name('sites.editor.pages.destroy');
             Route::put('/editor/theme', [SiteEditorController::class, 'updateTheme'])->name('sites.editor.theme');
+            Route::post('/editor/template', [SiteEditorController::class, 'applyTemplate'])->middleware('throttle:10,1')->name('sites.editor.template');
+            Route::post('/editor/template/undo', [SiteEditorController::class, 'undoTemplate'])->middleware('throttle:10,1')->name('sites.editor.template.undo');
             Route::post('/editor/publish', [SiteEditorController::class, 'publish'])->name('sites.editor.publish');
             Route::get('/editor/revisions', [SiteEditorController::class, 'revisions'])->name('sites.editor.revisions');
             Route::post('/editor/revisions/{revisionId}/restore', [SiteEditorController::class, 'restore'])

@@ -386,6 +386,9 @@ Alpine.data('editor', () => {
     palette: {},
     presets: {},
     templates: [],
+    // Apply a template (SiteTemplateApplyService): the choice in the dialog, and the last change that can be undone.
+    tpl: { key: '', name: '', mode: 'replace', busy: false, error: '' },
+    templateUndo: null,
     pages: [],
     pageId: null,
     page: null,
@@ -505,6 +508,7 @@ Alpine.data('editor', () => {
       } else if (isObj(s.accents)) this.accents = s.accents;
       if (isObj(s.presets)) this.presets = s.presets;
       if (Array.isArray(s.templates)) this.templates = s.templates.filter(isObj);
+      if ('template_undo' in s) this.templateUndo = isObj(s.template_undo) ? s.template_undo : null;
       this.palette = isObj(s.template_theme) ? s.template_theme : isObj(s.template?.theme) ? s.template.theme : isObj(s.palette) ? s.palette : {};
       this.pages = (Array.isArray(s.pages) ? s.pages : []).map((p) => ({ id: Number(p.id), title: String(p.title ?? ''), slug: String(p.slug ?? ''), kind: p.kind === 'home' ? 'home' : 'page', visible: p.visible !== false, status: p.status || 'draft' }));
       if (s.site) this.site = { ...this.site, ...(s.site.kind || s.site.site_type ? { kind: s.site.kind || s.site.site_type } : {}) };
@@ -2111,6 +2115,70 @@ Alpine.data('editor', () => {
         this.pub.error = e.status === 422 ? firstError(e) : e.message;
       }
       this.pub.busy = false;
+    },
+
+    /* ---------- Apply a template ---------- */
+    chooseTemplate(t) {
+      if (!t || t.key === this.theme?.template_key) return;
+      this.tpl = { key: t.key, name: t.name, mode: 'replace', busy: false, error: '' };
+      this.openDialog('template');
+    },
+    async applyTemplate() {
+      const { key, name, mode } = this.tpl;
+      if (mode === 'look') {
+        this.theme.template_key = key;
+        this.themeInput('theme:template_key');
+        this.commitNow();
+        this.closeDialog('template');
+        this.notify('ok', 'Template switched to ' + name + '. Save to see it, then publish when you are ready.');
+        return;
+      }
+      this.tpl.busy = true;
+      this.tpl.error = '';
+      if (this.dirty && !(await this.save())) {
+        this.tpl.busy = false;
+        this.tpl.error = 'Your edits could not be saved, so the template was not applied. Fix the fields marked in red first.';
+        return;
+      }
+      try {
+        const r = await api('POST', this.urls.template, { template_key: key, mode });
+        await this.afterTemplateChange(r && r.home ? Number(r.home) : null);
+        this.closeDialog('template');
+        const added = r && Array.isArray(r.created) ? r.created.length : 0;
+        this.notify('ok', mode === 'replace'
+          ? name + ' is on your drafts' + (added ? ', with ' + added + (added === 1 ? ' new page' : ' new pages') : '') + '. Publish when it looks right, or undo it from Theme.'
+          : (added ? added + (added === 1 ? ' page' : ' pages') + ' from ' + name + ' added as drafts.' : 'Nothing to add: ' + name + ' has only a home page.'));
+      } catch (e) {
+        this.tpl.error = e.status === 422 ? firstError(e) : e.message;
+      }
+      this.tpl.busy = false;
+    },
+    async undoTemplate() {
+      const u = this.templateUndo;
+      if (!u) return;
+      const yes = await this.ask({ title: 'Undo ' + (u.template || 'the template') + '?', text: 'Your pages and theme go back to how they were before it' + (this.dirty ? ', and edits you have not saved are lost' : '') + '. Pages it added are removed, unless you published them. Visitors see nothing change until you publish.', ok: 'Undo template' });
+      if (yes !== 'ok') return;
+      try {
+        const r = await api('POST', this.urls.template_undo, {});
+        this.dirtyPage = false;
+        this.dirtyTheme = false;
+        await this.afterTemplateChange(r && r.home ? Number(r.home) : null);
+        this.notify('ok', 'Your site is back to how it was before ' + (u.template || 'the template') + '.' + (r && Array.isArray(r.kept) && r.kept.length ? ' Pages you had published were kept.' : ''));
+      } catch (e) { this.notify('bad', 'Nothing was undone. ' + (e.status === 422 ? firstError(e) : e.message)); }
+    },
+    /** Reloads pages, theme and the open page after a template was applied or undone on the server. */
+    async afterTemplateChange(homeId) {
+      const data = await api('GET', this.urls.state);
+      this.dirtyTheme = false;
+      this.theme = null;
+      this.applyState(data);
+      savedTheme = JSON.stringify(this.theme);
+      this.dirtyPage = false;
+      const open = this.pages.some((p) => p.id === this.pageId) ? this.pageId : (homeId || (this.pages[0] && this.pages[0].id));
+      if (open) await this.loadPage(open);
+      this.resetHistory();
+      this.previewStale = false;
+      this.reloadFrame();
     },
 
     /* ---------- Revisions ---------- */
