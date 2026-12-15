@@ -123,6 +123,15 @@ class TemplateFormsTest extends TestCase
     public function test_the_demo_shows_the_forms_but_never_sends(string $key): void
     {
         $this->install($key);
+        // A pack brings its own gallery picture; built-in templates ship theirs in public/images/templates.
+        $card = app(\App\Site\TemplateRegistry::class)->find($key)['thumbnail'] ?? '';
+        if (is_dir(resource_path('template-packs/'.$key))) {
+            $this->assertFileExists(resource_path('template-packs/'.$key.'/thumbnail.webp'), $key.' pack has a thumbnail');
+            $this->assertStringStartsWith('storage/templates/'.$key.'/thumbnails/', $card, $key.': its card shows its own picture');
+            $this->assertTrue(Storage::disk('public')->exists(substr($card, strlen('storage/'))));
+        } else {
+            $this->assertSame('images/templates/'.$key.'.png', $card);
+        }
         $this->actingAs($this->owner);
         $forms = 0;
         foreach ($this->slugs($key) as $slug) {

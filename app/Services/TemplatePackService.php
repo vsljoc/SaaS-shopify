@@ -18,8 +18,8 @@ use Throwable;
 /**
  * Template packs (design/notes/TEMPLATES.md §6): a released template as files that can live in git
  * and be loaded on another install. A pack is a folder <key>/ holding template.json (the template's
- * name, kind, style, palette and its released preset) and assets/ (the preset's pictures, every
- * width). Export reads the current release; import stores the pack as the template's next release
+ * name, kind, style, palette and its released preset), assets/ (the preset's pictures, every
+ * width) and, when the template has one, thumbnail.<webp|png|jpg> (its gallery card picture). Export reads the current release; import stores the pack as the template's next release
  * (a new row the first time), copying the pictures to templates/<key>/v<n>/ like a release does and
  * validating the preset the same way. Built-in templates are neither exported nor replaced.
  */
@@ -30,6 +30,12 @@ class TemplatePackService
     private const KEY = '/^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/';
 
     private const FILE = '/^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/';
+
+    /** Picture types a pack's thumbnail may have. */
+    private const THUMBNAIL_TYPES = ['webp', 'png', 'jpg'];
+
+    /** Largest thumbnail a pack may carry, in bytes. */
+    private const THUMBNAIL_MAX = 2_000_000;
 
     public function __construct(
         private readonly SiteTemplateRepository $templates,
@@ -115,6 +121,19 @@ class TemplatePackService
         ];
         File::put($folder.'/template.json', json_encode($pack, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
 
+        // The gallery card picture travels with the pack; without one the card shows the style's.
+        foreach (File::glob($folder.'/thumbnail.*') as $stale) {
+            File::delete($stale);
+        }
+        $thumb = $template->thumbnail_path;
+        if (is_string($thumb) && $thumb !== '' && $disk->exists($thumb)) {
+            $ext = strtolower(pathinfo($thumb, PATHINFO_EXTENSION));
+            if (in_array($ext, self::THUMBNAIL_TYPES, true)) {
+                File::copy($disk->path($thumb), $folder.'/thumbnail.'.$ext);
+                $files++;
+            }
+        }
+
         return ['path' => $folder, 'version' => (int) $template->version, 'pictures' => count($assets), 'files' => $files];
     }
 
@@ -163,8 +182,11 @@ class TemplatePackService
                     throw new InvalidArgumentException('The pack has a setting a template cannot carry ('.$first.').');
                 }
 
+                $thumbnail = $this->copyThumbnail($folder, $key, $version, $written);
+
                 $template->forceFill([
                     'preset' => $preset, 'version' => $version,
+                    'thumbnail_path' => $thumbnail ?? $template->thumbnail_path,
                     'released_by' => $actor?->getKey(), 'released_at' => now(),
                 ])->save();
                 $this->templates->storeVersion($template, $version, $preset, 'Imported from a template pack (exported as v'.$pack['version'].').', $actor?->getKey());
@@ -178,6 +200,34 @@ class TemplatePackService
             }
             throw $failure;
         }
+    }
+
+    /**
+     * Copies the pack's thumbnail (if any) to templates/<key>/thumbnails/pack-v<version>.<ext> and
+     * returns that path. A file that is not a picture of an allowed type, or is too large, is refused.
+     *
+     * @param  list<string>  $written
+     */
+    private function copyThumbnail(string $folder, string $key, int $version, array &$written): ?string
+    {
+        foreach (self::THUMBNAIL_TYPES as $ext) {
+            $source = rtrim($folder, '/').'/thumbnail.'.$ext;
+            if (! is_file($source)) {
+                continue;
+            }
+            $info = @getimagesize($source);
+            $mime = ['webp' => 'image/webp', 'png' => 'image/png', 'jpg' => 'image/jpeg'][$ext];
+            if (filesize($source) > self::THUMBNAIL_MAX || ! is_array($info) || ($info['mime'] ?? '') !== $mime) {
+                throw new InvalidArgumentException('thumbnail.'.$ext.' is not a '.strtoupper($ext).' picture under 2 MB.');
+            }
+            $target = 'templates/'.$key.'/thumbnails/pack-v'.$version.'.'.$ext;
+            Storage::disk('public')->put($target, (string) file_get_contents($source));
+            $written[] = $target;
+
+            return $target;
+        }
+
+        return null;
     }
 
     /** The pack's template.json, checked for shape before anything is stored. */
