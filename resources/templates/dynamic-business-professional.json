@@ -281,7 +281,7 @@
                         "form_phone": true,
                         "form_message": true,
                         "submit_label": "Send message",
-                        "success_text": "Thank you! We will reply within one working day.",
+                        "success_text": "Thank you! We will reply within two working days.",
                         "notify_email": ""
                     },
                     "blocks": []
@@ -756,7 +756,7 @@
                         "form_phone": true,
                         "form_message": true,
                         "submit_label": "Send message",
-                        "success_text": "Thank you! We will reply within one working day.",
+                        "success_text": "Thank you! We will reply within two working days.",
                         "notify_email": ""
                     },
                     "blocks": []
@@ -792,7 +792,7 @@
                         "form_phone": true,
                         "form_message": true,
                         "submit_label": "Send message",
-                        "success_text": "Thank you! We will reply within one working day.",
+                        "success_text": "Thank you! We will reply within two working days.",
                         "notify_email": ""
                     },
                     "blocks": []

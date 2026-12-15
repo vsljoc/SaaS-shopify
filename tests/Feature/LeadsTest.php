@@ -103,7 +103,7 @@ class LeadsTest extends TestCase
         // Back on the page the visitor sees the thank-you instead of the form.
         $this->get('http://'.$site->platform_host.'/')->assertOk();
         $this->withSession(['lead_sent' => $form['section']])->get('http://'.$site->platform_host.'/')
-            ->assertSee('We will reply within one working day.')->assertDontSee('name="website"', false);
+            ->assertSee('We will reply within two working days.')->assertDontSee('name="website"', false);
     }
 
     public function test_fetch_gets_json_and_mistakes_come_back_per_field(): void
@@ -117,7 +117,7 @@ class LeadsTest extends TestCase
         $this->postJson($form['action'], $this->visitor($form, ['phone' => 'call me maybe']))
             ->assertStatus(422)->assertJsonValidationErrors(['phone']);
         $this->postJson($form['action'], $this->visitor($form))
-            ->assertOk()->assertJson(['ok' => true, 'message' => 'Thank you! We will reply within one working day.']);
+            ->assertOk()->assertJson(['ok' => true, 'message' => 'Thank you! We will reply within two working days.']);
         $this->assertSame(1, $this->leads($site));
 
         // Without script the errors come back in the form's own bag, with what was typed.
