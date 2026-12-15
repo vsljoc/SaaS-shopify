@@ -168,6 +168,25 @@ sites (CSRF token, the search as hidden fields, plus `name`, `email`, `phone`, `
 email and WhatsApp buttons; template demos, previews and the editor never post. Pointing the search bar
 at a results page later is only a change of its `search_link`.
 
+### Restaurant options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Restaurant list (new, Commerce) | heading, text, `show_cuisines` + `all_label`, `show_search` + `search_hint`, `show_sort`, `columns` 2–4, `empty_text`; blocks `restaurant` ×24 (picture, name, link, `rating`, `reviews`, `cuisines` comma-separated, `note`, `tag_1`, `tag_2`, `badge`) | a grid of cards (picture that zooms on hover, name, filled star with the count, cuisines and note, offer tags, a label on the picture); cuisine buttons come from the cards' cuisines; `data-sf-restaurants` filters in place, cards that come back rise in, the address follows |
+| App banner (new, Intro) | `code` (QR or icon), heading + `highlight`, text, `app_ios`, `app_android`, `image`, `float` | a rounded tinted panel; the highlighted words take the accent, the right picture rises in when seen and floats gently |
+| Header | `location_label`, `location_link` | a pin with "Location" and the place beside the logo (wide screens, classic layout) |
+| Announcement bar | `button_label` + `button_link`, `button2_label` + `button2_link` | outlined buttons beside (or instead of) the message |
+
+**Restaurant filter contract (for a restaurants backend).** The list reads `cuisine` (a slug, as
+`RestaurantFilter::slug()` makes it: "North Indian" → `north-indian`), `q` (up to 80 characters, every
+word must appear in the name, cuisines or tags) and `sort` (`recommended`, `rating`, `offers`) from the
+address. `App\Site\Restaurants\RestaurantFilter::fromQuery()` reads them leniently and `rules()` gives
+the Laravel rules. Without script the buttons are links and the box is a GET form, so a filtered link
+works on first load; with script the same filter runs on the page. A backend that keeps restaurants in a
+table builds rows shaped `['name', 'cuisines' => [slug => label], 'rating', 'tags' => [...]]` and calls
+`RestaurantFilter::fromQuery($request->query())->apply($rows)`; the cards' links are chosen per card in
+the builder (a menu page, WhatsApp or an ordering app).
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

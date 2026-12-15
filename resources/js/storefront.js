@@ -68,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -78,7 +78,7 @@
         Array.from(wrap.children).forEach((el, i) => targets.push([el, i]));
         return;
       }
-      $$('.sf-head, .sf-faq__head, .sf-logos__title, .sf-linklist__head', section).forEach((el) => targets.push([el, 0]));
+      $$('.sf-head, .sf-faq__head, .sf-logos__title, .sf-linklist__head, .sf-restaurants__tools, .sf-chips', section).forEach((el) => targets.push([el, 0]));
       lists.forEach((list) => Array.from(list.children).forEach((el, i) => targets.push([el, i + 1])));
     });
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -342,6 +342,94 @@
     };
     timer = setTimeout(() => run(0, 0, false), 1200);
   });
+
+  // Restaurant list ([data-sf-restaurants]): cuisine buttons, the search box and the order menu filter
+  // the cards in place (without script they are links and a GET form; RestaurantFilter reads the same
+  // ?cuisine, ?q and ?sort). The address follows along so a filtered list can be shared or reloaded.
+  $$('[data-sf-restaurants]').forEach((section) => {
+    const list = section.querySelector('.sf-restaurants');
+    if (!list) return;
+    const cards = $$('.sf-rest', list);
+    const form = section.querySelector('[data-sf-rfilter]');
+    const box = section.querySelector('[data-sf-rq]');
+    const order = section.querySelector('[data-sf-rsort]');
+    const chips = $$('[data-sf-cuisine]', section);
+    const empty = section.querySelector('[data-sf-rempty]');
+    const live = section.querySelector('[data-sf-rlive]');
+    const hiddenCuisine = section.querySelector('[data-sf-rcuisine]');
+    let cuisine = (chips.find((c) => c.classList.contains('is-on')) || {}).dataset?.sfCuisine || '';
+    let timer;
+
+    const sync = () => {
+      if (editing || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
+      set('cuisine', cuisine);
+      set('q', box ? box.value.trim() : '');
+      set('sort', order && order.value !== 'recommended' ? order.value : '');
+      window.history.replaceState(window.history.state, '', url);
+    };
+    const sort = () => {
+      if (!order) return;
+      const how = order.value;
+      const key = (c) => (how === 'rating' ? -parseFloat(c.dataset.rating || '0') : how === 'offers' ? (c.dataset.offer === '1' ? 0 : 1) : 0);
+      cards.slice().sort((a, b) => key(a) - key(b) || (+a.dataset.order) - (+b.dataset.order)).forEach((c) => list.appendChild(c));
+    };
+    const apply = (announce) => {
+      const words = (box ? box.value : '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      $$('.sf-rest', list).forEach((card) => {
+        const ok = (!cuisine || card.dataset.cuisines.split(' ').includes(cuisine))
+          && words.every((w) => card.dataset.find.includes(w));
+        if (ok && card.hidden) {
+          card.hidden = false;
+          card.classList.add('sf-reveal', 'is-in');
+          if (!still) {
+            card.style.setProperty('--n', Math.min(shown, 8));
+            card.classList.remove('is-back');
+            void card.offsetWidth;
+            card.classList.add('is-back');
+          }
+        } else if (!ok) {
+          card.hidden = true;
+        }
+        if (ok) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (live && announce) live.textContent = shown === 1 ? '1 restaurant' : shown + ' restaurants';
+      sync();
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      cuisine = chip.dataset.sfCuisine;
+      if (hiddenCuisine) hiddenCuisine.value = cuisine;
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      apply(true);
+    }));
+    if (box) box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 150); });
+    if (order) order.addEventListener('change', () => { sort(); apply(true); });
+    if (form) form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
+    cards.forEach((card) => card.addEventListener('animationend', () => card.classList.remove('is-back')));
+  });
+
+  // App banner ([class sf-appbanner]): its picture rises in once the banner is seen, then floats.
+  const banners = $$('.sf-appbanner');
+  if (banners.length) {
+    if (editing || still || !('IntersectionObserver' in window)) banners.forEach((b) => b.classList.add('is-seen'));
+    else {
+      const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-seen');
+        seen.unobserve(entry.target);
+      }), { threshold: 0.25 });
+      banners.forEach((b) => seen.observe(b));
+    }
+  }
 
   // Counting figures ([data-sf-count]): "4,10,000+" counts up from 0 once it is seen, keeping its
   // grouping (Indian or international) and the words around the number. The real figure is in the

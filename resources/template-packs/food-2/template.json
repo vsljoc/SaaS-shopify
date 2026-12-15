@@ -1,0 +1,2361 @@
+{
+    "format": 1,
+    "key": "food-2",
+    "kind": "dynamic_website",
+    "name": "Food 2",
+    "description": "A restaurant directory for food delivery: restaurant cards with ratings, cuisines and offer tags, cuisine buttons and search, an app banner and a menu page, ready for a restaurants backend.",
+    "style": "dynamic-business-professional",
+    "palette": {
+        "canvas": "#ffffff",
+        "surface": "#f6f4f1",
+        "ink": "#1d1b19",
+        "accent": "#d9381e"
+    },
+    "based_on": "dynamic-business-professional",
+    "sort_order": 16,
+    "version": 0,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "seo_title": "Khaana | Food delivery from the best restaurants",
+                "seo_description": "Order biryani, dosa, momos, pizza and home-style thalis from the best restaurants near you.",
+                "sections": [
+                    {
+                        "id": "f2-hero",
+                        "type": "hero",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Food delivery from your city's favourite restaurants",
+                            "text": "Biryani, dosa, momos or a home-style thali. Pick a place, order in a tap and get it hot at your door.",
+                            "image": "asset:hero",
+                            "layout": "split",
+                            "button_label": "See restaurants",
+                            "button_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "/#restaurants"
+                            },
+                            "button2_label": "Order on WhatsApp",
+                            "button2_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                            },
+                            "height": 520,
+                            "full_screen": false,
+                            "float": true,
+                            "zoom": false,
+                            "fit": "cover",
+                            "focus_x": 50,
+                            "focus_y": 50
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "f2-app",
+                        "type": "app-banner",
+                        "hidden": false,
+                        "settings": {
+                            "code": null,
+                            "heading": "Unlock app-only deals in our mobile app",
+                            "highlight": "mobile app",
+                            "text": "Meals for one, quick checkout and live order tracking: get it all in the app.",
+                            "app_ios": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.apple.com/app-store/"
+                            },
+                            "app_android": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://play.google.com/store"
+                            },
+                            "image": "asset:momoplate",
+                            "float": true,
+                            "background": "",
+                            "anchor": "app"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "f2-list",
+                        "type": "restaurant-list",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "All restaurants",
+                            "text": "",
+                            "show_cuisines": true,
+                            "all_label": "All",
+                            "show_search": true,
+                            "search_hint": "Search restaurants or dishes",
+                            "show_sort": false,
+                            "columns": 3,
+                            "empty_text": "No restaurant matches yet. Try another cuisine or word.",
+                            "background": "",
+                            "anchor": "restaurants"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-r1",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:biryani",
+                                    "name": "Spice Route Kitchen",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.7",
+                                    "reviews": "500+",
+                                    "cuisines": "North Indian, Biryani",
+                                    "note": "",
+                                    "tag_1": "15% off",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r2",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:kebab",
+                                    "name": "Tandoor Nights",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "300+",
+                                    "cuisines": "Kebabs, North Indian",
+                                    "note": "25–35 min",
+                                    "tag_1": "Up to 10% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r3",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:dosa",
+                                    "name": "Dosa Street",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.8",
+                                    "reviews": "1k+",
+                                    "cuisines": "South Indian",
+                                    "note": "In-store price",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r4",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:momo",
+                                    "name": "Momo Mountain",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.5",
+                                    "reviews": "200+",
+                                    "cuisines": "Momos, Chinese",
+                                    "note": "20–30 min",
+                                    "tag_1": "Buy 1 get 1",
+                                    "tag_2": "",
+                                    "badge": "New"
+                                }
+                            },
+                            {
+                                "id": "f2-r5",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:burgerfries",
+                                    "name": "Burger Lab",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.4",
+                                    "reviews": "800+",
+                                    "cuisines": "Burgers, Fast food",
+                                    "note": "",
+                                    "tag_1": "20% off",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r6",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:pizza",
+                                    "name": "Napoli Wood Fire",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "400+",
+                                    "cuisines": "Pizza, Italian",
+                                    "note": "30–40 min",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r7",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:thali",
+                                    "name": "Ghar Ka Khana",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.9",
+                                    "reviews": "150+",
+                                    "cuisines": "Thali, North Indian",
+                                    "note": "",
+                                    "tag_1": "10% off",
+                                    "tag_2": "",
+                                    "badge": "Home chef"
+                                }
+                            },
+                            {
+                                "id": "f2-r8",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:chaat",
+                                    "name": "Chaat Junction",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.5",
+                                    "reviews": "600+",
+                                    "cuisines": "Street food, Chaat",
+                                    "note": "15–25 min",
+                                    "tag_1": "Free delivery",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r9",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:noodles",
+                                    "name": "Wok & Roll",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.3",
+                                    "reviews": "250+",
+                                    "cuisines": "Chinese",
+                                    "note": "",
+                                    "tag_1": "15% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r10",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:paneer",
+                                    "name": "Paneer Point",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "120+",
+                                    "cuisines": "North Indian, Vegetarian",
+                                    "note": "In-store price",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r11",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:leafmeal",
+                                    "name": "Kerala Leaf",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.7",
+                                    "reviews": "90+",
+                                    "cuisines": "South Indian, Seafood",
+                                    "note": "35–45 min",
+                                    "tag_1": "Up to 15% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-r12",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:chai",
+                                    "name": "Chai Adda",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.8",
+                                    "reviews": "2k+",
+                                    "cuisines": "Tea, Snacks",
+                                    "note": "10–20 min",
+                                    "tag_1": "Free delivery",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-why",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Why order with us?",
+                            "text": "",
+                            "layout": "columns",
+                            "picture_below": false,
+                            "columns": 3,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "surface",
+                            "anchor": "why"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-w1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Hundreds of kitchens",
+                                    "text": "From street-food stalls to home chefs and family restaurants, all in one place.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            },
+                            {
+                                "id": "f2-w2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Hot and on time",
+                                    "text": "Live tracking from the kitchen to your door, with most orders in under 40 minutes.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            },
+                            {
+                                "id": "f2-w3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Deals every day",
+                                    "text": "Free delivery, buy-one-get-one and app-only offers on your favourite places.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-dir",
+                        "type": "link-list",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Discover the best food near you",
+                            "subheading": "Popular dishes",
+                            "text": "",
+                            "columns": 3,
+                            "background": "",
+                            "anchor": "discover"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-e1",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Biryani",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Chicken biryani",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=biryani#restaurants"
+                                    },
+                                    "label_2": "Mutton biryani",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=biryani#restaurants"
+                                    },
+                                    "label_3": "Veg biryani",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=biryani#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e2",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "North Indian",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Butter chicken",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=chicken#restaurants"
+                                    },
+                                    "label_2": "Dal makhani",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=makhani#restaurants"
+                                    },
+                                    "label_3": "Paneer tikka",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=tikka#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e3",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "South Indian",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Masala dosa",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=dosa#restaurants"
+                                    },
+                                    "label_2": "Idli sambar",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=sambar#restaurants"
+                                    },
+                                    "label_3": "Kerala meals",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=meals#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e4",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Chinese",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hakka noodles",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=noodles#restaurants"
+                                    },
+                                    "label_2": "Momos",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=momos#restaurants"
+                                    },
+                                    "label_3": "Manchurian",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=manchurian#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e5",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Pizza",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Margherita",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=margherita#restaurants"
+                                    },
+                                    "label_2": "Farmhouse",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=farmhouse#restaurants"
+                                    },
+                                    "label_3": "Paneer pizza",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=pizza#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e6",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Desserts",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Gulab jamun",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=jamun#restaurants"
+                                    },
+                                    "label_2": "Gajar halwa",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=halwa#restaurants"
+                                    },
+                                    "label_3": "Kulfi",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=kulfi#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e7",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Street food",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Pani puri",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=puri#restaurants"
+                                    },
+                                    "label_2": "Pav bhaji",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=bhaji#restaurants"
+                                    },
+                                    "label_3": "Samosa chaat",
+                                    "link_3": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=chaat#restaurants"
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e8",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Thali",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Veg thali",
+                                    "link_1": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=thali#restaurants"
+                                    },
+                                    "label_2": "Gujarati thali",
+                                    "link_2": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?q=thali#restaurants"
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "f2-e9",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Healthy",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/?cuisine=healthy#restaurants"
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-office",
+                        "type": "image-with-text",
+                        "hidden": false,
+                        "settings": {
+                            "image": "asset:leafmeal",
+                            "heading": "Food for your friends or the office?",
+                            "body": "<p>Order for a team lunch or a get-together. Tell us the headcount and budget and we put together a spread from your favourite kitchens, delivered together and on time.</p>",
+                            "button_label": "Plan a group order",
+                            "button_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                            },
+                            "image_side": "left",
+                            "ratio": "landscape",
+                            "fit": "cover",
+                            "background": "",
+                            "anchor": "office"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "f2-faq",
+                        "type": "faq",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Frequently asked questions",
+                            "text": "",
+                            "layout": "beside",
+                            "background": "",
+                            "anchor": "faq"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-q1",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Is delivery free?",
+                                    "answer": "Many restaurants offer free delivery; look for the Free delivery tag on the card. Others charge a small fee shown before you order."
+                                }
+                            },
+                            {
+                                "id": "f2-q2",
+                                "type": "question",
+                                "settings": {
+                                    "question": "What do people order most?",
+                                    "answer": "Biryani, butter chicken, masala dosa and momos are the favourites, with chai and gulab jamun close behind."
+                                }
+                            },
+                            {
+                                "id": "f2-q3",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Are there deals and discounts?",
+                                    "answer": "Yes. Restaurants run their own offers, shown as tags on each card, and the app has extra app-only deals."
+                                }
+                            },
+                            {
+                                "id": "f2-q4",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Can I schedule an order?",
+                                    "answer": "Yes. Message us on WhatsApp with the time you want it and we pass it to the kitchen."
+                                }
+                            },
+                            {
+                                "id": "f2-q5",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Can I pick up my order myself?",
+                                    "answer": "Most restaurants let you pick up. Choose pickup when you order and skip the delivery fee."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "restaurants",
+                "title": "Restaurants",
+                "seo_title": "Restaurants | Khaana",
+                "seo_description": "Every restaurant that delivers near you, by cuisine and rating.",
+                "sections": [
+                    {
+                        "id": "f2-all",
+                        "type": "restaurant-list",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Restaurants near you",
+                            "text": "Pick a cuisine, search for a dish or sort by rating.",
+                            "show_cuisines": true,
+                            "all_label": "All",
+                            "show_search": true,
+                            "search_hint": "Search restaurants or dishes",
+                            "show_sort": true,
+                            "columns": 3,
+                            "empty_text": "No restaurant matches yet. Try another cuisine or word.",
+                            "background": "",
+                            "anchor": "all"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-ra1",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:biryani",
+                                    "name": "Spice Route Kitchen",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.7",
+                                    "reviews": "500+",
+                                    "cuisines": "North Indian, Biryani",
+                                    "note": "",
+                                    "tag_1": "15% off",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra2",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:kebab",
+                                    "name": "Tandoor Nights",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "300+",
+                                    "cuisines": "Kebabs, North Indian",
+                                    "note": "25–35 min",
+                                    "tag_1": "Up to 10% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra3",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:dosa",
+                                    "name": "Dosa Street",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.8",
+                                    "reviews": "1k+",
+                                    "cuisines": "South Indian",
+                                    "note": "In-store price",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra4",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:momo",
+                                    "name": "Momo Mountain",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.5",
+                                    "reviews": "200+",
+                                    "cuisines": "Momos, Chinese",
+                                    "note": "20–30 min",
+                                    "tag_1": "Buy 1 get 1",
+                                    "tag_2": "",
+                                    "badge": "New"
+                                }
+                            },
+                            {
+                                "id": "f2-ra5",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:burgerfries",
+                                    "name": "Burger Lab",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.4",
+                                    "reviews": "800+",
+                                    "cuisines": "Burgers, Fast food",
+                                    "note": "",
+                                    "tag_1": "20% off",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra6",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:pizza",
+                                    "name": "Napoli Wood Fire",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "400+",
+                                    "cuisines": "Pizza, Italian",
+                                    "note": "30–40 min",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra7",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:thali",
+                                    "name": "Ghar Ka Khana",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.9",
+                                    "reviews": "150+",
+                                    "cuisines": "Thali, North Indian",
+                                    "note": "",
+                                    "tag_1": "10% off",
+                                    "tag_2": "",
+                                    "badge": "Home chef"
+                                }
+                            },
+                            {
+                                "id": "f2-ra8",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:chaat",
+                                    "name": "Chaat Junction",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.5",
+                                    "reviews": "600+",
+                                    "cuisines": "Street food, Chaat",
+                                    "note": "15–25 min",
+                                    "tag_1": "Free delivery",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra9",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:noodles",
+                                    "name": "Wok & Roll",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.3",
+                                    "reviews": "250+",
+                                    "cuisines": "Chinese",
+                                    "note": "",
+                                    "tag_1": "15% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra10",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:paneer",
+                                    "name": "Paneer Point",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "120+",
+                                    "cuisines": "North Indian, Vegetarian",
+                                    "note": "In-store price",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra11",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:leafmeal",
+                                    "name": "Kerala Leaf",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.7",
+                                    "reviews": "90+",
+                                    "cuisines": "South Indian, Seafood",
+                                    "note": "35–45 min",
+                                    "tag_1": "Up to 15% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra12",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:chai",
+                                    "name": "Chai Adda",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.8",
+                                    "reviews": "2k+",
+                                    "cuisines": "Tea, Snacks",
+                                    "note": "10–20 min",
+                                    "tag_1": "Free delivery",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra13",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:gulabjamun",
+                                    "name": "Mithai Ghar",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.7",
+                                    "reviews": "700+",
+                                    "cuisines": "Desserts, Sweets",
+                                    "note": "",
+                                    "tag_1": "10% off",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra14",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:wrap",
+                                    "name": "Roll Republic",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.4",
+                                    "reviews": "350+",
+                                    "cuisines": "Rolls, Fast food",
+                                    "note": "20–30 min",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra15",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:butterchicken",
+                                    "name": "Butter & Naan",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.6",
+                                    "reviews": "900+",
+                                    "cuisines": "North Indian, Curry",
+                                    "note": "",
+                                    "tag_1": "Up to 20% off",
+                                    "tag_2": "Free delivery",
+                                    "badge": ""
+                                }
+                            },
+                            {
+                                "id": "f2-ra16",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:souththali",
+                                    "name": "Annapurna Thali",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.8",
+                                    "reviews": "180+",
+                                    "cuisines": "Thali, South Indian, Vegetarian",
+                                    "note": "",
+                                    "tag_1": "",
+                                    "tag_2": "Free delivery",
+                                    "badge": "Home chef"
+                                }
+                            },
+                            {
+                                "id": "f2-ra17",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:pizzaslice",
+                                    "name": "Slice of Joy",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.2",
+                                    "reviews": "60+",
+                                    "cuisines": "Pizza",
+                                    "note": "25–35 min",
+                                    "tag_1": "Buy 1 get 1",
+                                    "tag_2": "",
+                                    "badge": "New"
+                                }
+                            },
+                            {
+                                "id": "f2-ra18",
+                                "type": "restaurant",
+                                "settings": {
+                                    "image": "asset:halwa",
+                                    "name": "Halwai House",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "spice-route",
+                                        "url": null
+                                    },
+                                    "rating": "4.5",
+                                    "reviews": "220+",
+                                    "cuisines": "Desserts, North Indian",
+                                    "note": "",
+                                    "tag_1": "",
+                                    "tag_2": "",
+                                    "badge": ""
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-app2",
+                        "type": "app-banner",
+                        "hidden": false,
+                        "settings": {
+                            "code": null,
+                            "heading": "Unlock app-only deals in our mobile app",
+                            "highlight": "mobile app",
+                            "text": "Meals for one, quick checkout and live order tracking: get it all in the app.",
+                            "app_ios": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://www.apple.com/app-store/"
+                            },
+                            "app_android": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://play.google.com/store"
+                            },
+                            "image": "asset:momoplate",
+                            "float": true,
+                            "background": "",
+                            "anchor": "app"
+                        },
+                        "blocks": []
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "spice-route",
+                "title": "Spice Route Kitchen",
+                "seo_title": "Spice Route Kitchen | Khaana",
+                "seo_description": "Biryani, kebabs and North Indian food, delivered hot.",
+                "sections": [
+                    {
+                        "id": "f2-r-hero",
+                        "type": "hero",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Spice Route Kitchen",
+                            "text": "North Indian · Biryani · ★ 4.7 (500+ ratings)\nOpen 11 am to 11 pm · 25–35 min · 15% off and free delivery today",
+                            "image": "asset:biryani",
+                            "layout": "split",
+                            "button_label": "Order on WhatsApp",
+                            "button_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                            },
+                            "button2_label": "Call the kitchen",
+                            "button2_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "tel:+919876543210"
+                            },
+                            "height": 420,
+                            "full_screen": false,
+                            "float": false,
+                            "zoom": true,
+                            "fit": "cover",
+                            "focus_x": 50,
+                            "focus_y": 50
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "f2-m-pop",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Popular",
+                            "text": "Most ordered this week",
+                            "layout": "cards",
+                            "picture_below": false,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "popular"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-d1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Chicken biryani",
+                                    "text": "Slow-cooked rice, tender chicken, raita",
+                                    "image": "asset:biryani",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹320"
+                                }
+                            },
+                            {
+                                "id": "f2-d2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Butter chicken",
+                                    "text": "Creamy tomato gravy with butter",
+                                    "image": "asset:butterchicken",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹360"
+                                }
+                            },
+                            {
+                                "id": "f2-d3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Chicken tikka",
+                                    "text": "Six pieces off the charcoal grill",
+                                    "image": "asset:kebab",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹280"
+                                }
+                            },
+                            {
+                                "id": "f2-d4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Paneer tikka",
+                                    "text": "Smoky cottage cheese with peppers",
+                                    "image": "asset:paneer",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹260"
+                                }
+                            },
+                            {
+                                "id": "f2-d5",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Chicken curry meal",
+                                    "text": "Curry, jeera rice, salad and papad",
+                                    "image": "asset:chickencurry",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹299"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-m-main",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Thalis and mains",
+                            "text": "",
+                            "layout": "cards",
+                            "picture_below": false,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "mains"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-d6",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Veg thali",
+                                    "text": "Dal, two sabzis, rice, roti and sweet",
+                                    "image": "asset:thali",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹220"
+                                }
+                            },
+                            {
+                                "id": "f2-d7",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Steel thali special",
+                                    "text": "Three curries, roti, rice and lassi",
+                                    "image": "asset:steelthali",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹340"
+                                }
+                            },
+                            {
+                                "id": "f2-d8",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Creamy chicken with naan",
+                                    "text": "Two butter naan on the side",
+                                    "image": "asset:curry",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹380"
+                                }
+                            },
+                            {
+                                "id": "f2-d9",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Chicken wrap",
+                                    "text": "Two rolls with masala fries",
+                                    "image": "asset:wrap",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹240"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-m-sweet",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Desserts and chai",
+                            "text": "",
+                            "layout": "cards",
+                            "picture_below": false,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "desserts"
+                        },
+                        "blocks": [
+                            {
+                                "id": "f2-d10",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Gulab jamun",
+                                    "text": "Two warm pieces in syrup",
+                                    "image": "asset:gulabjamun",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹90"
+                                }
+                            },
+                            {
+                                "id": "f2-d11",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Gajar halwa",
+                                    "text": "With roasted cashews",
+                                    "image": "asset:halwa",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹140"
+                                }
+                            },
+                            {
+                                "id": "f2-d12",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Masala chai",
+                                    "text": "Brewed with ginger and cardamom",
+                                    "image": "asset:chaitop",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                                    },
+                                    "button_label": "",
+                                    "price": "₹40"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "f2-r-contact",
+                        "type": "contact",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Order or ask the kitchen",
+                            "text": "Open every day, 11 am to 11 pm.",
+                            "email": "orders@yourdomain.in",
+                            "phone": "+91 98765 43210",
+                            "address": "Shop 4, Food Street\nYour city",
+                            "map_link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "button_label": "Write to us",
+                            "background": "surface",
+                            "anchor": "contact"
+                        },
+                        "blocks": []
+                    }
+                ]
+            }
+        ],
+        "theme": {
+            "accent_token": "template",
+            "seo": {
+                "title": "Khaana",
+                "description": "Food delivery from the best restaurants near you."
+            },
+            "style": {
+                "palette": {
+                    "canvas": "#ffffff",
+                    "surface": "#f6f4f1",
+                    "ink": "#1d1b19",
+                    "accent": "#d9381e"
+                },
+                "heading_font": "rubik",
+                "body_font": "inter",
+                "radius": 14,
+                "button": "pill",
+                "motion": "fade-up"
+            },
+            "menus": {
+                "header": [
+                    {
+                        "id": "f2-m-home",
+                        "label": "Home",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "f2-m-rest",
+                        "label": "Restaurants",
+                        "link": {
+                            "kind": "page",
+                            "page": "restaurants",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "f2-m-offers",
+                        "label": "Offers",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#restaurants"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "f2-m-help",
+                        "label": "Help",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#faq"
+                        },
+                        "children": []
+                    }
+                ],
+                "footer": [
+                    {
+                        "id": "f2-f-about",
+                        "label": "About",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#why"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "f2-f-rest",
+                        "label": "Restaurants",
+                        "link": {
+                            "kind": "page",
+                            "page": "restaurants",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "f2-f-faq",
+                        "label": "Questions",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#faq"
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            "sections": {
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "enabled": true,
+                        "text": "",
+                        "link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "button_label": "List your restaurant",
+                        "button_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order"
+                        },
+                        "button2_label": "Order for your office",
+                        "button2_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#office"
+                        }
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "logo": null,
+                        "logo_height": 40,
+                        "brand": "Khaana",
+                        "layout": "classic",
+                        "sticky": true,
+                        "hide_on_scroll": false,
+                        "transparent": false,
+                        "show_menu": true,
+                        "location_label": "Your city",
+                        "location_link": {
+                            "kind": "page",
+                            "page": "restaurants",
+                            "url": null
+                        },
+                        "cta_label": "Order now",
+                        "cta_link": {
+                            "kind": "page",
+                            "page": "restaurants",
+                            "url": null
+                        },
+                        "search_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        }
+                    }
+                },
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Khaana",
+                        "text": "Food from your city's favourite kitchens, delivered hot.",
+                        "email": "orders@yourdomain.in",
+                        "phone": "+91 98765 43210",
+                        "show_menu": true,
+                        "fine_print": "",
+                        "layout": "columns",
+                        "logo": null,
+                        "menu_heading": "Company",
+                        "show_categories": false,
+                        "categories_heading": "",
+                        "address": "",
+                        "whatsapp": "+91 98765 43210",
+                        "whatsapp_message": "Hi, I'd like to order",
+                        "back_to_top": true,
+                        "app_heading": "Get the app",
+                        "app_ios": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://www.apple.com/app-store/"
+                        },
+                        "app_android": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://play.google.com/store"
+                        }
+                    },
+                    "blocks": [
+                        {
+                            "id": "f2-fc1",
+                            "type": "column",
+                            "settings": {
+                                "heading": "Cuisines",
+                                "label_1": "Biryani",
+                                "link_1": {
+                                    "kind": "page",
+                                    "page": "restaurants",
+                                    "url": null
+                                },
+                                "label_2": "South Indian",
+                                "link_2": {
+                                    "kind": "page",
+                                    "page": "restaurants",
+                                    "url": null
+                                },
+                                "label_3": "Chinese",
+                                "link_3": {
+                                    "kind": "page",
+                                    "page": "restaurants",
+                                    "url": null
+                                },
+                                "label_4": "Desserts",
+                                "link_4": {
+                                    "kind": "page",
+                                    "page": "restaurants",
+                                    "url": null
+                                },
+                                "label_5": "",
+                                "link_5": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_6": "",
+                                "link_6": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "f2-fs1",
+                            "type": "social",
+                            "settings": {
+                                "network": "instagram",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.instagram.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "f2-fs2",
+                            "type": "social",
+                            "settings": {
+                                "network": "facebook",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.facebook.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "f2-fs3",
+                            "type": "social",
+                            "settings": {
+                                "network": "youtube",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.youtube.com/"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "assets": {
+            "hero": {
+                "path": "assets/hero-1600.webp",
+                "widths": {
+                    "400": "assets/hero-400.webp",
+                    "800": "assets/hero-800.webp",
+                    "1200": "assets/hero-1200.webp",
+                    "1600": "assets/hero-1600.webp"
+                },
+                "alt": "A table of biryani, curry, raita and sweets seen from above",
+                "mime": "image/webp",
+                "name": "hero.jpg",
+                "bytes": 106548,
+                "width": 1600,
+                "height": 996
+            },
+            "biryani": {
+                "path": "assets/biryani-1600.webp",
+                "widths": {
+                    "400": "assets/biryani-400.webp",
+                    "800": "assets/biryani-800.webp",
+                    "1200": "assets/biryani-1200.webp",
+                    "1600": "assets/biryani-1600.webp"
+                },
+                "alt": "Biryani topped with a glazed chicken leg and fresh salad",
+                "mime": "image/webp",
+                "name": "biryani.jpg",
+                "bytes": 109284,
+                "width": 1600,
+                "height": 1066
+            },
+            "burger": {
+                "path": "assets/burger-1600.webp",
+                "widths": {
+                    "400": "assets/burger-400.webp",
+                    "800": "assets/burger-800.webp",
+                    "1200": "assets/burger-1200.webp",
+                    "1600": "assets/burger-1600.webp"
+                },
+                "alt": "A grilled burger with fries on a dark slate",
+                "mime": "image/webp",
+                "name": "burger.jpg",
+                "bytes": 49640,
+                "width": 1600,
+                "height": 1059
+            },
+            "burgerfries": {
+                "path": "assets/burgerfries-1600.webp",
+                "widths": {
+                    "400": "assets/burgerfries-400.webp",
+                    "800": "assets/burgerfries-800.webp",
+                    "1200": "assets/burgerfries-1200.webp",
+                    "1600": "assets/burgerfries-1600.webp"
+                },
+                "alt": "A cheeseburger with fries and ketchup",
+                "mime": "image/webp",
+                "name": "burgerfries.jpg",
+                "bytes": 202396,
+                "width": 1600,
+                "height": 2399
+            },
+            "chaat": {
+                "path": "assets/chaat-1600.webp",
+                "widths": {
+                    "400": "assets/chaat-400.webp",
+                    "800": "assets/chaat-800.webp",
+                    "1200": "assets/chaat-1200.webp",
+                    "1600": "assets/chaat-1600.webp"
+                },
+                "alt": "A street stall piled with crisp puris for pani puri",
+                "mime": "image/webp",
+                "name": "chaat.jpg",
+                "bytes": 90474,
+                "width": 1600,
+                "height": 1132
+            },
+            "chai": {
+                "path": "assets/chai-1600.webp",
+                "widths": {
+                    "400": "assets/chai-400.webp",
+                    "800": "assets/chai-800.webp",
+                    "1200": "assets/chai-1200.webp",
+                    "1600": "assets/chai-1600.webp"
+                },
+                "alt": "A glass of milky masala chai",
+                "mime": "image/webp",
+                "name": "chai.jpg",
+                "bytes": 65568,
+                "width": 1600,
+                "height": 2133
+            },
+            "chaitop": {
+                "path": "assets/chaitop-1600.webp",
+                "widths": {
+                    "400": "assets/chaitop-400.webp",
+                    "800": "assets/chaitop-800.webp",
+                    "1200": "assets/chaitop-1200.webp",
+                    "1600": "assets/chaitop-1600.webp"
+                },
+                "alt": "A cup of masala chai with spices, seen from above",
+                "mime": "image/webp",
+                "name": "chaitop.jpg",
+                "bytes": 125336,
+                "width": 1600,
+                "height": 2400
+            },
+            "curry": {
+                "path": "assets/curry-1600.webp",
+                "widths": {
+                    "400": "assets/curry-400.webp",
+                    "800": "assets/curry-800.webp",
+                    "1200": "assets/curry-1200.webp",
+                    "1600": "assets/curry-1600.webp"
+                },
+                "alt": "Creamy chicken curry with mint and naan",
+                "mime": "image/webp",
+                "name": "curry.jpg",
+                "bytes": 63254,
+                "width": 1600,
+                "height": 1067
+            },
+            "butterchicken": {
+                "path": "assets/butterchicken-1600.webp",
+                "widths": {
+                    "400": "assets/butterchicken-400.webp",
+                    "800": "assets/butterchicken-800.webp",
+                    "1200": "assets/butterchicken-1200.webp",
+                    "1600": "assets/butterchicken-1600.webp"
+                },
+                "alt": "Butter chicken in a pan with a swirl of cream",
+                "mime": "image/webp",
+                "name": "butterchicken.jpg",
+                "bytes": 102874,
+                "width": 1600,
+                "height": 1067
+            },
+            "dosa": {
+                "path": "assets/dosa-1600.webp",
+                "widths": {
+                    "400": "assets/dosa-400.webp",
+                    "800": "assets/dosa-800.webp",
+                    "1200": "assets/dosa-1200.webp",
+                    "1600": "assets/dosa-1600.webp"
+                },
+                "alt": "A crisp dosa with three chutneys on a steel tray",
+                "mime": "image/webp",
+                "name": "dosa.jpg",
+                "bytes": 155222,
+                "width": 1600,
+                "height": 1223
+            },
+            "dosaplate": {
+                "path": "assets/dosaplate-1600.webp",
+                "widths": {
+                    "400": "assets/dosaplate-400.webp",
+                    "800": "assets/dosaplate-800.webp",
+                    "1200": "assets/dosaplate-1200.webp",
+                    "1600": "assets/dosaplate-1600.webp"
+                },
+                "alt": "A rolled dosa with sambar and chutneys",
+                "mime": "image/webp",
+                "name": "dosaplate.jpg",
+                "bytes": 137134,
+                "width": 1600,
+                "height": 1067
+            },
+            "kebab": {
+                "path": "assets/kebab-1600.webp",
+                "widths": {
+                    "400": "assets/kebab-400.webp",
+                    "800": "assets/kebab-800.webp",
+                    "1200": "assets/kebab-1200.webp",
+                    "1600": "assets/kebab-1600.webp"
+                },
+                "alt": "Chicken tikka skewers over a charcoal grill",
+                "mime": "image/webp",
+                "name": "kebab.jpg",
+                "bytes": 69484,
+                "width": 1600,
+                "height": 977
+            },
+            "momo": {
+                "path": "assets/momo-1600.webp",
+                "widths": {
+                    "400": "assets/momo-400.webp",
+                    "800": "assets/momo-800.webp",
+                    "1200": "assets/momo-1200.webp",
+                    "1600": "assets/momo-1600.webp"
+                },
+                "alt": "Steamed momos with a dipping sauce",
+                "mime": "image/webp",
+                "name": "momo.jpg",
+                "bytes": 49090,
+                "width": 1600,
+                "height": 2400
+            },
+            "momoplate": {
+                "path": "assets/momoplate-1600.webp",
+                "widths": {
+                    "400": "assets/momoplate-400.webp",
+                    "800": "assets/momoplate-800.webp",
+                    "1200": "assets/momoplate-1200.webp",
+                    "1600": "assets/momoplate-1600.webp"
+                },
+                "alt": "A plate of momos on a blue table",
+                "mime": "image/webp",
+                "name": "momoplate.jpg",
+                "bytes": 48944,
+                "width": 1600,
+                "height": 2400
+            },
+            "noodles": {
+                "path": "assets/noodles-1600.webp",
+                "widths": {
+                    "400": "assets/noodles-400.webp",
+                    "800": "assets/noodles-800.webp",
+                    "1200": "assets/noodles-1200.webp",
+                    "1600": "assets/noodles-1600.webp"
+                },
+                "alt": "Noodles lifted with chopsticks",
+                "mime": "image/webp",
+                "name": "noodles.jpg",
+                "bytes": 108724,
+                "width": 1600,
+                "height": 2399
+            },
+            "noodlebowl": {
+                "path": "assets/noodlebowl-1600.webp",
+                "widths": {
+                    "400": "assets/noodlebowl-400.webp",
+                    "800": "assets/noodlebowl-800.webp",
+                    "1200": "assets/noodlebowl-1200.webp",
+                    "1600": "assets/noodlebowl-1600.webp"
+                },
+                "alt": "A bowl of noodles with meat and greens",
+                "mime": "image/webp",
+                "name": "noodlebowl.jpg",
+                "bytes": 110176,
+                "width": 1600,
+                "height": 2271
+            },
+            "paneer": {
+                "path": "assets/paneer-1600.webp",
+                "widths": {
+                    "400": "assets/paneer-400.webp",
+                    "800": "assets/paneer-800.webp",
+                    "1200": "assets/paneer-1200.webp",
+                    "1600": "assets/paneer-1600.webp"
+                },
+                "alt": "Paneer tikka with onion rings and peppers",
+                "mime": "image/webp",
+                "name": "paneer.jpg",
+                "bytes": 196654,
+                "width": 1600,
+                "height": 1067
+            },
+            "pizza": {
+                "path": "assets/pizza-1600.webp",
+                "widths": {
+                    "400": "assets/pizza-400.webp",
+                    "800": "assets/pizza-800.webp",
+                    "1200": "assets/pizza-1200.webp",
+                    "1600": "assets/pizza-1600.webp"
+                },
+                "alt": "A margherita pizza with basil on a wooden board",
+                "mime": "image/webp",
+                "name": "pizza.jpg",
+                "bytes": 49588,
+                "width": 1600,
+                "height": 1068
+            },
+            "pizzaslice": {
+                "path": "assets/pizzaslice-1600.webp",
+                "widths": {
+                    "400": "assets/pizzaslice-400.webp",
+                    "800": "assets/pizzaslice-800.webp",
+                    "1200": "assets/pizzaslice-1200.webp",
+                    "1600": "assets/pizzaslice-1600.webp"
+                },
+                "alt": "A slice of margherita pizza",
+                "mime": "image/webp",
+                "name": "pizzaslice.jpg",
+                "bytes": 281152,
+                "width": 1600,
+                "height": 2000
+            },
+            "leafmeal": {
+                "path": "assets/leafmeal-1600.webp",
+                "widths": {
+                    "400": "assets/leafmeal-400.webp",
+                    "800": "assets/leafmeal-800.webp",
+                    "1200": "assets/leafmeal-1200.webp",
+                    "1600": "assets/leafmeal-1600.webp"
+                },
+                "alt": "A feast served on a banana leaf",
+                "mime": "image/webp",
+                "name": "leafmeal.jpg",
+                "bytes": 236704,
+                "width": 1600,
+                "height": 896
+            },
+            "chickencurry": {
+                "path": "assets/chickencurry-1600.webp",
+                "widths": {
+                    "400": "assets/chickencurry-400.webp",
+                    "800": "assets/chickencurry-800.webp",
+                    "1200": "assets/chickencurry-1200.webp",
+                    "1600": "assets/chickencurry-1600.webp"
+                },
+                "alt": "Chicken curry with rice, lemon and papad",
+                "mime": "image/webp",
+                "name": "chickencurry.jpg",
+                "bytes": 446194,
+                "width": 1600,
+                "height": 2401
+            },
+            "halwa": {
+                "path": "assets/halwa-1600.webp",
+                "widths": {
+                    "400": "assets/halwa-400.webp",
+                    "800": "assets/halwa-800.webp",
+                    "1200": "assets/halwa-1200.webp",
+                    "1600": "assets/halwa-1600.webp"
+                },
+                "alt": "Carrot halwa with cashews and paratha",
+                "mime": "image/webp",
+                "name": "halwa.jpg",
+                "bytes": 203238,
+                "width": 1600,
+                "height": 2400
+            },
+            "gulabjamun": {
+                "path": "assets/gulabjamun-1600.webp",
+                "widths": {
+                    "400": "assets/gulabjamun-400.webp",
+                    "800": "assets/gulabjamun-800.webp",
+                    "1200": "assets/gulabjamun-1200.webp",
+                    "1600": "assets/gulabjamun-1600.webp"
+                },
+                "alt": "Gulab jamun frying in a pan",
+                "mime": "image/webp",
+                "name": "gulabjamun.jpg",
+                "bytes": 105604,
+                "width": 1600,
+                "height": 1067
+            },
+            "thali": {
+                "path": "assets/thali-1600.webp",
+                "widths": {
+                    "400": "assets/thali-400.webp",
+                    "800": "assets/thali-800.webp",
+                    "1200": "assets/thali-1200.webp",
+                    "1600": "assets/thali-1600.webp"
+                },
+                "alt": "A thali with dal, rice, roti and sabzi",
+                "mime": "image/webp",
+                "name": "thali.jpg",
+                "bytes": 394394,
+                "width": 1600,
+                "height": 1877
+            },
+            "souththali": {
+                "path": "assets/souththali-1600.webp",
+                "widths": {
+                    "400": "assets/souththali-400.webp",
+                    "800": "assets/souththali-800.webp",
+                    "1200": "assets/souththali-1200.webp",
+                    "1600": "assets/souththali-1600.webp"
+                },
+                "alt": "A South Indian thali with appam and curries",
+                "mime": "image/webp",
+                "name": "souththali.jpg",
+                "bytes": 164162,
+                "width": 1600,
+                "height": 1053
+            },
+            "steelthali": {
+                "path": "assets/steelthali-1600.webp",
+                "widths": {
+                    "400": "assets/steelthali-400.webp",
+                    "800": "assets/steelthali-800.webp",
+                    "1200": "assets/steelthali-1200.webp",
+                    "1600": "assets/steelthali-1600.webp"
+                },
+                "alt": "A steel thali with curries, roti and lassi",
+                "mime": "image/webp",
+                "name": "steelthali.jpg",
+                "bytes": 125728,
+                "width": 1600,
+                "height": 1088
+            },
+            "wrap": {
+                "path": "assets/wrap-1600.webp",
+                "widths": {
+                    "400": "assets/wrap-400.webp",
+                    "800": "assets/wrap-800.webp",
+                    "1200": "assets/wrap-1200.webp",
+                    "1600": "assets/wrap-1600.webp"
+                },
+                "alt": "Two chicken wraps with fries on a wooden board",
+                "mime": "image/webp",
+                "name": "wrap.jpg",
+                "bytes": 75040,
+                "width": 1600,
+                "height": 1600
+            }
+        },
+        "samples": {
+            "products": [],
+            "projects": []
+        }
+    }
+}

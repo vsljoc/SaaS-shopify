@@ -30,6 +30,8 @@ final class Header extends SectionType
             Field::toggle('hide_on_scroll', 'Hide while scrolling down, show again when scrolling up', false)->help('Needs the header to stay at the top while scrolling.'),
             Field::toggle('transparent', 'See-through over a full-width first picture', false)->help('When a page starts with a full-width picture or slideshow, the header sits on it in white and turns solid once visitors scroll.'),
             Field::toggle('show_menu', 'Show the menu', true),
+            Field::text('location_label', 'Location beside the logo (optional)', 40)->help('e.g. Karachi or Delivering to Bandra. Shows a pin and the place.'),
+            Field::link('location_link', 'Location opens (optional)'),
             Field::text('cta_label', 'Button label (optional)', 40),
             Field::link('cta_link', 'Button link'),
             Field::link('search_link', 'Search icon opens (online stores)')->help('Choose the page with your product list and its search box. Leave it empty to hide the search icon.'),

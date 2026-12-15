@@ -39,6 +39,7 @@
     $searchAction = $inert ? '#' : $ctx->pageUrl('search');
     $hint = trim((string) ($settings['search_hint'] ?? '')) !== '' ? trim((string) $settings['search_hint']) : 'Search products';
     $supportTel = $storebar ? V::tel($settings['support_phone'] ?? '') : null;
+    $location = trim((string) ($settings['location_label'] ?? ''));
     $barClass = V::background(($settings['bar_color'] ?? '') !== '' ? $settings['bar_color'] : 'accent');
 @endphp
 <header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $storebar ? ' sf-header--storebar' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($storebar && $settings['sticky']) data-sf-shrink @endif @if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
@@ -51,6 +52,10 @@
             @endif
         @endif
         <a class="sf-brand" href="{{ $home }}"{!! $logo ? '' : $ctx->edit('logo') !!}>@if ($logo)<img src="{{ $logo['url'] }}"@if (($logo['srcset'] ?? '') !== '') srcset="{{ $logo['srcset'] }}" sizes="240px"@endif alt="{{ $brand }}" width="{{ $logo['width'] ?? 160 }}" height="{{ $logo['height'] ?? 40 }}" style="--logo-h:{{ (int) $settings['logo_height'] }}px"{!! $ctx->edit('logo') !!}>@else<span{!! $ctx->edit('brand') !!}>{{ $brand }}</span>@endif</a>
+        @if ($location !== '')
+            @php($locHref = $ctx->href($settings['location_link'] ?? null))
+            <{{ $locHref ? 'a' : 'p' }} class="sf-header__loc"@if ($locHref) href="{{ $locHref }}"@endif><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><span{!! $ctx->edit('location_label') !!}>{{ $location }}</span></span></{{ $locHref ? 'a' : 'p' }}>
+        @endif
         @unless ($storebar)
             @include('sites.sections.partials.header-nav')
         @endunless
