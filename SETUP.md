@@ -213,9 +213,13 @@ npm ci
 npm run build
 php artisan migrate
 php artisan sites:migrate
+php artisan sites:convert-to-pages
 ```
 
-Restart `queue:work` after pulling (it keeps the old code in memory).
+`sites:convert-to-pages` moves legacy designs into the current page builder. It skips sites that
+already have pages and keeps each old presentation for rollback. Run `npm start` again after
+pulling so both the default and provisioning queue workers use the new code. A successful
+`npm run build` clears a stale Vite hot marker, so Laravel uses the built styles.
 
 ## 12. Online payments and shipping
 

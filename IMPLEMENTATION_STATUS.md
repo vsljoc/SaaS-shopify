@@ -459,3 +459,43 @@ available in this session. Consequently image build, container startup,
 PostgreSQL role initialization, migrations, queue provisioning and browser smoke
 checks remain **untested**. Next agent should run the commands in
 `DOCKER_SETUP.md` once Docker Engine is running and fix any observed failures.
+
+## Latest main merge and local recovery — 2026-12-16
+
+- Fetched `origin/main` at `0efe386` and merged it into the existing `vishal`
+  branch at `6e954fe`. The earlier Docker setup and the user's local
+  `.claude/launch.json` port edit were preserved. This merge is local and has
+  not been pushed.
+- Composer dependencies matched the lockfile. Installed the existing locked
+  Alpine.js dependency into local `node_modules` and rebuilt Vite assets.
+  Central migrations had nothing pending; `sites:migrate` checked 20 active
+  sites with zero failures. Imported the four new template packs (`corsa-motors`,
+  `noir-reserve`, `pulse-fitness`, `swarna-jewels`) as release v1.
+- Started the local web server at `127.0.0.1:8001`, the default and provisioning
+  queue workers, and the scheduler. Login returned HTTP 200.
+- The homepage lost styles because ignored `public/hot` still pointed to a dead
+  Vite server at `[::1]:5174`; Laravel preferred that marker over the valid
+  build. Removed it. `npm run build` now clears it after a successful build,
+  and `npm start` clears it before starting. The start script also reads the
+  port from local `APP_URL` and starts the separate provisioning worker.
+  Browser review showed the styled responsive homepage; the root stylesheet
+  and JavaScript each returned HTTP 200.
+- Legacy sites returned 404 because they still had a single-page presentation
+  but no published page-builder page. Ran `sites:convert-to-pages` without
+  `--force`: existing page-builder sites were skipped, old presentation rows
+  were retained, and published legacy sites gained current pages. The four
+  original E-commerce/Dynamic demo hosts each returned HTTP 200 afterward.
+  The Modern Store and Business Professional demo pages were also inspected in
+  the browser with their restored styles.
+- Created a new local verified `super_admin` account for the owner at
+  `local.superadmin.20261216@example.test`. Its generated password was delivered
+  only in chat; it is absent from Git and this status file.
+- Full suite passed against an isolated PostgreSQL 14 `roadmap_test` cluster:
+  **167 passed, 2688 assertions**. The cluster was stopped afterward; its
+  ignored data remains under `storage/framework/testing/pg-latest` for a future
+  test run. `npm run build`, `node --check` for the start/cleanup scripts and
+  `git diff --check` passed. The user's existing `.claude/launch.json` edit
+  remains uncommitted.
+- Refreshed the shareable `shopify-clone-team-docker.zip` from the current source
+  after this merge and repair. The ignored archive includes the four new
+  template packs and excludes local `.env`, credentials and runtime data.
