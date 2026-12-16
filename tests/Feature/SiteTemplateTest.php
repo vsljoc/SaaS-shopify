@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\SiteTemplate;
+use App\Models\TemplateCategory;
 use App\Models\Tenant;
 use App\Models\Tenant\SiteMedia;
 use App\Models\Tenant\SitePage;
@@ -78,8 +79,8 @@ class SiteTemplateTest extends TestCase
     {
         $registry = app(TemplateRegistry::class);
         $this->assertSame(['ecommerce-modern-store', 'ecommerce-editorial-boutique'], array_keys($registry->allFor('ecommerce')));
-        $this->assertSame(['dynamic-business-professional', 'dynamic-creative-portfolio'], array_keys($registry->allFor('dynamic_website')));
-        $this->assertSame(4, SiteTemplate::query()->where('builtin', true)->count());
+        $this->assertSame(['dynamic-business-professional', 'dynamic-creative-portfolio', 'hotel-grand-atlas', 'hotel-house-of-noor'], array_keys($registry->allFor('dynamic_website')));
+        $this->assertSame(6, SiteTemplate::query()->where('builtin', true)->count());
 
         SiteTemplate::query()->create(['key' => 'quiet-shop', 'kind' => 'ecommerce', 'name' => 'Quiet Shop', 'style' => 'ecommerce-modern-store', 'status' => 'draft', 'based_on' => 'ecommerce-modern-store']);
         $registry->refresh();
@@ -94,6 +95,38 @@ class SiteTemplateTest extends TestCase
         $quiet = $presets->build('quiet-shop', 'ecommerce', ['brand' => 'Quiet']);
         $this->assertSame('quiet-shop', $quiet['theme']['template_key']);
         $this->assertSame('Quiet', $quiet['theme']['sections']['header']['settings']['brand']);
+    }
+
+    public function test_category_management_and_database_wide_template_search_are_authorized_and_paginated(): void
+    {
+        $stores = TemplateCategory::query()->where('slug', 'online-stores')->firstOrFail();
+        for ($n = 1; $n <= 14; $n++) {
+            SiteTemplate::query()->create([
+                'key' => 'sample-store-'.$n, 'kind' => 'ecommerce', 'name' => 'Sample Store '.$n,
+                'description' => $n === 14 ? 'A quiet violet collection' : 'A simple shop',
+                'color_tags' => $n === 13 ? 'copper teal' : 'cream',
+                'template_category_id' => $stores->id, 'style' => 'ecommerce-modern-store',
+                'status' => 'published', 'version' => 1,
+            ]);
+        }
+        $this->actingAs($this->owner);
+        $this->get(route('makecommerce'))->assertOk()->assertSee('All')->assertSee('12', false);
+        $this->get(route('makecommerce', ['page' => 2]))->assertOk()->assertSee('Sample Store');
+        $this->get(route('makecommerce', ['search' => 'violet']))->assertOk()->assertSee('Sample Store 14')->assertDontSee('Sample Store 13');
+        $this->get(route('makecommerce', ['search' => 'teal']))->assertOk()->assertSee('Sample Store 13')->assertDontSee('Sample Store 14');
+        $this->post(route('platform.templates.categories.store'), ['name' => 'Boutique stays'])->assertForbidden();
+
+        $this->actingAs($this->admin);
+        $this->post(route('platform.templates.categories.store'), ['name' => 'Boutique stays'])->assertRedirect();
+        $category = TemplateCategory::query()->where('slug', 'boutique-stays')->firstOrFail();
+        SiteTemplate::query()->where('key', 'sample-store-14')->update(['template_category_id' => $category->id]);
+        $this->actingAs($this->owner);
+        $this->get(route('makecommerce', ['category' => 'boutique-stays', 'search' => 'violet']))
+            ->assertOk()->assertSee('Sample Store 14')->assertDontSee('Sample Store 13');
+        $this->delete(route('platform.templates.categories.destroy', $category->id))->assertForbidden();
+        $this->actingAs($this->admin);
+        $this->delete(route('platform.templates.categories.destroy', $category->id))->assertRedirect();
+        $this->assertNull(SiteTemplate::query()->where('key', 'sample-store-14')->value('template_category_id'));
     }
 
     public function test_owners_cannot_use_the_console_or_templates_outside_the_gallery(): void
@@ -259,6 +292,8 @@ class SiteTemplateTest extends TestCase
         $this->actingAs($this->admin);
         $console = 'http://127.0.0.1/platform/templates/';
         $this->post($console.'dynamic-business-professional/visibility', ['visible' => 0])->assertSessionHasNoErrors();
+        $this->post($console.'hotel-grand-atlas/visibility', ['visible' => 0])->assertSessionHasNoErrors();
+        $this->post($console.'hotel-house-of-noor/visibility', ['visible' => 0])->assertSessionHasNoErrors();
         $this->from($console.'dynamic-creative-portfolio')->post($console.'dynamic-creative-portfolio/visibility', ['visible' => 0])
             ->assertSessionHasErrors('visible');
         $this->assertSame('published', SiteTemplate::query()->where('key', 'dynamic-creative-portfolio')->value('status'));

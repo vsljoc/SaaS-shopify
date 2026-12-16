@@ -23,6 +23,28 @@
 @endphp
 
 @section('content')
+    <section class="wizard__card" aria-labelledby="template-categories-title">
+        <h2 id="template-categories-title">Template categories</h2>
+        <p>Categories organize the user gallery. Deleting a category keeps its templates and moves them to Uncategorized.</p>
+        <form method="POST" action="{{ route('platform.templates.categories.store') }}" style="display:flex;gap:10px;flex-wrap:wrap">
+            @csrf
+            <label for="category-name" class="sr-only">New category name</label>
+            <input class="input" id="category-name" name="name" maxlength="60" required placeholder="New category name">
+            <button class="btn" type="submit">Add category</button>
+        </form>
+        @error('name')<p class="error">{{ $message }}</p>@enderror
+        <ul role="list" style="display:flex;gap:10px;flex-wrap:wrap;padding:0;margin-top:16px">
+            @foreach ($categories as $category)
+                <li style="display:flex;align-items:center;gap:5px">
+                    <span class="badge">{{ $category->name }}</span>
+                    <form method="POST" action="{{ route('platform.templates.categories.destroy', $category->id) }}" onsubmit="return confirm('Delete this category? Templates in it will become Uncategorized.')">
+                        @csrf @method('DELETE')
+                        <button class="btn btn--secondary" type="submit" aria-label="Delete {{ $category->name }}">Delete</button>
+                    </form>
+                </li>
+            @endforeach
+        </ul>
+    </section>
     <div class="page-head">
         <div>
             <h1>Templates</h1>

@@ -106,6 +106,7 @@
             @endif
             <ul class="tc-facts" role="list">
                 <li>{{ $kindName }}</li>
+                <li>{{ $categories->firstWhere('id', $template['template_category_id'])?->name ?? 'Uncategorized' }}</li>
                 <li>{{ $styleName }} style</li>
                 <li>Key {{ $template['key'] }}</li>
                 @if (filled($template['based_on_name'] ?? null))<li>Started from {{ $template['based_on_name'] }}</li>@endif
@@ -318,6 +319,19 @@
                     <textarea class="textarea" id="description" name="description" maxlength="200" rows="3" aria-describedby="{{ $describedBy('description', 'description-hint') }}" @error('description') aria-invalid="true" @enderror>{{ old('description', $template['description']) }}</textarea>
                     @error('description')<p class="error" id="description-err">{{ $message }}</p>@enderror
                     <p class="hint" id="description-hint">Up to 200 characters.</p>
+                </div>
+                <div class="field">
+                    <label class="label" for="template_category_id">Gallery category</label>
+                    <select class="select" id="template_category_id" name="template_category_id">
+                        <option value="">Uncategorized</option>
+                        @foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) old('template_category_id', $template['template_category_id']) === (string) $category->id)>{{ $category->name }}</option>@endforeach
+                    </select>
+                    @error('template_category_id')<p class="error">{{ $message }}</p>@enderror
+                </div>
+                <div class="field">
+                    <label class="label" for="color_tags">Colour search terms</label>
+                    <input class="input" id="color_tags" name="color_tags" maxlength="200" value="{{ old('color_tags', $template['color_tags']) }}" placeholder="e.g. teal gold cream">
+                    @error('color_tags')<p class="error">{{ $message }}</p>@enderror
                 </div>
                 <div class="field">
                     <label class="label" for="sort_order">Order in the gallery</label>

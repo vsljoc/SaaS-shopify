@@ -11,6 +11,7 @@ use App\Repositories\SiteProjectRepository;
 use App\Services\SitePreviewService;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontReviewService;
+use App\Services\HotelBookingService;
 use App\Site\Catalogue\ProductPage;
 use App\Site\Catalogue\StoreCatalogue;
 use App\Site\Sections\Renderer;
@@ -67,6 +68,9 @@ class PublicSiteController extends Controller
         $site = tenancy()->tenant;
         $page = $this->hasPageBuilder() ? $this->pages->publishedBySlugForCurrentTenant($slug) : null;
         abort_unless($page, 404);
+        if ($slug === '' && HotelBookingService::isHotelSite($site)) {
+            return app(HotelPublicController::class)->render($request, $site);
+        }
         $ctx = $this->contexts->forPublic($site, $request);
 
         return response()->view('sites.page', [

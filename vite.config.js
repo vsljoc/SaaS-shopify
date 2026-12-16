@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/js/platform.js',
                 // Tenant storefronts and websites (the four templates).
                 'resources/css/storefront.css',
+                'resources/css/hotel.css',
                 'resources/js/storefront.js',
                 // Store catalogue: filters, load more, tabs, gallery, variant pickers, sticky buy bar.
                 'resources/js/storefront-catalogue.js',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183936"/><stop offset="1" stop-color="#8c6332"/></linearGradient></defs>
+<rect width="720" height="900" fill="#faf8f4"/><rect width="720" height="52" fill="#183936"/><text x="360" y="33" text-anchor="middle" fill="#fff" font-size="17" font-family="Arial">DISTINCTIVE DESTINATIONS · DIRECT BOOKING</text>
+<text x="52" y="111" fill="#183936" font-size="34" font-family="Georgia">GRAND ATLAS</text><rect x="525" y="74" width="150" height="48" fill="#183936"/>
+<rect y="142" width="720" height="520" fill="url(#a)"/><circle cx="570" cy="300" r="120" fill="#cfad72" opacity=".38"/><path d="M0 580 L270 310 L490 510 L650 280 L720 380 V662 H0Z" fill="#183936" opacity=".72"/>
+<text x="50" y="295" fill="#f9e5b2" font-size="20" letter-spacing="4" font-family="Arial">A COLLECTION OF REMARKABLE STAYS</text>
+<text x="50" y="365" fill="#fff" font-size="55" font-family="Georgia">The art of arriving</text><text x="50" y="425" fill="#fff" font-size="55" font-family="Georgia">somewhere</text><text x="50" y="485" fill="#fff" font-size="55" font-family="Georgia">extraordinary.</text>
+<rect x="35" y="621" width="650" height="80" fill="#183936"/><text x="62" y="667" fill="#fff" font-size="19" font-family="Arial">DESTINATION     CHECK IN     CHECK OUT     GUESTS</text>
+<text x="52" y="775" fill="#183936" font-size="39" font-family="Georgia">A place for every journey.</text><rect x="52" y="810" width="180" height="62" fill="#d5c29e"/><rect x="250" y="810" width="180" height="62" fill="#a8bcb7"/><rect x="448" y="810" width="180" height="62" fill="#a48066"/>
+</svg>

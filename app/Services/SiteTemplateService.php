@@ -101,6 +101,8 @@ class SiteTemplateService
                 'palette_custom' => $manifest['palette_custom'],
                 'based_on_name' => $basedOn?->name,
                 'sort_order' => (int) $template->sort_order,
+                'template_category_id' => $template->template_category_id,
+                'color_tags' => (string) $template->color_tags,
             ],
             'workspace' => $workspaceData,
             'release' => [
@@ -139,6 +141,8 @@ class SiteTemplateService
 
         $template = $this->templates->connection()->transaction(fn (): SiteTemplate => $this->templates->create([
             'key' => $data['key'], 'kind' => $data['kind'], 'name' => $data['name'],
+            'template_category_id' => $data['template_category_id'] ?? null,
+            'color_tags' => trim((string) ($data['color_tags'] ?? '')),
             'description' => (string) ($data['description'] ?? ''), 'style' => $data['style'],
             'status' => 'draft', 'version' => 0, 'based_on' => $basedOn, 'sort_order' => 100,
             'builtin' => false, 'created_by' => $actor->getKey(),
@@ -193,6 +197,8 @@ class SiteTemplateService
             $template->forceFill([
                 'name' => $data['name'],
                 'description' => (string) ($data['description'] ?? ''),
+                'template_category_id' => $data['template_category_id'] ?? null,
+                'color_tags' => (string) ($data['color_tags'] ?? ''),
                 'style' => $data['style'],
                 'sort_order' => $data['sort_order'],
                 'palette' => $palette,
@@ -272,6 +278,8 @@ class SiteTemplateService
             'key' => $t->key,
             'name' => $t->name,
             'description' => (string) $t->description,
+            'template_category_id' => $t->template_category_id,
+            'color_tags' => (string) $t->color_tags,
             'kind' => $t->kind,
             'style' => $manifest['style'],
             'style_name' => $style['name'] ?? '',

@@ -70,6 +70,22 @@ final class TemplateRegistry
             'fonts' => 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap',
             'thumbnail' => 'images/templates/dynamic-creative-portfolio.png',
         ],
+        'hotel-grand-atlas' => [
+            'kind' => 'dynamic_website', 'name' => 'Grand Atlas', 'label' => 'Grand Atlas',
+            'description' => 'Immersive hotel collection with a full-width photographic hero.',
+            'theme' => ['canvas' => '#faf8f4', 'ink' => '#1e3635', 'accent' => '#8c5e22', 'surface' => '#ffffff', 'display' => 'Georgia'],
+            'blocks' => ['hero', 'story', 'services', 'contact'],
+            'fonts' => 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&display=swap',
+            'thumbnail' => 'images/templates/hotel-grand-atlas.svg',
+        ],
+        'hotel-house-of-noor' => [
+            'kind' => 'dynamic_website', 'name' => 'House of Noor', 'label' => 'House of Noor',
+            'description' => 'An editorial hotel brand with one or many locations.',
+            'theme' => ['canvas' => '#fbf7f0', 'ink' => '#2d2430', 'accent' => '#994832', 'surface' => '#ffffff', 'display' => 'Georgia'],
+            'blocks' => ['hero', 'story', 'services', 'contact'],
+            'fonts' => 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&display=swap',
+            'thumbnail' => 'images/templates/hotel-house-of-noor.svg',
+        ],
     ];
 
     /** The four templates that come with the platform (rows seeded by the site_templates migration). */
@@ -78,6 +94,8 @@ final class TemplateRegistry
         'ecommerce-editorial-boutique' => ['Editorial Boutique', 'An editorial setting for a focused collection.', 20],
         'dynamic-business-professional' => ['Business Professional', 'A direct, service-led business website.', 10],
         'dynamic-creative-portfolio' => ['Creative Portfolio', 'A typographic showcase for creative work.', 20],
+        'hotel-grand-atlas' => ['Grand Atlas Hotels', 'A hotel collection with flexible colours, locations, rooms and booking requests.', 30],
+        'hotel-house-of-noor' => ['House of Noor Hotels', 'A personal hotel brand with one or many locations and booking requests.', 40],
     ];
 
     /** @var array<string, array>|null key => manifest */
