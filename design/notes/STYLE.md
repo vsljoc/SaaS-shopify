@@ -90,6 +90,12 @@ Applied on `<body>` as variables (palette overrides the template's colours and t
 `sf-btn-pill` / `sf-btn-square` on body). The editor warns (does not block) when text/background
 contrast is below 4.5.
 
+`"motion": "fade-up | fade | zoom"` (absent = off; editor "Animation on scroll") adds
+`sf-motion--<value>` to body. `resources/js/storefront.js` then gives each section's heading and
+content, and a grid's cards with a stagger, the class `sf-reveal` and adds `is-in` as they enter the
+screen (`resources/css/parts/sf-style.css`). It does nothing in the editor (`is-editing`), without
+script, or when the visitor prefers reduced motion.
+
 ## 5. Rich text
 
 Allowed HTML grows to: p, br, strong, b, em, i, u, s, a[href|title], ul, ol, li, h2, h3, h4,

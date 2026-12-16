@@ -1,0 +1,1298 @@
+{
+    "format": 1,
+    "key": "pulse-fitness",
+    "kind": "dynamic_website",
+    "name": "Pulse",
+    "description": "A bright fitness creator site: free programs, workout videos, merch, recipes and an app sign-up panel.",
+    "style": "dynamic-business-professional",
+    "palette": {
+        "ink": "#1c1a24",
+        "accent": "#6b4fd6",
+        "canvas": "#ffffff",
+        "surface": "#f6f4fb"
+    },
+    "based_on": "dynamic-business-professional",
+    "sort_order": 13,
+    "version": 1,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "sections": [
+                    {
+                        "id": "pu-hero",
+                        "type": "hero",
+                        "style": {
+                            "background": {
+                                "type": "gradient",
+                                "gradient": {
+                                    "to": "#fbe3f1",
+                                    "from": "#f4efff",
+                                    "kind": "linear",
+                                    "angle": 120
+                                }
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Free workout programs, videos and recipes. Download the app for free.",
+                            "zoom": true,
+                            "float": false,
+                            "image": "asset:m1",
+                            "height": 560,
+                            "layout": "split",
+                            "focus_x": 50,
+                            "focus_y": 40,
+                            "heading": "Pulse by Mira",
+                            "button_link": {
+                                "url": "https://play.google.com/store",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "full_screen": false,
+                            "button2_link": {
+                                "url": "https://www.apple.com/app-store/",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "Get it on Google Play",
+                            "button2_label": "Download on the App Store"
+                        }
+                    },
+                    {
+                        "id": "pu-programs",
+                        "type": "projects",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "programs"
+                            },
+                            "text": "",
+                            "limit": 3,
+                            "ratio": "tall",
+                            "anchor": "programs",
+                            "layout": "grid",
+                            "columns": "3",
+                            "heading": "Free workout programs",
+                            "card_icon": "none",
+                            "background": "",
+                            "link_label": "View all programs",
+                            "show_count": false
+                        }
+                    },
+                    {
+                        "id": "pu-videos",
+                        "type": "features",
+                        "blocks": [
+                            {
+                                "id": "pu-v1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": "https://www.youtube.com/",
+                                        "kind": "url",
+                                        "page": null
+                                    },
+                                    "text": "9 Nov",
+                                    "image": "asset:m2",
+                                    "title": "20 min total body dumbbell"
+                                }
+                            },
+                            {
+                                "id": "pu-v2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": "https://www.youtube.com/",
+                                        "kind": "url",
+                                        "page": null
+                                    },
+                                    "text": "4 Nov",
+                                    "image": "asset:m3",
+                                    "title": "15 min upper body and back"
+                                }
+                            },
+                            {
+                                "id": "pu-v3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": "https://www.youtube.com/",
+                                        "kind": "url",
+                                        "page": null
+                                    },
+                                    "text": "3 Nov",
+                                    "image": "asset:m4",
+                                    "title": "10 min battle rope HIIT"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "link": {
+                                "url": "https://www.youtube.com/",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "text": "",
+                            "ratio": "wide",
+                            "anchor": "workouts",
+                            "layout": "columns",
+                            "columns": 3,
+                            "heading": "Recent workout videos",
+                            "background": "",
+                            "link_label": "View all videos"
+                        }
+                    },
+                    {
+                        "id": "pu-merch",
+                        "type": "features",
+                        "blocks": [
+                            {
+                                "id": "pu-m1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "join"
+                                    },
+                                    "text": "₹2,499",
+                                    "image": "asset:m5",
+                                    "title": "Cloud crew sweatshirt"
+                                }
+                            },
+                            {
+                                "id": "pu-m2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "join"
+                                    },
+                                    "text": "₹2,799",
+                                    "image": "asset:m6",
+                                    "title": "Plum oversized sweatshirt"
+                                }
+                            },
+                            {
+                                "id": "pu-m3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "join"
+                                    },
+                                    "text": "₹2,599",
+                                    "image": "asset:m7",
+                                    "title": "Two-tone crew"
+                                }
+                            },
+                            {
+                                "id": "pu-m4",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "join"
+                                    },
+                                    "text": "₹1,899",
+                                    "image": "asset:m8",
+                                    "title": "Everyday tee set"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "join"
+                            },
+                            "text": "",
+                            "ratio": "portrait",
+                            "anchor": "merch",
+                            "layout": "columns",
+                            "columns": 4,
+                            "heading": "Merch",
+                            "background": "",
+                            "link_label": "Visit store"
+                        }
+                    },
+                    {
+                        "id": "pu-recipes",
+                        "type": "features",
+                        "blocks": [
+                            {
+                                "id": "pu-r1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "recipes"
+                                    },
+                                    "text": "Latest recipe · 10 minutes, 24 g protein",
+                                    "image": "asset:m9",
+                                    "title": "Peanut butter banana oat bowl"
+                                }
+                            },
+                            {
+                                "id": "pu-r2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "recipes"
+                                    },
+                                    "text": "",
+                                    "image": "asset:m10",
+                                    "title": "High protein recipes"
+                                }
+                            },
+                            {
+                                "id": "pu-r3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "recipes"
+                                    },
+                                    "text": "",
+                                    "image": "asset:m11",
+                                    "title": "Low carb recipes"
+                                }
+                            },
+                            {
+                                "id": "pu-r4",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "recipes"
+                                    },
+                                    "text": "",
+                                    "image": "asset:m12",
+                                    "title": "Dairy free recipes"
+                                }
+                            },
+                            {
+                                "id": "pu-r5",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "recipes"
+                                    },
+                                    "text": "",
+                                    "image": "asset:m13",
+                                    "title": "Vegetarian recipes"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "recipes"
+                            },
+                            "text": "",
+                            "ratio": "square",
+                            "anchor": "recipes",
+                            "layout": "spotlight",
+                            "columns": 3,
+                            "heading": "Recipes",
+                            "background": "",
+                            "link_label": "View more recipes"
+                        }
+                    },
+                    {
+                        "id": "pu-join",
+                        "type": "showcase",
+                        "blocks": [
+                            {
+                                "id": "pu-s1",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m14",
+                                    "caption": "Your plan for today, ready when you open the app"
+                                }
+                            },
+                            {
+                                "id": "pu-s2",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m15",
+                                    "caption": "Need a nudge? Set reminders so you never miss a workout"
+                                }
+                            },
+                            {
+                                "id": "pu-s3",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m16",
+                                    "caption": "Save recipes and plan the week's meals"
+                                }
+                            },
+                            {
+                                "id": "pu-s4",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m17",
+                                    "caption": "Earn achievements as you reach each milestone"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<ul><li>A personal daily workout schedule</li><li>Challenges you finish as a team</li><li>Track your progress in photos and a journal</li><li>Reminders at the times you choose</li><li>Save and organise your favourite recipes</li><li>Achievements for every milestone</li></ul>",
+                            "anchor": "join",
+                            "eyebrow": "Absolutely free",
+                            "heading": "Get more out of your fitness journey",
+                            "autoplay": 4,
+                            "background": "accent",
+                            "image_side": "right",
+                            "subheading": "Join the community to track your progress",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "join"
+                            },
+                            "button_label": "Create your account"
+                        }
+                    }
+                ],
+                "seo_title": "Pulse | Free workout programs, videos and recipes",
+                "seo_description": "Free home workout programs, new workout videos every week, healthy recipes and a free app to track your progress."
+            },
+            {
+                "kind": "page",
+                "slug": "about",
+                "title": "About",
+                "sections": [
+                    {
+                        "id": "pu-a-hero",
+                        "type": "hero",
+                        "style": {
+                            "background": {
+                                "type": "gradient",
+                                "gradient": {
+                                    "to": "#fbe3f1",
+                                    "from": "#f4efff",
+                                    "kind": "linear",
+                                    "angle": 120
+                                }
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "I make free workouts for busy people. Replace this with your own story: who you are, how you started and who you train.",
+                            "zoom": false,
+                            "float": false,
+                            "image": "asset:m17",
+                            "height": 520,
+                            "layout": "split",
+                            "focus_x": 50,
+                            "focus_y": 40,
+                            "heading": "Hi, I'm Mira",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "programs"
+                            },
+                            "full_screen": false,
+                            "button2_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": "Start a program",
+                            "button2_label": ""
+                        }
+                    },
+                    {
+                        "id": "pu-a-why",
+                        "type": "features",
+                        "blocks": [
+                            {
+                                "id": "pu-a1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Most workouts take 10 to 30 minutes and need little or no equipment.",
+                                    "image": null,
+                                    "title": "Short and doable"
+                                }
+                            },
+                            {
+                                "id": "pu-a2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Every program and video is free. The app helps you keep going.",
+                                    "image": null,
+                                    "title": "Free, always"
+                                }
+                            },
+                            {
+                                "id": "pu-a3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Join challenges with thousands of people and share your progress.",
+                                    "image": null,
+                                    "title": "Train together"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "text": "",
+                            "ratio": "auto",
+                            "anchor": "",
+                            "layout": "columns",
+                            "columns": 3,
+                            "heading": "How I train",
+                            "background": "",
+                            "link_label": ""
+                        }
+                    },
+                    {
+                        "id": "pu-a-class",
+                        "type": "image-with-text",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Every Saturday morning I run a free live class. Bring a mat and a pair of light dumbbells.</p>",
+                            "image": "asset:m18",
+                            "ratio": "landscape",
+                            "anchor": "",
+                            "heading": "Live classes",
+                            "background": "",
+                            "image_side": "left",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "join"
+                            },
+                            "button_label": "Get a reminder"
+                        }
+                    }
+                ],
+                "seo_title": "About Mira",
+                "seo_description": "Free workouts for busy people, and the story behind Pulse."
+            },
+            {
+                "kind": "page",
+                "slug": "recipes",
+                "title": "Recipes",
+                "sections": [
+                    {
+                        "id": "pu-rc-head",
+                        "type": "rich-text",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Simple, filling meals with the protein your training needs. Every recipe lists time, calories and protein.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "",
+                            "layout": "stacked",
+                            "heading": "Recipes",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "pu-rc-list",
+                        "type": "features",
+                        "blocks": [
+                            {
+                                "id": "pu-rc1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Eggs, lentils, paneer and chicken, 25 g protein or more.",
+                                    "image": "asset:m10",
+                                    "title": "High protein"
+                                }
+                            },
+                            {
+                                "id": "pu-rc2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Bowls and plates with fewer than 20 g carbs.",
+                                    "image": "asset:m11",
+                                    "title": "Low carb"
+                                }
+                            },
+                            {
+                                "id": "pu-rc3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Smoothies, bowls and bakes without milk.",
+                                    "image": "asset:m12",
+                                    "title": "Dairy free"
+                                }
+                            },
+                            {
+                                "id": "pu-rc4",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "text": "Meals built on beans, grains and vegetables.",
+                                    "image": "asset:m13",
+                                    "title": "Vegetarian"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "text": "",
+                            "ratio": "square",
+                            "anchor": "",
+                            "layout": "columns",
+                            "columns": 4,
+                            "heading": "Browse by diet",
+                            "background": "",
+                            "link_label": ""
+                        }
+                    },
+                    {
+                        "id": "pu-rc-lead",
+                        "type": "image-with-text",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p><strong>10 minutes · 420 kcal · 24 g protein</strong></p><ul><li>50 g oats cooked in water or milk</li><li>1 scoop vanilla protein</li><li>1 banana and a handful of strawberries</li><li>1 tbsp peanut butter</li></ul><p>Cook the oats, stir in the protein off the heat, then top with fruit and peanut butter.</p>",
+                            "image": "asset:m9",
+                            "ratio": "portrait",
+                            "anchor": "",
+                            "heading": "Peanut butter banana oat bowl",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": ""
+                        }
+                    }
+                ],
+                "seo_title": "Recipes",
+                "seo_description": "Simple, high-protein recipes with time, calories and protein for each."
+            },
+            {
+                "kind": "page",
+                "slug": "programs",
+                "title": "Programs",
+                "sections": [
+                    {
+                        "id": "pu-p-list",
+                        "type": "projects",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "text": "Free plans from 2 to 4 weeks. Open one to see what each week looks like.",
+                            "limit": 12,
+                            "ratio": "tall",
+                            "anchor": "",
+                            "layout": "grid",
+                            "columns": "3",
+                            "heading": "Workout programs",
+                            "card_icon": "arrow",
+                            "background": "",
+                            "link_label": "",
+                            "show_count": true
+                        }
+                    },
+                    {
+                        "id": "pu-p-join",
+                        "type": "showcase",
+                        "blocks": [
+                            {
+                                "id": "pu-ps1",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m14",
+                                    "caption": "Today's workout, one tap away"
+                                }
+                            },
+                            {
+                                "id": "pu-ps2",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:m15",
+                                    "caption": "Reminders at the time you choose"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<ul><li>Tick off each day as you finish it</li><li>See your streak and total minutes</li><li>Repeat a program with heavier weights</li></ul>",
+                            "anchor": "",
+                            "eyebrow": "In the app",
+                            "heading": "Track every program",
+                            "autoplay": 4,
+                            "background": "accent",
+                            "image_side": "left",
+                            "subheading": "Your schedule, progress and reminders in one place",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "join"
+                            },
+                            "button_label": "Create your account"
+                        }
+                    }
+                ],
+                "seo_title": "Workout programs",
+                "seo_description": "Free 2 to 4 week workout programs for home and gym."
+            },
+            {
+                "kind": "page",
+                "slug": "join",
+                "title": "Join",
+                "sections": [
+                    {
+                        "id": "pu-c",
+                        "type": "contact",
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Create your account to save programs, track your progress and join the next challenge. Questions about merch or partnerships? Write to us.",
+                            "email": "hello@yourbrand.in",
+                            "phone": "",
+                            "anchor": "",
+                            "address": "",
+                            "heading": "Join free",
+                            "map_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "background": "",
+                            "button_label": "Send"
+                        }
+                    }
+                ],
+                "seo_title": "Join free",
+                "seo_description": "Create your free account or get in touch."
+            }
+        ],
+        "theme": {
+            "seo": {
+                "title": "Pulse",
+                "description": "Free workout programs, videos and recipes."
+            },
+            "menus": {
+                "footer": [
+                    {
+                        "id": "pu-f-prog",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "programs"
+                        },
+                        "label": "Programs",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-f-rec",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "recipes"
+                        },
+                        "label": "Recipes",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-f-about",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "About",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-f-join",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "join"
+                        },
+                        "label": "Join free",
+                        "children": []
+                    }
+                ],
+                "header": [
+                    {
+                        "id": "pu-m-prog",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "programs"
+                        },
+                        "label": "Programs",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-m-work",
+                        "link": {
+                            "url": "/#workouts",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Workouts",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-m-rec",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "recipes"
+                        },
+                        "label": "Recipes",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-m-merch",
+                        "link": {
+                            "url": "/#merch",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Merch",
+                        "children": []
+                    },
+                    {
+                        "id": "pu-m-about",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "About",
+                        "children": []
+                    }
+                ]
+            },
+            "style": {
+                "button": "pill",
+                "motion": "fade-up",
+                "radius": 16,
+                "body_font": "dm-sans",
+                "heading_font": "poppins"
+            },
+            "sections": {
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "blocks": [
+                        {
+                            "id": "pu-in",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.instagram.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "instagram"
+                            }
+                        },
+                        {
+                            "id": "pu-yo",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.youtube.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "youtube"
+                            }
+                        },
+                        {
+                            "id": "pu-fa",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.facebook.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "facebook"
+                            }
+                        }
+                    ],
+                    "hidden": false,
+                    "settings": {
+                        "text": "Free workout programs, videos and recipes.",
+                        "email": "hello@yourbrand.in",
+                        "phone": "",
+                        "heading": "Pulse",
+                        "show_menu": true,
+                        "fine_print": "Check with a doctor before starting a new exercise program."
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "style": {
+                        "type": {
+                            "heading_weight": 700,
+                            "heading_spacing": 8
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "logo": null,
+                        "brand": "PULSE",
+                        "layout": "classic",
+                        "sticky": true,
+                        "cta_link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "join"
+                        },
+                        "cta_label": "Join free",
+                        "show_menu": true,
+                        "logo_height": 40,
+                        "search_link": {
+                            "url": null,
+                            "kind": "none",
+                            "page": null
+                        },
+                        "transparent": false,
+                        "hide_on_scroll": false
+                    }
+                },
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "link": {
+                            "url": null,
+                            "kind": "none",
+                            "page": null
+                        },
+                        "text": "",
+                        "enabled": false
+                    }
+                }
+            },
+            "accent_token": "template"
+        },
+        "assets": {
+            "m1": {
+                "path": "assets/m1-1600.webp",
+                "widths": {
+                    "400": "assets/m1-400.webp",
+                    "800": "assets/m1-800.webp",
+                    "1200": "assets/m1-1200.webp",
+                    "1600": "assets/m1-1600.webp"
+                },
+                "alt": "A woman stretching into a side bend on a mat at home",
+                "mime": "image/webp",
+                "name": "p1.jpg",
+                "bytes": 95788,
+                "width": 1600,
+                "height": 1067
+            },
+            "m2": {
+                "path": "assets/m2-1600.webp",
+                "widths": {
+                    "400": "assets/m2-400.webp",
+                    "800": "assets/m2-800.webp",
+                    "1200": "assets/m2-1200.webp",
+                    "1600": "assets/m2-1600.webp"
+                },
+                "alt": "A woman doing a dumbbell row on a gym bench",
+                "mime": "image/webp",
+                "name": "v1.jpg",
+                "bytes": 93288,
+                "width": 1600,
+                "height": 1188
+            },
+            "m3": {
+                "path": "assets/m3-1600.webp",
+                "widths": {
+                    "400": "assets/m3-400.webp",
+                    "800": "assets/m3-800.webp",
+                    "1200": "assets/m3-1200.webp",
+                    "1600": "assets/m3-1600.webp"
+                },
+                "alt": "A woman pressing a dumbbell overhead",
+                "mime": "image/webp",
+                "name": "v5.jpg",
+                "bytes": 61610,
+                "width": 1600,
+                "height": 1067
+            },
+            "m4": {
+                "path": "assets/m4-1600.webp",
+                "widths": {
+                    "400": "assets/m4-400.webp",
+                    "800": "assets/m4-800.webp",
+                    "1200": "assets/m4-1200.webp",
+                    "1600": "assets/m4-1600.webp"
+                },
+                "alt": "A woman resting with battle ropes over her shoulder",
+                "mime": "image/webp",
+                "name": "v3.jpg",
+                "bytes": 135816,
+                "width": 1600,
+                "height": 2400
+            },
+            "m5": {
+                "path": "assets/m5-1600.webp",
+                "widths": {
+                    "400": "assets/m5-400.webp",
+                    "800": "assets/m5-800.webp",
+                    "1200": "assets/m5-1200.webp",
+                    "1600": "assets/m5-1600.webp"
+                },
+                "alt": "A plain white crew-neck sweatshirt laid flat",
+                "mime": "image/webp",
+                "name": "m1.jpg",
+                "bytes": 129268,
+                "width": 1600,
+                "height": 1203
+            },
+            "m6": {
+                "path": "assets/m6-1600.webp",
+                "widths": {
+                    "400": "assets/m6-400.webp",
+                    "800": "assets/m6-800.webp",
+                    "1200": "assets/m6-1200.webp",
+                    "1600": "assets/m6-1600.webp"
+                },
+                "alt": "A woman in a plum oversized sweatshirt on a city street",
+                "mime": "image/webp",
+                "name": "m2.jpg",
+                "bytes": 161488,
+                "width": 1600,
+                "height": 2188
+            },
+            "m7": {
+                "path": "assets/m7-1600.webp",
+                "widths": {
+                    "400": "assets/m7-400.webp",
+                    "800": "assets/m7-800.webp",
+                    "1200": "assets/m7-1200.webp",
+                    "1600": "assets/m7-1600.webp"
+                },
+                "alt": "A two-tone navy and mustard sweatshirt",
+                "mime": "image/webp",
+                "name": "m3.jpg",
+                "bytes": 89172,
+                "width": 1600,
+                "height": 1067
+            },
+            "m8": {
+                "path": "assets/m8-1600.webp",
+                "widths": {
+                    "400": "assets/m8-400.webp",
+                    "800": "assets/m8-800.webp",
+                    "1200": "assets/m8-1200.webp",
+                    "1600": "assets/m8-1600.webp"
+                },
+                "alt": "A folded black tee and a sage tee",
+                "mime": "image/webp",
+                "name": "m4.jpg",
+                "bytes": 23614,
+                "width": 1600,
+                "height": 1066
+            },
+            "m9": {
+                "path": "assets/m9-1600.webp",
+                "widths": {
+                    "400": "assets/m9-400.webp",
+                    "800": "assets/m9-800.webp",
+                    "1200": "assets/m9-1200.webp",
+                    "1600": "assets/m9-1600.webp"
+                },
+                "alt": "An oat bowl with banana, strawberries and peanut butter",
+                "mime": "image/webp",
+                "name": "f6.jpg",
+                "bytes": 349860,
+                "width": 1600,
+                "height": 2400
+            },
+            "w1": {
+                "path": "assets/w1-933.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "2472e3e1-e6f9-4cb6-995e-1b010beb8903.webp",
+                "bytes": 0,
+                "width": 933,
+                "height": 1400
+            },
+            "w2": {
+                "path": "assets/w2-990.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "e9d1efec-9bd0-4a8a-9590-b1fa640998dd.webp",
+                "bytes": 0,
+                "width": 990,
+                "height": 1400
+            },
+            "w3": {
+                "path": "assets/w3-1800.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "4472d48d-d56d-4695-9832-45e9777afdd8.webp",
+                "bytes": 0,
+                "width": 1800,
+                "height": 1200
+            },
+            "w4": {
+                "path": "assets/w4-933.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "245ff748-2ceb-4230-bb09-94533f1db9da.webp",
+                "bytes": 0,
+                "width": 933,
+                "height": 1400
+            },
+            "m10": {
+                "path": "assets/m10-1600.webp",
+                "widths": {
+                    "400": "assets/m10-400.webp",
+                    "800": "assets/m10-800.webp",
+                    "1200": "assets/m10-1200.webp",
+                    "1600": "assets/m10-1600.webp"
+                },
+                "alt": "Poached egg, avocado and greens with rye bread",
+                "mime": "image/webp",
+                "name": "f5.jpg",
+                "bytes": 461952,
+                "width": 1600,
+                "height": 1436
+            },
+            "m11": {
+                "path": "assets/m11-1600.webp",
+                "widths": {
+                    "400": "assets/m11-400.webp",
+                    "800": "assets/m11-800.webp",
+                    "1200": "assets/m11-1200.webp",
+                    "1600": "assets/m11-1600.webp"
+                },
+                "alt": "Avocado toast with boiled eggs",
+                "mime": "image/webp",
+                "name": "f2.jpg",
+                "bytes": 371084,
+                "width": 1600,
+                "height": 2400
+            },
+            "m12": {
+                "path": "assets/m12-1600.webp",
+                "widths": {
+                    "400": "assets/m12-400.webp",
+                    "800": "assets/m12-800.webp",
+                    "1200": "assets/m12-1200.webp",
+                    "1600": "assets/m12-1600.webp"
+                },
+                "alt": "Two smoothie bowls with banana and berries",
+                "mime": "image/webp",
+                "name": "f1.jpg",
+                "bytes": 289198,
+                "width": 1600,
+                "height": 2133
+            },
+            "m13": {
+                "path": "assets/m13-1600.webp",
+                "widths": {
+                    "400": "assets/m13-400.webp",
+                    "800": "assets/m13-800.webp",
+                    "1200": "assets/m13-1200.webp",
+                    "1600": "assets/m13-1600.webp"
+                },
+                "alt": "A breakfast board with fruit, yoghurt and granola",
+                "mime": "image/webp",
+                "name": "f4.jpg",
+                "bytes": 197374,
+                "width": 1600,
+                "height": 1151
+            },
+            "m14": {
+                "path": "assets/m14-1600.webp",
+                "widths": {
+                    "400": "assets/m14-400.webp",
+                    "800": "assets/m14-800.webp",
+                    "1200": "assets/m14-1200.webp",
+                    "1600": "assets/m14-1600.webp"
+                },
+                "alt": "A woman checking her workout plan on her phone",
+                "mime": "image/webp",
+                "name": "a3.jpg",
+                "bytes": 102316,
+                "width": 1600,
+                "height": 2399
+            },
+            "m15": {
+                "path": "assets/m15-1600.webp",
+                "widths": {
+                    "400": "assets/m15-400.webp",
+                    "800": "assets/m15-800.webp",
+                    "1200": "assets/m15-1200.webp",
+                    "1600": "assets/m15-1600.webp"
+                },
+                "alt": "Hands holding pink dumbbells",
+                "mime": "image/webp",
+                "name": "p2.jpg",
+                "bytes": 65842,
+                "width": 1600,
+                "height": 2400
+            },
+            "m16": {
+                "path": "assets/m16-1600.webp",
+                "widths": {
+                    "400": "assets/m16-400.webp",
+                    "800": "assets/m16-800.webp",
+                    "1200": "assets/m16-1200.webp",
+                    "1600": "assets/m16-1600.webp"
+                },
+                "alt": "A yoghurt bowl with berries and granola",
+                "mime": "image/webp",
+                "name": "f3.jpg",
+                "bytes": 179200,
+                "width": 1600,
+                "height": 2400
+            },
+            "m17": {
+                "path": "assets/m17-1600.webp",
+                "widths": {
+                    "400": "assets/m17-400.webp",
+                    "800": "assets/m17-800.webp",
+                    "1200": "assets/m17-1200.webp",
+                    "1600": "assets/m17-1600.webp"
+                },
+                "alt": "A woman stretching her arms overhead",
+                "mime": "image/webp",
+                "name": "p5.jpg",
+                "bytes": 54290,
+                "width": 1600,
+                "height": 1280
+            },
+            "m18": {
+                "path": "assets/m18-1600.webp",
+                "widths": {
+                    "400": "assets/m18-400.webp",
+                    "800": "assets/m18-800.webp",
+                    "1200": "assets/m18-1200.webp",
+                    "1600": "assets/m18-1600.webp"
+                },
+                "alt": "A group class lifting light dumbbells",
+                "mime": "image/webp",
+                "name": "p7.jpg",
+                "bytes": 69126,
+                "width": 1600,
+                "height": 2000
+            }
+        },
+        "samples": {
+            "products": [],
+            "projects": [
+                {
+                    "image": "asset:w4",
+                    "title": "Dumbbell Challenge",
+                    "summary": "Thirty days of full-body dumbbell workouts, 20 to 30 minutes a day."
+                },
+                {
+                    "image": "asset:w3",
+                    "title": "Yoga Flow",
+                    "summary": "Twenty-one days of gentle yoga to stretch, breathe and sleep better."
+                },
+                {
+                    "image": "asset:w2",
+                    "title": "Pilates Reset",
+                    "summary": "Two weeks of low-impact pilates to build a strong core and better posture."
+                },
+                {
+                    "image": "asset:w1",
+                    "title": "Strength Basics",
+                    "summary": "Four weeks, three short sessions a week, to learn the main lifts with good form."
+                }
+            ]
+        }
+    }
+}

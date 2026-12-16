@@ -135,6 +135,9 @@ export function styleAttributes(style, ctx = {}) {
   return { className: all.join(' '), style: inline(vars), classes, vars, fonts };
 }
 
+/* Site style "Animation on scroll" values (SectionStyle::MOTIONS). */
+export const MOTIONS = ['fade-up', 'fade', 'zoom'];
+
 /* Body classes and variables for the site style (theme.style). */
 export function siteStyleAttributes(site, ctx = {}) {
   const s = obj(site);
@@ -154,5 +157,6 @@ export function siteStyleAttributes(site, ctx = {}) {
   if (has(s.base_size)) { classes.push('sf-base-size'); vars['--sx-base'] = Math.round(s.base_size) + 'px'; }
   if (has(s.radius)) vars['--radius'] = Math.round(s.radius) + 'px';
   if (s.button === 'pill' || s.button === 'square') classes.push('sf-btn-' + s.button);
+  if (MOTIONS.includes(s.motion)) classes.push('sf-motion--' + s.motion);
   return { className: classes.join(' '), style: inline(vars), classes, vars, fonts };
 }

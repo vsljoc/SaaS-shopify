@@ -1,0 +1,1105 @@
+{
+    "format": 1,
+    "key": "noir-reserve",
+    "kind": "ecommerce",
+    "name": "Noir Reserve",
+    "description": "A dark, gold-lit store for luxury spirits, perfume and other premium launches.",
+    "style": "ecommerce-editorial-boutique",
+    "palette": {
+        "ink": "#efe6d4",
+        "accent": "#8a6a1f",
+        "canvas": "#0e0c0a",
+        "surface": "#1a1612"
+    },
+    "based_on": "ecommerce-editorial-boutique",
+    "sort_order": 10,
+    "version": 2,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "sections": [
+                    {
+                        "id": "nr-hero",
+                        "type": "hero",
+                        "style": {
+                            "text": {
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_size": 64,
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "gradient",
+                                "gradient": {
+                                    "to": "#0e0c0a",
+                                    "from": "#2e2213",
+                                    "kind": "radial",
+                                    "angle": 0
+                                }
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Small-batch spirits, rested in oak and bottled by hand. The first release is almost here.",
+                            "image": null,
+                            "height": 680,
+                            "layout": "split",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "A slow pour, worth the wait.",
+                            "button_link": {
+                                "url": "#collection",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button2_link": {
+                                "url": "#waitlist",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "Discover the collection",
+                            "button2_label": "Join the list"
+                        }
+                    },
+                    {
+                        "id": "nr-collection",
+                        "type": "featured-products",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Three expressions and a mixer, each made in small runs.",
+                            "limit": 3,
+                            "anchor": "collection",
+                            "layout": "grid",
+                            "source": "newest",
+                            "heading": "The collection",
+                            "category": null,
+                            "products": [],
+                            "card_icon": "none",
+                            "background": "",
+                            "collection": null,
+                            "show_search": false
+                        }
+                    },
+                    {
+                        "id": "nr-origin",
+                        "type": "image-with-text",
+                        "style": {
+                            "text": {
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#15120e"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Every bottle starts in red volcanic soil, where the plants take seven years or more to ripen. We harvest by hand, roast slowly in stone ovens and distil in small copper stills.</p><p>Nothing is rushed. That is the whole idea.</p>",
+                            "image": null,
+                            "ratio": "portrait",
+                            "anchor": "story",
+                            "heading": "Born in the highlands",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": ""
+                        }
+                    },
+                    {
+                        "id": "nr-notes",
+                        "type": "features",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "nr-n1",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Cooked agave, vanilla pod and a little orange peel.",
+                                    "image": null,
+                                    "title": "Aroma"
+                                }
+                            },
+                            {
+                                "id": "nr-n2",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Soft caramel and toasted oak, with black pepper at the edges.",
+                                    "image": null,
+                                    "title": "Palate"
+                                }
+                            },
+                            {
+                                "id": "nr-n3",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "Long and warm, ending on dried fruit and cinnamon.",
+                                    "image": null,
+                                    "title": "Finish"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "What to look for in the first sip of the Reposado.",
+                            "anchor": "notes",
+                            "layout": "columns",
+                            "columns": 3,
+                            "heading": "Tasting notes",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "nr-maker",
+                        "type": "image-with-text",
+                        "style": {
+                            "text": {
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Write a few lines about the person behind the brand: where they started, why they make this, and what they will not compromise on.</p><blockquote><p>“Make less, and make it properly.”</p></blockquote>",
+                            "image": null,
+                            "ratio": "portrait",
+                            "anchor": "maker",
+                            "heading": "The maker",
+                            "background": "",
+                            "image_side": "left",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "about"
+                            },
+                            "button_label": "Read our story"
+                        }
+                    },
+                    {
+                        "id": "nr-numbers",
+                        "type": "features",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#c9a24a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_size": 40,
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 80,
+                                "bottom": 80
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#15120e"
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "nr-k1",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "for each plant to ripen before harvest",
+                                    "image": null,
+                                    "title": "7 years"
+                                }
+                            },
+                            {
+                                "id": "nr-k2",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "of slow roasting in stone ovens",
+                                    "image": null,
+                                    "title": "72 hours"
+                                }
+                            },
+                            {
+                                "id": "nr-k3",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "in small copper pot stills",
+                                    "image": null,
+                                    "title": "2 distillations"
+                                }
+                            },
+                            {
+                                "id": "nr-k4",
+                                "type": "feature",
+                                "settings": {
+                                    "text": "in the first numbered release",
+                                    "image": null,
+                                    "title": "1,200 bottles"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "numbers",
+                            "layout": "columns",
+                            "columns": 4,
+                            "heading": "By the numbers",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "nr-team",
+                        "type": "team",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "nr-t1",
+                                "type": "member",
+                                "settings": {
+                                    "bio": "One line about what they bring.",
+                                    "name": "Founder name",
+                                    "role": "Founder",
+                                    "photo": null
+                                }
+                            },
+                            {
+                                "id": "nr-t2",
+                                "type": "member",
+                                "settings": {
+                                    "bio": "One line about their craft.",
+                                    "name": "Distiller name",
+                                    "role": "Master distiller",
+                                    "photo": null
+                                }
+                            },
+                            {
+                                "id": "nr-t3",
+                                "type": "member",
+                                "settings": {
+                                    "bio": "One line about their role.",
+                                    "name": "Leader name",
+                                    "role": "Chief executive",
+                                    "photo": null
+                                }
+                            },
+                            {
+                                "id": "nr-t4",
+                                "type": "member",
+                                "settings": {
+                                    "bio": "One line about how they look after guests.",
+                                    "name": "Host name",
+                                    "role": "Head of hospitality",
+                                    "photo": null
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "A small team of distillers, tasters and hosts.",
+                            "anchor": "team",
+                            "heading": "The people behind the pour",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "nr-film",
+                        "type": "video",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#15120e"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "url": "",
+                            "text": "Add a link to your brand film on YouTube or Vimeo.",
+                            "ratio": "16x9",
+                            "anchor": "film",
+                            "poster": null,
+                            "heading": "The film"
+                        }
+                    },
+                    {
+                        "id": "nr-press",
+                        "type": "logo-strip",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_size": 24,
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 64,
+                                "bottom": 64
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "nr-p1",
+                                "type": "logo",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "name": "Press name",
+                                    "image": null
+                                }
+                            },
+                            {
+                                "id": "nr-p2",
+                                "type": "logo",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "name": "Magazine name",
+                                    "image": null
+                                }
+                            },
+                            {
+                                "id": "nr-p3",
+                                "type": "logo",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "name": "Newspaper name",
+                                    "image": null
+                                }
+                            },
+                            {
+                                "id": "nr-p4",
+                                "type": "logo",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "none",
+                                        "page": null
+                                    },
+                                    "name": "Channel name",
+                                    "image": null
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "anchor": "press",
+                            "heading": "As seen in",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "nr-waitlist",
+                        "type": "contact",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 112,
+                                "bottom": 112
+                            },
+                            "background": {
+                                "type": "gradient",
+                                "gradient": {
+                                    "to": "#0e0c0a",
+                                    "from": "#2e2213",
+                                    "kind": "linear",
+                                    "angle": 180
+                                }
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "The first release is numbered and small. Write to us and we will tell you the day it opens.",
+                            "email": "hello@yourbrand.in",
+                            "phone": "",
+                            "anchor": "waitlist",
+                            "address": "",
+                            "heading": "Be the first to taste it",
+                            "map_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "background": "",
+                            "button_label": "Join the list"
+                        }
+                    }
+                ],
+                "seo_title": "Noir Reserve | Small-batch spirits",
+                "seo_description": "Small-batch spirits, rested in oak and bottled by hand. Join the list for the first release."
+            },
+            {
+                "kind": "page",
+                "slug": "about",
+                "title": "Our story",
+                "sections": [
+                    {
+                        "id": "nr-about-hero",
+                        "type": "hero",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_size": 56,
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "gradient",
+                                "gradient": {
+                                    "to": "#0e0c0a",
+                                    "from": "#2e2213",
+                                    "kind": "radial",
+                                    "angle": 0
+                                }
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "How a small distillery decided to make less, and make it properly.",
+                            "image": null,
+                            "height": 440,
+                            "layout": "text",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "Our story",
+                            "button_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button2_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": "",
+                            "button2_label": ""
+                        }
+                    },
+                    {
+                        "id": "nr-about-text",
+                        "type": "rich-text",
+                        "style": {
+                            "text": {
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 80,
+                                "bottom": 80
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Tell the story of the brand here: the place, the people and the first batch. Two or three short paragraphs work best.</p><p>Say what makes the spirit different, how long it rests, and who it is made for.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "begin",
+                            "layout": "stacked",
+                            "heading": "Where it began",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "nr-about-cellar",
+                        "type": "image-with-text",
+                        "style": {
+                            "text": {
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#15120e"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Describe the barrels, the cellar and the waiting. This is a good place for a photo of the barrel room.</p>",
+                            "image": null,
+                            "ratio": "landscape",
+                            "anchor": "cellar",
+                            "heading": "Rested in oak",
+                            "background": "",
+                            "image_side": "right",
+                            "button_link": {
+                                "url": "/shop",
+                                "kind": "url",
+                                "page": null
+                            },
+                            "button_label": "See the collection"
+                        }
+                    }
+                ],
+                "seo_title": "Our story",
+                "seo_description": "How a small distillery decided to make less, and make it properly."
+            },
+            {
+                "kind": "page",
+                "slug": "contact",
+                "title": "Contact",
+                "sections": [
+                    {
+                        "id": "nr-contact",
+                        "type": "contact",
+                        "style": {
+                            "text": {
+                                "align": "center",
+                                "accent": "#c9a24a",
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 112,
+                                "bottom": 112
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "For orders, events and trade enquiries.",
+                            "email": "hello@yourbrand.in",
+                            "phone": "+91 00000 00000",
+                            "anchor": "contact",
+                            "address": "Your city, India",
+                            "heading": "Get in touch",
+                            "map_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "background": "",
+                            "button_label": "Write to us"
+                        }
+                    }
+                ],
+                "seo_title": "Contact",
+                "seo_description": "Write to us about orders, events and trade enquiries."
+            },
+            {
+                "kind": "page",
+                "slug": "faq",
+                "title": "Questions and answers",
+                "sections": [
+                    {
+                        "id": "nr-faq",
+                        "type": "faq",
+                        "style": {
+                            "text": {
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "nr-q1",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Only adults of legal drinking age in their state. We check age on delivery.",
+                                    "question": "Who can order?"
+                                }
+                            },
+                            {
+                                "id": "nr-q2",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Tell shoppers which states and pincodes you deliver to, and how long it takes.",
+                                    "question": "Where do you deliver?"
+                                }
+                            },
+                            {
+                                "id": "nr-q3",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Upright, away from sunlight, at room temperature. Once opened, enjoy it within a year.",
+                                    "question": "How should I store a bottle?"
+                                }
+                            },
+                            {
+                                "id": "nr-q4",
+                                "type": "question",
+                                "settings": {
+                                    "answer": "Yes. Write to us with the quantity and date and we will send a quote.",
+                                    "question": "Do you take corporate and gifting orders?"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "faq",
+                            "layout": "beside",
+                            "heading": "Questions and answers",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Questions and answers",
+                "seo_description": "Ordering, delivery, storage and gifting questions."
+            },
+            {
+                "kind": "page",
+                "slug": "shipping-returns",
+                "title": "Shipping and returns",
+                "sections": [
+                    {
+                        "id": "nr-ship",
+                        "type": "rich-text",
+                        "style": {
+                            "text": {
+                                "heading": "#e8cf8a"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_font": "cormorant-garamond",
+                                "heading_weight": 500,
+                                "heading_spacing": 8
+                            },
+                            "spacing": {
+                                "top": 96,
+                                "bottom": 96
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Write your delivery areas, charges and timelines here.</p><p>Explain what happens if a bottle arrives damaged, and how shoppers can reach you.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "shipping",
+                            "layout": "stacked",
+                            "heading": "Shipping and returns",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Shipping and returns",
+                "seo_description": "Delivery areas, charges, timelines and damaged bottles."
+            }
+        ],
+        "theme": {
+            "seo": {
+                "title": "Noir Reserve",
+                "description": "Small-batch spirits, rested in oak and bottled by hand."
+            },
+            "menus": {
+                "footer": [
+                    {
+                        "id": "nr-f-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-f-faq",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "faq"
+                        },
+                        "label": "Questions and answers",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-f-ship",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "shipping-returns"
+                        },
+                        "label": "Shipping and returns",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-f-contact",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "contact"
+                        },
+                        "label": "Contact",
+                        "children": []
+                    }
+                ],
+                "header": [
+                    {
+                        "id": "nr-m-shop",
+                        "link": {
+                            "url": "/shop",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Collection",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-m-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "about"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-m-maker",
+                        "link": {
+                            "url": "/#maker",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "The maker",
+                        "children": []
+                    },
+                    {
+                        "id": "nr-m-contact",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "contact"
+                        },
+                        "label": "Contact",
+                        "children": []
+                    }
+                ]
+            },
+            "style": {
+                "button": "square",
+                "motion": "fade-up",
+                "radius": 0,
+                "body_font": "montserrat",
+                "heading_font": "cormorant-garamond"
+            },
+            "sections": {
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "style": {
+                        "text": {
+                            "heading": "#e8cf8a"
+                        },
+                        "type": {
+                            "heading_case": "upper",
+                            "heading_font": "cormorant-garamond",
+                            "heading_spacing": 8
+                        },
+                        "background": {
+                            "type": "color",
+                            "color": "#080706"
+                        }
+                    },
+                    "blocks": [
+                        {
+                            "id": "lune-ig",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.instagram.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "instagram"
+                            }
+                        },
+                        {
+                            "id": "lune-pin",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.facebook.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "facebook"
+                            }
+                        }
+                    ],
+                    "hidden": false,
+                    "settings": {
+                        "text": "Small-batch spirits, rested in oak and bottled by hand.",
+                        "email": "hello@yourbrand.in",
+                        "phone": "",
+                        "heading": "Noir Reserve",
+                        "show_menu": true,
+                        "fine_print": "Please drink responsibly. For adults of legal drinking age only."
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "style": {
+                        "text": {
+                            "heading": "#e8cf8a"
+                        },
+                        "type": {
+                            "heading_case": "upper",
+                            "heading_font": "cormorant-garamond",
+                            "heading_spacing": 12
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "logo": null,
+                        "brand": "NOIR RESERVE",
+                        "layout": "centered",
+                        "sticky": true,
+                        "cta_link": {
+                            "url": "/#waitlist",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "cta_label": "Join the list",
+                        "show_menu": true,
+                        "logo_height": 40,
+                        "search_link": {
+                            "url": "/search",
+                            "kind": "url",
+                            "page": null
+                        }
+                    }
+                },
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "style": {
+                        "background": {
+                            "type": "color",
+                            "color": "#8a6a1f"
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "link": {
+                            "url": "/#waitlist",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "text": "The first numbered release opens soon. Join the list.",
+                        "enabled": true
+                    }
+                }
+            },
+            "accent_token": "template"
+        },
+        "assets": [],
+        "samples": {
+            "products": [
+                {
+                    "name": "Citrus Tonic Mixer",
+                    "image": null,
+                    "description": "A bitter-sweet tonic made for long pours.",
+                    "price_minor": 65000,
+                    "stock_quantity": 120,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Noir Añejo Reserve",
+                    "image": null,
+                    "description": "Two years in oak. Numbered bottles only.",
+                    "price_minor": 950000,
+                    "stock_quantity": 120,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Noir Reposado",
+                    "image": null,
+                    "description": "Eight months in oak. Soft vanilla and caramel.",
+                    "price_minor": 520000,
+                    "stock_quantity": 120,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Noir Silver",
+                    "image": null,
+                    "description": "Unaged and bright, for the first pour of the evening.",
+                    "price_minor": 380000,
+                    "stock_quantity": 120,
+                    "compare_at_minor": null
+                }
+            ],
+            "projects": []
+        }
+    }
+}

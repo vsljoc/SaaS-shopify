@@ -1,0 +1,1290 @@
+{
+    "format": 1,
+    "key": "corsa-motors",
+    "kind": "dynamic_website",
+    "name": "Corsa",
+    "description": "A dark, cinematic showroom for cars or bikes: full-screen slideshow, model carousel, film, parallax banners and test-drive bookings.",
+    "style": "dynamic-business-professional",
+    "palette": {
+        "ink": "#ecebe6",
+        "accent": "#8a6a26",
+        "canvas": "#0c0d10",
+        "surface": "#16181d"
+    },
+    "based_on": "dynamic-business-professional",
+    "sort_order": 12,
+    "version": 1,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "sections": [
+                    {
+                        "id": "co-show",
+                        "type": "slideshow",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-s1",
+                                "type": "slide",
+                                "settings": {
+                                    "text": "Four seats, a 620 hp V8 and comfort for a thousand kilometres.",
+                                    "image": "asset:m1",
+                                    "eyebrow": "New · Aurora GT",
+                                    "focus_x": 45,
+                                    "focus_y": 55,
+                                    "heading": "Made to be driven",
+                                    "button_link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "models"
+                                    },
+                                    "button_label": "Explore the range"
+                                }
+                            },
+                            {
+                                "id": "co-s2",
+                                "type": "slide",
+                                "settings": {
+                                    "text": "Thirty paint colours, twelve leathers and a team that builds every car by hand.",
+                                    "image": "asset:m2",
+                                    "eyebrow": "Personal commissions",
+                                    "focus_x": 50,
+                                    "focus_y": 50,
+                                    "heading": "Built to your order",
+                                    "button_link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "experiences"
+                                    },
+                                    "button_label": "Configure yours"
+                                }
+                            },
+                            {
+                                "id": "co-s3",
+                                "type": "slide",
+                                "settings": {
+                                    "text": "An evening drive along the coast, followed by dinner with our engineers.",
+                                    "image": "asset:m3",
+                                    "eyebrow": "Corsa Nights · Mumbai",
+                                    "focus_x": 50,
+                                    "focus_y": 50,
+                                    "heading": "The drive after dark",
+                                    "button_link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "experiences"
+                                    },
+                                    "button_label": "Find out more"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "zoom": true,
+                            "align": "bottom-left",
+                            "anchor": "",
+                            "height": "full",
+                            "overlay": 40,
+                            "autoplay": 7,
+                            "transition": "fade"
+                        }
+                    },
+                    {
+                        "id": "co-intro",
+                        "type": "rich-text",
+                        "style": {
+                            "text": {
+                                "color": "#121317",
+                                "heading": "#121317"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            },
+                            "spacing": {
+                                "top": 120,
+                                "bottom": 96
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f4f2ee"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>Grand tourers, roadsters and electric cars, made for the road you drive most.</p>",
+                            "align": "center",
+                            "width": "wide",
+                            "anchor": "",
+                            "layout": "stacked",
+                            "heading": "Effortless performance, every day",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "co-range",
+                        "type": "projects",
+                        "style": {
+                            "text": {
+                                "color": "#121317",
+                                "heading": "#121317"
+                            },
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#f4f2ee"
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "",
+                            "limit": 6,
+                            "anchor": "models",
+                            "layout": "carousel",
+                            "heading": "An extraordinary range",
+                            "card_icon": "none",
+                            "background": "",
+                            "show_count": false
+                        }
+                    },
+                    {
+                        "id": "co-track",
+                        "type": "image-banner",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Two coached days at the circuit with every Rosso S, and open days for every owner.",
+                            "align": "center",
+                            "image": "asset:m9",
+                            "anchor": "track",
+                            "height": "full",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "Track days",
+                            "overlay": 25,
+                            "parallax": true,
+                            "full_width": true,
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "experiences"
+                            },
+                            "button_label": "Book your place"
+                        }
+                    },
+                    {
+                        "id": "co-atelier",
+                        "type": "hero",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Every Corsa is built to order. Choose the paint, the leather, the stitching and the trim, then watch your car take shape in our workshop.",
+                            "zoom": false,
+                            "image": null,
+                            "height": 440,
+                            "layout": "text",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "From our atelier to you",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "experiences"
+                            },
+                            "full_screen": false,
+                            "button2_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "test-drive"
+                            },
+                            "button_label": "Discover personalisation",
+                            "button2_label": "Book a consultation"
+                        }
+                    },
+                    {
+                        "id": "co-detail",
+                        "type": "gallery",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-g1",
+                                "type": "image",
+                                "settings": {
+                                    "image": "asset:m4",
+                                    "caption": "Leather, cut and stitched by hand"
+                                }
+                            },
+                            {
+                                "id": "co-g2",
+                                "type": "image",
+                                "settings": {
+                                    "image": "asset:m5",
+                                    "caption": "A cockpit in wood, leather and metal"
+                                }
+                            },
+                            {
+                                "id": "co-g3",
+                                "type": "image",
+                                "settings": {
+                                    "image": "asset:m6",
+                                    "caption": "Light signatures, designed in house"
+                                }
+                            },
+                            {
+                                "id": "co-g4",
+                                "type": "image",
+                                "settings": {
+                                    "image": "asset:m7",
+                                    "caption": "Twin ring lamps on the Notte edition"
+                                }
+                            },
+                            {
+                                "id": "co-g5",
+                                "type": "image",
+                                "settings": {
+                                    "image": "asset:m8",
+                                    "caption": "Tested on the circuit before delivery"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "ratio": "landscape",
+                            "anchor": "atelier",
+                            "layout": "carousel",
+                            "columns": 3,
+                            "heading": "",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "co-live",
+                        "type": "features",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-l1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "experiences"
+                                    },
+                                    "text": "Learn the circuit with professional coaches, from your first laps to timed sessions.",
+                                    "image": "asset:m10",
+                                    "title": "Driving academy"
+                                }
+                            },
+                            {
+                                "id": "co-l2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "experiences"
+                                    },
+                                    "text": "Three days on the best coast and mountain roads, with hotels, routes and support arranged.",
+                                    "image": "asset:m11",
+                                    "title": "Grand tours"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "experiences",
+                            "layout": "columns",
+                            "columns": 2,
+                            "heading": "Live it to the fullest",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "co-start",
+                        "type": "features",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            },
+                            "spacing": {
+                                "top": 56,
+                                "bottom": 56
+                            },
+                            "background": {
+                                "type": "color",
+                                "color": "#16181d"
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-q1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "experiences"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Configure yours"
+                                }
+                            },
+                            {
+                                "id": "co-q2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Book a test drive"
+                                }
+                            },
+                            {
+                                "id": "co-q3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Request a quote"
+                                }
+                            },
+                            {
+                                "id": "co-q4",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Find a showroom"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "start",
+                            "layout": "columns",
+                            "columns": 4,
+                            "heading": "Start your journey",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Corsa | Grand tourers, roadsters and electric cars",
+                "seo_description": "Explore the range, book a test drive and discover track days and grand tours."
+            },
+            {
+                "kind": "page",
+                "slug": "our-story",
+                "title": "Our story",
+                "sections": [
+                    {
+                        "id": "co-a-hero",
+                        "type": "hero",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "A small team of engineers and craftspeople building fast, comfortable cars, one order at a time.",
+                            "zoom": true,
+                            "image": "asset:m2",
+                            "height": 600,
+                            "layout": "overlay",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "Our story",
+                            "button_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "full_screen": true,
+                            "button2_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": "",
+                            "button2_label": ""
+                        }
+                    },
+                    {
+                        "id": "co-a-text",
+                        "type": "rich-text",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "body": "<p>We started with one belief: a fast car should also be a car you want to drive every day. Every Corsa is designed, built and tested by the same small team.</p><p>Replace this with your own story: when you started, what you build and what makes it yours.</p>",
+                            "align": "left",
+                            "width": "narrow",
+                            "anchor": "",
+                            "layout": "stacked",
+                            "heading": "Built by hand, driven every day",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "co-a-iwt",
+                        "type": "image-with-text",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "body": "<p>Leather is cut and stitched by hand. Paint is laid in eight coats and polished by eye. Each car spends a full day on the test track before it is delivered.</p>",
+                            "image": "asset:m5",
+                            "ratio": "landscape",
+                            "anchor": "",
+                            "heading": "The workshop",
+                            "background": "",
+                            "image_side": "left",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "test-drive"
+                            },
+                            "button_label": "Book a visit"
+                        }
+                    }
+                ],
+                "seo_title": "Our story",
+                "seo_description": "A small team of engineers and craftspeople building fast, comfortable cars."
+            },
+            {
+                "kind": "page",
+                "slug": "experiences",
+                "title": "Experiences",
+                "sections": [
+                    {
+                        "id": "co-e-hero",
+                        "type": "hero",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Track days, grand tours and a driving academy for every owner, and for anyone thinking of becoming one.",
+                            "zoom": true,
+                            "image": "asset:m10",
+                            "height": 600,
+                            "layout": "overlay",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "Experiences",
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "test-drive"
+                            },
+                            "full_screen": true,
+                            "button2_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "button_label": "Book your place",
+                            "button2_label": ""
+                        }
+                    },
+                    {
+                        "id": "co-e-list",
+                        "type": "features",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-e1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "One or two days with professional coaches on a closed circuit. Cars, helmets and lunch included.",
+                                    "image": null,
+                                    "title": "Driving academy"
+                                }
+                            },
+                            {
+                                "id": "co-e2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "Three days on coast and mountain roads, with routes, hotels and a support car arranged for you.",
+                                    "image": null,
+                                    "title": "Grand tours"
+                                }
+                            },
+                            {
+                                "id": "co-e3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "Meet our designers to choose paint, leather, stitching and trim, and follow your car as it is built.",
+                                    "image": null,
+                                    "title": "Personal commissions"
+                                }
+                            },
+                            {
+                                "id": "co-e4",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "Evening drives in the city, followed by dinner with our engineers.",
+                                    "image": null,
+                                    "title": "Corsa Nights"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "",
+                            "layout": "rows",
+                            "columns": 3,
+                            "heading": "Choose your drive",
+                            "background": ""
+                        }
+                    },
+                    {
+                        "id": "co-e-banner",
+                        "type": "image-banner",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "align": "left",
+                            "image": "asset:m11",
+                            "anchor": "",
+                            "height": "large",
+                            "focus_x": 50,
+                            "focus_y": 50,
+                            "heading": "The best roads, arranged",
+                            "overlay": 40,
+                            "parallax": true,
+                            "full_width": true,
+                            "button_link": {
+                                "url": null,
+                                "kind": "page",
+                                "page": "test-drive"
+                            },
+                            "button_label": "Plan a tour"
+                        }
+                    }
+                ],
+                "seo_title": "Experiences",
+                "seo_description": "Track days, grand tours, a driving academy and personal commissions."
+            },
+            {
+                "kind": "page",
+                "slug": "models",
+                "title": "Models",
+                "sections": [
+                    {
+                        "id": "co-m-range",
+                        "type": "projects",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "fit": "cover",
+                            "text": "Grand tourers, roadsters and electric cars. Open any model for its full story.",
+                            "limit": 12,
+                            "anchor": "",
+                            "layout": "grid",
+                            "heading": "The range",
+                            "card_icon": "arrow",
+                            "background": "",
+                            "show_count": false
+                        }
+                    },
+                    {
+                        "id": "co-m-start",
+                        "type": "features",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [
+                            {
+                                "id": "co-mq1",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Book a test drive"
+                                }
+                            },
+                            {
+                                "id": "co-mq2",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Request a quote"
+                                }
+                            },
+                            {
+                                "id": "co-mq3",
+                                "type": "feature",
+                                "settings": {
+                                    "link": {
+                                        "url": null,
+                                        "kind": "page",
+                                        "page": "test-drive"
+                                    },
+                                    "text": "",
+                                    "image": null,
+                                    "title": "Find a showroom"
+                                }
+                            }
+                        ],
+                        "hidden": false,
+                        "settings": {
+                            "text": "",
+                            "anchor": "",
+                            "layout": "columns",
+                            "columns": 3,
+                            "heading": "Start your journey",
+                            "background": ""
+                        }
+                    }
+                ],
+                "seo_title": "Models",
+                "seo_description": "Grand tourers, roadsters and electric cars."
+            },
+            {
+                "kind": "page",
+                "slug": "test-drive",
+                "title": "Book a test drive",
+                "sections": [
+                    {
+                        "id": "co-c-contact",
+                        "type": "contact",
+                        "style": {
+                            "type": {
+                                "heading_case": "upper",
+                                "heading_weight": 300,
+                                "heading_spacing": 4
+                            }
+                        },
+                        "blocks": [],
+                        "hidden": false,
+                        "settings": {
+                            "text": "Tell us which model you would like to drive and when suits you. We will bring the car to you or meet you at the showroom.",
+                            "email": "drive@yourbrand.in",
+                            "phone": "+91 00000 00000",
+                            "anchor": "",
+                            "address": "Your showroom address\nCity, State PIN",
+                            "heading": "Book a test drive",
+                            "map_link": {
+                                "url": null,
+                                "kind": "none",
+                                "page": null
+                            },
+                            "background": "",
+                            "button_label": "Send request"
+                        }
+                    }
+                ],
+                "seo_title": "Book a test drive",
+                "seo_description": "Choose a model and a time, and we will bring the car to you."
+            }
+        ],
+        "theme": {
+            "seo": {
+                "title": "Corsa",
+                "description": "Grand tourers, roadsters and electric cars, built to order."
+            },
+            "menus": {
+                "footer": [
+                    {
+                        "id": "co-f-models",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "models"
+                        },
+                        "label": "Models",
+                        "children": []
+                    },
+                    {
+                        "id": "co-f-exp",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "experiences"
+                        },
+                        "label": "Experiences",
+                        "children": []
+                    },
+                    {
+                        "id": "co-f-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "our-story"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    },
+                    {
+                        "id": "co-f-drive",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "test-drive"
+                        },
+                        "label": "Book a test drive",
+                        "children": []
+                    }
+                ],
+                "header": [
+                    {
+                        "id": "co-m-models",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "models"
+                        },
+                        "label": "Models",
+                        "children": []
+                    },
+                    {
+                        "id": "co-m-exp",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "experiences"
+                        },
+                        "label": "Experiences",
+                        "children": []
+                    },
+                    {
+                        "id": "co-m-atelier",
+                        "link": {
+                            "url": "/#atelier",
+                            "kind": "url",
+                            "page": null
+                        },
+                        "label": "Atelier",
+                        "children": []
+                    },
+                    {
+                        "id": "co-m-story",
+                        "link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "our-story"
+                        },
+                        "label": "Our story",
+                        "children": []
+                    }
+                ]
+            },
+            "style": {
+                "button": "square",
+                "motion": "fade-up",
+                "radius": 0,
+                "body_font": "dm-sans",
+                "heading_font": "montserrat"
+            },
+            "sections": {
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "style": {
+                        "type": {
+                            "heading_case": "upper",
+                            "heading_weight": 300,
+                            "heading_spacing": 20
+                        },
+                        "background": {
+                            "type": "color",
+                            "color": "#08090b"
+                        }
+                    },
+                    "blocks": [
+                        {
+                            "id": "co-ig",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.instagram.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "instagram"
+                            }
+                        },
+                        {
+                            "id": "co-yt",
+                            "type": "social",
+                            "settings": {
+                                "link": {
+                                    "url": "https://www.youtube.com/",
+                                    "kind": "url",
+                                    "page": null
+                                },
+                                "network": "youtube"
+                            }
+                        }
+                    ],
+                    "hidden": false,
+                    "settings": {
+                        "text": "Grand tourers, roadsters and electric cars, built to order.",
+                        "email": "hello@yourbrand.in",
+                        "phone": "+91 00000 00000",
+                        "heading": "Corsa",
+                        "show_menu": true,
+                        "fine_print": "Prices are ex-showroom and indicative. Specifications may change without notice."
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "style": {
+                        "type": {
+                            "heading_weight": 400,
+                            "heading_spacing": 20
+                        }
+                    },
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "logo": null,
+                        "brand": "CORSA",
+                        "layout": "centered",
+                        "sticky": true,
+                        "cta_link": {
+                            "url": null,
+                            "kind": "page",
+                            "page": "test-drive"
+                        },
+                        "cta_label": "Book a test drive",
+                        "show_menu": true,
+                        "logo_height": 40,
+                        "search_link": {
+                            "url": null,
+                            "kind": "none",
+                            "page": null
+                        },
+                        "transparent": true,
+                        "hide_on_scroll": true
+                    }
+                },
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "blocks": [],
+                    "hidden": false,
+                    "settings": {
+                        "link": {
+                            "url": null,
+                            "kind": "none",
+                            "page": null
+                        },
+                        "text": "",
+                        "enabled": false
+                    }
+                }
+            },
+            "accent_token": "template"
+        },
+        "assets": {
+            "m1": {
+                "path": "assets/m1-1600.webp",
+                "widths": {
+                    "400": "assets/m1-400.webp",
+                    "800": "assets/m1-800.webp",
+                    "1200": "assets/m1-1200.webp",
+                    "1600": "assets/m1-1600.webp"
+                },
+                "alt": "A dark sports car lit from above in a black studio",
+                "mime": "image/webp",
+                "name": "c1.jpg",
+                "bytes": 14126,
+                "width": 1600,
+                "height": 914
+            },
+            "m2": {
+                "path": "assets/m2-1600.webp",
+                "widths": {
+                    "400": "assets/m2-400.webp",
+                    "800": "assets/m2-800.webp",
+                    "1200": "assets/m2-1200.webp",
+                    "1600": "assets/m2-1600.webp"
+                },
+                "alt": "Close-up of a silver car's bonnet and headlight",
+                "mime": "image/webp",
+                "name": "s1.jpg",
+                "bytes": 118016,
+                "width": 1600,
+                "height": 2131
+            },
+            "m3": {
+                "path": "assets/m3-1600.webp",
+                "widths": {
+                    "400": "assets/m3-400.webp",
+                    "800": "assets/m3-800.webp",
+                    "1200": "assets/m3-1200.webp",
+                    "1600": "assets/m3-1600.webp"
+                },
+                "alt": "Red tail lights of a car on a misty road at night",
+                "mime": "image/webp",
+                "name": "c3.jpg",
+                "bytes": 15430,
+                "width": 1600,
+                "height": 1066
+            },
+            "m4": {
+                "path": "assets/m4-1600.webp",
+                "widths": {
+                    "400": "assets/m4-400.webp",
+                    "800": "assets/m4-800.webp",
+                    "1200": "assets/m4-1200.webp",
+                    "1600": "assets/m4-1600.webp"
+                },
+                "alt": "Tan leather seats inside a classic coupé",
+                "mime": "image/webp",
+                "name": "i3.jpg",
+                "bytes": 96816,
+                "width": 1600,
+                "height": 1066
+            },
+            "m5": {
+                "path": "assets/m5-1600.webp",
+                "widths": {
+                    "400": "assets/m5-400.webp",
+                    "800": "assets/m5-800.webp",
+                    "1200": "assets/m5-1200.webp",
+                    "1600": "assets/m5-1600.webp"
+                },
+                "alt": "A wood and leather cockpit with a manual gear lever",
+                "mime": "image/webp",
+                "name": "i4.jpg",
+                "bytes": 77490,
+                "width": 1600,
+                "height": 1066
+            },
+            "m6": {
+                "path": "assets/m6-1600.webp",
+                "widths": {
+                    "400": "assets/m6-400.webp",
+                    "800": "assets/m6-800.webp",
+                    "1200": "assets/m6-1200.webp",
+                    "1600": "assets/m6-1600.webp"
+                },
+                "alt": "A car headlight shining in the dark",
+                "mime": "image/webp",
+                "name": "h1.jpg",
+                "bytes": 84508,
+                "width": 1600,
+                "height": 2400
+            },
+            "m7": {
+                "path": "assets/m7-1600.webp",
+                "widths": {
+                    "400": "assets/m7-400.webp",
+                    "800": "assets/m7-800.webp",
+                    "1200": "assets/m7-1200.webp",
+                    "1600": "assets/m7-1600.webp"
+                },
+                "alt": "Twin ring headlights glowing blue and red",
+                "mime": "image/webp",
+                "name": "h3.jpg",
+                "bytes": 42896,
+                "width": 1600,
+                "height": 1066
+            },
+            "m8": {
+                "path": "assets/m8-1600.webp",
+                "widths": {
+                    "400": "assets/m8-400.webp",
+                    "800": "assets/m8-800.webp",
+                    "1200": "assets/m8-1200.webp",
+                    "1600": "assets/m8-1600.webp"
+                },
+                "alt": "A curving race track under a cloudy sky",
+                "mime": "image/webp",
+                "name": "t3.jpg",
+                "bytes": 54868,
+                "width": 1600,
+                "height": 1066
+            },
+            "m9": {
+                "path": "assets/m9-1600.webp",
+                "widths": {
+                    "400": "assets/m9-400.webp",
+                    "800": "assets/m9-800.webp",
+                    "1200": "assets/m9-1200.webp",
+                    "1600": "assets/m9-1600.webp"
+                },
+                "alt": "A race track and grandstand at night with light trails",
+                "mime": "image/webp",
+                "name": "t1.jpg",
+                "bytes": 44522,
+                "width": 1600,
+                "height": 1066
+            },
+            "w1": {
+                "path": "assets/w1-2000.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "8c2e7d95-55b9-47a8-b7cc-141e7b20b0d2.webp",
+                "bytes": 0,
+                "width": 2000,
+                "height": 1343
+            },
+            "w2": {
+                "path": "assets/w2-933.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "b1009678-2f80-4be1-b08b-e88a47d22802.webp",
+                "bytes": 0,
+                "width": 933,
+                "height": 1400
+            },
+            "w3": {
+                "path": "assets/w3-2000.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "571bb6d2-344a-4e7d-9bd2-64f296b2898d.webp",
+                "bytes": 0,
+                "width": 2000,
+                "height": 1333
+            },
+            "w4": {
+                "path": "assets/w4-2000.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "0cb08fa0-53e4-46aa-9232-7a0600b2ad48.webp",
+                "bytes": 0,
+                "width": 2000,
+                "height": 1333
+            },
+            "w5": {
+                "path": "assets/w5-2000.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "468171b1-659a-4fcb-b4d8-69cd3fe3412a.webp",
+                "bytes": 0,
+                "width": 2000,
+                "height": 1331
+            },
+            "w6": {
+                "path": "assets/w6-2000.webp",
+                "widths": [],
+                "alt": "",
+                "mime": "image/webp",
+                "name": "ccb2593c-17d7-475d-b9a5-bb02dbcbedc9.webp",
+                "bytes": 0,
+                "width": 2000,
+                "height": 1125
+            },
+            "m10": {
+                "path": "assets/m10-1600.webp",
+                "widths": {
+                    "400": "assets/m10-400.webp",
+                    "800": "assets/m10-800.webp",
+                    "1200": "assets/m10-1200.webp",
+                    "1600": "assets/m10-1600.webp"
+                },
+                "alt": "An empty race track curving through green grass",
+                "mime": "image/webp",
+                "name": "t2.jpg",
+                "bytes": 305714,
+                "width": 1600,
+                "height": 1066
+            },
+            "m11": {
+                "path": "assets/m11-1600.webp",
+                "widths": {
+                    "400": "assets/m11-400.webp",
+                    "800": "assets/m11-800.webp",
+                    "1200": "assets/m11-1200.webp",
+                    "1600": "assets/m11-1600.webp"
+                },
+                "alt": "A coastal road winding above the sea",
+                "mime": "image/webp",
+                "name": "r4.jpg",
+                "bytes": 135852,
+                "width": 1600,
+                "height": 2400
+            }
+        },
+        "samples": {
+            "products": [],
+            "projects": [
+                {
+                    "image": "asset:w6",
+                    "title": "Aurora GT",
+                    "summary": "The grand tourer. Four seats, a 620 hp V8 and comfort for a thousand kilometres."
+                },
+                {
+                    "image": "asset:w5",
+                    "title": "Strada Spider",
+                    "summary": "Open-top, four seats and a 580 hp V8, made for long days in the sun."
+                },
+                {
+                    "image": "asset:w4",
+                    "title": "Notte Coupé",
+                    "summary": "Our quietest, fastest coupé, finished in deep black for driving after dark."
+                },
+                {
+                    "image": "asset:w3",
+                    "title": "Rosso S",
+                    "summary": "Mid-engine, carbon body and a 710 hp twin-turbo V8. Ready for the track from the factory."
+                },
+                {
+                    "image": "asset:w2",
+                    "title": "Costa Roadster",
+                    "summary": "A light two-seat roadster for coast roads and weekend drives."
+                },
+                {
+                    "image": "asset:w1",
+                    "title": "Lumen EV",
+                    "summary": "All-electric grand tourer. 0 to 100 km/h in 2.9 seconds, up to 520 km on a charge."
+                }
+            ]
+        }
+    }
+}
