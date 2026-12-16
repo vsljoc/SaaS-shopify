@@ -31,6 +31,7 @@ class NewLead extends Mailable
         public readonly array $fields,
         public readonly string $sourceUrl,
         public readonly string $inboxUrl,
+        public readonly bool $hasPhoto = false,
     ) {}
 
     public function envelope(): Envelope

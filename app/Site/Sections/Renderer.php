@@ -104,6 +104,14 @@ final class Renderer
     /** @var array<string, true> fonts used by the sections rendered in this request */
     private static array $fonts = [];
 
+    /** A section view needs this font on the page (e.g. a handwritten signature line). */
+    public static function useFont(string $key): void
+    {
+        if (\App\Site\Fonts::exists($key)) {
+            self::$fonts[$key] = true;
+        }
+    }
+
     /** Font keys the sections rendered so far use (for the page's Google Fonts link). @return list<string> */
     public static function usedFonts(): array
     {

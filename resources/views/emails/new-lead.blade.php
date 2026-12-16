@@ -23,6 +23,10 @@ Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on
 </x-mail::panel>
 @endif
 
+@if ($hasPhoto)
+They attached a photo: open the message in your inbox to see and download it.
+
+@endif
 @if ($email !== '')
 Reply to this email to answer {{ $name !== '' ? $md($name) : 'them' }}.
 @endif

@@ -36,6 +36,12 @@ final class Contact extends SectionType implements CollectsLeads
             Field::toggle('form', 'Show a form visitors can send', false),
             Field::toggle('form_phone', 'Ask for a phone number', true),
             Field::toggle('form_message', 'Ask for a message', true),
+            Field::textarea('form_choices', 'Choices to pick from (optional, one per line)', 800)->help('Like your services or session types: Wedding, Pre-wedding, Portraits. The visitor picks one.'),
+            Field::text('form_choice_label', 'Label of the choices', 60),
+            Field::toggle('form_date', 'Ask for a date', false),
+            Field::toggle('form_photo', 'Let visitors attach a photo', false)->help('For custom orders: the visitor sends the picture to work from (JPG, PNG or WebP; the size limit shows on the form). You see it under Leads.'),
+            Field::text('form_photo_label', 'Label of the photo', 60),
+            Field::text('form_date_label', 'Label of the date', 60),
             Field::text('submit_label', 'Send button label', 40),
             Field::text('success_text', 'Thank-you line after sending', 200),
             Field::text('notify_email', 'Send new messages to (optional)', 254)->help('Leave it empty to get them at your account email. Every message is also kept under Leads.'),
@@ -80,6 +86,12 @@ final class Contact extends SectionType implements CollectsLeads
             fields: $fields,
             notifyEmail: SectionView::email((string) ($settings['notify_email'] ?? '')),
             successText: trim((string) ($settings['success_text'] ?? '')) ?: 'Thank you! We got your message and will reply soon.',
+            choices: LeadForm::choicesFrom($settings['form_choices'] ?? ''),
+            choiceLabel: trim((string) ($settings['form_choice_label'] ?? '')) ?: 'What are you looking for?',
+            askDate: ! empty($settings['form_date']),
+            dateLabel: trim((string) ($settings['form_date_label'] ?? '')) ?: 'Date',
+            askPhoto: ! empty($settings['form_photo']),
+            photoLabel: trim((string) ($settings['form_photo_label'] ?? '')) ?: 'Your photo',
         );
     }
 

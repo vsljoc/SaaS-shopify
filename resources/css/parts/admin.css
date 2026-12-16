@@ -284,3 +284,5 @@
 /* Sample products or projects a new site started with (StarterContent) */
 .sample-note { justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
 .sample-note p { margin: 0; flex: 1 1 320px; }
+.lead-photo { margin: 16px 0 0; display: grid; gap: 10px; justify-items: start; }
+.lead-photo img { max-width: min(100%, 520px); max-height: 520px; border-radius: 12px; border: 1px solid var(--line, #e5e7eb); object-fit: contain; background: #f6f7f9; }

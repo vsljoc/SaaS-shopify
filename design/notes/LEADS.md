@@ -72,3 +72,20 @@ Pack sample emails use `@….example`, so `SitePresets` replaces them with the o
 On a new, empty site, links to a products or projects section (`#shop`, `#work`, `#collection`) have no
 target until the owner adds products or projects, because those sections are hidden while empty. The
 test allows these links and prints them.
+
+## Choices, a date and a photo
+
+A Contact form can offer the owner's choices (`form_choices`, one per line) and a date (`form_date`).
+Both are optional for the visitor, are validated against the section, and are stored in the lead's
+`fields` under their labels. The date is written like "14 Feb 2027".
+
+With `form_photo` on, the visitor may attach a picture:
+- **Limits:** JPG, PNG or WebP of 200–9000 px. The size limit is 8 MB, or less when PHP's
+  `upload_max_filesize` / `post_max_size` is lower (`LeadForm::photoMaxKb()`); the form shows the
+  real limit.
+- **Storage:** `ImageProcessor` decodes the picture and saves it again, which drops any hidden data,
+  on the site's private `local` disk under `leads/`. The path is kept in `site_leads.attachment`.
+- **Access:** only the inbox serves it (`/sites/{id}/leads/{lead}/photo`, gate `manage`, with
+  `?download=1` to download), inside the site's tenant context.
+- **Email:** the owner's email says a photo is attached.
+- **Deleting:** deleting the message deletes the file.

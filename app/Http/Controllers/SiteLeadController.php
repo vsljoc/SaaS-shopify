@@ -62,6 +62,21 @@ class SiteLeadController extends Controller
         return redirect()->route('sites.leads', $tenant->id)->with('status', 'Message deleted.');
     }
 
+    /** The picture a visitor attached, for the owner only (never public). */
+    public function attachment(Request $request, string $tenantId, int $leadId): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+        $path = $this->leads->attachmentPath($request->user(), $tenant, $leadId);
+        $download = $request->boolean('download');
+
+        return response()->file($path, [
+            'Cache-Control' => 'private, max-age=300',
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Disposition' => ($download ? 'attachment' : 'inline').'; filename="lead-'.$leadId.'.'.pathinfo($path, PATHINFO_EXTENSION).'"',
+        ]);
+    }
+
     /** The filtered leads as a CSV file (opens in Excel and Google Sheets). */
     public function export(Request $request, string $tenantId): StreamedResponse
     {

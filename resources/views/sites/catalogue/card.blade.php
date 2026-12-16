@@ -2,7 +2,9 @@
     One product card (listings, search, related products, catalogue sections).
     $card: App\Site\Catalogue\ProductCard::make(); optional $eager (first card), $excerpt (editorial
     text line), $fit ('cover'|'contain'), $cue (card button character), $sizes (srcset sizes).
-    Site style (theme.style): card_badge puts "Sale", "20% off" or "Hot pick" in the picture's corner
+    Site style (theme.style): featured_label puts the owner's label ("Top seller") on products marked
+    featured (it wins over the sale badge); card_shape (body class) rounds the picture or gives it an
+    arch top; card_badge puts "Sale", "20% off" or "Hot pick" in the picture's corner
     of a product with an MRP; quick_add adds "Add to cart" (a product without options posts to the
     cart; one with options opens its page). In the editor, previews and the template gallery the
     button shows but goes nowhere.
@@ -20,13 +22,15 @@
             default => null,
         };
     }
+    // A product the owner marked featured carries the site style's own label ("Top seller").
+    $featuredLabel = is_string($siteStyle['featured_label'] ?? null) && $siteStyle['featured_label'] !== '' && ! empty($card['featured']) ? $siteStyle['featured_label'] : null;
     $quick = ($siteStyle['quick_add'] ?? false) === true && $ctx->isStore() && $card['stock'] !== 'out';
     $inertCard = $ctx->demo || $ctx->editing || $ctx->preview;
 @endphp
 <li><article class="sf-card{{ $quick ? ' sf-card--quick' : '' }}">
     <div class="sf-card__media"@if (($fit ?? 'cover') === 'contain') style="--fit:contain"@endif>
         @if ($img)<img src="{{ $img['src'] }}"@if ($img['srcset'] !== '') srcset="{{ $img['srcset'] }}" sizes="{{ $sizes ?? '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw' }}"@endif alt="{{ $img['alt'] !== '' ? $img['alt'] : $card['name'] }}" width="{{ $img['width'] }}" height="{{ $img['height'] }}"@if ($eager ?? false) fetchpriority="high"@else loading="lazy"@endif decoding="async">@else<span class="sf-card__ph" aria-hidden="true">{{ $card['initial'] }}</span>@endif
-        @if ($badge)<span class="sf-card__badge">{{ $badge }}</span>@endif
+        @if ($featuredLabel)<span class="sf-card__badge sf-card__badge--label">{{ $featuredLabel }}</span>@elseif ($badge)<span class="sf-card__badge">{{ $badge }}</span>@endif
         @if ($flag)<span class="sf-card__flag{{ $card['stock'] === 'out' ? ' sf-card__flag--out' : '' }}">{{ $card['stock_label'] }}</span>@endif
     </div>
     <div class="sf-card__body">

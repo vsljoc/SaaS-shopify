@@ -37,7 +37,7 @@ class LeadController extends Controller
 
             return redirect()->to($back.'#'.SectionView::anchor($section, $settings))
                 ->withErrors($e->errors(), 'lead_'.$sectionId)
-                ->withInput($request->only(['name', 'email', 'phone', 'message']));
+                ->withInput($request->only(['name', 'email', 'phone', 'message', 'service', 'date']));
         }
 
         $thanks = $form->successText;

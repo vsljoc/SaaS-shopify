@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property ?string $message
  * @property array<string, string> $fields
  * @property string $source_url
+ * @property ?string $attachment  a picture the visitor attached, on the site's private disk
  * @property string $status new, read or archived
  * @property ?\Illuminate\Support\Carbon $read_at
  * @property \Illuminate\Support\Carbon $created_at
@@ -38,7 +39,7 @@ class SiteLead extends Model
 
     protected $fillable = [
         'kind', 'page_id', 'section_id', 'form_title', 'name', 'email', 'phone', 'message', 'fields',
-        'source_url', 'status', 'ip_hash', 'read_at',
+        'source_url', 'status', 'ip_hash', 'read_at', 'attachment',
     ];
 
     protected $attributes = [

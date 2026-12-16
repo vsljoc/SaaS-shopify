@@ -76,6 +76,16 @@
         </div>
     </template>
 
+    {{-- A short text (site style labels such as "Label on featured products"); empty clears it --}}
+    <template x-if="c.kind === 'text'">
+        <div class="field">
+            <label class="label" :for="c.id" x-text="c.label"></label>
+            <p class="hint" :id="c.id + '-hint'" x-show="c.hint" x-text="c.hint"></p>
+            <p class="error" :id="c.id + '-err'" x-show="err(c.err)" x-text="err(c.err)"></p>
+            <input class="input" type="text" :id="c.id" :maxlength="c.max || 40" :value="sstr(c)" x-on:input="sset(c, $event.target.value === '' ? null : $event.target.value)" :aria-invalid="err(c.err) ? 'true' : false" :aria-describedby="c.hint ? c.id + '-hint' : null">
+        </div>
+    </template>
+
     {{-- Font from the catalogue, grouped by kind; the chosen one in a sample line --}}
     <template x-if="c.kind === 'font'">
         <div class="field">

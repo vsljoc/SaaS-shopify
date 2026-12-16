@@ -207,3 +207,47 @@ and emailed to the owner. Contact adds `form`, `form_phone`, `form_message`, `su
 `success_text` and `notify_email`. Sign-up has `eyebrow`, `heading`, `text`, `ask_name`, `submit_label`,
 `note`, `success_text`, `notify_email`, `align` (centre or split), `background` and `anchor`. Stay
 enquiry adds `form`, `success_text` and `notify_email`. The whole contract is in LEADS.md.
+
+**Photography options** (tests/Feature/PhotoSectionsTest.php).
+- **Gallery:**
+  - Up to 30 pictures.
+  - Layouts:
+    - `justified`: rows that fill the width, each picture keeping its shape; `row_height` sets the height.
+    - `strip`: several pictures side by side, with arrows; `columns` 2–6.
+  - `full_width`: edge to edge.
+  - `lightbox` (on by default): each picture links to its largest file. `[data-sf-lightbox]` opens it full screen, with arrows, swipe, ←/→, Esc and a focus trap. The lightbox is off in the editor.
+  - `filters` and a per-picture `category`: category buttons (`[data-sf-gfilter]`); without script every picture shows.
+- **Header:**
+  - Layout `split`: the menu is cut in two around a centred logo on computers.
+  - `floating`: a rounded bar; with `transparent` it sits over the first picture.
+- **Slideshow:**
+  - Each slide has a `subline`: a small line in spaced capitals under the heading.
+  - `pager: numbers`: 01, 02 … down the side instead of dots.
+- **Testimonials:**
+  - Layouts:
+    - `cards`.
+    - `slider`: one large quote at a time over `image`, darkened by `overlay`; it fades, autoplays, has arrows and dots, and pauses on hover or focus. It uses the slideshow script.
+    - `rating`: `score` with a star and `score_text`, optionally linked by `score_link`, beside the first quote.
+    - `marquee`: a CSS loop of the cards; its copy is aria-hidden, and it stands still with reduced motion.
+  - Each quote can have `stars` (0–5).
+- **Picture with text:**
+  - `signature`: handwritten words after the heading, in `signature_font` (Great Vibes or Dancing Script, loaded through `Renderer::useFont`).
+  - `tagline`: a spaced line under the heading.
+  - `initial`: one or two letters set very large beside the text.
+- **Features:**
+  - Layout `overlay`: the title and its `subtitle` over the picture (`overlay_position`: centre or top left); the text, checklist, price and button sit under the picture.
+  - Layout `boxes`: an icon, the title on an accent-coloured bar, and a checklist.
+  - Any item can have `points`: one checklist point per line.
+- **Bento grid** (`bento`):
+  - Up to 9 tiles.
+  - Kinds: `text`, `number` (counts up with `[data-sf-count]`), `price` ("Starts from" pill and "Up to"), `picture`, `accent`.
+  - Sizes: `small`, `wide`, `tall`, `large`.
+- **Contact form:**
+  - `form_choices`: one per line, at most 12, shown as a list under `form_choice_label`.
+  - `form_date` with `form_date_label`.
+  - `form_photo`: the visitor attaches a JPG, PNG or WebP.
+  - The choice and the date go into the lead's `fields`. LEADS.md has the details.
+- **Announcement:** `position: float` makes a rounded note at the bottom with a close button. The closing is remembered per message (`localStorage`, `[data-sf-note]`).
+- **Site style** (stores):
+  - `card_shape`: `rounded` or `arch` product pictures.
+  - `featured_label`: a label such as "Top seller" on products marked featured; it takes the place of the sale badge.

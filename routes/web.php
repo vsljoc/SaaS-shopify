@@ -135,6 +135,7 @@ Route::middleware('central')->group(function () {
             Route::get('/', [SiteLeadController::class, 'index'])->name('sites.leads');
             Route::get('/export', [SiteLeadController::class, 'export'])->middleware('throttle:10,1')->name('sites.leads.export');
             Route::get('/{leadId}', [SiteLeadController::class, 'show'])->whereNumber('leadId')->name('sites.leads.show');
+            Route::get('/{leadId}/photo', [SiteLeadController::class, 'attachment'])->whereNumber('leadId')->name('sites.leads.attachment');
             Route::patch('/{leadId}/status', [SiteLeadController::class, 'status'])->whereNumber('leadId')->name('sites.leads.status');
             Route::delete('/{leadId}', [SiteLeadController::class, 'destroy'])->whereNumber('leadId')->name('sites.leads.destroy');
         });

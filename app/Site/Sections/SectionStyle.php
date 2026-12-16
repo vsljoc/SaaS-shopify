@@ -25,6 +25,9 @@ final class SectionStyle
     /** Site style "Badge on products on sale": the corner label of a product card with an MRP (none when unset). */
     public const CARD_BADGES = ['sale', 'off', 'hot'];
 
+    /** Site style "Product cards" shapes: rounded corners, or an arch (round top). */
+    public const CARD_SHAPES = ['rounded', 'arch'];
+
     /** Site style "Section headings": a fine line before section headings, beside their text, or on both sides (plain when unset). */
     public const HEADING_LINES = ['before', 'split', 'sides'];
 
@@ -376,6 +379,12 @@ final class SectionStyle
         if (($input['quick_add'] ?? null) === true) {
             $out['quick_add'] = true;
         }
+        if (in_array($input['card_shape'] ?? null, self::CARD_SHAPES, true)) {
+            $out['card_shape'] = $input['card_shape'];
+        }
+        if (is_string($input['featured_label'] ?? null) && trim(strip_tags($input['featured_label'])) !== '') {
+            $out['featured_label'] = mb_substr(trim(strip_tags($input['featured_label'])), 0, 20);
+        }
         if (in_array($input['heading_line'] ?? null, self::HEADING_LINES, true)) {
             $out['heading_line'] = $input['heading_line'];
         }
@@ -420,6 +429,9 @@ final class SectionStyle
         }
         if (($site['quick_add'] ?? false) === true) {
             $classes[] = 'sf-quick-add';
+        }
+        if (in_array($site['card_shape'] ?? null, self::CARD_SHAPES, true)) {
+            $classes[] = 'sf-cards--'.$site['card_shape'];
         }
         if (in_array($site['heading_line'] ?? null, self::HEADING_LINES, true)) {
             $classes[] = 'sf-heads--'.$site['heading_line'];

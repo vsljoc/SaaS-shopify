@@ -90,7 +90,14 @@ final class LeadService
 
         $values = Validator::make($input, $form->rules(), [
             'phone.regex' => 'Enter a phone number with digits only (spaces, + and - are fine).',
+            'photo.uploaded' => 'The photo did not arrive. Send a JPG, PNG or WebP up to '.LeadForm::photoMaxLabel().'.',
+            'photo.max' => 'The photo is too large. Send one up to '.LeadForm::photoMaxLabel().'.',
+            'photo.image' => 'Send the photo as a JPG, PNG or WebP picture.',
+            'photo.mimes' => 'Send the photo as a JPG, PNG or WebP picture.',
+            'photo.dimensions' => 'Send a photo between 200 and 9000 pixels wide and high.',
         ], ['email' => 'email address'])->validate();
+        $photo = $form->askPhoto && ($values['photo'] ?? null) instanceof \Illuminate\Http\UploadedFile ? $values['photo'] : null;
+        unset($values['photo']);
         $values = array_map(fn ($v) => is_string($v) ? trim(strip_tags($v)) : '', $values);
         if (! $form->has('email') || $values['email'] === '') {
             // A message nobody can answer is no use: forms without email need a phone at least.
@@ -119,6 +126,16 @@ final class LeadService
         }
         RateLimiter::hit('leads:'.$site->getKey(), 3600);
 
+        // The picture is decoded and saved again (no hidden data, never the visitor's own file) on the
+        // site's private disk; only the owner's inbox serves it.
+        $attachment = null;
+        if ($photo !== null) {
+            $attachment = app(\App\Support\ImageProcessor::class)->store($photo, 'leads', 2400, 2400, false, 'local');
+            if ($attachment === null) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['photo' => 'This picture could not be read. Send a JPG, PNG or WebP photo.']);
+            }
+        }
+
         $lead = SiteLead::query()->create([
             'kind' => $form->kind,
             'page_id' => $page->id,
@@ -131,6 +148,7 @@ final class LeadService
             'fields' => $form->extras($input) ?: new \stdClass(),
             'source_url' => mb_substr($sourceUrl, 0, 500),
             'ip_hash' => $ipHash,
+            'attachment' => $attachment,
         ]);
 
         $this->notify($site, $form, $lead);
@@ -157,6 +175,7 @@ final class LeadService
             sourceUrl: $lead->source_url,
             // The inbox lives on the central host, not on the site's own address.
             inboxUrl: rtrim((string) config('app.url'), '/').route('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id], false),
+            hasPhoto: $lead->attachment !== null,
         );
         defer(fn () => rescue(fn () => Mail::to($to)->send($mail)));
     }

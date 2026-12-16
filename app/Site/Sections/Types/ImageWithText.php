@@ -22,6 +22,10 @@ final class ImageWithText extends SectionType
         return [
             Field::image('image', 'Picture'),
             Field::text('heading', 'Heading', 120),
+            Field::text('signature', 'Handwritten words after the heading (optional)', 40)->help('Like a name: "Hi, I\'m" then "Lindsay" in handwriting.'),
+            Field::select('signature_font', 'Handwriting', ['great-vibes' => 'Great Vibes', 'dancing-script' => 'Dancing Script'], 'great-vibes'),
+            Field::text('tagline', 'Small spaced line under the heading (optional)', 120),
+            Field::text('initial', 'Large letter beside the text (optional)', 2)->help('One or two letters set very large, like the first letter of the heading.'),
             Field::richtext('body', 'Text', 4000),
             Field::text('button_label', 'Button label (optional)', 40),
             Field::link('button_link', 'Button link'),

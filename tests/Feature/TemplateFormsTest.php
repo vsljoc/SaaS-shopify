@@ -218,6 +218,12 @@ class TemplateFormsTest extends TestCase
         }
         $path = (string) parse_url($href, PHP_URL_PATH);
         $fragment = (string) parse_url($href, PHP_URL_FRAGMENT);
+        // A gallery picture opening full screen links to its own file (the site's media or demo art).
+        if (preg_match('#\.(webp|jpe?g|png|gif|svg)$#i', $path)) {
+            $this->assertMatchesRegularExpression('#^/(storage/sites/|images/demo/)#', $path, $where.': a picture link points at the site\'s own pictures');
+
+            return;
+        }
         if (str_starts_with($href, '#')) {
             $slug = $page === 'home' ? '' : $page;
         } else {

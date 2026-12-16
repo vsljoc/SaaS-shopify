@@ -21,6 +21,7 @@
         'sf-slideshow--'.($settings['transition'] === 'slide' ? 'slide' : 'fade'),
         'sf-slideshow--'.($settings['align'] === 'center' ? 'center' : 'bottom-left'),
         'sf-on-media',
+        ($settings['pager'] ?? 'dots') === 'numbers' ? 'sf-slideshow--numbers' : 'sf-slideshow--dots',
     ];
     if ($settings['zoom']) {
         $classes[] = 'sf-zoom';
@@ -36,6 +37,7 @@
                 $heading = trim((string) ($s['heading'] ?? ''));
                 $eyebrow = trim((string) ($s['eyebrow'] ?? ''));
                 $text = trim((string) ($s['text'] ?? ''));
+                $subline = trim((string) ($s['subline'] ?? ''));
                 $button = filled($s['button_label'] ?? '') ? $ctx->href($s['button_link'] ?? null) : null;
                 $tag = $i === 0 ? V::headingTag($index) : 'h2';
             @endphp
@@ -51,6 +53,7 @@
                 <div class="wrap sf-slide__text">
                     @if ($eyebrow !== '')<p class="sf-eyebrow"{!! $ctx->edit('eyebrow', $i) !!}>{{ $eyebrow }}</p>@endif
                     @if ($heading !== '')<{{ $tag }} class="display"{!! $ctx->edit('heading', $i) !!}>{{ $heading }}</{{ $tag }}>@endif
+                    @if ($subline !== '')<p class="sf-slide__subline"{!! $ctx->edit('subline', $i) !!}>{{ $subline }}</p>@endif
                     @if ($text !== '')<p class="sf-slide__lede sf-pre"{!! $ctx->edit('text', $i) !!}>{{ $text }}</p>@endif
                     @if ($button)<a class="sf-btn sf-btn--invert" href="{{ $button }}"><span{!! $ctx->edit('button_label', $i) !!}>{{ $s['button_label'] }}</span></a>@endif
                 </div>
@@ -61,7 +64,7 @@
         <div class="wrap sf-slideshow__controls" hidden>
             <ol class="sf-slideshow__dots" role="list">
                 @foreach ($blocks as $i => $block)
-                    <li><button type="button" data-sf-go="{{ $i }}" aria-controls="{{ $id }}-slides" aria-label="Show slide {{ $i + 1 }}"@if ($i === 0) aria-current="true"@endif><span class="sf-slideshow__fill" aria-hidden="true"></span></button></li>
+                    <li><button type="button" data-sf-go="{{ $i }}" aria-controls="{{ $id }}-slides" aria-label="Show slide {{ $i + 1 }}"@if ($i === 0) aria-current="true"@endif><span class="sf-slideshow__fill" aria-hidden="true"></span><span class="sf-slideshow__num" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span></button></li>
                 @endforeach
             </ol>
             <div class="sf-slideshow__arrows">

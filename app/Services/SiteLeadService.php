@@ -73,7 +73,33 @@ final class SiteLeadService
         $this->authorize($actor, $site);
         TenantScope::run($site, function () use ($leadId): void {
             abort_unless($this->ready(), 404);
-            SiteLead::query()->whereKey($leadId)->delete();
+            $lead = SiteLead::query()->find($leadId);
+            if ($lead === null) {
+                return;
+            }
+            $file = $lead->attachment;
+            $lead->delete();
+            if (is_string($file) && $file !== '') {
+                \Illuminate\Support\Facades\Storage::disk('local')->delete($file);
+            }
+        });
+    }
+
+    /**
+     * The picture attached to a lead, as an absolute file path for the response (the site's private
+     * disk is only reachable inside its tenant context), or a 404.
+     */
+    public function attachmentPath(User $actor, Tenant $site, int $leadId): string
+    {
+        $this->authorize($actor, $site);
+
+        return TenantScope::run($site, function () use ($leadId): string {
+            abort_unless($this->ready(), 404);
+            $file = SiteLead::query()->whereKey($leadId)->value('attachment');
+            $disk = \Illuminate\Support\Facades\Storage::disk('local');
+            abort_unless(is_string($file) && str_starts_with($file, 'leads/') && ! str_contains($file, '..') && $disk->exists($file), 404);
+
+            return $disk->path($file);
         });
     }
 

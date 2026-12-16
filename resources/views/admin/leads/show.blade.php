@@ -37,6 +37,12 @@
                     @else
                         <p class="muted">No message: {{ $lead->kind === 'signup' ? 'they signed up with their email.' : 'only the details below.' }}</p>
                     @endif
+                    @if ($lead->attachment)
+                        <figure class="lead-photo">
+                            <a href="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" target="_blank" rel="noopener"><img src="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" alt="The photo {{ $who }} attached" loading="lazy"></a>
+                            <figcaption><a class="btn btn--secondary btn--sm" href="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}?download=1">Download the photo</a></figcaption>
+                        </figure>
+                    @endif
                     @if ($lead->fields)
                         <dl class="totals lead-details">
                             @foreach ($lead->fields as $label => $value)<div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>@endforeach

@@ -33,6 +33,7 @@ final class Slideshow extends SectionType
             Field::text('video', 'Background video for the first slide (MP4 address, optional)', 500)->help('An https address ending in .mp4 or .webm. It plays muted and on repeat behind the first slide, whose picture shows until it starts, in the editor, on data saver and for visitors who prefer less motion.'),
             Field::range('overlay', 'Darken the pictures (%)', 0, 80, 35, 5)->help('Keeps the words readable on a bright picture.'),
             Field::select('align', 'Text position', ['bottom-left' => 'Bottom left', 'center' => 'Centre'], 'bottom-left'),
+            Field::select('pager', 'Slide markers', ['dots' => 'Dots that fill', 'numbers' => 'Numbers down the side (01, 02 …)'], 'dots'),
             Field::text('anchor', 'Section link name (optional)', 40),
         ];
     }
@@ -47,6 +48,7 @@ final class Slideshow extends SectionType
                     Field::image('image', 'Picture'),
                     Field::text('eyebrow', 'Small line above the heading', 80),
                     Field::text('heading', 'Heading', 100),
+                    Field::text('subline', 'Small line under the heading (optional)', 80)->help('Spaced capitals, e.g. a place: Lakeside Farm, Nashik.'),
                     Field::textarea('text', 'Text', 240),
                     Field::text('button_label', 'Button label (optional)', 40),
                     Field::link('button_link', 'Button link'),

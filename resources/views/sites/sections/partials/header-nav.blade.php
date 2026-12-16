@@ -1,6 +1,6 @@
 {{-- The header menu (shared by every header layout): $items from StoreMenu::header(). --}}
 @if ($items !== [])
-    <nav class="sf-nav" aria-label="Main">
+    <nav class="sf-nav{{ isset($navClass) ? ' '.$navClass : '' }}" aria-label="{{ $navLabel ?? 'Main' }}">
         <ul class="sf-menu" role="list">
             @foreach ($items as $n => $item)
                 <li class="sf-menu__item{{ $item['children'] || $item['mega'] ? ' sf-menu__item--parent' : '' }}{{ $item['mega'] ? ' cat-mega-item' : '' }}">

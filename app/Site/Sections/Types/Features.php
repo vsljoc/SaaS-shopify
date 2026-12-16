@@ -22,8 +22,9 @@ final class Features extends SectionType
         return [
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading', 300),
-            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row', 'spotlight' => 'First one large, the rest as a list beside it', 'overlap' => 'Pictures with the words on a card over their lower edge', 'slider' => 'Those cards in one row, with arrows', 'carousel' => 'Carousel: one card in the middle, the others dimmed beside it', 'cards' => 'White cards in one row with arrows (deals, places)']),
+            Field::select('layout', 'Layout', ['columns' => 'Side by side', 'rows' => 'One per row', 'spotlight' => 'First one large, the rest as a list beside it', 'overlap' => 'Pictures with the words on a card over their lower edge', 'overlay' => 'Title and a short line over the picture, the rest under it', 'boxes' => 'Boxes: an icon, the title on a coloured bar, a checklist', 'slider' => 'Those cards in one row, with arrows', 'carousel' => 'Carousel: one card in the middle, the others dimmed beside it', 'cards' => 'White cards in one row with arrows (deals, places)']),
             Field::toggle('picture_below', 'Cards: picture under the words', false),
+            Field::select('overlay_position', 'Words over the picture (title over the picture)', ['center' => 'In the middle', 'top' => 'Top left'], 'center'),
             Field::range('columns', 'Items per row on a computer', 2, 4, 3),
             Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'portrait' => 'Portrait', 'tall' => 'Tall portrait', 'square' => 'Square', 'landscape' => 'Landscape', 'wide' => 'Wide (16:9)']),
             Field::text('link_label', 'Link beside the heading (optional)', 40)->help('A small "View all" style link at the right of the heading.'),
@@ -41,7 +42,9 @@ final class Features extends SectionType
                 'max' => 8,
                 'fields' => [
                     Field::text('title', 'Title', 80)->required(),
+                    Field::text('subtitle', 'Short line under the title (optional)', 80)->help('Like a place or a tagline: Lakeside Farm, Nashik.'),
                     Field::textarea('text', 'Text', 400),
+                    Field::textarea('points', 'Checklist (optional, one point per line)', 600),
                     Field::image('image', 'Picture (optional)'),
                     Field::link('link', 'Link (optional)')->help('Makes the whole item a link, with an arrow after the title.'),
                     Field::text('button_label', 'Button label (optional)', 30)->help('With a link: shows a button such as "Book now" instead of the arrow.'),

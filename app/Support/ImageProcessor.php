@@ -28,11 +28,11 @@ class ImageProcessor
      * Returns the public-disk relative path, or null when the file cannot be
      * decoded as a real raster image. The caller decides how to treat null.
      */
-    public function store(UploadedFile $file, string $directory, int $maxWidth, int $maxHeight, bool $preserveAlpha = false): ?string
+    public function store(UploadedFile $file, string $directory, int $maxWidth, int $maxHeight, bool $preserveAlpha = false, string $disk = 'public'): ?string
     {
         if (! \extension_loaded('gd')) {
             // No image toolkit available: store the validated upload unchanged.
-            return $file->storePublicly($directory, 'public') ?: null;
+            return ($disk === 'public' ? $file->storePublicly($directory, $disk) : $file->store($directory, $disk)) ?: null;
         }
 
         $raw = @file_get_contents($file->getRealPath());
@@ -70,7 +70,7 @@ class ImageProcessor
             return null;
         }
 
-        Storage::disk('public')->put($path, $encoded);
+        Storage::disk($disk)->put($path, $encoded);
 
         return $path;
     }

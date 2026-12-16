@@ -29,6 +29,7 @@ final class Registry
         Types\PromoBanners::class,
         Types\Video::class,
         Types\Features::class,
+        Types\Bento::class,
         Types\Faq::class,
         Types\LinkList::class,
         Types\Testimonials::class,

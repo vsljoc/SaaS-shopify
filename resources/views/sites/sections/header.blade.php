@@ -12,6 +12,8 @@
     Layout storebar (stores): a search box between the logo and the icons, then a coloured bar with
     "All categories" ($data['categories'], a disclosure like the menu dropdowns), the menu and a
     support phone. data-sf-shrink: storefront.js tightens the top row once the visitor scrolls.
+    Layout split: on a computer the menu is cut in two, the first half before the logo and the rest
+    after it (the phone drawer keeps the whole menu).
 --}}
 @php
     use App\Site\Catalogue\StoreMenu;
@@ -41,8 +43,11 @@
     $supportTel = $storebar ? V::tel($settings['support_phone'] ?? '') : null;
     $location = trim((string) ($settings['location_label'] ?? ''));
     $barClass = V::background(($settings['bar_color'] ?? '') !== '' ? $settings['bar_color'] : 'accent');
+    $split = ! $storebar && $settings['layout'] === 'split' && count($items) > 1;
+    $allItems = $items;
+    $half = (int) ceil(count($items) / 2);
 @endphp
-<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $storebar ? ' sf-header--storebar' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($storebar && $settings['sticky']) data-sf-shrink @endif @if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
+<header class="sf-header sf-sec-header{{ $settings['layout'] === 'centered' ? ' sf-header--centered' : '' }}{{ $split ? ' sf-header--split' : '' }}{{ ! $storebar && ! empty($settings['floating']) ? ' sf-header--pill' : '' }}{{ $storebar ? ' sf-header--storebar' : '' }}{{ $settings['sticky'] ? '' : ' sf-header--static' }}"@if ($storebar && $settings['sticky']) data-sf-shrink @endif @if ($settings['sticky'] && ($settings['hide_on_scroll'] ?? false)) data-sf-autohide @endif @if ($settings['transparent'] ?? false) data-sf-over @endif>
     <div class="wrap">
         @if ($hasDrawer)
             @if ($t === 'creative')
@@ -51,14 +56,19 @@
                 <button class="sf-icon sf-menu-btn" type="button" data-sf-open="sf-menu" aria-expanded="false" aria-controls="sf-menu" aria-label="Open menu"><x-icon name="menu" class="" /></button>
             @endif
         @endif
+        @if ($split)
+            @include('sites.sections.partials.header-nav', ['items' => array_slice($allItems, 0, $half, true), 'navClass' => 'sf-nav--start', 'navLabel' => 'Main'])
+        @endif
         <a class="sf-brand" href="{{ $home }}"{!! $logo ? '' : $ctx->edit('logo') !!}>@if ($logo)<img src="{{ $logo['url'] }}"@if (($logo['srcset'] ?? '') !== '') srcset="{{ $logo['srcset'] }}" sizes="240px"@endif alt="{{ $brand }}" width="{{ $logo['width'] ?? 160 }}" height="{{ $logo['height'] ?? 40 }}" style="--logo-h:{{ (int) $settings['logo_height'] }}px"{!! $ctx->edit('logo') !!}>@else<span{!! $ctx->edit('brand') !!}>{{ $brand }}</span>@endif</a>
         @if ($location !== '')
             @php($locHref = $ctx->href($settings['location_link'] ?? null))
             <{{ $locHref ? 'a' : 'p' }} class="sf-header__loc"@if ($locHref) href="{{ $locHref }}"@endif><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small>Location</small><span{!! $ctx->edit('location_label') !!}>{{ $location }}</span></span></{{ $locHref ? 'a' : 'p' }}>
         @endif
-        @unless ($storebar)
+        @if ($split)
+            @include('sites.sections.partials.header-nav', ['items' => array_slice($allItems, $half, null, true), 'navClass' => 'sf-nav--end', 'navLabel' => 'More'])
+        @elseif (! $storebar)
             @include('sites.sections.partials.header-nav')
-        @endunless
+        @endif
         @if ($storebar)
             <form class="sf-header__search" role="search" method="get" action="{{ $searchAction }}">
                 <label class="sr-only" for="sf-header-q">Search products</label>

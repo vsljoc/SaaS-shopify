@@ -288,6 +288,56 @@ class LeadsTest extends TestCase
         $this->assertStringNotContainsString('/forms/', $demo);
     }
 
+    public function test_a_custom_order_photo_reaches_only_the_owner(): void
+    {
+        $site = $this->published('lead-photo');
+        $home = $this->inTenant($site, fn () => SitePage::query()->where('kind', 'home')->sole());
+        $sections = array_map(function (array $s): array {
+            if ($s['type'] === 'contact') {
+                $s['settings']['form_photo'] = true;
+                $s['settings']['form_photo_label'] = 'Photo to paint from';
+                $s['settings']['form_choices'] = "Oil portrait\nCharcoal sketch";
+                $s['settings']['form_date'] = true;
+            }
+
+            return $s;
+        }, $home->published);
+        $this->editor($site, $home->id, $sections);
+        [, $form] = $this->form($site, '/');
+        $this->assertStringContainsString('enctype="multipart/form-data"', $form['html']);
+        $this->assertStringContainsString('Photo to paint from', $form['html']);
+        $this->travel(5)->seconds();
+
+        $this->postJson($form['action'], $this->visitor($form, ['photo' => \Illuminate\Http\UploadedFile::fake()->create('notes.pdf', 20, 'application/pdf')]))
+            ->assertStatus(422)->assertJsonValidationErrors(['photo']);
+        $this->postJson($form['action'], $this->visitor($form, ['service' => 'Watercolour']))
+            ->assertStatus(422)->assertJsonValidationErrors(['service']);
+        $this->postJson($form['action'], $this->visitor($form, [
+            'photo' => \Illuminate\Http\UploadedFile::fake()->image('family.jpg', 900, 700),
+            'service' => 'Oil portrait', 'date' => now()->addMonth()->format('Y-m-d'),
+        ]))->assertOk();
+
+        $lead = $this->inTenant($site, fn () => SiteLead::query()->sole());
+        $this->assertStringStartsWith('leads/', $lead->attachment);
+        $this->assertSame('Oil portrait', $lead->fields['What are you looking for?']);
+        $this->assertTrue($this->inTenant($site, fn () => \Illuminate\Support\Facades\Storage::disk('local')->exists($lead->attachment)), 'kept on the private disk');
+        $this->assertFalse(\Illuminate\Support\Facades\Storage::disk('public')->exists($lead->attachment), 'never on the public disk');
+        Mail::assertSent(NewLead::class, fn (NewLead $m) => $m->hasPhoto);
+
+        $url = 'http://127.0.0.1/sites/'.$site->id.'/leads/'.$lead->id;
+        $this->actingAs($this->owner);
+        $this->get($url)->assertOk()->assertSee($url.'/photo', false)->assertSee('Download the photo');
+        $photo = $this->get($url.'/photo')->assertOk();
+        $this->assertStringStartsWith('image/', (string) $photo->headers->get('content-type'));
+        $this->assertStringContainsString('attachment;', (string) $this->get($url.'/photo?download=1')->headers->get('content-disposition'));
+
+        $stranger = User::factory()->create(['role' => 'customer_owner', 'city' => 'A', 'state' => 'B', 'country' => 'C', 'postal_code' => '123456']);
+        $this->actingAs($stranger)->get($url.'/photo')->assertForbidden();
+
+        $this->actingAs($this->owner)->delete($url)->assertRedirect();
+        $this->assertFalse($this->inTenant($site, fn () => \Illuminate\Support\Facades\Storage::disk('local')->exists($lead->attachment)), 'deleting the message deletes the photo');
+    }
+
     public function test_visitor_text_stays_plain_in_the_owner_email(): void
     {
         $this->assertSame('\\[click\\]\\(https://x\\.test\\)', NewLead::plain('[click](https://x.test)'));

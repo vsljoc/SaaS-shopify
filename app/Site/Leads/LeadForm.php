@@ -21,6 +21,7 @@ final class LeadForm
     /**
      * @param  array<string, 'required'|'optional'>  $fields
      * @param  (Closure(array<string, mixed>): array<string, string>)|null  $extras
+     * @param  list<string>  $choices  options of the "what are you looking for" list (none: no list)
      */
     public function __construct(
         public readonly string $kind,
@@ -29,7 +30,51 @@ final class LeadForm
         public readonly ?string $notifyEmail,
         public readonly string $successText,
         public readonly ?Closure $extras = null,
+        public readonly array $choices = [],
+        public readonly string $choiceLabel = 'What are you looking for?',
+        public readonly bool $askDate = false,
+        public readonly string $dateLabel = 'Date',
+        public readonly bool $askPhoto = false,
+        public readonly string $photoLabel = 'Your photo',
     ) {}
+
+    /** Largest picture a visitor may attach, in kilobytes (lower when the server takes less). */
+    public const PHOTO_MAX_KB = 8192;
+
+    public static function photoMaxKb(): int
+    {
+        $bytes = static function (string $value): int {
+            $value = trim($value);
+            $n = (int) $value;
+            return match (strtolower(substr($value, -1))) { 'g' => $n * 1073741824, 'm' => $n * 1048576, 'k' => $n * 1024, default => $n };
+        };
+        $limits = array_filter([$bytes((string) ini_get('upload_max_filesize')), $bytes((string) ini_get('post_max_size')) - 262144], static fn (int $b) => $b > 0);
+
+        return max(256, min(self::PHOTO_MAX_KB, intdiv($limits === [] ? self::PHOTO_MAX_KB * 1024 : min($limits), 1024)));
+    }
+
+    /** "8 MB", "2 MB", "512 KB" for the form and its messages. */
+    public static function photoMaxLabel(): string
+    {
+        $kb = self::photoMaxKb();
+
+        return $kb >= 1024 ? rtrim(rtrim(number_format($kb / 1024, 1), '0'), '.').' MB' : $kb.' KB';
+    }
+
+    /** Owner-written choices: one per line, trimmed, unique, at most 12 of up to 60 characters. @return list<string> */
+    public static function choicesFrom(mixed $text): array
+    {
+        $lines = preg_split('/\R/', is_string($text) ? $text : '') ?: [];
+        $out = [];
+        foreach ($lines as $line) {
+            $line = mb_substr(trim(strip_tags($line)), 0, 60);
+            if ($line !== '' && ! in_array($line, $out, true)) {
+                $out[] = $line;
+            }
+        }
+
+        return array_slice($out, 0, 12);
+    }
 
     public function has(string $field): bool
     {
@@ -56,12 +101,32 @@ final class LeadForm
             }
         }
 
+        if ($this->choices !== []) {
+            $rules['service'] = ['nullable', 'string', \Illuminate\Validation\Rule::in($this->choices)];
+        }
+        if ($this->askPhoto) {
+            $rules['photo'] = ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::photoMaxKb(), 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
+        }
+        if ($this->askDate) {
+            $rules['date'] = ['nullable', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before:2100-01-01'];
+        }
+
         return $rules;
     }
 
     /** @return array<string, string> */
     public function extras(array $input): array
     {
-        return $this->extras ? ($this->extras)($input) : [];
+        $extras = $this->extras ? ($this->extras)($input) : [];
+        $choice = is_string($input['service'] ?? null) ? trim($input['service']) : '';
+        if ($this->choices !== [] && in_array($choice, $this->choices, true)) {
+            $extras[$this->choiceLabel] = $choice;
+        }
+        $date = is_string($input['date'] ?? null) ? trim($input['date']) : '';
+        if ($this->askDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) && ($d = \DateTimeImmutable::createFromFormat('!Y-m-d', $date)) !== false) {
+            $extras[$this->dateLabel] = $d->format('j M Y');
+        }
+
+        return $extras;
     }
 }

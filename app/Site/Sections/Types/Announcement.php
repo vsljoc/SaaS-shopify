@@ -24,6 +24,7 @@ final class Announcement extends SectionType
             Field::toggle('enabled', 'Show the announcement bar', false),
             Field::text('text', 'Message', 140)->help('One short line above the header, for delivery or an offer.'),
             Field::link('link', 'Link (optional)'),
+            Field::select('position', 'Where it shows', ['top' => 'A bar above the header', 'float' => 'A floating note at the bottom that visitors can close'], 'top'),
             Field::text('button_label', 'Button 1 label (optional)', 40)->help('Outlined buttons beside the message, e.g. "Become a partner".'),
             Field::link('button_link', 'Button 1 link'),
             Field::text('button2_label', 'Button 2 label (optional)', 40),

@@ -68,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner, .sf-bento';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -368,13 +368,166 @@
           if (res.status === 422) { show(body.errors); return; }
           if (res.status === 419) { show({ form: 'This page was open a long time. Please reload it and send again.' }); return; }
           if (res.status === 429) { show({ form: 'Too many messages in a short time. Please wait a minute and try again.' }); return; }
+          if (res.status === 413) { show({ photo: 'The photo is too large. Send a smaller one.' }); return; }
           show({ form: 'Something went wrong. Please try again in a moment.' });
         })
         .catch(() => show({ form: 'We could not reach the site. Check your connection and try again.' }))
         .finally(() => { if (button) button.removeAttribute('aria-busy'); });
     });
+    // An attached photo: a small preview, and too large a file is caught before sending.
+    const photo = form.querySelector('[data-sf-lead-photo]');
+    const preview = form.querySelector('[data-sf-lead-preview]');
+    if (photo) photo.addEventListener('change', () => {
+      const file = photo.files && photo.files[0];
+      const slot = form.querySelector('[data-sf-lead-err="photo"]');
+      if (slot) { slot.hidden = true; slot.textContent = ''; }
+      photo.removeAttribute('aria-invalid');
+      if (preview) { if (preview.src) URL.revokeObjectURL(preview.src); preview.hidden = true; preview.removeAttribute('src'); }
+      if (!file) return;
+      if (file.size > Number(photo.dataset.maxKb || 8192) * 1024) {
+        photo.value = '';
+        show({ photo: 'The photo is too large. Send one up to ' + (photo.dataset.maxLabel || '8 MB') + '.' });
+        return;
+      }
+      if (preview && /^image\//.test(file.type)) { preview.src = URL.createObjectURL(file); preview.hidden = false; }
+    });
     // Back from the server with errors (no script path): start at the first field to fix.
     if (form.hasAttribute('data-sf-lead-errors')) { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus({ preventScroll: true }); }
+  });
+
+  // Gallery categories ([data-sf-gfilter] → the list it names): one category at a time, the rest
+  // hidden; pictures coming back ease in. Without script every picture shows and the buttons hide.
+  $$('[data-sf-gfilter]').forEach((bar) => {
+    if (bar.hasAttribute('data-sf-inert')) return;
+    const list = document.getElementById(bar.dataset.sfGfilter);
+    if (!list) return;
+    const buttons = $$('button[data-cat]', bar);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const cat = b.dataset.cat;
+      buttons.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      let n = 0;
+      $$(':scope > li', list).forEach((li) => {
+        const show = !cat || li.dataset.cat === cat;
+        const was = !li.hidden;
+        li.hidden = !show;
+        li.classList.remove('is-back');
+        if (show && !still) { li.style.setProperty('--n', String(n++)); void li.offsetWidth; li.classList.add('is-back'); }
+        if (show && !was) li.classList.add('is-back');
+      });
+      list.dispatchEvent(new Event('scroll'));
+    }));
+  });
+
+  // Lightbox ([data-sf-lightbox]: gallery links to their largest picture): full screen, one at a
+  // time, with arrows, swipe, ←/→, Esc and the caption; focus stays inside and returns to the
+  // picture that opened it. Pictures hidden by a category button are skipped. Not in the editor.
+  if (!editing && $$('[data-sf-lightbox]').length) {
+    const icon = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    const box = document.createElement('div');
+    box.className = 'sf-lb';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Picture viewer');
+    box.innerHTML = '<p class="sf-lb__count" aria-live="polite"></p>'
+      + '<button type="button" class="sf-lb__close" aria-label="Close">' + icon('M6 6l12 12M18 6L6 18') + '</button>'
+      + '<button type="button" class="sf-lb__prev" aria-label="Previous picture">' + icon('M15 5l-7 7 7 7') + '</button>'
+      + '<figure class="sf-lb__fig"><img alt=""><figcaption></figcaption></figure>'
+      + '<button type="button" class="sf-lb__next" aria-label="Next picture">' + icon('M9 5l7 7-7 7') + '</button>';
+    document.body.appendChild(box);
+    const img = box.querySelector('img');
+    const cap = box.querySelector('figcaption');
+    const count = box.querySelector('.sf-lb__count');
+    const prev = box.querySelector('.sf-lb__prev');
+    const next = box.querySelector('.sf-lb__next');
+    let links = [];
+    let at = 0;
+    let opener = null;
+    const show = (i) => {
+      at = (i + links.length) % links.length;
+      const a = links[at];
+      const inner = a.querySelector('img');
+      img.classList.add('is-loading');
+      const done = () => img.classList.remove('is-loading');
+      img.onload = done;
+      img.onerror = done;
+      img.src = a.getAttribute('href');
+      img.alt = inner ? inner.alt : '';
+      cap.textContent = a.dataset.caption || '';
+      cap.hidden = !cap.textContent;
+      count.textContent = (at + 1) + ' / ' + links.length;
+      const solo = links.length < 2;
+      prev.hidden = solo;
+      next.hidden = solo;
+      // The next picture loads while this one is looked at.
+      if (!solo) { const pre = new Image(); pre.src = links[(at + 1) % links.length].getAttribute('href'); }
+    };
+    const close = () => {
+      box.classList.remove('is-open');
+      document.documentElement.classList.remove('sf-lb-open');
+      setTimeout(() => { box.hidden = true; img.removeAttribute('src'); }, still ? 0 : 250);
+      if (opener && opener.isConnected) opener.focus();
+    };
+    const open = (list, a) => {
+      links = $$('.sf-gallery__open', list).filter((x) => !x.closest('li[hidden]'));
+      opener = a;
+      box.hidden = false;
+      document.documentElement.classList.add('sf-lb-open');
+      show(Math.max(0, links.indexOf(a)));
+      requestAnimationFrame(() => box.classList.add('is-open'));
+      box.querySelector('.sf-lb__close').focus();
+    };
+    $$('[data-sf-lightbox]').forEach((list) => list.addEventListener('click', (e) => {
+      const a = e.target.closest('.sf-gallery__open');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // A carousel slide that is not in the middle comes to the middle first.
+      const slide = a.closest('.sf-carousel__slide');
+      if (slide && !slide.classList.contains('is-active')) return;
+      e.preventDefault();
+      open(list, a);
+    }));
+    box.querySelector('.sf-lb__close').addEventListener('click', close);
+    prev.addEventListener('click', () => show(at - 1));
+    next.addEventListener('click', () => show(at + 1));
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft' && links.length > 1) show(at - 1);
+      else if (e.key === 'ArrowRight' && links.length > 1) show(at + 1);
+      else if (e.key === 'Tab') {
+        const focusable = $$('button', box).filter((b) => !b.hidden);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    let x0 = null;
+    const fig = box.querySelector('.sf-lb__fig');
+    fig.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    fig.addEventListener('pointerup', (e) => {
+      if (x0 === null || links.length < 2) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  // Floating note ([data-sf-note], announcement "float"): slides up a moment after the page opens;
+  // its close button hides it and remembers that for this message, so other pages skip it.
+  $$('[data-sf-note]').forEach((note) => {
+    const key = 'sf-note-' + note.dataset.sfNote;
+    let closed = false;
+    try { closed = !editing && localStorage.getItem(key) === '1'; } catch (e) { /* private mode */ }
+    if (closed) { note.hidden = true; return; }
+    if (!editing && !still) { note.classList.add('is-waiting'); setTimeout(() => note.classList.remove('is-waiting'), 900); }
+    const btn = note.querySelector('[data-sf-note-close]');
+    if (btn) btn.addEventListener('click', () => {
+      if (editing) return;
+      note.classList.add('is-leaving');
+      setTimeout(() => { note.hidden = true; }, still ? 0 : 300);
+      try { localStorage.setItem(key, '1'); } catch (e) { /* private mode */ }
+    });
   });
 
   // Typed suggestions ([data-sf-hints] on an empty search box): each hint is typed, held, then erased

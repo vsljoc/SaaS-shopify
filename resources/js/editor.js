@@ -9,7 +9,7 @@
  * Contract: design/notes/BUILDER.md (sections 1 and 4).
  */
 import Alpine from 'alpinejs';
-import { styleAttributes, siteStyleAttributes, contrast, isHex, MOTIONS, CARD_BADGES, HEADING_LINES } from './section-style.js';
+import { styleAttributes, siteStyleAttributes, contrast, isHex, MOTIONS, CARD_BADGES, CARD_SHAPES, HEADING_LINES } from './section-style.js';
 
 const GLOBALS = ['announcement', 'header', 'footer'];
 const GROUPS = { intro: 'Intro', text: 'Text', media: 'Pictures', commerce: 'Shop', work: 'Work', people: 'People', contact: 'Contact', layout: 'Layout' };
@@ -220,6 +220,8 @@ function cleanSite(st) {
   if (MOTIONS.includes(s.motion)) out.motion = s.motion;
   if (CARD_BADGES.includes(s.card_badge)) out.card_badge = s.card_badge;
   if (s.quick_add === true) out.quick_add = true;
+  if (CARD_SHAPES.includes(s.card_shape)) out.card_shape = s.card_shape;
+  if (typeof s.featured_label === 'string' && s.featured_label.trim()) out.featured_label = s.featured_label.trim().slice(0, 20);
   if (HEADING_LINES.includes(s.heading_line)) out.heading_line = s.heading_line;
   return out;
 }
@@ -1428,6 +1430,8 @@ Alpine.data('editor', () => {
         this.sc('heading_line', 'seg', 'Section headings', { ...S, options: [{ v: '', t: 'Plain' }, { v: 'before', t: 'Line before' }, { v: 'split', t: 'Line, text beside' }, { v: 'sides', t: 'Centred, lines both sides' }], fallback: '', hint: 'A fine line with the headings of sections such as features, gallery and projects. "Text beside" puts their text to the right on computers.' }),
         this.sc('card_badge', 'seg', 'Badge on products on sale', { ...S, options: [{ v: '', t: 'None' }, { v: 'sale', t: 'Sale' }, { v: 'off', t: '% off' }, { v: 'hot', t: 'Hot pick' }], fallback: '', hint: 'Online stores: a corner label on product cards that have an MRP above the price.' }),
         this.sc('quick_add', 'toggle', 'Add to cart on product cards', { ...S, hint: 'Online stores: products without options go straight to the cart; the others open their page to choose.' }),
+        this.sc('card_shape', 'seg', 'Product pictures', { ...S, options: [{ v: '', t: 'Template' }, { v: 'rounded', t: 'Rounded' }, { v: 'arch', t: 'Arch top' }], fallback: '', hint: 'Online stores: the shape of the pictures on product cards.' }),
+        this.sc('featured_label', 'text', 'Label on featured products', { ...S, max: 20, hint: 'Online stores: a corner label such as "Top seller" on the products you mark as featured. Empty for none.' }),
       ];
     },
     setOwnPalette(on) {

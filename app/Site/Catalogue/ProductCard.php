@@ -100,6 +100,7 @@ final class ProductCard
             'excerpt' => $short !== '' ? $short : SiteContent::excerpt((string) ($product->description ?? ''), 120),
             // Quick add (site style quick_add): a real product without options goes straight to the cart.
             'id' => $isModel ? (int) $product->id : null,
+            'featured' => (bool) ($product->featured ?? false),
             'simple' => $isModel && $product->relationLoaded('options') && $product->options->isEmpty(),
         ];
     }

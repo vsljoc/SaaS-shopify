@@ -2,6 +2,7 @@
     A site form that sends a message to the owner (design/notes/LEADS.md).
     Needs: $ctx, $section, $form (App\Site\Leads\LeadForm), $submit (button label).
     Optional: $hidden (name => value, sent with the form), $labels (field => label), $class, $inline.
+    A form with choices ($form->choices) shows them as a list ("service"); with askDate a date field.
 
     On a live page it posts to tenant.leads.store; in the editor, previews and template demos it is
     inert (data-sf-inert). Without script the server sends the visitor back here with a thank-you
@@ -30,12 +31,42 @@
         <span{!! $ctx->edit('success_text') !!}>{{ $form->successText }}</span>
     </p>
     @unless ($sent)
-        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif>
+        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" @if ($form->askPhoto) enctype="multipart/form-data" @endif data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif>
             @csrf
             <input type="hidden" name="{{ FormToken::FIELD }}" value="{{ FormToken::issue() }}">
             @foreach ($hidden ?? [] as $name => $v)<input type="hidden" name="{{ $name }}" value="{{ $v }}">@endforeach
             <div class="sf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
             @foreach (App\Site\Leads\LeadForm::FIELDS as $field)
+                @if ($field === 'message')
+                    @if ($form->choices !== [])
+                        @php $err = $bag->first('service'); @endphp
+                        <label class="sf-lead__field">
+                            <span{!! $ctx->edit('form_choice_label') !!}>{{ $form->choiceLabel }}</span>
+                            <select id="{{ $fid }}-service" name="service" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-service-err" @endif>
+                                <option value="">Choose one</option>
+                                @foreach ($form->choices as $choice)<option value="{{ $choice }}" @selected($value('service') === $choice)>{{ $choice }}</option>@endforeach
+                            </select>
+                            <em class="sf-lead__err" id="{{ $fid }}-service-err" data-sf-lead-err="service" @unless ($err) hidden @endunless>{{ $err }}</em>
+                        </label>
+                    @endif
+                    @if ($form->askPhoto)
+                        @php $err = $bag->first('photo'); @endphp
+                        <label class="sf-lead__field sf-lead__wide sf-lead__file">
+                            <span><span{!! $ctx->edit('form_photo_label') !!}>{{ $form->photoLabel }}</span><small> (JPG, PNG or WebP, up to {{ App\Site\Leads\LeadForm::photoMaxLabel() }})</small></span>
+                            <input id="{{ $fid }}-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-sf-lead-photo data-max-kb="{{ App\Site\Leads\LeadForm::photoMaxKb() }}" data-max-label="{{ App\Site\Leads\LeadForm::photoMaxLabel() }}" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-photo-err" @endif>
+                            <img class="sf-lead__preview" alt="" hidden data-sf-lead-preview>
+                            <em class="sf-lead__err" id="{{ $fid }}-photo-err" data-sf-lead-err="photo" @unless ($err) hidden @endunless>{{ $err }}</em>
+                        </label>
+                    @endif
+                    @if ($form->askDate)
+                        @php $err = $bag->first('date'); @endphp
+                        <label class="sf-lead__field">
+                            <span><span{!! $ctx->edit('form_date_label') !!}>{{ $form->dateLabel }}</span><small> (optional)</small></span>
+                            <input id="{{ $fid }}-date" type="date" name="date" value="{{ $value('date') }}" min="{{ now()->format('Y-m-d') }}" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-date-err" @endif>
+                            <em class="sf-lead__err" id="{{ $fid }}-date-err" data-sf-lead-err="date" @unless ($err) hidden @endunless>{{ $err }}</em>
+                        </label>
+                    @endif
+                @endif
                 @continue (! $form->has($field))
                 @php $err = $bag->first($field); @endphp
                 <label class="sf-lead__field{{ $field === 'message' ? ' sf-lead__wide' : '' }}">
