@@ -1,0 +1,94 @@
+name: shopify-clone
+
+services:
+  db:
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE in .env.docker}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env.docker}
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env.docker}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+    ports:
+      - "127.0.0.1:${HOST_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres-init.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  init:
+    build: .
+    image: shopify-clone-local:latest
+    env_file: .env.docker
+    environment: &app_environment
+      APP_KEY: ${APP_KEY:?Set a unique APP_KEY in .env.docker}
+      APP_URL: ${APP_URL:?Set APP_URL in .env.docker}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: ${DB_DATABASE:?Set DB_DATABASE in .env.docker}
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env.docker}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+    volumes: &app_volumes
+      - app_storage:/var/www/html/storage
+      - app_cache:/var/www/html/bootstrap/cache
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "php artisan package:discover --ansi && php artisan migrate --force --ansi"]
+    restart: "no"
+
+  web:
+    image: shopify-clone-local:latest
+    env_file: .env.docker
+    environment: *app_environment
+    volumes: *app_volumes
+    ports:
+      - "127.0.0.1:${HOST_HTTP_PORT:-8000}:80"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  worker:
+    image: shopify-clone-local:latest
+    env_file: .env.docker
+    environment: *app_environment
+    volumes: *app_volumes
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["php", "artisan", "queue:work", "provisioning", "--queue=default", "--tries=4", "--sleep=2"]
+    restart: unless-stopped
+
+  default-worker:
+    image: shopify-clone-local:latest
+    env_file: .env.docker
+    environment: *app_environment
+    volumes: *app_volumes
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["php", "artisan", "queue:work", "database", "--queue=default", "--tries=3", "--sleep=2"]
+    restart: unless-stopped
+
+  scheduler:
+    image: shopify-clone-local:latest
+    env_file: .env.docker
+    environment: *app_environment
+    volumes: *app_volumes
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  app_storage:
+  app_cache:

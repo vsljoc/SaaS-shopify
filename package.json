@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
+        "postbuild": "node scripts/clear-vite-hot.js",
         "dev": "vite",
         "start": "node scripts/start.js"
     },

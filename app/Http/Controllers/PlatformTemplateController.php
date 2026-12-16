@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSiteTemplateRequest;
 use App\Http\Requests\UpdateSiteTemplateRequest;
 use App\Services\SiteTemplateService;
+use App\Services\TemplateCategoryService;
 use App\Services\TemplateReleaseService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,16 +22,17 @@ class PlatformTemplateController extends Controller
     public function __construct(
         private readonly SiteTemplateService $templates,
         private readonly TemplateReleaseService $releases,
+        private readonly TemplateCategoryService $categories,
     ) {}
 
     public function index(Request $request): View
     {
-        return view('platform.templates.index', ['groups' => $this->templates->groups($request->user())]);
+        return view('platform.templates.index', ['groups' => $this->templates->groups($request->user()), 'categories' => $this->categories->all()]);
     }
 
     public function create(): View
     {
-        return view('platform.templates.create', ['styles' => $this->templates->styles(), 'sources' => $this->templates->sources()]);
+        return view('platform.templates.create', ['styles' => $this->templates->styles(), 'sources' => $this->templates->sources(), 'categories' => $this->categories->all()]);
     }
 
     public function store(StoreSiteTemplateRequest $request): RedirectResponse
@@ -45,7 +47,7 @@ class PlatformTemplateController extends Controller
     {
         $row = $this->templates->find($request->user(), $template);
 
-        return view('platform.templates.show', $this->templates->page($request->user(), $row));
+        return view('platform.templates.show', $this->templates->page($request->user(), $row) + ['categories' => $this->categories->all()]);
     }
 
     public function update(UpdateSiteTemplateRequest $request, string $template): RedirectResponse

@@ -21,6 +21,8 @@ class UpdateSiteTemplateRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:3', 'max:60'],
             'description' => ['nullable', 'string', 'max:200'],
+            'template_category_id' => ['nullable', 'integer', Rule::exists((new \App\Models\TemplateCategory)->getConnectionName().'.template_categories', 'id')],
+            'color_tags' => ['nullable', 'string', 'max:200'],
             'style' => ['required', Rule::in(array_keys(TemplateRegistry::STYLES))],
             'sort_order' => ['required', 'integer', 'min:0', 'max:999'],
             'custom_palette' => ['sometimes', 'boolean'],
@@ -51,6 +53,8 @@ class UpdateSiteTemplateRequest extends FormRequest
         return [
             'name' => trim((string) $data['name']),
             'description' => isset($data['description']) ? trim((string) $data['description']) : null,
+            'template_category_id' => $data['template_category_id'] ?? null,
+            'color_tags' => trim((string) ($data['color_tags'] ?? '')),
             'style' => (string) $data['style'],
             'sort_order' => (int) $data['sort_order'],
             'custom_palette' => $this->boolean('custom_palette'),

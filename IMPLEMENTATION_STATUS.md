@@ -432,3 +432,86 @@ Contract: `design/notes/ACCOUNT.md`.
   one email a minute, the same answer for unknown addresses); resetting signs the shopper in.
 - **Delete account:** current password + typing DELETE; name, email, phone, addresses and cart
   are removed, the orders stay with the store with their delivery details.
+
+## Team Docker setup — 2026-12-05
+
+Added `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.docker.example`,
+`DOCKER_SETUP.md`, and `docker/` startup scripts. The image builds PHP 8.3,
+Composer production dependencies and Vite assets. Compose provisions PostgreSQL
+14, Apache, one central migration init job, a provisioning queue worker, a
+default queue worker and the Laravel scheduler. It preserves database, uploads
+and package cache in named volumes. The application database role owns its
+database and may create tenant schemas; the separate PostgreSQL administrator
+password is not passed to Laravel. Host database access is bound to loopback.
+
+`docker/setup-env.ps1` creates an ignored `.env.docker` with unique random
+`APP_KEY`, application role password and database administrator password. The
+local machine's existing `.env` and XAMPP/PostgreSQL installation remain
+untouched. Compose required-variable interpolation rejects missing secrets before
+startup; `docker/check-env.php` validates local runtime settings before Laravel
+boots. SMTP/payment credentials remain optional and unset in this local template.
+
+**Verified:** Compose config with generated env passed; blank example secrets
+were rejected; PHP env validator passed with resolved Compose environment;
+`php -l docker/check-env.php`, `git diff --check`, and `npm run build` passed.
+Docker Desktop service could be started, but its Docker Engine pipe was not
+available in this session. Consequently image build, container startup,
+PostgreSQL role initialization, migrations, queue provisioning and browser smoke
+checks remain **untested**. Next agent should run the commands in
+`DOCKER_SETUP.md` once Docker Engine is running and fix any observed failures.
+
+## Latest main merge and local recovery — 2026-12-16
+
+- Fetched `origin/main` at `0efe386` and merged it into the existing `vishal`
+  branch at `6e954fe`. The earlier Docker setup and the user's local
+  `.claude/launch.json` port edit were preserved. This merge is local and has
+  not been pushed.
+- Composer dependencies matched the lockfile. Installed the existing locked
+  Alpine.js dependency into local `node_modules` and rebuilt Vite assets.
+  Central migrations had nothing pending; `sites:migrate` checked 20 active
+  sites with zero failures. Imported the four new template packs (`corsa-motors`,
+  `noir-reserve`, `pulse-fitness`, `swarna-jewels`) as release v1.
+- Started the local web server at `127.0.0.1:8001`, the default and provisioning
+  queue workers, and the scheduler. Login returned HTTP 200.
+- The homepage lost styles because ignored `public/hot` still pointed to a dead
+  Vite server at `[::1]:5174`; Laravel preferred that marker over the valid
+  build. Removed it. `npm run build` now clears it after a successful build,
+  and `npm start` clears it before starting. The start script also reads the
+  port from local `APP_URL` and starts the separate provisioning worker.
+  Browser review showed the styled responsive homepage; the root stylesheet
+  and JavaScript each returned HTTP 200.
+- Legacy sites returned 404 because they still had a single-page presentation
+  but no published page-builder page. Ran `sites:convert-to-pages` without
+  `--force`: existing page-builder sites were skipped, old presentation rows
+  were retained, and published legacy sites gained current pages. The four
+  original E-commerce/Dynamic demo hosts each returned HTTP 200 afterward.
+  The Modern Store and Business Professional demo pages were also inspected in
+  the browser with their restored styles.
+- Created a new local verified `super_admin` account for the owner at
+  `local.superadmin.20261216@example.test`. Its generated password was delivered
+  only in chat; it is absent from Git and this status file.
+- Full suite passed against an isolated PostgreSQL 14 `roadmap_test` cluster:
+  **167 passed, 2688 assertions**. The cluster was stopped afterward; its
+  ignored data remains under `storage/framework/testing/pg-latest` for a future
+  test run. `npm run build`, `node --check` for the start/cleanup scripts and
+  `git diff --check` passed. The user's existing `.claude/launch.json` edit
+  remains uncommitted.
+- Refreshed the shareable `shopify-clone-team-docker.zip` from the current source
+  after this merge and repair. The ignored archive includes the four new
+  template packs and excludes local `.env`, credentials and runtime data.
+
+## Template categories and gallery search — 2026-12-16
+
+- Added central `template_categories`, nullable template assignment, and colour search terms. Existing store/website templates were categorized by migration. The hotel booking category contains two published hotel templates.
+- Super admin can add and delete categories. Deleting keeps templates and sets their category to null. Template create/edit screens can assign a category and colour terms.
+- The owner template picker defaults to All, filters by category, searches the central database across name, description, style, palette hex and colour terms, then paginates 12 per page. Empty categories are omitted from the owner picker.
+- Local migration passed. PostgreSQL feature tests: `SiteTemplateTest` and `TemplatePreviewTest` passed together (10 tests / 189 assertions), including authorization, category deletion, database-wide search and pagination. Browser: super admin saw category controls and both hotel templates marked In gallery; owner saw both under Hotel booking and a `plum` search returned House of Noor only. The picker queries before paginating at 12 items.
+
+## Hotel booking templates — 2026-12-16 (foundation implemented)
+
+- Published `hotel-grand-atlas` (collection) and `hotel-house-of-noor` (personal brand with multiple locations). Their previews use separate layouts and colour presets; the user picker displays both in Hotel booking. Central and tenant migrations ran locally, including `sites:migrate` across 21 sites with zero failures.
+- Each hotel tenant has its own locations, room types, units, nightly rates, per-date inventory/rate overrides, and booking requests. Guests can filter by location, stay dates, guest count, maximum price and amenity. Requests remain pending until the owner approves or rejects them; approval locks the booking and room row and rechecks each stay night. Public pages and booking submissions require a published site. A queued decision email uses the site owner's address as sender.
+- `HotelBookingTest` passed on isolated PostgreSQL (2 tests / 35 assertions): both previews, tenant isolation, unauthorized owner access, unpublished booking rejection, live page and stays route, overlapping 1-unit approval rejection, and decision job dispatch. The template suite passed separately (10 tests / 189 assertions). `npm run build`, `php artisan view:cache`, and `git diff --check` passed. Browser showed the styled Grand Atlas preview and both hotel entries in the owner and super admin galleries.
+- Initial full regression run: 168 passed, 2 failed because the authorization-only `ProvisioningAccessTest` does not migrate a database and the new gallery query required `template_categories`. Updated that test to mock the gallery only for its authorized GET checks. Reran `ProvisioningAccessTest`, `HotelBookingTest`, and `SiteTemplateTest`: 22 passed / 244 assertions. The clean full suite then passed: **170 tests / 2751 assertions** on isolated PostgreSQL.
+- The two temporary local browser smoke accounts used for gallery checks were deleted after testing; neither owned a site. The existing owner-created local super admin account was left unchanged.
+- **Still open:** The generic page editor starts from the business preset for hotel sites; edits to those generic pages do not change the special hotel homepage. Hotel photos and hero copy are fixed template assets, not editable in the hotel admin. SMTP authorization of each owner's From address and actual delivery have not been tested because production credentials are not configured. Browser booking through a newly provisioned live site and mobile viewport review remain to be done. Do not call hotel site customization or production email complete yet.

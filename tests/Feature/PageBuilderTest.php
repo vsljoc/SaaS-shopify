@@ -581,7 +581,9 @@ class PageBuilderTest extends TestCase
         $this->assertSame(0, $code, $output);
         $this->assertStringContainsString('migrate-shop: up to date', $output);
         $this->assertStringContainsString('migrate-studio: up to date', $output);
-        $this->inTenant($other, fn () => $this->assertSame(9, DB::table('migrations')->count()));
+        // Every shared tenant migration plus the website ones (counted from the folders).
+        $websiteMigrations = count(glob(database_path('migrations/tenant/*.php'))) + count(glob(database_path('migrations/tenant/Dynamicwebsite/*.php')));
+        $this->inTenant($other, fn () => $this->assertSame($websiteMigrations, DB::table('migrations')->count()));
         // The central schema is untouched.
         $this->assertNull(DB::scalar("select to_regclass('site_pages')"));
         $this->assertSame(1, $this->command('sites:migrate', ['--site' => 'no-such-site'])[0]);

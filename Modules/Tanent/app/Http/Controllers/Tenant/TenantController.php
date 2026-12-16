@@ -6,8 +6,10 @@ namespace Modules\Tanent\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
 use App\Site\TemplateRegistry;
+use App\Services\TemplateGalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -19,16 +21,29 @@ use Throwable;
 
 class TenantController extends Controller
 {
-    public function __construct(private TenantServiceInterface $tenantService, private TemplateRegistry $templates) {}
+    public function __construct(private TenantServiceInterface $tenantService, private TemplateRegistry $templates, private TemplateGalleryService $gallery) {}
 
-    public function makeCommerce(): View
+    public function makeCommerce(Request $request): View
     {
-        return view('tanent::tenant.make-store', ['slot' => 'E-commerce', 'method' => 'buildecommerce', 'templates' => $this->templates->allFor('ecommerce')]);
+        return $this->galleryPage($request, 'ecommerce', 'E-commerce', 'buildecommerce');
     }
 
-    public function makeWebsite(): View
+    public function makeWebsite(Request $request): View
     {
-        return view('tanent::tenant.make-store', ['slot' => 'Dynamic Website', 'method' => 'buildwebsite', 'templates' => $this->templates->allFor('dynamic_website')]);
+        return $this->galleryPage($request, 'dynamic_website', 'Dynamic Website', 'buildwebsite');
+    }
+
+    private function galleryPage(Request $request, string $kind, string $slot, string $method): View
+    {
+        $search = mb_substr(trim((string) $request->query('search', '')), 0, 100);
+        $category = (string) $request->query('category', '');
+        $data = $this->gallery->page($kind, $category, $search);
+        $page = $data['templates'];
+
+        return view('tanent::tenant.make-store', array_merge($data, [
+            'slot' => $slot, 'method' => $method, 'templatePage' => $page,
+            'templates' => $page->getCollection()->keyBy('key')->all(),
+        ]));
     }
 
     public function buildEcommerce(TenantRequest $request): JsonResponse|RedirectResponse

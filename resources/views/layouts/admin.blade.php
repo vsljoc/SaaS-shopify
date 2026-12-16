@@ -20,6 +20,7 @@
     $console = $console ?? false;
     $shellState = $shellState ?? null;
     $isStore = $shellSite && $shellSite->site_type === 'ecommerce';
+    $isHotel = $shellSite && \App\Services\HotelBookingService::isHotelSite($shellSite);
     $isLive = $shellState['published'] ?? null;            // null: state unknown, show no badge
     $hasDraft = (bool) ($shellState['has_draft'] ?? false);
     $initials = collect(explode(' ', trim($shellUser?->name ?? '')))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('') ?: '?';
@@ -33,7 +34,7 @@
     // Drawn like <x-icon> (24px grid, 1.7 stroke); the shared icon set has no van.
     $shippingIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>';
     $siteHome = fn ($s) => $s->status === 'active'
-        ? ($s->site_type === 'ecommerce' ? route('admin.orders.index', $s->id) : route('sites.projects', $s->id))
+        ? ($s->site_type === 'ecommerce' ? route('admin.orders.index', $s->id) : (\App\Services\HotelBookingService::isHotelSite($s) ? route('sites.hotels.index', $s->id) : route('sites.projects', $s->id)))
         : route('sites.provisioning', $s->id);
 @endphp
 <!doctype html>
@@ -80,6 +81,8 @@
                     @if (app('router')->has('admin.shipping-settings'))
                         <a class="nav-item" href="{{ route('admin.shipping-settings', $shellSite->id) }}" @if($nav === 'shipping') aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
                     @endif
+                @elseif ($isHotel)
+                    <a class="nav-item" href="{{ route('sites.hotels.index', $shellSite->id) }}" @if($nav === 'hotels') aria-current="page" @endif><x-icon name="sites" />Hotels &amp; bookings</a>
                 @else
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
                 @endif

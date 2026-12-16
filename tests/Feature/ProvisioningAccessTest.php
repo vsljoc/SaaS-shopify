@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\TemplateGalleryService;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Modules\Tanent\Http\Requests\Tenant\TenantRequest;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -41,6 +44,13 @@ class ProvisioningAccessTest extends TestCase
 
         $this->actingAs(User::factory()->make(['role' => 'admin']));
         if ($method === 'GET') {
+            $gallery = \Mockery::mock(TemplateGalleryService::class);
+            $gallery->shouldReceive('page')->once()->with($path === '/make-commerce' ? 'ecommerce' : 'dynamic_website', '', '')
+                ->andReturn([
+                    'templates' => new LengthAwarePaginator([], 0, 12),
+                    'categories' => new Collection(), 'selectedCategory' => null, 'search' => '',
+                ]);
+            $this->app->instance(TemplateGalleryService::class, $gallery);
             $this->get($path)->assertOk()->assertViewIs('tanent::tenant.make-store');
         } else {
             $this->postJson($path)->assertUnprocessable()->assertJsonValidationErrors(['store_name', 'domain']);

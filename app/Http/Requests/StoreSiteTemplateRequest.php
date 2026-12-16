@@ -39,6 +39,8 @@ class StoreSiteTemplateRequest extends FormRequest
             'style' => ['required', Rule::in(array_keys(TemplateRegistry::STYLES))],
             'based_on' => ['nullable', 'string', 'max:40'],
             'description' => ['nullable', 'string', 'max:200'],
+            'template_category_id' => ['nullable', 'integer', Rule::exists((new \App\Models\TemplateCategory)->getConnectionName().'.template_categories', 'id')],
+            'color_tags' => ['nullable', 'string', 'max:200'],
         ];
     }
 

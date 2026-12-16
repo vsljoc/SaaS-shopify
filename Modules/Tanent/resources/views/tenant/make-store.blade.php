@@ -33,6 +33,22 @@
         <a href="{{ route('makewebsite') }}" @unless ($commerce) aria-current="page" @endunless><strong>Business website</strong><span>Services, projects and contact</span></a>
     </nav>
 
+    <section class="wizard__card" aria-label="Find templates">
+        <nav aria-label="Template categories" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['search' => $search])) }}" @if (!$selectedCategory) aria-current="page" @endif>All</a>
+            @foreach ($categories as $category)
+                <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['category' => $category->slug, 'search' => $search])) }}" @if ($selectedCategory === $category->slug) aria-current="page" @endif>{{ $category->name }}</a>
+            @endforeach
+        </nav>
+        <form method="GET" action="{{ route($commerce ? 'makecommerce' : 'makewebsite') }}" role="search" style="display:flex;gap:10px;flex-wrap:wrap">
+            @if ($selectedCategory)<input type="hidden" name="category" value="{{ $selectedCategory }}">@endif
+            <label for="template-search" class="sr-only">Search templates</label>
+            <input class="input" id="template-search" name="search" type="search" value="{{ $search }}" maxlength="100" placeholder="Search name, description or colour" style="flex:1;min-width:220px">
+            <button class="btn btn--secondary" type="submit">Search</button>
+        </form>
+        <p class="hint">{{ number_format($templatePage->total()) }} matching {{ $templatePage->total() === 1 ? 'template' : 'templates' }}. Search checks the full gallery before results are paged.</p>
+    </section>
+
     <form method="POST" action="{{ route($method) }}" class="create-form">
         @csrf
         @if (session('error'))
@@ -55,17 +71,19 @@
                 <p class="wizard__sub">Preview each one first. You can switch later in the editor without losing your {{ $commerce ? 'products' : 'projects' }}.</p>
                 @error('template_key')<p class="error" id="template_key-error">{{ $message }}</p>@enderror
                 <div class="tpl-pick">
+                    @if ($templatePage->isEmpty())<p>No templates match. Try All or another search.</p>@endif
                     @foreach ($templates as $key => $template)
                         <div class="tpl-card">
                             <label>
                                 <input type="radio" name="template_key" value="{{ $key }}" @checked($selected === $key) required>
                                 <span class="tpl-card__shot"><img src="{{ asset($template['thumbnail']) }}" alt="" width="640" height="440" loading="lazy"></span>
-                                <span class="tpl-card__body"><strong>{{ $template['name'] }}<span class="tpl-card__tick">Selected</span></strong><span>{{ $template['description'] }}</span></span>
+                                <span class="tpl-card__body"><strong>{{ $template['name'] }}<span class="tpl-card__tick">Selected</span></strong><span>{{ $template['description'] }}</span><small>{{ $template['category_name'] }}@if ($template['color_tags']) · {{ $template['color_tags'] }}@endif</small></span>
                             </label>
                             <a class="link tpl-card__preview" href="{{ route('templates.preview', ['key' => $key, 'from' => 'onboarding']) }}">Preview {{ $template['name'] }}<span class="sr-only"></span></a>
                         </div>
                     @endforeach
                 </div>
+                {{ $templatePage->links() }}
             </fieldset>
         </section>
 
