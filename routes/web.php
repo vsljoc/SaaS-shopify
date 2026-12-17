@@ -12,6 +12,7 @@ use App\Http\Controllers\PlatformShippingController;
 use App\Http\Controllers\StoreShippingController;
 use App\Http\Controllers\PlatformWebhookController;
 use App\Http\Controllers\SiteEditorController;
+use App\Http\Controllers\SiteCustomCodeController;
 use App\Http\Controllers\SiteMediaController;
 use App\Http\Controllers\SitePreviewController;
 use App\Http\Middleware\ForceJsonResponse;
@@ -147,6 +148,12 @@ Route::middleware('central')->group(function () {
         // Page builder: editor screen, draft preview and the editor's JSON API.
         Route::get('/sites/{tenantId}/editor', [SiteEditorController::class, 'show'])
             ->whereUuid('tenantId')->name('sites.editor');
+        Route::get('/sites/{tenantId}/editor/custom-code', [SiteCustomCodeController::class, 'edit'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code');
+        Route::put('/sites/{tenantId}/editor/custom-code', [SiteCustomCodeController::class, 'update'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code.update');
+        Route::post('/sites/{tenantId}/editor/custom-code/publish', [SiteCustomCodeController::class, 'publish'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code.publish');
         Route::get('/sites/{tenantId}/preview/{pageId?}', SitePreviewController::class)
             ->whereUuid('tenantId')->whereNumber('pageId')->name('sites.preview');
         Route::middleware(ForceJsonResponse::class)->prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {

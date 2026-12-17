@@ -5,6 +5,7 @@
 --}}
 @extends('layouts.storefront')
 
+
 @section('content')
 {!! $html !!}
 @endsection

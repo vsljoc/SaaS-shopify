@@ -7,6 +7,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\HotelBookingRequest;
 use App\Models\Tenant;
 use App\Repositories\SiteThemeRepository;
+use App\Repositories\SiteCustomCodeRepository;
+use App\Models\Tenant\SitePage;
 use App\Services\HotelBookingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,8 +38,10 @@ class HotelPublicController extends Controller
             'amenity' => ['nullable', 'string', 'max:60'],
         ]);
         $data = $this->hotels->search($site, $filters);
+        $homePageId = SitePage::query()->where('kind', SitePage::KIND_HOME)->value('id');
+        $customCode = app(SiteCustomCodeRepository::class)->published($site, $homePageId);
 
-        return response()->view('sites.hotel-public', $data + ['site' => $site, 'filters' => $filters, 'preview' => false, 'palette' => $this->hotels->palette($site)]);
+        return response()->view('sites.hotel-public', $data + ['site' => $site, 'filters' => $filters, 'preview' => false, 'palette' => $this->hotels->palette($site), 'homePageId' => $homePageId, 'customCode' => $customCode]);
     }
 
     public function booking(HotelBookingRequest $request): RedirectResponse

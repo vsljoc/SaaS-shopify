@@ -114,6 +114,29 @@ class PageBuilderTest extends TestCase
         $this->assertSame('home', $minimal['pages'][0]['kind']);
     }
 
+    public function test_custom_code_is_scoped_to_content_pages_and_never_runs_in_checkout(): void
+    {
+        $site = $this->provisioned('custom-code-shop');
+        $home = $this->home($site);
+        $this->actingAs($this->owner)->put('http://127.0.0.1/sites/'.$site->id.'/editor/custom-code', [
+            'html' => '<aside id="global-note">Global note</aside>',
+            'css' => '.global-note { color: teal; }',
+            'js' => 'window.globalNote = true;',
+        ])->assertRedirect();
+        $this->put('http://127.0.0.1/sites/'.$site->id.'/editor/custom-code', [
+            'page_id' => $home->id,
+            'html' => '<aside id="home-note">Home note</aside>',
+            'css' => '.home-note { color: gold; }',
+            'js' => 'window.homeNote = true;',
+        ])->assertRedirect();
+        $this->postJson('http://127.0.0.1/sites/'.$site->id.'/editor/publish')->assertOk()->assertJsonPath('custom_code', true);
+        $this->get('http://'.$site->platform_host.'/')->assertOk()->assertSee('Global note')->assertSee('Home note');
+        $this->get('http://'.$site->platform_host.'/about')->assertOk()->assertSee('Global note')->assertDontSee('Home note');
+        $this->get('http://'.$site->platform_host.'/shop')->assertOk()->assertSee('Global note')->assertDontSee('Home note');
+        $this->get('http://'.$site->platform_host.'/cart')->assertOk()->assertDontSee('Global note')->assertDontSee('Home note');
+        $this->get('http://'.$site->platform_host.'/_custom-code/js/'.$home->id)->assertOk()->assertSee('window.globalNote')->assertSee('window.homeNote');
+    }
+
     public function test_pages_are_created_renamed_copied_and_deleted_with_slug_rules(): void
     {
         $site = $this->provisioned('crud-shop');
@@ -562,15 +585,17 @@ class PageBuilderTest extends TestCase
         $other = $this->provisioned('migrate-studio', 'dynamic_website');
         // Make the first schema look like one provisioned before the page builder existed.
         $this->inTenant($site, function (): void {
+            DB::statement('drop table site_custom_code');
             DB::statement('drop table site_revisions');
             DB::statement('drop table site_media');
             DB::statement('drop table site_pages');
             DB::table('migrations')->where('migration', 'like', '2026_12_04_%')->delete();
+            DB::table('migrations')->where('migration', 'like', '2026_12_17_%')->delete();
         });
 
         [$code, $output] = $this->command('sites:migrate', ['--site' => 'migrate-shop']);
         $this->assertSame(0, $code, $output);
-        $this->assertStringContainsString('migrate-shop: 4 migrated', $output);
+        $this->assertStringContainsString('migrate-shop: 5 migrated', $output);
         $this->inTenant($site, function (): void {
             $this->assertTrue(DB::getSchemaBuilder()->hasTable('site_pages'));
             // Every tenant migration a store has: the shared folder plus the store folder.

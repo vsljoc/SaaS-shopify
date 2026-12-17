@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\HotelBooking;
+use App\Models\Tenant\SitePage;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Repositories\SiteThemeRepository;
@@ -143,5 +144,52 @@ class HotelBookingTest extends TestCase
         $this->assertSame('pending', TenantScope::run($site, fn () => HotelBooking::query()->findOrFail($second->id)->status));
         $this->assertSame('rejected', $service->decide($this->owner, $site, $second->id, false)->status);
         Queue::assertPushed(\App\Jobs\SendHotelBookingDecision::class, 2);
+    }
+
+    public function test_custom_html_css_and_js_publish_only_to_the_right_tenant_and_page(): void
+    {
+        $first = $this->site('custom-hotel-first', 'hotel-grand-atlas');
+        $second = $this->site('custom-hotel-second', 'hotel-house-of-noor');
+        $homeId = TenantScope::run($first, fn () => SitePage::query()->where('kind', 'home')->value('id'));
+        $this->actingAs($this->owner)
+            ->get('/sites/'.$first->id.'/editor/custom-code?page_id='.$homeId)
+            ->assertOk()->assertSee('Custom HTML');
+        $this->put('/sites/'.$first->id.'/editor/custom-code', [
+            'html' => '<div id="site-marker">Global mark</div>',
+            'css' => '.hotel-logo { color: rgb(1, 2, 3); }',
+            'js' => 'window.siteMarker = "global";',
+        ])->assertRedirect();
+        $this->put('/sites/'.$first->id.'/editor/custom-code', [
+            'page_id' => $homeId,
+            'html' => '<div id="page-marker">Home mark</div>',
+            'css' => '.hotel-hero { outline: 1px solid red; }',
+            'js' => 'window.pageMarker = "home";',
+        ])->assertRedirect();
+        $this->get('http://'.$first->platform_host.'/')->assertNotFound();
+        $this->post('http://127.0.0.1/sites/'.$first->id.'/editor/custom-code/publish')->assertRedirect();
+        $this->get('http://'.$first->platform_host.'/')->assertOk()
+            ->assertSee('Global mark')->assertSee('Home mark')
+            ->assertSee('/_custom-code/css/'.$homeId, false)
+            ->assertSee('/_custom-code/js/'.$homeId, false);
+        $this->get('http://'.$first->platform_host.'/_custom-code/css/'.$homeId)
+            ->assertOk()->assertSee('rgb(1, 2, 3)')->assertSee('outline: 1px solid red');
+        $this->get('http://'.$first->platform_host.'/_custom-code/js/'.$homeId)
+            ->assertOk()->assertSee('window.siteMarker')->assertSee('window.pageMarker');
+        $this->put('http://127.0.0.1/sites/'.$first->id.'/editor/custom-code', [
+            'page_id' => $homeId, 'html' => '<div id="next-version">Next version</div>',
+            'css' => '.next-version { color: blue; }', 'js' => 'window.nextVersion = true;',
+        ])->assertRedirect();
+        $this->get('http://'.$first->platform_host.'/')->assertOk()->assertSee('Home mark')->assertDontSee('Next version');
+        $this->get('http://'.$first->platform_host.'/_custom-code/js/'.$homeId)->assertOk()->assertDontSee('nextVersion');
+        $this->get('http://'.$first->platform_host.'/_custom-code/js/99999')->assertNotFound();
+        $this->get('http://'.$second->platform_host.'/')->assertNotFound();
+        $this->get('http://'.$second->platform_host.'/_custom-code/js')->assertNotFound();
+        $this->get('http://127.0.0.1/sites/'.$first->id.'/preview/'.$homeId)->assertOk()->assertDontSee('Global mark')->assertDontSee('Home mark');
+
+        $stranger = User::factory()->create([
+            'role' => 'admin', 'city' => 'A', 'state' => 'B', 'country' => 'C', 'postal_code' => '123456',
+        ]);
+        $this->actingAs($stranger)->get('http://127.0.0.1/sites/'.$first->id.'/editor/custom-code')->assertNotFound();
+        $this->put('http://127.0.0.1/sites/'.$first->id.'/editor/custom-code', ['js' => 'window.stolen = true'])->assertForbidden();
     }
 }

@@ -13,6 +13,7 @@ use App\Http\Controllers\Storefront\PaymentWebhookController;
 use App\Http\Middleware\InitializeActiveTenant;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\HotelPublicController;
+use App\Http\Controllers\PublicCustomCodeController;
 use App\Http\Controllers\StorefrontCatalogueController;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Controllers\TenantAssetsController;
@@ -28,6 +29,9 @@ TenantAssetsController::$tenancyMiddleware = 'tenant.runtime';
 
 Route::get('/', [PublicSiteController::class, 'home'])->middleware('web')->name('public.home');
 Route::get('/stays', [HotelPublicController::class, 'home'])->middleware(['web', 'tenant.runtime'])->name('hotel.stays');
+Route::get('/_custom-code/{kind}/{pageId?}', PublicCustomCodeController::class)
+    ->whereIn('kind', ['css', 'js'])->whereNumber('pageId')
+    ->middleware(['web', 'tenant.runtime'])->name('public.custom-code');
 Route::post('/booking-requests', [HotelPublicController::class, 'booking'])
     ->middleware(['web', 'tenant.runtime', 'throttle:8,1'])->name('hotel.bookings.store');
 Route::get('/products/{slug}', [PublicSiteController::class, 'product'])

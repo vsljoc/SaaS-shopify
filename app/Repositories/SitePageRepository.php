@@ -27,6 +27,7 @@ class SitePageRepository
     public function __construct(
         private readonly SiteThemeRepository $themes,
         private readonly SiteMediaRepository $media,
+        private readonly SiteCustomCodeRepository $customCode,
     ) {}
 
     /** Pages and the theme document in one tenant visit (the editor's state). */
@@ -200,7 +201,9 @@ class SitePageRepository
                     $published[] = $page->id;
                 }
 
-                return ['published_at' => $now->toIso8601String(), 'theme' => $themeChanged, 'pages' => $published];
+                $customCodeChanged = $this->customCode->publishCurrentTenant();
+
+                return ['published_at' => $now->toIso8601String(), 'theme' => $themeChanged, 'pages' => $published, 'custom_code' => $customCodeChanged];
             });
         });
     }
