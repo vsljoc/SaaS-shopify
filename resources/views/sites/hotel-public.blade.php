@@ -19,6 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
     @vite('resources/css/hotel.css')
+    @if (! $preview && ($customCode['css'] ?? '') !== '')<link rel="stylesheet" href="{{ route('public.custom-code', ['kind' => 'css', 'pageId' => $homePageId ?? null]) }}">@endif
 </head>
 <body class="{{ $isNoor ? 'hotel-noor' : 'hotel-atlas' }} palette-{{ $palette }}">
     <a class="hotel-skip" href="#rooms">Skip to rooms</a>
@@ -99,5 +100,9 @@
         </section>
     </main>
     <footer class="hotel-footer"><strong>{{ $brand }}<span>.</span></strong><p>Thoughtful stays, wherever you find us.</p><a href="#search">Plan your stay ↑</a></footer>
+    @if (! $preview)
+        {!! $customCode['html'] ?? '' !!}
+        @if (($customCode['js'] ?? '') !== '')<script defer src="{{ route('public.custom-code', ['kind' => 'js', 'pageId' => $homePageId ?? null]) }}"></script>@endif
+    @endif
 </body>
 </html>
