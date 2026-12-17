@@ -272,3 +272,11 @@
 .form-split__side .upload.upload { grid-template-columns: minmax(0, 1fr); }
 .form-split__side .upload__thumb--empty { display: none; }
 .panel.roles--narrow { max-width: 680px; margin-top: 20px; }
+
+/* Leads inbox (admin/leads) */
+.leads-filters { margin: 8px 0 16px; }
+.leads-table .who-cell .badge { display: inline-flex; width: fit-content; margin: 2px 0; }
+.leads-table .sub, .lead-details + .sub { display: block; color: var(--muted, #6b6b6b); font-size: 12px; }
+.lead-preview { color: var(--ink-2, inherit); }
+.lead-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.lead-details { margin-top: 16px; }

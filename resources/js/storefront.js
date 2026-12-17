@@ -1,5 +1,6 @@
 /* Storefront behaviour: menu drawer, quantity steppers, sort auto-submit, double-submit guard,
-   scroll animations, header on scroll, slideshows, carousels and parallax pictures. */
+   scroll animations, header on scroll, slideshows, carousels, parallax pictures, category strips,
+   offer countdowns and the back-to-top button. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -67,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -77,7 +78,7 @@
         Array.from(wrap.children).forEach((el, i) => targets.push([el, i]));
         return;
       }
-      $$('.sf-head, .sf-faq__head, .sf-logos__title', section).forEach((el) => targets.push([el, 0]));
+      $$('.sf-head, .sf-faq__head, .sf-logos__title, .sf-linklist__head, .sf-restaurants__tools, .sf-chips', section).forEach((el) => targets.push([el, 0]));
       lists.forEach((list) => Array.from(list.children).forEach((el, i) => targets.push([el, i + 1])));
     });
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -266,4 +267,308 @@
     cover.replaceWith(frame);
     frame.focus();
   }));
+
+  // Strip ([data-sf-strip], round category tiles in one row): arrows scroll it a screenful at a time
+  // and hide at either end; without script (or on phones) it simply swipes.
+  $$('[data-sf-strip]').forEach((strip) => {
+    const track = strip.querySelector('.sf-strip__track');
+    const nav = strip.querySelector('.sf-carousel__nav');
+    if (!track || !nav) return;
+    const steps = $$('[data-sf-step]', nav);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      nav.hidden = max < 4;
+      steps.forEach((b) => { b.disabled = Number(b.dataset.sfStep) < 0 ? track.scrollLeft < 4 : track.scrollLeft > max - 4; });
+    };
+    steps.forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.sfStep) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', () => requestAnimationFrame(update));
+    update();
+  });
+
+  // Background video ([data-sf-bgvideo], first slide of a slideshow): loads only when motion is welcome
+  // and the visitor is not saving data; the picture under it stays as the poster and the fallback.
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!editing && !still && !saveData) $$('[data-sf-bgvideo]').forEach((video) => {
+    const drop = () => { video.hidden = true; video.removeAttribute('src'); };
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    video.addEventListener('error', drop, { once: true });
+    video.src = video.dataset.sfBgvideo;
+    const play = video.play();
+    if (play && play.catch) play.catch(drop);
+  });
+
+  // Stay search ([data-sf-stay-search]): check-out can't be before check-in (moved a day on when it
+  // is), and a bar without a target page (or in the editor) sends nothing.
+  $$('[data-sf-stay-search]').forEach((form) => {
+    if (form.hasAttribute('data-sf-inert')) form.addEventListener('submit', (e) => e.preventDefault());
+    const inField = form.querySelector('[data-sf-check-in]');
+    const outField = form.querySelector('[data-sf-check-out]');
+    if (!inField || !outField) return;
+    const sync = () => {
+      if (!inField.value) return;
+      const next = new Date(inField.value + 'T00:00:00');
+      next.setDate(next.getDate() + 1);
+      const min = next.getFullYear() + '-' + String(next.getMonth() + 1).padStart(2, '0') + '-' + String(next.getDate()).padStart(2, '0');
+      outField.min = min;
+      if (!outField.value || outField.value < min) outField.value = min;
+    };
+    inField.addEventListener('change', sync);
+    sync();
+  });
+
+  // Site forms ([data-sf-lead-form]: Contact, Sign-up, Stay enquiry; design/notes/LEADS.md). Sent
+  // with fetch: errors show under their fields and the form gives way to its thank-you line. Without
+  // script it posts and the server sends the visitor back with the same states. In the editor,
+  // previews and template demos (data-sf-inert) it sends nothing.
+  $$('[data-sf-lead-form]').forEach((form) => {
+    if (form.hasAttribute('data-sf-inert')) { form.addEventListener('submit', (e) => e.preventDefault()); return; }
+    const box = form.closest('[data-sf-lead]');
+    const done = box && box.querySelector('[data-sf-lead-done]');
+    const general = form.querySelector('[data-sf-lead-error]');
+    const button = form.querySelector('button[type="submit"]');
+    const clear = () => {
+      form.querySelectorAll('[data-sf-lead-err]').forEach((el) => { el.hidden = true; el.textContent = ''; });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+      if (general) { general.hidden = true; general.textContent = ''; }
+    };
+    const show = (errors) => {
+      let first = null;
+      Object.entries(errors || {}).forEach(([name, list]) => {
+        const text = Array.isArray(list) ? list[0] : String(list);
+        const slot = form.querySelector('[data-sf-lead-err="' + name + '"]');
+        const field = form.querySelector('[name="' + name + '"]');
+        if (slot && field) {
+          slot.textContent = text; slot.hidden = false;
+          field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', slot.id);
+          first = first || field;
+        } else if (general) { general.textContent = text; general.hidden = false; }
+      });
+      if (first) first.focus();
+    };
+    form.addEventListener('submit', (e) => {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      if (button && button.getAttribute('aria-busy') === 'true') return;
+      clear();
+      if (button) button.setAttribute('aria-busy', 'true');
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+        .then((res) => res.json().catch(() => ({})).then((body) => ({ res, body })))
+        .then(({ res, body }) => {
+          if (res.ok && body.ok) {
+            if (done) {
+              const line = done.querySelector('span');
+              if (line && body.message) line.textContent = body.message;
+              form.hidden = true; done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus();
+            }
+            return;
+          }
+          if (res.status === 422) { show(body.errors); return; }
+          if (res.status === 419) { show({ form: 'This page was open a long time. Please reload it and send again.' }); return; }
+          if (res.status === 429) { show({ form: 'Too many messages in a short time. Please wait a minute and try again.' }); return; }
+          show({ form: 'Something went wrong. Please try again in a moment.' });
+        })
+        .catch(() => show({ form: 'We could not reach the site. Check your connection and try again.' }))
+        .finally(() => { if (button) button.removeAttribute('aria-busy'); });
+    });
+    // Back from the server with errors (no script path): start at the first field to fix.
+    if (form.hasAttribute('data-sf-lead-errors')) { const bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus({ preventScroll: true }); }
+  });
+
+  // Typed suggestions ([data-sf-hints] on an empty search box): each hint is typed, held, then erased
+  // and the next one follows; it stops for good once the visitor focuses or types in the box.
+  if (!editing && !still) $$('[data-sf-hints]').forEach((input) => {
+    let hints = [];
+    try { hints = JSON.parse(input.dataset.sfHints); } catch (e) { return; }
+    if (!Array.isArray(hints) || !hints.length) return;
+    const base = input.placeholder;
+    let stopped = false;
+    let timer;
+    const stop = () => { stopped = true; clearTimeout(timer); input.placeholder = base; };
+    input.addEventListener('focus', stop, { once: true });
+    input.addEventListener('input', stop, { once: true });
+    const run = (h, n, back) => {
+      if (stopped || input.value) return;
+      const text = hints[h];
+      input.placeholder = text.slice(0, n) || base;
+      if (!back && n < text.length) timer = setTimeout(() => run(h, n + 1, false), 55);
+      else if (!back) timer = setTimeout(() => run(h, n, true), 1800);
+      else if (n > 0) timer = setTimeout(() => run(h, n - 1, true), 25);
+      else timer = setTimeout(() => run((h + 1) % hints.length, 0, false), 350);
+    };
+    timer = setTimeout(() => run(0, 0, false), 1200);
+  });
+
+  // Restaurant list ([data-sf-restaurants]): cuisine buttons, the search box and the order menu filter
+  // the cards in place (without script they are links and a GET form; RestaurantFilter reads the same
+  // ?cuisine, ?q and ?sort). The address follows along so a filtered list can be shared or reloaded.
+  $$('[data-sf-restaurants]').forEach((section) => {
+    const list = section.querySelector('.sf-restaurants');
+    if (!list) return;
+    const cards = $$('.sf-rest', list);
+    const form = section.querySelector('[data-sf-rfilter]');
+    const box = section.querySelector('[data-sf-rq]');
+    const order = section.querySelector('[data-sf-rsort]');
+    const chips = $$('[data-sf-cuisine]', section);
+    const empty = section.querySelector('[data-sf-rempty]');
+    const live = section.querySelector('[data-sf-rlive]');
+    const hiddenCuisine = section.querySelector('[data-sf-rcuisine]');
+    let cuisine = (chips.find((c) => c.classList.contains('is-on')) || {}).dataset?.sfCuisine || '';
+    let timer;
+
+    const sync = () => {
+      if (editing || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
+      set('cuisine', cuisine);
+      set('q', box ? box.value.trim() : '');
+      set('sort', order && order.value !== 'recommended' ? order.value : '');
+      window.history.replaceState(window.history.state, '', url);
+    };
+    const sort = () => {
+      if (!order) return;
+      const how = order.value;
+      const key = (c) => (how === 'rating' ? -parseFloat(c.dataset.rating || '0') : how === 'offers' ? (c.dataset.offer === '1' ? 0 : 1) : 0);
+      cards.slice().sort((a, b) => key(a) - key(b) || (+a.dataset.order) - (+b.dataset.order)).forEach((c) => list.appendChild(c));
+    };
+    const apply = (announce) => {
+      const words = (box ? box.value : '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      $$('.sf-rest', list).forEach((card) => {
+        const ok = (!cuisine || card.dataset.cuisines.split(' ').includes(cuisine))
+          && words.every((w) => card.dataset.find.includes(w));
+        if (ok && card.hidden) {
+          card.hidden = false;
+          card.classList.add('sf-reveal', 'is-in');
+          if (!still) {
+            card.style.setProperty('--n', Math.min(shown, 8));
+            card.classList.remove('is-back');
+            void card.offsetWidth;
+            card.classList.add('is-back');
+          }
+        } else if (!ok) {
+          card.hidden = true;
+        }
+        if (ok) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (live && announce) live.textContent = shown === 1 ? '1 restaurant' : shown + ' restaurants';
+      sync();
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      cuisine = chip.dataset.sfCuisine;
+      if (hiddenCuisine) hiddenCuisine.value = cuisine;
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      apply(true);
+    }));
+    if (box) box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 150); });
+    if (order) order.addEventListener('change', () => { sort(); apply(true); });
+    if (form) form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
+    cards.forEach((card) => card.addEventListener('animationend', () => card.classList.remove('is-back')));
+  });
+
+  // App banner ([class sf-appbanner]): its picture rises in once the banner is seen, then floats.
+  const banners = $$('.sf-appbanner');
+  if (banners.length) {
+    if (editing || still || !('IntersectionObserver' in window)) banners.forEach((b) => b.classList.add('is-seen'));
+    else {
+      const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-seen');
+        seen.unobserve(entry.target);
+      }), { threshold: 0.25 });
+      banners.forEach((b) => seen.observe(b));
+    }
+  }
+
+  // Counting figures ([data-sf-count]): "4,10,000+" counts up from 0 once it is seen, keeping its
+  // grouping (Indian or international) and the words around the number. The real figure is in the
+  // page; script only animates it.
+  if (!editing && !still && 'IntersectionObserver' in window) {
+    const counters = $$('[data-sf-count]');
+    const format = (n, sample, indian) => {
+      if (!sample.includes(',')) return String(n);
+      return n.toLocaleString(indian ? 'en-IN' : 'en-US');
+    };
+    const countIo = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      countIo.unobserve(entry.target);
+      const el = entry.target;
+      const full = el.dataset.sfCount;
+      const match = full.match(/^(\D*)([\d,]*\d)(.*)$/);
+      if (!match) return;
+      const [, before, digits, after] = match;
+      const target = Number(digits.replace(/,/g, ''));
+      if (!Number.isFinite(target) || target < 10) return;
+      const indian = /^\d{1,2}(,\d{2})*,\d{3}$/.test(digits) && digits.split(',').length > 2;
+      const start = performance.now();
+      const span = 1400;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / span);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = before + format(Math.round(target * eased), digits, indian) + after;
+        if (t < 1) requestAnimationFrame(tick); else el.textContent = full;
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    counters.forEach((el) => countIo.observe(el));
+  }
+
+  // Offer countdown ([data-sf-countdown]): ticks every second; a weekly or daily offer starts its next
+  // round when one ends (data-repeat), a set date shows the "ended" line. Still in the editor.
+  if (!editing) $$('[data-sf-countdown]').forEach((clock) => {
+    let end = Number(clock.dataset.end) * 1000;
+    const repeat = Number(clock.dataset.repeat) * 1000;
+    const nums = $$('[data-unit]', clock);
+    if (!end || nums.length !== 4) return;
+    let last = [];
+    const tick = () => {
+      let left = end - Date.now();
+      if (left <= 0 && repeat > 0) { while (end <= Date.now()) end += repeat; left = end - Date.now(); }
+      if (left <= 0) {
+        clearInterval(timer);
+        const done = document.createElement('p');
+        done.className = 'sf-deal__ended';
+        done.textContent = clock.dataset.ended || '';
+        clock.replaceWith(done);
+        return;
+      }
+      const s = Math.floor(left / 1000);
+      const parts = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+      nums.forEach((el, i) => {
+        const text = String(parts[i]).padStart(2, '0');
+        if (el.textContent === text) return;
+        el.textContent = text;
+        if (last.length && !still) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); }
+      });
+      last = parts;
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  });
+
+  // Store bar header (data-sf-shrink): the top row tightens once the visitor scrolls.
+  const shrink = document.querySelector('.sf-header[data-sf-shrink]');
+  if (shrink && !editing) onScroll(() => shrink.classList.toggle('is-scrolled', window.scrollY > 40));
+
+  // Back to top ([data-sf-to-top]): shows after a screen of scrolling and glides up.
+  const toTop = document.querySelector('[data-sf-to-top]');
+  if (toTop) {
+    if (!editing) onScroll(() => toTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.8));
+    else toTop.classList.add('is-shown');
+    toTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      const main = document.getElementById('main');
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+  }
 })();

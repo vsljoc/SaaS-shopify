@@ -24,6 +24,10 @@ final class Announcement extends SectionType
             Field::toggle('enabled', 'Show the announcement bar', false),
             Field::text('text', 'Message', 140)->help('One short line above the header, for delivery or an offer.'),
             Field::link('link', 'Link (optional)'),
+            Field::text('button_label', 'Button 1 label (optional)', 40)->help('Outlined buttons beside the message, e.g. "Become a partner".'),
+            Field::link('button_link', 'Button 1 link'),
+            Field::text('button2_label', 'Button 2 label (optional)', 40),
+            Field::link('button2_link', 'Button 2 link'),
         ];
     }
 
@@ -32,9 +36,21 @@ final class Announcement extends SectionType
         return ['text' => 'Free delivery on orders over ₹1,500'];
     }
 
-    /** Hidden when switched off or empty (the editor shows a note in its place). */
+    /** Hidden when switched off or with neither a message nor a button (the editor shows a note in its place). */
     public function data(array $settings, array $blocks, RenderContext $context): ?array
     {
-        return ($settings['enabled'] ?? false) && trim((string) ($settings['text'] ?? '')) !== '' ? [] : null;
+        if (! ($settings['enabled'] ?? false)) {
+            return null;
+        }
+        $buttons = [];
+        foreach (['button', 'button2'] as $key) {
+            $label = trim((string) ($settings[$key.'_label'] ?? ''));
+            $href = $label !== '' ? $context->href($settings[$key.'_link'] ?? null) : null;
+            if ($href) {
+                $buttons[] = ['field' => $key.'_label', 'label' => $label, 'href' => $href];
+            }
+        }
+
+        return trim((string) ($settings['text'] ?? '')) !== '' || $buttons !== [] ? ['buttons' => $buttons] : null;
     }
 }

@@ -123,6 +123,70 @@ and `sf-sections.css` ("Motion & full-bleed") styles them. Nothing moves by itse
 
 With site style `motion` on, card pictures also lean in a little on hover and linked cards lift.
 
+### Food store options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Header | layout `storebar` (stores), `search_hint`, `category_menu`, `support_label` + `support_phone`, `bar_color` | logo, a search box (to `/search?q=`) and round icons, then a coloured bar: "All categories" (top-level categories with their pictures, a disclosure), the menu and a support phone; `data-sf-shrink` tightens the top row on scroll. Phones: search under the logo, categories in the drawer |
+| Category tiles | `shape` `round` | small round pictures, names centred; with layout `row`, a strip with arrows (`data-sf-strip`) |
+| Promo banners (new) | heading, `height`, `overlay`, `align`; blocks `banner` ×3 (picture, small line, heading, line, button, colour without a picture) | offer banners side by side; a linked banner is one link and its picture leans in on hover |
+| Offer countdown (new) | small line, heading, text, `mode` week/day/date, `ends_at`, `zone`, `ended_text`, button, picture, picture side | days/hours/minutes/seconds to Sunday night, midnight or a set date; `data-sf-countdown` ticks (not in the editor) and starts the next week or day; a passed date shows the ended line |
+| Footer | `layout` `columns`, `logo`, `menu_heading`, `show_categories` + `categories_heading`, `address`; blocks `column` ×3 (heading, six links) | logo and text, then headed columns (footer menu, link columns, top categories, contact with round social icons and the address) |
+| Footer | `whatsapp` + `whatsapp_message`, `back_to_top` | a round WhatsApp chat button (wa.me, gently pulsing) and a back-to-top button fixed in the corner of every page |
+
+Product card badge and quick add are site style keys (`card_badge`, `quick_add`, STYLE.md §4).
+
+### Hotel options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Slideshow | `video` (an https link to an .mp4 or .webm file) | plays muted and looped behind the first slide; the slide's picture is the poster and stays when the video cannot play, the visitor prefers less motion or saves data, and in the editor |
+| Features | layout `overlap` | pictures with the title, text and button on a box over their lower edge |
+| Features | layout `slider` | those cards in one row with arrows (`data-sf-strip`) |
+| Features | layout `carousel` | one wide card in the middle, its box over the picture's corner, the neighbours dimmed (`data-sf-carousel`) |
+| Features | block `button_label` | with a link, a button (e.g. "Book now") in place of the title's arrow |
+
+Lines on section headings are the site style key `heading_line` (STYLE.md §4). Cinzel is in the font list.
+
+### Stays options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Stay search (new, Intro) | heading + `dot`, `text`, `placeholder`, `hints` (one per line), `show_dates`, `show_guests`, `button_label`, `search_link`; blocks `tab` ×4 (icon, label, link, `active`), `picture` ×5 | a rounded panel: heading with an accent dot, icon tabs, a search bar (where, check-in/out, guests, rooms) sending a GET to `search_link`, and a collage whose pictures pop in one by one; `data-sf-hints` types the suggestions into the empty box |
+| Stay enquiry (new, Contact) | heading, text, `empty_text`, `email`, `whatsapp`, button labels, `change_label` + `change_link` | on the page the search opens: the searched place, dates and guests, with an email and a WhatsApp message filled in; "Change search" goes back with the values kept |
+| Trust cards (new, Text) | `count_up`; blocks `card` ×4 (four round pictures, `stars`, `figure`, `text`, `link`) | small outlined cards; overlapping round pictures or stars pop in, a figure with digits counts up (`data-sf-count`, keeps Indian or international grouping) |
+| Link directory (new, Text) | heading, `subheading`, `text`, `columns`; blocks `entry` ×36 (title, title link, six links) | columns of entries; an entry with links is a `<details>` with a turning chevron |
+| Features | layout `cards`, `picture_below`; block `price` | white rounded cards in a row with arrows (`data-sf-strip`), the price line bold at the foot; with `picture_below` the picture sits under the words |
+| Footer | `app_heading`, `app_ios`, `app_android` | App Store / Google Play buttons under the footer text, each only when linked |
+
+**Stay search contract (for a booking backend).** The search bar sends `destination`, `check_in`,
+`check_out` (Y-m-d), `guests` (1–20) and `rooms` (1–10, at most `guests`) as a GET query.
+`App\Site\Stays\StaySearch::fromQuery()` reads them leniently (bad dates dropped, numbers clamped) and
+`StaySearch::rules()` gives the matching Laravel rules. To take bookings, register a POST route named
+`tenant.stays.enquiry` (routes/tenant.php): the Stay enquiry section then renders a form to it on live
+sites (CSRF token, the search as hidden fields, plus `name`, `email`, `phone`, `message`) instead of the
+email and WhatsApp buttons; template demos, previews and the editor never post. Pointing the search bar
+at a results page later is only a change of its `search_link`.
+
+### Restaurant options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Restaurant list (new, Commerce) | heading, text, `show_cuisines` + `all_label`, `show_search` + `search_hint`, `show_sort`, `columns` 2–4, `empty_text`; blocks `restaurant` ×24 (picture, name, link, `rating`, `reviews`, `cuisines` comma-separated, `note`, `tag_1`, `tag_2`, `badge`) | a grid of cards (picture that zooms on hover, name, filled star with the count, cuisines and note, offer tags, a label on the picture); cuisine buttons come from the cards' cuisines; `data-sf-restaurants` filters in place, cards that come back rise in, the address follows |
+| App banner (new, Intro) | `code` (QR or icon), heading + `highlight`, text, `app_ios`, `app_android`, `image`, `float` | a rounded tinted panel; the highlighted words take the accent, the right picture rises in when seen and floats gently |
+| Header | `location_label`, `location_link` | a pin with "Location" and the place beside the logo (wide screens, classic layout) |
+| Announcement bar | `button_label` + `button_link`, `button2_label` + `button2_link` | outlined buttons beside (or instead of) the message |
+
+**Restaurant filter contract (for a restaurants backend).** The list reads `cuisine` (a slug, as
+`RestaurantFilter::slug()` makes it: "North Indian" → `north-indian`), `q` (up to 80 characters, every
+word must appear in the name, cuisines or tags) and `sort` (`recommended`, `rating`, `offers`) from the
+address. `App\Site\Restaurants\RestaurantFilter::fromQuery()` reads them leniently and `rules()` gives
+the Laravel rules. Without script the buttons are links and the box is a GET form, so a filtered link
+works on first load; with script the same filter runs on the page. A backend that keeps restaurants in a
+table builds rows shaped `['name', 'cuisines' => [slug => label], 'rating', 'tags' => [...]]` and calls
+`RestaurantFilter::fromQuery($request->query())->apply($rows)`; the cards' links are chosen per card in
+the builder (a menu page, WhatsApp or an ordering app).
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":
@@ -136,3 +200,10 @@ pictures, accent, announcement and footer move into the preset structure, keepin
 - `php artisan sites:migrate {--site=}` runs pending tenant migrations on every active site
   (same steps as `ProvisionTenant`: set `search_path`, `migrate --path` base + category folder).
 - `php artisan sites:convert-to-pages {--site=} {--force}`.
+
+**Forms and Leads.** Contact (with `form` on), Sign-up and Stay enquiry (with `form` on, once a stay is
+searched) send visitors' messages to `POST /forms/{page}/{section}`. The messages are kept under Leads
+and emailed to the owner. Contact adds `form`, `form_phone`, `form_message`, `submit_label`,
+`success_text` and `notify_email`. Sign-up has `eyebrow`, `heading`, `text`, `ask_name`, `submit_label`,
+`note`, `success_text`, `notify_email`, `align` (centre or split), `background` and `anchor`. Stay
+enquiry adds `form`, `success_text` and `notify_email`. The whole contract is in LEADS.md.

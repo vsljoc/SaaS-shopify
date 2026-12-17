@@ -1,0 +1,2711 @@
+{
+    "format": 1,
+    "key": "hotel-2",
+    "kind": "dynamic_website",
+    "name": "Hotel 2",
+    "description": "A stays search site: a search panel with dates and guests, a photo collage, trust cards, deal cards, a destination directory and an enquiry page ready for a booking backend.",
+    "style": "dynamic-business-professional",
+    "palette": {
+        "canvas": "#ffffff",
+        "surface": "#eef1f4",
+        "ink": "#191b1f",
+        "accent": "#ff690f"
+    },
+    "based_on": "dynamic-business-professional",
+    "sort_order": 15,
+    "version": 0,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "seo_title": "Stays | Compare hotels and homestays",
+                "seo_description": "Compare hotels, homestays and resorts across India and book the stay that suits you.",
+                "sections": [
+                    {
+                        "id": "h2-search",
+                        "type": "stay-search",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Compare stays from hundreds of hotels",
+                            "dot": true,
+                            "text": "",
+                            "placeholder": "Search places or hotels",
+                            "hints": "Hotels in Goa with a pool\nHomestays in Manali with a view\nHeritage stays in Jaipur\nHouseboats in Alleppey for two",
+                            "show_dates": true,
+                            "show_guests": true,
+                            "button_label": "Search",
+                            "search_link": {
+                                "kind": "page",
+                                "page": "enquiry",
+                                "url": null
+                            },
+                            "background": "surface",
+                            "anchor": "search"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-t1",
+                                "type": "tab",
+                                "settings": {
+                                    "icon": "bed",
+                                    "label": "Stays",
+                                    "link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/"
+                                    },
+                                    "active": true
+                                }
+                            },
+                            {
+                                "id": "h2-t2",
+                                "type": "tab",
+                                "settings": {
+                                    "icon": "beach",
+                                    "label": "Holidays",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "destinations",
+                                        "url": null
+                                    },
+                                    "active": false
+                                }
+                            },
+                            {
+                                "id": "h2-t3",
+                                "type": "tab",
+                                "settings": {
+                                    "icon": "car",
+                                    "label": "Cabs",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "active": false
+                                }
+                            },
+                            {
+                                "id": "h2-t4",
+                                "type": "tab",
+                                "settings": {
+                                    "icon": "spa",
+                                    "label": "Wellness",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "active": false
+                                }
+                            },
+                            {
+                                "id": "h2-c1",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:c1"
+                                }
+                            },
+                            {
+                                "id": "h2-c2",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:c2"
+                                }
+                            },
+                            {
+                                "id": "h2-c3",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:c3"
+                                }
+                            },
+                            {
+                                "id": "h2-c4",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:c4"
+                                }
+                            },
+                            {
+                                "id": "h2-c5",
+                                "type": "picture",
+                                "settings": {
+                                    "image": "asset:c5"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-trust",
+                        "type": "trust-cards",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "",
+                            "count_up": true,
+                            "background": "",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-k1",
+                                "type": "card",
+                                "settings": {
+                                    "image_1": "asset:th1",
+                                    "image_2": "asset:th2",
+                                    "image_3": "asset:th3",
+                                    "image_4": null,
+                                    "stars": 0,
+                                    "figure": "1,200+",
+                                    "text": "hand-picked hotels and homestays",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "destinations",
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-k2",
+                                "type": "card",
+                                "settings": {
+                                    "image_1": "asset:tav1",
+                                    "image_2": "asset:tav2",
+                                    "image_3": "asset:tav3",
+                                    "image_4": null,
+                                    "stars": 0,
+                                    "figure": "4,10,000+",
+                                    "text": "guests booked with us this year",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-k3",
+                                "type": "card",
+                                "settings": {
+                                    "image_1": null,
+                                    "image_2": null,
+                                    "image_3": null,
+                                    "image_4": null,
+                                    "stars": 5,
+                                    "figure": "Guests love us",
+                                    "text": "4.8 average from 20,000+ reviews",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-deals",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Stay deals under ₹8,000",
+                            "text": "",
+                            "layout": "cards",
+                            "picture_below": false,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "Explore more",
+                            "link": {
+                                "kind": "page",
+                                "page": "destinations",
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "deals"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-d1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Jaipur",
+                                    "text": "Heritage hotels in the Pink City\n2 nights · breakfast included",
+                                    "image": "asset:djaipur",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹5,338"
+                                }
+                            },
+                            {
+                                "id": "h2-d2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Goa",
+                                    "text": "Beach resorts and villas\n3 nights · airport pick-up",
+                                    "image": "asset:dgoa",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹7,180"
+                                }
+                            },
+                            {
+                                "id": "h2-d3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Udaipur",
+                                    "text": "Lake-view rooms and havelis\n2 nights · boat ride",
+                                    "image": "asset:dudaipur",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹6,240"
+                                }
+                            },
+                            {
+                                "id": "h2-d4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Manali",
+                                    "text": "Mountain cottages and homestays\n3 nights · bonfire evening",
+                                    "image": "asset:dmanali",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹4,960"
+                                }
+                            },
+                            {
+                                "id": "h2-d5",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Rishikesh",
+                                    "text": "Riverside retreats\n2 nights · morning yoga",
+                                    "image": "asset:drishikesh",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹3,890"
+                                }
+                            },
+                            {
+                                "id": "h2-d6",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Munnar",
+                                    "text": "Tea-estate bungalows\n2 nights · plantation walk",
+                                    "image": "asset:dmunnar",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹5,120"
+                                }
+                            },
+                            {
+                                "id": "h2-d7",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Alleppey",
+                                    "text": "Private houseboats\n1 night · all meals",
+                                    "image": "asset:dalleppey",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹7,950"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-pros",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Plan smarter",
+                            "text": "",
+                            "layout": "cards",
+                            "picture_below": true,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "plan"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-p1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Plan with an expert",
+                                    "text": "Tell us your dates and budget",
+                                    "image": "asset:pplan",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            },
+                            {
+                                "id": "h2-p2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Best time to go",
+                                    "text": "Know when prices are low",
+                                    "image": "asset:pseason",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            },
+                            {
+                                "id": "h2-p3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Find your route",
+                                    "text": "Stays along the way, sorted",
+                                    "image": "asset:proute",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            },
+                            {
+                                "id": "h2-p4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Stays for every budget",
+                                    "text": "From homestays to resorts",
+                                    "image": "asset:pbudget",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": ""
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-dir",
+                        "type": "link-list",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Search for stays by destination",
+                            "subheading": "Find your stay",
+                            "text": "Can I really save on stays by comparing first? Yes. We look across hotels, homestays and resorts to find good rooms at fair prices, then help you book the one you like.",
+                            "columns": 3,
+                            "background": "",
+                            "anchor": "destinations"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-e1",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Goa hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in North Goa",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in South Goa",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Panjim",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "Hotels in Calangute",
+                                    "link_4": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e2",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Jaipur hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Old City",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Amer",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in C-Scheme",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e3",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Udaipur hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Lake Pichola",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Fateh Sagar",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Old City",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e4",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Manali hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Old Manali",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Solang Valley",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Mall Road",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e5",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Rishikesh hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Tapovan",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Laxman Jhula",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Ram Jhula",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e6",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Munnar hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Chinnakanal",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Pallivasal",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e7",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Alleppey hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Houseboats",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Marari Beach",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e8",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Shimla hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Mall Road",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Kufri",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e9",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Coorg hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Madikeri",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Kushalnagar",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e10",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Mumbai hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Colaba",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Bandra",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Juhu",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e11",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Delhi hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Connaught Place",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Aerocity",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Paharganj",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e12",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Bengaluru hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in MG Road",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Whitefield",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Indiranagar",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e13",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Pondicherry hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e14",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Darjeeling hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e15",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Ooty hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-seo",
+                        "type": "rich-text",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "",
+                            "body": "<p>Find hotels, homestays and resorts across India in one place. Compare rooms, prices and reviews, ask us anything about your trip and book the stay that suits you best, with clear prices and no surprises.</p>"
+                        },
+                        "blocks": []
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "destinations",
+                "title": "Destinations",
+                "seo_title": "Destinations | Stays",
+                "seo_description": "Stays by destination across India.",
+                "sections": [
+                    {
+                        "id": "h2-dest-deals",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Popular this season",
+                            "text": "",
+                            "layout": "cards",
+                            "picture_below": false,
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "popular"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-d1x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Jaipur",
+                                    "text": "Heritage hotels in the Pink City\n2 nights · breakfast included",
+                                    "image": "asset:djaipur",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹5,338"
+                                }
+                            },
+                            {
+                                "id": "h2-d2x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Goa",
+                                    "text": "Beach resorts and villas\n3 nights · airport pick-up",
+                                    "image": "asset:dgoa",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹7,180"
+                                }
+                            },
+                            {
+                                "id": "h2-d3x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Udaipur",
+                                    "text": "Lake-view rooms and havelis\n2 nights · boat ride",
+                                    "image": "asset:dudaipur",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹6,240"
+                                }
+                            },
+                            {
+                                "id": "h2-d4x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Manali",
+                                    "text": "Mountain cottages and homestays\n3 nights · bonfire evening",
+                                    "image": "asset:dmanali",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹4,960"
+                                }
+                            },
+                            {
+                                "id": "h2-d5x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Rishikesh",
+                                    "text": "Riverside retreats\n2 nights · morning yoga",
+                                    "image": "asset:drishikesh",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹3,890"
+                                }
+                            },
+                            {
+                                "id": "h2-d6x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Munnar",
+                                    "text": "Tea-estate bungalows\n2 nights · plantation walk",
+                                    "image": "asset:dmunnar",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹5,120"
+                                }
+                            },
+                            {
+                                "id": "h2-d7x",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Alleppey",
+                                    "text": "Private houseboats\n1 night · all meals",
+                                    "image": "asset:dalleppey",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "button_label": "",
+                                    "price": "from ₹7,950"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "h2-dir2",
+                        "type": "link-list",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Search for stays by destination",
+                            "subheading": "Find your stay",
+                            "text": "Can I really save on stays by comparing first? Yes. We look across hotels, homestays and resorts to find good rooms at fair prices, then help you book the one you like.",
+                            "columns": 3,
+                            "background": "",
+                            "anchor": "destinations"
+                        },
+                        "blocks": [
+                            {
+                                "id": "h2-e1",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Goa hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in North Goa",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in South Goa",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Panjim",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "Hotels in Calangute",
+                                    "link_4": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e2",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Jaipur hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Old City",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Amer",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in C-Scheme",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e3",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Udaipur hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Lake Pichola",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Fateh Sagar",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Old City",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e4",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Manali hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Old Manali",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Solang Valley",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Mall Road",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e5",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Rishikesh hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Tapovan",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Laxman Jhula",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Ram Jhula",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e6",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Munnar hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Chinnakanal",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Pallivasal",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e7",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Alleppey hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Houseboats",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Marari Beach",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e8",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Shimla hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Mall Road",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Kufri",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e9",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Coorg hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Madikeri",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Kushalnagar",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e10",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Mumbai hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Colaba",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Bandra",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Juhu",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e11",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Delhi hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in Connaught Place",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Aerocity",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Paharganj",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e12",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Bengaluru hotels",
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_1": "Hotels in MG Road",
+                                    "link_1": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_2": "Hotels in Whitefield",
+                                    "link_2": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_3": "Hotels in Indiranagar",
+                                    "link_3": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e13",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Pondicherry hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e14",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Darjeeling hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "h2-e15",
+                                "type": "entry",
+                                "settings": {
+                                    "title": "Ooty hotels",
+                                    "link": {
+                                        "kind": "page",
+                                        "page": "enquiry",
+                                        "url": null
+                                    },
+                                    "label_1": "",
+                                    "link_1": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_2": "",
+                                    "link_2": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_3": "",
+                                    "link_3": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_4": "",
+                                    "link_4": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_5": "",
+                                    "link_5": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    },
+                                    "label_6": "",
+                                    "link_6": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "enquiry",
+                "title": "Your stay",
+                "seo_title": "Your stay | Stays",
+                "seo_description": "Send us your dates and we find you the best rooms.",
+                "sections": [
+                    {
+                        "id": "h2-enq",
+                        "type": "stay-enquiry",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Your stay",
+                            "text": "Check the details below and send them to us. We reply with the best rooms and prices within a few hours.",
+                            "empty_text": "Search for a place and dates to start an enquiry.",
+                            "email": "stays@stays.example",
+                            "whatsapp": "+91 98765 43210",
+                            "email_label": "Email us about this stay",
+                            "whatsapp_label": "Ask on WhatsApp",
+                            "send_label": "Send enquiry",
+                            "change_label": "Change search",
+                            "change_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "/"
+                            },
+                            "background": "",
+                            "anchor": "enquiry",
+                            "form": true,
+                            "success_text": "Thank you! We got your enquiry and will reply soon.",
+                            "notify_email": ""
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "h2-contact",
+                        "type": "contact",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Talk to a stay expert",
+                            "text": "Every day from 9 am to 9 pm.",
+                            "email": "stays@stays.example",
+                            "phone": "+91 98765 43210",
+                            "address": "Your street\nYour city",
+                            "map_link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "button_label": "Write to us",
+                            "background": "surface",
+                            "anchor": "contact",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you! A stay expert will reply to you soon.",
+                            "notify_email": ""
+                        },
+                        "blocks": []
+                    }
+                ]
+            }
+        ],
+        "theme": {
+            "accent_token": "template",
+            "seo": {
+                "title": "Stays",
+                "description": "Compare hotels, homestays and resorts across India."
+            },
+            "style": {
+                "palette": {
+                    "canvas": "#ffffff",
+                    "surface": "#eef1f4",
+                    "ink": "#191b1f",
+                    "accent": "#ff690f"
+                },
+                "heading_font": "poppins",
+                "body_font": "dm-sans",
+                "radius": 12,
+                "button": "square",
+                "motion": "fade-up"
+            },
+            "menus": {
+                "header": [
+                    {
+                        "id": "h2-m-stays",
+                        "label": "Stays",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "h2-m-deals",
+                        "label": "Deals",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#deals"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "h2-m-dest",
+                        "label": "Destinations",
+                        "link": {
+                            "kind": "page",
+                            "page": "destinations",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "h2-m-help",
+                        "label": "Help",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/enquiry#contact"
+                        },
+                        "children": []
+                    }
+                ],
+                "footer": [
+                    {
+                        "id": "h2-f-about",
+                        "label": "About",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#search"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "h2-f-dest",
+                        "label": "Destinations",
+                        "link": {
+                            "kind": "page",
+                            "page": "destinations",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "h2-f-help",
+                        "label": "Help and contact",
+                        "link": {
+                            "kind": "page",
+                            "page": "enquiry",
+                            "url": null
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            "sections": {
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "hidden": true,
+                    "blocks": [],
+                    "settings": {
+                        "enabled": false,
+                        "text": "",
+                        "link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        }
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "logo": null,
+                        "logo_height": 40,
+                        "brand": "STAYS",
+                        "layout": "classic",
+                        "sticky": true,
+                        "hide_on_scroll": false,
+                        "transparent": false,
+                        "show_menu": true,
+                        "cta_label": "Enquire",
+                        "cta_link": {
+                            "kind": "page",
+                            "page": "enquiry",
+                            "url": null
+                        },
+                        "search_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        }
+                    }
+                },
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "STAYS",
+                        "text": "Hotels, homestays and resorts across India, compared and booked with care.",
+                        "email": "stays@stays.example",
+                        "phone": "+91 98765 43210",
+                        "show_menu": true,
+                        "fine_print": "",
+                        "layout": "columns",
+                        "logo": null,
+                        "menu_heading": "Company",
+                        "show_categories": false,
+                        "categories_heading": "",
+                        "address": "",
+                        "whatsapp": "",
+                        "whatsapp_message": "",
+                        "back_to_top": true,
+                        "app_heading": "Get the app",
+                        "app_ios": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://www.apple.com/app-store/"
+                        },
+                        "app_android": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "https://play.google.com/store"
+                        }
+                    },
+                    "blocks": [
+                        {
+                            "id": "h2-fc1",
+                            "type": "column",
+                            "settings": {
+                                "heading": "Popular",
+                                "label_1": "Goa hotels",
+                                "link_1": {
+                                    "kind": "page",
+                                    "page": "enquiry",
+                                    "url": null
+                                },
+                                "label_2": "Jaipur hotels",
+                                "link_2": {
+                                    "kind": "page",
+                                    "page": "enquiry",
+                                    "url": null
+                                },
+                                "label_3": "Manali hotels",
+                                "link_3": {
+                                    "kind": "page",
+                                    "page": "enquiry",
+                                    "url": null
+                                },
+                                "label_4": "Deals",
+                                "link_4": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "/#deals"
+                                },
+                                "label_5": "",
+                                "link_5": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_6": "",
+                                "link_6": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "h2-fs1",
+                            "type": "social",
+                            "settings": {
+                                "network": "instagram",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.instagram.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "h2-fs2",
+                            "type": "social",
+                            "settings": {
+                                "network": "facebook",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.facebook.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "h2-fs3",
+                            "type": "social",
+                            "settings": {
+                                "network": "youtube",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.youtube.com/"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "assets": {
+            "c1": {
+                "path": "assets/c1-1600.webp",
+                "widths": {
+                    "400": "assets/c1-400.webp",
+                    "800": "assets/c1-800.webp",
+                    "1200": "assets/c1-1200.webp",
+                    "1600": "assets/c1-1600.webp"
+                },
+                "alt": "A resort pool with lounge chairs and palm trees",
+                "mime": "image/webp",
+                "name": "c1.jpg",
+                "bytes": 180714,
+                "width": 1600,
+                "height": 901
+            },
+            "c2": {
+                "path": "assets/c2-1600.webp",
+                "widths": {
+                    "400": "assets/c2-400.webp",
+                    "800": "assets/c2-800.webp",
+                    "1200": "assets/c2-1200.webp",
+                    "1600": "assets/c2-1600.webp"
+                },
+                "alt": "Colourful beach huts under palm trees",
+                "mime": "image/webp",
+                "name": "c2.jpg",
+                "bytes": 391028,
+                "width": 1600,
+                "height": 1067
+            },
+            "c3": {
+                "path": "assets/c3-1600.webp",
+                "widths": {
+                    "400": "assets/c3-400.webp",
+                    "800": "assets/c3-800.webp",
+                    "1200": "assets/c3-1200.webp",
+                    "1600": "assets/c3-1600.webp"
+                },
+                "alt": "A bright hotel room with a large bed and a garden view",
+                "mime": "image/webp",
+                "name": "c3.jpg",
+                "bytes": 69924,
+                "width": 1600,
+                "height": 1067
+            },
+            "c4": {
+                "path": "assets/c4-1600.webp",
+                "widths": {
+                    "400": "assets/c4-400.webp",
+                    "800": "assets/c4-800.webp",
+                    "1200": "assets/c4-1200.webp",
+                    "1600": "assets/c4-1600.webp"
+                },
+                "alt": "A houseboat on a calm river lined with trees",
+                "mime": "image/webp",
+                "name": "c4.jpg",
+                "bytes": 175980,
+                "width": 1600,
+                "height": 1067
+            },
+            "c5": {
+                "path": "assets/c5-1600.webp",
+                "widths": {
+                    "400": "assets/c5-400.webp",
+                    "800": "assets/c5-800.webp",
+                    "1200": "assets/c5-1200.webp",
+                    "1600": "assets/c5-1600.webp"
+                },
+                "alt": "Snowy mountains above a hill town",
+                "mime": "image/webp",
+                "name": "c5.jpg",
+                "bytes": 361376,
+                "width": 1600,
+                "height": 1067
+            },
+            "th1": {
+                "path": "assets/th1-1600.webp",
+                "widths": {
+                    "400": "assets/th1-400.webp",
+                    "800": "assets/th1-800.webp",
+                    "1200": "assets/th1-1200.webp",
+                    "1600": "assets/th1-1600.webp"
+                },
+                "alt": "A warm hotel room with a king bed",
+                "mime": "image/webp",
+                "name": "th1.jpg",
+                "bytes": 82738,
+                "width": 1600,
+                "height": 898
+            },
+            "th2": {
+                "path": "assets/th2-1600.webp",
+                "widths": {
+                    "400": "assets/th2-400.webp",
+                    "800": "assets/th2-800.webp",
+                    "1200": "assets/th2-1200.webp",
+                    "1600": "assets/th2-1600.webp"
+                },
+                "alt": "A suite with a marble wall",
+                "mime": "image/webp",
+                "name": "th2.jpg",
+                "bytes": 91624,
+                "width": 1600,
+                "height": 900
+            },
+            "th3": {
+                "path": "assets/th3-1600.webp",
+                "widths": {
+                    "400": "assets/th3-400.webp",
+                    "800": "assets/th3-800.webp",
+                    "1200": "assets/th3-1200.webp",
+                    "1600": "assets/th3-1600.webp"
+                },
+                "alt": "A white bed with blue cushions",
+                "mime": "image/webp",
+                "name": "th3.jpg",
+                "bytes": 130680,
+                "width": 1600,
+                "height": 1067
+            },
+            "tav1": {
+                "path": "assets/tav1-1600.webp",
+                "widths": {
+                    "400": "assets/tav1-400.webp",
+                    "800": "assets/tav1-800.webp",
+                    "1200": "assets/tav1-1200.webp",
+                    "1600": "assets/tav1-1600.webp"
+                },
+                "alt": "A smiling woman",
+                "mime": "image/webp",
+                "name": "tav1.jpg",
+                "bytes": 48060,
+                "width": 1600,
+                "height": 1067
+            },
+            "tav2": {
+                "path": "assets/tav2-1600.webp",
+                "widths": {
+                    "400": "assets/tav2-400.webp",
+                    "800": "assets/tav2-800.webp",
+                    "1200": "assets/tav2-1200.webp",
+                    "1600": "assets/tav2-1600.webp"
+                },
+                "alt": "A smiling man in a dark shirt",
+                "mime": "image/webp",
+                "name": "tav2.jpg",
+                "bytes": 71292,
+                "width": 1600,
+                "height": 2133
+            },
+            "tav3": {
+                "path": "assets/tav3-1600.webp",
+                "widths": {
+                    "400": "assets/tav3-400.webp",
+                    "800": "assets/tav3-800.webp",
+                    "1200": "assets/tav3-1200.webp",
+                    "1600": "assets/tav3-1600.webp"
+                },
+                "alt": "A smiling man with a beard",
+                "mime": "image/webp",
+                "name": "tav3.jpg",
+                "bytes": 225954,
+                "width": 1600,
+                "height": 2400
+            },
+            "djaipur": {
+                "path": "assets/djaipur-1600.webp",
+                "widths": {
+                    "400": "assets/djaipur-400.webp",
+                    "800": "assets/djaipur-800.webp",
+                    "1200": "assets/djaipur-1200.webp",
+                    "1600": "assets/djaipur-1600.webp"
+                },
+                "alt": "A pink sandstone palace facade with many small windows",
+                "mime": "image/webp",
+                "name": "djaipur.jpg",
+                "bytes": 194366,
+                "width": 1600,
+                "height": 1102
+            },
+            "dgoa": {
+                "path": "assets/dgoa-1600.webp",
+                "widths": {
+                    "400": "assets/dgoa-400.webp",
+                    "800": "assets/dgoa-800.webp",
+                    "1200": "assets/dgoa-1200.webp",
+                    "1600": "assets/dgoa-1600.webp"
+                },
+                "alt": "Palm trees at dusk above a beach",
+                "mime": "image/webp",
+                "name": "dgoa.jpg",
+                "bytes": 315060,
+                "width": 1600,
+                "height": 2405
+            },
+            "dudaipur": {
+                "path": "assets/dudaipur-1600.webp",
+                "widths": {
+                    "400": "assets/dudaipur-400.webp",
+                    "800": "assets/dudaipur-800.webp",
+                    "1200": "assets/dudaipur-1200.webp",
+                    "1600": "assets/dudaipur-1600.webp"
+                },
+                "alt": "A carved stone pavilion in a palace courtyard",
+                "mime": "image/webp",
+                "name": "dudaipur.jpg",
+                "bytes": 473218,
+                "width": 1600,
+                "height": 2844
+            },
+            "dmanali": {
+                "path": "assets/dmanali-1600.webp",
+                "widths": {
+                    "400": "assets/dmanali-400.webp",
+                    "800": "assets/dmanali-800.webp",
+                    "1200": "assets/dmanali-1200.webp",
+                    "1600": "assets/dmanali-1600.webp"
+                },
+                "alt": "A snow-capped mountain peak above a forest",
+                "mime": "image/webp",
+                "name": "dmanali.jpg",
+                "bytes": 72850,
+                "width": 1600,
+                "height": 1067
+            },
+            "drishikesh": {
+                "path": "assets/drishikesh-1600.webp",
+                "widths": {
+                    "400": "assets/drishikesh-400.webp",
+                    "800": "assets/drishikesh-800.webp",
+                    "1200": "assets/drishikesh-1200.webp",
+                    "1600": "assets/drishikesh-1600.webp"
+                },
+                "alt": "A suspension bridge over a river between hills",
+                "mime": "image/webp",
+                "name": "drishikesh.jpg",
+                "bytes": 157324,
+                "width": 1600,
+                "height": 900
+            },
+            "dmunnar": {
+                "path": "assets/dmunnar-1600.webp",
+                "widths": {
+                    "400": "assets/dmunnar-400.webp",
+                    "800": "assets/dmunnar-800.webp",
+                    "1200": "assets/dmunnar-1200.webp",
+                    "1600": "assets/dmunnar-1600.webp"
+                },
+                "alt": "Rows of tea bushes on green hills",
+                "mime": "image/webp",
+                "name": "dmunnar.jpg",
+                "bytes": 555916,
+                "width": 1600,
+                "height": 2000
+            },
+            "dalleppey": {
+                "path": "assets/dalleppey-1600.webp",
+                "widths": {
+                    "400": "assets/dalleppey-400.webp",
+                    "800": "assets/dalleppey-800.webp",
+                    "1200": "assets/dalleppey-1200.webp",
+                    "1600": "assets/dalleppey-1600.webp"
+                },
+                "alt": "A thatched houseboat among palm trees",
+                "mime": "image/webp",
+                "name": "dalleppey.jpg",
+                "bytes": 464892,
+                "width": 1600,
+                "height": 1067
+            },
+            "pplan": {
+                "path": "assets/pplan-1600.webp",
+                "widths": {
+                    "400": "assets/pplan-400.webp",
+                    "800": "assets/pplan-800.webp",
+                    "1200": "assets/pplan-1200.webp",
+                    "1600": "assets/pplan-1600.webp"
+                },
+                "alt": "A world map with a camera and a cup of coffee",
+                "mime": "image/webp",
+                "name": "pplan.jpg",
+                "bytes": 233294,
+                "width": 1600,
+                "height": 2000
+            },
+            "pseason": {
+                "path": "assets/pseason-1600.webp",
+                "widths": {
+                    "400": "assets/pseason-400.webp",
+                    "800": "assets/pseason-800.webp",
+                    "1200": "assets/pseason-1200.webp",
+                    "1600": "assets/pseason-1600.webp"
+                },
+                "alt": "Snowy mountains above a hill town",
+                "mime": "image/webp",
+                "name": "pseason.jpg",
+                "bytes": 361376,
+                "width": 1600,
+                "height": 1067
+            },
+            "proute": {
+                "path": "assets/proute-1600.webp",
+                "widths": {
+                    "400": "assets/proute-400.webp",
+                    "800": "assets/proute-800.webp",
+                    "1200": "assets/proute-1200.webp",
+                    "1600": "assets/proute-1600.webp"
+                },
+                "alt": "A hand holding a phone with a map",
+                "mime": "image/webp",
+                "name": "proute.jpg",
+                "bytes": 143516,
+                "width": 1600,
+                "height": 2400
+            },
+            "pbudget": {
+                "path": "assets/pbudget-1600.webp",
+                "widths": {
+                    "400": "assets/pbudget-400.webp",
+                    "800": "assets/pbudget-800.webp",
+                    "1200": "assets/pbudget-1200.webp",
+                    "1600": "assets/pbudget-1600.webp"
+                },
+                "alt": "Colourful beach huts under palm trees",
+                "mime": "image/webp",
+                "name": "pbudget.jpg",
+                "bytes": 391028,
+                "width": 1600,
+                "height": 1067
+            }
+        },
+        "samples": {
+            "products": [],
+            "projects": []
+        }
+    }
+}

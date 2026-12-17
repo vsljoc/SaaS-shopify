@@ -14,6 +14,7 @@ use App\Http\Controllers\PlatformWebhookController;
 use App\Http\Controllers\SiteEditorController;
 use App\Http\Controllers\SiteCustomCodeController;
 use App\Http\Controllers\SiteMediaController;
+use App\Http\Controllers\SiteLeadController;
 use App\Http\Controllers\SitePreviewController;
 use App\Http\Middleware\ForceJsonResponse;
 use App\Http\Controllers\SiteCategoryController;
@@ -140,6 +141,14 @@ Route::middleware('central')->group(function () {
                 ->whereNumber('collectionId')->name('sites.collections.update');
             Route::delete('/collections/{collectionId}', [SiteCollectionController::class, 'destroy'])
                 ->whereNumber('collectionId')->name('sites.collections.destroy');
+        });
+        // Leads: messages visitors send through the site's forms (design/notes/LEADS.md).
+        Route::prefix('/sites/{tenantId}/leads')->whereUuid('tenantId')->group(function () {
+            Route::get('/', [SiteLeadController::class, 'index'])->name('sites.leads');
+            Route::get('/export', [SiteLeadController::class, 'export'])->middleware('throttle:10,1')->name('sites.leads.export');
+            Route::get('/{leadId}', [SiteLeadController::class, 'show'])->whereNumber('leadId')->name('sites.leads.show');
+            Route::patch('/{leadId}/status', [SiteLeadController::class, 'status'])->whereNumber('leadId')->name('sites.leads.status');
+            Route::delete('/{leadId}', [SiteLeadController::class, 'destroy'])->whereNumber('leadId')->name('sites.leads.destroy');
         });
         // The old design screen's address now opens the page builder.
         Route::get('/sites/{tenantId}/design', [SiteEditorController::class, 'design'])

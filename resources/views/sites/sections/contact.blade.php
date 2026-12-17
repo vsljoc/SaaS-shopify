@@ -4,7 +4,9 @@
       editorial  a centred line, the address in italic accent
       business   a framed panel: heading and text left, the address and a button right
       creative   a small lead, then the address as the largest line on the page
-    Phone, address and a map link sit underneath when filled. $data: email, tel (validated).
+    Phone, address and a map link sit underneath when filled. $data: email, tel (validated), form.
+    With the form on (Types\Contact::leadForm) every template uses one layout: the heading, text and
+    ways to reach you on one side, the form on the other (partials.lead-form, design/notes/LEADS.md).
 --}}
 @php
     use App\Site\Sections\SectionView as V;
@@ -27,7 +29,27 @@
     $labelled = $heading !== '' ? ' aria-labelledby="'.e($id).'-title"' : ' aria-label="Contact"';
     $more = ($email && $tel) || $address !== '' || $map;
 @endphp
-@if ($t === 'editorial')
+@if ($data['form'])
+    @php
+        $defaultBg = match ($t) { 'editorial' => 'surface', 'modern' => 'ink', default => '' };
+    @endphp
+    <section class="sf-section sf-sec-contact sf-contact-form {{ V::background($settings['background'], $defaultBg) }}" id="{{ $id }}"{!! $labelled !!}>
+        <div class="wrap sf-contact-form__grid">
+            <div class="sf-contact-form__intro">
+                @if ($heading !== '')<{{ $tag }} class="sf-h2 display" id="{{ $id }}-title"{!! $ctx->edit('heading') !!}>{{ $heading }}</{{ $tag }}>@endif
+                @if ($text !== '')<p class="sf-contact__text sf-pre"{!! $ctx->edit('text') !!}>{{ $text }}</p>@endif
+                @if ($lineText)<a class="sf-contact-form__line" href="{{ $lineHref }}"{!! $lineField ? $ctx->edit($lineField) : '' !!}>{{ $lineText }}</a>@endif
+                @if ($more) @include('sites.sections.partials.contact-details') @endif
+            </div>
+            <div class="sf-contact-form__card">
+                @include('sites.sections.partials.lead-form', [
+                    'form' => $data['form'],
+                    'submit' => trim((string) ($settings['submit_label'] ?? '')) ?: 'Send message',
+                ])
+            </div>
+        </div>
+    </section>
+@elseif ($t === 'editorial')
     <section class="sf-section sf-sec-contact sf-contact {{ V::background($settings['background'], 'surface') }}" id="{{ $id }}"{!! $labelled !!}>
         <div class="wrap">
             @if ($heading !== '')<{{ $tag }} class="display tpl-ed-contact__title" id="{{ $id }}-title"{!! $ctx->edit('heading') !!}>{{ $heading }}</{{ $tag }}>@endif

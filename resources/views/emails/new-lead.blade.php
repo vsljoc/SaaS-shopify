@@ -1,0 +1,33 @@
+{{-- Markdown email. Every visitor value goes through $md() (Markdown signs escaped) and {{ }} (HTML escaped). --}}
+<x-mail::message>
+# {{ $kind === 'signup' ? 'Someone signed up' : ($kind === 'enquiry' ? 'A new enquiry' : 'A new message') }}
+
+Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on {{ $md($siteName) }}.
+
+<x-mail::table>
+| | |
+|:--|:--|
+@if ($name !== '')| Name | {{ $md($name) }} |
+@endif
+@if ($email !== '')| Email | {{ $md($email) }} |
+@endif
+@if ($phone !== '')| Phone | {{ $md($phone) }} |
+@endif
+@foreach ($fields as $label => $value)| {{ $md((string) $label) }} | {{ $md((string) $value) }} |
+@endforeach
+</x-mail::table>
+
+@if ($message !== '')
+<x-mail::panel>
+{!! nl2br(e($md($message)), false) !!}
+</x-mail::panel>
+@endif
+
+@if ($email !== '')
+Reply to this email to answer {{ $name !== '' ? $md($name) : 'them' }}.
+@endif
+
+<x-mail::button :url="$inboxUrl">
+Open in your inbox
+</x-mail::button>
+</x-mail::message>

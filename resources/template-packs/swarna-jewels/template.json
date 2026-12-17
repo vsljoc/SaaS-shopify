@@ -420,7 +420,7 @@
                         "hidden": false,
                         "settings": {
                             "text": "Tell us a day and time, and what you would like to see. We will keep it ready.",
-                            "email": "hello@yourstore.in",
+                            "email": "hello@swarna.example",
                             "phone": "+91 00000 00000",
                             "anchor": "visit",
                             "address": "Shop number, street, city, PIN",
@@ -431,7 +431,13 @@
                                 "page": null
                             },
                             "background": "",
-                            "button_label": "Write to us"
+                            "button_label": "Write to us",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Request a visit",
+                            "success_text": "Thank you! We will call to confirm your visit.",
+                            "notify_email": ""
                         }
                     }
                 ],
@@ -745,7 +751,7 @@
                     "hidden": false,
                     "settings": {
                         "text": "Gold, diamond and bridal jewellery, hallmarked and made to last.",
-                        "email": "hello@yourstore.in",
+                        "email": "hello@swarna.example",
                         "phone": "+91 00000 00000",
                         "heading": "Swarna",
                         "show_menu": true,

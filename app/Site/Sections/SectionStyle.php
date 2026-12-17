@@ -22,6 +22,12 @@ final class SectionStyle
     /** Site style "Animation on scroll": how sections and their cards enter the screen (none when unset). */
     public const MOTIONS = ['fade-up', 'fade', 'zoom'];
 
+    /** Site style "Badge on products on sale": the corner label of a product card with an MRP (none when unset). */
+    public const CARD_BADGES = ['sale', 'off', 'hot'];
+
+    /** Site style "Section headings": a fine line before section headings, beside their text, or on both sides (plain when unset). */
+    public const HEADING_LINES = ['before', 'split', 'sides'];
+
     /** @var array<string, string> path => message */
     private array $errors = [];
 
@@ -364,6 +370,15 @@ final class SectionStyle
         if (in_array($input['motion'] ?? null, self::MOTIONS, true)) {
             $out['motion'] = $input['motion'];
         }
+        if (in_array($input['card_badge'] ?? null, self::CARD_BADGES, true)) {
+            $out['card_badge'] = $input['card_badge'];
+        }
+        if (($input['quick_add'] ?? null) === true) {
+            $out['quick_add'] = true;
+        }
+        if (in_array($input['heading_line'] ?? null, self::HEADING_LINES, true)) {
+            $out['heading_line'] = $input['heading_line'];
+        }
 
         return [$out, $this->errors];
     }
@@ -402,6 +417,12 @@ final class SectionStyle
         }
         if (in_array($site['motion'] ?? null, self::MOTIONS, true)) {
             $classes[] = 'sf-motion--'.$site['motion'];
+        }
+        if (($site['quick_add'] ?? false) === true) {
+            $classes[] = 'sf-quick-add';
+        }
+        if (in_array($site['heading_line'] ?? null, self::HEADING_LINES, true)) {
+            $classes[] = 'sf-heads--'.$site['heading_line'];
         }
 
         return ['classes' => $classes, 'vars' => $vars, 'fonts' => $fonts];

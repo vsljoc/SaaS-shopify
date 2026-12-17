@@ -71,7 +71,7 @@ class PublicSiteController extends Controller
         if ($slug === '' && HotelBookingService::isHotelSite($site)) {
             return app(HotelPublicController::class)->render($request, $site);
         }
-        $ctx = $this->contexts->forPublic($site, $request);
+        $ctx = $this->contexts->forPublic($site, $request)->withPage((int) $page->id);
 
         return response()->view('sites.page', [
             'page' => SitePreviewService::pageData($page),

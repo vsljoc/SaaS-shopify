@@ -1,0 +1,1039 @@
+{
+    "format": 1,
+    "key": "tadka-kitchen",
+    "kind": "ecommerce",
+    "name": "Tadka",
+    "description": "A bright food delivery store: store bar with search, round menu categories, offers, a weekly deal countdown and WhatsApp ordering.",
+    "style": "ecommerce-modern-store",
+    "palette": {
+        "canvas": "#ffffff",
+        "surface": "#f5f7f2",
+        "ink": "#1f2421",
+        "accent": "#2b7a1c"
+    },
+    "based_on": "ecommerce-modern-store",
+    "sort_order": 13,
+    "version": 0,
+    "preset": {
+        "pages": [
+            {
+                "kind": "home",
+                "slug": "",
+                "title": "Home",
+                "seo_title": "Tadka Kitchen | Home-style food delivery",
+                "seo_description": "Fresh thalis, momos, rolls, pizza and more, cooked to order and delivered hot.",
+                "sections": [
+                    {
+                        "id": "tk-hero",
+                        "type": "slideshow",
+                        "hidden": false,
+                        "settings": {
+                            "height": "large",
+                            "autoplay": 6,
+                            "transition": "fade",
+                            "zoom": true,
+                            "overlay": 40,
+                            "align": "bottom-left",
+                            "anchor": ""
+                        },
+                        "blocks": [
+                            {
+                                "id": "tk-s1",
+                                "type": "slide",
+                                "settings": {
+                                    "image": "asset:hero1",
+                                    "eyebrow": "Fresh from our kitchen",
+                                    "heading": "Home-style meals, delivered hot",
+                                    "text": "Thalis, momos, rolls and more, cooked fresh every day.",
+                                    "button_label": "See the menu",
+                                    "button_link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/shop"
+                                    },
+                                    "focus_x": 50,
+                                    "focus_y": 50
+                                }
+                            },
+                            {
+                                "id": "tk-s2",
+                                "type": "slide",
+                                "settings": {
+                                    "image": "asset:hero2",
+                                    "eyebrow": "Weekend special",
+                                    "heading": "Biryani night, every Saturday",
+                                    "text": "Slow-cooked and packed to stay warm.",
+                                    "button_label": "Order now",
+                                    "button_link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/shop"
+                                    },
+                                    "focus_x": 50,
+                                    "focus_y": 50
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "tk-cats",
+                        "type": "category-tiles",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "What are you craving?",
+                            "text": "",
+                            "source": "top",
+                            "categories": [],
+                            "layout": "row",
+                            "shape": "round",
+                            "show_children": false,
+                            "background": "",
+                            "anchor": "categories"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "tk-trending",
+                        "type": "product-tabs",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Trending dishes",
+                            "text": "Recently added and loved this week.",
+                            "categories": [],
+                            "limit": 8,
+                            "sort": "newest",
+                            "show_link": true,
+                            "background": "",
+                            "anchor": "trending"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "tk-promo",
+                        "type": "promo-banners",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "",
+                            "height": 300,
+                            "overlay": 30,
+                            "align": "left",
+                            "background": "surface",
+                            "anchor": "offers"
+                        },
+                        "blocks": [
+                            {
+                                "id": "tk-p1",
+                                "type": "banner",
+                                "settings": {
+                                    "image": "asset:promo1",
+                                    "eyebrow": "Every day",
+                                    "heading": "Home-style thali",
+                                    "text": "Dal, sabzi, roti, rice and a sweet.",
+                                    "button_label": "Order now",
+                                    "button_link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/shop"
+                                    },
+                                    "color": "ink"
+                                }
+                            },
+                            {
+                                "id": "tk-p2",
+                                "type": "banner",
+                                "settings": {
+                                    "image": "asset:promo2",
+                                    "eyebrow": "Fast food menu",
+                                    "heading": "Snacks from ₹99",
+                                    "text": "Momos, rolls, sandwiches and shakes.",
+                                    "button_label": "Order now",
+                                    "button_link": {
+                                        "kind": "url",
+                                        "page": null,
+                                        "url": "/shop"
+                                    },
+                                    "color": "accent"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "tk-popular",
+                        "type": "featured-products",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Most ordered",
+                            "text": "What our regulars come back for.",
+                            "source": "newest",
+                            "products": [],
+                            "category": null,
+                            "collection": null,
+                            "limit": 8,
+                            "layout": "grid",
+                            "card_icon": "none",
+                            "fit": "cover",
+                            "show_search": false,
+                            "background": "",
+                            "anchor": "popular"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "tk-deal",
+                        "type": "countdown",
+                        "hidden": false,
+                        "settings": {
+                            "eyebrow": "Deal of the week",
+                            "heading": "Grab this week’s best offer",
+                            "text": "Family combo for four at a special price, until Sunday night.",
+                            "mode": "week",
+                            "ends_at": "",
+                            "zone": "Asia/Kolkata",
+                            "ended_text": "This offer has ended. A new one starts soon.",
+                            "button_label": "Order the combo",
+                            "button_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "/shop"
+                            },
+                            "image": "asset:deal",
+                            "image_side": "right",
+                            "background": "surface",
+                            "anchor": "deal"
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "tk-why",
+                        "type": "features",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Why order from us",
+                            "text": "",
+                            "layout": "columns",
+                            "columns": 4,
+                            "ratio": "auto",
+                            "link_label": "",
+                            "link": {
+                                "kind": "none",
+                                "page": null,
+                                "url": null
+                            },
+                            "background": "",
+                            "anchor": "why"
+                        },
+                        "blocks": [
+                            {
+                                "id": "tk-w1",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Cooked fresh",
+                                    "text": "Every order is made when you place it, never reheated.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "tk-w2",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Clean kitchen",
+                                    "text": "Hygiene checks every day and sealed packaging.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "tk-w3",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "On time",
+                                    "text": "Hot food at your door in about 30 minutes nearby.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            },
+                            {
+                                "id": "tk-w4",
+                                "type": "feature",
+                                "settings": {
+                                    "title": "Made your way",
+                                    "text": "Less oil, less spice or a custom meal: just ask.",
+                                    "image": null,
+                                    "link": {
+                                        "kind": "none",
+                                        "page": null,
+                                        "url": null
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "tk-love",
+                        "type": "testimonials",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "What our customers say"
+                        },
+                        "blocks": [
+                            {
+                                "id": "tk-t1",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "Tastes like food from home. The thali is our weekday dinner now.",
+                                    "name": "A regular customer",
+                                    "role": ""
+                                }
+                            },
+                            {
+                                "id": "tk-t2",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "Momos arrive hot and the chutney is perfect.",
+                                    "name": "A happy customer",
+                                    "role": ""
+                                }
+                            },
+                            {
+                                "id": "tk-t3",
+                                "type": "quote",
+                                "settings": {
+                                    "quote": "They made a low-spice meal for my parents without any fuss.",
+                                    "name": "A family customer",
+                                    "role": ""
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "about",
+                "title": "About us",
+                "seo_title": "About Tadka Kitchen",
+                "seo_description": "A home-style kitchen for people away from home and busy days.",
+                "sections": [
+                    {
+                        "id": "tk-ab-hero",
+                        "type": "hero",
+                        "hidden": false,
+                        "settings": {
+                            "layout": "split",
+                            "eyebrow": "Our story",
+                            "heading": "A home kitchen for busy days",
+                            "text": "We started cooking for neighbours who missed food from home. Today we cook fresh meals every day for families, students and working people.",
+                            "image": "asset:about",
+                            "button_label": "See the menu",
+                            "button_link": {
+                                "kind": "url",
+                                "page": null,
+                                "url": "/shop"
+                            }
+                        },
+                        "blocks": []
+                    },
+                    {
+                        "id": "tk-ab-text",
+                        "type": "rich-text",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "What we promise",
+                            "body": "<p>Fresh ingredients bought every morning, a clean kitchen, honest portions and food that arrives hot. Tell us how you like it and we will cook it your way.</p>"
+                        },
+                        "blocks": []
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "contact",
+                "title": "Contact",
+                "seo_title": "Contact Tadka Kitchen",
+                "seo_description": "Call, write or message us on WhatsApp to order.",
+                "sections": [
+                    {
+                        "id": "tk-contact",
+                        "type": "contact",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Order or ask us anything",
+                            "text": "We take orders every day from 10 am to 11 pm.",
+                            "email": "hello@tadka.example",
+                            "phone": "+91 98765 43210",
+                            "address": "Your street\nYour city",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you! We will get back to you soon.",
+                            "notify_email": ""
+                        },
+                        "blocks": []
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "faq",
+                "title": "Questions",
+                "seo_title": "Questions | Tadka Kitchen",
+                "seo_description": "Delivery areas, timings, payment and custom meals.",
+                "sections": [
+                    {
+                        "id": "tk-faq",
+                        "type": "faq",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Questions and answers"
+                        },
+                        "blocks": [
+                            {
+                                "id": "tk-q1",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Where do you deliver?",
+                                    "answer": "<p>Within about 5 km of our kitchen. Enter your address at checkout to check.</p>"
+                                }
+                            },
+                            {
+                                "id": "tk-q2",
+                                "type": "question",
+                                "settings": {
+                                    "question": "What are your timings?",
+                                    "answer": "<p>Every day from 10 am to 11 pm.</p>"
+                                }
+                            },
+                            {
+                                "id": "tk-q3",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Can I ask for less spice or oil?",
+                                    "answer": "<p>Yes. Add a note to your order or message us on WhatsApp.</p>"
+                                }
+                            },
+                            {
+                                "id": "tk-q4",
+                                "type": "question",
+                                "settings": {
+                                    "question": "Do you take bulk or party orders?",
+                                    "answer": "<p>Yes, with a day’s notice. Call or message us with the date and headcount.</p>"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "page",
+                "slug": "delivery-refunds",
+                "title": "Delivery and refunds",
+                "seo_title": "Delivery and refunds | Tadka Kitchen",
+                "seo_description": "How delivery, cancellations and refunds work.",
+                "sections": [
+                    {
+                        "id": "tk-policy",
+                        "type": "rich-text",
+                        "hidden": false,
+                        "settings": {
+                            "heading": "Delivery and refunds",
+                            "body": "<p>Orders are delivered in about 30 to 45 minutes. You can cancel within 5 minutes of ordering. If something is wrong with your food, tell us within an hour and we will replace it or refund you.</p>"
+                        },
+                        "blocks": []
+                    }
+                ]
+            }
+        ],
+        "theme": {
+            "accent_token": "template",
+            "seo": {
+                "title": "Tadka Kitchen",
+                "description": "Home-style food, cooked fresh and delivered hot."
+            },
+            "style": {
+                "palette": {
+                    "canvas": "#ffffff",
+                    "surface": "#f5f7f2",
+                    "ink": "#1f2421",
+                    "accent": "#2b7a1c"
+                },
+                "heading_font": "lora",
+                "body_font": "nunito",
+                "radius": 12,
+                "button": "pill",
+                "motion": "fade-up",
+                "card_badge": "sale",
+                "quick_add": true
+            },
+            "menus": {
+                "header": [
+                    {
+                        "id": "tk-m-home",
+                        "label": "Home",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-m-menu",
+                        "label": "Menu",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-m-deal",
+                        "label": "Offers",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/#deal"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-m-about",
+                        "label": "About",
+                        "link": {
+                            "kind": "page",
+                            "page": "about",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-m-faq",
+                        "label": "Questions",
+                        "link": {
+                            "kind": "page",
+                            "page": "faq",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-m-contact",
+                        "label": "Contact",
+                        "link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "children": []
+                    }
+                ],
+                "footer": [
+                    {
+                        "id": "tk-f-home",
+                        "label": "Home",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-f-about",
+                        "label": "About us",
+                        "link": {
+                            "kind": "page",
+                            "page": "about",
+                            "url": null
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-f-menu",
+                        "label": "Menu",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
+                        },
+                        "children": []
+                    },
+                    {
+                        "id": "tk-f-contact",
+                        "label": "Contact",
+                        "link": {
+                            "kind": "page",
+                            "page": "contact",
+                            "url": null
+                        },
+                        "children": []
+                    }
+                ]
+            },
+            "sections": {
+                "announcement": {
+                    "id": "announcement",
+                    "type": "announcement",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "enabled": true,
+                        "text": "Fresh home-style meals delivered hot. Free delivery on orders above ₹299.",
+                        "link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/shop"
+                        }
+                    },
+                    "style": {
+                        "background": {
+                            "type": "color",
+                            "color": "#c2410c"
+                        }
+                    }
+                },
+                "header": {
+                    "id": "header",
+                    "type": "header",
+                    "hidden": false,
+                    "blocks": [],
+                    "settings": {
+                        "logo": null,
+                        "logo_height": 44,
+                        "brand": "Tadka Kitchen",
+                        "layout": "storebar",
+                        "sticky": true,
+                        "hide_on_scroll": false,
+                        "transparent": false,
+                        "show_menu": true,
+                        "cta_label": "",
+                        "cta_link": {
+                            "kind": "none",
+                            "page": null,
+                            "url": null
+                        },
+                        "search_link": {
+                            "kind": "url",
+                            "page": null,
+                            "url": "/search"
+                        },
+                        "search_hint": "Search momos, thali, pizza…",
+                        "category_menu": true,
+                        "support_label": "Order on call, 10 am to 11 pm",
+                        "support_phone": "+91 98765 43210",
+                        "bar_color": "accent"
+                    },
+                    "style": {
+                        "text": {
+                            "heading": "#c2410c"
+                        }
+                    }
+                },
+                "footer": {
+                    "id": "footer",
+                    "type": "footer",
+                    "hidden": false,
+                    "settings": {
+                        "heading": "Tadka Kitchen",
+                        "text": "Home-style food cooked fresh every day, with clean ingredients and honest portions. A kitchen like home for people away from home and for busy days.",
+                        "email": "hello@tadka.example",
+                        "phone": "+91 98765 43210",
+                        "show_menu": true,
+                        "fine_print": "",
+                        "layout": "columns",
+                        "logo": null,
+                        "menu_heading": "Information",
+                        "show_categories": true,
+                        "categories_heading": "Our menu",
+                        "address": "Your street\nYour city",
+                        "whatsapp": "+91 98765 43210",
+                        "whatsapp_message": "Hi! I would like to place an order.",
+                        "back_to_top": true
+                    },
+                    "blocks": [
+                        {
+                            "id": "tk-fc",
+                            "type": "column",
+                            "settings": {
+                                "heading": "Quick links",
+                                "label_1": "Questions",
+                                "link_1": {
+                                    "kind": "page",
+                                    "page": "faq",
+                                    "url": null
+                                },
+                                "label_2": "Delivery and refunds",
+                                "link_2": {
+                                    "kind": "page",
+                                    "page": "delivery-refunds",
+                                    "url": null
+                                },
+                                "label_3": "Today’s offer",
+                                "link_3": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "/#deal"
+                                },
+                                "label_4": "",
+                                "link_4": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_5": "",
+                                "link_5": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                },
+                                "label_6": "",
+                                "link_6": {
+                                    "kind": "none",
+                                    "page": null,
+                                    "url": null
+                                }
+                            }
+                        },
+                        {
+                            "id": "tk-fs1",
+                            "type": "social",
+                            "settings": {
+                                "network": "instagram",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.instagram.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "tk-fs2",
+                            "type": "social",
+                            "settings": {
+                                "network": "facebook",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.facebook.com/"
+                                }
+                            }
+                        },
+                        {
+                            "id": "tk-fs3",
+                            "type": "social",
+                            "settings": {
+                                "network": "youtube",
+                                "link": {
+                                    "kind": "url",
+                                    "page": null,
+                                    "url": "https://www.youtube.com/"
+                                }
+                            }
+                        }
+                    ],
+                    "style": {
+                        "background": {
+                            "type": "color",
+                            "color": "#f5f7f2"
+                        }
+                    }
+                }
+            }
+        },
+        "assets": {
+            "hero1": {
+                "path": "assets/hero1-1600.webp",
+                "widths": {
+                    "400": "assets/hero1-400.webp",
+                    "800": "assets/hero1-800.webp",
+                    "1200": "assets/hero1-1200.webp",
+                    "1600": "assets/hero1-1600.webp"
+                },
+                "alt": "A thali with dal, rice, curry and naan",
+                "mime": "image/webp",
+                "name": "hero1.jpg",
+                "bytes": 78564,
+                "width": 1600,
+                "height": 900
+            },
+            "hero2": {
+                "path": "assets/hero2-1600.webp",
+                "widths": {
+                    "400": "assets/hero2-400.webp",
+                    "800": "assets/hero2-800.webp",
+                    "1200": "assets/hero2-1200.webp",
+                    "1600": "assets/hero2-1600.webp"
+                },
+                "alt": "A bowl of biryani on a dark table",
+                "mime": "image/webp",
+                "name": "hero2.jpg",
+                "bytes": 150534,
+                "width": 1600,
+                "height": 2400
+            },
+            "promo1": {
+                "path": "assets/promo1-1600.webp",
+                "widths": {
+                    "400": "assets/promo1-400.webp",
+                    "800": "assets/promo1-800.webp",
+                    "1200": "assets/promo1-1200.webp",
+                    "1600": "assets/promo1-1600.webp"
+                },
+                "alt": "Bowls of curry, biryani and raita from above",
+                "mime": "image/webp",
+                "name": "promo1.jpg",
+                "bytes": 130296,
+                "width": 1600,
+                "height": 996
+            },
+            "promo2": {
+                "path": "assets/promo2-1600.webp",
+                "widths": {
+                    "400": "assets/promo2-400.webp",
+                    "800": "assets/promo2-800.webp",
+                    "1200": "assets/promo2-1200.webp",
+                    "1600": "assets/promo2-1600.webp"
+                },
+                "alt": "Plates of steamed momos with dipping sauce",
+                "mime": "image/webp",
+                "name": "promo2.jpg",
+                "bytes": 59192,
+                "width": 1600,
+                "height": 2400
+            },
+            "deal": {
+                "path": "assets/deal-1600.webp",
+                "widths": {
+                    "400": "assets/deal-400.webp",
+                    "800": "assets/deal-800.webp",
+                    "1200": "assets/deal-1200.webp",
+                    "1600": "assets/deal-1600.webp"
+                },
+                "alt": "Bowls of curry, biryani and raita from above",
+                "mime": "image/webp",
+                "name": "deal.jpg",
+                "bytes": 130296,
+                "width": 1600,
+                "height": 996
+            },
+            "about": {
+                "path": "assets/about-1600.webp",
+                "widths": {
+                    "400": "assets/about-400.webp",
+                    "800": "assets/about-800.webp",
+                    "1200": "assets/about-1200.webp",
+                    "1600": "assets/about-1600.webp"
+                },
+                "alt": "A cook mixing a bowl in a home kitchen",
+                "mime": "image/webp",
+                "name": "about.jpg",
+                "bytes": 177818,
+                "width": 1600,
+                "height": 1972
+            },
+            "momos": {
+                "path": "assets/momos-1600.webp",
+                "widths": {
+                    "400": "assets/momos-400.webp",
+                    "800": "assets/momos-800.webp",
+                    "1200": "assets/momos-1200.webp",
+                    "1600": "assets/momos-1600.webp"
+                },
+                "alt": "Steamed momos with dipping sauce",
+                "mime": "image/webp",
+                "name": "momos.jpg",
+                "bytes": 58620,
+                "width": 1600,
+                "height": 2400
+            },
+            "roll": {
+                "path": "assets/roll-1600.webp",
+                "widths": {
+                    "400": "assets/roll-400.webp",
+                    "800": "assets/roll-800.webp",
+                    "1200": "assets/roll-1200.webp",
+                    "1600": "assets/roll-1600.webp"
+                },
+                "alt": "A hand holding a wrap in paper",
+                "mime": "image/webp",
+                "name": "roll.jpg",
+                "bytes": 131120,
+                "width": 1600,
+                "height": 2400
+            },
+            "thali": {
+                "path": "assets/thali-1600.webp",
+                "widths": {
+                    "400": "assets/thali-400.webp",
+                    "800": "assets/thali-800.webp",
+                    "1200": "assets/thali-1200.webp",
+                    "1600": "assets/thali-1600.webp"
+                },
+                "alt": "A thali with dal, rice, curry and naan",
+                "mime": "image/webp",
+                "name": "thali.jpg",
+                "bytes": 78564,
+                "width": 1600,
+                "height": 900
+            },
+            "pizza": {
+                "path": "assets/pizza-1600.webp",
+                "widths": {
+                    "400": "assets/pizza-400.webp",
+                    "800": "assets/pizza-800.webp",
+                    "1200": "assets/pizza-1200.webp",
+                    "1600": "assets/pizza-1600.webp"
+                },
+                "alt": "A pizza with pepperoni and black olives",
+                "mime": "image/webp",
+                "name": "pizza.jpg",
+                "bytes": 122596,
+                "width": 1600,
+                "height": 1067
+            },
+            "biryani": {
+                "path": "assets/biryani-1600.webp",
+                "widths": {
+                    "400": "assets/biryani-400.webp",
+                    "800": "assets/biryani-800.webp",
+                    "1200": "assets/biryani-1200.webp",
+                    "1600": "assets/biryani-1600.webp"
+                },
+                "alt": "A bowl of biryani on a dark table",
+                "mime": "image/webp",
+                "name": "biryani.jpg",
+                "bytes": 150534,
+                "width": 1600,
+                "height": 2400
+            },
+            "sandwich": {
+                "path": "assets/sandwich-1600.webp",
+                "widths": {
+                    "400": "assets/sandwich-400.webp",
+                    "800": "assets/sandwich-800.webp",
+                    "1200": "assets/sandwich-1200.webp",
+                    "1600": "assets/sandwich-1600.webp"
+                },
+                "alt": "A grilled sandwich with fries on a board",
+                "mime": "image/webp",
+                "name": "sandwich.jpg",
+                "bytes": 87394,
+                "width": 1600,
+                "height": 900
+            },
+            "noodles": {
+                "path": "assets/noodles-1600.webp",
+                "widths": {
+                    "400": "assets/noodles-400.webp",
+                    "800": "assets/noodles-800.webp",
+                    "1200": "assets/noodles-1200.webp",
+                    "1600": "assets/noodles-1600.webp"
+                },
+                "alt": "A bowl of noodles with chopsticks",
+                "mime": "image/webp",
+                "name": "noodles.jpg",
+                "bytes": 86110,
+                "width": 1600,
+                "height": 900
+            },
+            "juice": {
+                "path": "assets/juice-1600.webp",
+                "widths": {
+                    "400": "assets/juice-400.webp",
+                    "800": "assets/juice-800.webp",
+                    "1200": "assets/juice-1200.webp",
+                    "1600": "assets/juice-1600.webp"
+                },
+                "alt": "A glass of orange juice with a slice of orange",
+                "mime": "image/webp",
+                "name": "juice.jpg",
+                "bytes": 28282,
+                "width": 1600,
+                "height": 1067
+            }
+        },
+        "samples": {
+            "products": [
+                {
+                    "name": "Veg Steamed Momos (8 pcs)",
+                    "image": "asset:momos",
+                    "description": "Soft momos with a fiery red chutney.",
+                    "price_minor": 12000,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 15000
+                },
+                {
+                    "name": "Paneer Tikka Roll",
+                    "image": "asset:roll",
+                    "description": "Smoky paneer tikka, onions and mint chutney in a flaky paratha.",
+                    "price_minor": 9900,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 15000
+                },
+                {
+                    "name": "Home-style Veg Thali",
+                    "image": "asset:thali",
+                    "description": "Dal, two sabzis, rice, three rotis, salad and a sweet.",
+                    "price_minor": 18000,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 22000
+                },
+                {
+                    "name": "Pepperoni Pizza (8 inch)",
+                    "image": "asset:pizza",
+                    "description": "Pepperoni, black olives and mozzarella on a thin crust.",
+                    "price_minor": 19900,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 24900
+                },
+                {
+                    "name": "Veg Dum Biryani",
+                    "image": "asset:biryani",
+                    "description": "Slow-cooked basmati with vegetables and whole spices, with raita.",
+                    "price_minor": 22000,
+                    "stock_quantity": 50,
+                    "compare_at_minor": null
+                },
+                {
+                    "name": "Cheese Grilled Sandwich",
+                    "image": "asset:sandwich",
+                    "description": "Grilled with cheese, vegetables and green chutney.",
+                    "price_minor": 16900,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 20000
+                },
+                {
+                    "name": "Hakka Noodles",
+                    "image": "asset:noodles",
+                    "description": "Wok-tossed noodles with crunchy vegetables.",
+                    "price_minor": 14000,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 17000
+                },
+                {
+                    "name": "Fresh Mosambi Juice",
+                    "image": "asset:juice",
+                    "description": "Pressed to order, no added sugar.",
+                    "price_minor": 11000,
+                    "stock_quantity": 50,
+                    "compare_at_minor": 15000
+                }
+            ],
+            "projects": []
+        }
+    }
+}

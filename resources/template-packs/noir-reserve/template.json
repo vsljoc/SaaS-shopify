@@ -511,7 +511,7 @@
                     },
                     {
                         "id": "nr-waitlist",
-                        "type": "contact",
+                        "type": "signup",
                         "style": {
                             "text": {
                                 "align": "center",
@@ -538,23 +538,21 @@
                                 }
                             }
                         },
-                        "blocks": [],
                         "hidden": false,
                         "settings": {
-                            "text": "The first release is numbered and small. Write to us and we will tell you the day it opens.",
-                            "email": "hello@yourbrand.in",
-                            "phone": "",
-                            "anchor": "waitlist",
-                            "address": "",
+                            "eyebrow": "The waitlist",
                             "heading": "Be the first to taste it",
-                            "map_link": {
-                                "url": null,
-                                "kind": "none",
-                                "page": null
-                            },
+                            "text": "The first release is numbered and small. Leave your email and we will tell you the day it opens.",
+                            "ask_name": false,
+                            "submit_label": "Join the list",
+                            "note": "One email when it is ready. Nothing else.",
+                            "success_text": "You are on the list. We will write when it is ready.",
+                            "notify_email": "",
+                            "align": "center",
                             "background": "",
-                            "button_label": "Join the list"
-                        }
+                            "anchor": "waitlist"
+                        },
+                        "blocks": []
                     }
                 ],
                 "seo_title": "Noir Reserve | Small-batch spirits",
@@ -724,7 +722,7 @@
                         "hidden": false,
                         "settings": {
                             "text": "For orders, events and trade enquiries.",
-                            "email": "hello@yourbrand.in",
+                            "email": "hello@noir.example",
                             "phone": "+91 00000 00000",
                             "anchor": "contact",
                             "address": "Your city, India",
@@ -735,7 +733,13 @@
                                 "page": null
                             },
                             "background": "",
-                            "button_label": "Write to us"
+                            "button_label": "Write to us",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Send message",
+                            "success_text": "Thank you for writing. We will reply within two working days.",
+                            "notify_email": ""
                         }
                     }
                 ],
@@ -997,7 +1001,7 @@
                     "hidden": false,
                     "settings": {
                         "text": "Small-batch spirits, rested in oak and bottled by hand.",
-                        "email": "hello@yourbrand.in",
+                        "email": "hello@noir.example",
                         "phone": "",
                         "heading": "Noir Reserve",
                         "show_menu": true,

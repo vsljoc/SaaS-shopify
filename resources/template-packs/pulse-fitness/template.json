@@ -727,7 +727,7 @@
                         "hidden": false,
                         "settings": {
                             "text": "Create your account to save programs, track your progress and join the next challenge. Questions about merch or partnerships? Write to us.",
-                            "email": "hello@yourbrand.in",
+                            "email": "hello@pulse.example",
                             "phone": "",
                             "anchor": "",
                             "address": "",
@@ -738,7 +738,13 @@
                                 "page": null
                             },
                             "background": "",
-                            "button_label": "Send"
+                            "button_label": "Send",
+                            "form": true,
+                            "form_phone": true,
+                            "form_message": true,
+                            "submit_label": "Join free",
+                            "success_text": "You are in! Watch your inbox for your first plan.",
+                            "notify_email": ""
                         }
                     }
                 ],
@@ -899,7 +905,7 @@
                     "hidden": false,
                     "settings": {
                         "text": "Free workout programs, videos and recipes.",
-                        "email": "hello@yourbrand.in",
+                        "email": "hello@pulse.example",
                         "phone": "",
                         "heading": "Pulse",
                         "show_menu": true,

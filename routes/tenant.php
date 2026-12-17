@@ -7,6 +7,7 @@ use App\Http\Controllers\Storefront\AuthController as StorefrontAuthController;
 use App\Http\Controllers\Storefront\PasswordResetController;
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CheckoutController;
+use App\Http\Controllers\Storefront\LeadController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\PaymentController;
 use App\Http\Controllers\Storefront\PaymentWebhookController;
@@ -102,6 +103,13 @@ Route::middleware(['web', 'tenant.runtime'])->group(function () {
     Route::post('/order/{orderNumber}/pay/switch', [PaymentController::class, 'switch'])->middleware('throttle:20,1')->name('storefront.order.pay.switch');
     Route::post('/order/{orderNumber}/cancel', [PaymentController::class, 'cancel'])->middleware('throttle:10,1')->name('storefront.order.cancel');
 });
+
+// Site forms (Contact, Sign-up, Stay enquiry): design/notes/LEADS.md. The page and section ids name
+// the form; LeadService reads everything else from that published section.
+Route::post('/forms/{pageId}/{sectionId}', [LeadController::class, 'store'])
+    ->middleware(['web', 'tenant.runtime', 'throttle:5,1'])
+    ->whereNumber('pageId')->where('sectionId', '[A-Za-z0-9_-]{1,40}')
+    ->name('tenant.leads.store');
 
 // Page-builder pages. Keep this last: every fixed path above (and every central route, which is
 // registered earlier) wins over a page slug; App\Site\PageSlugs reserves those words.

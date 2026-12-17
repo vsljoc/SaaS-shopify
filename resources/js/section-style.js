@@ -137,6 +137,10 @@ export function styleAttributes(style, ctx = {}) {
 
 /* Site style "Animation on scroll" values (SectionStyle::MOTIONS). */
 export const MOTIONS = ['fade-up', 'fade', 'zoom'];
+/* Site style "Badge on products on sale" values (SectionStyle::CARD_BADGES). */
+export const CARD_BADGES = ['sale', 'off', 'hot'];
+/* Site style "Section headings" values (SectionStyle::HEADING_LINES). */
+export const HEADING_LINES = ['before', 'split', 'sides'];
 
 /* Body classes and variables for the site style (theme.style). */
 export function siteStyleAttributes(site, ctx = {}) {
@@ -158,5 +162,7 @@ export function siteStyleAttributes(site, ctx = {}) {
   if (has(s.radius)) vars['--radius'] = Math.round(s.radius) + 'px';
   if (s.button === 'pill' || s.button === 'square') classes.push('sf-btn-' + s.button);
   if (MOTIONS.includes(s.motion)) classes.push('sf-motion--' + s.motion);
+  if (s.quick_add === true) classes.push('sf-quick-add');
+  if (HEADING_LINES.includes(s.heading_line)) classes.push('sf-heads--' + s.heading_line);
   return { className: classes.join(' '), style: inline(vars), classes, vars, fonts };
 }
