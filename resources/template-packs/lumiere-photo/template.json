@@ -1,0 +1,1669 @@
+{
+  "format": 1,
+  "key": "lumiere-photo",
+  "kind": "dynamic_website",
+  "name": "Lumière",
+  "description": "A light, romantic site for a destination portrait photographer: full-screen stories, sessions with prices, a portfolio by category, facts in tiles, moving reviews and a date request form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#f8f2ef",
+    "ink": "#231d1d",
+    "accent": "#9c4a5d"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 20,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Lumière | Portrait photographer in Paris",
+        "seo_description": "Couples, proposals, families and small weddings in Paris.",
+        "sections": [
+          {
+            "id": "lu-hero",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 7,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 45,
+              "align": "center",
+              "pager": "dots",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lu-hero-1",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Photographer in Paris",
+                  "heading": "Come for the city, keep the morning",
+                  "text": "Portraits for couples, families and anyone who wants to remember how Paris felt.",
+                  "button_label": "Choose a session",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "image": "asset:reflect",
+                  "focus_y": 32
+                }
+              },
+              {
+                "id": "lu-hero-2",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Sunrise sessions",
+                  "heading": "The streets to yourselves at seven",
+                  "text": "We start early, so the light is soft and nobody else is there.",
+                  "button_label": "See the portfolio",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "image": "asset:evening"
+                }
+              },
+              {
+                "id": "lu-hero-3",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Elopements",
+                  "heading": "Two people, one bridge, no guest list",
+                  "text": "Small weddings, planned and photographed from start to finish.",
+                  "button_label": "Plan yours",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "image": "asset:arcade"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Bonjour, and welcome",
+              "body": "<p>I have photographed visitors in Paris for eleven years. I know which streets stay empty until nine, where the light lands in November and how to make a shy person forget the camera.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lu-sess",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sessions",
+              "text": "Every session includes help with the place, the hour and what to wear.",
+              "layout": "cards",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "Compare sessions",
+              "link": {
+                "kind": "page",
+                "page": "sessions",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sessions"
+            },
+            "blocks": [
+              {
+                "id": "lu-sess-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:steps",
+                  "title": "Couples",
+                  "text": "An hour by the river and through two quiet streets.",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "price": "from €290"
+                }
+              },
+              {
+                "id": "lu-sess-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lamp2",
+                  "title": "Proposals",
+                  "text": "I hide behind a newspaper. You do the hard part.",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "price": "from €340"
+                }
+              },
+              {
+                "id": "lu-sess-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:family",
+                  "title": "Families",
+                  "text": "Short, playful and over before anyone gets hungry.",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "price": "from €360"
+                }
+              },
+              {
+                "id": "lu-sess-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:gown",
+                  "title": "Elopements",
+                  "text": "A few hours, a few flowers and the two of you.",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "price": "from €890"
+                }
+              },
+              {
+                "id": "lu-sess-5",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:cafe",
+                  "title": "Solo portraits",
+                  "text": "A café, a good coat and pictures you will use for years.",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  },
+                  "price": "from €240"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-strip",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Recent mornings",
+              "text": "",
+              "layout": "carousel",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "landscape",
+              "link_label": "All pictures",
+              "link": {
+                "kind": "page",
+                "page": "portfolio",
+                "url": null
+              },
+              "background": "",
+              "anchor": "recent"
+            },
+            "blocks": [
+              {
+                "id": "lu-strip-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lift",
+                  "caption": "Rose and Daniel",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-strip-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:laugh",
+                  "caption": "Ana and Pedro",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-strip-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:veilbw",
+                  "caption": "Mina and Theo",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-strip-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:balcony",
+                  "caption": "Elise",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-strip-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lamps",
+                  "caption": "Grace and Will",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-strip-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluehour",
+                  "caption": "Sofia and Luca",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-bento",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Good to know",
+              "heading": "How it feels",
+              "text": "",
+              "columns": 4,
+              "background": "",
+              "anchor": "why"
+            },
+            "blocks": [
+              {
+                "id": "lu-b1",
+                "type": "tile",
+                "settings": {
+                  "kind": "picture",
+                  "size": "tall",
+                  "image": "asset:evening",
+                  "title": "We walk, we talk, I take pictures"
+                }
+              },
+              {
+                "id": "lu-b2",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "figure": "11",
+                  "title": "years in Paris"
+                }
+              },
+              {
+                "id": "lu-b3",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "figure": "7 am",
+                  "title": "my favourite hour"
+                }
+              },
+              {
+                "id": "lu-b4",
+                "type": "tile",
+                "settings": {
+                  "kind": "accent",
+                  "size": "small",
+                  "title": "Rain plan included",
+                  "text": "If it pours, we move the hour or the place at no cost."
+                }
+              },
+              {
+                "id": "lu-b5",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "wide",
+                  "title": "Not a model? Perfect.",
+                  "text": "I will tell you where to look and what to do with your hands. After ten minutes you will stop asking."
+                }
+              },
+              {
+                "id": "lu-b6",
+                "type": "tile",
+                "settings": {
+                  "kind": "price",
+                  "size": "small",
+                  "title": "Sessions",
+                  "price_from": "€240",
+                  "price_to": "€890",
+                  "button_label": "See what is included",
+                  "link": {
+                    "kind": "page",
+                    "page": "sessions",
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-proj",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Stories from the city",
+              "text": "Real mornings, told in a few pictures.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the story",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "stories"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lu-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Kind words from visitors",
+              "layout": "marquee",
+              "background": "surface",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "lu-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "She sent us a map, a list and a joke about pigeons. We were relaxed before we even met.",
+                  "name": "Grace and Will",
+                  "role": "Dublin",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "lu-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My teenager smiled. In four pictures. Voluntarily.",
+                  "name": "Hannah",
+                  "role": "Toronto",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "lu-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I proposed under a lamp post and never saw the camera. The pictures show every second.",
+                  "name": "Daniel",
+                  "role": "Chicago",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "lu-q-4",
+                "type": "quote",
+                "settings": {
+                  "quote": "We booked an hour and came home with the best souvenir we have.",
+                  "name": "Priya and Sam",
+                  "role": "Singapore",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "lu-q-5",
+                "type": "quote",
+                "settings": {
+                  "quote": "It rained. She said good, and she was right.",
+                  "name": "Ana and Pedro",
+                  "role": "Lisbon",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:street",
+              "heading": "When are you in Paris?",
+              "text": "Tell me your dates and I will suggest the best morning.",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 40,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "portfolio",
+        "title": "Portfolio",
+        "seo_title": "Portfolio | Lumière",
+        "seo_description": "Couples, proposals, families, weddings and portraits in Paris.",
+        "sections": [
+          {
+            "id": "lu-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Portfolio",
+              "text": "Pick a kind of morning.",
+              "layout": "justified",
+              "row_height": 330,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": true,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "portfolio"
+            },
+            "blocks": [
+              {
+                "id": "lu-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:terrace",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              },
+              {
+                "id": "lu-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:gown",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "lu-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lift",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              },
+              {
+                "id": "lu-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:roofs",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              },
+              {
+                "id": "lu-g-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:family",
+                  "caption": "",
+                  "category": "Families"
+                }
+              },
+              {
+                "id": "lu-g-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:reflect",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              },
+              {
+                "id": "lu-g-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:velvet",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "lu-g-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:veilbw",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "lu-g-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lamp2",
+                  "caption": "",
+                  "category": "Proposals"
+                }
+              },
+              {
+                "id": "lu-g-10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:arcade",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "lu-g-11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:group",
+                  "caption": "",
+                  "category": "Families"
+                }
+              },
+              {
+                "id": "lu-g-12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:laugh",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              },
+              {
+                "id": "lu-g-13",
+                "type": "image",
+                "settings": {
+                  "image": "asset:riverbw",
+                  "caption": "",
+                  "category": "Proposals"
+                }
+              },
+              {
+                "id": "lu-g-14",
+                "type": "image",
+                "settings": {
+                  "image": "asset:balcony",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "lu-g-15",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mist",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "lu-g-16",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lamps",
+                  "caption": "",
+                  "category": "Proposals"
+                }
+              },
+              {
+                "id": "lu-g-17",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cafe",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "lu-g-18",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluehour",
+                  "caption": "",
+                  "category": "Proposals"
+                }
+              },
+              {
+                "id": "lu-g-19",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bouquet",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "lu-g-20",
+                "type": "image",
+                "settings": {
+                  "image": "asset:steps",
+                  "caption": "",
+                  "category": "Couples"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-pb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:shadows",
+              "heading": "Found a picture you love?",
+              "text": "Tell me which one. We can start from there.",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "sessions",
+        "title": "Sessions",
+        "seo_title": "Sessions and prices | Lumière",
+        "seo_description": "Three sessions, what each includes and how it works.",
+        "sections": [
+          {
+            "id": "lu-s",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sessions and prices",
+              "text": "Families and proposals fit any of these. Tell me how many you are and I will suggest one.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "lu-s-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:steps",
+                  "title": "The short walk",
+                  "subtitle": "45 minutes, one place",
+                  "text": "For couples and solo travellers with a full day ahead.",
+                  "points": "25 edited pictures\nOne outfit\nOnline gallery in five days",
+                  "price": "€240",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Book the short walk"
+                }
+              },
+              {
+                "id": "lu-s-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lift",
+                  "title": "The long morning",
+                  "subtitle": "Two hours, three places",
+                  "text": "The one most people choose. Time for coffee in the middle.",
+                  "points": "70 edited pictures\nTwo outfits\nA map of the route\nOnline gallery in five days",
+                  "price": "€420",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Book the long morning"
+                }
+              },
+              {
+                "id": "lu-s-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:arcade",
+                  "title": "The small wedding",
+                  "subtitle": "Four hours, the two of you",
+                  "text": "An elopement with flowers, a celebrant and a plan.",
+                  "points": "200 edited pictures\nBouquet and buttonhole\nHelp with the celebrant\nA printed box of 30",
+                  "price": "€890",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Plan a small wedding"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it works",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "lu-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Pick a date",
+                  "text": "Send your travel dates and I reply with the mornings that are free."
+                }
+              },
+              {
+                "id": "lu-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. Get your map",
+                  "text": "You receive the place, the hour and ideas for what to wear."
+                }
+              },
+              {
+                "id": "lu-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. Walk with me",
+                  "text": "We meet, we walk and I do the thinking."
+                }
+              },
+              {
+                "id": "lu-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. See your pictures",
+                  "text": "Your gallery arrives within five days, often before your flight home."
+                }
+              }
+            ]
+          },
+          {
+            "id": "lu-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions people ask",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "lu-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if it rains?",
+                  "answer": "Light rain makes lovely pictures. If it pours, we move the hour or the place, free of charge."
+                }
+              },
+              {
+                "id": "lu-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "How early do I need to book?",
+                  "answer": "Three weeks is comfortable. In May, June and September, two months is safer."
+                }
+              },
+              {
+                "id": "lu-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you speak English?",
+                  "answer": "Yes, and French, and enough Spanish to make a grandmother laugh."
+                }
+              },
+              {
+                "id": "lu-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can we bring our dog?",
+                  "answer": "Please do. Most gardens ask for a lead."
+                }
+              },
+              {
+                "id": "lu-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Is the tower lit at night?",
+                  "answer": "It is, but the light show is protected by copyright, so we shoot it by day or at dusk."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Ask for a date | Lumière",
+        "seo_description": "Send your travel dates and I will suggest the best morning.",
+        "sections": [
+          {
+            "id": "lu-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a date",
+              "text": "Your travel dates and who is coming are enough to start. I answer within a day, Paris time.",
+              "email": "bonjour@lumiere.example",
+              "phone": "+33 1 99 00 12 34",
+              "address": "Meeting points across Paris",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Couple session\nProposal\nEngagement\nFamily session\nElopement or wedding\nSolo portraits",
+              "form_choice_label": "Which session?",
+              "form_date": true,
+              "submit_label": "Ask for this date",
+              "success_text": "Merci! I will check the date and write back within a day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Best date for you"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lu-cg",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lu-cg-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:laugh",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-cg-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bouquet",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-cg-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:terrace",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-cg-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:velvet",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lu-cg-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:roofs",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Lumière",
+        "description": "Portraits for couples, families and travellers in Paris."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#f8f2ef",
+          "ink": "#231d1d",
+          "accent": "#9c4a5d"
+        },
+        "heading_font": "fraunces",
+        "body_font": "dm-sans",
+        "radius": 6,
+        "button": "pill",
+        "motion": "fade-up",
+        "heading_line": "sides"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Home",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Portfolio",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Sessions",
+            "link": {
+              "kind": "page",
+              "page": "sessions",
+              "url": null
+            },
+            "children": [
+              {
+                "id": "m-h3c1",
+                "label": "Compare sessions",
+                "link": {
+                  "kind": "page",
+                  "page": "sessions",
+                  "url": null
+                }
+              },
+              {
+                "id": "m-h3c2",
+                "label": "Stories",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#stories"
+                }
+              }
+            ]
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Portfolio",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Sessions",
+            "link": {
+              "kind": "page",
+              "page": "sessions",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Spring mornings are filling up. Ask for yours.",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "position": "float",
+            "dismissible": true
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Lumière",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Book a date",
+            "cta_link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Lumière",
+            "text": "Portraits for couples, families and travellers in Paris.",
+            "email": "bonjour@lumiere.example",
+            "phone": "+33 1 99 00 12 34",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Paris, France",
+            "whatsapp": "+33 1 99 00 12 34",
+            "whatsapp_message": "Hi, I'm visiting Paris and would like a session",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Sessions",
+                "label_1": "Couples and families",
+                "link_1": {
+                  "kind": "page",
+                  "page": "sessions",
+                  "url": null
+                },
+                "label_2": "Stories",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#stories"
+                },
+                "label_3": "Ask for a date",
+                "link_3": {
+                  "kind": "page",
+                  "page": "contact",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "mist": {
+        "path": "assets/mist-1600.webp",
+        "widths": {
+          "400": "assets/mist-400.webp",
+          "800": "assets/mist-800.webp",
+          "1200": "assets/mist-1200.webp",
+          "1600": "assets/mist-1600.webp"
+        },
+        "alt": "A couple in wedding clothes in front of a misty Eiffel Tower",
+        "mime": "image/webp",
+        "name": "mist.jpg",
+        "bytes": 55546,
+        "width": 1600,
+        "height": 2397
+      },
+      "steps": {
+        "path": "assets/steps-1600.webp",
+        "widths": {
+          "400": "assets/steps-400.webp",
+          "800": "assets/steps-800.webp",
+          "1200": "assets/steps-1200.webp",
+          "1600": "assets/steps-1600.webp"
+        },
+        "alt": "A couple holding hands on wide stone steps",
+        "mime": "image/webp",
+        "name": "steps.jpg",
+        "bytes": 60386,
+        "width": 1600,
+        "height": 2000
+      },
+      "terrace": {
+        "path": "assets/terrace-1600.webp",
+        "widths": {
+          "400": "assets/terrace-400.webp",
+          "800": "assets/terrace-800.webp",
+          "1200": "assets/terrace-1200.webp",
+          "1600": "assets/terrace-1600.webp"
+        },
+        "alt": "A couple facing each other on a terrace",
+        "mime": "image/webp",
+        "name": "terrace.jpg",
+        "bytes": 86956,
+        "width": 1600,
+        "height": 2401
+      },
+      "lift": {
+        "path": "assets/lift-1600.webp",
+        "widths": {
+          "400": "assets/lift-400.webp",
+          "800": "assets/lift-800.webp",
+          "1200": "assets/lift-1200.webp",
+          "1600": "assets/lift-1600.webp"
+        },
+        "alt": "A couple embracing on a terrace in pink light",
+        "mime": "image/webp",
+        "name": "lift.jpg",
+        "bytes": 96348,
+        "width": 1600,
+        "height": 2000
+      },
+      "lamps": {
+        "path": "assets/lamps-1600.webp",
+        "widths": {
+          "400": "assets/lamps-400.webp",
+          "800": "assets/lamps-800.webp",
+          "1200": "assets/lamps-1200.webp",
+          "1600": "assets/lamps-1600.webp"
+        },
+        "alt": "A couple under an ornate street lamp",
+        "mime": "image/webp",
+        "name": "lamps.jpg",
+        "bytes": 121206,
+        "width": 1600,
+        "height": 2400
+      },
+      "reflect": {
+        "path": "assets/reflect-1600.webp",
+        "widths": {
+          "400": "assets/reflect-400.webp",
+          "800": "assets/reflect-800.webp",
+          "1200": "assets/reflect-1200.webp",
+          "1600": "assets/reflect-1600.webp"
+        },
+        "alt": "A couple standing on a wet square at sunrise",
+        "mime": "image/webp",
+        "name": "reflect.jpg",
+        "bytes": 84754,
+        "width": 1600,
+        "height": 2844
+      },
+      "lamp2": {
+        "path": "assets/lamp2-1600.webp",
+        "widths": {
+          "400": "assets/lamp2-400.webp",
+          "800": "assets/lamp2-800.webp",
+          "1200": "assets/lamp2-1200.webp",
+          "1600": "assets/lamp2-1600.webp"
+        },
+        "alt": "A couple close together beside a lamp post in a garden",
+        "mime": "image/webp",
+        "name": "lamp2.jpg",
+        "bytes": 157972,
+        "width": 1600,
+        "height": 2400
+      },
+      "laugh": {
+        "path": "assets/laugh-1600.webp",
+        "widths": {
+          "400": "assets/laugh-400.webp",
+          "800": "assets/laugh-800.webp",
+          "1200": "assets/laugh-1200.webp",
+          "1600": "assets/laugh-1600.webp"
+        },
+        "alt": "A couple laughing in each other’s arms",
+        "mime": "image/webp",
+        "name": "laugh.jpg",
+        "bytes": 210040,
+        "width": 1600,
+        "height": 2397
+      },
+      "bluehour": {
+        "path": "assets/bluehour-1600.webp",
+        "widths": {
+          "400": "assets/bluehour-400.webp",
+          "800": "assets/bluehour-800.webp",
+          "1200": "assets/bluehour-1200.webp",
+          "1600": "assets/bluehour-1600.webp"
+        },
+        "alt": "A couple in silhouette at blue hour",
+        "mime": "image/webp",
+        "name": "bluehour.jpg",
+        "bytes": 49296,
+        "width": 1600,
+        "height": 2397
+      },
+      "family": {
+        "path": "assets/family-1600.webp",
+        "widths": {
+          "400": "assets/family-400.webp",
+          "800": "assets/family-800.webp",
+          "1200": "assets/family-1200.webp",
+          "1600": "assets/family-1600.webp"
+        },
+        "alt": "Parents kissing while their child stands between them by the river",
+        "mime": "image/webp",
+        "name": "family.jpg",
+        "bytes": 195470,
+        "width": 1600,
+        "height": 2400
+      },
+      "group": {
+        "path": "assets/group-1600.webp",
+        "widths": {
+          "400": "assets/group-400.webp",
+          "800": "assets/group-800.webp",
+          "1200": "assets/group-1200.webp",
+          "1600": "assets/group-1600.webp"
+        },
+        "alt": "A smiling family of five near the tower",
+        "mime": "image/webp",
+        "name": "group.jpg",
+        "bytes": 111992,
+        "width": 1600,
+        "height": 2398
+      },
+      "balcony": {
+        "path": "assets/balcony-1600.webp",
+        "widths": {
+          "400": "assets/balcony-400.webp",
+          "800": "assets/balcony-800.webp",
+          "1200": "assets/balcony-1200.webp",
+          "1600": "assets/balcony-1600.webp"
+        },
+        "alt": "A bride leaning over red flowers on a balcony",
+        "mime": "image/webp",
+        "name": "balcony.jpg",
+        "bytes": 115420,
+        "width": 1600,
+        "height": 2444
+      },
+      "veilbw": {
+        "path": "assets/veilbw-1600.webp",
+        "widths": {
+          "400": "assets/veilbw-400.webp",
+          "800": "assets/veilbw-800.webp",
+          "1200": "assets/veilbw-1200.webp",
+          "1600": "assets/veilbw-1600.webp"
+        },
+        "alt": "A black and white picture of a couple on a bridge with a long veil",
+        "mime": "image/webp",
+        "name": "veilbw.jpg",
+        "bytes": 76296,
+        "width": 1600,
+        "height": 2400
+      },
+      "arcade": {
+        "path": "assets/arcade-1600.webp",
+        "widths": {
+          "400": "assets/arcade-400.webp",
+          "800": "assets/arcade-800.webp",
+          "1200": "assets/arcade-1200.webp",
+          "1600": "assets/arcade-1600.webp"
+        },
+        "alt": "A couple walking under the arches of a bridge",
+        "mime": "image/webp",
+        "name": "arcade.jpg",
+        "bytes": 288328,
+        "width": 1600,
+        "height": 2400
+      },
+      "gown": {
+        "path": "assets/gown-1600.webp",
+        "widths": {
+          "400": "assets/gown-400.webp",
+          "800": "assets/gown-800.webp",
+          "1200": "assets/gown-1200.webp",
+          "1600": "assets/gown-1600.webp"
+        },
+        "alt": "A bride in lace with her groom under the tower",
+        "mime": "image/webp",
+        "name": "gown.jpg",
+        "bytes": 117572,
+        "width": 1600,
+        "height": 2400
+      },
+      "cafe": {
+        "path": "assets/cafe-1600.webp",
+        "widths": {
+          "400": "assets/cafe-400.webp",
+          "800": "assets/cafe-800.webp",
+          "1200": "assets/cafe-1200.webp",
+          "1600": "assets/cafe-1600.webp"
+        },
+        "alt": "A woman in a grey tulle dress in a small café",
+        "mime": "image/webp",
+        "name": "cafe.jpg",
+        "bytes": 229878,
+        "width": 1600,
+        "height": 2400
+      },
+      "velvet": {
+        "path": "assets/velvet-1600.webp",
+        "widths": {
+          "400": "assets/velvet-400.webp",
+          "800": "assets/velvet-800.webp",
+          "1200": "assets/velvet-1200.webp",
+          "1600": "assets/velvet-1600.webp"
+        },
+        "alt": "A woman in tulle on a dark velvet seat",
+        "mime": "image/webp",
+        "name": "velvet.jpg",
+        "bytes": 260110,
+        "width": 1600,
+        "height": 2400
+      },
+      "roofs": {
+        "path": "assets/roofs-1600.webp",
+        "widths": {
+          "400": "assets/roofs-400.webp",
+          "800": "assets/roofs-800.webp",
+          "1200": "assets/roofs-1200.webp",
+          "1600": "assets/roofs-1600.webp"
+        },
+        "alt": "Two people on a wall above the city roofs",
+        "mime": "image/webp",
+        "name": "roofs.jpg",
+        "bytes": 91440,
+        "width": 1600,
+        "height": 2400
+      },
+      "riverbw": {
+        "path": "assets/riverbw-1600.webp",
+        "widths": {
+          "400": "assets/riverbw-400.webp",
+          "800": "assets/riverbw-800.webp",
+          "1200": "assets/riverbw-1200.webp",
+          "1600": "assets/riverbw-1600.webp"
+        },
+        "alt": "A couple on a quay under a bridge in black and white",
+        "mime": "image/webp",
+        "name": "riverbw.jpg",
+        "bytes": 171932,
+        "width": 1600,
+        "height": 865
+      },
+      "shadows": {
+        "path": "assets/shadows-1600.webp",
+        "widths": {
+          "400": "assets/shadows-400.webp",
+          "800": "assets/shadows-800.webp",
+          "1200": "assets/shadows-1200.webp",
+          "1600": "assets/shadows-1600.webp"
+        },
+        "alt": "Two people and their long shadows beside the river",
+        "mime": "image/webp",
+        "name": "shadows.jpg",
+        "bytes": 237758,
+        "width": 1600,
+        "height": 1100
+      },
+      "street": {
+        "path": "assets/street-1600.webp",
+        "widths": {
+          "400": "assets/street-400.webp",
+          "800": "assets/street-800.webp",
+          "1200": "assets/street-1200.webp",
+          "1600": "assets/street-1600.webp"
+        },
+        "alt": "A city street at sunrise",
+        "mime": "image/webp",
+        "name": "street.jpg",
+        "bytes": 414810,
+        "width": 1600,
+        "height": 2400
+      },
+      "bouquet": {
+        "path": "assets/bouquet-1600.webp",
+        "widths": {
+          "400": "assets/bouquet-400.webp",
+          "800": "assets/bouquet-800.webp",
+          "1200": "assets/bouquet-1200.webp",
+          "1600": "assets/bouquet-1600.webp"
+        },
+        "alt": "A bride holding a white bouquet",
+        "mime": "image/webp",
+        "name": "bouquet.jpg",
+        "bytes": 122588,
+        "width": 1600,
+        "height": 2397
+      },
+      "evening": {
+        "path": "assets/evening-1600.webp",
+        "widths": {
+          "400": "assets/evening-400.webp",
+          "800": "assets/evening-800.webp",
+          "1200": "assets/evening-1200.webp",
+          "1600": "assets/evening-1600.webp"
+        },
+        "alt": "Two people walking down an arcade at sunset",
+        "mime": "image/webp",
+        "name": "evening.jpg",
+        "bytes": 202386,
+        "width": 1600,
+        "height": 2843
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "image": "asset:reflect",
+          "title": "Seven o'clock with Grace and Will",
+          "summary": "An empty square, wet stone and a pink sky that lasted nine minutes."
+        },
+        {
+          "image": "asset:lamp2",
+          "title": "Daniel asks a question",
+          "summary": "One lamp post, one ring and a photographer pretending to read."
+        },
+        {
+          "image": "asset:family",
+          "title": "Three people by the river",
+          "summary": "A family walk with one rule: whoever is three years old decides the route."
+        },
+        {
+          "image": "asset:veilbw",
+          "title": "Mina and Theo, on the bridge",
+          "summary": "A small wedding with wind, a long veil and no guest list."
+        },
+        {
+          "image": "asset:cafe",
+          "title": "Elise, dressed for nothing",
+          "summary": "A grey tulle dress, a corner café and an hour with no plan."
+        },
+        {
+          "image": "asset:roofs",
+          "title": "Above the roofs",
+          "summary": "Two old friends and the whole city at the end of a climb."
+        }
+      ]
+    }
+  }
+}

@@ -1410,7 +1410,7 @@ body[data-template] .sf-announce--float a { color: inherit; }
 .sf-announce__close { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .sf-announce__close:hover { background: rgba(255, 255, 255, .12); }
 .sf-announce__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-@media (max-width: 749px) { body[data-template] .sf-announce.sf-announce--float { max-width: calc(100% - 88px); left: 16px; transform: none; font-size: 11px; } body[data-template] .sf-announce--float.is-waiting, body[data-template] .sf-announce--float.is-leaving { transform: translateY(24px); } }
+@media (max-width: 749px) { body[data-template] .sf-announce.sf-announce--float { max-width: calc(100% - 88px); left: 16px; transform: none; border-radius: 18px; font-size: 11px; line-height: 1.5; text-align: left; } body[data-template] .sf-announce--float > a:not(.sf-announce__btn), body[data-template] .sf-announce--float > span:not(.sf-announce__dot) { min-width: 0; white-space: normal; } body[data-template] .sf-announce--float a span { white-space: normal; } body[data-template] .sf-announce--float.is-waiting, body[data-template] .sf-announce--float.is-leaving { transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) { .sf-announce__dot { animation: none; } body[data-template] .sf-announce.sf-announce--float { transition: none; } }
 
 /* Product cards: rounded or arch-top pictures, and the owner's label on featured products */
