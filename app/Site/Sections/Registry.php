@@ -33,6 +33,7 @@ final class Registry
         Types\Faq::class,
         Types\MenuBoard::class,
         Types\DatesList::class,
+        Types\PropertyList::class,
         Types\LinkList::class,
         Types\Testimonials::class,
         Types\TrustCards::class,

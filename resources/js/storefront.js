@@ -662,6 +662,87 @@
     cards.forEach((card) => card.addEventListener('animationend', () => card.classList.remove('is-back')));
   });
 
+  // Property list ([data-sf-properties]): the filter bar works on the page (without script it is a GET
+  // form; PropertyFilter reads the same fields). The address follows along, so a filtered list can be
+  // shared, and Back from the form page returns to it.
+  $$('[data-sf-properties]').forEach((section) => {
+    const form = section.querySelector('[data-sf-pfilter]');
+    const list = section.querySelector('.sf-props');
+    if (!form || !list) return;
+    const count = section.querySelector('[data-sf-pcount]');
+    const empty = section.querySelector('[data-sf-pempty]');
+    const budget = form.elements.budget;
+    const value = (name) => { const el = form.elements[name]; return el ? (el.value || '').trim() : ''; };
+    let timer;
+    // Budgets belong to a deal: with one chosen, the other's steps leave the list.
+    const groups = budget ? $$('optgroup', budget) : [];
+    const steps = () => {
+      const deal = value('deal');
+      groups.forEach((g) => { if (!deal || g.dataset.deal === deal) budget.append(g); else g.remove(); });
+    };
+    const apply = () => {
+      const [budgetDeal, max] = value('budget').split('-');
+      const deal = value('deal') || budgetDeal;
+      const beds = Number(value('beds'));
+      const words = value('q').toLowerCase().split(/\s+/).filter(Boolean);
+      const sort = value('sort');
+      const price = (c) => (c.dataset.amount === '' ? Infinity : Number(c.dataset.amount) * (sort === 'high' ? -1 : 1));
+      const cards = $$('.sf-prop', list);
+      cards.sort((a, b) => ((sort === 'low' || sort === 'high') && price(a) !== price(b) ? price(a) - price(b) : 0) || a.dataset.order - b.dataset.order);
+      let shown = 0;
+      cards.forEach((card) => {
+        const d = card.dataset;
+        const ok = (!deal || d.deal === deal)
+          && (!beds || (beds === 4 ? Number(d.beds) >= 4 : Number(d.beds) === beds))
+          && (!max || d.amount === '' || Number(d.amount) <= Number(max))
+          && words.every((w) => d.find.includes(w));
+        card.hidden = !ok;
+        if (ok) { shown += 1; card.classList.add('is-in'); }
+        list.append(card);
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) count.textContent = shown === 1 ? '1 property' : shown + ' properties';
+      if (editing || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      ['deal', 'beds', 'budget', 'q', 'sort'].forEach((name) => {
+        const v = value(name);
+        if (v && v !== 'recommended') url.searchParams.set(name, v); else url.searchParams.delete(name);
+      });
+      window.history.replaceState(window.history.state, '', url);
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+    if (form.hasAttribute('data-sf-inert')) return;
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'deal' && budget) {
+        if (!value('budget').startsWith(value('deal'))) budget.value = '';
+        steps();
+      }
+      apply();
+    });
+    form.addEventListener('input', (e) => { if (e.target.name === 'q') { clearTimeout(timer); timer = setTimeout(apply, 150); } });
+    const reset = section.querySelector('[data-sf-preset]');
+    if (reset) reset.addEventListener('click', (e) => {
+      e.preventDefault();
+      $$('select', form).forEach((s) => { s.selectedIndex = 0; });
+      $$('input[type="radio"]', form).forEach((r) => { r.checked = r.value === ''; });
+      if (form.elements.q) form.elements.q.value = '';
+      steps(); apply(); form.scrollIntoView({ block: 'center' });
+    });
+    steps();
+  });
+
+  // A form opened from a button about one thing (?about=): go to the form, and let the visitor drop it.
+  $$('[data-sf-about-off]').forEach((off) => {
+    off.hidden = false;
+    off.addEventListener('click', () => {
+      const next = off.closest('form').querySelector('input:not([type="hidden"]):not([name="website"]), select');
+      off.closest('[data-sf-about]').remove();
+      if (next) next.focus();
+    });
+  });
+  const asked = document.querySelector('[data-sf-asked]');
+  if (asked && !editing && !window.location.hash) asked.scrollIntoView({ block: 'center', behavior: 'instant' });
+
   // App banner ([class sf-appbanner]): its picture rises in once the banner is seen, then floats.
   const banners = $$('.sf-appbanner');
   if (banners.length) {

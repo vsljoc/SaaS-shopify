@@ -25,6 +25,11 @@
     $auto = ['name' => 'name', 'email' => 'email', 'phone' => 'tel'];
     $max = ['name' => 120, 'email' => 254, 'phone' => 40, 'message' => 2000];
     $fid = 'lf-'.$sid;
+    // What the visitor was looking at (?about=, from the button they pressed): a choice of this form is
+    // picked for them, anything else is shown and sent along.
+    $asked = $form->takesAbout && ! $ctx->editing ? App\Site\Leads\LeadForm::about($ctx->query['about'] ?? '') : '';
+    $picked = ['service' => App\Site\Leads\LeadForm::pick($asked, $form->choices), 'option' => App\Site\Leads\LeadForm::pick($asked, $form->choices2)];
+    $about = $bag->any() ? App\Site\Leads\LeadForm::about(old('about', '')) : ($picked['service'] ?? $picked['option'] ?? null ? '' : $asked);
 @endphp
 <div class="sf-lead{{ empty($inline) ? '' : ' sf-lead--inline' }}" data-sf-lead>
     <p class="sf-lead__done" role="status" data-sf-lead-done @unless ($sent) hidden @endunless>
@@ -32,11 +37,14 @@
         <span{!! $ctx->edit('success_text') !!}>{{ $form->successText }}</span>
     </p>
     @unless ($sent)
-        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" @if ($form->askPhoto) enctype="multipart/form-data" @endif data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif>
+        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" @if ($form->askPhoto) enctype="multipart/form-data" @endif data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif @if ($asked !== '') data-sf-asked @endif>
             @csrf
             <input type="hidden" name="{{ FormToken::FIELD }}" value="{{ FormToken::issue() }}">
             @foreach ($hidden ?? [] as $name => $v)<input type="hidden" name="{{ $name }}" value="{{ $v }}">@endforeach
             <div class="sf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            @if ($about !== '')
+                <p class="sf-lead__about" data-sf-about><span>About</span> <b>{{ $about }}</b><input type="hidden" name="about" value="{{ $about }}"><button type="button" hidden data-sf-about-off>Remove<span class="sr-only"> {{ $about }}</span></button></p>
+            @endif
             @foreach (App\Site\Leads\LeadForm::FIELDS as $field)
                 @if ($field === 'message')
                     @foreach ([['service', $form->choices, $form->choiceLabel, 'form_choice_label'], ['option', $form->choices2, $form->choice2Label, 'form_choice2_label']] as [$pick, $options, $pickLabel, $pickField])
@@ -46,7 +54,7 @@
                             <span{!! $ctx->edit($pickField) !!}>{{ $pickLabel }}</span>
                             <select id="{{ $fid }}-{{ $pick }}" name="{{ $pick }}" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-{{ $pick }}-err" @endif>
                                 <option value="">Choose one</option>
-                                @foreach ($options as $choice)<option value="{{ $choice }}" @selected($value($pick) === $choice)>{{ $choice }}</option>@endforeach
+                                @foreach ($options as $choice)<option value="{{ $choice }}" @selected(($bag->any() ? $value($pick) : $picked[$pick]) === $choice)>{{ $choice }}</option>@endforeach
                             </select>
                             <em class="sf-lead__err" id="{{ $fid }}-{{ $pick }}-err" data-sf-lead-err="{{ $pick }}" @unless ($err) hidden @endunless>{{ $err }}</em>
                         </label>

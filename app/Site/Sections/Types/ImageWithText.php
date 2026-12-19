@@ -29,6 +29,7 @@ final class ImageWithText extends SectionType
             Field::richtext('body', 'Text', 4000),
             Field::text('button_label', 'Button label (optional)', 40),
             Field::link('button_link', 'Button link'),
+            Field::text('about', 'Fill in on the form (optional)', 160)->help('When the button opens a page with a form, the form starts with this: one of its choices, or any words, like a room or a class.'),
             Field::select('image_side', 'Picture', ['left' => 'On the left', 'right' => 'On the right']),
             Field::select('ratio', 'Picture shape', ['auto' => 'Template style', 'square' => 'Square', 'portrait' => 'Portrait', 'landscape' => 'Landscape']),
             Field::select('fit', 'Picture fit', ['cover' => 'Fill the area', 'contain' => 'Show the whole picture']),

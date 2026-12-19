@@ -198,6 +198,26 @@ the builder (a menu page, WhatsApp or an ordering app).
 
 Tests: tests/Feature/CategorySectionsTest.php.
 
+### Property list
+
+`property-list` (Commerce): heading, text, `show_filters`, `columns` 2–3, `button_label` + `button_link`, `whatsapp`,
+`empty_text`, `empty_label`; blocks `property` ×40 (picture, title, place, `deal` sale/rent, price in the owner's
+words, beds, baths, size, label, `taken`, text, checklist, second picture).
+
+- **Filters** live in the address (App\Site\Properties\PropertyFilter: `deal`, `beds`, `budget`, `q`, `sort`), so they
+  work without script and a button can open a filtered list: `/?deal=rent#homes`. Amounts are read from the price
+  ("₹1.35 crore", "₹42,000 a month"); a price without a number stays in every budget. Only useful choices are offered.
+- **Buttons**: each card opens `button_link` with `?about=<title, place>`; without a page there is no button. `taken`
+  hides a card's buttons. When nothing matches, `empty_label` leads to the same page.
+
+### Buttons that tell a form what they are about
+
+`RenderContext::hrefAbout($link, $about)` adds `?about=…` to links that stay on the site. Property cards do it on
+their own; items of Features and Image with text have the field `about` ("Fill in on the form"). See LEADS.md.
+In template demos, typed addresses of the template's own pages (`/contact?about=A%20visit#form`) open their demo page.
+
+Tests: tests/Feature/PropertyListTest.php.
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

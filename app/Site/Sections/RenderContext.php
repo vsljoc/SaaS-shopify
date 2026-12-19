@@ -130,11 +130,29 @@ final class RenderContext
     }
 
     /**
+     * href() for a button that opens a form about one thing (a property, a room, a class): the
+     * address carries ?about=<the thing>, and a Contact form there picks the matching choice or shows
+     * and sends the words (App\Site\Leads\LeadForm::about). Links that leave the site stay as they are.
+     */
+    public function hrefAbout(mixed $link, ?string $about): ?string
+    {
+        $href = $this->href($link);
+        $about = \App\Site\Leads\LeadForm::about($about);
+        $own = is_array($link) && (($link['kind'] ?? '') === 'page' || preg_match('#^/(?!/)#', (string) ($link['url'] ?? '')));
+        if ($href === null || $about === '' || ! $own) {
+            return $href;
+        }
+        [$address, $fragment] = array_pad(explode('#', $href, 2), 2, null);
+
+        return $address.(str_contains($address, '?') ? '&' : '?').'about='.rawurlencode($about).($fragment !== null ? '#'.$fragment : '');
+    }
+
+    /**
      * An address on the store itself ("/shop", "/search?q=…", "/products/mug") as this context can
      * open it. The live site keeps it. An owner's draft preview runs on the central host, so it
      * opens the store's real address. A template demo has no store: /shop and /search go to the
-     * demo home's product section, the home page ("/", "/#about") to the demo home, and anything
-     * else is not a link (null), never a 404 on the central host. Other URLs (https://, mailto:,
+     * demo home's product section, the home page ("/", "/#about") and the template's own pages
+     * ("/contact#faq"; theme '_pages') to their demo pages with the query kept, and anything else is not a link (null), never a 404 on the central host. Other URLs (https://, mailto:,
      * tel:, #anchor) are kept as they are.
      */
     public function siteHref(string $url): ?string
@@ -153,7 +171,14 @@ final class RenderContext
                 return $home.'#shop';
             }
 
-            return $path === '/' ? $home.($fragment !== '' ? '#'.$fragment : '') : null;
+            $pages = is_array($this->theme['_pages'] ?? null) ? $this->theme['_pages'] : [];
+            $page = $path === '/' ? $home : ($pages[trim($path, '/')] ?? null);
+            if (! is_string($page)) {
+                return null;
+            }
+            $query = (string) parse_url($url, PHP_URL_QUERY);
+
+            return $page.($query !== '' ? (str_contains($page, '?') ? '&' : '?').$query : '').($fragment !== '' ? '#'.$fragment : '');
         }
         if ($this->preview) {
             return $this->site->publicUrl($url);

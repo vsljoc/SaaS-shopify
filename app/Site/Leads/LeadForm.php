@@ -39,7 +39,33 @@ final class LeadForm
         public readonly string $photoLabel = 'Your photo',
         public readonly array $choices2 = [],
         public readonly string $choice2Label = 'Choose one',
+        public readonly bool $takesAbout = false,
     ) {}
+
+    /** The lead field that holds what the visitor was looking at. */
+    public const ABOUT = 'Asked about';
+
+    /** The words after ?about= (or a button's own) as plain text of at most 160 characters. */
+    public static function about(mixed $value): string
+    {
+        return is_string($value) ? mb_substr(trim((string) preg_replace('/[\s\p{C}]+/u', ' ', strip_tags($value))), 0, 160) : '';
+    }
+
+    /**
+     * The choice these words name ("class 3" finds "Class 3"), so the form opens with it picked.
+     *
+     * @param list<string> $choices
+     */
+    public static function pick(string $about, array $choices): ?string
+    {
+        foreach ($choices as $choice) {
+            if ($about !== '' && mb_strtolower($choice) === mb_strtolower($about)) {
+                return $choice;
+            }
+        }
+
+        return null;
+    }
 
     /** Largest picture a visitor may attach, in kilobytes (lower when the server takes less). */
     public const PHOTO_MAX_KB = 8192;
@@ -110,6 +136,9 @@ final class LeadForm
         if ($this->choices2 !== []) {
             $rules['option'] = ['nullable', 'string', \Illuminate\Validation\Rule::in($this->choices2)];
         }
+        if ($this->takesAbout) {
+            $rules['about'] = ['nullable', 'string', 'max:400'];
+        }
         if ($this->askPhoto) {
             $rules['photo'] = ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::photoMaxKb(), 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
         }
@@ -124,6 +153,10 @@ final class LeadForm
     public function extras(array $input): array
     {
         $extras = $this->extras ? ($this->extras)($input) : [];
+        $about = $this->takesAbout ? self::about($input['about'] ?? null) : '';
+        if ($about !== '') {
+            $extras[self::ABOUT] = $about;
+        }
         $choice = is_string($input['service'] ?? null) ? trim($input['service']) : '';
         if ($this->choices !== [] && in_array($choice, $this->choices, true)) {
             $extras[$this->choiceLabel] = $choice;

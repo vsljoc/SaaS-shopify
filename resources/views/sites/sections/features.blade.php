@@ -45,7 +45,7 @@
             @foreach ($blocks as $i => $block)
                 @php
                     $img = $ctx->image($block['settings']['image'] ?? null);
-                    $href = $ctx->href($block['settings']['link'] ?? null);
+                    $href = $ctx->hrefAbout($block['settings']['link'] ?? null, $block['settings']['about'] ?? null);
                     $button = $href && filled($block['settings']['button_label'] ?? '') ? trim((string) $block['settings']['button_label']) : null;
                     $card = in_array($layout, ['overlap', 'slider', 'carousel'], true);
                 @endphp

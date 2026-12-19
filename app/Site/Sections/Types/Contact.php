@@ -96,6 +96,7 @@ final class Contact extends SectionType implements CollectsLeads
             dateLabel: trim((string) ($settings['form_date_label'] ?? '')) ?: 'Date',
             askPhoto: ! empty($settings['form_photo']),
             photoLabel: trim((string) ($settings['form_photo_label'] ?? '')) ?: 'Your photo',
+            takesAbout: true,
         );
     }
 

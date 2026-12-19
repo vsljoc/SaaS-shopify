@@ -147,6 +147,14 @@ class LeadsTest extends TestCase
         $this->postJson($form['action'], $this->visitor($form))->assertOk();
         $this->assertSame(1, $this->leads($site), 'a double click is one message');
         Mail::assertSentCount(1);
+
+        // The same words about two different things are two messages, and the owner sees about what.
+        $this->travel(61)->seconds();
+        foreach (['Garden flat, Baner', 'Corner plot', 'Corner plot'] as $about) {
+            $this->postJson($form['action'], $this->visitor($form, ['about' => $about]))->assertOk();
+        }
+        $this->assertSame(3, $this->leads($site));
+        $this->assertSame(['Corner plot', 'Garden flat, Baner'], $this->inTenant($site, fn () => SiteLead::query()->get()->pluck('fields')->map(fn ($f) => $f['Asked about'] ?? null)->filter()->sort()->values()->all()));
     }
 
     public function test_only_a_published_form_section_takes_messages(): void

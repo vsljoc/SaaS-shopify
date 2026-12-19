@@ -117,10 +117,13 @@ final class LeadService
 
         $email = mb_strtolower($values['email'] ?? '');
         $message = $values['message'] ?? '';
-        // The same visitor sending the same message again (a double click, a refresh) is one lead.
+        $extras = $form->extras($input);
+        // The same visitor sending the same message again (a double click, a refresh) is one lead. The
+        // same words about another property, class or date are a new one.
         $repeat = SiteLead::query()->where('section_id', $sectionId)->where('ip_hash', $ipHash)
             ->where('email', $email)->where('message', $message === '' ? null : $message)
-            ->where('created_at', '>=', now()->subMinutes(10))->exists();
+            ->where('created_at', '>=', now()->subMinutes(10))->get(['id', 'fields'])
+            ->contains(fn (SiteLead $lead) => (array) $lead->fields == $extras);
         if ($repeat) {
             return null;
         }
@@ -145,7 +148,7 @@ final class LeadService
             'email' => $email,
             'phone' => $values['phone'] ?? '',
             'message' => $message === '' ? null : $message,
-            'fields' => $form->extras($input) ?: new \stdClass(),
+            'fields' => $extras ?: new \stdClass(),
             'source_url' => mb_substr($sourceUrl, 0, 500),
             'ip_hash' => $ipHash,
             'attachment' => $attachment,

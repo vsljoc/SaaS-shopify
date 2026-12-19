@@ -48,6 +48,7 @@ final class Features extends SectionType
                     Field::image('image', 'Picture (optional)'),
                     Field::link('link', 'Link (optional)')->help('Makes the whole item a link, with an arrow after the title.'),
                     Field::text('button_label', 'Button label (optional)', 30)->help('With a link: shows a button such as "Book now" instead of the arrow.'),
+                    Field::text('about', 'Fill in on the form (optional)', 160)->help('When the button opens a page with a form, the form starts with this: one of its choices, or any words, like a room or a class.'),
                     Field::text('price', 'Price line (optional)', 40)->help('Shown bold at the foot of the item, e.g. "from ₹5,338".'),
                 ],
             ],

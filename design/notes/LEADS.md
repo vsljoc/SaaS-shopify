@@ -73,6 +73,13 @@ On a new, empty site, links to a products or projects section (`#shop`, `#work`,
 target until the owner adds products or projects, because those sections are hidden while empty. The
 test allows these links and prints them.
 
+## What a message is about
+
+A Contact form opened with `?about=…` (a property's button, a room, a class) starts with it: when the words are one
+of the form's choices, that choice is picked; otherwise the form shows them in a line the visitor can remove, sends
+them as `about` and the lead keeps them in `fields` as "Asked about" (plain text, 160 characters at most). The page
+scrolls to the form. The same visitor sending the same words about another thing is a new message, not a repeat.
+
 ## Choices, a date and a photo
 
 A Contact form can offer the owner's choices (`form_choices`, one per line) and a date (`form_date`).

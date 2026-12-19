@@ -78,13 +78,17 @@ class TemplatePreviewController extends Controller
         }
         $theme = $preset['theme'];
         $theme['_home'] = '/'.$path('');
+        $theme['_pages'] = array_map(static fn (string $p): string => '/'.$p, array_combine(array_column($preset['pages'], 'slug'), array_values($slugs)));
+
+        // What a button tells the page it opens: the thing a form is about, or a property filter.
+        $query = array_filter($request->only(['about', 'deal', 'beds', 'budget', 'q', 'sort']), 'is_string');
 
         $site = new Tenant();
         $site->site_type = $category;
         $site->platform_host = $request->getHost();
         $site->store_name = (string) ($theme['sections']['header']['settings']['brand'] ?? $template['name']);
 
-        $ctx = $contexts->forDemo($site, $theme, $slugs, [], $assets->resolve($preset['assets'] ?? []), $preset['samples'] ?? null);
+        $ctx = $contexts->forDemo($site, $theme, $slugs, $query, $assets->resolve($preset['assets'] ?? []), $preset['samples'] ?? null);
 
         return view('sites.page', [
             'ctx' => $ctx,

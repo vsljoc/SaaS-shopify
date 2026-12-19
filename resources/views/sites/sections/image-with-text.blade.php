@@ -12,7 +12,7 @@
     $heading = trim((string) $settings['heading']);
     $img = $ctx->image($settings['image']);
     $ratio = $settings['ratio'] === 'auto' ? (['editorial' => 'portrait', 'business' => 'landscape', 'creative' => 'landscape'][$t] ?? 'square') : $settings['ratio'];
-    $button = filled($settings['button_label']) ? $ctx->href($settings['button_link']) : null;
+    $button = filled($settings['button_label']) ? $ctx->hrefAbout($settings['button_link'], $settings['about'] ?? null) : null;
     $buttonClass = in_array($t, ['editorial', 'creative'], true) ? 'tpl-textlink' : 'sf-btn';
     $signature = trim((string) ($settings['signature'] ?? ''));
     $tagline = trim((string) ($settings['tagline'] ?? ''));
