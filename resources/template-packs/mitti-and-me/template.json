@@ -1,0 +1,1190 @@
+{
+  "format": 1,
+  "key": "mitti-and-me",
+  "kind": "ecommerce",
+  "name": "Mitti & Me",
+  "description": "A one-person pottery shop in terracotta and pale green: this week's shelf, a clock to the next kiln opening, the maker's week, and custom orders with a photo or sketch.",
+  "style": "ecommerce-modern-store",
+  "palette": {
+    "canvas": "#f3f4ef",
+    "surface": "#e1e7da",
+    "ink": "#2a1f1a",
+    "accent": "#b0432a"
+  },
+  "based_on": "ecommerce-modern-store",
+  "sort_order": 19,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Mitti & Me | Handmade pottery from Pune",
+        "seo_description": "Cups, plates and planters made by one person. New pieces every Sunday.",
+        "sections": [
+          {
+            "id": "mm-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Pots with my fingerprints on them",
+              "text": "I am Naina. I throw, glaze and fire everything here myself, about sixty pieces at a time.",
+              "image": "asset:wheel",
+              "layout": "split",
+              "button_label": "See what is on the shelf",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "button2_label": "Ask me to make something",
+              "button2_link": {
+                "kind": "page",
+                "page": "made-for-you",
+                "url": null
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "On the shelf now",
+              "text": "One batch, then they are gone. The next one never comes out quite the same.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-count",
+            "type": "countdown",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Every Sunday night",
+              "heading": "The kiln opens in",
+              "text": "New pieces go on the shelf as soon as they are cool enough to hold. The good mugs rarely see Monday lunch.",
+              "mode": "week",
+              "ends_at": "",
+              "zone": "Asia/Kolkata",
+              "ended_text": "The kiln is open.",
+              "button_label": "Look at the shelf",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image": "asset:rows",
+              "image_side": "right",
+              "background": "accent",
+              "anchor": "batch"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-me",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:maker",
+              "heading": "It is only me in here",
+              "body": "<p>I left a desk job in 2019 with one wheel and a very patient landlord. The wheel is still the same one.</p><p>If your mug has a small dent near the handle, that is my left thumb. I could sand it away, but then it could be anybody's mug.</p>",
+              "button_label": "More about the studio",
+              "button_link": {
+                "kind": "page",
+                "page": "studio",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "me"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-week",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "A week, in clay",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "week"
+            },
+            "blocks": [
+              {
+                "id": "mm-week-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday, Tuesday",
+                  "title": "Throw",
+                  "text": "Forty cups, ten bowls and whatever the clay feels like.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mm-week-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday",
+                  "title": "Trim and add handles",
+                  "text": "The slow day. Handles decide if you will like a mug.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mm-week-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Thursday",
+                  "title": "Dry",
+                  "text": "Nothing to do except not touch them.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mm-week-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday",
+                  "title": "Glaze",
+                  "text": "Six buckets, all mixed here. None of them has lead in it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mm-week-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday",
+                  "title": "Fire",
+                  "text": "1,220 degrees for eleven hours. I sleep badly.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mm-week-6",
+                "type": "entry",
+                "settings": {
+                  "date": "Sunday",
+                  "title": "Open the kiln",
+                  "text": "Usually good news. The rest becomes drainage for plants.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "mm-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From other kitchens",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "mm-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My tea has not tasted different, but I sit down to drink it now.",
+                  "name": "Pallavi D.",
+                  "role": "Two speckled cups",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "mm-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "One plate arrived chipped. She sent another before I had finished apologising for asking.",
+                  "name": "Rohan T.",
+                  "role": "Dinner set for four",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "mm-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I sent a very bad drawing of a planter. I got exactly that, only beautiful.",
+                  "name": "Farah N.",
+                  "role": "Made for me",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "mm-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mix",
+              "heading": "Have something in mind?",
+              "text": "Send me a picture or a terrible sketch. I like those.",
+              "button_label": "Ask me to make it",
+              "button_link": {
+                "kind": "page",
+                "page": "made-for-you",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Things people ask",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "mm-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can they go in the dishwasher?",
+                  "answer": "Yes, and in the microwave. The bare clay rims like a gentle hand."
+                }
+              },
+              {
+                "id": "mm-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is the glaze safe for food?",
+                  "answer": "Yes. I mix it myself without lead or cadmium."
+                }
+              },
+              {
+                "id": "mm-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Why is mine a little different from the picture?",
+                  "answer": "Because it is another pot. Size and colour move a little with every firing."
+                }
+              },
+              {
+                "id": "mm-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "How do you pack them?",
+                  "answer": "Paper, straw and a double box. If one breaks on the way, write to me and I send another."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "made-for-you",
+        "title": "Made for you",
+        "seo_title": "Ask for a custom piece | Mitti & Me",
+        "seo_description": "Send a picture or a sketch and get a price within three days.",
+        "sections": [
+          {
+            "id": "mm-m",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask me to make something",
+              "text": "Plates for eight, a planter for an odd corner, cups for a whole wedding. Tell me what it is for and I will tell you if I can do it well.",
+              "email": "hello@mittiandme.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "A set of plates or bowls\nMugs or cups\nA planter or a vase\nWedding or office gifts\nSomething I have drawn",
+              "form_choice_label": "What shall I make?",
+              "form_date": true,
+              "submit_label": "Send to Naina",
+              "success_text": "Thank you! I will look at your picture and write back with a price and a date.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "made",
+              "form_choices2": "1 to 5 pieces\n6 to 12 pieces\n13 to 50 pieces\nMore than 50",
+              "form_choice2_label": "How many?",
+              "form_date_label": "Needed by",
+              "form_photo": true,
+              "form_photo_label": "A picture or a sketch"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "mm-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You write",
+                  "text": "A picture helps. So does knowing what it is for."
+                }
+              },
+              {
+                "id": "mm-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. I draw and price it",
+                  "text": "Within three days. Changing your mind here is free."
+                }
+              },
+              {
+                "id": "mm-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. I make one first",
+                  "text": "You see the sample before I make the rest."
+                }
+              },
+              {
+                "id": "mm-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. Off it goes",
+                  "text": "Four to six weeks in all, longer in the rains."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "studio",
+        "title": "Studio",
+        "seo_title": "The studio | Mitti & Me",
+        "seo_description": "One wheel, one kiln and a mango tree.",
+        "sections": [
+          {
+            "id": "mm-s1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hands",
+              "heading": "One wheel, one kiln, one person",
+              "body": "<p>The studio is a garage in Koregaon Park with a tin roof and a mango tree that drops things on it.</p><p>The clay comes from Khanapur, in sacks. I mix it with sand so it survives the kiln, and with patience so I do.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mm-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Around the studio",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "mm-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:shelf",
+                  "caption": "Drying",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mm-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:raw",
+                  "caption": "Before the glaze",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mm-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:wheel",
+                  "caption": "Tuesday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mm-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rows",
+                  "caption": "Waiting for Saturday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mm-g-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluecup",
+                  "caption": "A happy accident",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mm-g-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mix",
+                  "caption": "Glaze tests",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "mm-v",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Come and get your hands dirty",
+              "body": "<p>On the first Saturday of the month I teach four people at a time. You make two things, and I fire them for you. Write to me to keep a seat.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Mitti & Me",
+        "seo_description": "Questions about an order or a class? Write to Naina.",
+        "sections": [
+          {
+            "id": "mm-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "About an order, a class or a pot that broke your heart. I answer in the evenings.",
+              "email": "hello@mittiandme.example",
+              "phone": "+91 98765 43210",
+              "address": "The garage, Lane 6\nKoregaon Park, Pune 411001\nVisits by appointment",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Koregaon+Park+Pune"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "An order\nA Saturday class\nSelling my pots in your shop\nSomething else",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send",
+              "success_text": "Thank you! I will write back this evening or the next.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Mitti & Me",
+        "seo_description": "How pots are packed, how long they take and what happens if one breaks.",
+        "sections": [
+          {
+            "id": "mm-sh",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>Pieces on the shelf leave the studio within three days. Delivery takes three to seven days across India and is free above ₹2,000.</p><p>If something arrives broken, send me a picture within seven days. I will send another one, or your money back if there is no twin.</p><p>You can return anything unused within ten days. Pieces made for you cannot come back, which is why I show you a sample first.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Mitti & Me",
+        "description": "Handmade pottery by one person in Pune. New pieces every Sunday."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f3f4ef",
+          "surface": "#e1e7da",
+          "ink": "#2a1f1a",
+          "accent": "#b0432a"
+        },
+        "heading_font": "rubik",
+        "body_font": "nunito",
+        "base_size": 17,
+        "radius": 24,
+        "button": "pill",
+        "motion": "zoom",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Shelf",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Studio",
+            "link": {
+              "kind": "page",
+              "page": "studio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Studio",
+            "link": {
+              "kind": "page",
+              "page": "studio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Mitti & Me",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            },
+            "floating": true
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Mitti & Me",
+            "text": "Thrown, glazed and fired by Naina, in a garage in Pune.",
+            "email": "hello@mittiandme.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Lane 6, Koregaon Park\nPune 411001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Naina, I have a question about a pot",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Shelf",
+                "label_1": "Everything on it",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "The next batch",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#batch"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "wheel": {
+        "path": "assets/wheel-1600.webp",
+        "widths": {
+          "400": "assets/wheel-400.webp",
+          "800": "assets/wheel-800.webp",
+          "1200": "assets/wheel-1200.webp",
+          "1600": "assets/wheel-1600.webp"
+        },
+        "alt": "A freshly thrown pot on a potter's wheel",
+        "mime": "image/webp",
+        "name": "wheel.jpg",
+        "bytes": 70010,
+        "width": 1600,
+        "height": 900
+      },
+      "hands": {
+        "path": "assets/hands-1600.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp",
+          "1200": "assets/hands-1200.webp",
+          "1600": "assets/hands-1600.webp"
+        },
+        "alt": "Clay-covered hands shaping a small bowl",
+        "mime": "image/webp",
+        "name": "hands.jpg",
+        "bytes": 81116,
+        "width": 1600,
+        "height": 900
+      },
+      "maker": {
+        "path": "assets/maker-1600.webp",
+        "widths": {
+          "400": "assets/maker-400.webp",
+          "800": "assets/maker-800.webp",
+          "1200": "assets/maker-1200.webp",
+          "1600": "assets/maker-1600.webp"
+        },
+        "alt": "A potter in her studio holding up a mug to look at it",
+        "mime": "image/webp",
+        "name": "maker.jpg",
+        "bytes": 49134,
+        "width": 1600,
+        "height": 900
+      },
+      "shelf": {
+        "path": "assets/shelf-1600.webp",
+        "widths": {
+          "400": "assets/shelf-400.webp",
+          "800": "assets/shelf-800.webp",
+          "1200": "assets/shelf-1200.webp",
+          "1600": "assets/shelf-1600.webp"
+        },
+        "alt": "Unglazed jugs and bottles drying on a rack",
+        "mime": "image/webp",
+        "name": "shelf.jpg",
+        "bytes": 32088,
+        "width": 1600,
+        "height": 1030
+      },
+      "raw": {
+        "path": "assets/raw-1600.webp",
+        "widths": {
+          "400": "assets/raw-400.webp",
+          "800": "assets/raw-800.webp",
+          "1200": "assets/raw-1200.webp",
+          "1600": "assets/raw-1600.webp"
+        },
+        "alt": "A raw clay bowl with a pouring lip",
+        "mime": "image/webp",
+        "name": "raw.jpg",
+        "bytes": 94298,
+        "width": 1600,
+        "height": 2400
+      },
+      "rows": {
+        "path": "assets/rows-1600.webp",
+        "widths": {
+          "400": "assets/rows-400.webp",
+          "800": "assets/rows-800.webp",
+          "1200": "assets/rows-1200.webp",
+          "1600": "assets/rows-1600.webp"
+        },
+        "alt": "Shelves of small pots waiting for the kiln",
+        "mime": "image/webp",
+        "name": "rows.jpg",
+        "bytes": 152242,
+        "width": 1600,
+        "height": 1067
+      },
+      "mix": {
+        "path": "assets/mix-1600.webp",
+        "widths": {
+          "400": "assets/mix-400.webp",
+          "800": "assets/mix-800.webp",
+          "1200": "assets/mix-1200.webp",
+          "1600": "assets/mix-1600.webp"
+        },
+        "alt": "Small glazed bowls of different colours seen from above",
+        "mime": "image/webp",
+        "name": "mix.jpg",
+        "bytes": 143896,
+        "width": 1600,
+        "height": 2400
+      },
+      "cup": {
+        "path": "assets/cup-1600.webp",
+        "widths": {
+          "400": "assets/cup-400.webp",
+          "800": "assets/cup-800.webp",
+          "1200": "assets/cup-1200.webp",
+          "1600": "assets/cup-1600.webp"
+        },
+        "alt": "A round speckled cup",
+        "mime": "image/webp",
+        "name": "cup.jpg",
+        "bytes": 108596,
+        "width": 1600,
+        "height": 2400
+      },
+      "mug": {
+        "path": "assets/mug-1600.webp",
+        "widths": {
+          "400": "assets/mug-400.webp",
+          "800": "assets/mug-800.webp",
+          "1200": "assets/mug-1200.webp",
+          "1600": "assets/mug-1600.webp"
+        },
+        "alt": "A pale blue mug with a simple handle",
+        "mime": "image/webp",
+        "name": "mug.jpg",
+        "bytes": 33552,
+        "width": 1600,
+        "height": 1067
+      },
+      "leafbowl": {
+        "path": "assets/leafbowl-1600.webp",
+        "widths": {
+          "400": "assets/leafbowl-400.webp",
+          "800": "assets/leafbowl-800.webp",
+          "1200": "assets/leafbowl-1200.webp",
+          "1600": "assets/leafbowl-1600.webp"
+        },
+        "alt": "A terracotta bowl with leaves painted inside",
+        "mime": "image/webp",
+        "name": "leafbowl.jpg",
+        "bytes": 18654,
+        "width": 1600,
+        "height": 900
+      },
+      "plates": {
+        "path": "assets/plates-1600.webp",
+        "widths": {
+          "400": "assets/plates-400.webp",
+          "800": "assets/plates-800.webp",
+          "1200": "assets/plates-1200.webp",
+          "1600": "assets/plates-1600.webp"
+        },
+        "alt": "Grey-green plates with a bare clay rim",
+        "mime": "image/webp",
+        "name": "plates.jpg",
+        "bytes": 74038,
+        "width": 1600,
+        "height": 2400
+      },
+      "planter": {
+        "path": "assets/planter-1600.webp",
+        "widths": {
+          "400": "assets/planter-400.webp",
+          "800": "assets/planter-800.webp",
+          "1200": "assets/planter-1200.webp",
+          "1600": "assets/planter-1600.webp"
+        },
+        "alt": "A white planter with green leaves, standing on small feet",
+        "mime": "image/webp",
+        "name": "planter.jpg",
+        "bytes": 32296,
+        "width": 1600,
+        "height": 1067
+      },
+      "teapot": {
+        "path": "assets/teapot-1600.webp",
+        "widths": {
+          "400": "assets/teapot-400.webp",
+          "800": "assets/teapot-800.webp",
+          "1200": "assets/teapot-1200.webp",
+          "1600": "assets/teapot-1600.webp"
+        },
+        "alt": "A red clay teapot",
+        "mime": "image/webp",
+        "name": "teapot.jpg",
+        "bytes": 161158,
+        "width": 1600,
+        "height": 2398
+      },
+      "tumbler": {
+        "path": "assets/tumbler-1600.webp",
+        "widths": {
+          "400": "assets/tumbler-400.webp",
+          "800": "assets/tumbler-800.webp",
+          "1200": "assets/tumbler-1200.webp",
+          "1600": "assets/tumbler-1600.webp"
+        },
+        "alt": "A cream tumbler with blue splashes",
+        "mime": "image/webp",
+        "name": "tumbler.jpg",
+        "bytes": 43496,
+        "width": 1600,
+        "height": 1200
+      },
+      "vase": {
+        "path": "assets/vase-1600.webp",
+        "widths": {
+          "400": "assets/vase-400.webp",
+          "800": "assets/vase-800.webp",
+          "1200": "assets/vase-1200.webp",
+          "1600": "assets/vase-1600.webp"
+        },
+        "alt": "Two white vases with red berries",
+        "mime": "image/webp",
+        "name": "vase.jpg",
+        "bytes": 53028,
+        "width": 1600,
+        "height": 2099
+      },
+      "bluecup": {
+        "path": "assets/bluecup-1600.webp",
+        "widths": {
+          "400": "assets/bluecup-400.webp",
+          "800": "assets/bluecup-800.webp",
+          "1200": "assets/bluecup-1200.webp",
+          "1600": "assets/bluecup-1600.webp"
+        },
+        "alt": "A blue glazed cup leaning on a clay one",
+        "mime": "image/webp",
+        "name": "bluecup.jpg",
+        "bytes": 81098,
+        "width": 1600,
+        "height": 2327
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Speckled round cup",
+          "image": "asset:cup",
+          "description": "Fits in two hands. Holds 220 ml of tea and keeps it warm for longer than you expect.",
+          "price_minor": 65000,
+          "stock_quantity": 14,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Morning mug, pale blue",
+          "image": "asset:mug",
+          "description": "The one with the good handle. 320 ml, with a bare clay foot.",
+          "price_minor": 85000,
+          "stock_quantity": 9,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Leaf bowl",
+          "image": "asset:leafbowl",
+          "description": "Red clay outside, painted leaves inside. For salad, or for keys.",
+          "price_minor": 125000,
+          "stock_quantity": 6,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Plates with a bare rim, set of 4",
+          "image": "asset:plates",
+          "description": "Grey-green glaze that stops just before the edge. 24 cm across.",
+          "price_minor": 340000,
+          "stock_quantity": 5,
+          "compare_at_minor": 390000
+        },
+        {
+          "name": "Planter on three feet",
+          "image": "asset:planter",
+          "description": "Hand-painted leaves and a hole for water. Stands 16 cm tall.",
+          "price_minor": 145000,
+          "stock_quantity": 7,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Red clay teapot",
+          "image": "asset:teapot",
+          "description": "Unglazed, so it remembers your tea. Choose one kind and stay loyal. 500 ml.",
+          "price_minor": 220000,
+          "stock_quantity": 3,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Splash tumbler",
+          "image": "asset:tumbler",
+          "description": "Cream glaze with blue thrown at it from a distance. 250 ml.",
+          "price_minor": 60000,
+          "stock_quantity": 16,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Pair of white vases",
+          "image": "asset:vase",
+          "description": "One tall and one short. They look best with almost nothing in them.",
+          "price_minor": 260000,
+          "stock_quantity": 4,
+          "compare_at_minor": 300000
+        }
+      ]
+    }
+  }
+}
