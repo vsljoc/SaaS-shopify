@@ -1,0 +1,1447 @@
+{
+  "format": 1,
+  "key": "maison-portrait",
+  "kind": "ecommerce",
+  "name": "Maison Portrait",
+  "description": "A black and white portrait house that sells gift vouchers and signed prints: full-screen portraits, sittings with prices, an archive strip, a guest book and a booking form with dates.",
+  "style": "ecommerce-editorial-boutique",
+  "palette": {
+    "canvas": "#fbfaf8",
+    "surface": "#f0eeea",
+    "ink": "#141414",
+    "accent": "#141414"
+  },
+  "based_on": "ecommerce-editorial-boutique",
+  "sort_order": 14,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Maison Portrait | Black and white portraits",
+        "seo_description": "Portrait sittings, gift vouchers and signed prints in black and white.",
+        "sections": [
+          {
+            "id": "mp-hero",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 7,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 40,
+              "align": "bottom-left",
+              "pager": "numbers",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "mp-hero-1",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Portrait house",
+                  "heading": "The light stays on you",
+                  "text": "Black and white portraits made slowly, by hand, in a room built for light.",
+                  "button_label": "Give a portrait",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/shop"
+                  },
+                  "image": "asset:profile",
+                  "focus_y": 35
+                }
+              },
+              {
+                "id": "mp-hero-2",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Sessions",
+                  "heading": "An hour that outlives the year",
+                  "text": "One photographer, one sitter and four lamps.",
+                  "button_label": "Book a sitting",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "sitting",
+                    "url": null
+                  },
+                  "image": "asset:turtle",
+                  "focus_y": 30
+                }
+              },
+              {
+                "id": "mp-hero-3",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Prints",
+                  "heading": "Signed, numbered, framed",
+                  "text": "Small editions on cotton paper.",
+                  "button_label": "See the prints",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/shop"
+                  },
+                  "image": "asset:misty",
+                  "focus_y": 35
+                }
+              }
+            ]
+          },
+          {
+            "id": "mp-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "A portrait is a small ceremony",
+              "body": "<p>You arrive, you have a coffee, you choose what to wear. Then the room goes dark and the lamps come up one at a time. We have worked this way since the house opened and have never found a better one.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": "house"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "Vouchers and prints",
+              "text": "A sitting to give, or a picture to hang.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "none",
+              "fit": "cover",
+              "show_search": false,
+              "background": "",
+              "anchor": "shop"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-sit",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Choose a sitting",
+              "text": "",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "sittings",
+              "overlay_position": "center"
+            },
+            "blocks": [
+              {
+                "id": "mp-sit-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:collar",
+                  "title": "For one",
+                  "subtitle": "One hour, two pictures",
+                  "link": {
+                    "kind": "page",
+                    "page": "sitting",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mp-sit-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:laughs",
+                  "title": "For two",
+                  "subtitle": "Ninety minutes, three pictures",
+                  "link": {
+                    "kind": "page",
+                    "page": "sitting",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mp-sit-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:young",
+                  "title": "For the family",
+                  "subtitle": "Two hours, five pictures",
+                  "link": {
+                    "kind": "page",
+                    "page": "sitting",
+                    "url": null
+                  }
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-gift",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:seal",
+              "heading": "A gift that takes an hour to open",
+              "body": "<p>Our voucher arrives in a sealed envelope with a hand-written card. It is valid for two years, for any sitting, and the person you give it to chooses the day.</p>",
+              "button_label": "Choose a voucher",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "gift"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mp-gal",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the archive",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "archive"
+            },
+            "blocks": [
+              {
+                "id": "mp-gal-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:elder",
+                  "caption": "Henri, baker",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:wrist",
+                  "caption": "Nadia, dancer",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bearded",
+                  "caption": "Marc, sculptor",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:glasses",
+                  "caption": "Odile",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:farmer",
+                  "caption": "Paul, gardener",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:thoughtbw",
+                  "caption": "Claire, pianist",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sage",
+                  "caption": "Anton",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mp-gal-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hairbw",
+                  "caption": "Lena",
+                  "category": ""
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "From our guest book",
+              "heading": "",
+              "layout": "slider",
+              "background": "",
+              "anchor": "reviews",
+              "image": "asset:shadowman",
+              "overlay": 60
+            },
+            "blocks": [
+              {
+                "id": "mp-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My father has hated every photograph of himself for seventy years. This one hangs over his table.",
+                  "name": "Juliette B.",
+                  "role": "Voucher for a birthday",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "mp-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "It was quiet, it was dark and I have never felt so looked after.",
+                  "name": "Thomas R.",
+                  "role": "Portrait for one",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "mp-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "We went in with three restless children and came out with one perfect picture.",
+                  "name": "The Aubert family",
+                  "role": "Family portrait",
+                  "stars": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "sitting",
+        "title": "Sittings",
+        "seo_title": "Sittings and prices | Maison Portrait",
+        "seo_description": "Portraits for one, for two and for families, with everything included.",
+        "sections": [
+          {
+            "id": "mp-s",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sittings",
+              "text": "Everything is included: the preparation, the lamps and the print.",
+              "layout": "boxes",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "mp-s-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:collar",
+                  "title": "Portrait for one",
+                  "text": "An hour under the lamps, with time to settle.",
+                  "points": "Make-up and hair included\nTwo retouched pictures\nOne signed print, 24 x 30 cm\nFiles for personal use",
+                  "price": "₹18,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask for a day"
+                }
+              },
+              {
+                "id": "mp-s-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:laughs",
+                  "title": "Portrait for two",
+                  "text": "For couples, sisters, old friends and new parents.",
+                  "points": "Make-up and hair for both\nThree retouched pictures\nTwo signed prints, 24 x 30 cm\nFiles for personal use",
+                  "price": "₹28,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask for a day"
+                }
+              },
+              {
+                "id": "mp-s-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:young",
+                  "title": "The family",
+                  "text": "Up to seven people, three generations if you can gather them.",
+                  "points": "Two hours with a break\nFive retouched pictures\nOne framed print, 40 x 50 cm\nFiles for personal use",
+                  "price": "₹42,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask for a day"
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How a sitting unfolds",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "mp-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Arrive",
+                  "text": "Coffee, a chat and a look at what you brought to wear."
+                }
+              },
+              {
+                "id": "mp-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Prepare",
+                  "text": "Make-up and hair for the lamps, which like a little more than daylight does."
+                }
+              },
+              {
+                "id": "mp-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Sit",
+                  "text": "The room goes dark. Your photographer builds the light around you."
+                }
+              },
+              {
+                "id": "mp-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Choose",
+                  "text": "You pick your pictures the same day, on a large screen, without hurry."
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a day",
+              "text": "Tell us who the portrait is for and when you would like to come. Holding a voucher? Write its number in the message.",
+              "email": "bonjour@maison.example",
+              "phone": "+91 98765 43210",
+              "address": "12 Gallery Lane, first floor\nKala Ghoda, Mumbai 400001\nTuesday to Saturday, 11 am to 7 pm",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Mumbai"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Portrait for one\nPortrait for two\nFamily portrait\nBusiness portrait\nI have a gift voucher",
+              "form_choice_label": "Which sitting?",
+              "form_date": true,
+              "submit_label": "Ask for this day",
+              "success_text": "Thank you! We will confirm your day within one working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Preferred day"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "The house",
+        "seo_title": "The house | Maison Portrait",
+        "seo_description": "How we work, with four lamps and no hurry.",
+        "sections": [
+          {
+            "id": "mp-ah",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Four lamps and a lot of patience",
+              "text": "The house has always worked in black and white.",
+              "image": "asset:photog",
+              "layout": "overlay",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 520,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "mp-a1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:wallf",
+              "heading": "The house",
+              "body": "<p>We began with one room and a borrowed camera. The room is larger now, but the method is the same: continuous light, so you can see what we see, and no hurry.</p><p>Every picture is retouched by a person, printed on cotton paper and signed on the back.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          },
+          {
+            "id": "mp-a2",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:gilt",
+              "heading": "The frames",
+              "body": "<p>Our frames are made by a family workshop two streets away. Choose black, natural oak or gilt. They are sealed at the back and ready to hang.</p>",
+              "button_label": "See the prints",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Maison Portrait",
+        "seo_description": "Write to us about vouchers, prints or business portraits.",
+        "sections": [
+          {
+            "id": "mp-cc",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to the house",
+              "text": "For vouchers, prints, business portraits or simply a question.",
+              "email": "bonjour@maison.example",
+              "phone": "+91 98765 43210",
+              "address": "12 Gallery Lane, first floor\nKala Ghoda, Mumbai 400001\nTuesday to Saturday, 11 am to 7 pm",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Mumbai"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "",
+              "form_date": false,
+              "submit_label": "Send",
+              "success_text": "Thank you! We will reply within one working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "faq",
+        "title": "Questions",
+        "seo_title": "Questions | Maison Portrait",
+        "seo_description": "Vouchers, clothes, prints and how long everything takes.",
+        "sections": [
+          {
+            "id": "mp-f",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "mp-f-1",
+                "type": "question",
+                "settings": {
+                  "question": "How long is a voucher valid?",
+                  "answer": "Two years from the day you buy it. If life gets in the way, write to us and we will extend it once."
+                }
+              },
+              {
+                "id": "mp-f-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is the voucher sent by post?",
+                  "answer": "Yes, in a sealed envelope, within three working days. Ask for a file by email if you need it sooner."
+                }
+              },
+              {
+                "id": "mp-f-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I exchange a voucher for a different sitting?",
+                  "answer": "Yes. You pay or receive only the difference."
+                }
+              },
+              {
+                "id": "mp-f-4",
+                "type": "question",
+                "settings": {
+                  "question": "What should I wear?",
+                  "answer": "Plain, dark and comfortable. Bring two or three things and we will choose together."
+                }
+              },
+              {
+                "id": "mp-f-5",
+                "type": "question",
+                "settings": {
+                  "question": "Do you photograph in colour?",
+                  "answer": "Not in this house. It keeps our life simple and your picture timeless."
+                }
+              },
+              {
+                "id": "mp-f-6",
+                "type": "question",
+                "settings": {
+                  "question": "Are the prints numbered?",
+                  "answer": "The editions are. Each is signed and numbered by hand, in runs of thirty."
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Shipping and returns",
+        "seo_title": "Shipping and returns | Maison Portrait",
+        "seo_description": "How vouchers and prints travel, and what happens if something breaks.",
+        "sections": [
+          {
+            "id": "mp-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Shipping and returns",
+              "body": "<p>Vouchers leave within three working days. Framed prints are made to order and take ten to fourteen days. Both travel in rigid packaging with tracking.</p><p>If a print or a frame arrives damaged, send us a picture within seven days and we will make it again at no cost.</p><p>Unused vouchers can be returned within thirty days. Prints are made for you, so we cannot take them back unless something is wrong.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 96,
+                "bottom": 96
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Maison Portrait",
+        "description": "Black and white portraits, gift vouchers and signed prints."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfaf8",
+          "surface": "#f0eeea",
+          "ink": "#141414",
+          "accent": "#141414"
+        },
+        "heading_font": "instrument-serif",
+        "body_font": "work-sans",
+        "radius": 0,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Shop",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Sittings",
+            "link": {
+              "kind": "page",
+              "page": "sitting",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The house",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Sittings",
+            "link": {
+              "kind": "page",
+              "page": "sitting",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The house",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Questions",
+            "link": {
+              "kind": "page",
+              "page": "faq",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Shipping and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f5",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Gift vouchers, posted in three days",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Maison Portrait",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Book a sitting",
+            "cta_link": {
+              "kind": "page",
+              "page": "sitting",
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Maison Portrait",
+            "text": "Black and white portraits, made slowly.",
+            "email": "bonjour@maison.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "12 Gallery Lane, Kala Ghoda\nMumbai 400001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I have a question about a sitting",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Shop",
+                "label_1": "Vouchers and prints",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "Gift a sitting",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#gift"
+                },
+                "label_3": "From the archive",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#archive"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "shadowman": {
+        "path": "assets/shadowman-1600.webp",
+        "widths": {
+          "400": "assets/shadowman-400.webp",
+          "800": "assets/shadowman-800.webp",
+          "1200": "assets/shadowman-1200.webp",
+          "1600": "assets/shadowman-1600.webp"
+        },
+        "alt": "A man turning away into shadow in black and white",
+        "mime": "image/webp",
+        "name": "shadowman.jpg",
+        "bytes": 52900,
+        "width": 1600,
+        "height": 2400
+      },
+      "turtle": {
+        "path": "assets/turtle-1600.webp",
+        "widths": {
+          "400": "assets/turtle-400.webp",
+          "800": "assets/turtle-800.webp",
+          "1200": "assets/turtle-1200.webp",
+          "1600": "assets/turtle-1600.webp"
+        },
+        "alt": "A man in a dark roll-neck and jacket in black and white",
+        "mime": "image/webp",
+        "name": "turtle.jpg",
+        "bytes": 65590,
+        "width": 1600,
+        "height": 2400
+      },
+      "bearded": {
+        "path": "assets/bearded-1600.webp",
+        "widths": {
+          "400": "assets/bearded-400.webp",
+          "800": "assets/bearded-800.webp",
+          "1200": "assets/bearded-1200.webp",
+          "1600": "assets/bearded-1600.webp"
+        },
+        "alt": "A bearded man in a black jumper in black and white",
+        "mime": "image/webp",
+        "name": "bearded.jpg",
+        "bytes": 63186,
+        "width": 1600,
+        "height": 2400
+      },
+      "wrist": {
+        "path": "assets/wrist-1600.webp",
+        "widths": {
+          "400": "assets/wrist-400.webp",
+          "800": "assets/wrist-800.webp",
+          "1200": "assets/wrist-1200.webp",
+          "1600": "assets/wrist-1600.webp"
+        },
+        "alt": "A woman in a necklace raising her hand in black and white",
+        "mime": "image/webp",
+        "name": "wrist.jpg",
+        "bytes": 87886,
+        "width": 1600,
+        "height": 2400
+      },
+      "collar": {
+        "path": "assets/collar-1600.webp",
+        "widths": {
+          "400": "assets/collar-400.webp",
+          "800": "assets/collar-800.webp",
+          "1200": "assets/collar-1200.webp",
+          "1600": "assets/collar-1600.webp"
+        },
+        "alt": "A woman with her hair tied back in black and white",
+        "mime": "image/webp",
+        "name": "collar.jpg",
+        "bytes": 570330,
+        "width": 1600,
+        "height": 2400
+      },
+      "profile": {
+        "path": "assets/profile-1600.webp",
+        "widths": {
+          "400": "assets/profile-400.webp",
+          "800": "assets/profile-800.webp",
+          "1200": "assets/profile-1200.webp",
+          "1600": "assets/profile-1600.webp"
+        },
+        "alt": "A woman with long dark hair in side light",
+        "mime": "image/webp",
+        "name": "profile.jpg",
+        "bytes": 25480,
+        "width": 1600,
+        "height": 2123
+      },
+      "misty": {
+        "path": "assets/misty-1600.webp",
+        "widths": {
+          "400": "assets/misty-400.webp",
+          "800": "assets/misty-800.webp",
+          "1200": "assets/misty-1200.webp",
+          "1600": "assets/misty-1600.webp"
+        },
+        "alt": "A woman with curly hair in soft fog in black and white",
+        "mime": "image/webp",
+        "name": "misty.jpg",
+        "bytes": 53808,
+        "width": 1600,
+        "height": 2000
+      },
+      "laughs": {
+        "path": "assets/laughs-1600.webp",
+        "widths": {
+          "400": "assets/laughs-400.webp",
+          "800": "assets/laughs-800.webp",
+          "1200": "assets/laughs-1200.webp",
+          "1600": "assets/laughs-1600.webp"
+        },
+        "alt": "A smiling woman in low light in black and white",
+        "mime": "image/webp",
+        "name": "laughs.jpg",
+        "bytes": 705708,
+        "width": 1600,
+        "height": 2400
+      },
+      "glasses": {
+        "path": "assets/glasses-1600.webp",
+        "widths": {
+          "400": "assets/glasses-400.webp",
+          "800": "assets/glasses-800.webp",
+          "1200": "assets/glasses-1200.webp",
+          "1600": "assets/glasses-1600.webp"
+        },
+        "alt": "A woman in dark glasses on black",
+        "mime": "image/webp",
+        "name": "glasses.jpg",
+        "bytes": 56416,
+        "width": 1600,
+        "height": 2191
+      },
+      "young": {
+        "path": "assets/young-1600.webp",
+        "widths": {
+          "400": "assets/young-400.webp",
+          "800": "assets/young-800.webp",
+          "1200": "assets/young-1200.webp",
+          "1600": "assets/young-1600.webp"
+        },
+        "alt": "A father with a child on his shoulders and the mother laughing",
+        "mime": "image/webp",
+        "name": "young.jpg",
+        "bytes": 180892,
+        "width": 1600,
+        "height": 2400
+      },
+      "elder": {
+        "path": "assets/elder-1600.webp",
+        "widths": {
+          "400": "assets/elder-400.webp",
+          "800": "assets/elder-800.webp",
+          "1200": "assets/elder-1200.webp",
+          "1600": "assets/elder-1600.webp"
+        },
+        "alt": "An old man with a lined face in black and white",
+        "mime": "image/webp",
+        "name": "elder.jpg",
+        "bytes": 224656,
+        "width": 1600,
+        "height": 2397
+      },
+      "farmer": {
+        "path": "assets/farmer-1600.webp",
+        "widths": {
+          "400": "assets/farmer-400.webp",
+          "800": "assets/farmer-800.webp",
+          "1200": "assets/farmer-1200.webp",
+          "1600": "assets/farmer-1600.webp"
+        },
+        "alt": "A smiling old man in a straw hat in black and white",
+        "mime": "image/webp",
+        "name": "farmer.jpg",
+        "bytes": 264358,
+        "width": 1600,
+        "height": 2400
+      },
+      "sage": {
+        "path": "assets/sage-1600.webp",
+        "widths": {
+          "400": "assets/sage-400.webp",
+          "800": "assets/sage-800.webp",
+          "1200": "assets/sage-1200.webp",
+          "1600": "assets/sage-1600.webp"
+        },
+        "alt": "A man with a long white beard in black and white",
+        "mime": "image/webp",
+        "name": "sage.jpg",
+        "bytes": 370890,
+        "width": 1600,
+        "height": 2397
+      },
+      "wallf": {
+        "path": "assets/wallf-1600.webp",
+        "widths": {
+          "400": "assets/wallf-400.webp",
+          "800": "assets/wallf-800.webp",
+          "1200": "assets/wallf-1200.webp",
+          "1600": "assets/wallf-1600.webp"
+        },
+        "alt": "Small framed pictures on a grey wall",
+        "mime": "image/webp",
+        "name": "wallf.jpg",
+        "bytes": 46592,
+        "width": 1600,
+        "height": 1200
+      },
+      "gilt": {
+        "path": "assets/gilt-1600.webp",
+        "widths": {
+          "400": "assets/gilt-400.webp",
+          "800": "assets/gilt-800.webp",
+          "1200": "assets/gilt-1200.webp",
+          "1600": "assets/gilt-1600.webp"
+        },
+        "alt": "Gilded picture frames leaning together",
+        "mime": "image/webp",
+        "name": "gilt.jpg",
+        "bytes": 104606,
+        "width": 1600,
+        "height": 1200
+      },
+      "seal": {
+        "path": "assets/seal-1600.webp",
+        "widths": {
+          "400": "assets/seal-400.webp",
+          "800": "assets/seal-800.webp",
+          "1200": "assets/seal-1200.webp",
+          "1600": "assets/seal-1600.webp"
+        },
+        "alt": "A paper envelope closed with a wax seal",
+        "mime": "image/webp",
+        "name": "seal.jpg",
+        "bytes": 93588,
+        "width": 1600,
+        "height": 1188
+      },
+      "ribbon": {
+        "path": "assets/ribbon-1600.webp",
+        "widths": {
+          "400": "assets/ribbon-400.webp",
+          "800": "assets/ribbon-800.webp",
+          "1200": "assets/ribbon-1200.webp",
+          "1600": "assets/ribbon-1600.webp"
+        },
+        "alt": "White envelopes tied with a grey ribbon beside a pencil",
+        "mime": "image/webp",
+        "name": "ribbon.jpg",
+        "bytes": 92334,
+        "width": 1600,
+        "height": 1068
+      },
+      "card": {
+        "path": "assets/card-1600.webp",
+        "widths": {
+          "400": "assets/card-400.webp",
+          "800": "assets/card-800.webp",
+          "1200": "assets/card-1200.webp",
+          "1600": "assets/card-1600.webp"
+        },
+        "alt": "A blank card and an envelope in sunlight",
+        "mime": "image/webp",
+        "name": "card.jpg",
+        "bytes": 71524,
+        "width": 1600,
+        "height": 1067
+      },
+      "hairbw": {
+        "path": "assets/hairbw-1600.webp",
+        "widths": {
+          "400": "assets/hairbw-400.webp",
+          "800": "assets/hairbw-800.webp",
+          "1200": "assets/hairbw-1200.webp",
+          "1600": "assets/hairbw-1600.webp"
+        },
+        "alt": "A woman with her hair in motion in black and white",
+        "mime": "image/webp",
+        "name": "hairbw.jpg",
+        "bytes": 168444,
+        "width": 1600,
+        "height": 2400
+      },
+      "thoughtbw": {
+        "path": "assets/thoughtbw-1600.webp",
+        "widths": {
+          "400": "assets/thoughtbw-400.webp",
+          "800": "assets/thoughtbw-800.webp",
+          "1200": "assets/thoughtbw-1200.webp",
+          "1600": "assets/thoughtbw-1600.webp"
+        },
+        "alt": "A woman resting her chin on her hand in black and white",
+        "mime": "image/webp",
+        "name": "thoughtbw.jpg",
+        "bytes": 41754,
+        "width": 1600,
+        "height": 2240
+      },
+      "photog": {
+        "path": "assets/photog-1600.webp",
+        "widths": {
+          "400": "assets/photog-400.webp",
+          "800": "assets/photog-800.webp",
+          "1200": "assets/photog-1200.webp",
+          "1600": "assets/photog-1600.webp"
+        },
+        "alt": "A photographer at work on a white set",
+        "mime": "image/webp",
+        "name": "photog.jpg",
+        "bytes": 45964,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Gift voucher: portrait for one",
+          "image": "asset:seal",
+          "description": "A one-hour sitting for one person, with make-up, two retouched pictures and a signed print. Sent by post in a sealed envelope and valid for two years.",
+          "price_minor": 1800000,
+          "stock_quantity": 50,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Gift voucher: portrait for two",
+          "image": "asset:ribbon",
+          "description": "A ninety-minute sitting for two, with three retouched pictures and two signed prints. Sent by post and valid for two years.",
+          "price_minor": 2800000,
+          "stock_quantity": 50,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Gift voucher: the family",
+          "image": "asset:card",
+          "description": "A two-hour sitting for up to seven people, with five retouched pictures and a framed print. Sent by post and valid for two years.",
+          "price_minor": 4200000,
+          "stock_quantity": 30,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Print no. 12, Profile",
+          "image": "asset:profile",
+          "description": "Signed and numbered edition of thirty on cotton paper, 30 x 40 cm, in a black frame.",
+          "price_minor": 1450000,
+          "stock_quantity": 12,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Print no. 18, The baker",
+          "image": "asset:elder",
+          "description": "Signed and numbered edition of thirty on cotton paper, 30 x 40 cm, in a black frame.",
+          "price_minor": 1450000,
+          "stock_quantity": 9,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Print no. 21, In motion",
+          "image": "asset:hairbw",
+          "description": "Signed and numbered edition of thirty on cotton paper, 40 x 50 cm, in a black frame.",
+          "price_minor": 1950000,
+          "stock_quantity": 7,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Print no. 24, Fog",
+          "image": "asset:misty",
+          "description": "Signed and numbered edition of thirty on cotton paper, 40 x 50 cm, in an oak frame.",
+          "price_minor": 1950000,
+          "stock_quantity": 11,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Print no. 30, The gardener",
+          "image": "asset:farmer",
+          "description": "Signed and numbered edition of thirty on cotton paper, 24 x 30 cm, unframed.",
+          "price_minor": 850000,
+          "stock_quantity": 20,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}

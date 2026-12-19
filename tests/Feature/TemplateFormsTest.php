@@ -48,6 +48,7 @@ class TemplateFormsTest extends TestCase
         'meadow-weddings' => ['dynamic_website', 2],
         'lumiere-photo' => ['dynamic_website', 1],
         'pixel-production' => ['dynamic_website', 1],
+        'maison-portrait' => ['ecommerce', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
