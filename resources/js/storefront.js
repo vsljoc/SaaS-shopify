@@ -728,7 +728,23 @@
       if (form.elements.q) form.elements.q.value = '';
       steps(); apply(); form.scrollIntoView({ block: 'center' });
     });
-    steps();
+    // The address decides what shows, also when the browser brings the page back with old field values.
+    const read = () => {
+      const query = new URLSearchParams(window.location.search);
+      const deal = query.get('deal') || (query.get('budget') || '').split('-')[0];
+      const pick = $$('input[type="radio"]', form).find((r) => r.value === deal) || form.querySelector('input[type="radio"]');
+      if (pick) pick.checked = true;
+      ['beds', 'budget', 'sort'].forEach((name) => {
+        const el = form.elements[name];
+        if (!el) return;
+        groups.forEach((g) => budget.append(g));
+        const at = Array.from(el.options).findIndex((o) => o.value === (query.get(name) || ''));
+        el.selectedIndex = Math.max(0, at);
+      });
+      if (form.elements.q) form.elements.q.value = query.get('q') || '';
+      steps(); apply();
+    };
+    if (editing) steps(); else window.addEventListener('pageshow', read);
   });
 
   // A form opened from a button about one thing (?about=): go to the form, and let the visitor drop it.
