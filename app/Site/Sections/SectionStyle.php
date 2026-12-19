@@ -423,6 +423,9 @@ final class SectionStyle
             $vars['--display-weight'] = '400';
             $vars['--title-weight'] = '400';
         }
+        if (Fonts::capitalsOnly($site['heading_font'] ?? null)) {
+            $vars['--font-book'] = 'var(--font-text)';
+        }
         if (Fonts::needsRoom($site['heading_font'] ?? null)) {
             $vars['--display-track'] = '0em';
         }

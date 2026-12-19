@@ -1,0 +1,643 @@
+{
+  "format": 1,
+  "key": "ek-panna",
+  "kind": "dynamic_website",
+  "name": "Ek Panna",
+  "description": "A one-page portfolio in two colours: the projects are a list of huge titles whose pictures follow your pointer, then who you are, past jobs, prices and a project form.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#ffd3dc",
+    "surface": "#ffc2ce",
+    "ink": "#620417",
+    "accent": "#620417"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 18,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Ira Sen | Graphic designer, Kolkata",
+        "seo_description": "Posters, packaging, books and signs by Ira Sen. See the work and write to me.",
+        "sections": [
+          {
+            "id": "ep-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ira Sen draws letters",
+              "text": "Graphic designer in Kolkata. Posters, packaging, books and signs, mostly for people who make things with their hands.",
+              "image": null,
+              "layout": "auto",
+              "button_label": "See the work",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#work"
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 600,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "ep-work",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "limit": 8,
+              "layout": "index",
+              "card_icon": "none",
+              "cue_label": "",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ep-about",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:portrait",
+              "heading": "One person, one table",
+              "body": "<p>I studied printmaking, then spent six years in other people's studios learning what I did not want to do.</p><p>Since 2021 I work alone. That means you talk to the person who draws, changes take a day and not a meeting, and I take on two projects at a time.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "accent",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ep-past",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Before this",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "past"
+            },
+            "blocks": [
+              {
+                "id": "ep-past-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2021 to now",
+                  "title": "On my own",
+                  "text": "Identity, books and packaging for small makers.",
+                  "tag": "Kolkata",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ep-past-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2018 to 2021",
+                  "title": "Senior designer, a branding studio",
+                  "text": "Led packaging for food and tea. Learned to say no politely.",
+                  "tag": "Mumbai",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ep-past-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2015 to 2018",
+                  "title": "Designer, a publishing house",
+                  "text": "Forty-one book covers. Nine of them good.",
+                  "tag": "New Delhi",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ep-past-4",
+                "type": "entry",
+                "settings": {
+                  "date": "2011 to 2015",
+                  "title": "BFA in printmaking",
+                  "text": "Ink under the fingernails, permanently.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ep-do",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What I can do for you",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "services"
+            },
+            "blocks": [
+              {
+                "id": "ep-do-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Identity",
+                  "text": "A name, a mark, two colours and rules short enough to remember.",
+                  "price": "from ₹85,000"
+                }
+              },
+              {
+                "id": "ep-do-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Packaging",
+                  "text": "From the first sketch to standing beside the printer.",
+                  "price": "from ₹60,000"
+                }
+              },
+              {
+                "id": "ep-do-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Books and posters",
+                  "text": "Covers, layouts and one-off prints.",
+                  "price": "from ₹25,000"
+                }
+              },
+              {
+                "id": "ep-do-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Lettering on walls",
+                  "text": "Painted by hand, with a helper and a ladder.",
+                  "price": "Ask me"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ep-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me what you are making",
+              "text": "Two lines are enough. I answer every message, usually within two days.",
+              "email": "ira@ekpanna.example",
+              "phone": "",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": false,
+              "form_message": true,
+              "form_choices": "Identity\nPackaging\nA book or a poster\nLettering on a wall\nNot sure yet",
+              "form_choice_label": "What do you need?",
+              "form_date": false,
+              "submit_label": "Send it",
+              "success_text": "Got it, thank you. I will write back within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_choices2": "Under ₹50,000\n₹50,000 to ₹1 lakh\n₹1 lakh to ₹3 lakh\nMore than ₹3 lakh",
+              "form_choice2_label": "Budget, roughly"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Ira Sen",
+        "description": "Ira Sen is a graphic designer in Kolkata. Posters, packaging, books and signs."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffd3dc",
+          "surface": "#ffc2ce",
+          "ink": "#620417",
+          "accent": "#620417"
+        },
+        "heading_font": "bebas-neue",
+        "body_font": "ibm-plex-sans",
+        "base_size": 17,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Work",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#work"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Services",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#services"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Write to me",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#contact"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Work",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#work"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Write to me",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#contact"
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Ira Sen",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Ira Sen",
+            "text": "Posters, packaging, books and signs.",
+            "email": "ira@ekpanna.example",
+            "phone": "",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "",
+            "whatsapp": "",
+            "whatsapp_message": "",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Elsewhere",
+                "label_1": "See the work",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#work"
+                },
+                "label_2": "Past work",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#past"
+                },
+                "label_3": "Prices",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#services"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "shapes": {
+        "path": "assets/shapes-1600.webp",
+        "widths": {
+          "400": "assets/shapes-400.webp",
+          "800": "assets/shapes-800.webp",
+          "1200": "assets/shapes-1200.webp",
+          "1600": "assets/shapes-1600.webp"
+        },
+        "alt": "A poster of bold circles and diagonals in blue, orange and yellow",
+        "mime": "image/webp",
+        "name": "shapes.jpg",
+        "bytes": 117304,
+        "width": 1600,
+        "height": 2560
+      },
+      "boxes": {
+        "path": "assets/boxes-1600.webp",
+        "widths": {
+          "400": "assets/boxes-400.webp",
+          "800": "assets/boxes-800.webp",
+          "1200": "assets/boxes-1200.webp",
+          "1600": "assets/boxes-1600.webp"
+        },
+        "alt": "Two plain kraft boxes on a tan background",
+        "mime": "image/webp",
+        "name": "boxes.jpg",
+        "bytes": 15954,
+        "width": 1600,
+        "height": 1067
+      },
+      "letters": {
+        "path": "assets/letters-1600.webp",
+        "widths": {
+          "400": "assets/letters-400.webp",
+          "800": "assets/letters-800.webp",
+          "1200": "assets/letters-1200.webp",
+          "1600": "assets/letters-1600.webp"
+        },
+        "alt": "A white wall covered in raised letters",
+        "mime": "image/webp",
+        "name": "letters.jpg",
+        "bytes": 113482,
+        "width": 1600,
+        "height": 2133
+      },
+      "bottle": {
+        "path": "assets/bottle-1600.webp",
+        "widths": {
+          "400": "assets/bottle-400.webp",
+          "800": "assets/bottle-800.webp",
+          "1200": "assets/bottle-1200.webp",
+          "1600": "assets/bottle-1600.webp"
+        },
+        "alt": "An amber soap bottle lying in soft sand",
+        "mime": "image/webp",
+        "name": "bottle.jpg",
+        "bytes": 10154,
+        "width": 1600,
+        "height": 900
+      },
+      "moons": {
+        "path": "assets/moons-1600.webp",
+        "widths": {
+          "400": "assets/moons-400.webp",
+          "800": "assets/moons-800.webp",
+          "1200": "assets/moons-1200.webp",
+          "1600": "assets/moons-1600.webp"
+        },
+        "alt": "A grid of half circles and dots on black",
+        "mime": "image/webp",
+        "name": "moons.jpg",
+        "bytes": 489462,
+        "width": 1600,
+        "height": 2000
+      },
+      "cookbook": {
+        "path": "assets/cookbook-1600.webp",
+        "widths": {
+          "400": "assets/cookbook-400.webp",
+          "800": "assets/cookbook-800.webp",
+          "1200": "assets/cookbook-1200.webp",
+          "1600": "assets/cookbook-1600.webp"
+        },
+        "alt": "A sketchbook page of drawn biscuits and pastries",
+        "mime": "image/webp",
+        "name": "cookbook.jpg",
+        "bytes": 127560,
+        "width": 1600,
+        "height": 2400
+      },
+      "portrait": {
+        "path": "assets/portrait-1600.webp",
+        "widths": {
+          "400": "assets/portrait-400.webp",
+          "800": "assets/portrait-800.webp",
+          "1200": "assets/portrait-1200.webp",
+          "1600": "assets/portrait-1600.webp"
+        },
+        "alt": "A woman in black sitting on a chair against a concrete wall",
+        "mime": "image/webp",
+        "name": "portrait.jpg",
+        "bytes": 110578,
+        "width": 1600,
+        "height": 2400
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "title": "Half Moon",
+          "summary": "Twelve record sleeves for a jazz label that prints three hundred of each.",
+          "image": "asset:moons"
+        },
+        {
+          "title": "Kaath",
+          "summary": "Boxes for a woodworker in Jodhpur. No ink, only the grain.",
+          "image": "asset:boxes"
+        },
+        {
+          "title": "Akshar Ghar",
+          "summary": "A wall of letters for a type museum, carved and then painted white.",
+          "image": "asset:letters"
+        },
+        {
+          "title": "Sunday Baker",
+          "summary": "Two hundred drawings for a cookbook about biscuits.",
+          "image": "asset:cookbook"
+        },
+        {
+          "title": "Resin",
+          "summary": "A soap bottle that looks like what is inside it.",
+          "image": "asset:bottle"
+        },
+        {
+          "title": "Utsav 24",
+          "summary": "Posters for a street festival, made to be read from a moving bus.",
+          "image": "asset:shapes"
+        }
+      ]
+    }
+  }
+}

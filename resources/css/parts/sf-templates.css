@@ -59,7 +59,7 @@ body[data-template="ecommerce-editorial-boutique"] .sf-hero { padding: clamp(16p
 body[data-template="ecommerce-editorial-boutique"] .sf-hero .wrap { gap: 28px clamp(32px, 5vw, 96px); }
 .tpl-ed-hero__text { padding-top: 22px; border-top: 1px solid var(--ink); }
 body[data-template="ecommerce-editorial-boutique"] .sf-hero h1 { font-size: clamp(40px, 10.4vw, 64px); line-height: 1.02; max-width: 15ch; }
-body[data-template="ecommerce-editorial-boutique"] .sf-hero p { max-width: 34ch; margin-top: 24px; color: var(--ink); font: italic 400 clamp(19px, 1rem + .5vw, 24px)/1.45 var(--font-display); }
+body[data-template="ecommerce-editorial-boutique"] .sf-hero p { max-width: 34ch; margin-top: 24px; color: var(--ink); font: italic 400 clamp(19px, 1rem + .5vw, 24px)/1.45 var(--font-book, var(--font-display)); }
 body[data-template="ecommerce-editorial-boutique"] .sf-hero h1[data-len="xlong"] { font-size: clamp(32px, 7vw, 48px); max-width: 22ch; }
 body[data-template="ecommerce-editorial-boutique"] .sf-hero h1, .tpl-ed-contact__title { text-wrap: balance; }
 /* From tablet up the split sits side by side, so the headline is on the first screen */
@@ -254,7 +254,7 @@ body[data-template="dynamic-creative-portfolio"] .sf-work__item p { max-width: 4
 body[data-template="dynamic-creative-portfolio"] .sf-story { border-top: 1px solid var(--ink); }
 body[data-template="dynamic-creative-portfolio"] .sf-story .sf-h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.05; }
 @media (min-width: 990px) { body[data-template="dynamic-creative-portfolio"] .sf-story .wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
-.tpl-book { max-width: 34ch; font: 400 clamp(22px, 1rem + 1.25vw, 34px)/1.26 var(--font-display); letter-spacing: -.005em; white-space: normal; }
+.tpl-book { max-width: 34ch; font: 400 clamp(22px, 1rem + 1.25vw, 34px)/1.26 var(--font-book, var(--font-display)); letter-spacing: -.005em; white-space: normal; }
 .tpl-book > p + p { margin-top: 0; text-indent: 1.6em; }
 
 /* Contact: the address as the largest line on the page */
@@ -279,7 +279,7 @@ body[data-template="dynamic-creative-portfolio"] .sf-article__media img { aspect
 .tpl-cr-body { display: grid; gap: 24px; }
 .tpl-cr-body > .sf-article__body { max-width: 36em; }
 @media (min-width: 990px) { .tpl-cr-body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; } .tpl-cr-body > .sf-article__body { grid-column: 5 / -1; } }
-.tpl-cr-body .sf-article__body > p:first-child { font: 400 clamp(24px, 1rem + 1vw, 32px)/1.3 var(--font-display); }
+.tpl-cr-body .sf-article__body > p:first-child { font: 400 clamp(24px, 1rem + 1vw, 32px)/1.3 var(--font-book, var(--font-display)); }
 .tpl-next { display: grid; gap: 20px; padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--ink); text-decoration: none; }
 @media (min-width: 750px) { .tpl-next { grid-template-columns: minmax(0, 1fr) minmax(160px, 280px); align-items: end; column-gap: 40px; } }
 .tpl-next__title { display: block; font: var(--display-weight) clamp(44px, 7vw, 112px)/.95 var(--font-display); letter-spacing: var(--display-track); }

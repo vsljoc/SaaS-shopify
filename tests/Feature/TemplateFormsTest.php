@@ -52,6 +52,7 @@ class TemplateFormsTest extends TestCase
         'canvas-portraits' => ['ecommerce', 2],
         'angara' => ['dynamic_website', 2],
         'devdaar' => ['dynamic_website', 2],
+        'ek-panna' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
