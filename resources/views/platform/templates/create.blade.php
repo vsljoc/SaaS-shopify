@@ -89,6 +89,19 @@
                         @error('description')<p class="error" id="description-err">{{ $message }}</p>@enderror
                         <p class="hint" id="description-hint">One sentence under the name in the template picker. Up to 200 characters.</p>
                     </div>
+                    <div class="field">
+                        <label class="label" for="template_category_id">Gallery category</label>
+                        <select class="select" id="template_category_id" name="template_category_id">
+                            <option value="">Uncategorized</option>
+                            @foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) old('template_category_id') === (string) $category->id)>{{ $category->name }}</option>@endforeach
+                        </select>
+                        @error('template_category_id')<p class="error">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="field">
+                        <label class="label" for="color_tags">Colour search terms</label>
+                        <input class="input" id="color_tags" name="color_tags" maxlength="200" value="{{ old('color_tags') }}" placeholder="e.g. teal gold cream">
+                        @error('color_tags')<p class="error">{{ $message }}</p>@enderror
+                    </div>
                 </div>
             </section>
 

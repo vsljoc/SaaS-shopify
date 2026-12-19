@@ -8,6 +8,7 @@ use App\Models\SiteTemplate;
 use App\Models\SiteTemplateVersion;
 use App\Models\Tenant;
 use Illuminate\Database\ConnectionInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -23,6 +24,31 @@ class SiteTemplateRepository
     public function all(): Collection
     {
         return SiteTemplate::query()->orderBy('kind')->orderBy('sort_order')->orderBy('name')->get(SiteTemplate::LIST_COLUMNS);
+    }
+
+    /** Search the central database before pagination; no in-memory catalogue scan. */
+    public function publishedPage(?string $kind, ?string $category, string $search, int $perPage = 12): LengthAwarePaginator
+    {
+        $query = SiteTemplate::query()->where('status', 'published')
+            ->with('templateCategory:id,name,slug');
+        if ($kind !== null) {
+            $query->where('kind', $kind);
+        }
+        if ($category !== null && $category !== '') {
+            $query->whereHas('templateCategory', fn ($q) => $q->where('slug', $category));
+        }
+        $term = mb_strtolower(trim($search));
+        if ($term !== '') {
+            $query->where(function ($q) use ($term): void {
+                foreach (['name', 'description', 'color_tags', 'style'] as $column) {
+                    $q->orWhereRaw("position(? in lower({$column})) > 0", [$term]);
+                }
+                $q->orWhereRaw('position(? in lower(coalesce(palette::text, \'\'))) > 0', [$term]);
+            });
+        }
+
+        return $query->orderBy('sort_order')->orderBy('name')
+            ->paginate($perPage, SiteTemplate::LIST_COLUMNS)->withQueryString();
     }
 
     public function findByKey(string $key): ?SiteTemplate

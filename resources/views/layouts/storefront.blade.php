@@ -43,6 +43,13 @@
         $description = (string) ($page['seo_description'] ?? '') ?: (string) ($seo['description'] ?? '');
     }
     $private = $ctx->preview || $ctx->demo || $ctx->editing;
+    $customCodeEnabled = ! $private && request()->routeIs(
+        'public.home', 'public.page', 'tenant.shop', 'tenant.shop.category',
+        'tenant.collections.show', 'tenant.products.show', 'tenant.projects.show'
+    );
+    $customCode = $customCodeEnabled
+        ? app(\App\Repositories\SiteCustomCodeRepository::class)->published($ctx->site, $page['id'] ?? null)
+        : ['html' => '', 'css' => '', 'js' => ''];
 
     // Colours and fonts: template palette, then the owner's site style (design/notes/STYLE.md §4).
     $siteStyle = \App\Site\Sections\SectionStyle::siteAttributes(is_array($theme['style'] ?? null) ? $theme['style'] : []);
@@ -90,6 +97,7 @@
 @if ($ctx->editing)
 @vite('resources/js/editor-frame.js')
 @endif
+@if ($customCode['css'] !== '')<link rel="stylesheet" href="{{ route('public.custom-code', ['kind' => 'css', 'pageId' => $page['id'] ?? null]) }}">@endif
 </head>
 <body data-template="{{ $manifest['style'] ?? $manifest['key'] }}"@if ($bodyClasses !== []) class="{{ implode(' ', $bodyClasses) }}"@endif style="{{ \App\Site\Sections\SectionStyle::inline($bodyVars) }}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -116,6 +124,8 @@
 </main>
 
 {!! $renderer->global('footer', is_array($theme['sections']['footer'] ?? null) ? $theme['sections']['footer'] : [], $ctx) !!}
+{!! $customCode['html'] !!}
+@if ($customCode['js'] !== '')<script defer src="{{ route('public.custom-code', ['kind' => 'js', 'pageId' => $page['id'] ?? null]) }}"></script>@endif
 @stack('scripts')
 </body>
 </html>

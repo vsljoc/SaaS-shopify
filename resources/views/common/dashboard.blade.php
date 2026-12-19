@@ -6,7 +6,7 @@
     $user = auth()->user();
     $openOrders = collect($overview)->filter()->sum(fn ($o) => $o['open_orders'] ?? 0);
     $templates = app(\App\Site\TemplateRegistry::class);
-    $kindLabel = fn ($s) => $s->site_type === 'ecommerce' ? 'Online store' : 'Business website';
+    $kindLabel = fn ($s) => $s->site_type === 'ecommerce' ? 'Online store' : (\App\Services\HotelBookingService::isHotelSite($s) ? 'Hotel website' : 'Business website');
 @endphp
 
 @section('content')
@@ -98,6 +98,8 @@
                             @endif
                             @if ($isStore)
                                 <a class="btn btn--secondary btn--sm" href="{{ route('sites.products', $site->id) }}">Products</a>
+                            @elseif (\App\Services\HotelBookingService::isHotelSite($site))
+                                <a class="btn btn--secondary btn--sm" href="{{ route('sites.hotels.index', $site->id) }}">Hotels &amp; bookings</a>
                             @else
                                 <a class="btn btn--secondary btn--sm" href="{{ route('sites.projects', $site->id) }}">Projects</a>
                             @endif

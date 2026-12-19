@@ -10,6 +10,8 @@ use App\Site\SitePresets;
 use App\Site\SiteRenderContextFactory;
 use App\Site\TemplateAssets;
 use App\Site\TemplateRegistry;
+use App\Site\HotelDemo;
+use App\Services\HotelBookingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -39,6 +41,21 @@ class TemplatePreviewController extends Controller
     ): View {
         $template = $templates->find($key);
         abort_unless($template && ($template['status'] === 'published' || $request->user()?->can('manage-templates')), 404);
+        if (in_array($key, HotelBookingService::TEMPLATE_KEYS, true)) {
+            $site = new Tenant();
+            $site->site_type = 'dynamic_website';
+            $site->template_key = $key;
+            $site->store_name = $key === 'hotel-house-of-noor' ? 'House of Noor' : 'Grand Atlas';
+            $backUrl = $request->query('from') === 'console' && $request->user()?->can('manage-templates')
+                ? route('platform.templates.show', ['template' => $key]) : route('makewebsite');
+
+            return view('sites.hotel-public', HotelDemo::data() + [
+                'site' => $site, 'filters' => [], 'preview' => true,
+                'palette' => $key === 'hotel-house-of-noor' ? 'amber' : 'gold',
+                'backUrl' => $backUrl,
+                'useUrl' => route('makewebsite', ['template' => $key]),
+            ]);
+        }
         $category = $template['category'];
 
         $preset = $presets->buildOrFallback($key, $category);

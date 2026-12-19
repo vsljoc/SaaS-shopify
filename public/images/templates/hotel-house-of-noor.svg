@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900">
+<rect width="720" height="900" fill="#fbf7f0"/><text x="50" y="76" fill="#302530" font-size="42" font-family="Georgia">house of <tspan fill="#994832">noor.</tspan></text><rect x="520" y="36" width="150" height="50" fill="#302530"/>
+<rect x="350" y="122" width="370" height="580" fill="#ae8064"/><path d="M350 620 L480 325 L600 450 L720 230 V702 H350Z" fill="#4c332e" opacity=".65"/><circle cx="610" cy="250" r="100" fill="#e9ba78" opacity=".72"/>
+<text x="40" y="222" fill="#994832" font-size="18" letter-spacing="4" font-family="Arial">ONE WELCOME · EVERYWHERE</text>
+<text x="40" y="305" fill="#302530" font-size="57" font-family="Georgia">A stay that</text><text x="40" y="370" fill="#994832" font-size="57" font-style="italic" font-family="Georgia">stays</text><text x="40" y="435" fill="#302530" font-size="57" font-family="Georgia">with you.</text>
+<text x="40" y="510" fill="#6d6269" font-size="21" font-family="Arial">Different places.</text><text x="40" y="541" fill="#6d6269" font-size="21" font-family="Arial">One feeling of home.</text>
+<rect x="30" y="675" width="660" height="84" fill="#302530"/><text x="55" y="725" fill="#fff" font-size="19" font-family="Arial">LOCATION     CHECK IN     CHECK OUT     GUESTS</text>
+<text x="45" y="830" fill="#302530" font-size="41" font-family="Georgia">Find your place.</text>
+</svg>

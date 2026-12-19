@@ -3,6 +3,8 @@
 .env
 .env.backup
 .env.production
+.env.docker
+/shopify-clone-team-docker.zip
 .phpactor.json
 .phpunit.result.cache
 /.fleet

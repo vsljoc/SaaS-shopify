@@ -8,6 +8,7 @@ use App\Models\Tenant\SiteLead;
 use App\Models\Tenant\SitePage;
 use App\Models\User;
 use App\Repositories\SiteThemeRepository;
+use App\Services\HotelBookingService;
 use DOMDocument;
 use DOMXPath;
 use Illuminate\Support\Facades\Artisan;
@@ -113,7 +114,9 @@ class TemplateFormsTest extends TestCase
     {
         $packs = array_map('basename', glob(resource_path('template-packs/*'), GLOB_ONLYDIR));
         $builtIns = array_map(fn ($f) => basename($f, '.json'), glob(resource_path('templates/*.json')));
-        $this->assertEqualsCanonicalizing(array_merge($packs, $builtIns), array_keys(self::TEMPLATES), 'a new template gets a line in TEMPLATES');
+        // The two hotel templates use booking requests, covered by HotelBookingTest, not Leads forms.
+        $leadTemplates = array_values(array_diff(array_merge($packs, $builtIns), HotelBookingService::TEMPLATE_KEYS));
+        $this->assertEqualsCanonicalizing($leadTemplates, array_keys(self::TEMPLATES), 'a new lead-form template gets a line in TEMPLATES');
     }
 
     #[DataProvider('templates')]

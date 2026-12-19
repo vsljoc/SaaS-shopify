@@ -36,13 +36,13 @@ class SiteTemplate extends Model
 
     /** Columns for manifests and lists; the preset can be large and is loaded only when needed. */
     public const LIST_COLUMNS = [
-        'id', 'key', 'kind', 'name', 'description', 'style', 'palette', 'status', 'version', 'thumbnail_path',
+        'id', 'key', 'kind', 'template_category_id', 'color_tags', 'name', 'description', 'style', 'palette', 'status', 'version', 'thumbnail_path',
         'workspace_tenant_id', 'based_on', 'sort_order', 'builtin', 'created_by', 'released_by', 'released_at',
         'created_at', 'updated_at',
     ];
 
     protected $fillable = [
-        'key', 'kind', 'name', 'description', 'style', 'palette', 'status', 'version', 'preset', 'thumbnail_path',
+        'key', 'kind', 'template_category_id', 'color_tags', 'name', 'description', 'style', 'palette', 'status', 'version', 'preset', 'thumbnail_path',
         'workspace_tenant_id', 'based_on', 'sort_order', 'builtin', 'created_by', 'released_by', 'released_at',
     ];
 
@@ -68,6 +68,11 @@ class SiteTemplate extends Model
     public function workspace(): BelongsTo
     {
         return $this->belongsTo(Tenant::class, 'workspace_tenant_id');
+    }
+
+    public function templateCategory(): BelongsTo
+    {
+        return $this->belongsTo(TemplateCategory::class, 'template_category_id');
     }
 
     /** Released at least once (a built-in counts as version 1). */

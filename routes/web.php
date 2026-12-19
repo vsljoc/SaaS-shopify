@@ -6,10 +6,13 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\WorkspaceInvitationController;
 use App\Http\Controllers\BillingPlanController;
 use App\Http\Controllers\PlatformTemplateController;
+use App\Http\Controllers\TemplateCategoryController;
+use App\Http\Controllers\HotelAdminController;
 use App\Http\Controllers\PlatformShippingController;
 use App\Http\Controllers\StoreShippingController;
 use App\Http\Controllers\PlatformWebhookController;
 use App\Http\Controllers\SiteEditorController;
+use App\Http\Controllers\SiteCustomCodeController;
 use App\Http\Controllers\SiteMediaController;
 use App\Http\Controllers\SiteLeadController;
 use App\Http\Controllers\SitePreviewController;
@@ -52,6 +55,16 @@ Route::middleware('central')->group(function () {
     });
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
     Route::middleware(['auth', 'verified'])->group(function () {
+        Route::prefix('/sites/{tenantId}/hotels')->whereUuid('tenantId')->name('sites.hotels.')->group(function () {
+            Route::get('/', [HotelAdminController::class, 'index'])->name('index');
+            Route::put('/palette', [HotelAdminController::class, 'palette'])->name('palette');
+            Route::post('/locations', [HotelAdminController::class, 'location'])->name('locations.store');
+            Route::put('/locations/{locationId}', [HotelAdminController::class, 'location'])->whereNumber('locationId')->name('locations.update');
+            Route::post('/rooms', [HotelAdminController::class, 'room'])->name('rooms.store');
+            Route::put('/rooms/{roomId}', [HotelAdminController::class, 'room'])->whereNumber('roomId')->name('rooms.update');
+            Route::post('/rooms/{roomId}/inventory', [HotelAdminController::class, 'inventory'])->whereNumber('roomId')->name('rooms.inventory');
+            Route::post('/bookings/{bookingId}/decision', [HotelAdminController::class, 'decision'])->whereNumber('bookingId')->name('bookings.decision');
+        });
         Route::get('/settings', [AccountSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings/profile', [AccountSettingsController::class, 'update'])->name('settings.profile');
         Route::put('/settings/password', [AccountSettingsController::class, 'password'])->name('settings.password');
@@ -73,6 +86,8 @@ Route::middleware('central')->group(function () {
             Route::get('/', [PlatformTemplateController::class, 'index'])->name('index');
             Route::get('/create', [PlatformTemplateController::class, 'create'])->name('create');
             Route::post('/', [PlatformTemplateController::class, 'store'])->middleware('throttle:20,1')->name('store');
+            Route::post('/categories', [TemplateCategoryController::class, 'store'])->middleware('throttle:20,1')->name('categories.store');
+            Route::delete('/categories/{category}', [TemplateCategoryController::class, 'destroy'])->whereNumber('category')->name('categories.destroy');
             Route::prefix('/{template}')->where(['template' => '[a-z][a-z0-9-]{2,39}'])->group(function () {
                 Route::get('/', [PlatformTemplateController::class, 'show'])->name('show');
                 Route::put('/', [PlatformTemplateController::class, 'update'])->name('update');
@@ -146,6 +161,12 @@ Route::middleware('central')->group(function () {
         // Page builder: editor screen, draft preview and the editor's JSON API.
         Route::get('/sites/{tenantId}/editor', [SiteEditorController::class, 'show'])
             ->whereUuid('tenantId')->name('sites.editor');
+        Route::get('/sites/{tenantId}/editor/custom-code', [SiteCustomCodeController::class, 'edit'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code');
+        Route::put('/sites/{tenantId}/editor/custom-code', [SiteCustomCodeController::class, 'update'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code.update');
+        Route::post('/sites/{tenantId}/editor/custom-code/publish', [SiteCustomCodeController::class, 'publish'])
+            ->whereUuid('tenantId')->name('sites.editor.custom-code.publish');
         Route::get('/sites/{tenantId}/preview/{pageId?}', SitePreviewController::class)
             ->whereUuid('tenantId')->whereNumber('pageId')->name('sites.preview');
         Route::middleware(ForceJsonResponse::class)->prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
