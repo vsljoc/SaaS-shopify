@@ -406,6 +406,9 @@ final class SectionStyle
             foreach (['canvas', 'ink', 'accent', 'surface'] as $role) {
                 $vars['--'.$role] = $site['palette'][$role];
             }
+            if (Contrast::luminance($site['palette']['canvas']) < 0.18) {
+                $classes[] = 'sf-dark'; // date pickers, lists and scroll bars drawn for a dark page
+            }
             $vars['--accent-ink'] = Contrast::ratio($site['palette']['accent'], '#ffffff') >= Contrast::AA ? '#ffffff' : '#111111';
         }
         foreach (['heading_font' => '--font-display', 'body_font' => '--font-text'] as $key => $var) {
@@ -413,6 +416,14 @@ final class SectionStyle
                 $vars[$var] = $stack;
                 $fonts[] = $site[$key];
             }
+        }
+        // A heading font that comes in one weight is not thickened by the browser, and heavy display,
+        // handwriting and Hindi letters are not pushed together.
+        if (Fonts::oneWeight($site['heading_font'] ?? null)) {
+            $vars['--display-weight'] = '400';
+        }
+        if (Fonts::needsRoom($site['heading_font'] ?? null)) {
+            $vars['--display-track'] = '0em';
         }
         if (isset($site['base_size'])) {
             $classes[] = 'sf-base-size';

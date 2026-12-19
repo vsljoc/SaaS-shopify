@@ -50,6 +50,7 @@ class TemplateFormsTest extends TestCase
         'pixel-production' => ['dynamic_website', 1],
         'maison-portrait' => ['ecommerce', 2],
         'canvas-portraits' => ['ecommerce', 2],
+        'angara' => ['dynamic_website', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */

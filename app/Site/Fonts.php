@@ -52,6 +52,18 @@ final class Fonts
         return is_string($key) && isset(self::CATALOG[$key]);
     }
 
+    /** The family comes in a single weight (its css2 query asks for none). */
+    public static function oneWeight(mixed $key): bool
+    {
+        return self::exists($key) && ! str_contains(self::CATALOG[$key][3], ':wght@');
+    }
+
+    /** Headings in this font keep normal letter spacing instead of a template's tight one. */
+    public static function needsRoom(mixed $key): bool
+    {
+        return self::exists($key) && ($key === 'abril-fatface' || in_array(self::CATALOG[$key][1], ['script', 'devanagari'], true));
+    }
+
     public static function stack(string $key): ?string
     {
         return self::CATALOG[$key][2] ?? null;

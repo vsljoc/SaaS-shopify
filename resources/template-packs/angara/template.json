@@ -1,0 +1,1240 @@
+{
+  "format": 1,
+  "key": "angara",
+  "kind": "dynamic_website",
+  "name": "Angara",
+  "description": "A dark green and brass restaurant site: a printed menu card with prices, veg marks and lunch or dinner buttons, the story of the fire and a table request form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#14241d",
+    "surface": "#1c3128",
+    "ink": "#f3e8d2",
+    "accent": "#d3a04c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 16,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Angara | Charcoal kitchen in Jaipur",
+        "seo_description": "A short menu cooked over coals. See the card and ask for a table.",
+        "sections": [
+          {
+            "id": "an-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Cooked slowly, over a small fire",
+              "text": "One kitchen in Jaipur, one clay oven and the same coals since six this morning.",
+              "image": "asset:embers",
+              "layout": "overlay",
+              "button_label": "Ask for a table",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "button2_label": "Read the menu",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#menu"
+              },
+              "height": 720,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 60
+            },
+            "blocks": []
+          },
+          {
+            "id": "an-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "There is no gas in our kitchen",
+              "body": "<p>Everything you eat here has been near the coals. Some of it for four minutes, some of it all night. We cook what the fire is ready for, so the card is short and it changes with the season.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "an-menu",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Tuesday to Sunday",
+              "heading": "The card",
+              "text": "Lunch is quicker and lighter. Dinner is when the big cuts go on.",
+              "columns": 2,
+              "framed": true,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "Prices are in rupees and include taxes. We do not add a service charge. Tell us about any allergies before you order.",
+              "background": "ink",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "an-menu-1",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Bhutta",
+                  "text": "Corn charred in its husk, lime, black salt butter",
+                  "price": "₹240",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-2",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Kasundi paneer",
+                  "text": "Thick-cut, mustard, burnt onion",
+                  "price": "₹380",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-3",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Sarson tikka",
+                  "text": "Chicken thigh, raw mustard, smoked curd",
+                  "price": "₹440",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "House dish",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-4",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Lamb chops",
+                  "text": "Overnight in papaya and clove, two to a plate",
+                  "price": "₹820",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-5",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Whole pomfret",
+                  "text": "Kokum, green chilli, banana leaf",
+                  "price": "₹890",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-6",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Dal, since yesterday",
+                  "text": "Black lentils left on the dying fire for fourteen hours",
+                  "price": "₹360",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "House dish",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-7",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Laal maas",
+                  "text": "Mathania chilli, mutton on the bone, no tomato",
+                  "price": "₹640",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "Very hot",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-8",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Ker sangri",
+                  "text": "Desert beans and berries, dried mango",
+                  "price": "₹390",
+                  "diet": "vegan",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-9",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Egg curry, railway style",
+                  "text": "Duck eggs, potato, thin gravy",
+                  "price": "₹340",
+                  "diet": "egg",
+                  "menus": "Lunch",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Thalis",
+                  "name": "The small thali",
+                  "text": "Two vegetables, dal, rice, roti, something sweet",
+                  "price": "₹420",
+                  "diet": "veg",
+                  "menus": "Lunch",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Thalis",
+                  "name": "The full thali",
+                  "text": "All of the above, then laal maas and a kebab",
+                  "price": "₹680",
+                  "diet": "nonveg",
+                  "menus": "Lunch",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-12",
+                "type": "dish",
+                "settings": {
+                  "part": "Breads and rice",
+                  "name": "Khamiri roti",
+                  "text": "Sourdough, baked against the clay",
+                  "price": "₹70",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-13",
+                "type": "dish",
+                "settings": {
+                  "part": "Breads and rice",
+                  "name": "Garlic ash naan",
+                  "text": "Brushed with smoked ghee",
+                  "price": "₹110",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-14",
+                "type": "dish",
+                "settings": {
+                  "part": "Breads and rice",
+                  "name": "Bajra roti",
+                  "text": "Pearl millet, white butter, jaggery",
+                  "price": "₹90",
+                  "diet": "veg",
+                  "menus": "Lunch",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-15",
+                "type": "dish",
+                "settings": {
+                  "part": "Breads and rice",
+                  "name": "Coal-smoked pulao",
+                  "text": "Short grain rice, whole spices, a live ember at the end",
+                  "price": "₹320",
+                  "diet": "veg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-16",
+                "type": "dish",
+                "settings": {
+                  "part": "To finish",
+                  "name": "Burnt milk kulfi",
+                  "text": "Set in clay, sea salt",
+                  "price": "₹220",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-17",
+                "type": "dish",
+                "settings": {
+                  "part": "To finish",
+                  "name": "Jalebi, straight from the pan",
+                  "text": "With cold rabri",
+                  "price": "₹260",
+                  "diet": "veg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "an-menu-18",
+                "type": "dish",
+                "settings": {
+                  "part": "To finish",
+                  "name": "Kesar rasmalai",
+                  "text": "Saffron milk, pistachio",
+                  "price": "₹240",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "an-gal",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "an-gal-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:laal",
+                  "caption": "Laal maas",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-gal-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:naan",
+                  "caption": "Khamiri roti",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-gal-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:ribs",
+                  "caption": "Sarson tikka",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-gal-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:handi",
+                  "caption": "Ker sangri gravy",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-gal-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:jalebi",
+                  "caption": "Jalebi",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-gal-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rasmalai",
+                  "caption": "Kesar rasmalai",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "an-cook",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:cook",
+              "heading": "The person at the fire",
+              "body": "<p>Our cook learned on a highway near Barmer, from a man who never owned a thermometer. The rule is still the same: if you can hold your hand over the coals to a count of five, put the bread in.</p>",
+              "button_label": "How we cook",
+              "button_link": {
+                "kind": "page",
+                "page": "our-story",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "an-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "",
+              "layout": "slider",
+              "background": "",
+              "anchor": "reviews",
+              "image": "asset:lamp",
+              "overlay": 60,
+              "autoplay": 8
+            },
+            "blocks": [
+              {
+                "id": "an-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "We came for the lamb and spent the drive home talking about the dal.",
+                  "name": "Ritika S.",
+                  "role": "Dinner for four",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "an-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "Forty seats, no music, and you can hear the fire. More places should try it.",
+                  "name": "Arjun P.",
+                  "role": "Sunday lunch",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "an-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "They moved our table closer to the oven because my father was curious. He still talks about it.",
+                  "name": "Meher K.",
+                  "role": "A birthday",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "an-book",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a table",
+              "text": "Pick a day, a time and how many you are. We keep half the room for people who walk in.",
+              "email": "table@angara.example",
+              "phone": "+91 98765 43210",
+              "address": "14 Ridge Road, Civil Lines\nJaipur 302006\nTuesday to Sunday",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": false,
+              "form_choices": "Lunch, 12:30 pm\nLunch, 2:00 pm\nDinner, 7:00 pm\nDinner, 8:30 pm\nDinner, 10:00 pm",
+              "form_choice_label": "Time",
+              "form_date": true,
+              "submit_label": "Ask for this table",
+              "success_text": "Thank you! We will confirm your table by phone or email. It is yours once you hear from us.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "book",
+              "form_choices2": "1 guest\n2 guests\n3 guests\n4 guests\n5 guests\n6 guests\n7 or more guests",
+              "form_choice2_label": "Table for",
+              "form_date_label": "Day"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "our-story",
+        "title": "Our story",
+        "seo_title": "Our story | Angara",
+        "seo_description": "One clay oven, mango wood and a day that starts at six.",
+        "sections": [
+          {
+            "id": "an-s1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sparks",
+              "heading": "How we cook",
+              "body": "<p>Mango wood goes on at six in the morning and burns down to coals by nine. The bread goes first, while the clay is fiercest. Kebabs follow at noon.</p><p>At midnight we bank the ash over what is left, and tomorrow's dal sits in it until morning.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "an-day",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "One day at the fire",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "an-day-1",
+                "type": "entry",
+                "settings": {
+                  "date": "6 am",
+                  "title": "Light the mango wood",
+                  "text": "Three hours to get from flame to coal. Nobody is allowed to hurry it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "an-day-2",
+                "type": "entry",
+                "settings": {
+                  "date": "9 am",
+                  "title": "Bread dough, second rise",
+                  "text": "Yesterday's dough starts today's.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "an-day-3",
+                "type": "entry",
+                "settings": {
+                  "date": "12:30 pm",
+                  "title": "Doors open",
+                  "text": "Thalis until half past three, or until they run out.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "an-day-4",
+                "type": "entry",
+                "settings": {
+                  "date": "7 pm",
+                  "title": "The big cuts go on",
+                  "text": "Lamb, whole fish, anything with a bone.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "an-day-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Midnight",
+                  "title": "Dal goes into the ash",
+                  "text": "It comes out when the next fire is lit.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "an-sg",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "justified",
+              "row_height": 340,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "an-sg-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:coals",
+                  "caption": "Ready for bread",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-sg-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:flame",
+                  "caption": "Finishing the pulao",
+                  "category": ""
+                }
+              },
+              {
+                "id": "an-sg-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:room",
+                  "caption": "Forty seats",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "an-sb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:room",
+              "heading": "Come and sit by it",
+              "text": "Tables by the oven go first, so say so when you write.",
+              "button_label": "Ask for a table",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book a table",
+        "seo_title": "Book a table | Angara",
+        "seo_description": "Choose a day, a time and how many you are.",
+        "sections": [
+          {
+            "id": "an-b",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a table",
+              "text": "Tell us the day, the time and how many you are. We reply the same day, and the table is yours once you hear from us.",
+              "email": "table@angara.example",
+              "phone": "+91 98765 43210",
+              "address": "14 Ridge Road, Civil Lines\nJaipur 302006\nTuesday to Sunday",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": false,
+              "form_choices": "Lunch, 12:30 pm\nLunch, 2:00 pm\nDinner, 7:00 pm\nDinner, 8:30 pm\nDinner, 10:00 pm",
+              "form_choice_label": "Time",
+              "form_date": true,
+              "submit_label": "Ask for this table",
+              "success_text": "Thank you! We will confirm your table by phone or email. It is yours once you hear from us.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "book",
+              "form_choices2": "1 guest\n2 guests\n3 guests\n4 guests\n5 guests\n6 guests\n7 or more guests",
+              "form_choice2_label": "Table for",
+              "form_date_label": "Day"
+            },
+            "blocks": []
+          },
+          {
+            "id": "an-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you come",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "an-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can we just walk in?",
+                  "answer": "Yes. Half the room is kept free at every sitting. After eight on weekends there is usually a short wait."
+                }
+              },
+              {
+                "id": "an-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you cook for vegetarians?",
+                  "answer": "More than half the card is vegetarian, and it is cooked on its own grill with its own tools."
+                }
+              },
+              {
+                "id": "an-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take larger groups?",
+                  "answer": "Up to fourteen at the long table. Choose 7 or more guests and we will call you to plan the meal."
+                }
+              },
+              {
+                "id": "an-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "What if we are late?",
+                  "answer": "We hold a table for twenty minutes. Call us if you are stuck and we will do our best."
+                }
+              },
+              {
+                "id": "an-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Is there parking?",
+                  "answer": "There are ten places behind the restaurant, and someone to help you find one."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Angara",
+        "description": "A small charcoal restaurant in Jaipur. One clay oven, a short menu and a table by the fire."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#14241d",
+          "surface": "#1c3128",
+          "ink": "#f3e8d2",
+          "accent": "#d3a04c"
+        },
+        "heading_font": "abril-fatface",
+        "body_font": "work-sans",
+        "radius": 0,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Menu",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#menu"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Our story",
+            "link": {
+              "kind": "page",
+              "page": "our-story",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Find us",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Menu",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#menu"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Our story",
+            "link": {
+              "kind": "page",
+              "page": "our-story",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Book a table",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Angara",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Book a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Angara",
+            "text": "A small charcoal restaurant. Closed on Mondays, when the oven rests.",
+            "email": "table@angara.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "14 Ridge Road, Civil Lines\nJaipur 302006",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to ask for a table",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Hours",
+                "label_1": "Lunch, 12:30 to 3:30 pm",
+                "link_1": {
+                  "kind": "page",
+                  "page": "book",
+                  "url": null
+                },
+                "label_2": "Dinner, 7 to 11 pm",
+                "link_2": {
+                  "kind": "page",
+                  "page": "book",
+                  "url": null
+                },
+                "label_3": "Closed on Mondays",
+                "link_3": {
+                  "kind": "page",
+                  "page": "book",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "embers": {
+        "path": "assets/embers-1600.webp",
+        "widths": {
+          "400": "assets/embers-400.webp",
+          "800": "assets/embers-800.webp",
+          "1200": "assets/embers-1200.webp",
+          "1600": "assets/embers-1600.webp"
+        },
+        "alt": "Red embers glowing in the dark",
+        "mime": "image/webp",
+        "name": "embers.jpg",
+        "bytes": 50824,
+        "width": 1600,
+        "height": 1067
+      },
+      "sparks": {
+        "path": "assets/sparks-1600.webp",
+        "widths": {
+          "400": "assets/sparks-400.webp",
+          "800": "assets/sparks-800.webp",
+          "1200": "assets/sparks-1200.webp",
+          "1600": "assets/sparks-1600.webp"
+        },
+        "alt": "Sparks rising from a charcoal fire",
+        "mime": "image/webp",
+        "name": "sparks.jpg",
+        "bytes": 48560,
+        "width": 1600,
+        "height": 1068
+      },
+      "coals": {
+        "path": "assets/coals-1600.webp",
+        "widths": {
+          "400": "assets/coals-400.webp",
+          "800": "assets/coals-800.webp",
+          "1200": "assets/coals-1200.webp",
+          "1600": "assets/coals-1600.webp"
+        },
+        "alt": "Hot coals, half red and half ash",
+        "mime": "image/webp",
+        "name": "coals.jpg",
+        "bytes": 105020,
+        "width": 1600,
+        "height": 1067
+      },
+      "laal": {
+        "path": "assets/laal-1600.webp",
+        "widths": {
+          "400": "assets/laal-400.webp",
+          "800": "assets/laal-800.webp",
+          "1200": "assets/laal-1200.webp",
+          "1600": "assets/laal-1600.webp"
+        },
+        "alt": "A dark mutton curry with red chillies in a steel bowl",
+        "mime": "image/webp",
+        "name": "laal.jpg",
+        "bytes": 180614,
+        "width": 1600,
+        "height": 2400
+      },
+      "ribs": {
+        "path": "assets/ribs-1600.webp",
+        "widths": {
+          "400": "assets/ribs-400.webp",
+          "800": "assets/ribs-800.webp",
+          "1200": "assets/ribs-1200.webp",
+          "1600": "assets/ribs-1600.webp"
+        },
+        "alt": "Glazed grilled chicken on a wooden board with onions",
+        "mime": "image/webp",
+        "name": "ribs.jpg",
+        "bytes": 191998,
+        "width": 1600,
+        "height": 1089
+      },
+      "naan": {
+        "path": "assets/naan-1600.webp",
+        "widths": {
+          "400": "assets/naan-400.webp",
+          "800": "assets/naan-800.webp",
+          "1200": "assets/naan-1200.webp",
+          "1600": "assets/naan-1600.webp"
+        },
+        "alt": "Blistered flatbreads on a wooden board",
+        "mime": "image/webp",
+        "name": "naan.jpg",
+        "bytes": 60118,
+        "width": 1600,
+        "height": 1071
+      },
+      "handi": {
+        "path": "assets/handi-1600.webp",
+        "widths": {
+          "400": "assets/handi-400.webp",
+          "800": "assets/handi-800.webp",
+          "1200": "assets/handi-1200.webp",
+          "1600": "assets/handi-1600.webp"
+        },
+        "alt": "A yellow curry in a copper pot",
+        "mime": "image/webp",
+        "name": "handi.jpg",
+        "bytes": 92200,
+        "width": 1600,
+        "height": 2400
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "A dining room with a long green banquette",
+        "mime": "image/webp",
+        "name": "room.jpg",
+        "bytes": 123932,
+        "width": 1600,
+        "height": 1067
+      },
+      "lamp": {
+        "path": "assets/lamp-1600.webp",
+        "widths": {
+          "400": "assets/lamp-400.webp",
+          "800": "assets/lamp-800.webp",
+          "1200": "assets/lamp-1200.webp",
+          "1600": "assets/lamp-1600.webp"
+        },
+        "alt": "A lamp beside a window with green curtains",
+        "mime": "image/webp",
+        "name": "lamp.jpg",
+        "bytes": 80148,
+        "width": 1600,
+        "height": 2400
+      },
+      "cook": {
+        "path": "assets/cook-1600.webp",
+        "widths": {
+          "400": "assets/cook-400.webp",
+          "800": "assets/cook-800.webp",
+          "1200": "assets/cook-1200.webp",
+          "1600": "assets/cook-1600.webp"
+        },
+        "alt": "A cook working over a hot pan",
+        "mime": "image/webp",
+        "name": "cook.jpg",
+        "bytes": 46348,
+        "width": 1600,
+        "height": 2400
+      },
+      "flame": {
+        "path": "assets/flame-1600.webp",
+        "widths": {
+          "400": "assets/flame-400.webp",
+          "800": "assets/flame-800.webp",
+          "1200": "assets/flame-1200.webp",
+          "1600": "assets/flame-1600.webp"
+        },
+        "alt": "A pan held over a high flame",
+        "mime": "image/webp",
+        "name": "flame.jpg",
+        "bytes": 85104,
+        "width": 1600,
+        "height": 2416
+      },
+      "rasmalai": {
+        "path": "assets/rasmalai-1600.webp",
+        "widths": {
+          "400": "assets/rasmalai-400.webp",
+          "800": "assets/rasmalai-800.webp",
+          "1200": "assets/rasmalai-1200.webp",
+          "1600": "assets/rasmalai-1600.webp"
+        },
+        "alt": "Saffron milk pudding with pistachio in a white bowl",
+        "mime": "image/webp",
+        "name": "rasmalai.jpg",
+        "bytes": 196104,
+        "width": 1600,
+        "height": 1999
+      },
+      "jalebi": {
+        "path": "assets/jalebi-1600.webp",
+        "widths": {
+          "400": "assets/jalebi-400.webp",
+          "800": "assets/jalebi-800.webp",
+          "1200": "assets/jalebi-1200.webp",
+          "1600": "assets/jalebi-1600.webp"
+        },
+        "alt": "A stack of orange jalebi with a rose bud",
+        "mime": "image/webp",
+        "name": "jalebi.jpg",
+        "bytes": 40404,
+        "width": 1600,
+        "height": 1287
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
