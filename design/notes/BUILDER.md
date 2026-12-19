@@ -187,6 +187,17 @@ table builds rows shaped `['name', 'cuisines' => [slug => label], 'rating', 'tag
 `RestaurantFilter::fromQuery($request->query())->apply($rows)`; the cards' links are chosen per card in
 the builder (a menu page, WhatsApp or an ordering app).
 
+### Category options
+
+| Where | Setting | Effect |
+|---|---|---|
+| Menu with prices (new, Text: `menu-board`) | `eyebrow`, heading, text, `columns` 1–3, `framed`, `show_key`, `all_label`, `note`; blocks `dish` ×90 (name, text, price, `diet` none/veg/nonveg/egg/vegan, `part`, `menus` comma-separated, label, picture) | dishes under their part, the price after a dotted line, the veg or non-veg mark; when dishes name two or more menus (Lunch, Dinner) buttons show one at a time (`data-sf-menu`); without script all dishes show |
+| Dates and timeline (new, Text: `dates-list`) | heading, text, `layout` `lines` or `journey`, link; blocks `entry` ×30 (date in words, title, text, label, picture, link) | `lines`: the date beside the words (notices, past jobs). `journey`: large times along a line that fills on scroll (CSS scroll animation; a full line where it is not supported), pictures on alternating sides |
+| Projects | layout `index` | large titles in a list; on computers the picture floats by the pointer (`data-sf-index`), on touch screens it sits under the title |
+| Contact | `form_choices2`, `form_choice2_label` | a second list on the form (guests, class, budget), sent as `option` and stored in the lead under its label |
+
+Tests: tests/Feature/CategorySectionsTest.php.
+
 ## 6. Starter content (presets)
 
 `resources/templates/{template-key}.json` = `{"theme": Theme (minus template_key), "pages":

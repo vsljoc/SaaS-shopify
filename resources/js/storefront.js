@@ -68,7 +68,7 @@
   const motion = /\bsf-motion--(fade-up|fade|zoom)\b/.test(document.body.className);
   if (motion && !document.body.classList.contains('is-editing') && 'IntersectionObserver' in window
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner, .sf-bento';
+    const groups = '.sf-features__list, .sf-team, .sf-grid, .sf-logos, .sf-quotes, .sf-gallery, .cat-tiles, .cat-row, .sf-faq__list, .sf-iwt__grid, .sf-promo, .sf-trust, .sf-linklist, .sf-restaurants, .sf-contact-form__grid, .sf-signup__inner, .sf-bento, .sf-menuboard__parts, .sf-dates, .sf-index';
     const targets = [];
     $$('main .sf-section').forEach((section) => {
       if (section.hasAttribute('data-sf-bleed')) return; // full-screen openers have their own entrance
@@ -417,6 +417,40 @@
       list.dispatchEvent(new Event('scroll'));
     }));
   });
+
+  // Menu with prices ([data-sf-menu] → the dishes it names): one menu (Lunch, Dinner…) at a time. A
+  // dish that names no menu always shows; a part with nothing left hides. Without script all shows.
+  $$('[data-sf-menu]').forEach((bar) => {
+    const board = document.getElementById(bar.dataset.sfMenu);
+    if (!board) return;
+    const buttons = $$('button[data-menu]', bar);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const menu = b.dataset.menu;
+      buttons.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      $$('[data-menu-part]', board).forEach((part) => {
+        const dishes = $$('.sf-dish', part);
+        dishes.forEach((d) => { d.hidden = !!menu && !!d.dataset.menus && !d.dataset.menus.split(' ').includes(menu); });
+        part.hidden = dishes.every((d) => d.hidden);
+        part.classList.add('is-in');
+      });
+      if (!still) { board.classList.remove('is-turning'); void board.offsetWidth; board.classList.add('is-turning'); }
+    }));
+  });
+
+  // Project index ([data-sf-index]): the pointed project's picture floats beside the pointer.
+  if (!editing && window.matchMedia('(hover: hover) and (min-width: 990px)').matches) {
+    $$('[data-sf-index] .sf-index__item').forEach((item) => {
+      const pic = item.querySelector('.sf-index__pic');
+      if (!pic) return;
+      item.addEventListener('pointermove', (e) => {
+        const r = item.getBoundingClientRect();
+        const w = pic.offsetWidth;
+        item.style.setProperty('--px', Math.max(0, Math.min(r.width - w, e.clientX - r.left + 28)) + 'px');
+        item.style.setProperty('--py', (e.clientY - r.top) + 'px');
+      });
+      item.addEventListener('pointerleave', () => { item.style.removeProperty('--px'); item.style.removeProperty('--py'); });
+    });
+  }
 
   // Lightbox ([data-sf-lightbox]: gallery links to their largest picture): full screen, one at a
   // time, with arrows, swipe, ←/→, Esc and the caption; focus stays inside and returns to the

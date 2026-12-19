@@ -297,6 +297,8 @@ class LeadsTest extends TestCase
                 $s['settings']['form_photo'] = true;
                 $s['settings']['form_photo_label'] = 'Photo to paint from';
                 $s['settings']['form_choices'] = "Oil portrait\nCharcoal sketch";
+                $s['settings']['form_choices2'] = "One face\nTwo faces";
+                $s['settings']['form_choice2_label'] = 'Faces';
                 $s['settings']['form_date'] = true;
             }
 
@@ -314,12 +316,13 @@ class LeadsTest extends TestCase
             ->assertStatus(422)->assertJsonValidationErrors(['service']);
         $this->postJson($form['action'], $this->visitor($form, [
             'photo' => \Illuminate\Http\UploadedFile::fake()->image('family.jpg', 900, 700),
-            'service' => 'Oil portrait', 'date' => now()->addMonth()->format('Y-m-d'),
+            'service' => 'Oil portrait', 'option' => 'Two faces', 'date' => now()->addMonth()->format('Y-m-d'),
         ]))->assertOk();
 
         $lead = $this->inTenant($site, fn () => SiteLead::query()->sole());
         $this->assertStringStartsWith('leads/', $lead->attachment);
         $this->assertSame('Oil portrait', $lead->fields['What are you looking for?']);
+        $this->assertSame('Two faces', $lead->fields['Faces']);
         $this->assertTrue($this->inTenant($site, fn () => \Illuminate\Support\Facades\Storage::disk('local')->exists($lead->attachment)), 'kept on the private disk');
         $this->assertFalse(\Illuminate\Support\Facades\Storage::disk('public')->exists($lead->attachment), 'never on the public disk');
         Mail::assertSent(NewLead::class, fn (NewLead $m) => $m->hasPhoto);

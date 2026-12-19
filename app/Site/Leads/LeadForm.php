@@ -21,6 +21,7 @@ final class LeadForm
     /**
      * @param  array<string, 'required'|'optional'>  $fields
      * @param  (Closure(array<string, mixed>): array<string, string>)|null  $extras
+     * @param  list<string>  $choices2  options of a second list (guests, a class, a budget)
      * @param  list<string>  $choices  options of the "what are you looking for" list (none: no list)
      */
     public function __construct(
@@ -36,6 +37,8 @@ final class LeadForm
         public readonly string $dateLabel = 'Date',
         public readonly bool $askPhoto = false,
         public readonly string $photoLabel = 'Your photo',
+        public readonly array $choices2 = [],
+        public readonly string $choice2Label = 'Choose one',
     ) {}
 
     /** Largest picture a visitor may attach, in kilobytes (lower when the server takes less). */
@@ -104,6 +107,9 @@ final class LeadForm
         if ($this->choices !== []) {
             $rules['service'] = ['nullable', 'string', \Illuminate\Validation\Rule::in($this->choices)];
         }
+        if ($this->choices2 !== []) {
+            $rules['option'] = ['nullable', 'string', \Illuminate\Validation\Rule::in($this->choices2)];
+        }
         if ($this->askPhoto) {
             $rules['photo'] = ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::photoMaxKb(), 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
         }
@@ -121,6 +127,11 @@ final class LeadForm
         $choice = is_string($input['service'] ?? null) ? trim($input['service']) : '';
         if ($this->choices !== [] && in_array($choice, $this->choices, true)) {
             $extras[$this->choiceLabel] = $choice;
+        }
+        $option = is_string($input['option'] ?? null) ? trim($input['option']) : '';
+        if ($this->choices2 !== [] && in_array($option, $this->choices2, true)) {
+            // Both lists may carry the same label; the second one then gets a number instead of replacing it.
+            $extras[isset($extras[$this->choice2Label]) ? $this->choice2Label.' (2)' : $this->choice2Label] = $option;
         }
         $date = is_string($input['date'] ?? null) ? trim($input['date']) : '';
         if ($this->askDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) && ($d = \DateTimeImmutable::createFromFormat('!Y-m-d', $date)) !== false) {

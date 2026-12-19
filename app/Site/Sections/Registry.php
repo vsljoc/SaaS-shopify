@@ -31,6 +31,8 @@ final class Registry
         Types\Features::class,
         Types\Bento::class,
         Types\Faq::class,
+        Types\MenuBoard::class,
+        Types\DatesList::class,
         Types\LinkList::class,
         Types\Testimonials::class,
         Types\TrustCards::class,

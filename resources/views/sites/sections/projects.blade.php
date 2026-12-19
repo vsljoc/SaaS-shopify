@@ -61,6 +61,23 @@
                 </ul>
                 @include('sites.sections.partials.carousel-nav', ['track' => $id.'-track'])
             </div>
+        @elseif ($settings['layout'] === 'index')
+            {{-- Index: large titles one under the other. On computers the picture floats by the pointer
+                 (storefront.js sets --px/--py) or at the right on keyboard focus; on touch screens it
+                 sits under the title. --}}
+            <ol class="sf-index" role="list" data-sf-index>
+                @foreach ($data['projects'] as $project)
+                    @php
+                        $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                        $img = SiteContent::imageUrl($project);
+                    @endphp
+                    <li class="sf-index__item">
+                        <h3 class="display">@if ($url)<a href="{{ $url }}">{{ $project->title }}</a>@else{{ $project->title }}@endif</h3>
+                        @if (filled($project->summary ?? null))<p>{{ $project->summary }}</p>@endif
+                        @if ($img)<div class="sf-index__pic" style="--fit:{{ $fit }}"><img src="{{ $img }}" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>@endif
+                    </li>
+                @endforeach
+            </ol>
         @else
         <ul class="sf-work {{ $workClass }}" role="list">
             @foreach ($data['projects'] as $project)

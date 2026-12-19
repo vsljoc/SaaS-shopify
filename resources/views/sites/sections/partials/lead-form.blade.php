@@ -2,7 +2,8 @@
     A site form that sends a message to the owner (design/notes/LEADS.md).
     Needs: $ctx, $section, $form (App\Site\Leads\LeadForm), $submit (button label).
     Optional: $hidden (name => value, sent with the form), $labels (field => label), $class, $inline.
-    A form with choices ($form->choices) shows them as a list ("service"); with askDate a date field.
+    A form with choices ($form->choices) shows them as a list ("service"), choices2 as a
+    second one ("option"); with askDate a date field.
 
     On a live page it posts to tenant.leads.store; in the editor, previews and template demos it is
     inert (data-sf-inert). Without script the server sends the visitor back here with a thank-you
@@ -38,17 +39,18 @@
             <div class="sf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
             @foreach (App\Site\Leads\LeadForm::FIELDS as $field)
                 @if ($field === 'message')
-                    @if ($form->choices !== [])
-                        @php $err = $bag->first('service'); @endphp
+                    @foreach ([['service', $form->choices, $form->choiceLabel, 'form_choice_label'], ['option', $form->choices2, $form->choice2Label, 'form_choice2_label']] as [$pick, $options, $pickLabel, $pickField])
+                        @continue ($options === [])
+                        @php $err = $bag->first($pick); @endphp
                         <label class="sf-lead__field">
-                            <span{!! $ctx->edit('form_choice_label') !!}>{{ $form->choiceLabel }}</span>
-                            <select id="{{ $fid }}-service" name="service" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-service-err" @endif>
+                            <span{!! $ctx->edit($pickField) !!}>{{ $pickLabel }}</span>
+                            <select id="{{ $fid }}-{{ $pick }}" name="{{ $pick }}" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-{{ $pick }}-err" @endif>
                                 <option value="">Choose one</option>
-                                @foreach ($form->choices as $choice)<option value="{{ $choice }}" @selected($value('service') === $choice)>{{ $choice }}</option>@endforeach
+                                @foreach ($options as $choice)<option value="{{ $choice }}" @selected($value($pick) === $choice)>{{ $choice }}</option>@endforeach
                             </select>
-                            <em class="sf-lead__err" id="{{ $fid }}-service-err" data-sf-lead-err="service" @unless ($err) hidden @endunless>{{ $err }}</em>
+                            <em class="sf-lead__err" id="{{ $fid }}-{{ $pick }}-err" data-sf-lead-err="{{ $pick }}" @unless ($err) hidden @endunless>{{ $err }}</em>
                         </label>
-                    @endif
+                    @endforeach
                     @if ($form->askPhoto)
                         @php $err = $bag->first('photo'); @endphp
                         <label class="sf-lead__field sf-lead__wide sf-lead__file">

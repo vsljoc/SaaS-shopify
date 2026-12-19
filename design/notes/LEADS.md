@@ -76,7 +76,8 @@ test allows these links and prints them.
 ## Choices, a date and a photo
 
 A Contact form can offer the owner's choices (`form_choices`, one per line) and a date (`form_date`).
-Both are optional for the visitor, are validated against the section, and are stored in the lead's
+A second list (`form_choices2`, `form_choice2_label`; sent as `option`) works the same way.
+All are optional for the visitor, are validated against the section, and are stored in the lead's
 `fields` under their labels. The date is written like "14 Feb 2027".
 
 With `form_photo` on, the visitor may attach a picture:
