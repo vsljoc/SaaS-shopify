@@ -1430,3 +1430,9 @@ body.sf-cards--arch .sf-card__badge, body.sf-cards--rounded .sf-card__badge { to
 body.sf-cards--arch .sf-card:hover .sf-card__media img, body.sf-cards--rounded .sf-card:hover .sf-card__media img { transform: scale(1.04); }
 .sf-lead__file input[type="file"] { padding: 10px; cursor: pointer; }
 .sf-lead__preview { width: 120px; height: 120px; margin-top: 6px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); }
+
+/* Phones: a long site name takes two short lines in the header instead of being cut off */
+@media (max-width: 480px) {
+  .sf-header .sf-brand span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; text-wrap: balance; }
+  body[data-template] .sf-header .sf-brand:has(span) { font-size: 18px; line-height: 1.1; }
+}

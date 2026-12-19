@@ -1,0 +1,1400 @@
+{
+  "format": 1,
+  "key": "canvas-portraits",
+  "kind": "ecommerce",
+  "name": "Canvas Portraits",
+  "description": "A warm store for hand-painted portraits: arch-shaped product cards, how it works in four steps, sizes and prices, a wall of paintings and a custom order form that takes the customer's photo.",
+  "style": "ecommerce-modern-store",
+  "palette": {
+    "canvas": "#fffaf3",
+    "surface": "#f7ecdd",
+    "ink": "#2b211b",
+    "accent": "#b0432a"
+  },
+  "based_on": "ecommerce-modern-store",
+  "sort_order": 15,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Canvas Portraits | Hand-painted portraits from your photo",
+        "seo_description": "People and pets painted on canvas by hand, with free changes until you are happy.",
+        "sections": [
+          {
+            "id": "cp-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your photo, painted by hand",
+              "text": "Send us a picture you love. An artist paints it on canvas, shows it to you and changes it until you are happy.",
+              "image": "asset:easel",
+              "layout": "split",
+              "button_label": "Send your photo",
+              "button_link": {
+                "kind": "page",
+                "page": "custom-order",
+                "url": null
+              },
+              "button2_label": "See portraits",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "height": 560,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-why",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "why"
+            },
+            "blocks": [
+              {
+                "id": "cp-why-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Painted, never printed",
+                  "text": "Real oil and acrylic, brush marks and all."
+                }
+              },
+              {
+                "id": "cp-why-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "See it before it ships",
+                  "text": "You get a picture of the finished painting first."
+                }
+              },
+              {
+                "id": "cp-why-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Changes are free",
+                  "text": "We keep working until you say yes."
+                }
+              },
+              {
+                "id": "cp-why-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Arrives ready to hang",
+                  "text": "Stretched, varnished and packed in a wooden case."
+                }
+              }
+            ]
+          },
+          {
+            "id": "cp-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "Most loved portraits",
+              "text": "Pick a size and style now, then send your photo. Prices include the painting, the frame and delivery.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "none",
+              "fit": "cover",
+              "show_search": false,
+              "background": "",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "From phone to wall",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "Start yours",
+              "link": {
+                "kind": "page",
+                "page": "custom-order",
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "cp-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:couple",
+                  "title": "1. Send a photo",
+                  "text": "A phone picture is fine. We tell you if another would work better."
+                }
+              },
+              {
+                "id": "cp-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:kiss",
+                  "title": "2. We paint it",
+                  "text": "One artist works on your portrait from the first sketch to the varnish."
+                }
+              },
+              {
+                "id": "cp-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:framed",
+                  "title": "3. You approve it",
+                  "text": "Look at it closely and ask for changes. It takes as long as it takes."
+                }
+              },
+              {
+                "id": "cp-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hang",
+                  "title": "4. Hang it",
+                  "text": "It arrives in two to four weeks with hooks already fitted."
+                }
+              }
+            ]
+          },
+          {
+            "id": "cp-gal",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "On other people's walls",
+              "text": "Every one began as a photograph.",
+              "layout": "mosaic",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "gallery"
+            },
+            "blocks": [
+              {
+                "id": "cp-gal-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sunny",
+                  "caption": "Amma at thirty",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:spaniel",
+                  "caption": "Biscuit",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:red",
+                  "caption": "Grandmother Rosa",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:horse",
+                  "caption": "Sultan",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lady",
+                  "caption": "Leela",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:shaggy",
+                  "caption": "Momo",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bold",
+                  "caption": "Self portrait for a friend",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:catgirl",
+                  "caption": "Tara and Pixie",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-gal-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:browndog",
+                  "caption": "Bruno",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "cp-story",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:studio",
+              "heading": "Five artists, one long table",
+              "body": "<p>We met in art college and never really left the studio. Between us we paint people, dogs, horses and the odd parrot.</p><p>You can ask for a particular artist, or let us choose the hand that suits your photo.</p>",
+              "button_label": "Meet the studio",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "studio"
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What people say",
+              "layout": "rating",
+              "background": "",
+              "anchor": "reviews",
+              "score": "4.9",
+              "score_text": "from 1,200 portraits delivered",
+              "autoplay": 8
+            },
+            "blocks": [
+              {
+                "id": "cp-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "We lost Bruno in the spring. Opening that box was like having him in the room again.",
+                  "name": "Shalini M.",
+                  "role": "Pet portrait",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "cp-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "They put my late father into our wedding portrait. My mother did not speak for five minutes.",
+                  "name": "Harsh and Ritu",
+                  "role": "Wedding portrait",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "cp-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I asked for two changes and got both in three days. No fuss at all.",
+                  "name": "Daniel F.",
+                  "role": "Couple portrait",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "cp-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:palette",
+              "heading": "Not sure your photo will work?",
+              "text": "Send it anyway. We will tell you honestly, and it costs nothing to ask.",
+              "button_label": "Send your photo",
+              "button_link": {
+                "kind": "page",
+                "page": "custom-order",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Good questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "cp-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "What kind of photo do you need?",
+                  "answer": "Clear faces and daylight help most. We can join people from different photos into one painting."
+                }
+              },
+              {
+                "id": "cp-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "How long does it take?",
+                  "answer": "Two to three weeks for one or two faces, and up to four weeks for a family."
+                }
+              },
+              {
+                "id": "cp-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I see it before it is sent?",
+                  "answer": "Always. We send pictures of the finished painting and wait for your yes."
+                }
+              },
+              {
+                "id": "cp-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "What if I do not like it?",
+                  "answer": "We change it, free of charge. If it still is not right, you get your money back."
+                }
+              },
+              {
+                "id": "cp-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Do you deliver abroad?",
+                  "answer": "Yes, rolled in a tube or framed in a case. We confirm the cost before you pay."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "custom-order",
+        "title": "Custom order",
+        "seo_title": "Send your photo | Canvas Portraits",
+        "seo_description": "Attach your photo and an artist will reply with a price and a date.",
+        "sections": [
+          {
+            "id": "cp-o",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send us your photo",
+              "text": "Attach the picture, tell us who is in it and the size you have in mind. An artist looks at every photo before we give you a price.",
+              "email": "hello@canvasportraits.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Couple portrait\nFamily portrait\nPet portrait\nWedding portrait\nPortrait of someone we miss\nSomething else",
+              "form_choice_label": "What shall we paint?",
+              "form_date": true,
+              "submit_label": "Send to an artist",
+              "success_text": "Thank you! An artist will look at your photo and reply with a price and a date within one working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "order",
+              "form_date_label": "Needed by (if it is a gift)",
+              "form_photo": true,
+              "form_photo_label": "Your photo"
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-size",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sizes and prices",
+              "text": "Add a face for ₹1,800. Backgrounds and outfits can be changed at no extra cost.",
+              "layout": "boxes",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sizes"
+            },
+            "blocks": [
+              {
+                "id": "cp-size-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:ginger",
+                  "title": "Small",
+                  "text": "For a shelf or a desk.",
+                  "points": "30 x 40 cm\nOne face or one pet\nReady in two weeks",
+                  "price": "from ₹6,500"
+                }
+              },
+              {
+                "id": "cp-size-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:sisters",
+                  "title": "Medium",
+                  "text": "The one most people choose.",
+                  "points": "45 x 60 cm\nUp to three faces\nReady in three weeks\nOak or black frame",
+                  "price": "from ₹11,500"
+                }
+              },
+              {
+                "id": "cp-size-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:framed",
+                  "title": "Large",
+                  "text": "For the wall everyone looks at.",
+                  "points": "75 x 100 cm\nUp to seven faces\nReady in four weeks\nAny frame, museum varnish",
+                  "price": "from ₹24,000"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "Our studio",
+        "seo_title": "Our studio | Canvas Portraits",
+        "seo_description": "Five artists, ten easels and one kettle.",
+        "sections": [
+          {
+            "id": "cp-a1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:field",
+              "heading": "We still do it the slow way",
+              "body": "<p>The studio opened in a rented garage with two easels. We now have ten, better light and the same kettle.</p><p>Every portrait begins with a pencil sketch. Then come thin layers of paint, each one left to dry. There is no shortcut, so we stopped looking for one.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "cp-ag",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "A week in the studio",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "cp-ag-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:brushes",
+                  "caption": "The good brushes",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-ag-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:studio",
+                  "caption": "Morning shift",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-ag-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:frame",
+                  "caption": "Frames, cut to size",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-ag-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:kiss",
+                  "caption": "Second layer",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-ag-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:palette",
+                  "caption": "Friday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "cp-ag-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:easel",
+                  "caption": "Nearly there",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "cp-ab",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:brushes",
+              "heading": "Have someone in mind?",
+              "text": "We would love to meet them.",
+              "button_label": "Send your photo",
+              "button_link": {
+                "kind": "page",
+                "page": "custom-order",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Canvas Portraits",
+        "seo_description": "Questions about an order or a gift? Write to us.",
+        "sections": [
+          {
+            "id": "cp-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to us",
+              "text": "About an order, a gift or a parrot. We reply within one working day.",
+              "email": "hello@canvasportraits.example",
+              "phone": "+91 98765 43210",
+              "address": "Studio 7, Lake Road\nAundh, Pune 411007\nMonday to Saturday, 10 am to 6 pm",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Aundh+Pune"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "",
+              "form_date": false,
+              "submit_label": "Send message",
+              "success_text": "Thank you! We will reply within one working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Canvas Portraits",
+        "seo_description": "How long portraits take, how they travel and what happens if something is wrong.",
+        "sections": [
+          {
+            "id": "cp-s",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>Every portrait is made for you, so please allow two to four weeks. If it is a gift, tell us the date and we will say honestly whether we can make it.</p><p>Delivery within India is included. Paintings travel in a wooden case, insured and with tracking.</p><p>If anything arrives damaged, send us a picture within seven days and we will repair or repaint it at no cost. If you are not happy with your portrait after our changes, we return your money.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Canvas Portraits",
+        "description": "Hand-painted portraits of people and pets, from your photo."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf3",
+          "surface": "#f7ecdd",
+          "ink": "#2b211b",
+          "accent": "#b0432a"
+        },
+        "heading_font": "lora",
+        "body_font": "nunito",
+        "radius": 16,
+        "button": "pill",
+        "motion": "fade-up",
+        "card_shape": "arch",
+        "card_badge": "off",
+        "featured_label": "Most loved"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Portraits",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How it works",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Sizes and prices",
+            "link": {
+              "kind": "page",
+              "page": "custom-order",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Our studio",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Custom order",
+            "link": {
+              "kind": "page",
+              "page": "custom-order",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Our studio",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Ordering a gift? Allow three weeks.",
+            "link": {
+              "kind": "page",
+              "page": "custom-order",
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Canvas Portraits",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send your photo",
+            "cta_link": {
+              "kind": "page",
+              "page": "custom-order",
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Canvas Portraits",
+            "text": "Hand-painted portraits of the people and pets you love.",
+            "email": "hello@canvasportraits.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Studio 7, Lake Road\nAundh, Pune 411007",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like a portrait painted from my photo",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Portraits",
+                "label_1": "All portraits",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "Send your photo",
+                "link_2": {
+                  "kind": "page",
+                  "page": "custom-order",
+                  "url": null
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s3",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "sunny": {
+        "path": "assets/sunny-1600.webp",
+        "widths": {
+          "400": "assets/sunny-400.webp",
+          "800": "assets/sunny-800.webp",
+          "1200": "assets/sunny-1200.webp",
+          "1600": "assets/sunny-1600.webp"
+        },
+        "alt": "An oil portrait of a woman in a yellow dress on green",
+        "mime": "image/webp",
+        "name": "sunny.jpg",
+        "bytes": 178246,
+        "width": 1600,
+        "height": 2069
+      },
+      "bold": {
+        "path": "assets/bold-1600.webp",
+        "widths": {
+          "400": "assets/bold-400.webp",
+          "800": "assets/bold-800.webp",
+          "1200": "assets/bold-1200.webp",
+          "1600": "assets/bold-1600.webp"
+        },
+        "alt": "A portrait of a woman in thick, bright paint",
+        "mime": "image/webp",
+        "name": "bold.jpg",
+        "bytes": 182490,
+        "width": 1600,
+        "height": 2124
+      },
+      "lady": {
+        "path": "assets/lady-1600.webp",
+        "widths": {
+          "400": "assets/lady-400.webp",
+          "800": "assets/lady-800.webp",
+          "1200": "assets/lady-1200.webp",
+          "1600": "assets/lady-1600.webp"
+        },
+        "alt": "A painted portrait of a woman in a pale pink blouse",
+        "mime": "image/webp",
+        "name": "lady.jpg",
+        "bytes": 325198,
+        "width": 1600,
+        "height": 1921
+      },
+      "red": {
+        "path": "assets/red-1600.webp",
+        "widths": {
+          "400": "assets/red-400.webp",
+          "800": "assets/red-800.webp",
+          "1200": "assets/red-1200.webp",
+          "1600": "assets/red-1600.webp"
+        },
+        "alt": "A loose painting of a woman in white on red",
+        "mime": "image/webp",
+        "name": "red.jpg",
+        "bytes": 136840,
+        "width": 1600,
+        "height": 1856
+      },
+      "sisters": {
+        "path": "assets/sisters-1600.webp",
+        "widths": {
+          "400": "assets/sisters-400.webp",
+          "800": "assets/sisters-800.webp",
+          "1200": "assets/sisters-1200.webp",
+          "1600": "assets/sisters-1600.webp"
+        },
+        "alt": "A painted portrait of two young women",
+        "mime": "image/webp",
+        "name": "sisters.jpg",
+        "bytes": 165632,
+        "width": 1600,
+        "height": 2272
+      },
+      "spaniel": {
+        "path": "assets/spaniel-1600.webp",
+        "widths": {
+          "400": "assets/spaniel-400.webp",
+          "800": "assets/spaniel-800.webp",
+          "1200": "assets/spaniel-1200.webp",
+          "1600": "assets/spaniel-1600.webp"
+        },
+        "alt": "An oil portrait of a brown and white spaniel on a red cushion",
+        "mime": "image/webp",
+        "name": "spaniel.jpg",
+        "bytes": 283962,
+        "width": 1600,
+        "height": 1935
+      },
+      "catgirl": {
+        "path": "assets/catgirl-1600.webp",
+        "widths": {
+          "400": "assets/catgirl-400.webp",
+          "800": "assets/catgirl-800.webp",
+          "1200": "assets/catgirl-1200.webp",
+          "1600": "assets/catgirl-1600.webp"
+        },
+        "alt": "A painting of a girl holding a cat",
+        "mime": "image/webp",
+        "name": "catgirl.jpg",
+        "bytes": 421832,
+        "width": 1600,
+        "height": 1865
+      },
+      "ginger": {
+        "path": "assets/ginger-1600.webp",
+        "widths": {
+          "400": "assets/ginger-400.webp",
+          "800": "assets/ginger-800.webp",
+          "1200": "assets/ginger-1200.webp",
+          "1600": "assets/ginger-1600.webp"
+        },
+        "alt": "A bright painting of a ginger cat",
+        "mime": "image/webp",
+        "name": "ginger.jpg",
+        "bytes": 459778,
+        "width": 1600,
+        "height": 2400
+      },
+      "shepherd": {
+        "path": "assets/shepherd-1600.webp",
+        "widths": {
+          "400": "assets/shepherd-400.webp",
+          "800": "assets/shepherd-800.webp",
+          "1200": "assets/shepherd-1200.webp",
+          "1600": "assets/shepherd-1600.webp"
+        },
+        "alt": "A soft watercolour of a pale dog",
+        "mime": "image/webp",
+        "name": "shepherd.jpg",
+        "bytes": 109648,
+        "width": 1600,
+        "height": 1863
+      },
+      "browndog": {
+        "path": "assets/browndog-1600.webp",
+        "widths": {
+          "400": "assets/browndog-400.webp",
+          "800": "assets/browndog-800.webp",
+          "1200": "assets/browndog-1200.webp",
+          "1600": "assets/browndog-1600.webp"
+        },
+        "alt": "An oil portrait of a large brown dog",
+        "mime": "image/webp",
+        "name": "browndog.jpg",
+        "bytes": 451340,
+        "width": 1600,
+        "height": 2076
+      },
+      "shaggy": {
+        "path": "assets/shaggy-1600.webp",
+        "widths": {
+          "400": "assets/shaggy-400.webp",
+          "800": "assets/shaggy-800.webp",
+          "1200": "assets/shaggy-1200.webp",
+          "1600": "assets/shaggy-1600.webp"
+        },
+        "alt": "A painted portrait of a small shaggy dog",
+        "mime": "image/webp",
+        "name": "shaggy.jpg",
+        "bytes": 93464,
+        "width": 1600,
+        "height": 1999
+      },
+      "horse": {
+        "path": "assets/horse-1600.webp",
+        "widths": {
+          "400": "assets/horse-400.webp",
+          "800": "assets/horse-800.webp",
+          "1200": "assets/horse-1200.webp",
+          "1600": "assets/horse-1600.webp"
+        },
+        "alt": "A painted portrait of a brown horse",
+        "mime": "image/webp",
+        "name": "horse.jpg",
+        "bytes": 400248,
+        "width": 1600,
+        "height": 2372
+      },
+      "easel": {
+        "path": "assets/easel-1600.webp",
+        "widths": {
+          "400": "assets/easel-400.webp",
+          "800": "assets/easel-800.webp",
+          "1200": "assets/easel-1200.webp",
+          "1600": "assets/easel-1600.webp"
+        },
+        "alt": "An artist painting a portrait at an easel",
+        "mime": "image/webp",
+        "name": "easel.jpg",
+        "bytes": 51038,
+        "width": 1600,
+        "height": 900
+      },
+      "field": {
+        "path": "assets/field-1600.webp",
+        "widths": {
+          "400": "assets/field-400.webp",
+          "800": "assets/field-800.webp",
+          "1200": "assets/field-1200.webp",
+          "1600": "assets/field-1600.webp"
+        },
+        "alt": "A hand painting a golden field",
+        "mime": "image/webp",
+        "name": "field.jpg",
+        "bytes": 677260,
+        "width": 1600,
+        "height": 2400
+      },
+      "studio": {
+        "path": "assets/studio-1600.webp",
+        "widths": {
+          "400": "assets/studio-400.webp",
+          "800": "assets/studio-800.webp",
+          "1200": "assets/studio-1200.webp",
+          "1600": "assets/studio-1600.webp"
+        },
+        "alt": "An artist at work in a bright studio",
+        "mime": "image/webp",
+        "name": "studio.jpg",
+        "bytes": 53558,
+        "width": 1600,
+        "height": 900
+      },
+      "framed": {
+        "path": "assets/framed-1600.webp",
+        "widths": {
+          "400": "assets/framed-400.webp",
+          "800": "assets/framed-800.webp",
+          "1200": "assets/framed-1200.webp",
+          "1600": "assets/framed-1600.webp"
+        },
+        "alt": "An artist finishing a large framed painting",
+        "mime": "image/webp",
+        "name": "framed.jpg",
+        "bytes": 77046,
+        "width": 1600,
+        "height": 1067
+      },
+      "kiss": {
+        "path": "assets/kiss-1600.webp",
+        "widths": {
+          "400": "assets/kiss-400.webp",
+          "800": "assets/kiss-800.webp",
+          "1200": "assets/kiss-1200.webp",
+          "1600": "assets/kiss-1600.webp"
+        },
+        "alt": "An artist painting two faces in blue and orange",
+        "mime": "image/webp",
+        "name": "kiss.jpg",
+        "bytes": 95414,
+        "width": 1600,
+        "height": 1067
+      },
+      "hang": {
+        "path": "assets/hang-1600.webp",
+        "widths": {
+          "400": "assets/hang-400.webp",
+          "800": "assets/hang-800.webp",
+          "1200": "assets/hang-1200.webp",
+          "1600": "assets/hang-1600.webp"
+        },
+        "alt": "Two hands hanging a framed picture on a wall",
+        "mime": "image/webp",
+        "name": "hang.jpg",
+        "bytes": 77616,
+        "width": 1600,
+        "height": 1073
+      },
+      "frame": {
+        "path": "assets/frame-1600.webp",
+        "widths": {
+          "400": "assets/frame-400.webp",
+          "800": "assets/frame-800.webp",
+          "1200": "assets/frame-1200.webp",
+          "1600": "assets/frame-1600.webp"
+        },
+        "alt": "The corner of a wooden frame in soft light",
+        "mime": "image/webp",
+        "name": "frame.jpg",
+        "bytes": 54034,
+        "width": 1600,
+        "height": 1067
+      },
+      "brushes": {
+        "path": "assets/brushes-1600.webp",
+        "widths": {
+          "400": "assets/brushes-400.webp",
+          "800": "assets/brushes-800.webp",
+          "1200": "assets/brushes-1200.webp",
+          "1600": "assets/brushes-1600.webp"
+        },
+        "alt": "Used paint brushes standing together",
+        "mime": "image/webp",
+        "name": "brushes.jpg",
+        "bytes": 139388,
+        "width": 1600,
+        "height": 1067
+      },
+      "palette": {
+        "path": "assets/palette-1600.webp",
+        "widths": {
+          "400": "assets/palette-400.webp",
+          "800": "assets/palette-800.webp",
+          "1200": "assets/palette-1200.webp",
+          "1600": "assets/palette-1600.webp"
+        },
+        "alt": "A wooden palette covered in wet paint",
+        "mime": "image/webp",
+        "name": "palette.jpg",
+        "bytes": 173276,
+        "width": 1600,
+        "height": 900
+      },
+      "couple": {
+        "path": "assets/couple-1600.webp",
+        "widths": {
+          "400": "assets/couple-400.webp",
+          "800": "assets/couple-800.webp",
+          "1200": "assets/couple-1200.webp",
+          "1600": "assets/couple-1600.webp"
+        },
+        "alt": "A couple resting together under a tree",
+        "mime": "image/webp",
+        "name": "couple.jpg",
+        "bytes": 148206,
+        "width": 1600,
+        "height": 2000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Single portrait in oil",
+          "image": "asset:sunny",
+          "description": "One person, painted in oil on a 45 x 60 cm canvas with an oak frame. After you order, send your photo from the Custom order page.",
+          "price_minor": 1150000,
+          "stock_quantity": 25,
+          "compare_at_minor": 1350000
+        },
+        {
+          "name": "Pet portrait",
+          "image": "asset:spaniel",
+          "description": "Your dog, cat or rabbit in oil on a 30 x 40 cm canvas, framed and ready to hang. After you order, send your photo from the Custom order page.",
+          "price_minor": 650000,
+          "stock_quantity": 40,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Portrait for two",
+          "image": "asset:sisters",
+          "description": "A couple, sisters or old friends in oil on a 45 x 60 cm canvas with an oak frame. After you order, send your photo from the Custom order page.",
+          "price_minor": 1350000,
+          "stock_quantity": 25,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Bold colour portrait",
+          "image": "asset:bold",
+          "description": "Thick, bright acrylic on a 45 x 60 cm canvas. For people who like their walls loud. After you order, send your photo from the Custom order page.",
+          "price_minor": 980000,
+          "stock_quantity": 30,
+          "compare_at_minor": 1100000
+        },
+        {
+          "name": "Classic portrait, large",
+          "image": "asset:lady",
+          "description": "One person in the old style, in oil on a 75 x 100 cm canvas with a gilt frame. After you order, send your photo from the Custom order page.",
+          "price_minor": 2600000,
+          "stock_quantity": 10,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Cat portrait in colour",
+          "image": "asset:ginger",
+          "description": "Your cat in bright acrylic on a 30 x 40 cm canvas, unframed. After you order, send your photo from the Custom order page.",
+          "price_minor": 580000,
+          "stock_quantity": 40,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Pet portrait in watercolour",
+          "image": "asset:shepherd",
+          "description": "A soft watercolour on heavy paper, 30 x 40 cm, with a mount and a white frame. After you order, send your photo from the Custom order page.",
+          "price_minor": 520000,
+          "stock_quantity": 35,
+          "compare_at_minor": 600000
+        },
+        {
+          "name": "Horse portrait",
+          "image": "asset:horse",
+          "description": "Head and shoulders in oil on a 60 x 80 cm canvas, framed in black. After you order, send your photo from the Custom order page.",
+          "price_minor": 1850000,
+          "stock_quantity": 12,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}
