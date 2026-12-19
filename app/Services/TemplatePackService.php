@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\SiteTemplate;
 use App\Models\User;
 use App\Repositories\SiteTemplateRepository;
+use App\Site\NoAppViews;
 use App\Site\SitePresets;
 use App\Site\TemplateRegistry;
 use Illuminate\Support\Facades\File;
@@ -147,6 +148,10 @@ class TemplatePackService
     {
         $pack = $this->read($folder);
         $key = $pack['key'];
+        // Rule: templates never show an app view (see NoAppViews).
+        if (($found = NoAppViews::find(['description' => $pack['description'], 'preset' => array_diff_key($pack['preset'], ['assets' => true])])) !== null) {
+            throw new InvalidArgumentException("\"$key\" shows an app view, which templates never do ($found).");
+        }
         $written = [];
         try {
             return $this->templates->connection()->transaction(function () use ($pack, $key, $folder, $actor, $replace, &$written): array {

@@ -135,3 +135,24 @@ picture). `App\Services\TemplatePackService` does both directions:
   plain file names inside `assets/`; anything else is dropped. Built-in keys are never replaced.
 
 Packs in this repo: one branch per template (`template/<name>`), each adding its pack.
+
+## 7. Rule: no app view in any template
+
+No template, old or new, shows an "app view". A site made in Studio is a website or a store, not a
+mobile app, so a template must not promise one. Not allowed in a template:
+
+- the **app banner** section (`app-banner`);
+- App Store or Google Play buttons or links, in the footer (`app_heading`, `app_ios`,
+  `app_android`) or on any other button;
+- phone mockups, app screens, or photos of a phone used to show an app;
+- words that send visitors to an app ("get the app", "app-only deals", "in our app").
+
+When a reference site has such a section, leave it out, and link its button to something the site
+really has (a page, the store, a form).
+
+`App\Site\NoAppViews` checks the sections, links and words. `templates:import` and "Release version"
+in the console refuse a template that breaks the rule, and `tests/Feature/TemplateRulesTest.php`
+checks every template in the repo. **Pictures cannot be checked by code: look at them yourself.**
+
+Owners are not limited: one who has an app can add the app banner or the footer buttons to their
+own site in the editor.

@@ -1,4 +1,5 @@
-{{-- Footer app buttons: App Store and Google Play links (each shows only when its link is set). --}}
+{{-- Footer app buttons: App Store and Google Play links (each shows only when its link is set).
+    RULE: templates never set these links (App\Site\NoAppViews); only an owner with an app does. --}}
 @php
     $ios = $ctx->href($settings['app_ios'] ?? null);
     $android = $ctx->href($settings['app_android'] ?? null);

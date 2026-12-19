@@ -10,7 +10,7 @@ use App\Site\Sections\SectionType;
 
 /**
  * Words on one side (a small label, heading, a short list and a button), pictures that take turns
- * on the other, e.g. an app's screens or a product from several sides. It shares the slideshow's
+ * on the other, e.g. a product from several sides. It shares the slideshow's
  * script ([data-sf-slideshow]): dots, swipe, autoplay with a pause button.
  */
 final class Showcase extends SectionType

@@ -3,7 +3,7 @@
     "key": "food-2",
     "kind": "dynamic_website",
     "name": "Food 2",
-    "description": "A restaurant directory for food delivery: restaurant cards with ratings, cuisines and offer tags, cuisine buttons and search, an app banner and a menu page, ready for a restaurants backend.",
+    "description": "A restaurant directory for food delivery: restaurant cards with ratings, cuisines and offer tags, cuisine buttons and search, and a menu page, ready for a restaurants backend.",
     "style": "dynamic-business-professional",
     "palette": {
         "canvas": "#ffffff",
@@ -51,32 +51,6 @@
                             "fit": "cover",
                             "focus_x": 50,
                             "focus_y": 50
-                        },
-                        "blocks": []
-                    },
-                    {
-                        "id": "f2-app",
-                        "type": "app-banner",
-                        "hidden": false,
-                        "settings": {
-                            "code": null,
-                            "heading": "Unlock app-only deals in our mobile app",
-                            "highlight": "mobile app",
-                            "text": "Meals for one, quick checkout and live order tracking: get it all in the app.",
-                            "app_ios": {
-                                "kind": "url",
-                                "page": null,
-                                "url": "https://www.apple.com/app-store/"
-                            },
-                            "app_android": {
-                                "kind": "url",
-                                "page": null,
-                                "url": "https://play.google.com/store"
-                            },
-                            "image": "asset:momoplate",
-                            "float": true,
-                            "background": "",
-                            "anchor": "app"
                         },
                         "blocks": []
                     },
@@ -398,7 +372,7 @@
                                 "type": "feature",
                                 "settings": {
                                     "title": "Deals every day",
-                                    "text": "Free delivery, buy-one-get-one and app-only offers on your favourite places.",
+                                    "text": "Free delivery, buy-one-get-one and weekday offers on your favourite places.",
                                     "image": null,
                                     "link": {
                                         "kind": "none",
@@ -913,7 +887,7 @@
                                 "type": "question",
                                 "settings": {
                                     "question": "Are there deals and discounts?",
-                                    "answer": "Yes. Restaurants run their own offers, shown as tags on each card, and the app has extra app-only deals."
+                                    "answer": "Yes. Restaurants run their own offers, shown as tags on each card."
                                 }
                             },
                             {
@@ -1322,32 +1296,6 @@
                                 }
                             }
                         ]
-                    },
-                    {
-                        "id": "f2-app2",
-                        "type": "app-banner",
-                        "hidden": false,
-                        "settings": {
-                            "code": null,
-                            "heading": "Unlock app-only deals in our mobile app",
-                            "highlight": "mobile app",
-                            "text": "Meals for one, quick checkout and live order tracking: get it all in the app.",
-                            "app_ios": {
-                                "kind": "url",
-                                "page": null,
-                                "url": "https://www.apple.com/app-store/"
-                            },
-                            "app_android": {
-                                "kind": "url",
-                                "page": null,
-                                "url": "https://play.google.com/store"
-                            },
-                            "image": "asset:momoplate",
-                            "float": true,
-                            "background": "",
-                            "anchor": "app"
-                        },
-                        "blocks": []
                     }
                 ]
             },
@@ -1856,16 +1804,16 @@
                         "whatsapp": "+91 98765 43210",
                         "whatsapp_message": "Hi, I'd like to order",
                         "back_to_top": true,
-                        "app_heading": "Get the app",
+                        "app_heading": "",
                         "app_ios": {
-                            "kind": "url",
+                            "kind": "none",
                             "page": null,
-                            "url": "https://www.apple.com/app-store/"
+                            "url": null
                         },
                         "app_android": {
-                            "kind": "url",
+                            "kind": "none",
                             "page": null,
-                            "url": "https://play.google.com/store"
+                            "url": null
                         }
                     },
                     "blocks": [
@@ -2145,21 +2093,6 @@
                 "mime": "image/webp",
                 "name": "momo.jpg",
                 "bytes": 49090,
-                "width": 1600,
-                "height": 2400
-            },
-            "momoplate": {
-                "path": "assets/momoplate-1600.webp",
-                "widths": {
-                    "400": "assets/momoplate-400.webp",
-                    "800": "assets/momoplate-800.webp",
-                    "1200": "assets/momoplate-1200.webp",
-                    "1600": "assets/momoplate-1600.webp"
-                },
-                "alt": "A plate of momos on a blue table",
-                "mime": "image/webp",
-                "name": "momoplate.jpg",
-                "bytes": 48944,
                 "width": 1600,
                 "height": 2400
             },

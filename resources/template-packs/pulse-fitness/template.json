@@ -3,7 +3,7 @@
     "key": "pulse-fitness",
     "kind": "dynamic_website",
     "name": "Pulse",
-    "description": "A bright fitness creator site: free programs, workout videos, merch, recipes and an app sign-up panel.",
+    "description": "A bright fitness creator site: free programs, workout videos, merch, recipes and a sign-up panel.",
     "style": "dynamic-business-professional",
     "palette": {
         "ink": "#1c1a24",
@@ -39,7 +39,7 @@
                         "hidden": false,
                         "settings": {
                             "fit": "cover",
-                            "text": "Free workout programs, videos and recipes. Download the app for free.",
+                            "text": "Free workout programs, videos and recipes you can start at home today.",
                             "zoom": true,
                             "float": false,
                             "image": "asset:m1",
@@ -49,18 +49,18 @@
                             "focus_y": 40,
                             "heading": "Pulse by Mira",
                             "button_link": {
-                                "url": "https://play.google.com/store",
-                                "kind": "url",
-                                "page": null
+                                "url": null,
+                                "kind": "page",
+                                "page": "programs"
                             },
                             "full_screen": false,
                             "button2_link": {
-                                "url": "https://www.apple.com/app-store/",
-                                "kind": "url",
-                                "page": null
+                                "url": null,
+                                "kind": "page",
+                                "page": "join"
                             },
-                            "button_label": "Get it on Google Play",
-                            "button2_label": "Download on the App Store"
+                            "button_label": "Start a program",
+                            "button2_label": "Join free"
                         }
                     },
                     {
@@ -330,8 +330,8 @@
                                 "id": "pu-s1",
                                 "type": "picture",
                                 "settings": {
-                                    "image": "asset:m14",
-                                    "caption": "Your plan for today, ready when you open the app"
+                                    "image": "asset:m18",
+                                    "caption": "Challenges are easier with company"
                                 }
                             },
                             {
@@ -339,7 +339,7 @@
                                 "type": "picture",
                                 "settings": {
                                     "image": "asset:m15",
-                                    "caption": "Need a nudge? Set reminders so you never miss a workout"
+                                    "caption": "Short workouts with little or no equipment"
                                 }
                             },
                             {
@@ -347,7 +347,7 @@
                                 "type": "picture",
                                 "settings": {
                                     "image": "asset:m16",
-                                    "caption": "Save recipes and plan the week's meals"
+                                    "caption": "New recipes for the week's meals"
                                 }
                             },
                             {
@@ -355,31 +355,31 @@
                                 "type": "picture",
                                 "settings": {
                                     "image": "asset:m17",
-                                    "caption": "Earn achievements as you reach each milestone"
+                                    "caption": "Start gently and build from there"
                                 }
                             }
                         ],
                         "hidden": false,
                         "settings": {
-                            "body": "<ul><li>A personal daily workout schedule</li><li>Challenges you finish as a team</li><li>Track your progress in photos and a journal</li><li>Reminders at the times you choose</li><li>Save and organise your favourite recipes</li><li>Achievements for every milestone</li></ul>",
+                            "body": "<ul><li>A weekly workout plan in your inbox</li><li>First word on new programs and videos</li><li>Challenges you finish as a group</li><li>New recipes to cook every week</li></ul>",
                             "anchor": "join",
                             "eyebrow": "Absolutely free",
                             "heading": "Get more out of your fitness journey",
                             "autoplay": 4,
                             "background": "accent",
                             "image_side": "right",
-                            "subheading": "Join the community to track your progress",
+                            "subheading": "Join the list and train with everyone else",
                             "button_link": {
                                 "url": null,
                                 "kind": "page",
                                 "page": "join"
                             },
-                            "button_label": "Create your account"
+                            "button_label": "Join free"
                         }
                     }
                 ],
                 "seo_title": "Pulse | Free workout programs, videos and recipes",
-                "seo_description": "Free home workout programs, new workout videos every week, healthy recipes and a free app to track your progress."
+                "seo_description": "Free home workout programs, new workout videos every week, healthy recipes and a free weekly plan."
             },
             {
                 "kind": "page",
@@ -455,7 +455,7 @@
                                         "kind": "none",
                                         "page": null
                                     },
-                                    "text": "Every program and video is free. The app helps you keep going.",
+                                    "text": "Every program and video is free. Start whenever you like.",
                                     "image": null,
                                     "title": "Free, always"
                                 }
@@ -680,8 +680,8 @@
                                 "id": "pu-ps1",
                                 "type": "picture",
                                 "settings": {
-                                    "image": "asset:m14",
-                                    "caption": "Today's workout, one tap away"
+                                    "image": "asset:m18",
+                                    "caption": "Follow a program with the group"
                                 }
                             },
                             {
@@ -689,26 +689,26 @@
                                 "type": "picture",
                                 "settings": {
                                     "image": "asset:m15",
-                                    "caption": "Reminders at the time you choose"
+                                    "caption": "All you need is a pair of light weights"
                                 }
                             }
                         ],
                         "hidden": false,
                         "settings": {
-                            "body": "<ul><li>Tick off each day as you finish it</li><li>See your streak and total minutes</li><li>Repeat a program with heavier weights</li></ul>",
+                            "body": "<ul><li>A plan for each week of the program</li><li>Tips for making each move easier or harder</li><li>Repeat a program with heavier weights</li></ul>",
                             "anchor": "",
-                            "eyebrow": "In the app",
-                            "heading": "Track every program",
+                            "eyebrow": "Train together",
+                            "heading": "Finish what you start",
                             "autoplay": 4,
                             "background": "accent",
                             "image_side": "left",
-                            "subheading": "Your schedule, progress and reminders in one place",
+                            "subheading": "Join the list and follow a program with the group",
                             "button_link": {
                                 "url": null,
                                 "kind": "page",
                                 "page": "join"
                             },
-                            "button_label": "Create your account"
+                            "button_label": "Join free"
                         }
                     }
                 ],
@@ -726,7 +726,7 @@
                         "blocks": [],
                         "hidden": false,
                         "settings": {
-                            "text": "Create your account to save programs, track your progress and join the next challenge. Questions about merch or partnerships? Write to us.",
+                            "text": "Leave your details to get the weekly plan and join the next challenge. Questions about merch or partnerships? Write to us.",
                             "email": "hello@pulse.example",
                             "phone": "",
                             "anchor": "",
@@ -749,7 +749,7 @@
                     }
                 ],
                 "seo_title": "Join free",
-                "seo_description": "Create your free account or get in touch."
+                "seo_description": "Join free or get in touch."
             }
         ],
         "theme": {
@@ -1198,21 +1198,6 @@
                 "bytes": 197374,
                 "width": 1600,
                 "height": 1151
-            },
-            "m14": {
-                "path": "assets/m14-1600.webp",
-                "widths": {
-                    "400": "assets/m14-400.webp",
-                    "800": "assets/m14-800.webp",
-                    "1200": "assets/m14-1200.webp",
-                    "1600": "assets/m14-1600.webp"
-                },
-                "alt": "A woman checking her workout plan on her phone",
-                "mime": "image/webp",
-                "name": "a3.jpg",
-                "bytes": 102316,
-                "width": 1600,
-                "height": 2399
             },
             "m15": {
                 "path": "assets/m15-1600.webp",

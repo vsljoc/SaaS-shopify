@@ -4,12 +4,16 @@ namespace Tests\Feature;
 
 use App\Models\SiteTemplate;
 use App\Models\SiteTemplateVersion;
+use App\Models\User;
 use App\Services\TemplatePackService;
+use App\Services\TemplateReleaseService;
 use App\Site\TemplateRegistry;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Tests\TestCase;
 
@@ -153,5 +157,35 @@ class TemplatePackTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('built in');
         app(TemplatePackService::class)->import($this->packs.'/dynamic-business-professional', null, true);
+    }
+
+    /** Rule (TEMPLATES.md §7): neither a pack nor a console release may show an app view. */
+    public function test_a_template_with_an_app_view_is_refused(): void
+    {
+        $row = $this->released();
+        app(TemplatePackService::class)->export('trail-notes', $this->packs);
+        $file = $this->packs.'/trail-notes/template.json';
+        $pack = json_decode((string) file_get_contents($file), true);
+        $pack['preset']['theme']['sections']['footer']['settings']['app_ios'] = ['kind' => 'url', 'page' => null, 'url' => 'https://apps.apple.com/app/id1'];
+        File::put($file, json_encode($pack));
+        try {
+            app(TemplatePackService::class)->import($this->packs.'/trail-notes', null, true);
+            $this->fail('A pack with an app store button was imported.');
+        } catch (InvalidArgumentException $e) {
+            $this->assertStringContainsString('app view', $e->getMessage());
+        }
+
+        $preset = $row->preset;
+        $preset['pages'][0]['sections'][] = ['id' => 'app', 'type' => 'app-banner', 'settings' => ['heading' => 'Our app'], 'blocks' => []];
+        $actor = User::factory()->create();
+        SiteTemplateVersion::query()->create(['template_id' => $row->id, 'version' => 2, 'preset' => $preset, 'note' => '', 'created_at' => now()]);
+        Gate::before(fn () => true);
+        try {
+            app(TemplateReleaseService::class)->restore($actor, $row, 2);
+            $this->fail('A release with an app banner was stored.');
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString('app banner section', $e->errors()['release'][0]);
+        }
+        $this->assertSame(3, $row->fresh()->version);
     }
 }

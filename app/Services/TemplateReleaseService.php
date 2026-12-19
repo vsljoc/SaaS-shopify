@@ -13,6 +13,7 @@ use App\Models\Tenant\SitePage;
 use App\Models\User;
 use App\Repositories\SiteTemplateRepository;
 use App\Repositories\SiteThemeRepository;
+use App\Site\NoAppViews;
 use App\Site\Sections\Field;
 use App\Site\SectionWalker;
 use App\Site\SitePresets;
@@ -136,6 +137,10 @@ class TemplateReleaseService
 
     private function validate(SiteTemplate $template, array $preset): void
     {
+        // Rule: templates never show an app view (see NoAppViews).
+        if (($found = NoAppViews::find($preset)) !== null) {
+            throw ValidationException::withMessages(['release' => 'Templates do not show an app banner, app store buttons or words about an app. Remove it in the workspace and publish again ('.$found.').']);
+        }
         try {
             $this->presets->fromDocument($template->key, (string) $template->kind, $preset);
         } catch (ValidationException $failure) {

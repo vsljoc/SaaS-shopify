@@ -13,6 +13,9 @@ use App\Site\Sections\SectionType;
  * code or the app icon), a heading whose chosen words show in the accent colour, a line, App Store
  * and Google Play buttons, and an optional picture on the right that pops up and floats gently.
  * Hidden when it has neither a heading nor an app link.
+ *
+ * RULE: no template uses this section (App\Site\NoAppViews refuses it). It is only for owners who
+ * have an app and add the banner to their own site.
  */
 final class AppBanner extends SectionType
 {

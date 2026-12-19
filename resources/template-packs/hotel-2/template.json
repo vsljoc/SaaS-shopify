@@ -399,7 +399,7 @@
                                 "settings": {
                                     "title": "Find your route",
                                     "text": "Stays along the way, sorted",
-                                    "image": "asset:proute",
+                                    "image": "asset:drishikesh",
                                     "link": {
                                         "kind": "page",
                                         "page": "enquiry",
@@ -2275,16 +2275,16 @@
                         "whatsapp": "",
                         "whatsapp_message": "",
                         "back_to_top": true,
-                        "app_heading": "Get the app",
+                        "app_heading": "",
                         "app_ios": {
-                            "kind": "url",
+                            "kind": "none",
                             "page": null,
-                            "url": "https://www.apple.com/app-store/"
+                            "url": null
                         },
                         "app_android": {
-                            "kind": "url",
+                            "kind": "none",
                             "page": null,
-                            "url": "https://play.google.com/store"
+                            "url": null
                         }
                     },
                     "blocks": [
@@ -2671,21 +2671,6 @@
                 "bytes": 361376,
                 "width": 1600,
                 "height": 1067
-            },
-            "proute": {
-                "path": "assets/proute-1600.webp",
-                "widths": {
-                    "400": "assets/proute-400.webp",
-                    "800": "assets/proute-800.webp",
-                    "1200": "assets/proute-1200.webp",
-                    "1600": "assets/proute-1600.webp"
-                },
-                "alt": "A hand holding a phone with a map",
-                "mime": "image/webp",
-                "name": "proute.jpg",
-                "bytes": 143516,
-                "width": 1600,
-                "height": 2400
             },
             "pbudget": {
                 "path": "assets/pbudget-1600.webp",

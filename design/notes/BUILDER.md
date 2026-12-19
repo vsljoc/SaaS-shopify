@@ -157,7 +157,7 @@ Lines on section headings are the site style key `heading_line` (STYLE.md §4). 
 | Trust cards (new, Text) | `count_up`; blocks `card` ×4 (four round pictures, `stars`, `figure`, `text`, `link`) | small outlined cards; overlapping round pictures or stars pop in, a figure with digits counts up (`data-sf-count`, keeps Indian or international grouping) |
 | Link directory (new, Text) | heading, `subheading`, `text`, `columns`; blocks `entry` ×36 (title, title link, six links) | columns of entries; an entry with links is a `<details>` with a turning chevron |
 | Features | layout `cards`, `picture_below`; block `price` | white rounded cards in a row with arrows (`data-sf-strip`), the price line bold at the foot; with `picture_below` the picture sits under the words |
-| Footer | `app_heading`, `app_ios`, `app_android` | App Store / Google Play buttons under the footer text, each only when linked |
+| Footer | `app_heading`, `app_ios`, `app_android` | App Store / Google Play buttons under the footer text, each only when linked. Never set in a template (TEMPLATES.md, section 7) |
 
 **Stay search contract (for a booking backend).** The search bar sends `destination`, `check_in`,
 `check_out` (Y-m-d), `guests` (1–20) and `rooms` (1–10, at most `guests`) as a GET query.

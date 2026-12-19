@@ -36,6 +36,7 @@ final class Footer extends SectionType
             Field::text('whatsapp', 'WhatsApp number for a chat button (optional)', 20)->help('With country code, like +91 98765 43210. A round WhatsApp button then stays at the bottom corner of every page.'),
             Field::text('whatsapp_message', 'First message in that chat', 120),
             Field::toggle('back_to_top', 'A "back to top" button after scrolling', false),
+            // RULE: templates leave these three empty (App\Site\NoAppViews); only an owner with an app fills them.
             Field::text('app_heading', 'Line above the app buttons', 60),
             Field::link('app_ios', 'App Store link (optional)'),
             Field::link('app_android', 'Google Play link (optional)'),
