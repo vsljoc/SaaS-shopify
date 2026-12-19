@@ -1,0 +1,1815 @@
+{
+  "format": 1,
+  "key": "frame-studio",
+  "kind": "dynamic_website",
+  "name": "Frame Studio",
+  "description": "A bright photography studio site: a strip of portraits, services with prices, full-width rows of recent work, a portfolio with category buttons, films, and a booking form with session types and dates.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#f5f5f3",
+    "ink": "#161616",
+    "accent": "#161616"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 17,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Frame Studio | Photography and films in Mumbai",
+        "seo_description": "Fashion, headshots, products, food and family photography from a daylight studio in Mumbai.",
+        "sections": [
+          {
+            "id": "fs-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Portraits, products and people, photographed well",
+              "body": "<p>A photography studio in Mumbai for brands, teams and families. Booked by the hour or the day, with your pictures ready in five working days.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": "top"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 64,
+                "bottom": 40
+              }
+            }
+          },
+          {
+            "id": "fs-strip",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "strip",
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "portraits"
+            },
+            "blocks": [
+              {
+                "id": "fs-st1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:warm",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-st2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluesuit",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-st3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:motion",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-st4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hat",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-st5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:saree",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-st6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:green",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 0
+              }
+            }
+          },
+          {
+            "id": "fs-services",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we shoot",
+              "text": "Pick a session and tell us what it is for. We plan the light, the set and the shot list with you.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "services"
+            },
+            "blocks": [
+              {
+                "id": "fs-sv1",
+                "type": "feature",
+                "settings": {
+                  "title": "Fashion",
+                  "text": "Lookbooks, catalogues and model portfolios, in studio or outdoors.",
+                  "image": "asset:pinkdress",
+                  "link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "price": "from ₹12,000"
+                }
+              },
+              {
+                "id": "fs-sv2",
+                "type": "feature",
+                "settings": {
+                  "title": "Corporate headshots",
+                  "text": "One founder or a team of two hundred, at your office or at ours.",
+                  "image": "asset:exec",
+                  "link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "price": "from ₹2,500 a person"
+                }
+              },
+              {
+                "id": "fs-sv3",
+                "type": "feature",
+                "settings": {
+                  "title": "Product and jewellery",
+                  "text": "Clean shots for your store and styled ones for your campaign.",
+                  "image": "asset:rosegold",
+                  "link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "price": "from ₹600 a picture"
+                }
+              },
+              {
+                "id": "fs-sv4",
+                "type": "feature",
+                "settings": {
+                  "title": "Food",
+                  "text": "Menus, delivery apps and cookbooks, with a stylist on set.",
+                  "image": "asset:tikka",
+                  "link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "price": "from ₹9,000"
+                }
+              },
+              {
+                "id": "fs-sv5",
+                "type": "feature",
+                "settings": {
+                  "title": "Family and lifestyle",
+                  "text": "Relaxed sessions at home, in a park or wherever you feel like yourselves.",
+                  "image": "asset:friends",
+                  "link": {
+                    "kind": "page",
+                    "page": "portfolio",
+                    "url": null
+                  },
+                  "price": "from ₹8,500"
+                }
+              },
+              {
+                "id": "fs-sv6",
+                "type": "feature",
+                "settings": {
+                  "title": "Studio on rent",
+                  "text": "A white cyclorama, coloured backdrops and lights, by the hour.",
+                  "image": "asset:white",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "price": "from ₹1,500 an hour"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-recent",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Recent photoshoots",
+              "text": "",
+              "layout": "justified",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "Full portfolio",
+              "link": {
+                "kind": "page",
+                "page": "portfolio",
+                "url": null
+              },
+              "background": "",
+              "anchor": "recent"
+            },
+            "blocks": [
+              {
+                "id": "fs-re1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:redsaree",
+                  "caption": "Festive edit",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pendant",
+                  "caption": "Jewellery catalogue",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:motion",
+                  "caption": "Model portfolio",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:shoot",
+                  "caption": "On set",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:crossed",
+                  "caption": "Team headshots",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dessert",
+                  "caption": "Café menu",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:thought",
+                  "caption": "Portrait series",
+                  "category": ""
+                }
+              },
+              {
+                "id": "fs-re8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rings",
+                  "caption": "Campaign still",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-work",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "The stories behind the pictures",
+              "text": "A closer look at a few shoots: the brief, the set and what we delivered.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the shoot",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "stories"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-about",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dance",
+              "heading": "A small team that likes the details",
+              "body": "<p>We are photographers, a stylist and a retoucher working out of one daylight studio. You will meet the person shooting you before the day, and the same person edits your pictures.</p><p>Nervous in front of a camera? Most people are. We keep the set calm, the music yours and the first ten minutes off the record.</p>",
+              "button_label": "Talk to us",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-why",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Why people come back",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "background": "surface",
+              "anchor": "why"
+            },
+            "blocks": [
+              {
+                "id": "fs-wy1",
+                "type": "feature",
+                "settings": {
+                  "title": "Planned with you",
+                  "text": "A shot list and a mood board before the day, so nothing is missed.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-wy2",
+                "type": "feature",
+                "settings": {
+                  "title": "Clear prices",
+                  "text": "One quote that covers the shoot, the edit and the usage.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-wy3",
+                "type": "feature",
+                "settings": {
+                  "title": "Ready in five days",
+                  "text": "Edited pictures in print and web sizes. Need them tomorrow? Ask.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-wy4",
+                "type": "feature",
+                "settings": {
+                  "title": "Retouched by hand",
+                  "text": "Skin still looks like skin and gold still looks like gold.",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-beyond",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:pinkset",
+              "heading": "Beyond photography",
+              "body": "<p>One shoot can feed your whole month. While the set is up we can also make:</p><ul><li>Short films and reels for your launch</li><li>Pictures sized for your store, ads and marketplaces</li><li>Behind-the-scenes clips for your social pages</li></ul>",
+              "button_label": "See our films",
+              "button_link": {
+                "kind": "page",
+                "page": "films",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "beyond"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-quotes",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Kind words",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "fs-q1",
+                "type": "quote",
+                "settings": {
+                  "quote": "Forty people photographed in one morning and nobody hated their picture. That has never happened before.",
+                  "name": "Ritu S.",
+                  "role": "People team, software company",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "fs-q2",
+                "type": "quote",
+                "settings": {
+                  "quote": "Our rings finally look the way they do in the shop. Returns went down the same month.",
+                  "name": "Imran K.",
+                  "role": "Jewellery store owner",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "fs-q3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I am stiff in front of cameras. They had me laughing in five minutes and I love my portfolio.",
+                  "name": "Ananya P.",
+                  "role": "Model",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:shoot",
+              "heading": "Have a shoot in mind?",
+              "text": "Tell us the date and the idea. We reply with a plan and a price within a day.",
+              "button_label": "Book a session",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 60,
+              "anchor": "book"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-enq",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us about your shoot",
+              "text": "A few lines are enough. We come back with questions, a plan and a price.",
+              "email": "hello@framestudio.example",
+              "phone": "+91 98765 43210",
+              "address": "Unit 12, Mill Compound\nLower Parel, Mumbai 400013",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Lower+Parel+Mumbai"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Fashion and model portfolio\nCorporate headshots\nProduct and jewellery\nFood\nFamily and lifestyle\nSomething else",
+              "form_choice_label": "What would you like to shoot?",
+              "form_date": false,
+              "submit_label": "Send enquiry",
+              "success_text": "Thank you! We got your enquiry and will reply within a day.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "portfolio",
+        "title": "Portfolio",
+        "seo_title": "Portfolio | Frame Studio",
+        "seo_description": "Fashion, portraits, headshots, products, food and lifestyle pictures from the studio.",
+        "sections": [
+          {
+            "id": "fs-p-gal",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Portfolio",
+              "text": "Choose a kind of work, or click any picture to see it full screen.",
+              "layout": "justified",
+              "row_height": 320,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": true,
+              "all_label": "Everything",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "portfolio"
+            },
+            "blocks": [
+              {
+                "id": "fs-p1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:warm",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluesuit",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rings",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "fs-p4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:glasses",
+                  "caption": "",
+                  "category": "Headshots"
+                }
+              },
+              {
+                "id": "fs-p5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:redsaree",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tikka",
+                  "caption": "",
+                  "category": "Food"
+                }
+              },
+              {
+                "id": "fs-p7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:green",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sunset",
+                  "caption": "",
+                  "category": "Lifestyle"
+                }
+              },
+              {
+                "id": "fs-p9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:coat",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "fs-p10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pendant",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "fs-p11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:smile",
+                  "caption": "",
+                  "category": "Headshots"
+                }
+              },
+              {
+                "id": "fs-p12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hat",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p13",
+                "type": "image",
+                "settings": {
+                  "image": "asset:motion",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "fs-p14",
+                "type": "image",
+                "settings": {
+                  "image": "asset:vase",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "fs-p15",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "fs-p16",
+                "type": "image",
+                "settings": {
+                  "image": "asset:blacksuit",
+                  "caption": "",
+                  "category": "Headshots"
+                }
+              },
+              {
+                "id": "fs-p17",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dessert",
+                  "caption": "",
+                  "category": "Food"
+                }
+              },
+              {
+                "id": "fs-p18",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pinkdress",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "fs-p19",
+                "type": "image",
+                "settings": {
+                  "image": "asset:thought",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "fs-p20",
+                "type": "image",
+                "settings": {
+                  "image": "asset:exec",
+                  "caption": "",
+                  "category": "Headshots"
+                }
+              },
+              {
+                "id": "fs-p21",
+                "type": "image",
+                "settings": {
+                  "image": "asset:friends",
+                  "caption": "",
+                  "category": "Lifestyle"
+                }
+              },
+              {
+                "id": "fs-p22",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rosegold",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "fs-p23",
+                "type": "image",
+                "settings": {
+                  "image": "asset:city",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              },
+              {
+                "id": "fs-p24",
+                "type": "image",
+                "settings": {
+                  "image": "asset:crossed",
+                  "caption": "",
+                  "category": "Headshots"
+                }
+              },
+              {
+                "id": "fs-p25",
+                "type": "image",
+                "settings": {
+                  "image": "asset:saree",
+                  "caption": "",
+                  "category": "Portraits"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-p-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dance",
+              "heading": "Like what you see?",
+              "text": "Send us a picture you love and we will tell you how to get there.",
+              "button_label": "Start an enquiry",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "films",
+        "title": "Films",
+        "seo_title": "Films | Frame Studio",
+        "seo_description": "Brand films, product reels and family films.",
+        "sections": [
+          {
+            "id": "fs-f-1",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "Films",
+              "text": "Short films for brands, launches and families. Press play to watch our latest.",
+              "url": "https://www.youtube.com/watch?v=R6MlUcmOul8",
+              "poster": "asset:shoot",
+              "ratio": "16x9",
+              "anchor": "films"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-f-what",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we film",
+              "text": "",
+              "layout": "overlay",
+              "overlay_position": "center",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "kinds"
+            },
+            "blocks": [
+              {
+                "id": "fs-fk1",
+                "type": "feature",
+                "settings": {
+                  "title": "Brand films",
+                  "subtitle": "60 to 90 seconds",
+                  "text": "Who you are and what you make, told by the people who make it.",
+                  "image": "asset:pinkset",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Enquire"
+                }
+              },
+              {
+                "id": "fs-fk2",
+                "type": "feature",
+                "settings": {
+                  "title": "Product reels",
+                  "subtitle": "15 to 30 seconds",
+                  "text": "Close, clean and ready for your store page and your ads.",
+                  "image": "asset:rings",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Enquire"
+                }
+              },
+              {
+                "id": "fs-fk3",
+                "type": "feature",
+                "settings": {
+                  "title": "Family films",
+                  "subtitle": "3 to 5 minutes",
+                  "text": "An ordinary weekend, kept the way it felt.",
+                  "image": "asset:sunset",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Enquire"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fs-f-steps",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How a film comes together",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "background": "surface",
+              "anchor": "steps"
+            },
+            "blocks": [
+              {
+                "id": "fs-fs1",
+                "type": "feature",
+                "settings": {
+                  "title": "1. The idea",
+                  "text": "A call to find the one thing the film has to say.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-fs2",
+                "type": "feature",
+                "settings": {
+                  "title": "2. The plan",
+                  "text": "A script, a shot list and a day that fits your calendar.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-fs3",
+                "type": "feature",
+                "settings": {
+                  "title": "3. The shoot",
+                  "text": "Usually one day, with a crew of three and your pictures taken alongside.",
+                  "image": null
+                }
+              },
+              {
+                "id": "fs-fs4",
+                "type": "feature",
+                "settings": {
+                  "title": "4. The edit",
+                  "text": "A first cut in ten days and two rounds of changes.",
+                  "image": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Book a session | Frame Studio",
+        "seo_description": "Ask for a date, see studio hours and read the answers to common questions.",
+        "sections": [
+          {
+            "id": "fs-c-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Book a session",
+              "text": "Pick what you need and a date that suits you. We confirm by phone or email within a day.",
+              "email": "hello@framestudio.example",
+              "phone": "+91 98765 43210",
+              "address": "Unit 12, Mill Compound\nLower Parel, Mumbai 400013\nMonday to Saturday, 10 am to 7 pm",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Lower+Parel+Mumbai"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Fashion and model portfolio\nCorporate headshots\nProduct and jewellery\nFood\nFamily and lifestyle\nSomething else\nStudio on rent",
+              "form_choice_label": "What would you like to book?",
+              "form_date": true,
+              "form_date_label": "Preferred date",
+              "submit_label": "Ask for this date",
+              "success_text": "Thank you! We will check the date and reply within a day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          },
+          {
+            "id": "fs-c-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you book",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "fs-fq1",
+                "type": "question",
+                "settings": {
+                  "question": "How do I hold a date?",
+                  "answer": "Half the fee holds your date. You pay the rest when your pictures are ready."
+                }
+              },
+              {
+                "id": "fs-fq2",
+                "type": "question",
+                "settings": {
+                  "question": "What should I wear?",
+                  "answer": "We send a short guide once you book, and you can bring up to three changes to a studio session."
+                }
+              },
+              {
+                "id": "fs-fq3",
+                "type": "question",
+                "settings": {
+                  "question": "Can you come to us?",
+                  "answer": "Yes. We bring lights and a backdrop to offices, shops and homes. Travel outside Mumbai is charged at cost."
+                }
+              },
+              {
+                "id": "fs-fq4",
+                "type": "question",
+                "settings": {
+                  "question": "How many pictures do I get?",
+                  "answer": "It depends on the session. Your quote lists the number of edited pictures before you pay anything."
+                }
+              },
+              {
+                "id": "fs-fq5",
+                "type": "question",
+                "settings": {
+                  "question": "Can I change my date?",
+                  "answer": "Once, free of charge, up to 48 hours before the shoot."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Frame Studio",
+        "description": "Photography and films for brands, teams and families in Mumbai."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#f5f5f3",
+          "ink": "#161616",
+          "accent": "#161616"
+        },
+        "heading_font": "inter",
+        "body_font": "inter",
+        "radius": 4,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "fs-m1",
+            "label": "Home",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/"
+            },
+            "children": []
+          },
+          {
+            "id": "fs-m2",
+            "label": "Portfolio",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "fs-m3",
+            "label": "Films",
+            "link": {
+              "kind": "page",
+              "page": "films",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "fs-m4",
+            "label": "Services",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#services"
+            },
+            "children": []
+          },
+          {
+            "id": "fs-m5",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "fs-fm1",
+            "label": "Portfolio",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "fs-fm2",
+            "label": "Films",
+            "link": {
+              "kind": "page",
+              "page": "films",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "fs-fm3",
+            "label": "Stories",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#stories"
+            },
+            "children": []
+          },
+          {
+            "id": "fs-fm4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Frame Studio",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Book a shoot",
+            "cta_link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Frame Studio",
+            "text": "Photography and films for brands, teams and families.",
+            "email": "hello@framestudio.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Studio",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Unit 12, Mill Compound\nLower Parel, Mumbai 400013",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to book a shoot",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "fs-fc1",
+              "type": "column",
+              "settings": {
+                "heading": "We shoot",
+                "label_1": "Fashion",
+                "link_1": {
+                  "kind": "page",
+                  "page": "portfolio",
+                  "url": null
+                },
+                "label_2": "Headshots",
+                "link_2": {
+                  "kind": "page",
+                  "page": "portfolio",
+                  "url": null
+                },
+                "label_3": "Products",
+                "link_3": {
+                  "kind": "page",
+                  "page": "portfolio",
+                  "url": null
+                },
+                "label_4": "Book a session",
+                "link_4": {
+                  "kind": "page",
+                  "page": "contact",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "fs-fs1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "fs-fs2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            },
+            {
+              "id": "fs-fs3",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "saree": {
+        "path": "assets/saree-1600.webp",
+        "widths": {
+          "400": "assets/saree-400.webp",
+          "800": "assets/saree-800.webp",
+          "1200": "assets/saree-1200.webp",
+          "1600": "assets/saree-1600.webp"
+        },
+        "alt": "A woman in a gold and red saree touching her earring",
+        "mime": "image/webp",
+        "name": "saree.jpg",
+        "bytes": 198902,
+        "width": 1600,
+        "height": 2844
+      },
+      "bride": {
+        "path": "assets/bride-1600.webp",
+        "widths": {
+          "400": "assets/bride-400.webp",
+          "800": "assets/bride-800.webp",
+          "1200": "assets/bride-1200.webp",
+          "1600": "assets/bride-1600.webp"
+        },
+        "alt": "A bride in a red and gold lehenga with heavy jewellery",
+        "mime": "image/webp",
+        "name": "bride.jpg",
+        "bytes": 619786,
+        "width": 1600,
+        "height": 2400
+      },
+      "warm": {
+        "path": "assets/warm-1600.webp",
+        "widths": {
+          "400": "assets/warm-400.webp",
+          "800": "assets/warm-800.webp",
+          "1200": "assets/warm-1200.webp",
+          "1600": "assets/warm-1600.webp"
+        },
+        "alt": "A close portrait of a woman with long dark hair in warm light",
+        "mime": "image/webp",
+        "name": "warm.jpg",
+        "bytes": 129400,
+        "width": 1600,
+        "height": 2399
+      },
+      "redsaree": {
+        "path": "assets/redsaree-1600.webp",
+        "widths": {
+          "400": "assets/redsaree-400.webp",
+          "800": "assets/redsaree-800.webp",
+          "1200": "assets/redsaree-1200.webp",
+          "1600": "assets/redsaree-1600.webp"
+        },
+        "alt": "A model in a red saree in a dark archway",
+        "mime": "image/webp",
+        "name": "redsaree.jpg",
+        "bytes": 91570,
+        "width": 1600,
+        "height": 2399
+      },
+      "city": {
+        "path": "assets/city-1600.webp",
+        "widths": {
+          "400": "assets/city-400.webp",
+          "800": "assets/city-800.webp",
+          "1200": "assets/city-1200.webp",
+          "1600": "assets/city-1600.webp"
+        },
+        "alt": "A close portrait of a woman with soft city lights behind",
+        "mime": "image/webp",
+        "name": "city.jpg",
+        "bytes": 86038,
+        "width": 1600,
+        "height": 2000
+      },
+      "hat": {
+        "path": "assets/hat-1600.webp",
+        "widths": {
+          "400": "assets/hat-400.webp",
+          "800": "assets/hat-800.webp",
+          "1200": "assets/hat-1200.webp",
+          "1600": "assets/hat-1600.webp"
+        },
+        "alt": "A model in a floral set and a straw hat beside palm leaves",
+        "mime": "image/webp",
+        "name": "hat.jpg",
+        "bytes": 197744,
+        "width": 1600,
+        "height": 2400
+      },
+      "pinkdress": {
+        "path": "assets/pinkdress-1600.webp",
+        "widths": {
+          "400": "assets/pinkdress-400.webp",
+          "800": "assets/pinkdress-800.webp",
+          "1200": "assets/pinkdress-1200.webp",
+          "1600": "assets/pinkdress-1600.webp"
+        },
+        "alt": "A smiling model in a pink floral shirt dress",
+        "mime": "image/webp",
+        "name": "pinkdress.jpg",
+        "bytes": 256602,
+        "width": 1600,
+        "height": 2400
+      },
+      "motion": {
+        "path": "assets/motion-1600.webp",
+        "widths": {
+          "400": "assets/motion-400.webp",
+          "800": "assets/motion-800.webp",
+          "1200": "assets/motion-1200.webp",
+          "1600": "assets/motion-1600.webp"
+        },
+        "alt": "A black and white portrait with hair in motion",
+        "mime": "image/webp",
+        "name": "motion.jpg",
+        "bytes": 168444,
+        "width": 1600,
+        "height": 2400
+      },
+      "thought": {
+        "path": "assets/thought-1600.webp",
+        "widths": {
+          "400": "assets/thought-400.webp",
+          "800": "assets/thought-800.webp",
+          "1200": "assets/thought-1200.webp",
+          "1600": "assets/thought-1600.webp"
+        },
+        "alt": "A black and white portrait of a woman resting her chin on her hand",
+        "mime": "image/webp",
+        "name": "thought.jpg",
+        "bytes": 41754,
+        "width": 1600,
+        "height": 2240
+      },
+      "coat": {
+        "path": "assets/coat-1600.webp",
+        "widths": {
+          "400": "assets/coat-400.webp",
+          "800": "assets/coat-800.webp",
+          "1200": "assets/coat-1200.webp",
+          "1600": "assets/coat-1600.webp"
+        },
+        "alt": "A quiet portrait of a woman in a coat with a soft collar",
+        "mime": "image/webp",
+        "name": "coat.jpg",
+        "bytes": 154504,
+        "width": 1600,
+        "height": 2400
+      },
+      "green": {
+        "path": "assets/green-1600.webp",
+        "widths": {
+          "400": "assets/green-400.webp",
+          "800": "assets/green-800.webp",
+          "1200": "assets/green-1200.webp",
+          "1600": "assets/green-1600.webp"
+        },
+        "alt": "A model in a green satin dress holding a fruit",
+        "mime": "image/webp",
+        "name": "green.jpg",
+        "bytes": 85844,
+        "width": 1600,
+        "height": 2133
+      },
+      "bluesuit": {
+        "path": "assets/bluesuit-1600.webp",
+        "widths": {
+          "400": "assets/bluesuit-400.webp",
+          "800": "assets/bluesuit-800.webp",
+          "1200": "assets/bluesuit-1200.webp",
+          "1600": "assets/bluesuit-1600.webp"
+        },
+        "alt": "A model in a blue suit on a teal set",
+        "mime": "image/webp",
+        "name": "bluesuit.jpg",
+        "bytes": 74658,
+        "width": 1600,
+        "height": 2400
+      },
+      "glasses": {
+        "path": "assets/glasses-1600.webp",
+        "widths": {
+          "400": "assets/glasses-400.webp",
+          "800": "assets/glasses-800.webp",
+          "1200": "assets/glasses-1200.webp",
+          "1600": "assets/glasses-1600.webp"
+        },
+        "alt": "A man in glasses and a navy jacket",
+        "mime": "image/webp",
+        "name": "glasses.jpg",
+        "bytes": 79532,
+        "width": 1600,
+        "height": 2400
+      },
+      "smile": {
+        "path": "assets/smile-1600.webp",
+        "widths": {
+          "400": "assets/smile-400.webp",
+          "800": "assets/smile-800.webp",
+          "1200": "assets/smile-1200.webp",
+          "1600": "assets/smile-1600.webp"
+        },
+        "alt": "A laughing woman in a red jumper",
+        "mime": "image/webp",
+        "name": "smile.jpg",
+        "bytes": 50600,
+        "width": 1600,
+        "height": 2400
+      },
+      "exec": {
+        "path": "assets/exec-1600.webp",
+        "widths": {
+          "400": "assets/exec-400.webp",
+          "800": "assets/exec-800.webp",
+          "1200": "assets/exec-1200.webp",
+          "1600": "assets/exec-1600.webp"
+        },
+        "alt": "A businesswoman with her arms crossed outdoors",
+        "mime": "image/webp",
+        "name": "exec.jpg",
+        "bytes": 124226,
+        "width": 1600,
+        "height": 2400
+      },
+      "blacksuit": {
+        "path": "assets/blacksuit-1600.webp",
+        "widths": {
+          "400": "assets/blacksuit-400.webp",
+          "800": "assets/blacksuit-800.webp",
+          "1200": "assets/blacksuit-1200.webp",
+          "1600": "assets/blacksuit-1600.webp"
+        },
+        "alt": "A smiling man in a black suit on white",
+        "mime": "image/webp",
+        "name": "blacksuit.jpg",
+        "bytes": 173488,
+        "width": 1600,
+        "height": 2291
+      },
+      "crossed": {
+        "path": "assets/crossed-1600.webp",
+        "widths": {
+          "400": "assets/crossed-400.webp",
+          "800": "assets/crossed-800.webp",
+          "1200": "assets/crossed-1200.webp",
+          "1600": "assets/crossed-1600.webp"
+        },
+        "alt": "A smiling man in a white shirt with his arms crossed",
+        "mime": "image/webp",
+        "name": "crossed.jpg",
+        "bytes": 66312,
+        "width": 1600,
+        "height": 1843
+      },
+      "pinkset": {
+        "path": "assets/pinkset-1600.webp",
+        "widths": {
+          "400": "assets/pinkset-400.webp",
+          "800": "assets/pinkset-800.webp",
+          "1200": "assets/pinkset-1200.webp",
+          "1600": "assets/pinkset-1600.webp"
+        },
+        "alt": "A studio with a pink backdrop, lights and a yellow chair",
+        "mime": "image/webp",
+        "name": "pinkset.jpg",
+        "bytes": 106552,
+        "width": 1600,
+        "height": 1067
+      },
+      "shoot": {
+        "path": "assets/shoot-1600.webp",
+        "widths": {
+          "400": "assets/shoot-400.webp",
+          "800": "assets/shoot-800.webp",
+          "1200": "assets/shoot-1200.webp",
+          "1600": "assets/shoot-1600.webp"
+        },
+        "alt": "A photographer shooting a model on a white set",
+        "mime": "image/webp",
+        "name": "shoot.jpg",
+        "bytes": 100672,
+        "width": 1600,
+        "height": 1067
+      },
+      "white": {
+        "path": "assets/white-1600.webp",
+        "widths": {
+          "400": "assets/white-400.webp",
+          "800": "assets/white-800.webp",
+          "1200": "assets/white-1200.webp",
+          "1600": "assets/white-1600.webp"
+        },
+        "alt": "An empty white backdrop in a loft studio",
+        "mime": "image/webp",
+        "name": "white.jpg",
+        "bytes": 44138,
+        "width": 1600,
+        "height": 900
+      },
+      "dance": {
+        "path": "assets/dance-1600.webp",
+        "widths": {
+          "400": "assets/dance-400.webp",
+          "800": "assets/dance-800.webp",
+          "1200": "assets/dance-1200.webp",
+          "1600": "assets/dance-1600.webp"
+        },
+        "alt": "A photographer crouching to shoot a dancer on white",
+        "mime": "image/webp",
+        "name": "dance.jpg",
+        "bytes": 45964,
+        "width": 1600,
+        "height": 900
+      },
+      "rings": {
+        "path": "assets/rings-1600.webp",
+        "widths": {
+          "400": "assets/rings-400.webp",
+          "800": "assets/rings-800.webp",
+          "1200": "assets/rings-1200.webp",
+          "1600": "assets/rings-1600.webp"
+        },
+        "alt": "Stacked gold rings in a beam of light",
+        "mime": "image/webp",
+        "name": "rings.jpg",
+        "bytes": 34990,
+        "width": 1600,
+        "height": 1516
+      },
+      "pendant": {
+        "path": "assets/pendant-1600.webp",
+        "widths": {
+          "400": "assets/pendant-400.webp",
+          "800": "assets/pendant-800.webp",
+          "1200": "assets/pendant-1200.webp",
+          "1600": "assets/pendant-1600.webp"
+        },
+        "alt": "A pink stone pendant and a bangle on blue",
+        "mime": "image/webp",
+        "name": "pendant.jpg",
+        "bytes": 43830,
+        "width": 1600,
+        "height": 1600
+      },
+      "rosegold": {
+        "path": "assets/rosegold-1600.webp",
+        "widths": {
+          "400": "assets/rosegold-400.webp",
+          "800": "assets/rosegold-800.webp",
+          "1200": "assets/rosegold-1200.webp",
+          "1600": "assets/rosegold-1600.webp"
+        },
+        "alt": "Rose gold rings and a pendant on beige",
+        "mime": "image/webp",
+        "name": "rosegold.jpg",
+        "bytes": 88236,
+        "width": 1600,
+        "height": 1600
+      },
+      "vase": {
+        "path": "assets/vase-1600.webp",
+        "widths": {
+          "400": "assets/vase-400.webp",
+          "800": "assets/vase-800.webp",
+          "1200": "assets/vase-1200.webp",
+          "1600": "assets/vase-1600.webp"
+        },
+        "alt": "A round white vase with white flowers",
+        "mime": "image/webp",
+        "name": "vase.jpg",
+        "bytes": 19794,
+        "width": 1600,
+        "height": 1585
+      },
+      "tikka": {
+        "path": "assets/tikka-1600.webp",
+        "widths": {
+          "400": "assets/tikka-400.webp",
+          "800": "assets/tikka-800.webp",
+          "1200": "assets/tikka-1200.webp",
+          "1600": "assets/tikka-1600.webp"
+        },
+        "alt": "Three servings of spicy fried chicken on a wooden board",
+        "mime": "image/webp",
+        "name": "tikka.jpg",
+        "bytes": 133964,
+        "width": 1600,
+        "height": 1542
+      },
+      "dessert": {
+        "path": "assets/dessert-1600.webp",
+        "widths": {
+          "400": "assets/dessert-400.webp",
+          "800": "assets/dessert-800.webp",
+          "1200": "assets/dessert-1200.webp",
+          "1600": "assets/dessert-1600.webp"
+        },
+        "alt": "A slice of cream cake with a green sauce",
+        "mime": "image/webp",
+        "name": "dessert.jpg",
+        "bytes": 70872,
+        "width": 1600,
+        "height": 1640
+      },
+      "friends": {
+        "path": "assets/friends-1600.webp",
+        "widths": {
+          "400": "assets/friends-400.webp",
+          "800": "assets/friends-800.webp",
+          "1200": "assets/friends-1200.webp",
+          "1600": "assets/friends-1600.webp"
+        },
+        "alt": "Three friends walking through tall grass",
+        "mime": "image/webp",
+        "name": "friends.jpg",
+        "bytes": 155516,
+        "width": 1600,
+        "height": 1067
+      },
+      "sunset": {
+        "path": "assets/sunset-1600.webp",
+        "widths": {
+          "400": "assets/sunset-400.webp",
+          "800": "assets/sunset-800.webp",
+          "1200": "assets/sunset-1200.webp",
+          "1600": "assets/sunset-1600.webp"
+        },
+        "alt": "Friends dancing on a hill at sunset",
+        "mime": "image/webp",
+        "name": "sunset.jpg",
+        "bytes": 126256,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "image": "asset:redsaree",
+          "title": "A festive edit in red",
+          "summary": "Twelve looks in one evening, lit to feel like lamps in an old courtyard."
+        },
+        {
+          "image": "asset:pendant",
+          "title": "A jewellery catalogue",
+          "summary": "Eighty pieces on clean sets, with six styled pictures for the campaign."
+        },
+        {
+          "image": "asset:crossed",
+          "title": "Headshots for a growing team",
+          "summary": "Forty portraits in a morning, matched so new joiners can be added later."
+        },
+        {
+          "image": "asset:tikka",
+          "title": "A new menu for a kitchen",
+          "summary": "Twenty dishes shot in one day for the menu, the website and delivery apps."
+        },
+        {
+          "image": "asset:bluesuit",
+          "title": "Colour blocking in the studio",
+          "summary": "Paper, teal paint and one good suit: a model portfolio built from very little."
+        },
+        {
+          "image": "asset:friends",
+          "title": "Friends, before they move away",
+          "summary": "An afternoon in a field, and sixty pictures nobody posed for."
+        }
+      ]
+    }
+  }
+}
