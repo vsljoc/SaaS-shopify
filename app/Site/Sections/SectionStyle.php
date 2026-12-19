@@ -421,6 +421,7 @@ final class SectionStyle
         // handwriting and Hindi letters are not pushed together.
         if (Fonts::oneWeight($site['heading_font'] ?? null)) {
             $vars['--display-weight'] = '400';
+            $vars['--title-weight'] = '400';
         }
         if (Fonts::needsRoom($site['heading_font'] ?? null)) {
             $vars['--display-track'] = '0em';

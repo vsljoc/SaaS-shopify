@@ -51,6 +51,7 @@ class TemplateFormsTest extends TestCase
         'maison-portrait' => ['ecommerce', 2],
         'canvas-portraits' => ['ecommerce', 2],
         'angara' => ['dynamic_website', 2],
+        'devdaar' => ['dynamic_website', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -135,8 +136,8 @@ class TemplateFormsTest extends TestCase
             $this->assertSame($count, preg_match_all('/data-sf-lead-form\s+data-sf-inert/', $html), $key.' '.$slug.': every demo form is inert');
             $forms += $count;
         }
-        // Hotel 2's enquiry form needs a searched stay, which a demo page link does not carry.
-        $this->assertSame(self::TEMPLATES[$key][1] - ($key === 'hotel-2' ? 1 : 0), $forms, $key.': forms in the demo');
+        // A stay enquiry form (Hotel 2, Devdaar) needs a searched stay, which a demo page link does not carry.
+        $this->assertSame(self::TEMPLATES[$key][1] - (in_array($key, ['hotel-2', 'devdaar'], true) ? 1 : 0), $forms, $key.': forms in the demo');
     }
 
     #[DataProvider('templates')]

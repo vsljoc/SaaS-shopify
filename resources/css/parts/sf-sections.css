@@ -873,7 +873,7 @@ body[data-template="ecommerce-editorial-boutique"] .sf-foot--columns .sf-foot__s
 .sf-staysearch__grid { display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; padding-top: clamp(36px, 6vw, 80px); padding-bottom: clamp(36px, 6vw, 80px); }
 .sf-staysearch--collage .sf-staysearch__grid { padding-bottom: clamp(28px, 4vw, 56px); }
 .sf-staysearch__copy { display: grid; gap: clamp(20px, 2.6vw, 32px); min-width: 0; }
-.sf-staysearch__title { margin: 0; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; }
+.sf-staysearch__title { margin: 0; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; font-weight: var(--title-weight, 800); }
 .sf-staysearch__dot { color: var(--accent); }
 .sf-staysearch__text { max-width: 56ch; margin: -8px 0 0; color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); }
 .sf-staysearch__tabs { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vw, 22px); margin: 0; padding: 0; list-style: none; }

@@ -1,0 +1,1232 @@
+{
+  "format": 1,
+  "key": "devdaar",
+  "kind": "dynamic_website",
+  "name": "Devdaar",
+  "description": "A mountain lodge site that runs from dawn to starlight: a scrolling day in large times and pictures, rooms with prices, a date search and a stay enquiry that reaches you.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f1f4f3",
+    "surface": "#dfe7e8",
+    "ink": "#1b2a31",
+    "accent": "#9a4f1e"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 17,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Devdaar | Nine rooms in a Himalayan forest",
+        "seo_description": "Wake above the clouds. Rooms, dates and a day at a small mountain lodge.",
+        "sections": [
+          {
+            "id": "dv-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Wake above the clouds",
+              "text": "Nine rooms in a deodar forest, two hours of bad road from the nearest traffic light.",
+              "image": "asset:ridge",
+              "layout": "overlay",
+              "button_label": "Check dates",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#dates"
+              },
+              "button2_label": "Spend a day here",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#day"
+              },
+              "height": 720,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 60
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Nothing happens here, on time",
+              "body": "<p>We have no lobby music, no activity desk and no television. What we have is a kettle, a fire, and a view that changes about every ten minutes.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-day",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "A day at Devdaar",
+              "text": "Nobody will hurry you through it.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "day"
+            },
+            "blocks": [
+              {
+                "id": "dv-day-1",
+                "type": "entry",
+                "settings": {
+                  "date": "6:10",
+                  "title": "First light on the peaks",
+                  "text": "It lasts four minutes. We knock softly if you asked us to.",
+                  "tag": "",
+                  "image": "asset:peak",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-day-2",
+                "type": "entry",
+                "settings": {
+                  "date": "8:00",
+                  "title": "Tea on the railing",
+                  "text": "Ginger, jaggery, and whatever the kitchen baked before you woke up.",
+                  "tag": "Included",
+                  "image": "asset:tea",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-day-3",
+                "type": "entry",
+                "settings": {
+                  "date": "10:30",
+                  "title": "The old forest path",
+                  "text": "Two hours to the clearing and back, at the speed of the slowest person.",
+                  "tag": "With Mohan, who was born here",
+                  "image": "asset:trail",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#f1f4f3",
+                  "to": "#cfdcdf",
+                  "angle": 180,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "dv-eve",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dv-eve-1",
+                "type": "entry",
+                "settings": {
+                  "date": "16:00",
+                  "title": "Do nothing, seriously",
+                  "text": "Two chairs, one deck, a stack of somebody else's books.",
+                  "tag": "",
+                  "image": "asset:deck",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-eve-2",
+                "type": "entry",
+                "settings": {
+                  "date": "19:15",
+                  "title": "Somebody lights the fire",
+                  "text": "Potatoes go into the ash. Stories get longer.",
+                  "tag": "Every clear evening",
+                  "image": "asset:fire",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-eve-3",
+                "type": "entry",
+                "settings": {
+                  "date": "22:00",
+                  "title": "Lights out, stars on",
+                  "text": "We switch off the garden lamps at ten. Give your eyes a minute.",
+                  "tag": "",
+                  "image": "asset:camp",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#3d5561",
+                  "to": "#0d1519",
+                  "angle": 180,
+                  "kind": "linear"
+                }
+              },
+              "text": {
+                "color": "#f2f5f4",
+                "heading": "#ffffff",
+                "accent": "#e0a566"
+              }
+            }
+          },
+          {
+            "id": "dv-rooms",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Nine rooms, three kinds",
+              "text": "Breakfast, tea and the fire are included.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "See all the rooms",
+              "link": {
+                "kind": "page",
+                "page": "rooms",
+                "url": null
+              },
+              "background": "",
+              "anchor": "rooms"
+            },
+            "blocks": [
+              {
+                "id": "dv-rooms-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:attic",
+                  "title": "The attic",
+                  "text": "A low roof, a triangle of sky and the warmest bed in the house. For two.",
+                  "price": "from ₹7,800 a night",
+                  "link": {
+                    "kind": "page",
+                    "page": "rooms",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-rooms-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:wood",
+                  "title": "Cedar room",
+                  "text": "Wood on every side and a window that faces the morning. For two or three.",
+                  "price": "from ₹6,400 a night",
+                  "link": {
+                    "kind": "page",
+                    "page": "rooms",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dv-rooms-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:tent",
+                  "title": "Valley room",
+                  "text": "Two beds and a wall of glass, with the curtain you will forget to close.",
+                  "price": "from ₹8,600 a night",
+                  "link": {
+                    "kind": "page",
+                    "page": "rooms",
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dv-search",
+            "type": "stay-search",
+            "hidden": false,
+            "settings": {
+              "heading": "When would you like to come?",
+              "text": "Tell us your dates and how many you are. We check the house and write back the same day.",
+              "dot": false,
+              "placeholder": "Which room, or just the valley?",
+              "hints": "The attic for two\nA cabin with a fireplace\nTwo rooms for a family",
+              "show_dates": true,
+              "show_guests": true,
+              "button_label": "Check dates",
+              "search_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "dates"
+            },
+            "blocks": [
+              {
+                "id": "dv-c1",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:sill"
+                }
+              },
+              {
+                "id": "dv-c2",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:hearth"
+                }
+              },
+              {
+                "id": "dv-c3",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:candle"
+                }
+              },
+              {
+                "id": "dv-c4",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:river"
+                }
+              },
+              {
+                "id": "dv-c5",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:cones"
+                }
+              }
+            ]
+          },
+          {
+            "id": "dv-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "",
+              "layout": "slider",
+              "background": "",
+              "anchor": "reviews",
+              "image": "asset:candle",
+              "overlay": 45,
+              "autoplay": 8
+            },
+            "blocks": [
+              {
+                "id": "dv-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My phone stopped working on the first day and I never asked for the password.",
+                  "name": "Sneha R.",
+                  "role": "Four nights in March",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dv-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The children now believe every potato should come out of a bonfire.",
+                  "name": "The Mehta family",
+                  "role": "Two rooms, winter",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dv-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "We missed the sunrise twice. The third time we understood.",
+                  "name": "Kabir and Anna",
+                  "role": "The attic",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "dv-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before the hill road",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "dv-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "How do we get there?",
+                  "answer": "The last stretch is a hill road of about two hours from Kullu. We can send a driver who knows every bend."
+                }
+              },
+              {
+                "id": "dv-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "How cold does it get?",
+                  "answer": "Down to minus five in January. Rooms have heaters, thick quilts and a hot water bottle."
+                }
+              },
+              {
+                "id": "dv-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is there a signal?",
+                  "answer": "Some, on the upper deck. There is wifi in the sitting room, and we do not advertise it."
+                }
+              },
+              {
+                "id": "dv-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can we bring children or a dog?",
+                  "answer": "Yes to both. Tell us their ages, and the dog's name."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "rooms",
+        "title": "Rooms",
+        "seo_title": "Rooms and prices | Devdaar",
+        "seo_description": "The attic, cedar rooms and valley rooms, with breakfast and evening tea.",
+        "sections": [
+          {
+            "id": "dv-rh",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "The rooms",
+              "body": "<p>Prices are for the room, with breakfast and evening tea. Children under eight stay free.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "bottom": 0
+              }
+            }
+          },
+          {
+            "id": "dv-r1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:attic",
+              "heading": "The attic",
+              "body": "<p>Up a steep stair, under the roof. You can see the peaks without lifting your head.</p><ul><li>Queen bed, heater and thick quilts</li><li>Bathroom one floor down</li><li>The best window in the house</li></ul>",
+              "button_label": "Ask for the attic",
+              "button_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "tagline": "For two, from ₹7,800 a night"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-r2",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:wood",
+              "heading": "Cedar room",
+              "body": "<p>There are five of these, and they smell of wood in the rain.</p><ul><li>King bed and a day bed</li><li>Own bathroom, hot water all day</li><li>East window, so the sun wakes you</li></ul>",
+              "button_label": "Ask for a cedar room",
+              "button_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "",
+              "tagline": "For two or three, from ₹6,400 a night"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-r3",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tent",
+              "heading": "Valley room",
+              "body": "<p>Three rooms at the edge of the garden, each with its own step to sit on.</p><ul><li>Two double beds</li><li>Own bathroom and a sitting corner</li><li>Opens to the garden</li></ul>",
+              "button_label": "Ask for a valley room",
+              "button_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "tagline": "For two to four, from ₹8,600 a night"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Around the house",
+              "text": "",
+              "layout": "mosaic",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dv-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hearth",
+                  "caption": "The sitting room",
+                  "category": ""
+                }
+              },
+              {
+                "id": "dv-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sill",
+                  "caption": "Cedar room, 7 am",
+                  "category": ""
+                }
+              },
+              {
+                "id": "dv-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pots",
+                  "caption": "Tea, round two",
+                  "category": ""
+                }
+              },
+              {
+                "id": "dv-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cones",
+                  "caption": "By the gate",
+                  "category": ""
+                }
+              },
+              {
+                "id": "dv-g-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:candle",
+                  "caption": "When the power goes",
+                  "category": ""
+                }
+              },
+              {
+                "id": "dv-g-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mist",
+                  "caption": "Most mornings",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "dv-rb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mist",
+              "heading": "The forest is quietest in March",
+              "text": "And the rooms are easiest to get.",
+              "button_label": "Check dates",
+              "button_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "overlay": 35,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "enquiry",
+        "title": "Dates and prices",
+        "seo_title": "Ask about a stay | Devdaar",
+        "seo_description": "Choose your nights and we reply the same day.",
+        "sections": [
+          {
+            "id": "dv-es",
+            "type": "stay-search",
+            "hidden": false,
+            "settings": {
+              "heading": "Your dates",
+              "text": "Choose the nights and how many you are, then send us the details.",
+              "dot": false,
+              "placeholder": "Which room, or just the valley?",
+              "hints": "The attic for two\nA cabin with a fireplace\nTwo rooms for a family",
+              "show_dates": true,
+              "show_guests": true,
+              "button_label": "Check dates",
+              "search_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "background": "",
+              "anchor": "search"
+            },
+            "blocks": [],
+            "style": {
+              "spacing": {
+                "top": 0,
+                "bottom": 0
+              }
+            }
+          },
+          {
+            "id": "dv-enq",
+            "type": "stay-enquiry",
+            "hidden": false,
+            "settings": {
+              "heading": "Your stay",
+              "text": "Check the details and send them to us. We look at the house diary and reply the same day with a room and a price.",
+              "empty_text": "Pick your dates above to start an enquiry.",
+              "email": "stay@devdaar.example",
+              "whatsapp": "+91 98765 43210",
+              "email_label": "Email us about this stay",
+              "whatsapp_label": "Ask on WhatsApp",
+              "form": true,
+              "send_label": "Send to the house",
+              "success_text": "Thank you! We will check the diary and write back today.",
+              "notify_email": "",
+              "change_label": "Change the dates",
+              "change_link": {
+                "kind": "page",
+                "page": "enquiry",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "enquiry"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dv-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Or simply write",
+              "text": "Coming for a month, a wedding or a quiet week of work? Tell us about it.",
+              "email": "stay@devdaar.example",
+              "phone": "+91 98765 43210",
+              "address": "Devdaar House\nJana village road\nKullu, Himachal Pradesh 175101",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kullu+Himachal+Pradesh"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "A few nights\nA long stay\nThe whole house\nSomething else",
+              "form_choice_label": "What are you planning?",
+              "form_date": false,
+              "submit_label": "Send message",
+              "success_text": "Thank you! Somebody at the house will reply today.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Devdaar",
+        "description": "Nine rooms in a Himalayan cedar forest. Tea, a fire and a long view."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f1f4f3",
+          "surface": "#dfe7e8",
+          "ink": "#1b2a31",
+          "accent": "#9a4f1e"
+        },
+        "heading_font": "tiro-devanagari-hindi",
+        "body_font": "hind",
+        "base_size": 18,
+        "radius": 2,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "A day here",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#day"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Rooms",
+            "link": {
+              "kind": "page",
+              "page": "rooms",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Dates and prices",
+            "link": {
+              "kind": "page",
+              "page": "enquiry",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "A day here",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#day"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Rooms",
+            "link": {
+              "kind": "page",
+              "page": "rooms",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Ask about a stay",
+            "link": {
+              "kind": "page",
+              "page": "enquiry",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Questions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#faq"
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Devdaar",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Check dates",
+            "cta_link": {
+              "kind": "page",
+              "page": "enquiry",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Devdaar",
+            "text": "Nine rooms in a cedar forest above the Kullu valley.",
+            "email": "stay@devdaar.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Jana village road, Kullu\nHimachal Pradesh 175101",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to ask about a stay at Devdaar",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Good to know",
+                "label_1": "Getting here",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                },
+                "label_2": "Room prices",
+                "link_2": {
+                  "kind": "page",
+                  "page": "rooms",
+                  "url": null
+                },
+                "label_3": "The whole house",
+                "link_3": {
+                  "kind": "page",
+                  "page": "enquiry",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "mist": {
+        "path": "assets/mist-1600.webp",
+        "widths": {
+          "400": "assets/mist-400.webp",
+          "800": "assets/mist-800.webp",
+          "1200": "assets/mist-1200.webp",
+          "1600": "assets/mist-1600.webp"
+        },
+        "alt": "Deodar trees standing in mountain mist",
+        "mime": "image/webp",
+        "name": "mist.jpg",
+        "bytes": 63994,
+        "width": 1600,
+        "height": 1200
+      },
+      "ridge": {
+        "path": "assets/ridge-1600.webp",
+        "widths": {
+          "400": "assets/ridge-400.webp",
+          "800": "assets/ridge-800.webp",
+          "1200": "assets/ridge-1200.webp",
+          "1600": "assets/ridge-1600.webp"
+        },
+        "alt": "Blue ridges one behind another at dawn",
+        "mime": "image/webp",
+        "name": "ridge.jpg",
+        "bytes": 24426,
+        "width": 1600,
+        "height": 1067
+      },
+      "peak": {
+        "path": "assets/peak-1600.webp",
+        "widths": {
+          "400": "assets/peak-400.webp",
+          "800": "assets/peak-800.webp",
+          "1200": "assets/peak-1200.webp",
+          "1600": "assets/peak-1600.webp"
+        },
+        "alt": "A snow peak turning pink at sunrise",
+        "mime": "image/webp",
+        "name": "peak.jpg",
+        "bytes": 67472,
+        "width": 1600,
+        "height": 1067
+      },
+      "tea": {
+        "path": "assets/tea-1600.webp",
+        "widths": {
+          "400": "assets/tea-400.webp",
+          "800": "assets/tea-800.webp",
+          "1200": "assets/tea-1200.webp",
+          "1600": "assets/tea-1600.webp"
+        },
+        "alt": "A clay cup of tea on a railing among trees",
+        "mime": "image/webp",
+        "name": "tea.jpg",
+        "bytes": 33136,
+        "width": 1600,
+        "height": 1067
+      },
+      "trail": {
+        "path": "assets/trail-1600.webp",
+        "widths": {
+          "400": "assets/trail-400.webp",
+          "800": "assets/trail-800.webp",
+          "1200": "assets/trail-1200.webp",
+          "1600": "assets/trail-1600.webp"
+        },
+        "alt": "A clearing between deodars below snow peaks",
+        "mime": "image/webp",
+        "name": "trail.jpg",
+        "bytes": 184338,
+        "width": 1600,
+        "height": 1067
+      },
+      "river": {
+        "path": "assets/river-1600.webp",
+        "widths": {
+          "400": "assets/river-400.webp",
+          "800": "assets/river-800.webp",
+          "1200": "assets/river-1200.webp",
+          "1600": "assets/river-1600.webp"
+        },
+        "alt": "A river running through a forested valley",
+        "mime": "image/webp",
+        "name": "river.jpg",
+        "bytes": 674820,
+        "width": 1600,
+        "height": 2133
+      },
+      "pots": {
+        "path": "assets/pots-1600.webp",
+        "widths": {
+          "400": "assets/pots-400.webp",
+          "800": "assets/pots-800.webp",
+          "1200": "assets/pots-1200.webp",
+          "1600": "assets/pots-1600.webp"
+        },
+        "alt": "Small clay cups filled with tea",
+        "mime": "image/webp",
+        "name": "pots.jpg",
+        "bytes": 68678,
+        "width": 1600,
+        "height": 2400
+      },
+      "deck": {
+        "path": "assets/deck-1600.webp",
+        "widths": {
+          "400": "assets/deck-400.webp",
+          "800": "assets/deck-800.webp",
+          "1200": "assets/deck-1200.webp",
+          "1600": "assets/deck-1600.webp"
+        },
+        "alt": "A wooden deck with firewood and two chairs facing the forest",
+        "mime": "image/webp",
+        "name": "deck.jpg",
+        "bytes": 438168,
+        "width": 1600,
+        "height": 2400
+      },
+      "fire": {
+        "path": "assets/fire-1600.webp",
+        "widths": {
+          "400": "assets/fire-400.webp",
+          "800": "assets/fire-800.webp",
+          "1200": "assets/fire-1200.webp",
+          "1600": "assets/fire-1600.webp"
+        },
+        "alt": "A bonfire burning at dusk",
+        "mime": "image/webp",
+        "name": "fire.jpg",
+        "bytes": 116314,
+        "width": 1600,
+        "height": 2400
+      },
+      "candle": {
+        "path": "assets/candle-1600.webp",
+        "widths": {
+          "400": "assets/candle-400.webp",
+          "800": "assets/candle-800.webp",
+          "1200": "assets/candle-1200.webp",
+          "1600": "assets/candle-1600.webp"
+        },
+        "alt": "A candle on a table by a dark window",
+        "mime": "image/webp",
+        "name": "candle.jpg",
+        "bytes": 49958,
+        "width": 1600,
+        "height": 1067
+      },
+      "camp": {
+        "path": "assets/camp-1600.webp",
+        "widths": {
+          "400": "assets/camp-400.webp",
+          "800": "assets/camp-800.webp",
+          "1200": "assets/camp-1200.webp",
+          "1600": "assets/camp-1600.webp"
+        },
+        "alt": "People around a fire under stars and snow peaks",
+        "mime": "image/webp",
+        "name": "camp.jpg",
+        "bytes": 133462,
+        "width": 1600,
+        "height": 1067
+      },
+      "attic": {
+        "path": "assets/attic-1600.webp",
+        "widths": {
+          "400": "assets/attic-400.webp",
+          "800": "assets/attic-800.webp",
+          "1200": "assets/attic-1200.webp",
+          "1600": "assets/attic-1600.webp"
+        },
+        "alt": "A bed under a triangular attic window",
+        "mime": "image/webp",
+        "name": "attic.jpg",
+        "bytes": 242820,
+        "width": 1600,
+        "height": 2133
+      },
+      "wood": {
+        "path": "assets/wood-1600.webp",
+        "widths": {
+          "400": "assets/wood-400.webp",
+          "800": "assets/wood-800.webp",
+          "1200": "assets/wood-1200.webp",
+          "1600": "assets/wood-1600.webp"
+        },
+        "alt": "A wooden bedroom with a window to the hills",
+        "mime": "image/webp",
+        "name": "wood.jpg",
+        "bytes": 106256,
+        "width": 1600,
+        "height": 1067
+      },
+      "tent": {
+        "path": "assets/tent-1600.webp",
+        "widths": {
+          "400": "assets/tent-400.webp",
+          "800": "assets/tent-800.webp",
+          "1200": "assets/tent-1200.webp",
+          "1600": "assets/tent-1600.webp"
+        },
+        "alt": "Two beds in front of tall curtained windows",
+        "mime": "image/webp",
+        "name": "tent.jpg",
+        "bytes": 128148,
+        "width": 1600,
+        "height": 1200
+      },
+      "sill": {
+        "path": "assets/sill-1600.webp",
+        "widths": {
+          "400": "assets/sill-400.webp",
+          "800": "assets/sill-800.webp",
+          "1200": "assets/sill-1200.webp",
+          "1600": "assets/sill-1600.webp"
+        },
+        "alt": "An open window above a misty valley",
+        "mime": "image/webp",
+        "name": "sill.jpg",
+        "bytes": 39306,
+        "width": 1600,
+        "height": 1067
+      },
+      "cones": {
+        "path": "assets/cones-1600.webp",
+        "widths": {
+          "400": "assets/cones-400.webp",
+          "800": "assets/cones-800.webp",
+          "1200": "assets/cones-1200.webp",
+          "1600": "assets/cones-1600.webp"
+        },
+        "alt": "Green cones on a cedar branch",
+        "mime": "image/webp",
+        "name": "cones.jpg",
+        "bytes": 241732,
+        "width": 1600,
+        "height": 1200
+      },
+      "hearth": {
+        "path": "assets/hearth-1600.webp",
+        "widths": {
+          "400": "assets/hearth-400.webp",
+          "800": "assets/hearth-800.webp",
+          "1200": "assets/hearth-1200.webp",
+          "1600": "assets/hearth-1600.webp"
+        },
+        "alt": "A sitting room under wooden beams",
+        "mime": "image/webp",
+        "name": "hearth.jpg",
+        "bytes": 111264,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
