@@ -1,0 +1,1166 @@
+{
+  "format": 1,
+  "key": "chaukhat",
+  "kind": "dynamic_website",
+  "name": "Chaukhat",
+  "description": "A real estate site built around old painted doors: homes to buy or rent with filters by budget, bedrooms and area, a visit button on every home, and a page for owners who want to sell.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#faf8fa",
+    "surface": "#ebe3ea",
+    "ink": "#2b1426",
+    "accent": "#6a1f56"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 20,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Chaukhat | Homes to buy and rent in Jaipur",
+        "seo_description": "Homes in four parts of Jaipur, each one seen and checked by us.",
+        "sections": [
+          {
+            "id": "ck-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Some doors you just know",
+              "text": "Homes to buy and rent in Jaipur, shown by people who have sat in every one of them.",
+              "image": "asset:arch",
+              "layout": "split",
+              "button_label": "Homes to buy",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/?deal=sale#homes"
+              },
+              "button2_label": "Homes to rent",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/?deal=rent#homes"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "ck-homes",
+            "type": "property-list",
+            "hidden": false,
+            "settings": {
+              "heading": "On our list this week",
+              "text": "Nine homes. We have been inside all of them.",
+              "show_filters": true,
+              "columns": 3,
+              "button_label": "Book a visit",
+              "button_link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "whatsapp": "+91 98765 43210",
+              "empty_text": "Nothing on the list fits that today. Tell us, and we will ask around.",
+              "empty_label": "Tell us what you need",
+              "background": "",
+              "anchor": "homes"
+            },
+            "blocks": [
+              {
+                "id": "ck-homes-1",
+                "type": "property",
+                "settings": {
+                  "image": "asset:villa",
+                  "title": "Corner house with a lawn",
+                  "place": "Malviya Nagar, Jaipur",
+                  "deal": "sale",
+                  "price": "₹2.4 crore",
+                  "beds": 4,
+                  "baths": 4,
+                  "area": "3,100 sq ft",
+                  "label": "New",
+                  "taken": false,
+                  "text": "The lawn gets sun until four in the afternoon. The owner is leaving the swing behind.",
+                  "points": "Two covered car spaces\nSeparate kitchen garden\nPapers checked by our lawyer",
+                  "image_2": "asset:deck"
+                }
+              },
+              {
+                "id": "ck-homes-2",
+                "type": "property",
+                "settings": {
+                  "image": "asset:rug",
+                  "title": "Top floor with a red rug",
+                  "place": "Bani Park, Jaipur",
+                  "deal": "rent",
+                  "price": "₹38,000 a month",
+                  "beds": 2,
+                  "baths": 2,
+                  "area": "1,150 sq ft",
+                  "label": "Furnished",
+                  "taken": false,
+                  "text": "Everything in the picture stays, except the guitar. Third floor, with a lift.",
+                  "points": "Lift and power backup\nOne covered car space\nFamilies, friends or pets are all fine",
+                  "image_2": "asset:kitchen"
+                }
+              },
+              {
+                "id": "ck-homes-3",
+                "type": "property",
+                "settings": {
+                  "image": "asset:haveli",
+                  "title": "Old haveli, two courtyards",
+                  "place": "Old City, Jaipur",
+                  "deal": "sale",
+                  "price": "₹3.1 crore",
+                  "beds": 6,
+                  "baths": 4,
+                  "area": "4,800 sq ft",
+                  "label": "",
+                  "taken": false,
+                  "text": "Built around 1910 and lived in ever since. It needs a new roof on the east side, and we will show you exactly where.",
+                  "points": "Original doors and frescoes\nOwn well\nRoom for a small hotel",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-4",
+                "type": "property",
+                "settings": {
+                  "image": "asset:sofa",
+                  "title": "First home, ground floor",
+                  "place": "Malviya Nagar, Jaipur",
+                  "deal": "sale",
+                  "price": "₹62 lakh",
+                  "beds": 2,
+                  "baths": 1,
+                  "area": "890 sq ft",
+                  "label": "Ready to move",
+                  "taken": false,
+                  "text": "Ten minutes on foot to the metro. Good light in the front room, less in the back one.",
+                  "points": "No stairs\nSociety charge ₹1,800 a month\nBank loan possible",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-5",
+                "type": "property",
+                "settings": {
+                  "image": "asset:bed",
+                  "title": "Garden room for one",
+                  "place": "C-Scheme, Jaipur",
+                  "deal": "rent",
+                  "price": "₹19,500 a month",
+                  "beds": 1,
+                  "baths": 1,
+                  "area": "480 sq ft",
+                  "label": "",
+                  "taken": false,
+                  "text": "The whole window looks at a frangipani tree. Own entrance from the side gate.",
+                  "points": "Own entrance\nWater and wifi included\nKitchen corner",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-6",
+                "type": "property",
+                "settings": {
+                  "image": "asset:court",
+                  "title": "House around a tree",
+                  "place": "C-Scheme, Jaipur",
+                  "deal": "sale",
+                  "price": "₹5.6 crore",
+                  "beds": 5,
+                  "baths": 5,
+                  "area": "5,200 sq ft",
+                  "label": "",
+                  "taken": false,
+                  "text": "The architect refused to cut the tree. You will be glad.",
+                  "points": "Solar panels on the roof\nStaff room and store\nDrawings and permits ready to read",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-7",
+                "type": "property",
+                "settings": {
+                  "image": "asset:row",
+                  "title": "Row house, end of the lane",
+                  "place": "Bani Park, Jaipur",
+                  "deal": "rent",
+                  "price": "₹52,000 a month",
+                  "beds": 3,
+                  "baths": 3,
+                  "area": "1,900 sq ft",
+                  "label": "",
+                  "taken": false,
+                  "text": "No through traffic, so children still play cricket on this road.",
+                  "points": "Small terrace\nOne car space\nEleven-month lease",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-8",
+                "type": "property",
+                "settings": {
+                  "image": "asset:white",
+                  "title": "New flat, never lived in",
+                  "place": "Malviya Nagar, Jaipur",
+                  "deal": "sale",
+                  "price": "₹94 lakh",
+                  "beds": 3,
+                  "baths": 2,
+                  "area": "1,320 sq ft",
+                  "label": "New",
+                  "taken": false,
+                  "text": "Handed over in November. The balcony faces east.",
+                  "points": "Lift and gym\nTwo car spaces\nRegistered with the housing authority",
+                  "image_2": null
+                }
+              },
+              {
+                "id": "ck-homes-9",
+                "type": "property",
+                "settings": {
+                  "image": "asset:brick",
+                  "title": "Brick house with a study",
+                  "place": "Bani Park, Jaipur",
+                  "deal": "sale",
+                  "price": "₹1.8 crore",
+                  "beds": 3,
+                  "baths": 3,
+                  "area": "2,200 sq ft",
+                  "label": "Sold",
+                  "taken": true,
+                  "text": "",
+                  "points": "",
+                  "image_2": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "ck-areas",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Four parts of town",
+              "text": "We only work where we can walk to the house.",
+              "layout": "overlay",
+              "columns": 4,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "areas"
+            },
+            "blocks": [
+              {
+                "id": "ck-areas-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:painted",
+                  "title": "Old City",
+                  "subtitle": "Courtyards and crowded lanes",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/?q=old+city#homes"
+                  }
+                }
+              },
+              {
+                "id": "ck-areas-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:green",
+                  "title": "Bani Park",
+                  "subtitle": "Quiet roads, big trees",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/?q=bani+park#homes"
+                  }
+                }
+              },
+              {
+                "id": "ck-areas-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:red",
+                  "title": "C-Scheme",
+                  "subtitle": "Close to everything",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/?q=c-scheme#homes"
+                  }
+                }
+              },
+              {
+                "id": "ck-areas-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:yellow",
+                  "title": "Malviya Nagar",
+                  "subtitle": "Families and the metro",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/?q=malviya+nagar#homes"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ck-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we promise",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "ck-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "We show the bad side too",
+                  "text": "Damp wall, noisy school, a neighbour with a drum kit. You hear it from us before you pay anybody."
+                }
+              },
+              {
+                "id": "ck-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One person stays with you",
+                  "text": "The person who opens the door also reads the papers and comes to the registry office."
+                }
+              },
+              {
+                "id": "ck-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "You pay once, at the end",
+                  "text": "One per cent when you buy, half a month's rent when you rent. Visits are free, however many."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ck-sell",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:teal",
+              "heading": "Have a door of your own to sell or let?",
+              "text": "Send us a picture. We come, look, and tell you an honest price.",
+              "button_label": "List your home",
+              "button_link": {
+                "kind": "page",
+                "page": "sell",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ck-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "",
+              "layout": "slider",
+              "background": "",
+              "anchor": "reviews",
+              "image": "asset:blue",
+              "overlay": 55,
+              "autoplay": 8
+            },
+            "blocks": [
+              {
+                "id": "ck-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "She told us not to buy the first two. We bought the third.",
+                  "name": "Nidhi and Arjun",
+                  "role": "Bani Park",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ck-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I rented from another city. The video call lasted an hour because he opened every cupboard.",
+                  "name": "Faisal K.",
+                  "role": "C-Scheme",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ck-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "They sold my father's house to people who kept the mango tree.",
+                  "name": "Rekha S.",
+                  "role": "Old City",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ck-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you visit",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "ck-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do I pay for a visit?",
+                  "answer": "No. See one home or fifteen, it costs nothing."
+                }
+              },
+              {
+                "id": "ck-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Are the papers checked?",
+                  "answer": "Our lawyer reads the title, the tax receipts and the society papers before a home goes on this list."
+                }
+              },
+              {
+                "id": "ck-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I see a home on a Sunday?",
+                  "answer": "Yes. Sundays fill up first, so write by Friday."
+                }
+              },
+              {
+                "id": "ck-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you help with a home loan?",
+                  "answer": "We introduce you to two banks we trust and take nothing from them."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "visit",
+        "title": "Book a visit",
+        "seo_title": "Book a visit | Chaukhat",
+        "seo_description": "Tell us which home and when. We meet you at the door.",
+        "sections": [
+          {
+            "id": "ck-v",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Come and see it",
+              "text": "Tell us which home and when. We call back the same day to fix a time, and meet you at the door.",
+              "email": "hello@chaukhat.example",
+              "phone": "+91 98765 43210",
+              "address": "12 Shiv Marg, Bani Park\nJaipur 302016\nOpen every day, 10 to 7",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bani+Park+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Weekday morning\nWeekday evening\nSaturday\nSunday\nA video call",
+              "form_choice_label": "When suits you?",
+              "form_date": true,
+              "submit_label": "Ask for a visit",
+              "success_text": "Thank you! We will call you today to fix a time.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "visit",
+              "form_choices2": "Buy\nRent\nJust looking",
+              "form_choice2_label": "Buying or renting?",
+              "form_date_label": "Best day"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ck-vs",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How a visit goes",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ck-vs-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Same day",
+                  "title": "We call you",
+                  "text": "Two questions, no speech. Then a time that suits you.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ck-vs-2",
+                "type": "entry",
+                "settings": {
+                  "date": "At the door",
+                  "title": "You look around",
+                  "text": "Open the taps, knock on the walls, stand on the balcony for five minutes.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ck-vs-3",
+                "type": "entry",
+                "settings": {
+                  "date": "That evening",
+                  "title": "You sleep on it",
+                  "text": "We do not call to push. You call when you are ready.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "sell",
+        "title": "List your home",
+        "seo_title": "Sell or let your home | Chaukhat",
+        "seo_description": "Send a picture and get an honest price within a day.",
+        "sections": [
+          {
+            "id": "ck-s1",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:blue",
+              "heading": "Tell us about your door",
+              "body": "<p>We look at the house, the papers and what the neighbours got for theirs. Then we say a price out loud, and the reasons for it.</p><ul><li>Photographs and a floor plan, paid by us</li><li>Only people who have seen the papers come to visit</li><li>You pay one per cent, and only when it sells</li></ul>",
+              "button_label": "See homes we show now",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#homes"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ck-s",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "List your home",
+              "text": "A picture from your phone is enough to begin.",
+              "email": "hello@chaukhat.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Sell it\nRent it out\nOnly know the price",
+              "form_choice_label": "What would you like to do?",
+              "form_date": false,
+              "submit_label": "Send it to us",
+              "success_text": "Thank you! We will call you within a day to come and look.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "list",
+              "form_choices2": "Flat\nHouse\nPlot\nShop or office",
+              "form_choice2_label": "What is it?",
+              "form_photo": true,
+              "form_photo_label": "A picture of the home"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Chaukhat",
+        "description": "Homes to buy and rent in Jaipur, shown by people who know them."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#faf8fa",
+          "surface": "#ebe3ea",
+          "ink": "#2b1426",
+          "accent": "#6a1f56"
+        },
+        "heading_font": "dm-serif-display",
+        "body_font": "instrument-sans",
+        "base_size": 17,
+        "radius": 4,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Buy",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/?deal=sale#homes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Rent",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/?deal=rent#homes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Areas",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#areas"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "List your home",
+            "link": {
+              "kind": "page",
+              "page": "sell",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Homes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#homes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Book a visit",
+            "link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "List your home",
+            "link": {
+              "kind": "page",
+              "page": "sell",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Chaukhat",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Book a visit",
+            "cta_link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Chaukhat",
+            "text": "A chaukhat is the frame around a door. We take care of the rest.",
+            "email": "hello@chaukhat.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "12 Shiv Marg, Bani Park\nJaipur 302016",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to ask about a home",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Looking for",
+                "label_1": "Homes to buy",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/?deal=sale#homes"
+                },
+                "label_2": "Homes to rent",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/?deal=rent#homes"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "arch": {
+        "path": "assets/arch-1600.webp",
+        "widths": {
+          "400": "assets/arch-400.webp",
+          "800": "assets/arch-800.webp",
+          "1200": "assets/arch-1200.webp",
+          "1600": "assets/arch-1600.webp"
+        },
+        "alt": "An old arched door in a painted yellow wall",
+        "mime": "image/webp",
+        "name": "arch.jpg",
+        "bytes": 379118,
+        "width": 1600,
+        "height": 2340
+      },
+      "red": {
+        "path": "assets/red-1600.webp",
+        "widths": {
+          "400": "assets/red-400.webp",
+          "800": "assets/red-800.webp",
+          "1200": "assets/red-1200.webp",
+          "1600": "assets/red-1600.webp"
+        },
+        "alt": "A brown wooden door in a deep red wall",
+        "mime": "image/webp",
+        "name": "red.jpg",
+        "bytes": 190274,
+        "width": 1600,
+        "height": 2000
+      },
+      "yellow": {
+        "path": "assets/yellow-1600.webp",
+        "widths": {
+          "400": "assets/yellow-400.webp",
+          "800": "assets/yellow-800.webp",
+          "1200": "assets/yellow-1200.webp",
+          "1600": "assets/yellow-1600.webp"
+        },
+        "alt": "A carved door above steps in a yellow wall",
+        "mime": "image/webp",
+        "name": "yellow.jpg",
+        "bytes": 400024,
+        "width": 1600,
+        "height": 2135
+      },
+      "green": {
+        "path": "assets/green-1600.webp",
+        "widths": {
+          "400": "assets/green-400.webp",
+          "800": "assets/green-800.webp",
+          "1200": "assets/green-1200.webp",
+          "1600": "assets/green-1600.webp"
+        },
+        "alt": "A green wooden double door",
+        "mime": "image/webp",
+        "name": "green.jpg",
+        "bytes": 169582,
+        "width": 1600,
+        "height": 2240
+      },
+      "teal": {
+        "path": "assets/teal-1600.webp",
+        "widths": {
+          "400": "assets/teal-400.webp",
+          "800": "assets/teal-800.webp",
+          "1200": "assets/teal-1200.webp",
+          "1600": "assets/teal-1600.webp"
+        },
+        "alt": "A weathered teal door in a red wall",
+        "mime": "image/webp",
+        "name": "teal.jpg",
+        "bytes": 392818,
+        "width": 1600,
+        "height": 2133
+      },
+      "blue": {
+        "path": "assets/blue-1600.webp",
+        "widths": {
+          "400": "assets/blue-400.webp",
+          "800": "assets/blue-800.webp",
+          "1200": "assets/blue-1200.webp",
+          "1600": "assets/blue-1600.webp"
+        },
+        "alt": "The latch of an old blue door",
+        "mime": "image/webp",
+        "name": "blue.jpg",
+        "bytes": 157238,
+        "width": 1600,
+        "height": 1201
+      },
+      "painted": {
+        "path": "assets/painted-1600.webp",
+        "widths": {
+          "400": "assets/painted-400.webp",
+          "800": "assets/painted-800.webp",
+          "1200": "assets/painted-1200.webp",
+          "1600": "assets/painted-1600.webp"
+        },
+        "alt": "Two doors in a wall painted with flowers",
+        "mime": "image/webp",
+        "name": "painted.jpg",
+        "bytes": 184746,
+        "width": 1600,
+        "height": 1200
+      },
+      "haveli": {
+        "path": "assets/haveli-1600.webp",
+        "widths": {
+          "400": "assets/haveli-400.webp",
+          "800": "assets/haveli-800.webp",
+          "1200": "assets/haveli-1200.webp",
+          "1600": "assets/haveli-1600.webp"
+        },
+        "alt": "A yellow house with a tiled roof and a wooden door",
+        "mime": "image/webp",
+        "name": "haveli.jpg",
+        "bytes": 177572,
+        "width": 1600,
+        "height": 2415
+      },
+      "villa": {
+        "path": "assets/villa-1600.webp",
+        "widths": {
+          "400": "assets/villa-400.webp",
+          "800": "assets/villa-800.webp",
+          "1200": "assets/villa-1200.webp",
+          "1600": "assets/villa-1600.webp"
+        },
+        "alt": "A two-storey house with balconies and a lawn",
+        "mime": "image/webp",
+        "name": "villa.jpg",
+        "bytes": 249882,
+        "width": 1600,
+        "height": 900
+      },
+      "brick": {
+        "path": "assets/brick-1600.webp",
+        "widths": {
+          "400": "assets/brick-400.webp",
+          "800": "assets/brick-800.webp",
+          "1200": "assets/brick-1200.webp",
+          "1600": "assets/brick-1600.webp"
+        },
+        "alt": "A brick and white house behind a garden",
+        "mime": "image/webp",
+        "name": "brick.jpg",
+        "bytes": 229764,
+        "width": 1600,
+        "height": 900
+      },
+      "court": {
+        "path": "assets/court-1600.webp",
+        "widths": {
+          "400": "assets/court-400.webp",
+          "800": "assets/court-800.webp",
+          "1200": "assets/court-1200.webp",
+          "1600": "assets/court-1600.webp"
+        },
+        "alt": "A white house open to its courtyard",
+        "mime": "image/webp",
+        "name": "court.jpg",
+        "bytes": 175612,
+        "width": 1600,
+        "height": 1200
+      },
+      "rug": {
+        "path": "assets/rug-1600.webp",
+        "widths": {
+          "400": "assets/rug-400.webp",
+          "800": "assets/rug-800.webp",
+          "1200": "assets/rug-1200.webp",
+          "1600": "assets/rug-1600.webp"
+        },
+        "alt": "A living room with a red rug and baskets on the wall",
+        "mime": "image/webp",
+        "name": "rug.jpg",
+        "bytes": 140088,
+        "width": 1600,
+        "height": 900
+      },
+      "sofa": {
+        "path": "assets/sofa-1600.webp",
+        "widths": {
+          "400": "assets/sofa-400.webp",
+          "800": "assets/sofa-800.webp",
+          "1200": "assets/sofa-1200.webp",
+          "1600": "assets/sofa-1600.webp"
+        },
+        "alt": "A small living room with a grey sofa by the window",
+        "mime": "image/webp",
+        "name": "sofa.jpg",
+        "bytes": 164470,
+        "width": 1600,
+        "height": 1067
+      },
+      "kitchen": {
+        "path": "assets/kitchen-1600.webp",
+        "widths": {
+          "400": "assets/kitchen-400.webp",
+          "800": "assets/kitchen-800.webp",
+          "1200": "assets/kitchen-1200.webp",
+          "1600": "assets/kitchen-1600.webp"
+        },
+        "alt": "A kitchen with wooden counters and open shelves",
+        "mime": "image/webp",
+        "name": "kitchen.jpg",
+        "bytes": 92472,
+        "width": 1600,
+        "height": 1067
+      },
+      "bed": {
+        "path": "assets/bed-1600.webp",
+        "widths": {
+          "400": "assets/bed-400.webp",
+          "800": "assets/bed-800.webp",
+          "1200": "assets/bed-1200.webp",
+          "1600": "assets/bed-1600.webp"
+        },
+        "alt": "A bedroom with a wide window to the garden",
+        "mime": "image/webp",
+        "name": "bed.jpg",
+        "bytes": 100716,
+        "width": 1600,
+        "height": 1067
+      },
+      "deck": {
+        "path": "assets/deck-1600.webp",
+        "widths": {
+          "400": "assets/deck-400.webp",
+          "800": "assets/deck-800.webp",
+          "1200": "assets/deck-1200.webp",
+          "1600": "assets/deck-1600.webp"
+        },
+        "alt": "A balcony with two chairs among trees",
+        "mime": "image/webp",
+        "name": "deck.jpg",
+        "bytes": 180330,
+        "width": 1600,
+        "height": 898
+      },
+      "row": {
+        "path": "assets/row-1600.webp",
+        "widths": {
+          "400": "assets/row-400.webp",
+          "800": "assets/row-800.webp",
+          "1200": "assets/row-1200.webp",
+          "1600": "assets/row-1600.webp"
+        },
+        "alt": "Yellow row houses along a quiet road",
+        "mime": "image/webp",
+        "name": "row.jpg",
+        "bytes": 88404,
+        "width": 1600,
+        "height": 1391
+      },
+      "white": {
+        "path": "assets/white-1600.webp",
+        "widths": {
+          "400": "assets/white-400.webp",
+          "800": "assets/white-800.webp",
+          "1200": "assets/white-1200.webp",
+          "1600": "assets/white-1600.webp"
+        },
+        "alt": "A plain kitchen with light under the shelf",
+        "mime": "image/webp",
+        "name": "white.jpg",
+        "bytes": 86604,
+        "width": 1600,
+        "height": 2000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

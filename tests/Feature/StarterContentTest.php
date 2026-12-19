@@ -49,6 +49,7 @@ class StarterContentTest extends TestCase
         'devdaar' => ['dynamic_website', null],
         'ek-panna' => ['dynamic_website', 'projects'],
         'mitti-and-me' => ['ecommerce', 'products'],
+        'chaukhat' => ['dynamic_website', null],
     ];
 
     private array $schemas = [];
