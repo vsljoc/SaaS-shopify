@@ -42,6 +42,7 @@ class StarterContentTest extends TestCase
         'ember-weddings' => ['dynamic_website', 'projects'],
         'meadow-weddings' => ['dynamic_website', 'projects'],
         'lumiere-photo' => ['dynamic_website', 'projects'],
+        'pixel-production' => ['dynamic_website', 'projects'],
     ];
 
     private array $schemas = [];

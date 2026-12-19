@@ -1,0 +1,1499 @@
+{
+  "format": 1,
+  "key": "pixel-production",
+  "kind": "dynamic_website",
+  "name": "Pixel Production",
+  "description": "A dark and orange site for a production studio: a floating header, facts in tiles, services and packages, filtered work with a showreel, studio rental and a project brief form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#0d0d0f",
+    "surface": "#17171b",
+    "ink": "#f4f3f1",
+    "accent": "#c2410c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 21,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Pixel Production | Films and photography for brands",
+        "seo_description": "A production studio making brand films, product photographs and social content.",
+        "sections": [
+          {
+            "id": "px-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Pictures that move product",
+              "text": "A production studio for brands: films, photographs and a month of social content from a single shoot day.",
+              "image": "asset:rays",
+              "layout": "overlay",
+              "button_label": "Start a project",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "button2_label": "Our work",
+              "button2_link": {
+                "kind": "page",
+                "page": "portfolio",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 55,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "px-bento",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "The studio in short",
+              "heading": "One team, from idea to final cut",
+              "text": "",
+              "columns": 4,
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": [
+              {
+                "id": "px-b1",
+                "type": "tile",
+                "settings": {
+                  "kind": "picture",
+                  "size": "large",
+                  "image": "asset:crewor",
+                  "title": "Writers, shooters and editors under one roof"
+                }
+              },
+              {
+                "id": "px-b2",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "figure": "640+",
+                  "title": "shoots delivered"
+                }
+              },
+              {
+                "id": "px-b3",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "figure": "96%",
+                  "title": "of clients book again"
+                }
+              },
+              {
+                "id": "px-b4",
+                "type": "tile",
+                "settings": {
+                  "kind": "accent",
+                  "size": "wide",
+                  "title": "First cut in five days",
+                  "text": "You see something early, while there is still time to change it."
+                }
+              },
+              {
+                "id": "px-b5",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "wide",
+                  "title": "A 4,000 sq ft studio",
+                  "text": "Two floors, a curved white wall, a kitchen set and parking for a truck."
+                }
+              },
+              {
+                "id": "px-b6",
+                "type": "tile",
+                "settings": {
+                  "kind": "price",
+                  "size": "small",
+                  "title": "Projects",
+                  "price_from": "₹25,000",
+                  "price_to": "₹15,00,000"
+                }
+              },
+              {
+                "id": "px-b7",
+                "type": "tile",
+                "settings": {
+                  "kind": "picture",
+                  "size": "small",
+                  "image": "asset:grade",
+                  "title": "Colour and sound in-house"
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-serv",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we make",
+              "text": "",
+              "layout": "carousel",
+              "columns": 3,
+              "ratio": "wide",
+              "link_label": "All services",
+              "link": {
+                "kind": "page",
+                "page": "services",
+                "url": null
+              },
+              "background": "",
+              "anchor": "services"
+            },
+            "blocks": [
+              {
+                "id": "px-serv-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:setwide",
+                  "title": "Brand films",
+                  "text": "Adverts, launches and stories about the people behind the product.",
+                  "link": {
+                    "kind": "page",
+                    "page": "services",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "px-serv-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:glass",
+                  "title": "Product photography",
+                  "text": "White background, styled sets and close-ups for stores and marketplaces.",
+                  "link": {
+                    "kind": "page",
+                    "page": "services",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "px-serv-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:gimbal",
+                  "title": "Social content",
+                  "text": "Thirty posts and ten reels from one day on set.",
+                  "link": {
+                    "kind": "page",
+                    "page": "services",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "px-serv-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fashion",
+                  "title": "Fashion and catalogue",
+                  "text": "Models, styling and up to eighty looks a day.",
+                  "link": {
+                    "kind": "page",
+                    "page": "services",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "px-serv-5",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:food",
+                  "title": "Food",
+                  "text": "Menus, packs and slow pours, with a cook in our own kitchen.",
+                  "link": {
+                    "kind": "page",
+                    "page": "services",
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-proj",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Selected work",
+              "text": "What the client needed and what we made.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the project",
+              "columns": "2",
+              "ratio": "wide",
+              "fit": "cover",
+              "link_label": "All work",
+              "link": {
+                "kind": "page",
+                "page": "portfolio",
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "stories"
+            },
+            "blocks": []
+          },
+          {
+            "id": "px-steps",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How a project runs",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "process"
+            },
+            "blocks": [
+              {
+                "id": "px-steps-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "01 Brief",
+                  "text": "A one-hour call and a one-page plan with a fixed price."
+                }
+              },
+              {
+                "id": "px-steps-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "02 Prepare",
+                  "text": "Script, cast, props and a schedule you approve."
+                }
+              },
+              {
+                "id": "px-steps-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "03 Shoot",
+                  "text": "One day for most projects. Watch on set or from your desk."
+                }
+              },
+              {
+                "id": "px-steps-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "04 Deliver",
+                  "text": "Every size and format, ready to upload, with two rounds of changes."
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What clients say",
+              "layout": "marquee",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "px-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "They shot our whole festive range in two days. Our own team used to take three weeks.",
+                  "name": "Kavita R.",
+                  "role": "Homeware brand",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "px-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The film paid for itself before the edit of the second one was finished.",
+                  "name": "Aditya N.",
+                  "role": "Cold brew company",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "px-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "Calm set, clear plan, no surprise invoice.",
+                  "name": "Fatima Z.",
+                  "role": "Marketing lead, clinic chain",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "px-q-4",
+                "type": "quote",
+                "settings": {
+                  "quote": "Our marketplace listings finally look like the product in the box.",
+                  "name": "Joel D.",
+                  "role": "Luggage maker",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "px-q-5",
+                "type": "quote",
+                "settings": {
+                  "quote": "They said no to two of our ideas and were right both times.",
+                  "name": "Sneha P.",
+                  "role": "Founder, skincare",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:redcam",
+              "heading": "Got a launch coming up?",
+              "text": "Send us the date. We will tell you what is possible, honestly.",
+              "button_label": "Start a project",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "large",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "portfolio",
+        "title": "Work",
+        "seo_title": "Work | Pixel Production",
+        "seo_description": "Films, products, fashion, food and behind the scenes.",
+        "sections": [
+          {
+            "id": "px-w",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Work",
+              "text": "Filter by what you need, or open anything full screen.",
+              "layout": "justified",
+              "row_height": 320,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": true,
+              "all_label": "Everything",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": [
+              {
+                "id": "px-w-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:operator",
+                  "caption": "",
+                  "category": "Films"
+                }
+              },
+              {
+                "id": "px-w-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:orange",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:teal",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "px-w-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bulb",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:night",
+                  "caption": "",
+                  "category": "Films"
+                }
+              },
+              {
+                "id": "px-w-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:food",
+                  "caption": "",
+                  "category": "Food"
+                }
+              },
+              {
+                "id": "px-w-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pinkcam",
+                  "caption": "",
+                  "category": "Behind the scenes"
+                }
+              },
+              {
+                "id": "px-w-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:jewel",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:fashion",
+                  "caption": "",
+                  "category": "Fashion"
+                }
+              },
+              {
+                "id": "px-w-10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bluecam",
+                  "caption": "",
+                  "category": "Behind the scenes"
+                }
+              },
+              {
+                "id": "px-w-11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cases",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:warmbulbs",
+                  "caption": "",
+                  "category": "Films"
+                }
+              },
+              {
+                "id": "px-w-13",
+                "type": "image",
+                "settings": {
+                  "image": "asset:greenglass",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-14",
+                "type": "image",
+                "settings": {
+                  "image": "asset:duo",
+                  "caption": "",
+                  "category": "Behind the scenes"
+                }
+              },
+              {
+                "id": "px-w-15",
+                "type": "image",
+                "settings": {
+                  "image": "asset:glass",
+                  "caption": "",
+                  "category": "Products"
+                }
+              },
+              {
+                "id": "px-w-16",
+                "type": "image",
+                "settings": {
+                  "image": "asset:gimbal",
+                  "caption": "",
+                  "category": "Films"
+                }
+              },
+              {
+                "id": "px-w-17",
+                "type": "image",
+                "settings": {
+                  "image": "asset:crane",
+                  "caption": "",
+                  "category": "Behind the scenes"
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-reel",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "Showreel",
+              "text": "Ninety seconds of the last year.",
+              "url": "https://www.youtube.com/watch?v=R6MlUcmOul8",
+              "poster": "asset:rays",
+              "ratio": "16x9",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "px-wb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:cases",
+              "heading": "Want yours on this page?",
+              "text": "",
+              "button_label": "Start a project",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "services",
+        "title": "Services",
+        "seo_title": "Services and prices | Pixel Production",
+        "seo_description": "Content days, catalogues, brand films, studio rental and editing.",
+        "sections": [
+          {
+            "id": "px-s1",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Services and prices",
+              "text": "Most projects start with one of these and grow from there.",
+              "layout": "boxes",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "px-s1-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:gimbal",
+                  "title": "Content day",
+                  "text": "One day on set for a month of posts.",
+                  "points": "30 edited pictures\n10 short reels\nCaptions and sizes for every channel\nDelivered in seven days",
+                  "price": "₹65,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Book a content day"
+                }
+              },
+              {
+                "id": "px-s1-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:cases",
+                  "title": "Catalogue",
+                  "text": "For online stores and marketplaces.",
+                  "points": "White background and one styled angle\nUp to 60 products a day\nMarketplace-ready files\nColour matched to the product",
+                  "price": "from ₹450 a picture",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Get a catalogue quote"
+                }
+              },
+              {
+                "id": "px-s1-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:setwide",
+                  "title": "Brand film",
+                  "text": "One strong film and its shorter cuts.",
+                  "points": "Script and storyboard\nCast, crew and location\n60, 30 and 15 second cuts\nColour, sound and music",
+                  "price": "from ₹3,50,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Plan a film"
+                }
+              }
+            ]
+          },
+          {
+            "id": "px-studio",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:floor",
+              "heading": "Rent the studio",
+              "body": "<p>Two shooting floors, a curved white wall, a working kitchen set and a quiet make-up room.</p><ul><li>Lights and stands included</li><li>Power backup and parking</li><li>An assistant on request</li></ul><p><strong>₹2,500 an hour, or ₹16,000 a day.</strong></p>",
+              "button_label": "Check a date",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "studio"
+            },
+            "blocks": []
+          },
+          {
+            "id": "px-post",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:editor",
+              "heading": "Already have footage?",
+              "body": "<p>Send it over. Our editors cut, grade and mix projects shot by other teams, and they are kind about it.</p>",
+              "button_label": "Talk to an editor",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "edit"
+            },
+            "blocks": []
+          },
+          {
+            "id": "px-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before we start",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "px-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you work outside the city?",
+                  "answer": "Yes. We travel with a small crew and hire the rest locally to keep costs sensible."
+                }
+              },
+              {
+                "id": "px-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Who owns the pictures and films?",
+                  "answer": "You do, for every channel, once the final invoice is paid."
+                }
+              },
+              {
+                "id": "px-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can we come to the shoot?",
+                  "answer": "Please do. There is a client corner with a monitor, or we can stream the set to you."
+                }
+              },
+              {
+                "id": "px-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "How many changes are included?",
+                  "answer": "Two rounds on every project. Most people use one."
+                }
+              },
+              {
+                "id": "px-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "How fast can you start?",
+                  "answer": "Content days within a week, films within three."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Start a project | Pixel Production",
+        "seo_description": "Send us your brief. A producer replies within one working day.",
+        "sections": [
+          {
+            "id": "px-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Start a project",
+              "text": "Tell us what you sell, when you launch and roughly what you would like to spend. You will hear from a producer within one working day.",
+              "email": "hello@pixelproduction.example",
+              "phone": "+91 98765 43210",
+              "address": "Shed 4, Old Industrial Estate\nPeenya, Bengaluru 560058\nMonday to Saturday, 9 am to 8 pm",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Peenya+Bengaluru"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Brand film or advert\nProduct photography\nSocial media content\nFashion or catalogue\nEvent coverage\nStudio on rent",
+              "form_choice_label": "What do you need?",
+              "form_date": true,
+              "submit_label": "Send the brief",
+              "success_text": "Thank you! A producer will reply within one working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Launch or shoot date"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Pixel Production",
+        "description": "Films, photographs and social content for brands."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#0d0d0f",
+          "surface": "#17171b",
+          "ink": "#f4f3f1",
+          "accent": "#c2410c"
+        },
+        "heading_font": "space-grotesk",
+        "body_font": "inter",
+        "radius": 18,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Home",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Work",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Services",
+            "link": {
+              "kind": "page",
+              "page": "services",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Work",
+            "link": {
+              "kind": "page",
+              "page": "portfolio",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Services",
+            "link": {
+              "kind": "page",
+              "page": "services",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Pixel Production",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Start a project",
+            "cta_link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "floating": true
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Pixel Production",
+            "text": "Films, photographs and social content for brands that sell things.",
+            "email": "hello@pixelproduction.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shed 4, Old Industrial Estate\nPeenya, Bengaluru 560058",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to talk about a shoot",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "We make",
+                "label_1": "Brand films",
+                "link_1": {
+                  "kind": "page",
+                  "page": "services",
+                  "url": null
+                },
+                "label_2": "Product photography",
+                "link_2": {
+                  "kind": "page",
+                  "page": "services",
+                  "url": null
+                },
+                "label_3": "Social content",
+                "link_3": {
+                  "kind": "page",
+                  "page": "services",
+                  "url": null
+                },
+                "label_4": "Selected work",
+                "link_4": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#stories"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s3",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "rays": {
+        "path": "assets/rays-1600.webp",
+        "widths": {
+          "400": "assets/rays-400.webp",
+          "800": "assets/rays-800.webp",
+          "1200": "assets/rays-1200.webp",
+          "1600": "assets/rays-1600.webp"
+        },
+        "alt": "A film camera in beams of red and blue light",
+        "mime": "image/webp",
+        "name": "rays.jpg",
+        "bytes": 94024,
+        "width": 1600,
+        "height": 1067
+      },
+      "setwide": {
+        "path": "assets/setwide-1600.webp",
+        "widths": {
+          "400": "assets/setwide-400.webp",
+          "800": "assets/setwide-800.webp",
+          "1200": "assets/setwide-1200.webp",
+          "1600": "assets/setwide-1600.webp"
+        },
+        "alt": "A film crew at work in a large hall",
+        "mime": "image/webp",
+        "name": "setwide.jpg",
+        "bytes": 187530,
+        "width": 1600,
+        "height": 1067
+      },
+      "crane": {
+        "path": "assets/crane-1600.webp",
+        "widths": {
+          "400": "assets/crane-400.webp",
+          "800": "assets/crane-800.webp",
+          "1200": "assets/crane-1200.webp",
+          "1600": "assets/crane-1600.webp"
+        },
+        "alt": "Camera equipment on a studio floor with a red wall",
+        "mime": "image/webp",
+        "name": "crane.jpg",
+        "bytes": 86054,
+        "width": 1600,
+        "height": 1200
+      },
+      "duo": {
+        "path": "assets/duo-1600.webp",
+        "widths": {
+          "400": "assets/duo-400.webp",
+          "800": "assets/duo-800.webp",
+          "1200": "assets/duo-1200.webp",
+          "1600": "assets/duo-1600.webp"
+        },
+        "alt": "Two film-makers looking at a small monitor",
+        "mime": "image/webp",
+        "name": "duo.jpg",
+        "bytes": 49828,
+        "width": 1600,
+        "height": 1067
+      },
+      "night": {
+        "path": "assets/night-1600.webp",
+        "widths": {
+          "400": "assets/night-400.webp",
+          "800": "assets/night-800.webp",
+          "1200": "assets/night-1200.webp",
+          "1600": "assets/night-1600.webp"
+        },
+        "alt": "A crew shooting under a lit tent at night",
+        "mime": "image/webp",
+        "name": "night.jpg",
+        "bytes": 97634,
+        "width": 1600,
+        "height": 1067
+      },
+      "operator": {
+        "path": "assets/operator-1600.webp",
+        "widths": {
+          "400": "assets/operator-400.webp",
+          "800": "assets/operator-800.webp",
+          "1200": "assets/operator-1200.webp",
+          "1600": "assets/operator-1600.webp"
+        },
+        "alt": "A camera operator in the dark",
+        "mime": "image/webp",
+        "name": "operator.jpg",
+        "bytes": 45390,
+        "width": 1600,
+        "height": 1067
+      },
+      "crewor": {
+        "path": "assets/crewor-1600.webp",
+        "widths": {
+          "400": "assets/crewor-400.webp",
+          "800": "assets/crewor-800.webp",
+          "1200": "assets/crewor-1200.webp",
+          "1600": "assets/crewor-1600.webp"
+        },
+        "alt": "A crew around a camera in orange light",
+        "mime": "image/webp",
+        "name": "crewor.jpg",
+        "bytes": 115758,
+        "width": 1600,
+        "height": 1067
+      },
+      "redcam": {
+        "path": "assets/redcam-1600.webp",
+        "widths": {
+          "400": "assets/redcam-400.webp",
+          "800": "assets/redcam-800.webp",
+          "1200": "assets/redcam-1200.webp",
+          "1600": "assets/redcam-1600.webp"
+        },
+        "alt": "A camera operator against a red wall",
+        "mime": "image/webp",
+        "name": "redcam.jpg",
+        "bytes": 45926,
+        "width": 1600,
+        "height": 1067
+      },
+      "bluecam": {
+        "path": "assets/bluecam-1600.webp",
+        "widths": {
+          "400": "assets/bluecam-400.webp",
+          "800": "assets/bluecam-800.webp",
+          "1200": "assets/bluecam-1200.webp",
+          "1600": "assets/bluecam-1600.webp"
+        },
+        "alt": "A camera operator in blue haze",
+        "mime": "image/webp",
+        "name": "bluecam.jpg",
+        "bytes": 37552,
+        "width": 1600,
+        "height": 1066
+      },
+      "pinkcam": {
+        "path": "assets/pinkcam-1600.webp",
+        "widths": {
+          "400": "assets/pinkcam-400.webp",
+          "800": "assets/pinkcam-800.webp",
+          "1200": "assets/pinkcam-1200.webp",
+          "1600": "assets/pinkcam-1600.webp"
+        },
+        "alt": "A cinema camera in front of pink light",
+        "mime": "image/webp",
+        "name": "pinkcam.jpg",
+        "bytes": 34492,
+        "width": 1600,
+        "height": 1067
+      },
+      "gimbal": {
+        "path": "assets/gimbal-1600.webp",
+        "widths": {
+          "400": "assets/gimbal-400.webp",
+          "800": "assets/gimbal-800.webp",
+          "1200": "assets/gimbal-1200.webp",
+          "1600": "assets/gimbal-1600.webp"
+        },
+        "alt": "A person holding a stabilised camera at sunset",
+        "mime": "image/webp",
+        "name": "gimbal.jpg",
+        "bytes": 22778,
+        "width": 1600,
+        "height": 1067
+      },
+      "grade": {
+        "path": "assets/grade-1600.webp",
+        "widths": {
+          "400": "assets/grade-400.webp",
+          "800": "assets/grade-800.webp",
+          "1200": "assets/grade-1200.webp",
+          "1600": "assets/grade-1600.webp"
+        },
+        "alt": "Colour wheels on an editing screen",
+        "mime": "image/webp",
+        "name": "grade.jpg",
+        "bytes": 68894,
+        "width": 1600,
+        "height": 1067
+      },
+      "editor": {
+        "path": "assets/editor-1600.webp",
+        "widths": {
+          "400": "assets/editor-400.webp",
+          "800": "assets/editor-800.webp",
+          "1200": "assets/editor-1200.webp",
+          "1600": "assets/editor-1600.webp"
+        },
+        "alt": "An editor in headphones at a screen",
+        "mime": "image/webp",
+        "name": "editor.jpg",
+        "bytes": 31322,
+        "width": 1600,
+        "height": 809
+      },
+      "orange": {
+        "path": "assets/orange-1600.webp",
+        "widths": {
+          "400": "assets/orange-400.webp",
+          "800": "assets/orange-800.webp",
+          "1200": "assets/orange-1200.webp",
+          "1600": "assets/orange-1600.webp"
+        },
+        "alt": "A halved orange on black",
+        "mime": "image/webp",
+        "name": "orange.jpg",
+        "bytes": 32326,
+        "width": 1600,
+        "height": 1143
+      },
+      "cases": {
+        "path": "assets/cases-1600.webp",
+        "widths": {
+          "400": "assets/cases-400.webp",
+          "800": "assets/cases-800.webp",
+          "1200": "assets/cases-1200.webp",
+          "1600": "assets/cases-1600.webp"
+        },
+        "alt": "Orange and teal cases on a dark surface",
+        "mime": "image/webp",
+        "name": "cases.jpg",
+        "bytes": 28296,
+        "width": 1600,
+        "height": 1067
+      },
+      "glass": {
+        "path": "assets/glass-1600.webp",
+        "widths": {
+          "400": "assets/glass-400.webp",
+          "800": "assets/glass-800.webp",
+          "1200": "assets/glass-1200.webp",
+          "1600": "assets/glass-1600.webp"
+        },
+        "alt": "A glass with amber light passing through it",
+        "mime": "image/webp",
+        "name": "glass.jpg",
+        "bytes": 178842,
+        "width": 1600,
+        "height": 2400
+      },
+      "greenglass": {
+        "path": "assets/greenglass-1600.webp",
+        "widths": {
+          "400": "assets/greenglass-400.webp",
+          "800": "assets/greenglass-800.webp",
+          "1200": "assets/greenglass-1200.webp",
+          "1600": "assets/greenglass-1600.webp"
+        },
+        "alt": "Green glass on a table in hard light",
+        "mime": "image/webp",
+        "name": "greenglass.jpg",
+        "bytes": 94928,
+        "width": 1600,
+        "height": 2400
+      },
+      "bulb": {
+        "path": "assets/bulb-1600.webp",
+        "widths": {
+          "400": "assets/bulb-400.webp",
+          "800": "assets/bulb-800.webp",
+          "1200": "assets/bulb-1200.webp",
+          "1600": "assets/bulb-1600.webp"
+        },
+        "alt": "A glowing light bulb on black glass",
+        "mime": "image/webp",
+        "name": "bulb.jpg",
+        "bytes": 71778,
+        "width": 1600,
+        "height": 1067
+      },
+      "warmbulbs": {
+        "path": "assets/warmbulbs-1600.webp",
+        "widths": {
+          "400": "assets/warmbulbs-400.webp",
+          "800": "assets/warmbulbs-800.webp",
+          "1200": "assets/warmbulbs-1200.webp",
+          "1600": "assets/warmbulbs-1600.webp"
+        },
+        "alt": "A person lit by hanging orange bulbs",
+        "mime": "image/webp",
+        "name": "warmbulbs.jpg",
+        "bytes": 46798,
+        "width": 1600,
+        "height": 1200
+      },
+      "floor": {
+        "path": "assets/floor-1600.webp",
+        "widths": {
+          "400": "assets/floor-400.webp",
+          "800": "assets/floor-800.webp",
+          "1200": "assets/floor-1200.webp",
+          "1600": "assets/floor-1600.webp"
+        },
+        "alt": "A studio floor with lights and a plant",
+        "mime": "image/webp",
+        "name": "floor.jpg",
+        "bytes": 53890,
+        "width": 1600,
+        "height": 1067
+      },
+      "food": {
+        "path": "assets/food-1600.webp",
+        "widths": {
+          "400": "assets/food-400.webp",
+          "800": "assets/food-800.webp",
+          "1200": "assets/food-1200.webp",
+          "1600": "assets/food-1600.webp"
+        },
+        "alt": "Three servings of spicy fried chicken on a wooden board",
+        "mime": "image/webp",
+        "name": "food.jpg",
+        "bytes": 133964,
+        "width": 1600,
+        "height": 1542
+      },
+      "fashion": {
+        "path": "assets/fashion-1600.webp",
+        "widths": {
+          "400": "assets/fashion-400.webp",
+          "800": "assets/fashion-800.webp",
+          "1200": "assets/fashion-1200.webp",
+          "1600": "assets/fashion-1600.webp"
+        },
+        "alt": "A model in a green satin dress holding a fruit",
+        "mime": "image/webp",
+        "name": "fashion.jpg",
+        "bytes": 85844,
+        "width": 1600,
+        "height": 2133
+      },
+      "jewel": {
+        "path": "assets/jewel-1600.webp",
+        "widths": {
+          "400": "assets/jewel-400.webp",
+          "800": "assets/jewel-800.webp",
+          "1200": "assets/jewel-1200.webp",
+          "1600": "assets/jewel-1600.webp"
+        },
+        "alt": "Stacked gold rings in a beam of light",
+        "mime": "image/webp",
+        "name": "jewel.jpg",
+        "bytes": 34990,
+        "width": 1600,
+        "height": 1516
+      },
+      "teal": {
+        "path": "assets/teal-1600.webp",
+        "widths": {
+          "400": "assets/teal-400.webp",
+          "800": "assets/teal-800.webp",
+          "1200": "assets/teal-1200.webp",
+          "1600": "assets/teal-1600.webp"
+        },
+        "alt": "A model in a blue suit on a teal set",
+        "mime": "image/webp",
+        "name": "teal.jpg",
+        "bytes": 74658,
+        "width": 1600,
+        "height": 2400
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "image": "asset:warmbulbs",
+          "title": "A lamp maker's first film",
+          "summary": "Sixty seconds, one actor and two hundred bulbs. Sold out in nine days."
+        },
+        {
+          "image": "asset:cases",
+          "title": "Cases for a travel brand",
+          "summary": "Forty products on dark sets, matched across the store and the box."
+        },
+        {
+          "image": "asset:teal",
+          "title": "A lookbook in two colours",
+          "summary": "Eighty looks in a day, on one painted wall."
+        },
+        {
+          "image": "asset:food",
+          "title": "A menu that moves",
+          "summary": "Twenty dishes as pictures and reels for a kitchen with six outlets."
+        },
+        {
+          "image": "asset:jewel",
+          "title": "Rings in the dark",
+          "summary": "One beam of light and a week of patience for a festive campaign."
+        },
+        {
+          "image": "asset:night",
+          "title": "A launch at midnight",
+          "summary": "Three cameras, one tent and a live edit on screen before the guests left."
+        }
+      ]
+    }
+  }
+}
