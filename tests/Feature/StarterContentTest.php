@@ -40,6 +40,7 @@ class StarterContentTest extends TestCase
         'swarna-jewels' => ['ecommerce', 'products'],
         'tadka-kitchen' => ['ecommerce', 'products'],
         'ember-weddings' => ['dynamic_website', 'projects'],
+        'meadow-weddings' => ['dynamic_website', 'projects'],
     ];
 
     private array $schemas = [];

@@ -1,0 +1,1620 @@
+{
+  "format": 1,
+  "key": "meadow-weddings",
+  "kind": "dynamic_website",
+  "name": "Meadow",
+  "description": "A soft beige and green site for an outdoor wedding and family photographer: a handwritten hello, sessions, wedding stories, prices, a guide sign-up and an enquiry form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbf8f1",
+    "surface": "#efe9db",
+    "ink": "#2e3229",
+    "accent": "#55633e"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 19,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Meadow | Outdoor wedding and family photographer",
+        "seo_description": "Calm, unposed photographs of outdoor weddings, engagements and families.",
+        "sections": [
+          {
+            "id": "mw-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Photographs that feel like a deep breath",
+              "text": "Outdoor weddings, engagements and families, in soft light and with no hurry at all.",
+              "image": "asset:hill",
+              "layout": "overlay",
+              "button_label": "See the weddings",
+              "button_link": {
+                "kind": "page",
+                "page": "weddings",
+                "url": null
+              },
+              "button2_label": "Say hello",
+              "button2_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "height": 600,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 60
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-hi",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:lilac",
+              "heading": "Hi, I'm",
+              "body": "<p>I grew up on a farm, and I still think the best light in the world falls on a field at six in the evening. I photograph people who feel the same way.</p><p>My work is calm and mostly unposed. I will give you something to do rather than somewhere to stand, and the pictures come out of that.</p>",
+              "button_label": "More about me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "hello",
+              "signature": "Tara",
+              "signature_font": "great-vibes",
+              "tagline": "Wedding and family photographer"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-kinds",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Ways to work together",
+              "text": "",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sessions",
+              "overlay_position": "top"
+            },
+            "blocks": [
+              {
+                "id": "mw-kinds-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:garden",
+                  "title": "Weddings",
+                  "text": "Full days, small ceremonies and everything that happens between them.",
+                  "link": {
+                    "kind": "page",
+                    "page": "weddings",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mw-kinds-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:rest",
+                  "title": "Engagements",
+                  "text": "A walk somewhere you love, an hour before sunset.",
+                  "link": {
+                    "kind": "page",
+                    "page": "investment",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "mw-kinds-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:family",
+                  "title": "Families",
+                  "text": "Mud, leaves and somebody's favourite toy. All welcome.",
+                  "link": {
+                    "kind": "page",
+                    "page": "investment",
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-mos",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Lately",
+              "text": "",
+              "layout": "mosaic",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "See more",
+              "link": {
+                "kind": "page",
+                "page": "weddings",
+                "url": null
+              },
+              "background": "",
+              "anchor": "recent"
+            },
+            "blocks": [
+              {
+                "id": "mw-mos-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:veil",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-mos-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:handfl",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-mos-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:chairs",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-mos-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:twirl",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-mos-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:table",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-mos-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rose",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-proj",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Wedding days, told slowly",
+              "text": "Each one is a whole day, from the first cup of tea to the last song.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read the story",
+              "columns": "3",
+              "ratio": "portrait",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "stories"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-let",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:glow",
+              "heading": "Your day should not feel like a photo shoot",
+              "body": "<p>We set aside forty minutes for portraits and thirty for the family list. The rest of the day is yours, and I will be somewhere nearby, watching the light and your grandmother.</p><p>You get every good picture, edited by hand, in a private gallery to share.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "approach",
+              "initial": "Y"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-rate",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "",
+              "layout": "rating",
+              "background": "",
+              "anchor": "reviews",
+              "score": "5.0",
+              "score_text": "from 84 couples and families",
+              "autoplay": 8
+            },
+            "blocks": [
+              {
+                "id": "mw-rate-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "We forgot she was there until the pictures came. Then we cried at our kitchen table for an hour.",
+                  "name": "Isha and Dev",
+                  "role": "Coorg",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "mw-rate-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "Our two-year-old refused every instruction and the photos are perfect.",
+                  "name": "The Menon family",
+                  "role": "Ooty",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "mw-rate-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "She found the only patch of sun on a grey day and put us in it.",
+                  "name": "Claire and Joseph",
+                  "role": "Munnar",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-guide",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "A small gift",
+              "heading": "The outdoor wedding light guide",
+              "text": "When to hold your ceremony, what to do about rain and how long portraits really take. Leave your email and I will send it over.",
+              "ask_name": true,
+              "submit_label": "Send me the guide",
+              "note": "One email with the guide, then a short letter each season.",
+              "success_text": "Thank you! I will send the guide to your inbox soon.",
+              "notify_email": "",
+              "align": "split",
+              "background": "accent",
+              "anchor": "guide"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "weddings",
+        "title": "Weddings",
+        "seo_title": "Weddings and sessions | Meadow",
+        "seo_description": "Weddings, engagements, families and the details between.",
+        "sections": [
+          {
+            "id": "mw-wg",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The work",
+              "text": "Fields, gardens, woods and one very patient dog.",
+              "layout": "justified",
+              "row_height": 320,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": true,
+              "all_label": "Everything",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": [
+              {
+                "id": "mw-wg-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sunrun",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rest",
+                  "caption": "",
+                  "category": "Engagements"
+                }
+              },
+              {
+                "id": "mw-wg-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:redhair",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:aisle",
+                  "caption": "",
+                  "category": "Details"
+                }
+              },
+              {
+                "id": "mw-wg-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:path",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dog",
+                  "caption": "",
+                  "category": "Engagements"
+                }
+              },
+              {
+                "id": "mw-wg-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lake",
+                  "caption": "",
+                  "category": "Details"
+                }
+              },
+              {
+                "id": "mw-wg-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:smileb",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:family",
+                  "caption": "",
+                  "category": "Families"
+                }
+              },
+              {
+                "id": "mw-wg-10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:grass",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:arch",
+                  "caption": "",
+                  "category": "Details"
+                }
+              },
+              {
+                "id": "mw-wg-12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:toss",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-13",
+                "type": "image",
+                "settings": {
+                  "image": "asset:twirl",
+                  "caption": "",
+                  "category": "Engagements"
+                }
+              },
+              {
+                "id": "mw-wg-14",
+                "type": "image",
+                "settings": {
+                  "image": "asset:trees",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-15",
+                "type": "image",
+                "settings": {
+                  "image": "asset:posy",
+                  "caption": "",
+                  "category": "Details"
+                }
+              },
+              {
+                "id": "mw-wg-16",
+                "type": "image",
+                "settings": {
+                  "image": "asset:walk",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-17",
+                "type": "image",
+                "settings": {
+                  "image": "asset:vine",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-18",
+                "type": "image",
+                "settings": {
+                  "image": "asset:table",
+                  "caption": "",
+                  "category": "Details"
+                }
+              },
+              {
+                "id": "mw-wg-19",
+                "type": "image",
+                "settings": {
+                  "image": "asset:rose",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "mw-wg-20",
+                "type": "image",
+                "settings": {
+                  "image": "asset:veil",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-wb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sunrun",
+              "heading": "Getting married outdoors?",
+              "text": "I take on eighteen weddings a year and would love to hear about yours.",
+              "button_label": "Say hello",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 40,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Meadow",
+        "seo_description": "A botanist turned wedding photographer, working in the hills and beyond.",
+        "sections": [
+          {
+            "id": "mw-ab",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:twirl",
+              "heading": "The long way round",
+              "body": "<p>I was a botanist before I was a photographer, which explains the pockets full of seeds and the habit of noticing what is in flower.</p><p>I picked up a camera to record plants. A friend asked me to bring it to her wedding, and I have done little else since.</p><p>I live in the hills with two dogs and too many books, and I travel wherever there is a garden and a couple.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "about",
+              "tagline": "Photographer, gardener, slow walker"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-val",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Things I care about",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "values"
+            },
+            "blocks": [
+              {
+                "id": "mw-val-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Calm first",
+                  "text": "If you are rushed, the pictures will be too. I build in time for nothing to happen."
+                }
+              },
+              {
+                "id": "mw-val-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Real colour",
+                  "text": "Grass stays green and skin stays yours. Your pictures will not date with a filter."
+                }
+              },
+              {
+                "id": "mw-val-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Leave it tidy",
+                  "text": "No trampled flower beds and no smoke bombs. We leave a place as we found it."
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-abb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:trees",
+              "heading": "Shall we go for a walk?",
+              "text": "Tell me about the two of you, or the five of you.",
+              "button_label": "Say hello",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "investment",
+        "title": "Investment",
+        "seo_title": "Investment | Meadow",
+        "seo_description": "What weddings, engagements and family sessions include and cost.",
+        "sections": [
+          {
+            "id": "mw-inv",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Investment",
+              "text": "Clear prices, so you can plan. Small weddings on weekdays cost less; just ask.",
+              "layout": "boxes",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "mw-inv-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:arch",
+                  "title": "Weddings",
+                  "text": "From getting ready to the first dances.",
+                  "points": "Ten hours with me and a second photographer\nAt least 500 edited pictures\nPrivate gallery to share and download\nA planning call and a timeline",
+                  "price": "from ₹1,40,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask about a date"
+                }
+              },
+              {
+                "id": "mw-inv-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:rest",
+                  "title": "Engagements",
+                  "text": "Ninety minutes in a place that means something.",
+                  "points": "Two changes of clothes\n60 edited pictures\nHelp with choosing the place\nTaken off your wedding fee",
+                  "price": "₹22,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Plan a walk"
+                }
+              },
+              {
+                "id": "mw-inv-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:family",
+                  "title": "Families",
+                  "text": "For new babies, big cousins and patient pets.",
+                  "points": "Up to eight people\n50 edited pictures\nAt home or outdoors\nTen small prints in a box",
+                  "price": "₹18,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Book a session"
+                }
+              }
+            ]
+          },
+          {
+            "id": "mw-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Common questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "mw-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if it rains?",
+                  "answer": "We use it. I carry clear umbrellas and I have yet to meet a couple who regretted the mist."
+                }
+              },
+              {
+                "id": "mw-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "How long until we see the pictures?",
+                  "answer": "A handful within three days, and the full gallery within six weeks."
+                }
+              },
+              {
+                "id": "mw-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you travel?",
+                  "answer": "Happily. Travel within 100 km is included, and beyond that it is charged at cost."
+                }
+              },
+              {
+                "id": "mw-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Will you help with the timeline?",
+                  "answer": "Yes. I plan the day backwards from sunset and share it with your planner."
+                }
+              },
+              {
+                "id": "mw-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Can we print the pictures ourselves?",
+                  "answer": "Of course. They are yours to print, share and frame."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Say hello | Meadow",
+        "seo_description": "Tell me about your plans. I reply within two days.",
+        "sections": [
+          {
+            "id": "mw-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Say hello",
+              "text": "Tell me the date, the place and what you are having for breakfast that day. I reply to everyone within two days.",
+              "email": "hello@meadow.example",
+              "phone": "+91 98765 43210",
+              "address": "The Old Seed Store\nCoonoor 643101",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Coonoor"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "A wedding\nAn engagement session\nA family session\nSomething else",
+              "form_choice_label": "What are you planning?",
+              "form_date": true,
+              "submit_label": "Send it to Tara",
+              "success_text": "Thank you! I read every note myself and will write back within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Date, if you have one"
+            },
+            "blocks": []
+          },
+          {
+            "id": "mw-cs",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "mw-cs-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:posy",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-cs-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:walk",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-cs-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lake",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-cs-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:vine",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "mw-cs-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dog",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Meadow",
+        "description": "Outdoor wedding and family photography in soft, natural light."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbf8f1",
+          "surface": "#efe9db",
+          "ink": "#2e3229",
+          "accent": "#55633e"
+        },
+        "heading_font": "playfair-display",
+        "body_font": "work-sans",
+        "radius": 10,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Home",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Weddings",
+            "link": {
+              "kind": "page",
+              "page": "weddings",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Investment",
+            "link": {
+              "kind": "page",
+              "page": "investment",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Weddings",
+            "link": {
+              "kind": "page",
+              "page": "weddings",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Investment",
+            "link": {
+              "kind": "page",
+              "page": "investment",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Meadow",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Say hello",
+            "cta_link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "floating": true
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Meadow",
+            "text": "Weddings and families, photographed outdoors.",
+            "email": "hello@meadow.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "The Old Seed Store\nCoonoor 643101",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to ask about a session",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "For you",
+                "label_1": "Wedding stories",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#stories"
+                },
+                "label_2": "The light guide",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#guide"
+                },
+                "label_3": "Sessions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sessions"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s3",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "hill": {
+        "path": "assets/hill-1600.webp",
+        "widths": {
+          "400": "assets/hill-400.webp",
+          "800": "assets/hill-800.webp",
+          "1200": "assets/hill-1200.webp",
+          "1600": "assets/hill-1600.webp"
+        },
+        "alt": "A couple standing together in a green field below the hills",
+        "mime": "image/webp",
+        "name": "hill.jpg",
+        "bytes": 64370,
+        "width": 1600,
+        "height": 1067
+      },
+      "sunrun": {
+        "path": "assets/sunrun-1600.webp",
+        "widths": {
+          "400": "assets/sunrun-400.webp",
+          "800": "assets/sunrun-800.webp",
+          "1200": "assets/sunrun-1200.webp",
+          "1600": "assets/sunrun-1600.webp"
+        },
+        "alt": "A couple walking down a hill under a bright sky",
+        "mime": "image/webp",
+        "name": "sunrun.jpg",
+        "bytes": 73958,
+        "width": 1600,
+        "height": 1067
+      },
+      "grass": {
+        "path": "assets/grass-1600.webp",
+        "widths": {
+          "400": "assets/grass-400.webp",
+          "800": "assets/grass-800.webp",
+          "1200": "assets/grass-1200.webp",
+          "1600": "assets/grass-1600.webp"
+        },
+        "alt": "A couple laughing in tall grass",
+        "mime": "image/webp",
+        "name": "grass.jpg",
+        "bytes": 100100,
+        "width": 1600,
+        "height": 1068
+      },
+      "trees": {
+        "path": "assets/trees-1600.webp",
+        "widths": {
+          "400": "assets/trees-400.webp",
+          "800": "assets/trees-800.webp",
+          "1200": "assets/trees-1200.webp",
+          "1600": "assets/trees-1600.webp"
+        },
+        "alt": "A couple walking away under tall trees",
+        "mime": "image/webp",
+        "name": "trees.jpg",
+        "bytes": 283538,
+        "width": 1600,
+        "height": 900
+      },
+      "glow": {
+        "path": "assets/glow-1600.webp",
+        "widths": {
+          "400": "assets/glow-400.webp",
+          "800": "assets/glow-800.webp",
+          "1200": "assets/glow-1200.webp",
+          "1600": "assets/glow-1600.webp"
+        },
+        "alt": "The skirt of a wedding dress in low sun",
+        "mime": "image/webp",
+        "name": "glow.jpg",
+        "bytes": 34980,
+        "width": 1600,
+        "height": 1067
+      },
+      "veil": {
+        "path": "assets/veil-1600.webp",
+        "widths": {
+          "400": "assets/veil-400.webp",
+          "800": "assets/veil-800.webp",
+          "1200": "assets/veil-1200.webp",
+          "1600": "assets/veil-1600.webp"
+        },
+        "alt": "A couple kissing in a field with a long veil",
+        "mime": "image/webp",
+        "name": "veil.jpg",
+        "bytes": 159154,
+        "width": 1600,
+        "height": 1067
+      },
+      "toss": {
+        "path": "assets/toss-1600.webp",
+        "widths": {
+          "400": "assets/toss-400.webp",
+          "800": "assets/toss-800.webp",
+          "1200": "assets/toss-1200.webp",
+          "1600": "assets/toss-1600.webp"
+        },
+        "alt": "A bride raising her bouquet while her groom laughs",
+        "mime": "image/webp",
+        "name": "toss.jpg",
+        "bytes": 84286,
+        "width": 1600,
+        "height": 1067
+      },
+      "vine": {
+        "path": "assets/vine-1600.webp",
+        "widths": {
+          "400": "assets/vine-400.webp",
+          "800": "assets/vine-800.webp",
+          "1200": "assets/vine-1200.webp",
+          "1600": "assets/vine-1600.webp"
+        },
+        "alt": "A bride holding white flowers among vines",
+        "mime": "image/webp",
+        "name": "vine.jpg",
+        "bytes": 131780,
+        "width": 1600,
+        "height": 2400
+      },
+      "smileb": {
+        "path": "assets/smileb-1600.webp",
+        "widths": {
+          "400": "assets/smileb-400.webp",
+          "800": "assets/smileb-800.webp",
+          "1200": "assets/smileb-1200.webp",
+          "1600": "assets/smileb-1600.webp"
+        },
+        "alt": "A smiling bride with a pale blue and white bouquet",
+        "mime": "image/webp",
+        "name": "smileb.jpg",
+        "bytes": 168938,
+        "width": 1600,
+        "height": 2400
+      },
+      "handfl": {
+        "path": "assets/handfl-1600.webp",
+        "widths": {
+          "400": "assets/handfl-400.webp",
+          "800": "assets/handfl-800.webp",
+          "1200": "assets/handfl-1200.webp",
+          "1600": "assets/handfl-1600.webp"
+        },
+        "alt": "A hand holding a loose white bouquet in warm light",
+        "mime": "image/webp",
+        "name": "handfl.jpg",
+        "bytes": 90684,
+        "width": 1600,
+        "height": 2400
+      },
+      "redhair": {
+        "path": "assets/redhair-1600.webp",
+        "widths": {
+          "400": "assets/redhair-400.webp",
+          "800": "assets/redhair-800.webp",
+          "1200": "assets/redhair-1200.webp",
+          "1600": "assets/redhair-1600.webp"
+        },
+        "alt": "A bride with long hair looking down at her bouquet",
+        "mime": "image/webp",
+        "name": "redhair.jpg",
+        "bytes": 161574,
+        "width": 1600,
+        "height": 2397
+      },
+      "lilac": {
+        "path": "assets/lilac-1600.webp",
+        "widths": {
+          "400": "assets/lilac-400.webp",
+          "800": "assets/lilac-800.webp",
+          "1200": "assets/lilac-1200.webp",
+          "1600": "assets/lilac-1600.webp"
+        },
+        "alt": "A woman in a dark dress holding an armful of purple flowers",
+        "mime": "image/webp",
+        "name": "lilac.jpg",
+        "bytes": 146346,
+        "width": 1600,
+        "height": 2400
+      },
+      "arch": {
+        "path": "assets/arch-1600.webp",
+        "widths": {
+          "400": "assets/arch-400.webp",
+          "800": "assets/arch-800.webp",
+          "1200": "assets/arch-1200.webp",
+          "1600": "assets/arch-1600.webp"
+        },
+        "alt": "Flowers tied to a draped wedding arch",
+        "mime": "image/webp",
+        "name": "arch.jpg",
+        "bytes": 51868,
+        "width": 1600,
+        "height": 1068
+      },
+      "aisle": {
+        "path": "assets/aisle-1600.webp",
+        "widths": {
+          "400": "assets/aisle-400.webp",
+          "800": "assets/aisle-800.webp",
+          "1200": "assets/aisle-1200.webp",
+          "1600": "assets/aisle-1600.webp"
+        },
+        "alt": "A garden aisle lined with white flowers",
+        "mime": "image/webp",
+        "name": "aisle.jpg",
+        "bytes": 209614,
+        "width": 1600,
+        "height": 1067
+      },
+      "lake": {
+        "path": "assets/lake-1600.webp",
+        "widths": {
+          "400": "assets/lake-400.webp",
+          "800": "assets/lake-800.webp",
+          "1200": "assets/lake-1200.webp",
+          "1600": "assets/lake-1600.webp"
+        },
+        "alt": "A round flower arch beside a lake",
+        "mime": "image/webp",
+        "name": "lake.jpg",
+        "bytes": 208116,
+        "width": 1600,
+        "height": 1065
+      },
+      "chairs": {
+        "path": "assets/chairs-1600.webp",
+        "widths": {
+          "400": "assets/chairs-400.webp",
+          "800": "assets/chairs-800.webp",
+          "1200": "assets/chairs-1200.webp",
+          "1600": "assets/chairs-1600.webp"
+        },
+        "alt": "Guests seated for a ceremony under trees",
+        "mime": "image/webp",
+        "name": "chairs.jpg",
+        "bytes": 209302,
+        "width": 1600,
+        "height": 1068
+      },
+      "table": {
+        "path": "assets/table-1600.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp",
+          "1600": "assets/table-1600.webp"
+        },
+        "alt": "A long table set with greenery and candles",
+        "mime": "image/webp",
+        "name": "table.jpg",
+        "bytes": 123112,
+        "width": 1600,
+        "height": 1065
+      },
+      "posy": {
+        "path": "assets/posy-1600.webp",
+        "widths": {
+          "400": "assets/posy-400.webp",
+          "800": "assets/posy-800.webp",
+          "1200": "assets/posy-1200.webp",
+          "1600": "assets/posy-1600.webp"
+        },
+        "alt": "Pink and white flowers in a silver bowl",
+        "mime": "image/webp",
+        "name": "posy.jpg",
+        "bytes": 78806,
+        "width": 1600,
+        "height": 948
+      },
+      "rest": {
+        "path": "assets/rest-1600.webp",
+        "widths": {
+          "400": "assets/rest-400.webp",
+          "800": "assets/rest-800.webp",
+          "1200": "assets/rest-1200.webp",
+          "1600": "assets/rest-1600.webp"
+        },
+        "alt": "A couple resting together under a tree",
+        "mime": "image/webp",
+        "name": "rest.jpg",
+        "bytes": 123888,
+        "width": 1600,
+        "height": 2000
+      },
+      "path": {
+        "path": "assets/path-1600.webp",
+        "widths": {
+          "400": "assets/path-400.webp",
+          "800": "assets/path-800.webp",
+          "1200": "assets/path-1200.webp",
+          "1600": "assets/path-1600.webp"
+        },
+        "alt": "A bride and groom holding each other on a woodland path",
+        "mime": "image/webp",
+        "name": "path.jpg",
+        "bytes": 196980,
+        "width": 1600,
+        "height": 2400
+      },
+      "family": {
+        "path": "assets/family-1600.webp",
+        "widths": {
+          "400": "assets/family-400.webp",
+          "800": "assets/family-800.webp",
+          "1200": "assets/family-1200.webp",
+          "1600": "assets/family-1600.webp"
+        },
+        "alt": "Parents lifting their small child among autumn leaves",
+        "mime": "image/webp",
+        "name": "family.jpg",
+        "bytes": 510946,
+        "width": 1600,
+        "height": 2400
+      },
+      "dog": {
+        "path": "assets/dog-1600.webp",
+        "widths": {
+          "400": "assets/dog-400.webp",
+          "800": "assets/dog-800.webp",
+          "1200": "assets/dog-1200.webp",
+          "1600": "assets/dog-1600.webp"
+        },
+        "alt": "A couple walking a small dog in an autumn wood",
+        "mime": "image/webp",
+        "name": "dog.jpg",
+        "bytes": 557874,
+        "width": 1600,
+        "height": 2400
+      },
+      "twirl": {
+        "path": "assets/twirl-1600.webp",
+        "widths": {
+          "400": "assets/twirl-400.webp",
+          "800": "assets/twirl-800.webp",
+          "1200": "assets/twirl-1200.webp",
+          "1600": "assets/twirl-1600.webp"
+        },
+        "alt": "A woman spinning in a long pale dress",
+        "mime": "image/webp",
+        "name": "twirl.jpg",
+        "bytes": 239766,
+        "width": 1600,
+        "height": 2400
+      },
+      "garden": {
+        "path": "assets/garden-1600.webp",
+        "widths": {
+          "400": "assets/garden-400.webp",
+          "800": "assets/garden-800.webp",
+          "1200": "assets/garden-1200.webp",
+          "1600": "assets/garden-1600.webp"
+        },
+        "alt": "A bride and groom smiling in a garden",
+        "mime": "image/webp",
+        "name": "garden.jpg",
+        "bytes": 210180,
+        "width": 1600,
+        "height": 2133
+      },
+      "walk": {
+        "path": "assets/walk-1600.webp",
+        "widths": {
+          "400": "assets/walk-400.webp",
+          "800": "assets/walk-800.webp",
+          "1200": "assets/walk-1200.webp",
+          "1600": "assets/walk-1600.webp"
+        },
+        "alt": "A bride leading her groom through a park",
+        "mime": "image/webp",
+        "name": "walk.jpg",
+        "bytes": 197982,
+        "width": 1600,
+        "height": 2134
+      },
+      "rose": {
+        "path": "assets/rose-1600.webp",
+        "widths": {
+          "400": "assets/rose-400.webp",
+          "800": "assets/rose-800.webp",
+          "1200": "assets/rose-1200.webp",
+          "1600": "assets/rose-1600.webp"
+        },
+        "alt": "A couple in wedding clothes among green leaves",
+        "mime": "image/webp",
+        "name": "rose.jpg",
+        "bytes": 221256,
+        "width": 1600,
+        "height": 2399
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "image": "asset:lake",
+          "title": "Isha and Dev, by the lake",
+          "summary": "Forty guests, a round arch of white flowers and a wind that behaved itself."
+        },
+        {
+          "image": "asset:grass",
+          "title": "Claire and Joseph, in long grass",
+          "summary": "A hill wedding that began in fog and ended barefoot."
+        },
+        {
+          "image": "asset:table",
+          "title": "Anaya and Rishi, at one long table",
+          "summary": "No stage and no seating plan, only candles and everyone they love."
+        },
+        {
+          "image": "asset:vine",
+          "title": "Maria and Neel, among the vines",
+          "summary": "A harvest wedding with purple hands and a borrowed veil."
+        },
+        {
+          "image": "asset:path",
+          "title": "Zoya and Ali, down the woodland path",
+          "summary": "A first look under the trees, an hour before anyone arrived."
+        },
+        {
+          "image": "asset:toss",
+          "title": "Leah and Tom, at golden hour",
+          "summary": "The bouquet went up, the sun went down and nobody went home."
+        }
+      ]
+    }
+  }
+}
