@@ -133,6 +133,13 @@ class PropertyListTest extends TestCase
         $this->assertSame([], (new LeadForm('signup', 'T', [], null, ''))->extras(['about' => 'x']), 'a sign-up form does not take it');
     }
 
+    public function test_a_date_of_birth_can_be_picked(): void
+    {
+        $date = fn (array $more) => $this->render($this->section('contact', ['form' => true, 'form_date' => true] + $more), $this->ctx());
+        $this->assertMatchesRegularExpression('/type="date"[^>]* min="/', $date([]));
+        $this->assertDoesNotMatchRegularExpression('/type="date"[^>]* min="/', $date(['form_date_past' => true]));
+    }
+
     public function test_demo_addresses_open_the_templates_own_pages(): void
     {
         $ctx = $this->ctx(demo: true);

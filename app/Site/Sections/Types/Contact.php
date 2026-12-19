@@ -44,6 +44,7 @@ final class Contact extends SectionType implements CollectsLeads
             Field::toggle('form_photo', 'Let visitors attach a photo', false)->help('For custom orders: the visitor sends the picture to work from (JPG, PNG or WebP; the size limit shows on the form). You see it under Leads.'),
             Field::text('form_photo_label', 'Label of the photo', 60),
             Field::text('form_date_label', 'Label of the date', 60),
+            Field::toggle('form_date_past', 'The date may be in the past', false)->help('Switch this on when you ask for a date of birth.'),
             Field::text('submit_label', 'Send button label', 40),
             Field::text('success_text', 'Thank-you line after sending', 200),
             Field::text('notify_email', 'Send new messages to (optional)', 254)->help('Leave it empty to get them at your account email. Every message is also kept under Leads.'),
@@ -97,6 +98,7 @@ final class Contact extends SectionType implements CollectsLeads
             askPhoto: ! empty($settings['form_photo']),
             photoLabel: trim((string) ($settings['form_photo_label'] ?? '')) ?: 'Your photo',
             takesAbout: true,
+            pastDates: ! empty($settings['form_date_past']),
         );
     }
 

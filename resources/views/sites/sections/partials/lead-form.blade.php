@@ -72,7 +72,7 @@
                         @php $err = $bag->first('date'); @endphp
                         <label class="sf-lead__field">
                             <span><span{!! $ctx->edit('form_date_label') !!}>{{ $form->dateLabel }}</span><small> (optional)</small></span>
-                            <input id="{{ $fid }}-date" type="date" name="date" value="{{ $value('date') }}" min="{{ now()->format('Y-m-d') }}" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-date-err" @endif>
+                            <input id="{{ $fid }}-date" type="date" name="date" value="{{ $value('date') }}" @unless ($form->pastDates) min="{{ now()->format('Y-m-d') }}" @endunless @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-date-err" @endif>
                             <em class="sf-lead__err" id="{{ $fid }}-date-err" data-sf-lead-err="date" @unless ($err) hidden @endunless>{{ $err }}</em>
                         </label>
                     @endif

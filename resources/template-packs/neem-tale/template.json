@@ -1,0 +1,1325 @@
+{
+  "format": 1,
+  "key": "neem-tale",
+  "kind": "dynamic_website",
+  "name": "Neem Tale",
+  "description": "A school site in sunny yellow and navy: one day told by six bells, classes with a seat button that fills in the form, a notice board, open fees and a page to plan a visit.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#fff3cc",
+    "ink": "#16275c",
+    "accent": "#16275c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 21,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Neem Tale | A small school in Nashik",
+        "seo_description": "From nursery to class 10, under a very old neem tree.",
+        "sections": [
+          {
+            "id": "nt-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "School starts under the tree",
+              "text": "A small school in Nashik for children from three to sixteen. Twenty-two in a class, and one very old neem.",
+              "image": "asset:room",
+              "layout": "split",
+              "button_label": "Ask about admission",
+              "button_link": {
+                "kind": "page",
+                "page": "admissions",
+                "url": null
+              },
+              "button2_label": "Come and look around",
+              "button2_link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#ffcf3f"
+              },
+              "text": {
+                "color": "#16275c",
+                "heading": "#16275c"
+              }
+            }
+          },
+          {
+            "id": "nt-day",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "One day, six bells",
+              "text": "An ordinary Tuesday, start to finish.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "day"
+            },
+            "blocks": [
+              {
+                "id": "nt-day-1",
+                "type": "entry",
+                "settings": {
+                  "date": "7:50",
+                  "title": "First bell, shoes off",
+                  "text": "We sing under the neem. Those who cannot sing, hum.",
+                  "tag": "",
+                  "image": "asset:tree",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-day-2",
+                "type": "entry",
+                "settings": {
+                  "date": "8:15",
+                  "title": "The hard part, while heads are fresh",
+                  "text": "Language and numbers come first. Nobody is asked to sit still for more than half an hour.",
+                  "tag": "",
+                  "image": "asset:letters",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-day-3",
+                "type": "entry",
+                "settings": {
+                  "date": "10:30",
+                  "title": "Long break",
+                  "text": "Forty minutes, not fifteen. Hot lunch comes from our own kitchen.",
+                  "tag": "Lunch included",
+                  "image": "asset:chalk",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-day-4",
+                "type": "entry",
+                "settings": {
+                  "date": "11:15",
+                  "title": "Make something",
+                  "text": "Clay, paint, wood or a garden bed. Marks are not given here.",
+                  "tag": "",
+                  "image": "asset:paints",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-day-5",
+                "type": "entry",
+                "settings": {
+                  "date": "13:00",
+                  "title": "Read anything",
+                  "text": "The library door stays open. Comics count.",
+                  "tag": "",
+                  "image": "asset:books",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-day-6",
+                "type": "entry",
+                "settings": {
+                  "date": "14:10",
+                  "title": "Last bell",
+                  "text": "Homework is done at school until class 5. Evenings belong to you.",
+                  "tag": "",
+                  "image": "asset:bells",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-classes",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Find your child's class",
+              "text": "",
+              "layout": "overlay",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "classes"
+            },
+            "blocks": [
+              {
+                "id": "nt-classes-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fruit",
+                  "title": "Nursery and KG",
+                  "subtitle": "Ages 3 to 5",
+                  "text": "Two teachers for eighteen children. Play first, letters when they ask for them.",
+                  "button_label": "Ask about a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "admissions",
+                    "url": null
+                  },
+                  "about": "Nursery and KG"
+                }
+              },
+              {
+                "id": "nt-classes-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:outside",
+                  "title": "Class 1 to 5",
+                  "subtitle": "Ages 6 to 10",
+                  "text": "Marathi, Hindi and English, side by side. One class teacher for two years.",
+                  "button_label": "Ask about a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "admissions",
+                    "url": null
+                  },
+                  "about": "Class 1 to 5"
+                }
+              },
+              {
+                "id": "nt-classes-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:maps",
+                  "title": "Class 6 to 8",
+                  "subtitle": "Ages 11 to 13",
+                  "text": "A real lab, a real budget, and a class that runs the school shop.",
+                  "button_label": "Ask about a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "admissions",
+                    "url": null
+                  },
+                  "about": "Class 6 to 8"
+                }
+              },
+              {
+                "id": "nt-classes-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:writing",
+                  "title": "Class 9 and 10",
+                  "subtitle": "Ages 14 to 16",
+                  "text": "State board exams, prepared for without coaching classes.",
+                  "button_label": "Ask about a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "admissions",
+                    "url": null
+                  },
+                  "about": "Class 9 and 10"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-note",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:clay",
+              "heading": "A note from the head",
+              "body": "<p>Parents ask me about results. They are good, and they are on the office wall.</p><p>What I would rather show you is the class 4 vegetable patch, the argument going on in the library, and the boy who arrived silent and now will not stop talking.</p><p>Meera Joshi, head teacher</p>",
+              "button_label": "Meet us on a Saturday",
+              "button_link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "A Saturday visit"
+            },
+            "blocks": []
+          },
+          {
+            "id": "nt-board",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "On the notice board",
+              "text": "",
+              "layout": "lines",
+              "link_label": "Plan a visit",
+              "link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "notices"
+            },
+            "blocks": [
+              {
+                "id": "nt-board-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday, 9 January",
+                  "title": "Open morning",
+                  "text": "Sit in a real class from 9 to 11, then tea with the teachers.",
+                  "tag": "Please tell us you are coming",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/visit?about=The%20open%20morning"
+                  }
+                }
+              },
+              {
+                "id": "nt-board-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday, 18 January",
+                  "title": "Admission forms open",
+                  "text": "For June. Brothers and sisters of our children are seated first.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "page",
+                    "page": "admissions",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-board-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday, 26 January",
+                  "title": "Flag, sweets, home by ten",
+                  "text": "Grandparents are very welcome.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nt-board-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday, 12 February",
+                  "title": "Science fair, run by class 7",
+                  "text": "Something usually overflows. Wear old shoes.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Overheard at the gate",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "nt-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "She corrects my Marathi now.",
+                  "name": "Anand P.",
+                  "role": "Father, class 2",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "nt-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He was bored at his last school and the teachers were bored of him. Here they gave him the shop accounts.",
+                  "name": "Salma S.",
+                  "role": "Mother, class 7",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "nt-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The tree is the best teacher. It does not give homework.",
+                  "name": "Ira, age 8",
+                  "role": "Class 3",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:benches",
+              "heading": "Come while school is on",
+              "text": "A school looks different with children in it. Any working day, or a Saturday morning.",
+              "button_label": "Plan a visit",
+              "button_link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "admissions",
+        "title": "Admissions",
+        "seo_title": "Admissions and fees | Neem Tale",
+        "seo_description": "How to ask for a seat, what it costs and what we need from you.",
+        "sections": [
+          {
+            "id": "nt-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask about a seat",
+              "text": "Tell us about your child. The office calls within two working days and sends the form.",
+              "email": "office@neemtale.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Nursery and KG\nClass 1 to 5\nClass 6 to 8\nClass 9 and 10",
+              "form_choice_label": "Which class?",
+              "form_date": true,
+              "submit_label": "Send to the office",
+              "success_text": "Thank you! The office will call you within two working days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "apply",
+              "form_choices2": "June, with everybody\nIn the middle of the year",
+              "form_choice2_label": "Starting",
+              "form_date_label": "Child's date of birth",
+              "form_date_past": true
+            },
+            "blocks": []
+          },
+          {
+            "id": "nt-steps",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How admission works",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "steps"
+            },
+            "blocks": [
+              {
+                "id": "nt-steps-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You write or call",
+                  "text": "We tell you honestly if a seat is likely."
+                }
+              },
+              {
+                "id": "nt-steps-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. You come and look",
+                  "text": "With your child, on a school day."
+                }
+              },
+              {
+                "id": "nt-steps-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. We spend an hour together",
+                  "text": "No test. We play, talk, and read a little."
+                }
+              },
+              {
+                "id": "nt-steps-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. You hear within a week",
+                  "text": "Yes, no or a place on the list, with the reason."
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-fees",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What it costs",
+              "text": "Everything is on this list. Nothing is added later.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "One seat in every class is free for a child who needs it. Ask the head teacher in private.",
+              "background": "",
+              "anchor": "fees"
+            },
+            "blocks": [
+              {
+                "id": "nt-fees-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Nursery and KG",
+                  "text": "Until 12:30, with a snack",
+                  "price": "₹3,200",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Class 1 to 5",
+                  "text": "Hot lunch and all books",
+                  "price": "₹4,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Class 6 to 8",
+                  "text": "Lunch, books and the lab",
+                  "price": "₹4,700",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Class 9 and 10",
+                  "text": "Lunch, books and exam fees",
+                  "price": "₹5,300",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Once",
+                  "name": "When you join",
+                  "text": "Covers the uniform and a school bag",
+                  "price": "₹6,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Once",
+                  "name": "Deposit",
+                  "text": "You get it back when you leave",
+                  "price": "₹5,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-7",
+                "type": "dish",
+                "settings": {
+                  "part": "If you need it",
+                  "name": "School bus",
+                  "text": "Up to 8 km, both ways",
+                  "price": "₹1,400",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nt-fees-8",
+                "type": "dish",
+                "settings": {
+                  "part": "If you need it",
+                  "name": "Until five o'clock",
+                  "text": "Snack, games and a quiet room",
+                  "price": "₹1,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Parents ask",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "nt-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "How old must my child be?",
+                  "answer": "Three by the first of June for Nursery, six for class 1."
+                }
+              },
+              {
+                "id": "nt-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Which papers do you need?",
+                  "answer": "Birth certificate, two photographs and, from class 2, the last report."
+                }
+              },
+              {
+                "id": "nt-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Which board do you follow?",
+                  "answer": "The Maharashtra state board, in English, with Marathi and Hindi all the way."
+                }
+              },
+              {
+                "id": "nt-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can I pay each month?",
+                  "answer": "Yes, or by term. There is no extra charge for paying monthly."
+                }
+              },
+              {
+                "id": "nt-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "What if there is no seat?",
+                  "answer": "We keep a list and call in order. Children do move in August and December."
+                }
+              }
+            ]
+          },
+          {
+            "id": "nt-acta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:court",
+              "heading": "Still deciding?",
+              "text": "Ask anything, even the awkward questions. We answer those too.",
+              "button_label": "Ask about a seat",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/admissions#apply"
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "visit",
+        "title": "Plan a visit",
+        "seo_title": "Plan a visit | Neem Tale",
+        "seo_description": "Come on a school day or a Saturday morning.",
+        "sections": [
+          {
+            "id": "nt-v",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Come and look around",
+              "text": "Choose a day and we will keep somebody free to walk with you. Bring your child, and grandparents if they have questions.",
+              "email": "office@neemtale.example",
+              "phone": "+91 98765 43210",
+              "address": "Neem Tale School\nGangapur Road, Nashik 422013\nOffice: Monday to Saturday, 8 to 3",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Gangapur+Road+Nashik"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "A Saturday visit\nA school day visit\nThe open morning\nOnly a phone call",
+              "form_choice_label": "What suits you?",
+              "form_date": true,
+              "submit_label": "Plan my visit",
+              "success_text": "Thank you! The office will confirm your visit by phone.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "visit",
+              "form_date_label": "Which day?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "nt-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "What you will see",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nt-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:court",
+                  "caption": "The yard, from the water tank",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nt-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:benches",
+                  "caption": "Class 5, before the bell",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nt-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:paints",
+                  "caption": "Tuesday, 11:20",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nt-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:books",
+                  "caption": "Waiting to be put back",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nt-g-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:chalk",
+                  "caption": "Drawn fresh every day",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nt-g-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tree",
+                  "caption": "The neem",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Neem Tale",
+        "description": "A small school in Nashik, from nursery to class 10."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#fff3cc",
+          "ink": "#16275c",
+          "accent": "#16275c"
+        },
+        "heading_font": "fraunces",
+        "body_font": "mukta",
+        "base_size": 18,
+        "radius": 14,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "A day here",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#day"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Classes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#classes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Admissions",
+            "link": {
+              "kind": "page",
+              "page": "admissions",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Fees",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/admissions#fees"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Notices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#notices"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Admissions",
+            "link": {
+              "kind": "page",
+              "page": "admissions",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Plan a visit",
+            "link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Notice board",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#notices"
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Admission forms for June open on 18 January. Ask about a seat",
+            "link": {
+              "kind": "page",
+              "page": "admissions",
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Neem Tale",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Plan a visit",
+            "cta_link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Neem Tale",
+            "text": "Neem tale means under the neem tree. That is where the day begins.",
+            "email": "office@neemtale.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Gangapur Road\nNashik 422013",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I'd like to ask about admission",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "For parents",
+                "label_1": "Ask about a seat",
+                "link_1": {
+                  "kind": "page",
+                  "page": "admissions",
+                  "url": null
+                },
+                "label_2": "Fees",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/admissions#fees"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/admissions#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "A yellow classroom with wooden benches and a blackboard",
+        "mime": "image/webp",
+        "name": "room.jpg",
+        "bytes": 65750,
+        "width": 1600,
+        "height": 1067
+      },
+      "tree": {
+        "path": "assets/tree-1600.webp",
+        "widths": {
+          "400": "assets/tree-400.webp",
+          "800": "assets/tree-800.webp",
+          "1200": "assets/tree-1200.webp",
+          "1600": "assets/tree-1600.webp"
+        },
+        "alt": "A wide old tree on open ground",
+        "mime": "image/webp",
+        "name": "tree.jpg",
+        "bytes": 344366,
+        "width": 1600,
+        "height": 1016
+      },
+      "letters": {
+        "path": "assets/letters-1600.webp",
+        "widths": {
+          "400": "assets/letters-400.webp",
+          "800": "assets/letters-800.webp",
+          "1200": "assets/letters-1200.webp",
+          "1600": "assets/letters-1600.webp"
+        },
+        "alt": "The alphabet in chalk on a blackboard, with a brass bell on the desk",
+        "mime": "image/webp",
+        "name": "letters.jpg",
+        "bytes": 67944,
+        "width": 1600,
+        "height": 1067
+      },
+      "paints": {
+        "path": "assets/paints-1600.webp",
+        "widths": {
+          "400": "assets/paints-400.webp",
+          "800": "assets/paints-800.webp",
+          "1200": "assets/paints-1200.webp",
+          "1600": "assets/paints-1600.webp"
+        },
+        "alt": "Paint bottles, brushes and paper plates on a table",
+        "mime": "image/webp",
+        "name": "paints.jpg",
+        "bytes": 222538,
+        "width": 1600,
+        "height": 2400
+      },
+      "chalk": {
+        "path": "assets/chalk-1600.webp",
+        "widths": {
+          "400": "assets/chalk-400.webp",
+          "800": "assets/chalk-800.webp",
+          "1200": "assets/chalk-1200.webp",
+          "1600": "assets/chalk-1600.webp"
+        },
+        "alt": "Hopscotch squares drawn in chalk on the ground",
+        "mime": "image/webp",
+        "name": "chalk.jpg",
+        "bytes": 620842,
+        "width": 1600,
+        "height": 2400
+      },
+      "books": {
+        "path": "assets/books-1600.webp",
+        "widths": {
+          "400": "assets/books-400.webp",
+          "800": "assets/books-800.webp",
+          "1200": "assets/books-1200.webp",
+          "1600": "assets/books-1600.webp"
+        },
+        "alt": "A pile of schoolbooks on a window sill",
+        "mime": "image/webp",
+        "name": "books.jpg",
+        "bytes": 69820,
+        "width": 1600,
+        "height": 1200
+      },
+      "bells": {
+        "path": "assets/bells-1600.webp",
+        "widths": {
+          "400": "assets/bells-400.webp",
+          "800": "assets/bells-800.webp",
+          "1200": "assets/bells-1200.webp",
+          "1600": "assets/bells-1600.webp"
+        },
+        "alt": "Small coloured hand bells and a xylophone",
+        "mime": "image/webp",
+        "name": "bells.jpg",
+        "bytes": 69100,
+        "width": 1600,
+        "height": 1067
+      },
+      "writing": {
+        "path": "assets/writing-1600.webp",
+        "widths": {
+          "400": "assets/writing-400.webp",
+          "800": "assets/writing-800.webp",
+          "1200": "assets/writing-1200.webp",
+          "1600": "assets/writing-1600.webp"
+        },
+        "alt": "Schoolboys in blue shirts writing at their desks",
+        "mime": "image/webp",
+        "name": "writing.jpg",
+        "bytes": 46374,
+        "width": 1600,
+        "height": 1067
+      },
+      "clay": {
+        "path": "assets/clay-1600.webp",
+        "widths": {
+          "400": "assets/clay-400.webp",
+          "800": "assets/clay-800.webp",
+          "1200": "assets/clay-1200.webp",
+          "1600": "assets/clay-1600.webp"
+        },
+        "alt": "Hands pressing a lump of clay",
+        "mime": "image/webp",
+        "name": "clay.jpg",
+        "bytes": 44752,
+        "width": 1600,
+        "height": 1067
+      },
+      "maps": {
+        "path": "assets/maps-1600.webp",
+        "widths": {
+          "400": "assets/maps-400.webp",
+          "800": "assets/maps-800.webp",
+          "1200": "assets/maps-1200.webp",
+          "1600": "assets/maps-1600.webp"
+        },
+        "alt": "World maps on a classroom wall",
+        "mime": "image/webp",
+        "name": "maps.jpg",
+        "bytes": 234308,
+        "width": 1600,
+        "height": 2133
+      },
+      "outside": {
+        "path": "assets/outside-1600.webp",
+        "widths": {
+          "400": "assets/outside-400.webp",
+          "800": "assets/outside-800.webp",
+          "1200": "assets/outside-1200.webp",
+          "1600": "assets/outside-1600.webp"
+        },
+        "alt": "A child in a cap painting at an easel under trees",
+        "mime": "image/webp",
+        "name": "outside.jpg",
+        "bytes": 271678,
+        "width": 1600,
+        "height": 2400
+      },
+      "benches": {
+        "path": "assets/benches-1600.webp",
+        "widths": {
+          "400": "assets/benches-400.webp",
+          "800": "assets/benches-800.webp",
+          "1200": "assets/benches-1200.webp",
+          "1600": "assets/benches-1600.webp"
+        },
+        "alt": "Rows of wooden benches in morning light",
+        "mime": "image/webp",
+        "name": "benches.jpg",
+        "bytes": 107392,
+        "width": 1600,
+        "height": 1067
+      },
+      "court": {
+        "path": "assets/court-1600.webp",
+        "widths": {
+          "400": "assets/court-400.webp",
+          "800": "assets/court-800.webp",
+          "1200": "assets/court-1200.webp",
+          "1600": "assets/court-1600.webp"
+        },
+        "alt": "A school playground with painted courts, seen from above",
+        "mime": "image/webp",
+        "name": "court.jpg",
+        "bytes": 281658,
+        "width": 1600,
+        "height": 2400
+      },
+      "fruit": {
+        "path": "assets/fruit-1600.webp",
+        "widths": {
+          "400": "assets/fruit-400.webp",
+          "800": "assets/fruit-800.webp",
+          "1200": "assets/fruit-1200.webp",
+          "1600": "assets/fruit-1600.webp"
+        },
+        "alt": "Fruit painted by a child in bright colours",
+        "mime": "image/webp",
+        "name": "fruit.jpg",
+        "bytes": 70946,
+        "width": 1600,
+        "height": 1068
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -757,7 +757,7 @@
     });
   });
   const asked = document.querySelector('[data-sf-asked]');
-  if (asked && !editing && !window.location.hash) asked.scrollIntoView({ block: 'center', behavior: 'instant' });
+  if (asked && !editing && !window.location.hash && asked.getBoundingClientRect().top > window.innerHeight * 0.5) asked.closest('section').scrollIntoView({ behavior: 'instant' });
 
   // App banner ([class sf-appbanner]): its picture rises in once the banner is seen, then floats.
   const banners = $$('.sf-appbanner');

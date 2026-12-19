@@ -85,7 +85,8 @@ scrolls to the form. The same visitor sending the same words about another thing
 A Contact form can offer the owner's choices (`form_choices`, one per line) and a date (`form_date`).
 A second list (`form_choices2`, `form_choice2_label`; sent as `option`) works the same way.
 All are optional for the visitor, are validated against the section, and are stored in the lead's
-`fields` under their labels. The date is written like "14 Feb 2027".
+`fields` under their labels. The date is written like "14 Feb 2027";
+`form_date_past` lets visitors pick a past one (a date of birth).
 
 With `form_photo` on, the visitor may attach a picture:
 - **Limits:** JPG, PNG or WebP of 200–9000 px. The size limit is 8 MB, or less when PHP's

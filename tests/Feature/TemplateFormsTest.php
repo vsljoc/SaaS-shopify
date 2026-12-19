@@ -56,6 +56,7 @@ class TemplateFormsTest extends TestCase
         'ek-panna' => ['dynamic_website', 1],
         'mitti-and-me' => ['ecommerce', 2],
         'chaukhat' => ['dynamic_website', 2],
+        'neem-tale' => ['dynamic_website', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -214,6 +215,35 @@ class TemplateFormsTest extends TestCase
         // The owner finds them in the inbox.
         $this->actingAs($this->owner)->get('http://127.0.0.1/sites/'.$site->id.'/leads')->assertOk()
             ->assertSee('aria-label="'.$expectedForms.' new '.($expectedForms === 1 ? 'message' : 'messages').'"', false);
+    }
+
+    /** A visitor presses a card's button, sends the form, and the owner reads which home or class it was. */
+    #[DataProvider('subjects')]
+    public function test_what_a_button_is_about_reaches_the_owner(string $key, string $button, string $label, string $value): void
+    {
+        $this->install($key);
+        $site = $this->site($key, 'dynamic_website');
+        $host = 'http://'.$site->platform_host;
+        $links = array_column(array_map('array_reverse', $this->links($this->get($host.'/')->assertOk()->getContent())), 1, 0);
+        $this->assertArrayHasKey($button, $links, implode(' | ', array_keys($links)));
+        $url = str_starts_with($links[$button], $host) ? $links[$button] : $host.$links[$button];
+        $form = $this->forms($this->get($url)->assertOk()->getContent())[0];
+        // What the browser would send: the form's own hidden fields and the choice that is already picked.
+        $picked = preg_match('/name="service".*?<option value="([^"]+)" selected/s', $form['html'], $m) ? ['service' => $m[1]] : [];
+        $this->travel(5)->seconds();
+        $this->from($url)->post($host.$form['action'], ['_t' => $form['token'], 'name' => 'Ravi Kumar', 'email' => 'ravi@client.test', 'message' => 'Please call me.'] + $picked + $form['hidden'])
+            ->assertRedirect()->assertSessionHas('lead_sent', $form['section']);
+        $this->assertSame($value, $this->inTenant($site, fn () => SiteLead::query()->sole()->fields)[$label] ?? null);
+        Mail::assertSent(NewLead::class, fn (NewLead $m) => ($m->fields[$label] ?? null) === $value);
+    }
+
+    public static function subjects(): array
+    {
+        return [
+            'a home' => ['chaukhat', 'Book a visit: Garden room for one', 'Asked about', 'Garden room for one, C-Scheme, Jaipur'],
+            'a class' => ['neem-tale', 'Ask about a seat: Class 6 to 8', 'Which class?', 'Class 6 to 8'],
+            'a notice' => ['neem-tale', 'Open morning', 'What suits you?', 'The open morning'],
+        ];
     }
 
     // ── helpers ────────────────────────────────────────────────────────────────────────────

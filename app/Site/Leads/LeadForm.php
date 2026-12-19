@@ -40,6 +40,7 @@ final class LeadForm
         public readonly array $choices2 = [],
         public readonly string $choice2Label = 'Choose one',
         public readonly bool $takesAbout = false,
+        public readonly bool $pastDates = false,
     ) {}
 
     /** The lead field that holds what the visitor was looking at. */
@@ -143,7 +144,7 @@ final class LeadForm
             $rules['photo'] = ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::photoMaxKb(), 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
         }
         if ($this->askDate) {
-            $rules['date'] = ['nullable', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before:2100-01-01'];
+            $rules['date'] = ['nullable', 'date_format:Y-m-d', 'after_or_equal:1920-01-01', 'before:2100-01-01'];
         }
 
         return $rules;
