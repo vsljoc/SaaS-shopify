@@ -1,0 +1,1675 @@
+{
+  "format": 1,
+  "key": "ember-weddings",
+  "kind": "dynamic_website",
+  "name": "Ember Weddings",
+  "description": "A dark, cinematic wedding photography site: full-screen stories with numbered slides, packages with checklists, films, couples' quotes over a picture, and a form that asks for the wedding date.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#100e0c",
+    "surface": "#1b1815",
+    "ink": "#f0e8dc",
+    "accent": "#a34a1f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 18,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Ember Weddings | Wedding photography and films",
+        "seo_description": "Wedding photographers and film-makers working in warm, honest light across India.",
+        "sections": [
+          {
+            "id": "em-hero",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 45,
+              "align": "bottom-left",
+              "pager": "numbers",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "em-hero-1",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Wedding photography and films",
+                  "heading": "The night you will want to remember",
+                  "text": "",
+                  "button_label": "See our weddings",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "weddings",
+                    "url": null
+                  },
+                  "image": "asset:lights",
+                  "subline": "Jaipur, Rajasthan",
+                  "focus_y": 35
+                }
+              },
+              {
+                "id": "em-hero-2",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Pre-wedding stories",
+                  "heading": "Two people and the last of the light",
+                  "text": "",
+                  "button_label": "See our films",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "films",
+                    "url": null
+                  },
+                  "image": "asset:mirror",
+                  "subline": "Kashid, Maharashtra"
+                }
+              },
+              {
+                "id": "em-hero-3",
+                "type": "slide",
+                "settings": {
+                  "eyebrow": "Ceremonies",
+                  "heading": "Quiet moments in a loud room",
+                  "text": "",
+                  "button_label": "Check your date",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "image": "asset:diyas",
+                  "subline": "Chennai, Tamil Nadu"
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-intro",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "We photograph weddings the way they feel",
+              "body": "<p>Loud, golden, a little unsteady and gone too quickly. We are a team of four who work mostly in available light, stay out of the way and notice the small things your family will ask for later.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": "about"
+            },
+            "blocks": []
+          },
+          {
+            "id": "em-kinds",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "work",
+              "overlay_position": "center"
+            },
+            "blocks": [
+              {
+                "id": "em-kinds-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:palace",
+                  "title": "Weddings",
+                  "subtitle": "One day to five",
+                  "link": {
+                    "kind": "page",
+                    "page": "weddings",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "em-kinds-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:golden",
+                  "title": "Pre-wedding",
+                  "subtitle": "Anywhere with a sky",
+                  "link": {
+                    "kind": "page",
+                    "page": "weddings",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "em-kinds-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:spin",
+                  "title": "Films",
+                  "subtitle": "Three minutes or thirty",
+                  "link": {
+                    "kind": "page",
+                    "page": "films",
+                    "url": null
+                  }
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 0
+              }
+            }
+          },
+          {
+            "id": "em-rec",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the last season",
+              "text": "",
+              "layout": "justified",
+              "row_height": 340,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "auto",
+              "link_label": "All weddings",
+              "link": {
+                "kind": "page",
+                "page": "weddings",
+                "url": null
+              },
+              "background": "",
+              "anchor": "recent"
+            },
+            "blocks": [
+              {
+                "id": "em-rec-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride4",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:ringsh",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:door",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:procession",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:canopy",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:veilbw",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:beams",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-rec-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride2",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-proj",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Wedding stories",
+              "text": "A few celebrations from start to finish.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the wedding",
+              "columns": "3",
+              "ratio": "portrait",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "stories"
+            },
+            "blocks": []
+          },
+          {
+            "id": "em-team",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:holdbw",
+              "heading": "Four people, one quiet rule",
+              "body": "<p>We do not stop a wedding for a picture. Nobody is asked to laugh again or to walk back in.</p><p>What we ask for instead is a little time: twenty minutes at sunset with the two of you, and a list of the people who matter most.</p>",
+              "button_label": "Meet us on a call",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "",
+              "tagline": "Photographers and film-makers"
+            },
+            "blocks": []
+          },
+          {
+            "id": "em-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "From our couples",
+              "heading": "",
+              "layout": "slider",
+              "background": "",
+              "anchor": "reviews",
+              "image": "asset:bride3",
+              "overlay": 70,
+              "autoplay": 7
+            },
+            "blocks": [
+              {
+                "id": "em-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "We had four hundred guests and I remember about ten minutes of it. Their pictures gave me back the rest.",
+                  "name": "Meera and Arjun",
+                  "role": "Married in Udaipur",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "em-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My grandmother watched our film three times in one evening. She has asked for it every Sunday since.",
+                  "name": "Farah and Sameer",
+                  "role": "Married in Hyderabad",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "em-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "They were everywhere and nobody noticed them. Every guest asked who took the photographs.",
+                  "name": "Nikita and Rohan",
+                  "role": "Married in Goa",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-enq",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Is your date free?",
+              "text": "Tell us when and where. We answer every couple within two days, usually sooner.",
+              "email": "hello@emberweddings.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Wedding photography\nWedding film\nPhotography and film\nPre-wedding shoot\nSomething smaller",
+              "form_choice_label": "What do you need?",
+              "form_date": true,
+              "submit_label": "Check my date",
+              "success_text": "Thank you! We will check the date and write back within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Wedding date"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "weddings",
+        "title": "Weddings",
+        "seo_title": "Weddings | Ember Weddings",
+        "seo_description": "Ceremonies, pre-wedding shoots, brides and parties from recent seasons.",
+        "sections": [
+          {
+            "id": "em-wg",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Weddings",
+              "text": "Choose a part of the celebration, or open any picture full screen.",
+              "layout": "justified",
+              "row_height": 340,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": true,
+              "all_label": "Everything",
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "weddings"
+            },
+            "blocks": [
+              {
+                "id": "em-wg-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lights",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:golden",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              },
+              {
+                "id": "em-wg-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride1",
+                  "caption": "",
+                  "category": "Brides"
+                }
+              },
+              {
+                "id": "em-wg-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:palace",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hands",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pinksky",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              },
+              {
+                "id": "em-wg-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride2",
+                  "caption": "",
+                  "category": "Brides"
+                }
+              },
+              {
+                "id": "em-wg-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:petals",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:party",
+                  "caption": "",
+                  "category": "Parties"
+                }
+              },
+              {
+                "id": "em-wg-10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:shadow",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              },
+              {
+                "id": "em-wg-11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:canopy",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride3",
+                  "caption": "",
+                  "category": "Brides"
+                }
+              },
+              {
+                "id": "em-wg-13",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mirror",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              },
+              {
+                "id": "em-wg-14",
+                "type": "image",
+                "settings": {
+                  "image": "asset:procession",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-15",
+                "type": "image",
+                "settings": {
+                  "image": "asset:spin",
+                  "caption": "",
+                  "category": "Parties"
+                }
+              },
+              {
+                "id": "em-wg-16",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride4",
+                  "caption": "",
+                  "category": "Brides"
+                }
+              },
+              {
+                "id": "em-wg-17",
+                "type": "image",
+                "settings": {
+                  "image": "asset:diyas",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-18",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dunes",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              },
+              {
+                "id": "em-wg-19",
+                "type": "image",
+                "settings": {
+                  "image": "asset:ringsh",
+                  "caption": "",
+                  "category": "Weddings"
+                }
+              },
+              {
+                "id": "em-wg-20",
+                "type": "image",
+                "settings": {
+                  "image": "asset:beams",
+                  "caption": "",
+                  "category": "Parties"
+                }
+              },
+              {
+                "id": "em-wg-21",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bouquet",
+                  "caption": "",
+                  "category": "Brides"
+                }
+              },
+              {
+                "id": "em-wg-22",
+                "type": "image",
+                "settings": {
+                  "image": "asset:door",
+                  "caption": "",
+                  "category": "Pre-wedding"
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-wb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dunes",
+              "heading": "Yours could be next",
+              "text": "We take on twenty-five weddings a year, so it helps to write early.",
+              "button_label": "Check your date",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "films",
+        "title": "Films",
+        "seo_title": "Wedding films | Ember Weddings",
+        "seo_description": "Trailers and full wedding films.",
+        "sections": [
+          {
+            "id": "em-f1",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "Films",
+              "text": "A few minutes that hold a few days. Press play to watch.",
+              "url": "https://www.youtube.com/watch?v=eRsGyueVLvQ",
+              "poster": "asset:spin",
+              "ratio": "16x9",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "em-fk",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three ways to keep it",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "kinds"
+            },
+            "blocks": [
+              {
+                "id": "em-fk-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The trailer",
+                  "text": "Three minutes, cut to music, ready in three weeks for everyone who could not be there.",
+                  "price": "from ₹45,000"
+                }
+              },
+              {
+                "id": "em-fk-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The film",
+                  "text": "Twenty to thirty minutes with the vows, the speeches and the jokes left in.",
+                  "price": "from ₹90,000"
+                }
+              },
+              {
+                "id": "em-fk-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The long version",
+                  "text": "Every ceremony in full, for the evenings when the whole family wants to watch.",
+                  "price": "from ₹1,20,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-fb",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mirror",
+              "heading": "Want photographs too?",
+              "text": "One team for both means fewer cameras in your way.",
+              "button_label": "See packages",
+              "button_link": {
+                "kind": "page",
+                "page": "packages",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": false,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "packages",
+        "title": "Packages",
+        "seo_title": "Packages | Ember Weddings",
+        "seo_description": "One day, a weekend or the whole week: what is included and what it costs.",
+        "sections": [
+          {
+            "id": "em-pk",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Packages",
+              "text": "Every wedding is different, so treat these as a place to start.",
+              "layout": "boxes",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "packages"
+            },
+            "blocks": [
+              {
+                "id": "em-pk-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:ringsh",
+                  "title": "One day",
+                  "text": "For a single ceremony and the dinner after it.",
+                  "points": "Two photographers\n300 edited pictures\nOnline album for family\nReady in four weeks",
+                  "price": "₹85,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask about one day"
+                }
+              },
+              {
+                "id": "em-pk-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:petals",
+                  "title": "The weekend",
+                  "text": "Mehendi, sangeet and the wedding, with a short film.",
+                  "points": "Two photographers and one film-maker\n700 edited pictures\nA three-minute trailer\nA printed album of 40 pages",
+                  "price": "₹1,95,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask about the weekend"
+                }
+              },
+              {
+                "id": "em-pk-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lights",
+                  "title": "The whole week",
+                  "text": "Every event, in any city, with the same four people.",
+                  "points": "The full team of four\nEvery edited picture\nThe trailer and the film\nTwo printed albums\nA pre-wedding shoot",
+                  "price": "₹3,40,000",
+                  "link": {
+                    "kind": "page",
+                    "page": "contact",
+                    "url": null
+                  },
+                  "button_label": "Ask about the week"
+                }
+              }
+            ]
+          },
+          {
+            "id": "em-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Good to know",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "em-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "How early should we book?",
+                  "answer": "Six months ahead for winter dates. For other months, ask even if it is close."
+                }
+              },
+              {
+                "id": "em-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you travel?",
+                  "answer": "Yes, across India and abroad. Travel and stay are added at cost, with no markup."
+                }
+              },
+              {
+                "id": "em-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "When do we get our pictures?",
+                  "answer": "Twenty favourites within a week, and the full set in four to six weeks."
+                }
+              },
+              {
+                "id": "em-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "How do we hold the date?",
+                  "answer": "A signed agreement and 30% of the fee. The rest is split across the wedding and delivery."
+                }
+              },
+              {
+                "id": "em-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Can we choose the music for our film?",
+                  "answer": "You can suggest the mood. We license the music so the film can be shared anywhere."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Check your date | Ember Weddings",
+        "seo_description": "Tell us when and where you are getting married.",
+        "sections": [
+          {
+            "id": "em-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us about your wedding",
+              "text": "The date, the city and anything you already know. If the date is taken we will suggest friends we trust.",
+              "email": "hello@emberweddings.example",
+              "phone": "+91 98765 43210",
+              "address": "Studio by appointment\nC-Scheme, Jaipur 302001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=C-Scheme+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Wedding photography\nWedding film\nPhotography and film\nPre-wedding shoot\nSomething smaller",
+              "form_choice_label": "What do you need?",
+              "form_date": true,
+              "submit_label": "Check my date",
+              "success_text": "Thank you! We will check the date and write back within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact",
+              "form_date_label": "Wedding date"
+            },
+            "blocks": []
+          },
+          {
+            "id": "em-cg",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": true,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "em-cg-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bouquet",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-cg-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:hands",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-cg-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pinksky",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-cg-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bride1",
+                  "caption": "",
+                  "category": ""
+                }
+              },
+              {
+                "id": "em-cg-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:party",
+                  "caption": "",
+                  "category": ""
+                }
+              }
+            ],
+            "style": {
+              "spacing": {
+                "top": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Ember Weddings",
+        "description": "Wedding photography and films in warm, honest light."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#100e0c",
+          "surface": "#1b1815",
+          "ink": "#f0e8dc",
+          "accent": "#a34a1f"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "inter",
+        "radius": 2,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Home",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Weddings",
+            "link": {
+              "kind": "page",
+              "page": "weddings",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Films",
+            "link": {
+              "kind": "page",
+              "page": "films",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Packages",
+            "link": {
+              "kind": "page",
+              "page": "packages",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "About",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#about"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h6",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Weddings",
+            "link": {
+              "kind": "page",
+              "page": "weddings",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Films",
+            "link": {
+              "kind": "page",
+              "page": "films",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Packages",
+            "link": {
+              "kind": "page",
+              "page": "packages",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Ember Weddings",
+            "layout": "split",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Ember Weddings",
+            "text": "Photographs and films for people who would rather dance than pose.",
+            "email": "hello@emberweddings.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "C-Scheme, Jaipur 302001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi, I'd like to check a wedding date",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Good to know",
+                "label_1": "Stories",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#stories"
+                },
+                "label_2": "About us",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#about"
+                },
+                "label_3": "Check your date",
+                "link_3": {
+                  "kind": "page",
+                  "page": "contact",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s3",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "lights": {
+        "path": "assets/lights-1600.webp",
+        "widths": {
+          "400": "assets/lights-400.webp",
+          "800": "assets/lights-800.webp",
+          "1200": "assets/lights-1200.webp",
+          "1600": "assets/lights-1600.webp"
+        },
+        "alt": "A bride and groom in front of a ring of warm lights",
+        "mime": "image/webp",
+        "name": "lights.jpg",
+        "bytes": 165232,
+        "width": 1600,
+        "height": 1067
+      },
+      "palace": {
+        "path": "assets/palace-1600.webp",
+        "widths": {
+          "400": "assets/palace-400.webp",
+          "800": "assets/palace-800.webp",
+          "1200": "assets/palace-1200.webp",
+          "1600": "assets/palace-1600.webp"
+        },
+        "alt": "A couple in red walking into a lit palace courtyard",
+        "mime": "image/webp",
+        "name": "palace.jpg",
+        "bytes": 212966,
+        "width": 1600,
+        "height": 1244
+      },
+      "shadow": {
+        "path": "assets/shadow-1600.webp",
+        "widths": {
+          "400": "assets/shadow-400.webp",
+          "800": "assets/shadow-800.webp",
+          "1200": "assets/shadow-1200.webp",
+          "1600": "assets/shadow-1600.webp"
+        },
+        "alt": "A couple in black and gold against a dark wall",
+        "mime": "image/webp",
+        "name": "shadow.jpg",
+        "bytes": 44964,
+        "width": 1600,
+        "height": 1067
+      },
+      "diyas": {
+        "path": "assets/diyas-1600.webp",
+        "widths": {
+          "400": "assets/diyas-400.webp",
+          "800": "assets/diyas-800.webp",
+          "1200": "assets/diyas-1200.webp",
+          "1600": "assets/diyas-1600.webp"
+        },
+        "alt": "A groom kissing his bride on the forehead among small lamps",
+        "mime": "image/webp",
+        "name": "diyas.jpg",
+        "bytes": 90146,
+        "width": 1600,
+        "height": 973
+      },
+      "spin": {
+        "path": "assets/spin-1600.webp",
+        "widths": {
+          "400": "assets/spin-400.webp",
+          "800": "assets/spin-800.webp",
+          "1200": "assets/spin-1200.webp",
+          "1600": "assets/spin-1600.webp"
+        },
+        "alt": "A bride turning in a wide dress in low light",
+        "mime": "image/webp",
+        "name": "spin.jpg",
+        "bytes": 31900,
+        "width": 1600,
+        "height": 1038
+      },
+      "bouquet": {
+        "path": "assets/bouquet-1600.webp",
+        "widths": {
+          "400": "assets/bouquet-400.webp",
+          "800": "assets/bouquet-800.webp",
+          "1200": "assets/bouquet-1200.webp",
+          "1600": "assets/bouquet-1600.webp"
+        },
+        "alt": "A bride holding a bouquet in misty light",
+        "mime": "image/webp",
+        "name": "bouquet.jpg",
+        "bytes": 36478,
+        "width": 1600,
+        "height": 1067
+      },
+      "veilbw": {
+        "path": "assets/veilbw-1600.webp",
+        "widths": {
+          "400": "assets/veilbw-400.webp",
+          "800": "assets/veilbw-800.webp",
+          "1200": "assets/veilbw-1200.webp",
+          "1600": "assets/veilbw-1600.webp"
+        },
+        "alt": "A black and white silhouette of a bride and groom",
+        "mime": "image/webp",
+        "name": "veilbw.jpg",
+        "bytes": 16992,
+        "width": 1600,
+        "height": 686
+      },
+      "door": {
+        "path": "assets/door-1600.webp",
+        "widths": {
+          "400": "assets/door-400.webp",
+          "800": "assets/door-800.webp",
+          "1200": "assets/door-1200.webp",
+          "1600": "assets/door-1600.webp"
+        },
+        "alt": "A couple in a doorway lit from behind at night",
+        "mime": "image/webp",
+        "name": "door.jpg",
+        "bytes": 79660,
+        "width": 1600,
+        "height": 1067
+      },
+      "mirror": {
+        "path": "assets/mirror-1600.webp",
+        "widths": {
+          "400": "assets/mirror-400.webp",
+          "800": "assets/mirror-800.webp",
+          "1200": "assets/mirror-1200.webp",
+          "1600": "assets/mirror-1600.webp"
+        },
+        "alt": "A couple dancing on a wet beach at dusk",
+        "mime": "image/webp",
+        "name": "mirror.jpg",
+        "bytes": 26696,
+        "width": 1600,
+        "height": 961
+      },
+      "pinksky": {
+        "path": "assets/pinksky-1600.webp",
+        "widths": {
+          "400": "assets/pinksky-400.webp",
+          "800": "assets/pinksky-800.webp",
+          "1200": "assets/pinksky-1200.webp",
+          "1600": "assets/pinksky-1600.webp"
+        },
+        "alt": "A couple in silhouette against a pink sky",
+        "mime": "image/webp",
+        "name": "pinksky.jpg",
+        "bytes": 25522,
+        "width": 1600,
+        "height": 1067
+      },
+      "dunes": {
+        "path": "assets/dunes-1600.webp",
+        "widths": {
+          "400": "assets/dunes-400.webp",
+          "800": "assets/dunes-800.webp",
+          "1200": "assets/dunes-1200.webp",
+          "1600": "assets/dunes-1600.webp"
+        },
+        "alt": "A couple on a dune under an evening sky",
+        "mime": "image/webp",
+        "name": "dunes.jpg",
+        "bytes": 28876,
+        "width": 1600,
+        "height": 1065
+      },
+      "golden": {
+        "path": "assets/golden-1600.webp",
+        "widths": {
+          "400": "assets/golden-400.webp",
+          "800": "assets/golden-800.webp",
+          "1200": "assets/golden-1200.webp",
+          "1600": "assets/golden-1600.webp"
+        },
+        "alt": "A couple holding each other at golden hour",
+        "mime": "image/webp",
+        "name": "golden.jpg",
+        "bytes": 34920,
+        "width": 1600,
+        "height": 1067
+      },
+      "bride1": {
+        "path": "assets/bride1-1600.webp",
+        "widths": {
+          "400": "assets/bride1-400.webp",
+          "800": "assets/bride1-800.webp",
+          "1200": "assets/bride1-1200.webp",
+          "1600": "assets/bride1-1600.webp"
+        },
+        "alt": "A smiling bride with gold jewellery on a red background",
+        "mime": "image/webp",
+        "name": "bride1.jpg",
+        "bytes": 250076,
+        "width": 1600,
+        "height": 2405
+      },
+      "bride2": {
+        "path": "assets/bride2-1600.webp",
+        "widths": {
+          "400": "assets/bride2-400.webp",
+          "800": "assets/bride2-800.webp",
+          "1200": "assets/bride2-1200.webp",
+          "1600": "assets/bride2-1600.webp"
+        },
+        "alt": "A bride in red with bangles looking to the side",
+        "mime": "image/webp",
+        "name": "bride2.jpg",
+        "bytes": 224440,
+        "width": 1600,
+        "height": 2400
+      },
+      "bride3": {
+        "path": "assets/bride3-1600.webp",
+        "widths": {
+          "400": "assets/bride3-400.webp",
+          "800": "assets/bride3-800.webp",
+          "1200": "assets/bride3-1200.webp",
+          "1600": "assets/bride3-1600.webp"
+        },
+        "alt": "A bride with her eyes closed in pink and gold",
+        "mime": "image/webp",
+        "name": "bride3.jpg",
+        "bytes": 481272,
+        "width": 1600,
+        "height": 2400
+      },
+      "bride4": {
+        "path": "assets/bride4-1600.webp",
+        "widths": {
+          "400": "assets/bride4-400.webp",
+          "800": "assets/bride4-800.webp",
+          "1200": "assets/bride4-1200.webp",
+          "1600": "assets/bride4-1600.webp"
+        },
+        "alt": "A bride in a deep red saree in low light",
+        "mime": "image/webp",
+        "name": "bride4.jpg",
+        "bytes": 433912,
+        "width": 1600,
+        "height": 2400
+      },
+      "canopy": {
+        "path": "assets/canopy-1600.webp",
+        "widths": {
+          "400": "assets/canopy-400.webp",
+          "800": "assets/canopy-800.webp",
+          "1200": "assets/canopy-1200.webp",
+          "1600": "assets/canopy-1600.webp"
+        },
+        "alt": "A bride in yellow under a canopy of flowers",
+        "mime": "image/webp",
+        "name": "canopy.jpg",
+        "bytes": 148940,
+        "width": 1600,
+        "height": 1126
+      },
+      "ringsh": {
+        "path": "assets/ringsh-1600.webp",
+        "widths": {
+          "400": "assets/ringsh-400.webp",
+          "800": "assets/ringsh-800.webp",
+          "1200": "assets/ringsh-1200.webp",
+          "1600": "assets/ringsh-1600.webp"
+        },
+        "alt": "Two hands with henna holding wedding rings",
+        "mime": "image/webp",
+        "name": "ringsh.jpg",
+        "bytes": 28884,
+        "width": 1600,
+        "height": 1067
+      },
+      "hands": {
+        "path": "assets/hands-1600.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp",
+          "1200": "assets/hands-1200.webp",
+          "1600": "assets/hands-1600.webp"
+        },
+        "alt": "Hands joined during a wedding ceremony",
+        "mime": "image/webp",
+        "name": "hands.jpg",
+        "bytes": 108198,
+        "width": 1600,
+        "height": 1067
+      },
+      "petals": {
+        "path": "assets/petals-1600.webp",
+        "widths": {
+          "400": "assets/petals-400.webp",
+          "800": "assets/petals-800.webp",
+          "1200": "assets/petals-1200.webp",
+          "1600": "assets/petals-1600.webp"
+        },
+        "alt": "Flower petals thrown over a couple",
+        "mime": "image/webp",
+        "name": "petals.jpg",
+        "bytes": 203536,
+        "width": 1600,
+        "height": 1067
+      },
+      "party": {
+        "path": "assets/party-1600.webp",
+        "widths": {
+          "400": "assets/party-400.webp",
+          "800": "assets/party-800.webp",
+          "1200": "assets/party-1200.webp",
+          "1600": "assets/party-1600.webp"
+        },
+        "alt": "Friends cheering on a dance floor",
+        "mime": "image/webp",
+        "name": "party.jpg",
+        "bytes": 94620,
+        "width": 1600,
+        "height": 1067
+      },
+      "beams": {
+        "path": "assets/beams-1600.webp",
+        "widths": {
+          "400": "assets/beams-400.webp",
+          "800": "assets/beams-800.webp",
+          "1200": "assets/beams-1200.webp",
+          "1600": "assets/beams-1600.webp"
+        },
+        "alt": "Light beams over a crowd on a dance floor",
+        "mime": "image/webp",
+        "name": "beams.jpg",
+        "bytes": 69546,
+        "width": 1600,
+        "height": 1067
+      },
+      "holdbw": {
+        "path": "assets/holdbw-1600.webp",
+        "widths": {
+          "400": "assets/holdbw-400.webp",
+          "800": "assets/holdbw-800.webp",
+          "1200": "assets/holdbw-1200.webp",
+          "1600": "assets/holdbw-1600.webp"
+        },
+        "alt": "A black and white close-up of a couple holding hands",
+        "mime": "image/webp",
+        "name": "holdbw.jpg",
+        "bytes": 39954,
+        "width": 1600,
+        "height": 1067
+      },
+      "procession": {
+        "path": "assets/procession-1600.webp",
+        "widths": {
+          "400": "assets/procession-400.webp",
+          "800": "assets/procession-800.webp",
+          "1200": "assets/procession-1200.webp",
+          "1600": "assets/procession-1600.webp"
+        },
+        "alt": "A groom arriving with his dancing family",
+        "mime": "image/webp",
+        "name": "procession.jpg",
+        "bytes": 183056,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "image": "asset:palace",
+          "title": "Meera and Arjun",
+          "summary": "Three days in Udaipur, four hundred guests and one very late baraat."
+        },
+        {
+          "image": "asset:canopy",
+          "title": "Divya and Karthik",
+          "summary": "A morning ceremony under jasmine in Chennai, over before the heat arrived."
+        },
+        {
+          "image": "asset:shadow",
+          "title": "Sana and Imran",
+          "summary": "A small evening in Delhi with black, gold and forty people they love."
+        },
+        {
+          "image": "asset:golden",
+          "title": "Nikita and Rohan",
+          "summary": "Sunset by the water in Goa, and a first dance without shoes."
+        },
+        {
+          "image": "asset:procession",
+          "title": "Pooja and Vikram",
+          "summary": "A groom, a drum and a street in Jodhpur that stopped to watch."
+        },
+        {
+          "image": "asset:diyas",
+          "title": "Lakshmi and Anand",
+          "summary": "Lamps, silk and a family temple that has seen five generations marry."
+        }
+      ]
+    }
+  }
+}

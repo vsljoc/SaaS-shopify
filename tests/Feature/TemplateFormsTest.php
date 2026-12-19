@@ -44,6 +44,7 @@ class TemplateFormsTest extends TestCase
         'hotel-2' => ['dynamic_website', 2],
         'food-2' => ['dynamic_website', 1],
         'frame-studio' => ['dynamic_website', 2],
+        'ember-weddings' => ['dynamic_website', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
