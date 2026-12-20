@@ -61,6 +61,7 @@ class TemplateFormsTest extends TestCase
         'nabz' => ['dynamic_website', 1],
         'subah' => ['ecommerce', 2],
         'baithak' => ['dynamic_website', 1],
+        'gamla' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -290,6 +291,7 @@ class TemplateFormsTest extends TestCase
             'a cake' => ['subah', 'Order this one: Chocolate drip', 'Which cake?', 'Chocolate drip'],
             'a seat' => ['baithak', 'Ask for this seat: Sunday only', 'Which seat?', 'Sunday only'],
             'a talk' => ['baithak', 'Offer a talk', 'Which seat?', 'I want to give a talk'],
+            'a packet of seeds' => ['gamla', 'Ask for a packet: Marigold mix', 'Asked about', 'Marigold mix'],
         ];
     }
 

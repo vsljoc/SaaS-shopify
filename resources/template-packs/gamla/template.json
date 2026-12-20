@@ -1,0 +1,1144 @@
+{
+  "format": 1,
+  "key": "gamla",
+  "kind": "dynamic_website",
+  "name": "Gamla",
+  "description": "A gardening creator's site in soft leaf green: free guides with their own pages, a season calendar, weekly videos, seeds to ask for, and a form that takes a plant photo.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fcfdf8",
+    "surface": "#eaf4df",
+    "ink": "#1b2e1c",
+    "accent": "#2e6b2f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 26,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Gamla | Grow something on your balcony",
+        "seo_description": "Free guides and short videos for people with two pots and little time.",
+        "sections": [
+          {
+            "id": "ga-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Grow something on that balcony",
+              "text": "I am Tara. I make free guides and short videos for people with two pots, no garden and very little time.",
+              "image": "asset:palm",
+              "layout": "split",
+              "button_label": "Read a free guide",
+              "button_link": {
+                "kind": "page",
+                "page": "guides",
+                "url": null
+              },
+              "button2_label": "Ask about a plant",
+              "button2_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#eef7df",
+                  "to": "#cfe8c4",
+                  "angle": 120,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "ga-guides",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Start with one of these",
+              "text": "Free, short, and tested on my own fourth-floor balcony.",
+              "limit": 3,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read the guide",
+              "columns": "3",
+              "ratio": "portrait",
+              "fit": "cover",
+              "link_label": "All six guides",
+              "link": {
+                "kind": "page",
+                "page": "guides",
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "guides"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ga-now",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "What to do now",
+              "text": "For most of the plains. In the hills, start a month later.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "calendar"
+            },
+            "blocks": [
+              {
+                "id": "ga-now-1",
+                "type": "entry",
+                "settings": {
+                  "date": "December to February",
+                  "title": "Sow: spinach, methi, peas, coriander",
+                  "text": "Cool days and soft sun. If you only ever sow once a year, sow now.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ga-now-2",
+                "type": "entry",
+                "settings": {
+                  "date": "March to May",
+                  "title": "Sow: okra, gourds, chillies. Shade everything else",
+                  "text": "Water before eight. An old dupatta makes good shade.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ga-now-3",
+                "type": "entry",
+                "settings": {
+                  "date": "June to September",
+                  "title": "Plant cuttings. Empty the plates",
+                  "text": "Everything roots in the rains, including things you did not plant.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ga-now-4",
+                "type": "entry",
+                "settings": {
+                  "date": "October to November",
+                  "title": "Sow: tomatoes, marigold, carrots",
+                  "text": "Feed the soil first. Compost now, flowers by New Year.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ga-videos",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "New videos",
+              "text": "One every Sunday, filmed on a phone leaning against a watering can.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "wide",
+              "link_label": "All videos",
+              "link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.youtube.com/"
+              },
+              "background": "surface",
+              "anchor": "videos"
+            },
+            "blocks": [
+              {
+                "id": "ga-videos-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:balcony",
+                  "title": "Why the tips turn brown",
+                  "subtitle": "Eight minutes",
+                  "text": "It is nearly always water.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "ga-videos-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:harvest",
+                  "title": "One bucket, forty tomatoes",
+                  "subtitle": "Eleven minutes",
+                  "text": "Every day for ninety days, speeded up.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "ga-videos-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:monstera",
+                  "title": "Saving a plant from a shop",
+                  "subtitle": "Nine minutes",
+                  "text": "What to do in the first hour at home.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ga-free",
+            "type": "showcase",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Free, for good",
+              "heading": "Nothing here is behind a lock",
+              "subheading": "No course, no password, no last chance.",
+              "body": "<ul><li>Six guides you can read on the metro</li><li>A video every Sunday</li><li>Answers to your plant questions, with a photo</li><li>Seeds at the price I pay for them</li></ul>",
+              "button_label": "Ask about a plant",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "right",
+              "autoplay": 4,
+              "background": "accent",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ga-free-1",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:sprout",
+                  "caption": "Day 12"
+                }
+              },
+              {
+                "id": "ga-free-2",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:shelf",
+                  "caption": "My mother's steps"
+                }
+              },
+              {
+                "id": "ga-free-3",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:cactus",
+                  "caption": "The ones I forgot"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ga-seeds",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Seeds I save myself",
+              "text": "I post them every Wednesday. Pay when I confirm that I still have them.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "seeds"
+            },
+            "blocks": [
+              {
+                "id": "ga-seeds-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:harvest",
+                  "title": "Tomato, small and red",
+                  "subtitle": "₹60 for 40 seeds",
+                  "text": "The one in the bucket video.",
+                  "button_label": "Ask for a packet",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Tomato, small and red"
+                }
+              },
+              {
+                "id": "ga-seeds-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:tray",
+                  "title": "Chilli, quite angry",
+                  "subtitle": "₹40 for 30 seeds",
+                  "text": "Grows in anything, even a ghee tin.",
+                  "button_label": "Ask for a packet",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Chilli, quite angry"
+                }
+              },
+              {
+                "id": "ga-seeds-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:rose",
+                  "title": "Marigold mix",
+                  "subtitle": "₹50 for 60 seeds",
+                  "text": "Flowers in fifty days, and keeps mosquitoes guessing.",
+                  "button_label": "Ask for a packet",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Marigold mix"
+                }
+              },
+              {
+                "id": "ga-seeds-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:seeds",
+                  "title": "A mixed first box",
+                  "subtitle": "₹240 for six packets",
+                  "text": "Six easy ones, with a page on each.",
+                  "button_label": "Ask for a packet",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "A mixed first box"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ga-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From other balconies",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "ga-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "Eleven tomatoes. I have named them.",
+                  "name": "Shreya V.",
+                  "role": "Tomatoes on a balcony",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ga-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She told me to stop watering it. It worked.",
+                  "name": "Imtiaz R.",
+                  "role": "Snake plant, recovered",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ga-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "My father now sends me plant photos instead of good morning messages.",
+                  "name": "Neha G.",
+                  "role": "The mixed first box",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ga-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:soil",
+              "heading": "Is something turning brown?",
+              "text": "Send me a photo. I answer plant questions on Tuesday and Friday evenings, free.",
+              "button_label": "Ask about a plant",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "guides",
+        "title": "Guides",
+        "seo_title": "Free growing guides | Gamla",
+        "seo_description": "Six short guides: tomatoes, chillies, compost, repotting and plants that forgive you.",
+        "sections": [
+          {
+            "id": "ga-all",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "The guides",
+              "text": "All six. Read them in any order.",
+              "limit": 12,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read the guide",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "guides"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ga-miss",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:seedling",
+              "heading": "Is yours not here?",
+              "body": "<p>Tell me what you want to grow and where your window faces. If enough people ask, it becomes the next guide.</p>",
+              "button_label": "Ask for a guide",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "A new guide"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Gamla",
+        "seo_description": "Tara, a balcony of two metres by one, and a lot of dead tomatoes.",
+        "sections": [
+          {
+            "id": "ga-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:balcony",
+              "heading": "Two metres by one",
+              "body": "<p>That is the whole balcony. In 2019 I put one tomato plant on it, and it died. So did the second.</p><p>I used to design buses. I still like things that work when nobody is paying attention, and a good plant is exactly that.</p><p>Gamla is just the word for a pot. You can start with one.</p>",
+              "button_label": "Start with a guide",
+              "button_link": {
+                "kind": "page",
+                "page": "guides",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ga-ab",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How I do this",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ga-ab-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "I say when I was wrong",
+                  "text": "Two old videos about coffee grounds are still up, with an apology."
+                }
+              },
+              {
+                "id": "ga-ab-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "I am not paid to like a pot",
+                  "text": "No brand has ever paid for a guide. If one does, the first line will say so."
+                }
+              },
+              {
+                "id": "ga-ab-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Schools get seeds free",
+                  "text": "Write to me with the name of the school and how many children."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write to me",
+        "seo_title": "Ask about a plant | Gamla",
+        "seo_description": "Send a photo of your plant, or ask for seeds.",
+        "sections": [
+          {
+            "id": "ga-w",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "A sick plant, a packet of seeds, a school garden. Add a photo if there is something to see.",
+              "email": "hello@gamla.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "My plant is unwell\nSeeds\nA new guide\nA school garden\nWorking together",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send to Tara",
+              "success_text": "Thank you! I answer on Tuesday and Friday evenings. Do not water it until then.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "write",
+              "form_photo": true,
+              "form_photo_label": "A photo of the plant"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Gamla",
+        "description": "Free guides and videos for growing things on a small balcony."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fcfdf8",
+          "surface": "#eaf4df",
+          "ink": "#1b2e1c",
+          "accent": "#2e6b2f"
+        },
+        "heading_font": "nunito",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 22,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Guides",
+            "link": {
+              "kind": "page",
+              "page": "guides",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "What to do now",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#calendar"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Videos",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#videos"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Seeds",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#seeds"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Guides",
+            "link": {
+              "kind": "page",
+              "page": "guides",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Gamla",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask about a plant",
+            "cta_link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Gamla",
+            "text": "Free guides for small balconies.",
+            "email": "hello@gamla.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Tara, I have a question about a plant",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Grow",
+                "label_1": "What to do now",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#calendar"
+                },
+                "label_2": "Seeds",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#seeds"
+                },
+                "label_3": "Videos",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#videos"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "palm": {
+        "path": "assets/palm-1600.webp",
+        "widths": {
+          "400": "assets/palm-400.webp",
+          "800": "assets/palm-800.webp",
+          "1200": "assets/palm-1200.webp",
+          "1600": "assets/palm-1600.webp"
+        },
+        "alt": "Three seedlings in paper pots, held on a wooden board",
+        "mime": "image/webp",
+        "name": "palm.jpg",
+        "bytes": 65132,
+        "width": 1600,
+        "height": 1600
+      },
+      "balcony": {
+        "path": "assets/balcony-1600.webp",
+        "widths": {
+          "400": "assets/balcony-400.webp",
+          "800": "assets/balcony-800.webp",
+          "1200": "assets/balcony-1200.webp",
+          "1600": "assets/balcony-1600.webp"
+        },
+        "alt": "Green plants in pots along a balcony wall",
+        "mime": "image/webp",
+        "name": "balcony.jpg",
+        "bytes": 108950,
+        "width": 1600,
+        "height": 2133
+      },
+      "cactus": {
+        "path": "assets/cactus-1600.webp",
+        "widths": {
+          "400": "assets/cactus-400.webp",
+          "800": "assets/cactus-800.webp",
+          "1200": "assets/cactus-1200.webp",
+          "1600": "assets/cactus-1600.webp"
+        },
+        "alt": "Cacti and succulents in clay pots by a window",
+        "mime": "image/webp",
+        "name": "cactus.jpg",
+        "bytes": 224462,
+        "width": 1600,
+        "height": 1600
+      },
+      "rose": {
+        "path": "assets/rose-1600.webp",
+        "widths": {
+          "400": "assets/rose-400.webp",
+          "800": "assets/rose-800.webp",
+          "1200": "assets/rose-1200.webp",
+          "1600": "assets/rose-1600.webp"
+        },
+        "alt": "Yellow and pink roses on a balcony",
+        "mime": "image/webp",
+        "name": "rose.jpg",
+        "bytes": 72700,
+        "width": 1600,
+        "height": 1064
+      },
+      "soil": {
+        "path": "assets/soil-1600.webp",
+        "widths": {
+          "400": "assets/soil-400.webp",
+          "800": "assets/soil-800.webp",
+          "1200": "assets/soil-1200.webp",
+          "1600": "assets/soil-1600.webp"
+        },
+        "alt": "Cupped hands holding dark soil",
+        "mime": "image/webp",
+        "name": "soil.jpg",
+        "bytes": 106400,
+        "width": 1600,
+        "height": 2400
+      },
+      "repot": {
+        "path": "assets/repot-1600.webp",
+        "widths": {
+          "400": "assets/repot-400.webp",
+          "800": "assets/repot-800.webp",
+          "1200": "assets/repot-1200.webp",
+          "1600": "assets/repot-1600.webp"
+        },
+        "alt": "Two hands lifting a plant with its roots and soil",
+        "mime": "image/webp",
+        "name": "repot.jpg",
+        "bytes": 287890,
+        "width": 1600,
+        "height": 2400
+      },
+      "seedling": {
+        "path": "assets/seedling-1600.webp",
+        "widths": {
+          "400": "assets/seedling-400.webp",
+          "800": "assets/seedling-800.webp",
+          "1200": "assets/seedling-1200.webp",
+          "1600": "assets/seedling-1600.webp"
+        },
+        "alt": "A seed sprouting from a paper pot",
+        "mime": "image/webp",
+        "name": "seedling.jpg",
+        "bytes": 70574,
+        "width": 1600,
+        "height": 1067
+      },
+      "tray": {
+        "path": "assets/tray-1600.webp",
+        "widths": {
+          "400": "assets/tray-400.webp",
+          "800": "assets/tray-800.webp",
+          "1200": "assets/tray-1200.webp",
+          "1600": "assets/tray-1600.webp"
+        },
+        "alt": "Young chilli plants in black pots",
+        "mime": "image/webp",
+        "name": "tray.jpg",
+        "bytes": 119646,
+        "width": 1600,
+        "height": 2400
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "A white cupboard with a row of potted plants",
+        "mime": "image/webp",
+        "name": "room.jpg",
+        "bytes": 52492,
+        "width": 1600,
+        "height": 1067
+      },
+      "monstera": {
+        "path": "assets/monstera-1600.webp",
+        "widths": {
+          "400": "assets/monstera-400.webp",
+          "800": "assets/monstera-800.webp",
+          "1200": "assets/monstera-1200.webp",
+          "1600": "assets/monstera-1600.webp"
+        },
+        "alt": "A large monstera in a clay pot beside a bookshelf",
+        "mime": "image/webp",
+        "name": "monstera.jpg",
+        "bytes": 331986,
+        "width": 1600,
+        "height": 2047
+      },
+      "snake": {
+        "path": "assets/snake-1600.webp",
+        "widths": {
+          "400": "assets/snake-400.webp",
+          "800": "assets/snake-800.webp",
+          "1200": "assets/snake-1200.webp",
+          "1600": "assets/snake-1600.webp"
+        },
+        "alt": "A snake plant in a white pot",
+        "mime": "image/webp",
+        "name": "snake.jpg",
+        "bytes": 187252,
+        "width": 1600,
+        "height": 2400
+      },
+      "tomato": {
+        "path": "assets/tomato-1600.webp",
+        "widths": {
+          "400": "assets/tomato-400.webp",
+          "800": "assets/tomato-800.webp",
+          "1200": "assets/tomato-1200.webp",
+          "1600": "assets/tomato-1600.webp"
+        },
+        "alt": "Tomatoes ripening on the vine in the sun",
+        "mime": "image/webp",
+        "name": "tomato.jpg",
+        "bytes": 273054,
+        "width": 1600,
+        "height": 2133
+      },
+      "harvest": {
+        "path": "assets/harvest-1600.webp",
+        "widths": {
+          "400": "assets/harvest-400.webp",
+          "800": "assets/harvest-800.webp",
+          "1200": "assets/harvest-1200.webp",
+          "1600": "assets/harvest-1600.webp"
+        },
+        "alt": "A clay bowl full of small tomatoes",
+        "mime": "image/webp",
+        "name": "harvest.jpg",
+        "bytes": 138660,
+        "width": 1600,
+        "height": 1067
+      },
+      "seeds": {
+        "path": "assets/seeds-1600.webp",
+        "widths": {
+          "400": "assets/seeds-400.webp",
+          "800": "assets/seeds-800.webp",
+          "1200": "assets/seeds-1200.webp",
+          "1600": "assets/seeds-1600.webp"
+        },
+        "alt": "A hand sifting compost",
+        "mime": "image/webp",
+        "name": "seeds.jpg",
+        "bytes": 118448,
+        "width": 1600,
+        "height": 1067
+      },
+      "sprout": {
+        "path": "assets/sprout-1600.webp",
+        "widths": {
+          "400": "assets/sprout-400.webp",
+          "800": "assets/sprout-800.webp",
+          "1200": "assets/sprout-1200.webp",
+          "1600": "assets/sprout-1600.webp"
+        },
+        "alt": "A small green plant held in soil",
+        "mime": "image/webp",
+        "name": "sprout.jpg",
+        "bytes": 299602,
+        "width": 1600,
+        "height": 2000
+      },
+      "shelf": {
+        "path": "assets/shelf-1600.webp",
+        "widths": {
+          "400": "assets/shelf-400.webp",
+          "800": "assets/shelf-800.webp",
+          "1200": "assets/shelf-1200.webp",
+          "1600": "assets/shelf-1600.webp"
+        },
+        "alt": "Rows of flowering pots on a step",
+        "mime": "image/webp",
+        "name": "shelf.jpg",
+        "bytes": 221768,
+        "width": 1600,
+        "height": 987
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Tomatoes on a balcony",
+          "summary": "Ninety days from a seed to a salad, in one bucket and four hours of sun.",
+          "image": "asset:tomato",
+          "body": "You need one bucket of twenty litres with holes in the bottom, one stick, and a spot that gets sun until noon.\n\nSow three seeds in a paper cup. When they are as tall as your finger, keep the strongest and move it into the bucket, deep, up to its first leaves. Water in the morning, at the soil, not on the leaves.\n\nFrom week six, tap the flowers gently every day. That does the work of a bee. The first tomato takes about ninety days, and it will be small, and you will show it to everybody."
+        },
+        {
+          "title": "Plants that forgive you",
+          "summary": "Five for people who travel, forget, or have killed a cactus.",
+          "image": "asset:snake",
+          "body": "Snake plant, money plant, ZZ, spider plant and jade. All five would rather be forgotten than fussed over.\n\nPut a finger in the soil. If it is dry up to the second joint, water. If not, walk away. That is the whole guide.\n\nNone of them likes standing in water. Empty the plate below the pot after ten minutes."
+        },
+        {
+          "title": "Soil from your kitchen",
+          "summary": "Compost in a bucket with a lid. It does not smell if you do this one thing.",
+          "image": "asset:soil",
+          "body": "The one thing is dry leaves. One handful of peels, two handfuls of dry leaves or torn newspaper, every time.\n\nStir on Sundays. Keep out cooked food, oil and anything that used to walk.\n\nIn two months the bottom of the bucket looks like a forest floor. Mix one part of it with two parts of garden soil."
+        },
+        {
+          "title": "Move a plant without hurting it",
+          "summary": "When the roots come out of the bottom, it is time. Here is the gentle way.",
+          "image": "asset:repot",
+          "body": "Water it the evening before. A wet root bends, a dry one snaps.\n\nChoose a pot only two fingers wider. Tip the plant out, loosen the outer roots with your fingers, and set it at the same height as before.\n\nKeep it in the shade for a week. It will sulk for a few days. So would you."
+        },
+        {
+          "title": "Chillies from one dry chilli",
+          "summary": "The cheapest plant you will ever grow is already in your kitchen.",
+          "image": "asset:tray",
+          "body": "Break open a dried red chilli, take ten seeds, and leave them in water overnight. Sow the ones that sink.\n\nThey come up in ten days. Give each its own pot when it has four real leaves.\n\nPinch off the top when the plant is a hand tall. It grows sideways then, and gives you twice as many."
+        },
+        {
+          "title": "A room without sun",
+          "summary": "What lives in a north-facing flat, and what only pretends to.",
+          "image": "asset:room",
+          "body": "Stand where the plant will stand, at noon. If you can read a book without a lamp, you have enough light for a monstera, a pothos or a peace lily.\n\nTurn the pot a quarter every week, so it does not lean. Wipe the leaves with a wet cloth once a month.\n\nIf a plant drops leaves in its first two weeks, wait. It is only getting used to you."
+        }
+      ],
+      "products": []
+    }
+  }
+}
