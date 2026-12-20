@@ -58,6 +58,7 @@ class TemplateFormsTest extends TestCase
         'chaukhat' => ['dynamic_website', 2],
         'neem-tale' => ['dynamic_website', 2],
         'jooda' => ['dynamic_website', 1],
+        'nabz' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -282,6 +283,8 @@ class TemplateFormsTest extends TestCase
             'a notice' => ['neem-tale', 'Open morning', 'What suits you?', 'The open morning'],
             'a stylist' => ['jooda', 'Sit with Zoya: Zoya', 'With whom?', 'With Zoya'],
             'a bride' => ['jooda', 'Ask about bridal', 'What would you like?', 'Bridal'],
+            'a trouble' => ['nabz', 'Ask for a visit: Teeth', 'What is it about?', 'Teeth'],
+            'a doctor' => ['nabz', 'Dr. Khan, skin', 'Which doctor?', 'Dr. Khan, skin'],
         ];
     }
 

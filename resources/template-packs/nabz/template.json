@@ -1,0 +1,1065 @@
+{
+  "format": 1,
+  "key": "nabz",
+  "kind": "dynamic_website",
+  "name": "Nabz",
+  "description": "A calm clinic site in white and teal that starts with what hurts: each trouble opens the visit form filled in, with doctors, timings, fees and an emergency note.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#e6f4f1",
+    "ink": "#12312f",
+    "accent": "#0a6b62"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 23,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Nabz Clinic | Family clinic in Kothrud, Pune",
+        "seo_description": "General, children, skin and dental care. Ask for a visit and the desk calls back with a time.",
+        "sections": [
+          {
+            "id": "nb-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us where it hurts",
+              "text": "A family clinic in Kothrud with four doctors. You are seen at the time we give you, and you leave knowing what you have.",
+              "image": "asset:talk",
+              "layout": "split",
+              "button_label": "Ask for a visit",
+              "button_link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "button2_label": "Call the desk",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "tel:+919876543210"
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e6f4f1"
+              }
+            }
+          },
+          {
+            "id": "nb-why",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What is the trouble?",
+              "text": "Pick the nearest one. The form opens with it filled in.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "why"
+            },
+            "blocks": [
+              {
+                "id": "nb-why-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Fever, cough or cold",
+                  "subtitle": "Dr. Rao",
+                  "text": "Come in if it has lasted three days, or sooner if you are worried.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Fever, cough or cold"
+                }
+              },
+              {
+                "id": "nb-why-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Stomach or digestion",
+                  "subtitle": "Dr. Rao",
+                  "text": "Pain, acidity, or a stomach that will not settle.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Stomach or digestion"
+                }
+              },
+              {
+                "id": "nb-why-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Blood pressure or sugar",
+                  "subtitle": "Dr. Rao",
+                  "text": "Regular checks, and a plan you can live with.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Blood pressure or sugar"
+                }
+              },
+              {
+                "id": "nb-why-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A child who is unwell",
+                  "subtitle": "Dr. Mehta",
+                  "text": "Newborn to sixteen. Vaccinations are on Wednesdays.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "A child who is unwell"
+                }
+              },
+              {
+                "id": "nb-why-5",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Skin or hair",
+                  "subtitle": "Dr. Khan",
+                  "text": "Rashes, acne, hair fall, and moles that need a look.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Skin or hair"
+                }
+              },
+              {
+                "id": "nb-why-6",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Teeth",
+                  "subtitle": "Dr. John",
+                  "text": "Pain, cleaning, fillings and check-ups.",
+                  "button_label": "Ask for a visit",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Teeth"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nb-time",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Who is in, and when",
+              "text": "A second visit for the same trouble within seven days is free.",
+              "layout": "lines",
+              "link_label": "Ask for a visit",
+              "link": {
+                "kind": "page",
+                "page": "visit",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "timings"
+            },
+            "blocks": [
+              {
+                "id": "nb-time-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday to Saturday",
+                  "title": "Dr. Rao, general physician",
+                  "text": "9:30 to 1:00 and 5:30 to 8:30",
+                  "tag": "₹500",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/visit?about=Dr.%20Rao%2C%20general"
+                  }
+                }
+              },
+              {
+                "id": "nb-time-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday, Wednesday, Friday",
+                  "title": "Dr. Mehta, children",
+                  "text": "10:00 to 1:00. Vaccinations all Wednesday morning",
+                  "tag": "₹600",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/visit?about=Dr.%20Mehta%2C%20children"
+                  }
+                }
+              },
+              {
+                "id": "nb-time-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday, Thursday",
+                  "title": "Dr. Khan, skin",
+                  "text": "5:00 to 8:00",
+                  "tag": "₹700",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/visit?about=Dr.%20Khan%2C%20skin"
+                  }
+                }
+              },
+              {
+                "id": "nb-time-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday to Saturday",
+                  "title": "Dr. John, teeth",
+                  "text": "11:00 to 2:00 and 4:00 to 7:00",
+                  "tag": "₹400",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/visit?about=Dr.%20John%2C%20teeth"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "nb-em",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:pressure",
+              "heading": "If it cannot wait",
+              "body": "<p>Chest pain, trouble breathing, heavy bleeding, or someone who will not wake up: do not write to us. Call 112, or 108 for an ambulance.</p><p>We are a day clinic. We have no emergency room, and a hospital will help you faster.</p>",
+              "button_label": "Call 112",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "tel:112"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "emergency"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#12312f"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "nb-docs",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Four doctors",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "doctors"
+            },
+            "blocks": [
+              {
+                "id": "nb-docs-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drrao",
+                  "title": "Dr. Suresh Rao",
+                  "subtitle": "General physician",
+                  "text": "Asks about your sleep before your symptoms.",
+                  "button_label": "See Dr. Rao",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Dr. Rao, general"
+                }
+              },
+              {
+                "id": "nb-docs-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drmehta",
+                  "title": "Dr. Ira Mehta",
+                  "subtitle": "Children",
+                  "text": "Examines the teddy first, when asked.",
+                  "button_label": "See Dr. Mehta",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Dr. Mehta, children"
+                }
+              },
+              {
+                "id": "nb-docs-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drkhan",
+                  "title": "Dr. Imran Khan",
+                  "subtitle": "Skin and hair",
+                  "text": "Writes short prescriptions on purpose.",
+                  "button_label": "See Dr. Khan",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Dr. Khan, skin"
+                }
+              },
+              {
+                "id": "nb-docs-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drjohn",
+                  "title": "Dr. Alan John",
+                  "subtitle": "Teeth",
+                  "text": "Tells you before anything is going to feel cold.",
+                  "button_label": "See Dr. John",
+                  "link": {
+                    "kind": "page",
+                    "page": "visit",
+                    "url": null
+                  },
+                  "about": "Dr. John, teeth"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nb-promise",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What you can expect",
+              "body": "<ul><li>A time, not a token number</li><li>The fee told to you before you sit down</li><li>Medicines written so that any chemist can read them</li><li>A call from us two days later if you were really unwell</li></ul>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "nb-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Good to know",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "nb-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I come without writing first?",
+                  "answer": "Yes. People with a time go in first, so you may wait a little."
+                }
+              },
+              {
+                "id": "nb-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "What should I bring?",
+                  "answer": "Old reports, the medicines you take now, and a list of anything you are allergic to."
+                }
+              },
+              {
+                "id": "nb-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you do blood tests?",
+                  "answer": "We take samples here from 8 to 10 in the morning. Reports come the same evening."
+                }
+              },
+              {
+                "id": "nb-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can you send me a bill for insurance?",
+                  "answer": "Yes, ask at the desk. We give a stamped bill and a copy of the notes."
+                }
+              },
+              {
+                "id": "nb-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Can I ask a medical question here?",
+                  "answer": "Please do not send private details through the form. Tell us what it is about and the doctor will talk to you in person."
+                }
+              }
+            ]
+          },
+          {
+            "id": "nb-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:corridor",
+              "heading": "Not sure who to see?",
+              "text": "Call the desk. Sunita has been sending people to the right door for eleven years.",
+              "button_label": "Call the desk",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "tel:+919876543210"
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "visit",
+        "title": "Ask for a visit",
+        "seo_title": "Ask for a visit | Nabz Clinic",
+        "seo_description": "Choose a doctor and a day. The desk calls you back with a time.",
+        "sections": [
+          {
+            "id": "nb-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a visit",
+              "text": "Pick a doctor and a day. The desk calls you back with a time, usually within an hour while we are open.",
+              "email": "desk@nabz.example",
+              "phone": "+91 98765 43210",
+              "address": "Nabz Clinic\nPaud Road, Kothrud\nPune 411038\nMonday to Saturday, 9:30 to 8:30",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Paud+Road+Kothrud+Pune"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Fever, cough or cold\nStomach or digestion\nBlood pressure or sugar\nA child who is unwell\nSkin or hair\nTeeth\nA follow-up visit\nSomething else",
+              "form_choice_label": "What is it about?",
+              "form_date": true,
+              "submit_label": "Ask for a visit",
+              "success_text": "Thank you! The desk will call you with a time. If it gets worse before that, call 112.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form",
+              "form_choices2": "Dr. Rao, general\nDr. Mehta, children\nDr. Khan, skin\nDr. John, teeth\nWhoever is free first",
+              "form_choice2_label": "Which doctor?",
+              "form_date_label": "Which day?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "nb-next",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What happens next",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nb-next-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. We call you",
+                  "text": "With a time that fits the doctor and you."
+                }
+              },
+              {
+                "id": "nb-next-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. You come ten minutes early",
+                  "text": "The desk notes your weight and blood pressure."
+                }
+              },
+              {
+                "id": "nb-next-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. You see the doctor",
+                  "text": "Fifteen minutes, longer if you need it."
+                }
+              },
+              {
+                "id": "nb-next-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. You leave with a page",
+                  "text": "What it is, what to take, and when to worry."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Nabz Clinic",
+        "seo_description": "A family clinic that has kept time since 2009.",
+        "sections": [
+          {
+            "id": "nb-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:wait",
+              "heading": "A clinic that keeps time",
+              "body": "<p>Nabz is the pulse. It is the first thing a good doctor feels for, and it takes a full minute to do properly.</p><p>Dr. Rao opened this clinic in 2009 above a bakery. The bakery has gone. The patients stayed, and some of them now bring their grandchildren to Dr. Mehta.</p>",
+              "button_label": "Meet the doctors",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#doctors"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "nb-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Inside",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nb-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:corridor",
+                  "caption": "The corridor, at eight",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nb-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dental",
+                  "caption": "Dr. John's room",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nb-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:notes",
+                  "caption": "Written by hand first",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "nb-ab",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:phone",
+              "heading": "Talk to the desk",
+              "text": "Timings, reports, bills, or finding the gate.",
+              "button_label": "Call the desk",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "tel:+919876543210"
+              },
+              "overlay": 55,
+              "height": "small",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Nabz Clinic",
+        "description": "A family clinic in Kothrud, Pune, with four doctors."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#e6f4f1",
+          "ink": "#12312f",
+          "accent": "#0a6b62"
+        },
+        "heading_font": "source-serif-4",
+        "body_font": "ibm-plex-sans",
+        "base_size": 18,
+        "radius": 10,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "What is the trouble?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#why"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Timings",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#timings"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Doctors",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#doctors"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a visit",
+            "link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "In an emergency do not wait for us. Call 112",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "tel:112"
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Nabz",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a visit",
+            "cta_link": {
+              "kind": "page",
+              "page": "visit",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Nabz Clinic",
+            "text": "In an emergency call 112, or 108 for an ambulance.",
+            "email": "desk@nabz.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Paud Road, Kothrud\nPune 411038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I'd like to ask for a visit",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "The clinic",
+                "label_1": "Timings and fees",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#timings"
+                },
+                "label_2": "Doctors",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#doctors"
+                },
+                "label_3": "Good to know",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "talk": {
+        "path": "assets/talk-1600.webp",
+        "widths": {
+          "400": "assets/talk-400.webp",
+          "800": "assets/talk-800.webp",
+          "1200": "assets/talk-1200.webp",
+          "1600": "assets/talk-1600.webp"
+        },
+        "alt": "An older doctor with a stethoscope listening to a patient across the desk",
+        "mime": "image/webp",
+        "name": "talk.jpg",
+        "bytes": 38846,
+        "width": 1600,
+        "height": 900
+      },
+      "drrao": {
+        "path": "assets/drrao-1600.webp",
+        "widths": {
+          "400": "assets/drrao-400.webp",
+          "800": "assets/drrao-800.webp",
+          "1200": "assets/drrao-1200.webp",
+          "1600": "assets/drrao-1600.webp"
+        },
+        "alt": "A grey-haired doctor in a white coat at the desk",
+        "mime": "image/webp",
+        "name": "drrao.jpg",
+        "bytes": 44542,
+        "width": 1600,
+        "height": 900
+      },
+      "drmehta": {
+        "path": "assets/drmehta-1600.webp",
+        "widths": {
+          "400": "assets/drmehta-400.webp",
+          "800": "assets/drmehta-800.webp",
+          "1200": "assets/drmehta-1200.webp",
+          "1600": "assets/drmehta-1600.webp"
+        },
+        "alt": "A doctor with glasses and a stethoscope listening",
+        "mime": "image/webp",
+        "name": "drmehta.jpg",
+        "bytes": 58478,
+        "width": 1600,
+        "height": 900
+      },
+      "drkhan": {
+        "path": "assets/drkhan-1600.webp",
+        "widths": {
+          "400": "assets/drkhan-400.webp",
+          "800": "assets/drkhan-800.webp",
+          "1200": "assets/drkhan-1200.webp",
+          "1600": "assets/drkhan-1600.webp"
+        },
+        "alt": "A bearded doctor writing notes",
+        "mime": "image/webp",
+        "name": "drkhan.jpg",
+        "bytes": 38246,
+        "width": 1600,
+        "height": 900
+      },
+      "drjohn": {
+        "path": "assets/drjohn-1600.webp",
+        "widths": {
+          "400": "assets/drjohn-400.webp",
+          "800": "assets/drjohn-800.webp",
+          "1200": "assets/drjohn-1200.webp",
+          "1600": "assets/drjohn-1600.webp"
+        },
+        "alt": "A dentist in a mask and green scrubs at work",
+        "mime": "image/webp",
+        "name": "drjohn.jpg",
+        "bytes": 258184,
+        "width": 1600,
+        "height": 2400
+      },
+      "pressure": {
+        "path": "assets/pressure-1600.webp",
+        "widths": {
+          "400": "assets/pressure-400.webp",
+          "800": "assets/pressure-800.webp",
+          "1200": "assets/pressure-1200.webp",
+          "1600": "assets/pressure-1600.webp"
+        },
+        "alt": "A doctor taking a patient's blood pressure",
+        "mime": "image/webp",
+        "name": "pressure.jpg",
+        "bytes": 44474,
+        "width": 1600,
+        "height": 900
+      },
+      "notes": {
+        "path": "assets/notes-1600.webp",
+        "widths": {
+          "400": "assets/notes-400.webp",
+          "800": "assets/notes-800.webp",
+          "1200": "assets/notes-1200.webp",
+          "1600": "assets/notes-1600.webp"
+        },
+        "alt": "A hand writing on a clipboard",
+        "mime": "image/webp",
+        "name": "notes.jpg",
+        "bytes": 33970,
+        "width": 1600,
+        "height": 900
+      },
+      "corridor": {
+        "path": "assets/corridor-1600.webp",
+        "widths": {
+          "400": "assets/corridor-400.webp",
+          "800": "assets/corridor-800.webp",
+          "1200": "assets/corridor-1200.webp",
+          "1600": "assets/corridor-1600.webp"
+        },
+        "alt": "A clean, bright clinic corridor",
+        "mime": "image/webp",
+        "name": "corridor.jpg",
+        "bytes": 53356,
+        "width": 1600,
+        "height": 1200
+      },
+      "dental": {
+        "path": "assets/dental-1600.webp",
+        "widths": {
+          "400": "assets/dental-400.webp",
+          "800": "assets/dental-800.webp",
+          "1200": "assets/dental-1200.webp",
+          "1600": "assets/dental-1600.webp"
+        },
+        "alt": "A bright dental room with a blue chair",
+        "mime": "image/webp",
+        "name": "dental.jpg",
+        "bytes": 71366,
+        "width": 1600,
+        "height": 1070
+      },
+      "wait": {
+        "path": "assets/wait-1600.webp",
+        "widths": {
+          "400": "assets/wait-400.webp",
+          "800": "assets/wait-800.webp",
+          "1200": "assets/wait-1200.webp",
+          "1600": "assets/wait-1600.webp"
+        },
+        "alt": "A quiet waiting corner with dark chairs and a plant",
+        "mime": "image/webp",
+        "name": "wait.jpg",
+        "bytes": 184722,
+        "width": 1600,
+        "height": 1872
+      },
+      "phone": {
+        "path": "assets/phone-1600.webp",
+        "widths": {
+          "400": "assets/phone-400.webp",
+          "800": "assets/phone-800.webp",
+          "1200": "assets/phone-1200.webp",
+          "1600": "assets/phone-1600.webp"
+        },
+        "alt": "A doctor speaking on the phone at the desk",
+        "mime": "image/webp",
+        "name": "phone.jpg",
+        "bytes": 44480,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
