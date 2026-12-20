@@ -1,0 +1,1196 @@
+{
+  "format": 1,
+  "key": "baithak",
+  "kind": "dynamic_website",
+  "name": "Baithak",
+  "description": "An event site in night blue and lime: a clock to the opening, a schedule that switches by day, speakers, three kinds of seat that fill in the form, and a call for talks.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#11123a",
+    "surface": "#1c1e57",
+    "ink": "#f4f5ff",
+    "accent": "#d4ff3f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 25,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Baithak | Two days of talks in Bengaluru",
+        "seo_description": "Ten talks, two workshops and one very long lunch. 6 and 7 March 2027.",
+        "sections": [
+          {
+            "id": "bt-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Two days of people who make things",
+              "text": "Ten talks, two workshops and one very long lunch. 6 and 7 March 2027, Town Hall, Bengaluru.",
+              "image": "asset:stage",
+              "layout": "split",
+              "button_label": "Ask for a seat",
+              "button_link": {
+                "kind": "page",
+                "page": "seats",
+                "url": null
+              },
+              "button2_label": "See the schedule",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#schedule"
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#11123a",
+                  "to": "#2a2d86",
+                  "angle": 120,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "bt-clock",
+            "type": "countdown",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Saturday, 6 March, 9:30 in the morning",
+              "heading": "The doors open in",
+              "text": "Three hundred seats, on one floor. Nobody sits behind a pillar.",
+              "mode": "date",
+              "ends_at": "2027-03-06 09:30",
+              "zone": "Asia/Kolkata",
+              "ended_text": "The doors are open. Come in.",
+              "button_label": "Ask for a seat",
+              "button_link": {
+                "kind": "page",
+                "page": "seats",
+                "url": null
+              },
+              "image": "asset:hall",
+              "image_side": "left",
+              "background": "accent",
+              "anchor": "clock"
+            },
+            "blocks": []
+          },
+          {
+            "id": "bt-who",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Four of the ten",
+              "text": "Nobody here is selling you anything.",
+              "layout": "overlay",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "people"
+            },
+            "blocks": [
+              {
+                "id": "bt-who-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:p1",
+                  "title": "Leela Nair",
+                  "subtitle": "Furniture maker",
+                  "text": "On building a chair for one particular back.",
+                  "button_label": "When is it?",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#schedule"
+                  }
+                }
+              },
+              {
+                "id": "bt-who-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:p2",
+                  "title": "Samuel Okoye",
+                  "subtitle": "Type designer",
+                  "text": "How a letter learns a second script.",
+                  "button_label": "When is it?",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#schedule"
+                  }
+                }
+              },
+              {
+                "id": "bt-who-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:p3",
+                  "title": "Mira Thapa",
+                  "subtitle": "Documentary sound",
+                  "text": "What a city sounds like when you take out the cars.",
+                  "button_label": "When is it?",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#schedule"
+                  }
+                }
+              },
+              {
+                "id": "bt-who-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:p4",
+                  "title": "Arjun Vale",
+                  "subtitle": "Repairs old radios",
+                  "text": "He will fix one on stage. It may not work.",
+                  "button_label": "When is it?",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#schedule"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-plan",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The two days",
+              "text": "Press a day to see only that one.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Both days",
+              "note": "Every talk has an interpreter for Indian Sign Language, and there is a quiet room on the first floor.",
+              "background": "surface",
+              "anchor": "schedule"
+            },
+            "blocks": [
+              {
+                "id": "bt-plan-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Doors, chai and a badge",
+                  "text": "Both days, ground floor",
+                  "price": "9:30",
+                  "diet": "none",
+                  "menus": "Saturday, Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Leela Nair: a chair for one back",
+                  "text": "Saturday, main hall",
+                  "price": "10:15",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Samuel Okoye: the second script",
+                  "text": "Saturday, main hall",
+                  "price": "11:15",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Mira Thapa: a city without cars",
+                  "text": "Sunday, main hall. Eyes closed at the end",
+                  "price": "10:15",
+                  "diet": "none",
+                  "menus": "Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Six short talks, seven minutes each",
+                  "text": "Sunday, main hall. There is a bell",
+                  "price": "11:15",
+                  "diet": "none",
+                  "menus": "Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Afternoon",
+                  "name": "The very long lunch",
+                  "text": "Both days. Sit with someone you do not know",
+                  "price": "12:45",
+                  "diet": "none",
+                  "menus": "Saturday, Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Afternoon",
+                  "name": "Workshop: cut your own letter",
+                  "text": "Saturday, room 2, twenty people",
+                  "price": "14:30",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Afternoon",
+                  "name": "Workshop: record a street",
+                  "text": "Sunday. Meet at the gate, bring your phone",
+                  "price": "14:30",
+                  "diet": "none",
+                  "menus": "Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Afternoon",
+                  "name": "Arjun Vale: will it work?",
+                  "text": "Sunday, main hall",
+                  "price": "16:30",
+                  "diet": "none",
+                  "menus": "Sunday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Open stage",
+                  "text": "Saturday. Put your name up by five",
+                  "price": "18:00",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bt-plan-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Goodbye, and leftover samosas",
+                  "text": "Sunday, courtyard",
+                  "price": "17:45",
+                  "diet": "none",
+                  "menus": "Sunday",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-seats",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Seats",
+              "text": "Pay after we confirm. You can give your seat to a friend until the evening before.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "tickets"
+            },
+            "blocks": [
+              {
+                "id": "bt-seats-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Both days",
+                  "subtitle": "₹2,400",
+                  "text": "Everything on the schedule, with both lunches.",
+                  "button_label": "Ask for this seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "seats",
+                    "url": null
+                  },
+                  "about": "Both days"
+                }
+              },
+              {
+                "id": "bt-seats-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Saturday only",
+                  "subtitle": "₹1,400",
+                  "text": "Chairs, letters and the open stage.",
+                  "button_label": "Ask for this seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "seats",
+                    "url": null
+                  },
+                  "about": "Saturday only"
+                }
+              },
+              {
+                "id": "bt-seats-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Sunday only",
+                  "subtitle": "₹1,400",
+                  "text": "City sounds, short talks and the radio.",
+                  "button_label": "Ask for this seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "seats",
+                    "url": null
+                  },
+                  "about": "Sunday only"
+                }
+              },
+              {
+                "id": "bt-seats-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Student, both days",
+                  "subtitle": "₹600",
+                  "text": "Bring your college card. Sixty seats are kept for you.",
+                  "button_label": "Ask for this seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "seats",
+                    "url": null
+                  },
+                  "about": "Student, both days"
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-talk",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:table",
+              "heading": "Have something to show?",
+              "body": "<p>We keep two of the ten places for people who have never spoken anywhere. You get a rehearsal, a nervous friend in the front row, and your travel paid.</p><p>Write to us by 20 January.</p>",
+              "button_label": "Offer a talk",
+              "button_link": {
+                "kind": "page",
+                "page": "seats",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "",
+              "about": "I want to give a talk"
+            },
+            "blocks": []
+          },
+          {
+            "id": "bt-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From last time",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "bt-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came for one talk and left with a business partner.",
+                  "name": "Farhan Q.",
+                  "role": "Came in 2025",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "bt-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The lunch is the best session. I will not be taking questions.",
+                  "name": "Deepa I.",
+                  "role": "Came in 2024 and 2026",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "bt-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I spoke here first. Now they cannot stop me.",
+                  "name": "Ritu B.",
+                  "role": "First-time speaker, 2026",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Good to know",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "bt-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "How do I pay?",
+                  "answer": "After we confirm your seat, we send a payment link. The seat is yours for three days while you decide."
+                }
+              },
+              {
+                "id": "bt-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "What if I cannot come?",
+                  "answer": "Full money back until 20 February. After that, give the seat to a friend."
+                }
+              },
+              {
+                "id": "bt-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is the hall easy to reach in a wheelchair?",
+                  "answer": "Yes. There is a ramp at the east gate and six places in the second row."
+                }
+              },
+              {
+                "id": "bt-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can I bring my child?",
+                  "answer": "Under twelve come free. There is a drawing table at the back of the courtyard."
+                }
+              },
+              {
+                "id": "bt-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Will the talks be recorded?",
+                  "answer": "Yes. They go online in April, free, with captions."
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:crowd",
+              "heading": "See you on Saturday",
+              "text": "Three hundred chairs. One of them is yours if you write now.",
+              "button_label": "Ask for a seat",
+              "button_link": {
+                "kind": "page",
+                "page": "seats",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "seats",
+        "title": "Seats",
+        "seo_title": "Ask for a seat | Baithak",
+        "seo_description": "Choose your days and tell us who is coming.",
+        "sections": [
+          {
+            "id": "bt-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a seat",
+              "text": "Tell us who is coming. We confirm by email within a day and send a payment link.",
+              "email": "seats@baithak.example",
+              "phone": "+91 98765 43210",
+              "address": "Town Hall\nJ C Road, Bengaluru 560002\n6 and 7 March 2027, doors at 9:30",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Town+Hall+J+C+Road+Bengaluru"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Both days\nSaturday only\nSunday only\nStudent, both days\nI want to give a talk\nWe are a group",
+              "form_choice_label": "Which seat?",
+              "form_date": false,
+              "submit_label": "Ask for a seat",
+              "success_text": "Thank you! We will confirm by email within a day. Your seat is held until then.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form",
+              "form_choices2": "1\n2\n3\n4\n5 or more",
+              "form_choice2_label": "How many people?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "bt-go",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Getting there",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "way"
+            },
+            "blocks": [
+              {
+                "id": "bt-go-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "By metro",
+                  "text": "National College or Chickpete, then ten minutes on foot."
+                }
+              },
+              {
+                "id": "bt-go-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "By bus",
+                  "text": "Anything that stops at Corporation Circle."
+                }
+              },
+              {
+                "id": "bt-go-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "By car",
+                  "text": "There is almost no parking. Please do not."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Baithak",
+        "seo_description": "From forty people in a warehouse to three hundred chairs.",
+        "sections": [
+          {
+            "id": "bt-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:seats",
+              "heading": "Why a baithak",
+              "body": "<p>A baithak is a small room where people sit on the floor, close to whoever is playing. Nobody is far from the front.</p><p>We started in 2022 with forty people in a warehouse in Yeshwanthpur. It has grown, but we still do not have a green room. Speakers eat where you eat.</p>",
+              "button_label": "See who is coming",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#people"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "bt-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Other years",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "bt-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:speaker",
+                  "caption": "2024, on mending",
+                  "category": ""
+                }
+              },
+              {
+                "id": "bt-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:room",
+                  "caption": "Letters, 2025",
+                  "category": ""
+                }
+              },
+              {
+                "id": "bt-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:purple",
+                  "caption": "An hour before",
+                  "category": ""
+                }
+              },
+              {
+                "id": "bt-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mic",
+                  "caption": "It worked, mostly",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "bt-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Who pays for it",
+              "body": "<p>Your seats pay for about two thirds. The rest comes from a printing press and a bicycle shop who asked us not to put their logos on anything.</p><p>What is left over pays for student seats next year.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Baithak",
+        "description": "Two days of talks and workshops in Bengaluru, 6 and 7 March 2027."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#11123a",
+          "surface": "#1c1e57",
+          "ink": "#f4f5ff",
+          "accent": "#d4ff3f"
+        },
+        "heading_font": "oswald",
+        "body_font": "inter",
+        "base_size": 17,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Who is coming",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#people"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Schedule",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#schedule"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Seats",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#tickets"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a seat",
+            "link": {
+              "kind": "page",
+              "page": "seats",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Baithak",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a seat",
+            "cta_link": {
+              "kind": "page",
+              "page": "seats",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Baithak",
+            "text": "6 and 7 March 2027. Town Hall, Bengaluru.",
+            "email": "seats@baithak.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Town Hall, J C Road\nBengaluru 560002",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question about Baithak",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "The two days",
+                "label_1": "Schedule",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#schedule"
+                },
+                "label_2": "Seats and prices",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#tickets"
+                },
+                "label_3": "Getting there",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/seats#way"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "stage": {
+        "path": "assets/stage-1600.webp",
+        "widths": {
+          "400": "assets/stage-400.webp",
+          "800": "assets/stage-800.webp",
+          "1200": "assets/stage-1200.webp",
+          "1600": "assets/stage-1600.webp"
+        },
+        "alt": "A crowd in front of a stage lit in blue",
+        "mime": "image/webp",
+        "name": "stage.jpg",
+        "bytes": 101110,
+        "width": 1600,
+        "height": 2399
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "A full hall under warm lights, seen from the back",
+        "mime": "image/webp",
+        "name": "hall.jpg",
+        "bytes": 97502,
+        "width": 1600,
+        "height": 1067
+      },
+      "mic": {
+        "path": "assets/mic-1600.webp",
+        "widths": {
+          "400": "assets/mic-400.webp",
+          "800": "assets/mic-800.webp",
+          "1200": "assets/mic-1200.webp",
+          "1600": "assets/mic-1600.webp"
+        },
+        "alt": "A silver microphone against a blue wall",
+        "mime": "image/webp",
+        "name": "mic.jpg",
+        "bytes": 87186,
+        "width": 1600,
+        "height": 2400
+      },
+      "speaker": {
+        "path": "assets/speaker-1600.webp",
+        "widths": {
+          "400": "assets/speaker-400.webp",
+          "800": "assets/speaker-800.webp",
+          "1200": "assets/speaker-1200.webp",
+          "1600": "assets/speaker-1600.webp"
+        },
+        "alt": "A speaker at a lectern, mid-sentence",
+        "mime": "image/webp",
+        "name": "speaker.jpg",
+        "bytes": 35886,
+        "width": 1600,
+        "height": 1067
+      },
+      "table": {
+        "path": "assets/table-1600.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp",
+          "1600": "assets/table-1600.webp"
+        },
+        "alt": "Three people laughing around a table with laptops",
+        "mime": "image/webp",
+        "name": "table.jpg",
+        "bytes": 86142,
+        "width": 1600,
+        "height": 1067
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "Two people leaning over a table in a bright workshop",
+        "mime": "image/webp",
+        "name": "room.jpg",
+        "bytes": 146018,
+        "width": 1600,
+        "height": 2398
+      },
+      "purple": {
+        "path": "assets/purple-1600.webp",
+        "widths": {
+          "400": "assets/purple-400.webp",
+          "800": "assets/purple-800.webp",
+          "1200": "assets/purple-1200.webp",
+          "1600": "assets/purple-1600.webp"
+        },
+        "alt": "An empty stage under purple lights",
+        "mime": "image/webp",
+        "name": "purple.jpg",
+        "bytes": 105514,
+        "width": 1600,
+        "height": 1067
+      },
+      "p1": {
+        "path": "assets/p1-1600.webp",
+        "widths": {
+          "400": "assets/p1-400.webp",
+          "800": "assets/p1-800.webp",
+          "1200": "assets/p1-1200.webp",
+          "1600": "assets/p1-1600.webp"
+        },
+        "alt": "Portrait of a woman in a red sweater",
+        "mime": "image/webp",
+        "name": "p1.jpg",
+        "bytes": 250908,
+        "width": 1600,
+        "height": 2400
+      },
+      "p2": {
+        "path": "assets/p2-1600.webp",
+        "widths": {
+          "400": "assets/p2-400.webp",
+          "800": "assets/p2-800.webp",
+          "1200": "assets/p2-1200.webp",
+          "1600": "assets/p2-1600.webp"
+        },
+        "alt": "Portrait of a man in glasses and a plum sweater",
+        "mime": "image/webp",
+        "name": "p2.jpg",
+        "bytes": 104366,
+        "width": 1600,
+        "height": 2416
+      },
+      "p3": {
+        "path": "assets/p3-1600.webp",
+        "widths": {
+          "400": "assets/p3-400.webp",
+          "800": "assets/p3-800.webp",
+          "1200": "assets/p3-1200.webp",
+          "1600": "assets/p3-1600.webp"
+        },
+        "alt": "Portrait of a woman in soft violet light",
+        "mime": "image/webp",
+        "name": "p3.jpg",
+        "bytes": 67248,
+        "width": 1600,
+        "height": 2000
+      },
+      "p4": {
+        "path": "assets/p4-1600.webp",
+        "widths": {
+          "400": "assets/p4-400.webp",
+          "800": "assets/p4-800.webp",
+          "1200": "assets/p4-1200.webp",
+          "1600": "assets/p4-1600.webp"
+        },
+        "alt": "Portrait of a man with wavy hair, looking away",
+        "mime": "image/webp",
+        "name": "p4.jpg",
+        "bytes": 132542,
+        "width": 1600,
+        "height": 2400
+      },
+      "crowd": {
+        "path": "assets/crowd-1600.webp",
+        "widths": {
+          "400": "assets/crowd-400.webp",
+          "800": "assets/crowd-800.webp",
+          "1200": "assets/crowd-1200.webp",
+          "1600": "assets/crowd-1600.webp"
+        },
+        "alt": "Raised hands in a crowd under stage lights",
+        "mime": "image/webp",
+        "name": "crowd.jpg",
+        "bytes": 46610,
+        "width": 1600,
+        "height": 1200
+      },
+      "seats": {
+        "path": "assets/seats-1600.webp",
+        "widths": {
+          "400": "assets/seats-400.webp",
+          "800": "assets/seats-800.webp",
+          "1200": "assets/seats-1200.webp",
+          "1600": "assets/seats-1600.webp"
+        },
+        "alt": "People seated in rows, listening",
+        "mime": "image/webp",
+        "name": "seats.jpg",
+        "bytes": 83644,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

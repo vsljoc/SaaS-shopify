@@ -60,6 +60,7 @@ class TemplateFormsTest extends TestCase
         'jooda' => ['dynamic_website', 1],
         'nabz' => ['dynamic_website', 1],
         'subah' => ['ecommerce', 2],
+        'baithak' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -287,6 +288,8 @@ class TemplateFormsTest extends TestCase
             'a trouble' => ['nabz', 'Ask for a visit: Teeth', 'What is it about?', 'Teeth'],
             'a doctor' => ['nabz', 'Dr. Khan, skin', 'Which doctor?', 'Dr. Khan, skin'],
             'a cake' => ['subah', 'Order this one: Chocolate drip', 'Which cake?', 'Chocolate drip'],
+            'a seat' => ['baithak', 'Ask for this seat: Sunday only', 'Which seat?', 'Sunday only'],
+            'a talk' => ['baithak', 'Offer a talk', 'Which seat?', 'I want to give a talk'],
         ];
     }
 
