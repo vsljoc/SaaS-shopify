@@ -85,7 +85,8 @@
                             "card_icon": "none",
                             "background": "",
                             "link_label": "View all programs",
-                            "show_count": false
+                            "show_count": false,
+                            "cue_label": "See the program"
                         }
                     },
                     {
@@ -167,7 +168,8 @@
                                     },
                                     "text": "₹2,499",
                                     "image": "asset:m5",
-                                    "title": "Cloud crew sweatshirt"
+                                    "title": "Cloud crew sweatshirt",
+                                    "about": "Cloud crew sweatshirt"
                                 }
                             },
                             {
@@ -181,7 +183,8 @@
                                     },
                                     "text": "₹2,799",
                                     "image": "asset:m6",
-                                    "title": "Plum oversized sweatshirt"
+                                    "title": "Plum oversized sweatshirt",
+                                    "about": "Plum oversized sweatshirt"
                                 }
                             },
                             {
@@ -195,7 +198,8 @@
                                     },
                                     "text": "₹2,599",
                                     "image": "asset:m7",
-                                    "title": "Two-tone crew"
+                                    "title": "Two-tone crew",
+                                    "about": "Two-tone crew"
                                 }
                             },
                             {
@@ -209,7 +213,8 @@
                                     },
                                     "text": "₹1,899",
                                     "image": "asset:m8",
-                                    "title": "Everyday tee set"
+                                    "title": "Everyday tee set",
+                                    "about": "Everyday tee set"
                                 }
                             }
                         ],
@@ -669,7 +674,8 @@
                             "card_icon": "arrow",
                             "background": "",
                             "link_label": "",
-                            "show_count": true
+                            "show_count": true,
+                            "cue_label": "See the program"
                         }
                     },
                     {

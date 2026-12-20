@@ -9,6 +9,7 @@ use App\Site\Sections\Renderer;
 use App\Site\SitePresets;
 use App\Site\SiteRenderContextFactory;
 use App\Site\TemplateAssets;
+use App\Site\TemplateDemo;
 use App\Site\TemplateRegistry;
 use App\Site\HotelDemo;
 use App\Services\HotelBookingService;
@@ -61,8 +62,10 @@ class TemplatePreviewController extends Controller
         $preset = $presets->buildOrFallback($key, $category);
         $slug = $request->query('page');
         $slug = is_string($slug) ? trim($slug, '/') : '';
+        // A sample project's own page: ?page=work/sample-3.
+        $work = str_starts_with($slug, 'work/') ? substr($slug, 5) : null;
         $page = collect($preset['pages'])->firstWhere('slug', $slug);
-        abort_unless(is_array($page), 404);
+        abort_unless(is_array($page) || $work !== null, 404);
 
         // Links between the preset's pages stay inside the preview (and keep the ribbon's origin).
         $keep = $this->ribbonQuery($request, $category);
@@ -79,6 +82,12 @@ class TemplatePreviewController extends Controller
         $theme = $preset['theme'];
         $theme['_home'] = '/'.$path('');
         $theme['_pages'] = array_map(static fn (string $p): string => '/'.$p, array_combine(array_column($preset['pages'], 'slug'), array_values($slugs)));
+        if ($category !== 'ecommerce') {
+            $samples = max(6, count($preset['samples']['projects'] ?? []));
+            for ($n = 1; $n <= $samples; $n++) {
+                $theme['_work']['sample-'.$n] = '/'.$path('work/sample-'.$n);
+            }
+        }
 
         // What a button tells the page it opens: the thing a form is about, or a property filter.
         $query = array_filter($request->only(['about', 'deal', 'beds', 'budget', 'q', 'sort']), 'is_string');
@@ -89,6 +98,13 @@ class TemplatePreviewController extends Controller
         $site->store_name = (string) ($theme['sections']['header']['settings']['brand'] ?? $template['name']);
 
         $ctx = $contexts->forDemo($site, $theme, $slugs, $query, $assets->resolve($preset['assets'] ?? []), $preset['samples'] ?? null);
+
+        if ($work !== null) {
+            $sample = TemplateDemo::projectPage($ctx, $preset['pages'], $work);
+            abort_if($sample === null, 404);
+
+            return view('sites.project-detail', $sample + ['currentUrl' => '/'.$path($slug), 'ribbon' => $this->ribbon($request, $key, $category, $template)]);
+        }
 
         return view('sites.page', [
             'ctx' => $ctx,

@@ -14,6 +14,7 @@ use App\Services\StorefrontReviewService;
 use App\Services\HotelBookingService;
 use App\Site\Catalogue\ProductPage;
 use App\Site\Catalogue\StoreCatalogue;
+use App\Site\Projects\ProjectLinks;
 use App\Site\Sections\Renderer;
 use App\Site\SiteRenderContextFactory;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -136,7 +137,10 @@ class PublicSiteController extends Controller
         $nextProject = $this->projects->nextPublishedForCurrentTenant($project);
         $moreProjects = $this->projects->publishedExceptForCurrentTenant($project->id, 2);
 
-        return response()->view('sites.project-detail', $this->storefront->branding() + compact('project', 'nextProject', 'moreProjects'));
+        $branding = $this->storefront->branding();
+        $links = ProjectLinks::for($branding['ctx'], $this->hasPageBuilder() ? $this->pages->publishedSectionsForCurrentTenant() : [], (string) $project->title);
+
+        return response()->view('sites.project-detail', $branding + compact('project', 'nextProject', 'moreProjects', 'links'));
     }
 
     private function isCentral(Request $request): bool

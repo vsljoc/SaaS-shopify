@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Site;
 
+use App\Services\StorefrontContext;
+use App\Site\Projects\ProjectLinks;
 use App\Site\Sections\RenderContext;
 
 /**
@@ -60,12 +62,38 @@ final class TemplateDemo
             $image = $ctx->image($sample['image'] ?? null);
             $out[] = (object) [
                 'id' => $count - $i, 'slug' => 'sample-'.($count - $i),
-                'title' => (string) ($sample['title'] ?? ''), 'summary' => (string) ($sample['summary'] ?? ''), 'body' => '',
+                'title' => (string) ($sample['title'] ?? ''), 'summary' => (string) ($sample['summary'] ?? ''), 'body' => (string) ($sample['body'] ?? ''),
                 'image_path' => null, 'image_url' => $image['url'] ?? null,
             ];
         }
 
         return $out;
+    }
+
+    /**
+     * What sites.project-detail needs to show one sample project in a template demo, or null when
+     * the template has no such sample.
+     *
+     * @param list<array{id: int|string, sections: array}> $pages the preset's pages, home first
+     */
+    public static function projectPage(RenderContext $ctx, array $pages, string $slug): ?array
+    {
+        $all = collect(self::projects($ctx))->values();
+        $at = $all->search(fn (object $p): bool => $p->slug === $slug);
+        if ($at === false) {
+            return null;
+        }
+        $project = $all[$at];
+        $others = $all->reject(fn (object $p): bool => $p->slug === $slug)->values();
+
+        return [
+            'ctx' => $ctx, 'site' => $ctx->site, 'template' => $ctx->template,
+            'content' => StorefrontContext::contentFromTheme($ctx->theme, (string) $ctx->site->store_name),
+            'project' => $project,
+            'nextProject' => $all[$at + 1] ?? $others->first(),
+            'moreProjects' => $others->take(2),
+            'links' => ProjectLinks::for($ctx, array_map(static fn (array $p): array => ['id' => (int) $p['id'], 'sections' => $p['sections'] ?? []], $pages), (string) $project->title),
+        ];
     }
 
     private static function styleOf(RenderContext $ctx): string

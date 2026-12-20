@@ -245,6 +245,15 @@ class SitePageRepository
             ->pluck('slug', 'id')->map(fn ($slug) => (string) $slug)->all();
     }
 
+    /** Published sections of every page visitors can open, home first. @return list<array{id: int, sections: array<int, array>}> */
+    public function publishedSectionsForCurrentTenant(): array
+    {
+        return SitePage::query()->whereNotNull('published')
+            ->where(fn ($q) => $q->where('visible', true)->orWhere('kind', SitePage::KIND_HOME))
+            ->orderBy('sort_order')->orderBy('id')->get()
+            ->map(fn (SitePage $p): array => ['id' => (int) $p->id, 'sections' => $p->published ?? []])->all();
+    }
+
     /** Page id => slug for every page (draft previews link to all of them). @return array<int, string> */
     public function slugMapForCurrentTenant(): array
     {

@@ -161,7 +161,8 @@
                             "heading": "An extraordinary range",
                             "card_icon": "none",
                             "background": "",
-                            "show_count": false
+                            "show_count": false,
+                            "cue_label": "See the car"
                         }
                     },
                     {
@@ -715,7 +716,8 @@
                             "heading": "The range",
                             "card_icon": "arrow",
                             "background": "",
-                            "show_count": false
+                            "show_count": false,
+                            "cue_label": "See the car"
                         }
                     },
                     {

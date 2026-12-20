@@ -192,7 +192,7 @@ final class SitePresets
         $projects = [];
         foreach (array_slice(is_array($samples['projects'] ?? null) ? array_values($samples['projects']) : [], 0, 6) as $p) {
             if (is_array($p) && $text($p['title'] ?? '', 120) !== '') {
-                $projects[] = ['title' => $text($p['title'], 120), 'summary' => $text($p['summary'] ?? '', 300), 'image' => $image($p['image'] ?? null)];
+                $projects[] = ['title' => $text($p['title'], 120), 'summary' => $text($p['summary'] ?? '', 300), 'body' => $text($p['body'] ?? '', 4000), 'image' => $image($p['image'] ?? null)];
             }
         }
 

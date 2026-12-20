@@ -136,12 +136,22 @@ class TemplateFormsTest extends TestCase
         }
         $this->actingAs($this->owner);
         $forms = 0;
+        $demo = '';
         foreach ($this->slugs($key) as $slug) {
             $html = $this->get('http://127.0.0.1/templates/'.$key.'/preview'.($slug === '' ? '' : '?page='.$slug))->assertOk()->getContent();
             $this->assertStringNotContainsString('action="/forms/', $html, $key.' '.$slug.': a demo never posts');
+            $demo .= $html;
             $count = substr_count($html, 'data-sf-lead-form');
             $this->assertSame($count, preg_match_all('/data-sf-lead-form\s+data-sf-inert/', $html), $key.' '.$slug.': every demo form is inert');
             $forms += $count;
+        }
+        // The cards of sample projects open in the demo too.
+        $works = preg_match_all('#href="[^"]*preview\?[^"]*page=(work%2Fsample-\d+|work/sample-\d+)"#', $demo, $m) ? array_unique($m[1]) : [];
+        if (self::projectsIn($key)) {
+            $this->assertNotEmpty($works, $key.': its project cards open');
+        }
+        foreach (array_slice($works, 0, 2) as $work) {
+            $this->get('http://127.0.0.1/templates/'.$key.'/preview?page='.$work)->assertOk()->assertSee('Ask about this');
         }
         // A stay enquiry form (Hotel 2, Devdaar) needs a searched stay, which a demo page link does not carry.
         $this->assertSame(self::TEMPLATES[$key][1] - (in_array($key, ['hotel-2', 'devdaar'], true) ? 1 : 0), $forms, $key.': forms in the demo');
@@ -175,6 +185,26 @@ class TemplateFormsTest extends TestCase
             foreach ($this->links($page) as [$href, $text]) {
                 $this->assertLinkWorks($key, $slug === '' ? 'home' : $slug, $href, $text, $host, $ids);
             }
+        }
+
+        // A project's own page (a program, a car, a case study) leads back to its list and on to the form.
+        $works = [];
+        foreach ($html as $page) {
+            foreach ($this->links($page) as [$href]) {
+                $path = (string) parse_url($href, PHP_URL_PATH);
+                if (str_starts_with($path, '/work/')) {
+                    $works[$path] = true;
+                }
+            }
+        }
+        foreach (array_slice(array_keys($works), 0, 2) as $path) {
+            $work = $this->get($host.$path)->assertOk()->getContent();
+            foreach ($this->links($work) as [$href, $text]) {
+                $this->assertLinkWorks($key, $path, $href, $text, $host, $ids);
+            }
+            $ask = array_values(array_filter($this->links($work), fn (array $l) => $l[1] === 'Ask about this'));
+            $this->assertNotEmpty($ask, $key.' '.$path.': a button to the form');
+            $this->assertStringContainsString('about=', $ask[0][0]);
         }
 
         // Every form posts to Leads; each message is kept and emailed to the owner.
@@ -290,6 +320,14 @@ class TemplateFormsTest extends TestCase
         if (is_dir(resource_path('template-packs/'.$key))) {
             $this->assertSame(0, Artisan::call('templates:import', ['keys' => [$key]]), Artisan::output());
         }
+    }
+
+    /** Whether the template lists projects whose titles open a page. */
+    private static function projectsIn(string $key): bool
+    {
+        $pack = resource_path('template-packs/'.$key.'/template.json');
+
+        return str_contains((string) file_get_contents(is_file($pack) ? $pack : resource_path('templates/'.$key.'.json')), '"type": "projects"');
     }
 
     /** Page slugs of the template's preset, in order. */

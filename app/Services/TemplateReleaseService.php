@@ -198,6 +198,7 @@ class TemplateReleaseService
                     $samples['projects'][] = [
                         'title' => (string) $project->title,
                         'summary' => (string) $project->summary,
+                        'body' => (string) $project->body,
                         'image' => $this->legacyImage((string) $project->image_path, 'w'.$project->id),
                     ];
                 }

@@ -8,7 +8,7 @@
     $tag = V::headingTag($index);
     $heading = trim((string) $settings['heading']);
     $project = $data['project'];
-    $url = $ctx->demo ? '#'.$id : $ctx->pageUrl('work/'.$project->slug);
+    $url = $ctx->projectUrl($project) ?? '#'.$id;
     $img = SiteContent::imageUrl($project);
     $titleTag = $heading !== '' ? 'h3' : $tag;
 @endphp

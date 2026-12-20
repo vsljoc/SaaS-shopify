@@ -142,7 +142,7 @@ final class StarterContent
 
             if ($kind !== 'ecommerce') {
                 $db->table('site_projects')->insert([
-                    'slug' => $slug, 'title' => $name, 'summary' => mb_substr((string) ($sample['summary'] ?? ''), 0, 360), 'body' => '',
+                    'slug' => $slug, 'title' => $name, 'summary' => mb_substr((string) ($sample['summary'] ?? ''), 0, 360), 'body' => mb_substr((string) ($sample['body'] ?? ''), 0, 4000),
                     'status' => 'published', 'image_path' => $path, 'sample' => true, 'created_at' => $at, 'updated_at' => $at,
                 ]);
                 continue;

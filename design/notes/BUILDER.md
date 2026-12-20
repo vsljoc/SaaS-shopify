@@ -216,6 +216,13 @@ words, beds, baths, size, label, `taken`, text, checklist, second picture).
 their own; items of Features and Image with text have the field `about` ("Fill in on the form"). See LEADS.md.
 In template demos, typed addresses of the template's own pages (`/contact?about=A%20visit#form`) open their demo page.
 
+### A project's own page (/work/{slug})
+
+`App\Site\Projects\ProjectLinks` reads the published sections: the breadcrumb and "See all" go to the fullest
+Projects section (with its heading and cue words), and "Ask about this" opens the first Contact form, or the one that
+lists this project as a choice, with `?about=<title>`. Without a form the button writes an email. Samples may carry a
+`body` (up to 4,000 characters), and the demo opens sample pages at `?page=work/sample-3`.
+
 Tests: tests/Feature/PropertyListTest.php.
 
 ## 6. Starter content (presets)

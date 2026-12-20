@@ -46,7 +46,7 @@
                 <ul class="sf-carousel__track" id="{{ $id }}-track" role="list" tabindex="0" aria-label="{{ $heading !== '' ? $heading : 'Projects' }}">
                     @foreach ($data['projects'] as $n => $project)
                         @php
-                            $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                            $url = $ctx->projectUrl($project);
                             $img = SiteContent::imageUrl($project);
                         @endphp
                         <li class="sf-carousel__slide{{ $n === 0 ? ' is-active' : '' }}">
@@ -68,7 +68,7 @@
             <ol class="sf-index" role="list" data-sf-index>
                 @foreach ($data['projects'] as $project)
                     @php
-                        $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                        $url = $ctx->projectUrl($project);
                         $img = SiteContent::imageUrl($project);
                     @endphp
                     <li class="sf-index__item">
@@ -82,7 +82,7 @@
         <ul class="sf-work {{ $workClass }}" role="list">
             @foreach ($data['projects'] as $project)
                 @php
-                    $url = $ctx->demo ? null : $ctx->pageUrl('work/'.$project->slug);
+                    $url = $ctx->projectUrl($project);
                     $img = SiteContent::imageUrl($project);
                 @endphp
                 <li class="sf-work__item">

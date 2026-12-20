@@ -8,7 +8,7 @@
     $total = (int) $data['total'];
     $latest = $data['latest'];
     $countHref = $ctx->href($settings['count_link']) ?? '#work';
-    $latestHref = $ctx->demo ? $countHref : $ctx->pageUrl('work/'.$latest->slug);
+    $latestHref = $ctx->projectUrl($latest) ?? $countHref;
     $email = V::email($settings['email']);
     $noun = $t === 'business' ? 'case study' : 'project';
 @endphp

@@ -200,6 +200,21 @@ final class RenderContext
     }
 
     /**
+     * A project's own page. A template demo shows the sample's page when the preview can open one
+     * (theme '_work': sample slug => address), and null otherwise.
+     */
+    public function projectUrl(object $project): ?string
+    {
+        if ($this->demo) {
+            $url = is_array($this->theme['_work'] ?? null) ? ($this->theme['_work'][$project->slug ?? ''] ?? null) : null;
+
+            return is_string($url) ? $url : null;
+        }
+
+        return $this->pageUrl('work/'.$project->slug);
+    }
+
+    /**
      * Attribute that marks an element as editable in place: data-field="headline" or, inside a
      * repeatable block, data-field="blocks.2.question". Empty outside the editor.
      */
