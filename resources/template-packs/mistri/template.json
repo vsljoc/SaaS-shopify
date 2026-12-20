@@ -1,0 +1,1276 @@
+{
+  "format": 1,
+  "key": "mistri",
+  "kind": "dynamic_website",
+  "name": "Mistri",
+  "description": "A home repair service in black and orange: pick what is broken and the form opens with the right person chosen, plus an open rate card, a photo of the trouble and safety numbers.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#f3f1ec",
+    "ink": "#16130f",
+    "accent": "#d93a00"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 33,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Mistri | Home repairs in Jaipur",
+        "seo_description": "Plumbing, electrical, AC, carpentry and painting. Pick the trouble, see the price.",
+        "sections": [
+          {
+            "id": "ms-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "What is broken?",
+              "text": "Plumbing, lights, coolers, doors and walls in Jaipur. Pick the trouble, see the price, and somebody who knows how comes to your house.",
+              "image": "asset:man",
+              "layout": "split",
+              "button_label": "Show us what is broken",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#broken"
+              },
+              "button2_label": "Call now",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "tel:+919876543210"
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#111111"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "ms-broke",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick your trouble",
+              "text": "The form opens with the right person already chosen.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "broken"
+            },
+            "blocks": [
+              {
+                "id": "ms-broke-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drops",
+                  "title": "Something drips",
+                  "text": "It is not only the sound. A slow drip is a bucket a day.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Plumbing"
+                }
+              },
+              {
+                "id": "ms-broke-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pipe",
+                  "title": "No water, or far too much",
+                  "text": "First, close the main tap. Then press the button.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Plumbing"
+                }
+              },
+              {
+                "id": "ms-broke-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fuse",
+                  "title": "The lights keep going",
+                  "text": "If it trips again and again, leave it off until we come.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Electrical"
+                }
+              },
+              {
+                "id": "ms-broke-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:meter",
+                  "title": "A switch is warm",
+                  "text": "It should never be. Please stop using that one.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Electrical"
+                }
+              },
+              {
+                "id": "ms-broke-5",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:ac",
+                  "title": "The AC blows warm air",
+                  "text": "Nine times out of ten it is dust, not gas.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "AC and cooler"
+                }
+              },
+              {
+                "id": "ms-broke-6",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:drill",
+                  "title": "A door will not close",
+                  "text": "It is the rain, or the hinge, or your nephew.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Carpentry"
+                }
+              },
+              {
+                "id": "ms-broke-7",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:wood",
+                  "title": "Something has to go on a wall",
+                  "text": "Shelf, TV, curtain rail, a very heavy mirror.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Carpentry"
+                }
+              },
+              {
+                "id": "ms-broke-8",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:paint",
+                  "title": "The wall has a stain",
+                  "text": "We find out why before we paint over it.",
+                  "button_label": "Fix this",
+                  "link": {
+                    "kind": "page",
+                    "page": "call",
+                    "url": null
+                  },
+                  "about": "Painting"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-safe",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Smell gas? Do not touch a switch",
+              "body": "<p>Open the windows, close the cylinder, go outside, and call <a href=\"tel:1906\">1906</a>. For fire, an electric shock or anything that frightens you, call <a href=\"tel:112\">112</a>. We can wait.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": "safety"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#d93a00"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "ms-rates",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The rate card",
+              "text": "For the work. Parts cost what the bill from the shop says, and you get the bill.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Coming to look costs ₹149. If we do the work, that comes off the price.",
+              "background": "surface",
+              "anchor": "rates"
+            },
+            "blocks": [
+              {
+                "id": "ms-rates-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Plumbing",
+                  "name": "Tap or washer changed",
+                  "text": "Half an hour",
+                  "price": "₹199",
+                  "diet": "none",
+                  "menus": "Plumbing",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Plumbing",
+                  "name": "Blocked sink or drain",
+                  "text": "With the machine, not with acid",
+                  "price": "₹349",
+                  "diet": "none",
+                  "menus": "Plumbing",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Plumbing",
+                  "name": "Flush tank repaired",
+                  "text": "Most makes",
+                  "price": "₹299",
+                  "diet": "none",
+                  "menus": "Plumbing",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Electrical",
+                  "name": "Switch or socket changed",
+                  "text": "Each one after the first is ₹60",
+                  "price": "₹149",
+                  "diet": "none",
+                  "menus": "Electrical",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Electrical",
+                  "name": "Fan put up or taken down",
+                  "text": "Ladder is ours",
+                  "price": "₹249",
+                  "diet": "none",
+                  "menus": "Electrical",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Electrical",
+                  "name": "Finding why it trips",
+                  "text": "Up to an hour of looking",
+                  "price": "₹399",
+                  "diet": "none",
+                  "menus": "Electrical",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-7",
+                "type": "dish",
+                "settings": {
+                  "part": "AC and cooler",
+                  "name": "AC cleaned properly",
+                  "text": "Inside and outside unit",
+                  "price": "₹599",
+                  "diet": "none",
+                  "menus": "AC",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-8",
+                "type": "dish",
+                "settings": {
+                  "part": "AC and cooler",
+                  "name": "AC put up or taken down",
+                  "text": "Up to three metres of pipe",
+                  "price": "₹1,499",
+                  "diet": "none",
+                  "menus": "AC",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Doors and walls",
+                  "name": "Door that sticks",
+                  "text": "Planed and oiled",
+                  "price": "₹299",
+                  "diet": "none",
+                  "menus": "Carpentry",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Doors and walls",
+                  "name": "Shelf or TV on a wall",
+                  "text": "Screws and plugs included",
+                  "price": "₹349",
+                  "diet": "none",
+                  "menus": "Carpentry",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ms-rates-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Doors and walls",
+                  "name": "One wall painted",
+                  "text": "Two coats, paint extra",
+                  "price": "₹1,200",
+                  "diet": "none",
+                  "menus": "Painting",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-who",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:plumber",
+              "heading": "The same four people, every time",
+              "body": "<p>Ramesh does water. Salma does wires. Joseph does anything cold. Dinesh does wood and walls.</p><p>They have worked in Jaipur for sixty-one years between them. They call before they come, and they take off their shoes.</p>",
+              "button_label": "Meet the four",
+              "button_link": {
+                "kind": "page",
+                "page": "people",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ms-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "ms-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You show us",
+                  "text": "A photo, or two lines. 'It makes a noise like a goat' is fine."
+                }
+              },
+              {
+                "id": "ms-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We ring you",
+                  "text": "With a time and a price from the card. From 8 to 8, usually inside an hour."
+                }
+              },
+              {
+                "id": "ms-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. It works, then you pay",
+                  "text": "Cash or UPI, after you have turned it on and off yourself."
+                }
+              },
+              {
+                "id": "ms-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. Thirty days",
+                  "text": "If the same thing breaks again, we come again, free."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From people with working taps",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "ms-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He fixed it in ten minutes and charged me for ten minutes.",
+                  "name": "Farah Q.",
+                  "role": "Fan, Raja Park",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "ms-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She told me the AC was fine and the filter was a crime.",
+                  "name": "Nikhil B.",
+                  "role": "AC, Vaishali Nagar",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "ms-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "Came at 4 as promised. I was the one who was late.",
+                  "name": "Usha M.",
+                  "role": "Tap, Bani Park",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you call",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "ms-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Where do you come?",
+                  "answer": "Raja Park, C-Scheme, Bani Park, Vaishali Nagar, Malviya Nagar and Mansarovar. A little outside, ask us. We like a drive."
+                }
+              },
+              {
+                "id": "ms-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can you come today?",
+                  "answer": "If you write before two, most likely. For water that will not stop, call instead of writing."
+                }
+              },
+              {
+                "id": "ms-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "What if it costs more than the card says?",
+                  "answer": "Then we stop and tell you first. You can say no and pay only for the visit."
+                }
+              },
+              {
+                "id": "ms-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Who brings the parts?",
+                  "answer": "We do, with the bill. If you already bought them, we use yours."
+                }
+              },
+              {
+                "id": "ms-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "What do you not do?",
+                  "answer": "Gas pipes, lifts, and anything above the second floor from the outside. We know people who do."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:spark",
+              "heading": "It will not fix itself",
+              "text": "It really will not. We have checked.",
+              "button_label": "Show us what is broken",
+              "button_link": {
+                "kind": "page",
+                "page": "call",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "call",
+        "title": "Get it fixed",
+        "seo_title": "Show us what is broken | Mistri",
+        "seo_description": "Send a photo and a time. We ring back with a price.",
+        "sections": [
+          {
+            "id": "ms-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Show us what is broken",
+              "text": "Send a photo if you can. We ring back with a time and a price, usually within the hour, between 8 and 8.",
+              "email": "kaam@mistri.example",
+              "phone": "+91 98765 43210",
+              "address": "Mistri\nShop 14, Raja Park, Jaipur 302004\nEvery day, 8 to 8",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Raja+Park+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Plumbing\nElectrical\nAC and cooler\nCarpentry\nPainting\nI don't know, please look",
+              "form_choice_label": "What kind of trouble?",
+              "form_date": true,
+              "submit_label": "Send it to the mistri",
+              "success_text": "Got it! We will ring you soon with a time and a price. If water is still coming, close the main tap now.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "tell",
+              "form_phone_required": true,
+              "form_choices2": "As soon as possible\nToday, after work\nTomorrow morning\nThis weekend\nOn the day I choose",
+              "form_choice2_label": "When?",
+              "form_date_label": "A day that suits you",
+              "form_photo": true,
+              "form_photo_label": "A photo of it"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ms-wait",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "While you wait",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ms-wait-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Water",
+                  "text": "Close the main tap. It is usually near the meter or under the tank, and it turns to the right."
+                }
+              },
+              {
+                "id": "ms-wait-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Lights",
+                  "text": "Turn the main switch off. Do not touch a switch with wet hands, even once."
+                }
+              },
+              {
+                "id": "ms-wait-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "AC",
+                  "text": "Turn it off at the wall, and let the ice melt. Do not break it off."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "people",
+        "title": "The four",
+        "seo_title": "The four | Mistri",
+        "seo_description": "Ramesh, Salma, Joseph and Dinesh.",
+        "sections": [
+          {
+            "id": "ms-p",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:man",
+              "heading": "Ramesh started with one bag",
+              "body": "<p>In 1998 he had a bicycle, a bag and eleven tools. He still has nine of them.</p><p>Now there are four of them, two scooters and a van. There is no call centre. When you ring, one of the four picks up, sometimes from under a sink.</p>",
+              "button_label": "Show us what is broken",
+              "button_link": {
+                "kind": "page",
+                "page": "call",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ms-four",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "The four",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ms-four-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Ramesh",
+                  "subtitle": "Water",
+                  "text": "Can hear a leak through a wall."
+                }
+              },
+              {
+                "id": "ms-four-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Salma",
+                  "subtitle": "Wires",
+                  "text": "Holds a licence, and a very low opinion of tape."
+                }
+              },
+              {
+                "id": "ms-four-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Joseph",
+                  "subtitle": "Cold things",
+                  "text": "Busy from April to July. Be kind to him."
+                }
+              },
+              {
+                "id": "ms-four-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Dinesh",
+                  "subtitle": "Wood and walls",
+                  "text": "Measures twice. Will not be hurried."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ms-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the van",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ms-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:wrench",
+                  "caption": "One of the nine",
+                  "category": ""
+                }
+              },
+              {
+                "id": "ms-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tap",
+                  "caption": "Monday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "ms-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:meter",
+                  "caption": "Salma's favourite",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Mistri",
+        "description": "Plumbing, electrical, AC, carpentry and painting at your home in Jaipur, with the prices written down."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#f3f1ec",
+          "ink": "#16130f",
+          "accent": "#d93a00"
+        },
+        "heading_font": "montserrat",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 8,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "What is broken?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#broken"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Rate card",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#rates"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "How it goes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "The four",
+            "link": {
+              "kind": "page",
+              "page": "people",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Show us what is broken",
+            "link": {
+              "kind": "page",
+              "page": "call",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The four",
+            "link": {
+              "kind": "page",
+              "page": "people",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Mistri",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Get it fixed",
+            "cta_link": {
+              "kind": "page",
+              "page": "call",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Mistri",
+            "text": "Every day, 8 to 8. Smell gas? Call 1906 first.",
+            "email": "kaam@mistri.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shop 14, Raja Park\nJaipur 302004",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, something is broken. Here is a photo:",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Pick your trouble",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#broken"
+                },
+                "label_2": "Rate card",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#rates"
+                },
+                "label_3": "Smell gas?",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#safety"
+                },
+                "label_4": "Questions",
+                "link_4": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "man": {
+        "path": "assets/man-1600.webp",
+        "widths": {
+          "400": "assets/man-400.webp",
+          "800": "assets/man-800.webp",
+          "1200": "assets/man-1200.webp",
+          "1600": "assets/man-1600.webp"
+        },
+        "alt": "A bearded man in a beige shirt leaning over a repair",
+        "mime": "image/webp",
+        "name": "man.jpg",
+        "bytes": 104770,
+        "width": 1600,
+        "height": 1068
+      },
+      "tap": {
+        "path": "assets/tap-1600.webp",
+        "widths": {
+          "400": "assets/tap-400.webp",
+          "800": "assets/tap-800.webp",
+          "1200": "assets/tap-1200.webp",
+          "1600": "assets/tap-1600.webp"
+        },
+        "alt": "A brass tap with a red handle, dripping",
+        "mime": "image/webp",
+        "name": "tap.jpg",
+        "bytes": 40584,
+        "width": 1600,
+        "height": 1118
+      },
+      "drops": {
+        "path": "assets/drops-1600.webp",
+        "widths": {
+          "400": "assets/drops-400.webp",
+          "800": "assets/drops-800.webp",
+          "1200": "assets/drops-1200.webp",
+          "1600": "assets/drops-1600.webp"
+        },
+        "alt": "A drop of water hanging from a bathroom tap",
+        "mime": "image/webp",
+        "name": "drops.jpg",
+        "bytes": 36234,
+        "width": 1600,
+        "height": 1085
+      },
+      "pipe": {
+        "path": "assets/pipe-1600.webp",
+        "widths": {
+          "400": "assets/pipe-400.webp",
+          "800": "assets/pipe-800.webp",
+          "1200": "assets/pipe-1200.webp",
+          "1600": "assets/pipe-1600.webp"
+        },
+        "alt": "Two hands turning an old brass valve",
+        "mime": "image/webp",
+        "name": "pipe.jpg",
+        "bytes": 59620,
+        "width": 1600,
+        "height": 2399
+      },
+      "plumber": {
+        "path": "assets/plumber-1600.webp",
+        "widths": {
+          "400": "assets/plumber-400.webp",
+          "800": "assets/plumber-800.webp",
+          "1200": "assets/plumber-1200.webp",
+          "1600": "assets/plumber-1600.webp"
+        },
+        "alt": "A plumber in a blue shirt working on a wall tap",
+        "mime": "image/webp",
+        "name": "plumber.jpg",
+        "bytes": 85656,
+        "width": 1600,
+        "height": 2400
+      },
+      "fuse": {
+        "path": "assets/fuse-1600.webp",
+        "widths": {
+          "400": "assets/fuse-400.webp",
+          "800": "assets/fuse-800.webp",
+          "1200": "assets/fuse-1200.webp",
+          "1600": "assets/fuse-1600.webp"
+        },
+        "alt": "Hands working inside an open fuse box",
+        "mime": "image/webp",
+        "name": "fuse.jpg",
+        "bytes": 60376,
+        "width": 1600,
+        "height": 900
+      },
+      "meter": {
+        "path": "assets/meter-1600.webp",
+        "widths": {
+          "400": "assets/meter-400.webp",
+          "800": "assets/meter-800.webp",
+          "1200": "assets/meter-1200.webp",
+          "1600": "assets/meter-1600.webp"
+        },
+        "alt": "A yellow and black multimeter with its wires",
+        "mime": "image/webp",
+        "name": "meter.jpg",
+        "bytes": 135082,
+        "width": 1600,
+        "height": 1067
+      },
+      "ac": {
+        "path": "assets/ac-1600.webp",
+        "widths": {
+          "400": "assets/ac-400.webp",
+          "800": "assets/ac-800.webp",
+          "1200": "assets/ac-1200.webp",
+          "1600": "assets/ac-1600.webp"
+        },
+        "alt": "A technician in a blue shirt fitting an air conditioner",
+        "mime": "image/webp",
+        "name": "ac.jpg",
+        "bytes": 110372,
+        "width": 1600,
+        "height": 2400
+      },
+      "drill": {
+        "path": "assets/drill-1600.webp",
+        "widths": {
+          "400": "assets/drill-400.webp",
+          "800": "assets/drill-800.webp",
+          "1200": "assets/drill-1200.webp",
+          "1600": "assets/drill-1600.webp"
+        },
+        "alt": "A carpenter drilling into wood",
+        "mime": "image/webp",
+        "name": "drill.jpg",
+        "bytes": 144316,
+        "width": 1600,
+        "height": 1067
+      },
+      "paint": {
+        "path": "assets/paint-1600.webp",
+        "widths": {
+          "400": "assets/paint-400.webp",
+          "800": "assets/paint-800.webp",
+          "1200": "assets/paint-1200.webp",
+          "1600": "assets/paint-1600.webp"
+        },
+        "alt": "A paint roller halfway across a wall",
+        "mime": "image/webp",
+        "name": "paint.jpg",
+        "bytes": 29146,
+        "width": 1600,
+        "height": 1200
+      },
+      "wood": {
+        "path": "assets/wood-1600.webp",
+        "widths": {
+          "400": "assets/wood-400.webp",
+          "800": "assets/wood-800.webp",
+          "1200": "assets/wood-1200.webp",
+          "1600": "assets/wood-1600.webp"
+        },
+        "alt": "A drill bit going into a board",
+        "mime": "image/webp",
+        "name": "wood.jpg",
+        "bytes": 107226,
+        "width": 1600,
+        "height": 1064
+      },
+      "wrench": {
+        "path": "assets/wrench-1600.webp",
+        "widths": {
+          "400": "assets/wrench-400.webp",
+          "800": "assets/wrench-800.webp",
+          "1200": "assets/wrench-1200.webp",
+          "1600": "assets/wrench-1600.webp"
+        },
+        "alt": "A red wrench on a folded cloth",
+        "mime": "image/webp",
+        "name": "wrench.jpg",
+        "bytes": 117172,
+        "width": 1600,
+        "height": 917
+      },
+      "spark": {
+        "path": "assets/spark-1600.webp",
+        "widths": {
+          "400": "assets/spark-400.webp",
+          "800": "assets/spark-800.webp",
+          "1200": "assets/spark-1200.webp",
+          "1600": "assets/spark-1600.webp"
+        },
+        "alt": "An electrician in a yellow helmet and gloves",
+        "mime": "image/webp",
+        "name": "spark.jpg",
+        "bytes": 59594,
+        "width": 1600,
+        "height": 1068
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
