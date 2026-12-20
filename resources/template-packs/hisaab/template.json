@@ -1,0 +1,1046 @@
+{
+  "format": 1,
+  "key": "hisaab",
+  "kind": "dynamic_website",
+  "name": "Hisaab",
+  "description": "A tax and accounts office in lilac and plum: visitors say who they are and the form opens filled in, with dates that cost money, open fees and a list of what to bring.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#eee9f8",
+    "ink": "#201a3a",
+    "accent": "#5b2a86"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 31,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Hisaab | Tax, GST and accounts in Indore",
+        "seo_description": "For salaried people, freelancers and shops. One fee, told to you first.",
+        "sections": [
+          {
+            "id": "hb-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Bring the shoebox. We will sort it out",
+              "text": "Tax, GST and monthly accounts for shops, freelancers and families in Indore. One fee, told to you first, and a person who picks up the phone.",
+              "image": "asset:bundle",
+              "layout": "split",
+              "button_label": "Ask for a call",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "button2_label": "See the fees",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#fees"
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#eee9f8"
+              }
+            }
+          },
+          {
+            "id": "hb-who",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Which one are you?",
+              "text": "Press yours. The form opens with it filled in.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "who"
+            },
+            "blocks": [
+              {
+                "id": "hb-who-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:calc",
+                  "title": "I have a salary",
+                  "text": "One form, one evening, and we tell you what you forgot to claim.",
+                  "button_label": "This is me",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "I have a salary"
+                }
+              },
+              {
+                "id": "hb-who-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:meet",
+                  "title": "I work for myself",
+                  "text": "Invoices, advance tax, and what you can honestly call an expense.",
+                  "button_label": "This is me",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "I work for myself"
+                }
+              },
+              {
+                "id": "hb-who-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:shop",
+                  "title": "I run a shop",
+                  "text": "GST every month, and a set of books you can read.",
+                  "button_label": "This is me",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "I run a shop"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hb-dates",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Dates that cost money",
+              "text": "The government moves these now and then. We write to our clients when it does.",
+              "layout": "lines",
+              "link_label": "Let us remember them",
+              "link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "dates"
+            },
+            "blocks": [
+              {
+                "id": "hb-dates-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Every month, by the 7th",
+                  "title": "Tax you deducted from others",
+                  "text": "If you pay rent, salaries or contractors above the limit.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=A%20monthly%20date"
+                  }
+                }
+              },
+              {
+                "id": "hb-dates-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Every month, by the 11th and 20th",
+                  "title": "GST returns",
+                  "text": "First what you sold, then what you owe. Small businesses may file every quarter.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=GST%20returns"
+                  }
+                }
+              },
+              {
+                "id": "hb-dates-3",
+                "type": "entry",
+                "settings": {
+                  "date": "15 March",
+                  "title": "Last part of advance tax",
+                  "text": "If you owe more than ₹10,000 in the year. There are three earlier dates too.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Advance%20tax"
+                  }
+                }
+              },
+              {
+                "id": "hb-dates-4",
+                "type": "entry",
+                "settings": {
+                  "date": "31 July",
+                  "title": "Income tax return, for most salaried people",
+                  "text": "Do it in June. The website is calmer, and so are we.",
+                  "tag": "The famous one",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=My%20income%20tax%20return"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hb-fees",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What it costs",
+              "text": "Before tax. If your case needs more, we say so before we start, not after.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "The first call is free and takes about fifteen minutes.",
+              "background": "",
+              "anchor": "fees"
+            },
+            "blocks": [
+              {
+                "id": "hb-fees-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Once a year",
+                  "name": "Return, one salary",
+                  "text": "One employer, one house, the usual",
+                  "price": "₹900",
+                  "diet": "none",
+                  "menus": "Family",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Once a year",
+                  "name": "Return, salary and more",
+                  "text": "Shares, a second house, or a job change",
+                  "price": "₹2,200",
+                  "diet": "none",
+                  "menus": "Family",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Once a year",
+                  "name": "Return, working for yourself",
+                  "text": "With a simple profit and loss page",
+                  "price": "₹4,500",
+                  "diet": "none",
+                  "menus": "Business",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "GST returns",
+                  "text": "Up to 100 bills. We collect them on WhatsApp",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "Business",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Books and GST",
+                  "text": "We keep the books and explain them once a month",
+                  "price": "₹4,000",
+                  "diet": "none",
+                  "menus": "Business",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Every month",
+                  "name": "Salaries",
+                  "text": "Up to ten people, with payslips",
+                  "price": "₹1,200",
+                  "diet": "none",
+                  "menus": "Business",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-7",
+                "type": "dish",
+                "settings": {
+                  "part": "When it happens",
+                  "name": "A letter from the tax office",
+                  "text": "We read it and tell you if you need to worry. Often, no",
+                  "price": "₹500",
+                  "diet": "none",
+                  "menus": "Family, Business",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hb-fees-8",
+                "type": "dish",
+                "settings": {
+                  "part": "When it happens",
+                  "name": "Registering for GST",
+                  "text": "Including the trip for your papers",
+                  "price": "₹2,500",
+                  "diet": "none",
+                  "menus": "Business",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "hb-bring",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What to bring",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "bring"
+            },
+            "blocks": [
+              {
+                "id": "hb-bring-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For a salary",
+                  "text": "Form 16 from your office, bank interest for the year, and rent or home loan papers."
+                }
+              },
+              {
+                "id": "hb-bring-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For your own work",
+                  "text": "Bank statements, the bills you sent, and the bills you paid."
+                }
+              },
+              {
+                "id": "hb-bring-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For a shop",
+                  "text": "Sales and purchase bills, last year's return, and the login for GST, which you type in yourself."
+                }
+              },
+              {
+                "id": "hb-bring-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Not sure?",
+                  "text": "Bring everything. We have seen worse shoeboxes than yours."
+                }
+              }
+            ]
+          },
+          {
+            "id": "hb-why",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:ledger",
+              "heading": "We write it so you can read it",
+              "body": "<p>Once a month you get one page. What came in, what went out, what you owe, and one sentence about what we would do.</p><p>If you do not understand a line, that is our mistake, and we write it again.</p>",
+              "button_label": "Meet the office",
+              "button_link": {
+                "kind": "page",
+                "page": "office",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#5b2a86"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "hb-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "People ask us",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "hb-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Should I send my papers through this form?",
+                  "answer": "No. Please do not send PAN, Aadhaar or passwords here. We will give you a safe way to share papers after we have talked."
+                }
+              },
+              {
+                "id": "hb-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "I missed a date. Is it bad?",
+                  "answer": "Usually it is a fee and some interest, and it grows. Call us today instead of next week."
+                }
+              },
+              {
+                "id": "hb-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do I have to come to Indore?",
+                  "answer": "No. Half of our clients have never seen our stairs."
+                }
+              },
+              {
+                "id": "hb-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can you promise me a refund?",
+                  "answer": "No, and please be careful with anyone who does. We can promise that it will be right."
+                }
+              },
+              {
+                "id": "hb-faq-5",
+                "type": "question",
+                "settings": {
+                  "question": "Can I leave whenever I like?",
+                  "answer": "Yes. You get all your books and files, in order, on the same day."
+                }
+              }
+            ]
+          },
+          {
+            "id": "hb-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:files",
+              "heading": "It is only paper",
+              "text": "Fifteen minutes on the phone, and you will know what to do first.",
+              "button_label": "Ask for a call",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "overlay": 60,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask for a call",
+        "seo_title": "Ask for a call | Hisaab",
+        "seo_description": "Tell us who you are and when to ring. The first call is free.",
+        "sections": [
+          {
+            "id": "hb-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a call",
+              "text": "Tell us a little and when to ring. No papers yet, please, only words.",
+              "email": "office@hisaab.example",
+              "phone": "+91 98765 43210",
+              "address": "Hisaab\n2nd floor, Sapna Sangeeta Road\nIndore 452001\nMonday to Saturday, 10 to 7",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Sapna+Sangeeta+Road+Indore"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "I have a salary\nI work for myself\nI run a shop\nI got a letter from the tax office\nI missed a date\nSomething else",
+              "form_choice_label": "Who are you?",
+              "form_date": true,
+              "submit_label": "Please call me",
+              "success_text": "Thank you! We will ring at the time you chose. Nothing to prepare.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "call",
+              "form_choices2": "In the morning\nAfter lunch\nAfter six",
+              "form_choice2_label": "When can we ring?",
+              "form_date_label": "Which day?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "hb-next",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What happens next",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "hb-next-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. We talk",
+                  "text": "Fifteen minutes, free. You tell, we ask."
+                }
+              },
+              {
+                "id": "hb-next-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. You get a list and a fee",
+                  "text": "The same day, in writing. Both are short."
+                }
+              },
+              {
+                "id": "hb-next-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. We do it, and you check",
+                  "text": "Nothing is filed until you have said yes."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "office",
+        "title": "The office",
+        "seo_title": "The office | Hisaab",
+        "seo_description": "Five people, two floors up, who keep your books.",
+        "sections": [
+          {
+            "id": "hb-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:owner",
+              "heading": "Two floors up, kettle on the left",
+              "body": "<p>Nitin Solanki started doing his uncle's books at sixteen, in pencil. He still does them, now for a fee of one box of poha a month.</p><p>There are five of us. You will always speak to the same one, and you will know their name.</p>",
+              "button_label": "Ask for a call",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "hb-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "How we work",
+              "body": "<p>We tell you the fee before we begin.</p><p>We never ask for your passwords. You type them, we look away.</p><p>If something is not allowed, we say so, even when you were hoping we would not.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "hb-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The office",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "hb-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:drawer",
+                  "caption": "Where things are",
+                  "category": ""
+                }
+              },
+              {
+                "id": "hb-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:old",
+                  "caption": "Where things were",
+                  "category": ""
+                }
+              },
+              {
+                "id": "hb-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:calc",
+                  "caption": "Still the fastest",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Hisaab",
+        "description": "Tax, GST and monthly accounts in Indore, in words you can read."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#eee9f8",
+          "ink": "#201a3a",
+          "accent": "#5b2a86"
+        },
+        "heading_font": "lora",
+        "body_font": "instrument-sans",
+        "base_size": 17,
+        "radius": 10,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Which one are you?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#who"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Dates",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#dates"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Fees",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#fees"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "The office",
+            "link": {
+              "kind": "page",
+              "page": "office",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a call",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The office",
+            "link": {
+              "kind": "page",
+              "page": "office",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Hisaab",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a call",
+            "cta_link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Hisaab",
+            "text": "Dates and limits change. Please check with us before you act on anything here.",
+            "email": "office@hisaab.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Sapna Sangeeta Road\nIndore 452001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a tax question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Dates that cost money",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#dates"
+                },
+                "label_2": "Fees",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#fees"
+                },
+                "label_3": "What to bring",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#bring"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "files": {
+        "path": "assets/files-1600.webp",
+        "widths": {
+          "400": "assets/files-400.webp",
+          "800": "assets/files-800.webp",
+          "1200": "assets/files-1200.webp",
+          "1600": "assets/files-1600.webp"
+        },
+        "alt": "Tall stacks of paper files in an office",
+        "mime": "image/webp",
+        "name": "files.jpg",
+        "bytes": 100976,
+        "width": 1600,
+        "height": 1067
+      },
+      "drawer": {
+        "path": "assets/drawer-1600.webp",
+        "widths": {
+          "400": "assets/drawer-400.webp",
+          "800": "assets/drawer-800.webp",
+          "1200": "assets/drawer-1200.webp",
+          "1600": "assets/drawer-1600.webp"
+        },
+        "alt": "An open filing drawer full of folders",
+        "mime": "image/webp",
+        "name": "drawer.jpg",
+        "bytes": 62150,
+        "width": 1600,
+        "height": 1065
+      },
+      "ledger": {
+        "path": "assets/ledger-1600.webp",
+        "widths": {
+          "400": "assets/ledger-400.webp",
+          "800": "assets/ledger-800.webp",
+          "1200": "assets/ledger-1200.webp",
+          "1600": "assets/ledger-1600.webp"
+        },
+        "alt": "An old handwritten ledger with a pencil on top",
+        "mime": "image/webp",
+        "name": "ledger.jpg",
+        "bytes": 59686,
+        "width": 1600,
+        "height": 1201
+      },
+      "calc": {
+        "path": "assets/calc-1600.webp",
+        "widths": {
+          "400": "assets/calc-400.webp",
+          "800": "assets/calc-800.webp",
+          "1200": "assets/calc-1200.webp",
+          "1600": "assets/calc-1600.webp"
+        },
+        "alt": "A calculator and a pen on a page of figures",
+        "mime": "image/webp",
+        "name": "calc.jpg",
+        "bytes": 42858,
+        "width": 1600,
+        "height": 1067
+      },
+      "owner": {
+        "path": "assets/owner-1600.webp",
+        "widths": {
+          "400": "assets/owner-400.webp",
+          "800": "assets/owner-800.webp",
+          "1200": "assets/owner-1200.webp",
+          "1600": "assets/owner-1600.webp"
+        },
+        "alt": "A man in a blue shirt with his arms folded, in an office",
+        "mime": "image/webp",
+        "name": "owner.jpg",
+        "bytes": 59892,
+        "width": 1600,
+        "height": 1067
+      },
+      "meet": {
+        "path": "assets/meet-1600.webp",
+        "widths": {
+          "400": "assets/meet-400.webp",
+          "800": "assets/meet-800.webp",
+          "1200": "assets/meet-1200.webp",
+          "1600": "assets/meet-1600.webp"
+        },
+        "alt": "A woman with glasses smiling across a desk",
+        "mime": "image/webp",
+        "name": "meet.jpg",
+        "bytes": 68262,
+        "width": 1600,
+        "height": 900
+      },
+      "shop": {
+        "path": "assets/shop-1600.webp",
+        "widths": {
+          "400": "assets/shop-400.webp",
+          "800": "assets/shop-800.webp",
+          "1200": "assets/shop-1200.webp",
+          "1600": "assets/shop-1600.webp"
+        },
+        "alt": "A shopkeeper writing in a notebook at his counter",
+        "mime": "image/webp",
+        "name": "shop.jpg",
+        "bytes": 73880,
+        "width": 1600,
+        "height": 1372
+      },
+      "old": {
+        "path": "assets/old-1600.webp",
+        "widths": {
+          "400": "assets/old-400.webp",
+          "800": "assets/old-800.webp",
+          "1200": "assets/old-1200.webp",
+          "1600": "assets/old-1600.webp"
+        },
+        "alt": "Old account books with worn leather covers",
+        "mime": "image/webp",
+        "name": "old.jpg",
+        "bytes": 91688,
+        "width": 1600,
+        "height": 1065
+      },
+      "bundle": {
+        "path": "assets/bundle-1600.webp",
+        "widths": {
+          "400": "assets/bundle-400.webp",
+          "800": "assets/bundle-800.webp",
+          "1200": "assets/bundle-1200.webp",
+          "1600": "assets/bundle-1600.webp"
+        },
+        "alt": "A leaning pile of old papers by a window",
+        "mime": "image/webp",
+        "name": "bundle.jpg",
+        "bytes": 123180,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
