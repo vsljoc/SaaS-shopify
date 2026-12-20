@@ -1,0 +1,1237 @@
+{
+  "format": 1,
+  "key": "subah",
+  "kind": "ecommerce",
+  "name": "Subah",
+  "description": "A bakery shop in pistachio and cherry: what leaves the oven at which hour, bread to order for the next morning, and a cake form that takes a picture and a date.",
+  "style": "ecommerce-modern-store",
+  "palette": {
+    "canvas": "#fbfdf6",
+    "surface": "#e2efcd",
+    "ink": "#3b1d14",
+    "accent": "#b3164f"
+  },
+  "based_on": "ecommerce-modern-store",
+  "sort_order": 24,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Subah | Bakery in Bandra, Mumbai",
+        "seo_description": "Croissants, sourdough, cookies and cakes, baked every morning.",
+        "sections": [
+          {
+            "id": "su-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Out of the oven at six",
+              "text": "Butter croissants, sourdough and birthday cakes, baked every morning in a small shop in Bandra.",
+              "image": "asset:tray",
+              "layout": "split",
+              "button_label": "See what is baked today",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "button2_label": "Order a cake",
+              "button2_link": {
+                "kind": "page",
+                "page": "cakes",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e2efcd"
+              }
+            }
+          },
+          {
+            "id": "su-oven",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "When to come",
+              "text": "Bread has a best time of day. Here is ours.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "oven"
+            },
+            "blocks": [
+              {
+                "id": "su-oven-1",
+                "type": "entry",
+                "settings": {
+                  "date": "6:00",
+                  "title": "Croissants",
+                  "text": "The first tray is for people on their way to work. Say good morning, or do not.",
+                  "tag": "",
+                  "image": "asset:one",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "su-oven-2",
+                "type": "entry",
+                "settings": {
+                  "date": "7:30",
+                  "title": "Sourdough",
+                  "text": "Proved for eighteen hours. Wait twenty minutes before you cut it, if you can.",
+                  "tag": "",
+                  "image": "asset:rack",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "su-oven-3",
+                "type": "entry",
+                "settings": {
+                  "date": "9:00",
+                  "title": "Buns and pav",
+                  "text": "Soft ones. They go in an hour.",
+                  "tag": "",
+                  "image": "asset:rolls",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "su-oven-4",
+                "type": "entry",
+                "settings": {
+                  "date": "16:00",
+                  "title": "Cookies, again",
+                  "text": "Timed for school pick-up. This is not an accident.",
+                  "tag": "Still warm",
+                  "image": "asset:cookies",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "su-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "Baked today",
+              "text": "Order before nine in the evening and it is at your door by eight the next morning.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "surface",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "su-cakes",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Cakes for a day that matters",
+              "text": "Tell us the day and the name to write on it. Two days is enough for most cakes.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "Order a cake",
+              "link": {
+                "kind": "page",
+                "page": "cakes",
+                "url": null
+              },
+              "background": "",
+              "anchor": "cakes"
+            },
+            "blocks": [
+              {
+                "id": "su-cakes-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:cake",
+                  "title": "Pink cherry drip",
+                  "subtitle": "From ₹1,450",
+                  "text": "Vanilla sponge, cherry jam, and sprinkles under protest.",
+                  "button_label": "Order this one",
+                  "link": {
+                    "kind": "page",
+                    "page": "cakes",
+                    "url": null
+                  },
+                  "about": "Pink cherry drip"
+                }
+              },
+              {
+                "id": "su-cakes-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:choco",
+                  "title": "Chocolate drip",
+                  "subtitle": "From ₹1,600",
+                  "text": "Vanilla cream outside, dark chocolate sponge inside.",
+                  "button_label": "Order this one",
+                  "link": {
+                    "kind": "page",
+                    "page": "cakes",
+                    "url": null
+                  },
+                  "about": "Chocolate drip"
+                }
+              },
+              {
+                "id": "su-cakes-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:slice",
+                  "title": "Four-layer cherry chocolate",
+                  "subtitle": "From ₹1,900",
+                  "text": "For people who say they only want a small piece.",
+                  "button_label": "Order this one",
+                  "link": {
+                    "kind": "page",
+                    "page": "cakes",
+                    "url": null
+                  },
+                  "about": "Four-layer cherry chocolate"
+                }
+              }
+            ]
+          },
+          {
+            "id": "su-me",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dough",
+              "heading": "Flour, water, salt, and getting up at two",
+              "body": "<p>Rukhsar and Dev met in a hotel kitchen in 2014 and agreed on one thing: nobody there was allowed to bake slowly.</p><p>Here the dough decides. When it is late, we put a note on the door and make you a chai.</p>",
+              "button_label": "More about us",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#b3164f"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "su-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the queue",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "su-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I moved house and now live further away. I still come. It is a problem.",
+                  "name": "Kavita S.",
+                  "role": "Croissants, most days",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "su-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "They wrote my daughter's name right. First time in seven birthdays.",
+                  "name": "Aaliyah K.",
+                  "role": "Pink cherry drip",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "su-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The sourdough was still singing when I got home.",
+                  "name": "Joel D.",
+                  "role": "Country sourdough",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "su-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you ask",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "su-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you bake without eggs?",
+                  "answer": "All breads, the crinkle cookies and any cake can be made without eggs. Choose it on the cake form, or ask."
+                }
+              },
+              {
+                "id": "su-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is there anything without gluten?",
+                  "answer": "No. There is flour in the air here, so we cannot promise it."
+                }
+              },
+              {
+                "id": "su-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "How early must I order a cake?",
+                  "answer": "Two days. Three for anything with a picture, a figure or more than one tier."
+                }
+              },
+              {
+                "id": "su-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "How do I keep bread?",
+                  "answer": "Cut side down on a board for two days. After that, toast."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "cakes",
+        "title": "Cakes",
+        "seo_title": "Order a cake | Subah",
+        "seo_description": "Choose a cake, a size and a day, or send a picture of what you have in mind.",
+        "sections": [
+          {
+            "id": "su-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Order a cake",
+              "text": "Choose a cake and a day. We write back the same day with a price and a photo of the last one we made.",
+              "email": "hello@subah.example",
+              "phone": "+91 98765 43210",
+              "address": "Subah Bakery\nChapel Road, Bandra West\nMumbai 400050\nEvery day, 6 to 9",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Chapel+Road+Bandra+West"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Pink cherry drip\nChocolate drip\nFour-layer cherry chocolate\nSomething I have a picture of",
+              "form_choice_label": "Which cake?",
+              "form_date": true,
+              "submit_label": "Send the order",
+              "success_text": "Thank you! We will write back today with a price. The order is fixed once you say yes.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "order",
+              "form_choices2": "Half a kilo, feeds 5\nOne kilo, feeds 10\nTwo kilos, feeds 20\nBigger than that",
+              "form_choice2_label": "How big?",
+              "form_date_label": "The day you need it",
+              "form_photo": true,
+              "form_photo_label": "A picture of what you have in mind"
+            },
+            "blocks": []
+          },
+          {
+            "id": "su-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it works",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "su-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You tell us",
+                  "text": "The name on it, the colours, and who cannot eat what."
+                }
+              },
+              {
+                "id": "su-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We send a price",
+                  "text": "The same day. You pay half to book it."
+                }
+              },
+              {
+                "id": "su-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. We bake it that morning",
+                  "text": "Never the night before."
+                }
+              },
+              {
+                "id": "su-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. You collect, or we bring it",
+                  "text": "By car, on somebody's lap, anywhere from Colaba to Borivali."
+                }
+              }
+            ]
+          },
+          {
+            "id": "su-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Lately",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "su-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:birthday",
+                  "caption": "For a first birthday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "su-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mousse",
+                  "caption": "For an office that won something",
+                  "category": ""
+                }
+              },
+              {
+                "id": "su-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cake",
+                  "caption": "For Aaliyah's daughter",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Subah",
+        "seo_description": "Two bakers, eleven things, and a day that starts at two.",
+        "sections": [
+          {
+            "id": "su-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:flour",
+              "heading": "Before the sun",
+              "body": "<p>Subah is morning. Ours starts at two, when the only other people awake on Chapel Road are the fishermen and one very talkative cat.</p><p>We make eleven things. When we want to add one, we have to drop one. It has kept us honest.</p>",
+              "button_label": "See what is baked today",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "su-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What goes in",
+              "body": "<p>Flour from a mill in Khapoli. Butter, never margarine. Eggs from a farm that sends us photographs of the hens.</p><p>What is left at nine goes to the night shelter on Hill Road, every night since we opened.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "su-ag",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "su-ag-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:window",
+                  "caption": "Half past five",
+                  "category": ""
+                }
+              },
+              {
+                "id": "su-ag-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mix",
+                  "caption": "Tomorrow's dough",
+                  "category": ""
+                }
+              },
+              {
+                "id": "su-ag-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:loaves",
+                  "caption": "By noon these are gone",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Find us | Subah",
+        "seo_description": "Chapel Road, Bandra West. Every day from 6 to 9.",
+        "sections": [
+          {
+            "id": "su-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Find us",
+              "text": "Follow the smell, or use the map.",
+              "email": "hello@subah.example",
+              "phone": "+91 98765 43210",
+              "address": "Subah Bakery\nChapel Road, Bandra West\nMumbai 400050\nEvery day, 6 to 9",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Chapel+Road+Bandra+West"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "An order\nBread for my cafe\nA baking class\nSomething else",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send",
+              "success_text": "Thank you! We answer between bakes, usually by noon.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Subah",
+        "seo_description": "How bread and cakes reach you, and what happens when something goes wrong.",
+        "sections": [
+          {
+            "id": "su-sh",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>We deliver bread and cookies across Mumbai between 7 and 9 in the morning. Order by nine the evening before. Delivery is free above ₹800.</p><p>Cakes are brought by hand at the time you choose.</p><p>If something arrives squashed or wrong, send us a picture the same day. We bake it again or return your money, whichever you like.</p><p>You can cancel a bread order until nine the evening before, and a cake until two days before.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Subah",
+        "description": "A small bakery in Bandra. Bread by six, cakes to order."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfdf6",
+          "surface": "#e2efcd",
+          "ink": "#3b1d14",
+          "accent": "#b3164f"
+        },
+        "heading_font": "abril-fatface",
+        "body_font": "dm-sans",
+        "base_size": 17,
+        "radius": 18,
+        "button": "pill",
+        "motion": "fade-up",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Shop",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Oven times",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#oven"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Cakes",
+            "link": {
+              "kind": "page",
+              "page": "cakes",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Find us",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Order a cake",
+            "link": {
+              "kind": "page",
+              "page": "cakes",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Find us",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Subah",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Subah",
+            "text": "Bread by six, every day of the year except the day after Diwali.",
+            "email": "hello@subah.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Chapel Road, Bandra West\nMumbai 400050",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Subah, I'd like to order",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Shop",
+                "label_1": "Everything baked today",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "When to come",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#oven"
+                },
+                "label_3": "Before you ask",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "tray": {
+        "path": "assets/tray-1600.webp",
+        "widths": {
+          "400": "assets/tray-400.webp",
+          "800": "assets/tray-800.webp",
+          "1200": "assets/tray-1200.webp",
+          "1600": "assets/tray-1600.webp"
+        },
+        "alt": "Croissants fresh from the oven, seen from above",
+        "mime": "image/webp",
+        "name": "tray.jpg",
+        "bytes": 219750,
+        "width": 1600,
+        "height": 1067
+      },
+      "window": {
+        "path": "assets/window-1600.webp",
+        "widths": {
+          "400": "assets/window-400.webp",
+          "800": "assets/window-800.webp",
+          "1200": "assets/window-1200.webp",
+          "1600": "assets/window-1600.webp"
+        },
+        "alt": "Loaves and pastries behind a bakery window",
+        "mime": "image/webp",
+        "name": "window.jpg",
+        "bytes": 245796,
+        "width": 1600,
+        "height": 1600
+      },
+      "dough": {
+        "path": "assets/dough-1600.webp",
+        "widths": {
+          "400": "assets/dough-400.webp",
+          "800": "assets/dough-800.webp",
+          "1200": "assets/dough-1200.webp",
+          "1600": "assets/dough-1600.webp"
+        },
+        "alt": "Hands kneading dough on a floured table",
+        "mime": "image/webp",
+        "name": "dough.jpg",
+        "bytes": 87862,
+        "width": 1600,
+        "height": 1067
+      },
+      "flour": {
+        "path": "assets/flour-1600.webp",
+        "widths": {
+          "400": "assets/flour-400.webp",
+          "800": "assets/flour-800.webp",
+          "1200": "assets/flour-1200.webp",
+          "1600": "assets/flour-1600.webp"
+        },
+        "alt": "A baker throwing flour over rows of dough",
+        "mime": "image/webp",
+        "name": "flour.jpg",
+        "bytes": 342770,
+        "width": 1600,
+        "height": 2400
+      },
+      "rack": {
+        "path": "assets/rack-1600.webp",
+        "widths": {
+          "400": "assets/rack-400.webp",
+          "800": "assets/rack-800.webp",
+          "1200": "assets/rack-1200.webp",
+          "1600": "assets/rack-1600.webp"
+        },
+        "alt": "Round loaves cooling on a metal rack",
+        "mime": "image/webp",
+        "name": "rack.jpg",
+        "bytes": 303874,
+        "width": 1600,
+        "height": 2400
+      },
+      "rolls": {
+        "path": "assets/rolls-1600.webp",
+        "widths": {
+          "400": "assets/rolls-400.webp",
+          "800": "assets/rolls-800.webp",
+          "1200": "assets/rolls-1200.webp",
+          "1600": "assets/rolls-1600.webp"
+        },
+        "alt": "Small round buns on a cooling rack",
+        "mime": "image/webp",
+        "name": "rolls.jpg",
+        "bytes": 143586,
+        "width": 1600,
+        "height": 1067
+      },
+      "cookies": {
+        "path": "assets/cookies-1600.webp",
+        "widths": {
+          "400": "assets/cookies-400.webp",
+          "800": "assets/cookies-800.webp",
+          "1200": "assets/cookies-1200.webp",
+          "1600": "assets/cookies-1600.webp"
+        },
+        "alt": "Chocolate cookies with nuts on baking paper",
+        "mime": "image/webp",
+        "name": "cookies.jpg",
+        "bytes": 180144,
+        "width": 1600,
+        "height": 2400
+      },
+      "cake": {
+        "path": "assets/cake-1600.webp",
+        "widths": {
+          "400": "assets/cake-400.webp",
+          "800": "assets/cake-800.webp",
+          "1200": "assets/cake-1200.webp",
+          "1600": "assets/cake-1600.webp"
+        },
+        "alt": "A pink dripping cake with cherries on a pink stand",
+        "mime": "image/webp",
+        "name": "cake.jpg",
+        "bytes": 93640,
+        "width": 1600,
+        "height": 2768
+      },
+      "choco": {
+        "path": "assets/choco-1600.webp",
+        "widths": {
+          "400": "assets/choco-400.webp",
+          "800": "assets/choco-800.webp",
+          "1200": "assets/choco-1200.webp",
+          "1600": "assets/choco-1600.webp"
+        },
+        "alt": "A white cake with chocolate running down its sides",
+        "mime": "image/webp",
+        "name": "choco.jpg",
+        "bytes": 48846,
+        "width": 1600,
+        "height": 1238
+      },
+      "slice": {
+        "path": "assets/slice-1600.webp",
+        "widths": {
+          "400": "assets/slice-400.webp",
+          "800": "assets/slice-800.webp",
+          "1200": "assets/slice-1200.webp",
+          "1600": "assets/slice-1600.webp"
+        },
+        "alt": "A dark chocolate layer cake topped with cherries",
+        "mime": "image/webp",
+        "name": "slice.jpg",
+        "bytes": 203174,
+        "width": 1600,
+        "height": 1847
+      },
+      "mousse": {
+        "path": "assets/mousse-1600.webp",
+        "widths": {
+          "400": "assets/mousse-400.webp",
+          "800": "assets/mousse-800.webp",
+          "1200": "assets/mousse-1200.webp",
+          "1600": "assets/mousse-1600.webp"
+        },
+        "alt": "A chocolate mousse cake on a white plate",
+        "mime": "image/webp",
+        "name": "mousse.jpg",
+        "bytes": 99886,
+        "width": 1600,
+        "height": 2408
+      },
+      "one": {
+        "path": "assets/one-1600.webp",
+        "widths": {
+          "400": "assets/one-400.webp",
+          "800": "assets/one-800.webp",
+          "1200": "assets/one-1200.webp",
+          "1600": "assets/one-1600.webp"
+        },
+        "alt": "One large croissant on a cork board",
+        "mime": "image/webp",
+        "name": "one.jpg",
+        "bytes": 107756,
+        "width": 1600,
+        "height": 1200
+      },
+      "pain": {
+        "path": "assets/pain-1600.webp",
+        "widths": {
+          "400": "assets/pain-400.webp",
+          "800": "assets/pain-800.webp",
+          "1200": "assets/pain-1200.webp",
+          "1600": "assets/pain-1600.webp"
+        },
+        "alt": "A chocolate croissant in warm light",
+        "mime": "image/webp",
+        "name": "pain.jpg",
+        "bytes": 152292,
+        "width": 1600,
+        "height": 2400
+      },
+      "crinkle": {
+        "path": "assets/crinkle-1600.webp",
+        "widths": {
+          "400": "assets/crinkle-400.webp",
+          "800": "assets/crinkle-800.webp",
+          "1200": "assets/crinkle-1200.webp",
+          "1600": "assets/crinkle-1600.webp"
+        },
+        "alt": "Sugar-dusted crinkle cookies on a tray",
+        "mime": "image/webp",
+        "name": "crinkle.jpg",
+        "bytes": 80718,
+        "width": 1600,
+        "height": 1067
+      },
+      "loaves": {
+        "path": "assets/loaves-1600.webp",
+        "widths": {
+          "400": "assets/loaves-400.webp",
+          "800": "assets/loaves-800.webp",
+          "1200": "assets/loaves-1200.webp",
+          "1600": "assets/loaves-1600.webp"
+        },
+        "alt": "Dark country loaves on a shop shelf",
+        "mime": "image/webp",
+        "name": "loaves.jpg",
+        "bytes": 163912,
+        "width": 1600,
+        "height": 1065
+      },
+      "birthday": {
+        "path": "assets/birthday-1600.webp",
+        "widths": {
+          "400": "assets/birthday-400.webp",
+          "800": "assets/birthday-800.webp",
+          "1200": "assets/birthday-1200.webp",
+          "1600": "assets/birthday-1600.webp"
+        },
+        "alt": "A white cake with a lit sparkler",
+        "mime": "image/webp",
+        "name": "birthday.jpg",
+        "bytes": 75746,
+        "width": 1600,
+        "height": 2400
+      },
+      "mix": {
+        "path": "assets/mix-1600.webp",
+        "widths": {
+          "400": "assets/mix-400.webp",
+          "800": "assets/mix-800.webp",
+          "1200": "assets/mix-1200.webp",
+          "1600": "assets/mix-1600.webp"
+        },
+        "alt": "Dough falling into a glass bowl",
+        "mime": "image/webp",
+        "name": "mix.jpg",
+        "bytes": 130936,
+        "width": 1600,
+        "height": 2400
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Butter croissant",
+          "image": "asset:one",
+          "description": "Twenty-seven layers and three days of work. Eat it over a plate.",
+          "price_minor": 16000,
+          "stock_quantity": 40,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Chocolate croissant",
+          "image": "asset:pain",
+          "description": "Two sticks of dark chocolate inside, because one was not enough.",
+          "price_minor": 19000,
+          "stock_quantity": 30,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Country sourdough",
+          "image": "asset:rack",
+          "description": "Whole wheat and white, with a dark crust. 750 g.",
+          "price_minor": 32000,
+          "stock_quantity": 18,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Dark rye loaf",
+          "image": "asset:loaves",
+          "description": "Dense, sour and good for five days. 800 g.",
+          "price_minor": 36000,
+          "stock_quantity": 10,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Soft buns, box of 12",
+          "image": "asset:rolls",
+          "description": "For bun maska, keema, or standing in the kitchen.",
+          "price_minor": 24000,
+          "stock_quantity": 22,
+          "compare_at_minor": 28000
+        },
+        {
+          "name": "Chocolate hazelnut cookies, box of 8",
+          "image": "asset:cookies",
+          "description": "Crisp edges, soft in the middle, whole hazelnuts.",
+          "price_minor": 42000,
+          "stock_quantity": 16,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Crinkle cookies, box of 10",
+          "image": "asset:crinkle",
+          "description": "Lemon, sugar and no eggs. They crack by themselves.",
+          "price_minor": 38000,
+          "stock_quantity": 14,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Chocolate mousse cake",
+          "image": "asset:mousse",
+          "description": "Half a kilo, ready for tomorrow morning. Feeds five, or two.",
+          "price_minor": 95000,
+          "stock_quantity": 6,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}

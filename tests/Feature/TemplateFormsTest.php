@@ -59,6 +59,7 @@ class TemplateFormsTest extends TestCase
         'neem-tale' => ['dynamic_website', 2],
         'jooda' => ['dynamic_website', 1],
         'nabz' => ['dynamic_website', 1],
+        'subah' => ['ecommerce', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -254,7 +255,7 @@ class TemplateFormsTest extends TestCase
     public function test_what_a_button_is_about_reaches_the_owner(string $key, string $button, string $label, string $value): void
     {
         $this->install($key);
-        $site = $this->site($key, 'dynamic_website');
+        $site = $this->site($key, self::TEMPLATES[$key][0]);
         $host = 'http://'.$site->platform_host;
         $links = array_column(array_map('array_reverse', $this->links($this->get($host.'/')->assertOk()->getContent())), 1, 0);
         $this->assertArrayHasKey($button, $links, implode(' | ', array_keys($links)));
@@ -285,6 +286,7 @@ class TemplateFormsTest extends TestCase
             'a bride' => ['jooda', 'Ask about bridal', 'What would you like?', 'Bridal'],
             'a trouble' => ['nabz', 'Ask for a visit: Teeth', 'What is it about?', 'Teeth'],
             'a doctor' => ['nabz', 'Dr. Khan, skin', 'Which doctor?', 'Dr. Khan, skin'],
+            'a cake' => ['subah', 'Order this one: Chocolate drip', 'Which cake?', 'Chocolate drip'],
         ];
     }
 
