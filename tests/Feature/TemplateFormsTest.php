@@ -67,6 +67,7 @@ class TemplateFormsTest extends TestCase
         'palang' => ['ecommerce', 2],
         'dabba' => ['ecommerce', 2],
         'hisaab' => ['dynamic_website', 1],
+        'naksha' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -313,6 +314,7 @@ class TemplateFormsTest extends TestCase
             'a course, from its own page' => ['riyaaz', 'Ask about this', 'Which course?', 'Tabla, from the first bol', '/work/tabla-from-the-first-bol'],
             'a trip' => ['nikal-pado', 'Ask for a place: Monsoon by train', 'What is it about?', 'Monsoon by train'],
             'a shopkeeper at the accountant' => ['hisaab', 'This is me: I run a shop', 'Who are you?', 'I run a shop'],
+            'one room at the interior designer' => ['naksha', 'Ask about one room: One room', 'What do you need?', 'One room'],
         ];
     }
 

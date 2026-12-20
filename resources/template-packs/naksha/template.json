@@ -1,0 +1,1108 @@
+{
+  "format": 1,
+  "key": "naksha",
+  "kind": "dynamic_website",
+  "name": "Naksha",
+  "description": "An interior design studio in blueprint blue: homes with their own pages and honest costs, before and after pictures, a week by week plan, and a form with budget and a photo.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#f4f6fb",
+    "surface": "#e3e9f7",
+    "ink": "#101a3a",
+    "accent": "#1b3fae"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 32,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Naksha | Interior design in Pune",
+        "seo_description": "Homes and small offices, drawn first and built after. See what each one cost.",
+        "sections": [
+          {
+            "id": "nk-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "We draw it before we break it",
+              "text": "Homes and small offices in Pune. You see every wall, every switch and every rupee on paper first, and then the dust begins.",
+              "image": "asset:blue",
+              "layout": "split",
+              "button_label": "Tell us about your place",
+              "button_link": {
+                "kind": "page",
+                "page": "start",
+                "url": null
+              },
+              "button2_label": "See the homes",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#work"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1b3fae"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "nk-work",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Homes we have finished",
+              "text": "Each one has its own page: what was wrong, what we did, how long it took and what it cost.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See what it cost",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": []
+          },
+          {
+            "id": "nk-ba",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Before, and after",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 2,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "before"
+            },
+            "blocks": [
+              {
+                "id": "nk-ba-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:empty",
+                  "caption": "Before: a rented-looking flat in Baner",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nk-ba-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sitting",
+                  "caption": "After: nine weeks, same walls",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nk-ba-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:torn",
+                  "caption": "Before: the kitchen nobody could stand in",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nk-ba-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:kitchen",
+                  "caption": "After: two people can now cook at once",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nk-ba-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:oldroom",
+                  "caption": "Before: grandfather's front room",
+                  "category": ""
+                }
+              },
+              {
+                "id": "nk-ba-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:orange",
+                  "caption": "After: his cabinet stayed",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "nk-cost",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three ways to work with us",
+              "text": "Before tax. Furniture you buy yourself is not in these numbers, and we say so now rather than later.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "cost"
+            },
+            "blocks": [
+              {
+                "id": "nk-cost-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Only the drawings",
+                  "text": "Plans, electrical points, a list of materials. You bring your own contractor.",
+                  "price": "₹60 a sq ft",
+                  "button_label": "Ask for drawings",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "Only the drawings"
+                }
+              },
+              {
+                "id": "nk-cost-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One room",
+                  "text": "A kitchen, a bathroom or a child's room, from the first sketch to the last handle.",
+                  "price": "from ₹2.5 lakh",
+                  "button_label": "Ask about one room",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "One room"
+                }
+              },
+              {
+                "id": "nk-cost-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The whole home",
+                  "text": "We draw it, build it and hand you the keys. One person to call, every time.",
+                  "price": "from ₹1,400 a sq ft",
+                  "button_label": "Ask about a home",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "The whole home"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nk-weeks",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "What happens, week by week",
+              "text": "For a flat with two bedrooms. A single room takes about half as long.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "weeks"
+            },
+            "blocks": [
+              {
+                "id": "nk-weeks-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Week 1",
+                  "title": "We come and measure",
+                  "text": "With a tape, a notebook and many questions about where you keep your shoes.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nk-weeks-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Week 3",
+                  "title": "You get the drawings",
+                  "text": "Two versions and one price for each. Change what you like, it is only pencil.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nk-weeks-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Week 5",
+                  "title": "The dust begins",
+                  "text": "You get photos every Friday, also on the bad Fridays.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nk-weeks-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Week 14",
+                  "title": "You move back in",
+                  "text": "We return after a month to fix the drawer that sticks. There is always one.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "nk-who",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hands",
+              "heading": "Two architects and a carpenter",
+              "body": "<p>Rhea and Omkar draw. Baban kaka has built cupboards for thirty-four years and tells them which of their ideas will not close.</p><p>We take four homes at a time, so one of us is at yours every week.</p>",
+              "button_label": "Meet the studio",
+              "button_link": {
+                "kind": "page",
+                "page": "studio",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#101a3a"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "nk-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From people who live there",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "nk-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "They told me not to move the wall. It saved us two lakh and they lost the work.",
+                  "name": "Pallavi D.",
+                  "role": "Flat in Baner",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "nk-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I have seven plugs beside the bed. Nobody asked me that before.",
+                  "name": "Sameer J.",
+                  "role": "Bedroom, Aundh",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "nk-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "It took two weeks longer than they said, and they told us so in week four.",
+                  "name": "Anita and Roy",
+                  "role": "Whole home, Kothrud",
+                  "stars": 4
+                }
+              }
+            ]
+          },
+          {
+            "id": "nk-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Asked over tea",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "nk-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can we live in the house while you work?",
+                  "answer": "For one room, yes. For the whole home, please don't. We have seen what it does to a marriage."
+                }
+              },
+              {
+                "id": "nk-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "What if it costs more than you said?",
+                  "answer": "The price is for what is drawn. If you change the drawing, we write down the new price before anyone lifts a hammer."
+                }
+              },
+              {
+                "id": "nk-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take rented flats?",
+                  "answer": "Yes. Lights, curtains, furniture and paint go a long way, and most of it moves out with you."
+                }
+              },
+              {
+                "id": "nk-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do we need permission from the society?",
+                  "answer": "Usually, for noise and for anything in the bathroom. We write the letter, you sign it."
+                }
+              }
+            ]
+          },
+          {
+            "id": "nk-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:table",
+              "heading": "Do you have a room you avoid?",
+              "text": "Send one photo of it, as it is. Please do not tidy up first.",
+              "button_label": "Tell us about your place",
+              "button_link": {
+                "kind": "page",
+                "page": "start",
+                "url": null
+              },
+              "overlay": 62,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "start",
+        "title": "Start",
+        "seo_title": "Tell us about your place | Naksha",
+        "seo_description": "Send a photo, a budget and a date. We reply within two days.",
+        "sections": [
+          {
+            "id": "nk-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us about your place",
+              "text": "A few lines and a photo are enough. Rhea or Omkar replies within two days, with a first thought and a rough price.",
+              "email": "studio@naksha.example",
+              "phone": "+91 98765 43210",
+              "address": "Naksha\nLane 5, Prabhat Road, Pune 411004\nTuesday to Saturday, 11 to 7",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Prabhat+Road+Pune"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Only the drawings\nOne room\nThe whole home\nAn office or a shop\nNot sure yet",
+              "form_choice_label": "What do you need?",
+              "form_date": true,
+              "submit_label": "Send it",
+              "success_text": "Thank you! We are looking at it already. You will hear from Rhea or Omkar within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "begin",
+              "form_choices2": "Up to ₹3 lakh\n₹3 to 8 lakh\n₹8 to 20 lakh\nMore than ₹20 lakh\nPlease tell me what is sensible",
+              "form_choice2_label": "Budget, roughly",
+              "form_date_label": "You want to move in by",
+              "form_photo": true,
+              "form_photo_label": "A photo of the room, or a floor plan"
+            },
+            "blocks": []
+          },
+          {
+            "id": "nk-help",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Good things to write down",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nk-help-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The size",
+                  "text": "In square feet, or in steps. We will measure again anyway."
+                }
+              },
+              {
+                "id": "nk-help-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Who lives there",
+                  "text": "Children, parents, a dog, a drum kit."
+                }
+              },
+              {
+                "id": "nk-help-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One thing you hate",
+                  "text": "This helps us more than ten pictures of things you love."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "studio",
+        "title": "The studio",
+        "seo_title": "The studio | Naksha",
+        "seo_description": "Two architects and a carpenter on Prabhat Road.",
+        "sections": [
+          {
+            "id": "nk-s",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:table",
+              "heading": "A small studio on Prabhat Road",
+              "body": "<p>We opened in 2016 with one table. Now we have three, and the first one still wobbles.</p><p>We like homes that look like the people in them. If you want it to look like a hotel, we know two good hotels.</p>",
+              "button_label": "Tell us about your place",
+              "button_link": {
+                "kind": "page",
+                "page": "start",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "nk-p",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Who will be in your house",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nk-p-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Rhea Kulkarni",
+                  "subtitle": "Architect",
+                  "text": "Light, plans, and saying no to a third false ceiling."
+                }
+              },
+              {
+                "id": "nk-p-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Omkar Bhide",
+                  "subtitle": "Architect",
+                  "text": "Costs, sites, and the Friday photos."
+                }
+              },
+              {
+                "id": "nk-p-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Baban kaka",
+                  "subtitle": "Carpenter",
+                  "text": "Everything that has to open and close."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Naksha",
+        "description": "Homes and small offices in Pune, drawn first and built after."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f4f6fb",
+          "surface": "#e3e9f7",
+          "ink": "#101a3a",
+          "accent": "#1b3fae"
+        },
+        "heading_font": "space-grotesk",
+        "body_font": "ibm-plex-sans",
+        "base_size": 17,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Homes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#work"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Before, after",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#before"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Costs",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#cost"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "The studio",
+            "link": {
+              "kind": "page",
+              "page": "studio",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Tell us about your place",
+            "link": {
+              "kind": "page",
+              "page": "start",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The studio",
+            "link": {
+              "kind": "page",
+              "page": "studio",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Naksha",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Start",
+            "cta_link": {
+              "kind": "page",
+              "page": "start",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Naksha",
+            "text": "Measured twice. Sometimes three times.",
+            "email": "studio@naksha.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Lane 5, Prabhat Road\nPune 411004",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a room I would like to change",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Look around",
+                "label_1": "Homes",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#work"
+                },
+                "label_2": "Before, after",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#before"
+                },
+                "label_3": "Costs",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#cost"
+                },
+                "label_4": "Week by week",
+                "link_4": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#weeks"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "blue": {
+        "path": "assets/blue-1600.webp",
+        "widths": {
+          "400": "assets/blue-400.webp",
+          "800": "assets/blue-800.webp",
+          "1200": "assets/blue-1200.webp",
+          "1600": "assets/blue-1600.webp"
+        },
+        "alt": "A blueprint of a tall building, white lines on blue",
+        "mime": "image/webp",
+        "name": "blue.jpg",
+        "bytes": 124214,
+        "width": 1600,
+        "height": 1120
+      },
+      "empty": {
+        "path": "assets/empty-1600.webp",
+        "widths": {
+          "400": "assets/empty-400.webp",
+          "800": "assets/empty-800.webp",
+          "1200": "assets/empty-1200.webp",
+          "1600": "assets/empty-1600.webp"
+        },
+        "alt": "An empty room with a pale floor and one window",
+        "mime": "image/webp",
+        "name": "empty.jpg",
+        "bytes": 59522,
+        "width": 1600,
+        "height": 1067
+      },
+      "sitting": {
+        "path": "assets/sitting-1600.webp",
+        "widths": {
+          "400": "assets/sitting-400.webp",
+          "800": "assets/sitting-800.webp",
+          "1200": "assets/sitting-1200.webp",
+          "1600": "assets/sitting-1600.webp"
+        },
+        "alt": "A light sitting room with a grey sofa, round wooden tables and plants",
+        "mime": "image/webp",
+        "name": "sitting.jpg",
+        "bytes": 307988,
+        "width": 1600,
+        "height": 2400
+      },
+      "torn": {
+        "path": "assets/torn-1600.webp",
+        "widths": {
+          "400": "assets/torn-400.webp",
+          "800": "assets/torn-800.webp",
+          "1200": "assets/torn-1200.webp",
+          "1600": "assets/torn-1600.webp"
+        },
+        "alt": "A room with its walls opened up and boards leaning against them",
+        "mime": "image/webp",
+        "name": "torn.jpg",
+        "bytes": 127294,
+        "width": 1600,
+        "height": 2135
+      },
+      "kitchen": {
+        "path": "assets/kitchen-1600.webp",
+        "widths": {
+          "400": "assets/kitchen-400.webp",
+          "800": "assets/kitchen-800.webp",
+          "1200": "assets/kitchen-1200.webp",
+          "1600": "assets/kitchen-1600.webp"
+        },
+        "alt": "A kitchen with dark green cupboards and white worktops",
+        "mime": "image/webp",
+        "name": "kitchen.jpg",
+        "bytes": 131864,
+        "width": 1600,
+        "height": 2133
+      },
+      "oldroom": {
+        "path": "assets/oldroom-1600.webp",
+        "widths": {
+          "400": "assets/oldroom-400.webp",
+          "800": "assets/oldroom-800.webp",
+          "1200": "assets/oldroom-1200.webp",
+          "1600": "assets/oldroom-1600.webp"
+        },
+        "alt": "An old empty room with peeling red walls",
+        "mime": "image/webp",
+        "name": "oldroom.jpg",
+        "bytes": 260252,
+        "width": 1600,
+        "height": 1067
+      },
+      "orange": {
+        "path": "assets/orange-1600.webp",
+        "widths": {
+          "400": "assets/orange-400.webp",
+          "800": "assets/orange-800.webp",
+          "1200": "assets/orange-1200.webp",
+          "1600": "assets/orange-1600.webp"
+        },
+        "alt": "A sitting room with an orange chair, a mustard cabinet and tall plants",
+        "mime": "image/webp",
+        "name": "orange.jpg",
+        "bytes": 312492,
+        "width": 1600,
+        "height": 2844
+      },
+      "bath": {
+        "path": "assets/bath-1600.webp",
+        "widths": {
+          "400": "assets/bath-400.webp",
+          "800": "assets/bath-800.webp",
+          "1200": "assets/bath-1200.webp",
+          "1600": "assets/bath-1600.webp"
+        },
+        "alt": "A bathroom with a dark green tub in front of a patterned wall",
+        "mime": "image/webp",
+        "name": "bath.jpg",
+        "bytes": 323610,
+        "width": 1600,
+        "height": 1600
+      },
+      "study": {
+        "path": "assets/study-1600.webp",
+        "widths": {
+          "400": "assets/study-400.webp",
+          "800": "assets/study-800.webp",
+          "1200": "assets/study-1200.webp",
+          "1600": "assets/study-1600.webp"
+        },
+        "alt": "A child's room with yellow and green cupboards and a desk",
+        "mime": "image/webp",
+        "name": "study.jpg",
+        "bytes": 125370,
+        "width": 1600,
+        "height": 1200
+      },
+      "bed": {
+        "path": "assets/bed-1600.webp",
+        "widths": {
+          "400": "assets/bed-400.webp",
+          "800": "assets/bed-800.webp",
+          "1200": "assets/bed-1200.webp",
+          "1600": "assets/bed-1600.webp"
+        },
+        "alt": "A bedroom full of plants, with a low bed under a bright window",
+        "mime": "image/webp",
+        "name": "bed.jpg",
+        "bytes": 331390,
+        "width": 1600,
+        "height": 2400
+      },
+      "stairs": {
+        "path": "assets/stairs-1600.webp",
+        "widths": {
+          "400": "assets/stairs-400.webp",
+          "800": "assets/stairs-800.webp",
+          "1200": "assets/stairs-1200.webp",
+          "1600": "assets/stairs-1600.webp"
+        },
+        "alt": "A staircase with a glass side and a wooden rail",
+        "mime": "image/webp",
+        "name": "stairs.jpg",
+        "bytes": 48112,
+        "width": 1600,
+        "height": 2400
+      },
+      "hands": {
+        "path": "assets/hands-1600.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp",
+          "1200": "assets/hands-1200.webp",
+          "1600": "assets/hands-1600.webp"
+        },
+        "alt": "A hand drawing a floor plan in pencil",
+        "mime": "image/webp",
+        "name": "hands.jpg",
+        "bytes": 43116,
+        "width": 1600,
+        "height": 1067
+      },
+      "table": {
+        "path": "assets/table-1600.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp",
+          "1600": "assets/table-1600.webp"
+        },
+        "alt": "A drawing table covered with plans, seen from above",
+        "mime": "image/webp",
+        "name": "table.jpg",
+        "bytes": 369426,
+        "width": 1600,
+        "height": 2400
+      }
+    },
+    "samples": {
+      "products": [],
+      "projects": [
+        {
+          "title": "A kitchen for two cooks",
+          "summary": "Kothrud. 110 sq ft, seven weeks, ₹4.8 lakh.",
+          "image": "asset:kitchen",
+          "body": "What was wrong: one person cooked while the other stood in the door and gave advice. The fridge opened into the only walkway.\n\nWhat we did: moved the fridge, not the wall. Two worktops face each other, a metre and ten apart, so two people can pass without negotiating.\n\nWhere the money went: ₹2.1 lakh on cupboards, ₹90,000 on stone, ₹70,000 on plumbing and electrical, the rest on tiles, labour and one very good tap."
+        },
+        {
+          "title": "Grandfather's front room",
+          "summary": "Sadashiv Peth. 240 sq ft, six weeks, ₹5.2 lakh.",
+          "image": "asset:orange",
+          "body": "What was wrong: damp in two walls, one bulb, and a family that could not agree on what to throw away.\n\nWhat we did: dried the walls first, for three weeks, with nothing to show for it. Then lime plaster, four lamps, and his old cabinet in a new yellow.\n\nWhere the money went: ₹1.6 lakh on the walls you cannot see any more, ₹2 lakh on furniture, the rest on floor, light and paint."
+        },
+        {
+          "title": "The green bathroom",
+          "summary": "Koregaon Park. 70 sq ft, five weeks, ₹3.9 lakh.",
+          "image": "asset:bath",
+          "body": "What was wrong: a leak into the flat below, and a neighbour who had started keeping a diary about it.\n\nWhat we did: took it down to the concrete and sealed it twice. Then the tub, the stone, and a window that opens.\n\nWhere the money went: ₹1.1 lakh on waterproofing and pipes. Nobody photographs that part, so we are mentioning it here."
+        },
+        {
+          "title": "A room to grow up in",
+          "summary": "Baner. 130 sq ft, four weeks, ₹2.9 lakh.",
+          "image": "asset:study",
+          "body": "What was wrong: a room for a baby, with a nine year old in it.\n\nWhat we did: a desk that rises as she does, cupboards she can reach, and one wall she may draw on. The rules about the wall are written on the wall.\n\nWhere the money went: ₹1.9 lakh on cupboards and the desk, the rest on paint, light and a bed that will fit her at seventeen."
+        },
+        {
+          "title": "A bedroom with more plants than people",
+          "summary": "Aundh. 160 sq ft, four weeks, ₹2.6 lakh.",
+          "image": "asset:bed",
+          "body": "What was wrong: a good window, hidden behind a wardrobe.\n\nWhat we did: moved the wardrobe. That was most of it. Then a low bed, linen curtains, and seven plugs.\n\nWhere the money went: ₹1.2 lakh on the new wardrobe, ₹50,000 on floor and paint, the rest on lights, curtains and ferns."
+        },
+        {
+          "title": "Stairs that let the light down",
+          "summary": "Pashan. A house on two floors, eleven weeks, ₹8.5 lakh.",
+          "image": "asset:stairs",
+          "body": "What was wrong: a dark stair in the middle of the house, with a lamp on at noon.\n\nWhat we did: took out the brick wall beside it and put glass there, with a wooden rail at two heights, one for adults and one for a four year old.\n\nWhere the money went: ₹3.4 lakh on steel and glass, ₹2 lakh on making the house safe while we did it, the rest on wood, plaster and paint."
+        }
+      ]
+    }
+  }
+}

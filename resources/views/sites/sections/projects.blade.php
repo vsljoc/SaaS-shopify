@@ -19,6 +19,8 @@
     }
     $cue = V::cue($settings['card_icon']);
     $cueLabel = trim((string) ($settings['cue_label'] ?? 'Read the case study'));
+    // The creative style has only an arrow by the title, unless the owner wrote their own words.
+    $ownCue = $creative && $cueLabel !== '' && $cueLabel !== 'Read the case study';
     $fit = $settings['fit'] === 'contain' ? 'contain' : 'cover';
     $total = (int) $data['total'];
     $hasHeadLink = filled($settings['link_label'] ?? '') && $ctx->href($settings['link'] ?? null) !== null;
@@ -87,9 +89,9 @@
                 @endphp
                 <li class="sf-work__item">
                     <div class="sf-work__media{{ $ratio }}" style="--fit:{{ $fit }}">@if ($img)<img src="{{ $img }}" alt="{{ $project->title }}" width="1200" height="900" loading="lazy" decoding="async">@else<span class="sf-card__ph" aria-hidden="true">{{ V::initial($project->title) }}</span>@endif</div>
-                    <h3>@if ($url)<a href="{{ $url }}">{{ $project->title }}</a>@else{{ $project->title }}@endif @if ($creative && $cue)<span class="tpl-cr-cue" aria-hidden="true">{{ $cue }}</span>@endif</h3>
+                    <h3>@if ($url)<a href="{{ $url }}">{{ $project->title }}</a>@else{{ $project->title }}@endif @if ($creative && $cue && ! $ownCue)<span class="tpl-cr-cue" aria-hidden="true">{{ $cue }}</span>@endif</h3>
                     @if (filled($project->summary ?? null))<p>{{ $project->summary }}</p>@endif
-                    @if ($business && $cue && filled($cueLabel))<span class="tpl-cue" aria-hidden="true">{{ $cueLabel }} {{ $cue }}</span>@endif
+                    @if (($business || $ownCue) && $cue && filled($cueLabel))<span class="tpl-cue" aria-hidden="true">{{ $cueLabel }} {{ $cue }}</span>@endif
                 </li>
             @endforeach
         </ul>
