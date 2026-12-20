@@ -65,6 +65,7 @@ class TemplateFormsTest extends TestCase
         'riyaaz' => ['dynamic_website', 1],
         'nikal-pado' => ['dynamic_website', 1],
         'palang' => ['ecommerce', 2],
+        'dabba' => ['ecommerce', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */

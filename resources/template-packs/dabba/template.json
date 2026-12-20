@@ -1,0 +1,1186 @@
+{
+  "format": 1,
+  "key": "dabba",
+  "kind": "ecommerce",
+  "name": "Dabba",
+  "description": "A pickle and spice shop in chilli red: choose by how hot you like it, see what is made in which season, order jars, or ask for a gift box with a handwritten letter.",
+  "style": "ecommerce-modern-store",
+  "palette": {
+    "canvas": "#fffdfc",
+    "surface": "#ffe3da",
+    "ink": "#2b0f0a",
+    "accent": "#b3191c"
+  },
+  "based_on": "ecommerce-modern-store",
+  "sort_order": 30,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Dabba | Pickles and spices from Banaras",
+        "seo_description": "Small batches from one kitchen: pickles, spices, sweet chunda and gift boxes.",
+        "sections": [
+          {
+            "id": "db-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Dadi made too much again",
+              "text": "Pickles, spices and sweet chunda from one kitchen in Banaras. Small batches, sun-dried on our roof, gone when they are gone.",
+              "image": "asset:mango",
+              "layout": "split",
+              "button_label": "See what is in the kitchen",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "button2_label": "Send a gift box",
+              "button2_link": {
+                "kind": "page",
+                "page": "gift-box",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#b3191c",
+                  "to": "#8d1013",
+                  "angle": 140,
+                  "kind": "linear"
+                }
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "db-hot",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How brave are you?",
+              "text": "Every jar says how hot it is. We do not round down.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "heat"
+            },
+            "blocks": [
+              {
+                "id": "db-hot-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:chunda",
+                  "title": "Mild",
+                  "subtitle": "For children and cousins from abroad",
+                  "text": "Sweet, sour, and safe on toast.",
+                  "button_label": "See these jars",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=mild"
+                  }
+                }
+              },
+              {
+                "id": "db-hot-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:aam",
+                  "title": "Medium",
+                  "subtitle": "For most Tuesdays",
+                  "text": "You will notice it. You will go back.",
+                  "button_label": "See these jars",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=medium"
+                  }
+                }
+              },
+              {
+                "id": "db-hot-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mirch",
+                  "title": "Very hot",
+                  "subtitle": "For my uncle",
+                  "text": "He says it is nothing. He is sweating.",
+                  "button_label": "See these jars",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=very%20hot"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "db-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "In the kitchen this week",
+              "text": "Orders before noon are packed the same day, in paper, not plastic.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "surface",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "db-year",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "A year on the roof",
+              "text": "We make a thing when it is in season. The rest of the year, we wait.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "year"
+            },
+            "blocks": [
+              {
+                "id": "db-year-1",
+                "type": "entry",
+                "settings": {
+                  "date": "January, February",
+                  "title": "Lemon and winter carrots",
+                  "text": "The sun is soft, so they take their time. Forty days for a lemon.",
+                  "tag": "",
+                  "image": "asset:winter",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "db-year-2",
+                "type": "entry",
+                "settings": {
+                  "date": "April to June",
+                  "title": "Raw mango",
+                  "text": "Six weeks when nobody in this house does anything else.",
+                  "tag": "The big one",
+                  "image": "asset:mixed",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "db-year-3",
+                "type": "entry",
+                "settings": {
+                  "date": "October",
+                  "title": "Chillies on the roof",
+                  "text": "We chase away pigeons in turns. There is a list.",
+                  "tag": "",
+                  "image": "asset:sun",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "db-year-4",
+                "type": "entry",
+                "settings": {
+                  "date": "November, December",
+                  "title": "Preserves, and the gift boxes",
+                  "text": "Cooked slowly in sugar until it stops being sour about things.",
+                  "tag": "",
+                  "image": "asset:amla",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "db-dadi",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dadi",
+              "heading": "She does not use a spoon to measure",
+              "body": "<p>Dadi is seventy-eight. We have tried to write the recipes down. She says a handful, we ask whose hand, and the conversation ends there.</p><p>So she puts in the salt, and we do everything else.</p>",
+              "button_label": "Meet the kitchen",
+              "button_link": {
+                "kind": "page",
+                "page": "kitchen",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1f4a35"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "db-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Letters to Dadi",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "db-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I hid it behind the rice. My husband has started cooking rice.",
+                  "name": "Meenal S.",
+                  "role": "Mango pickle",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "db-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My mother tasted it and went quiet. That has never happened.",
+                  "name": "Irfan A.",
+                  "role": "Lemon, forty days",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "db-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "Ordered the very hot one to win an argument. I lost.",
+                  "name": "Grace P.",
+                  "role": "Dried red chillies",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "db-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:bowls",
+              "heading": "A box for somebody who lives far from home",
+              "text": "Four jars, a letter in your words, and no price inside.",
+              "button_label": "Send a gift box",
+              "button_link": {
+                "kind": "page",
+                "page": "gift-box",
+                "url": null
+              },
+              "overlay": 60,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "db-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Dadi is asked this a lot",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "db-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "How long does a jar last?",
+                  "answer": "Pickles, a year if you use a dry spoon. Chunda, six months. Ground spices taste best within four."
+                }
+              },
+              {
+                "id": "db-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "What is in the oil?",
+                  "answer": "Mustard oil, pressed here. We do not add colour, vinegar or anything with a number."
+                }
+              },
+              {
+                "id": "db-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is there garlic or onion?",
+                  "answer": "Only in two jars, and it says so in large letters on the front."
+                }
+              },
+              {
+                "id": "db-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you have nuts in the kitchen?",
+                  "answer": "Yes. We also use mustard and sesame. If you have an allergy, please write to us before ordering."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "gift-box",
+        "title": "Gift box",
+        "seo_title": "Send a gift box | Dabba",
+        "seo_description": "Four jars, a cloth and a letter in your words.",
+        "sections": [
+          {
+            "id": "db-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send a gift box",
+              "text": "Tell us who it is for. We write back the same day with a price, and we copy your letter out by hand.",
+              "email": "dadi@dabba.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Four jars, mild\nFour jars, medium\nFour jars, very hot\nOne of each, let Dadi choose\nA wedding or an office, many boxes",
+              "form_choice_label": "Which box?",
+              "form_date": true,
+              "submit_label": "Ask for the box",
+              "success_text": "Thank you! We will write back today with a price. Start thinking about the letter.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "gift",
+              "form_choices2": "1 box\n2 to 10 boxes\n11 to 50 boxes\nMore than 50",
+              "form_choice2_label": "How many?",
+              "form_date_label": "It should arrive by"
+            },
+            "blocks": []
+          },
+          {
+            "id": "db-inside",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What is inside",
+              "text": "From ₹1,150, with delivery anywhere in India.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "db-inside-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lemon",
+                  "title": "Four jars, 250 g each",
+                  "text": "Packed in straw, so they arrive with their lids on."
+                }
+              },
+              {
+                "id": "db-inside-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:elaichi",
+                  "title": "Your letter",
+                  "text": "Up to a page. Ankit has the good handwriting."
+                }
+              },
+              {
+                "id": "db-inside-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:haldi",
+                  "title": "A cloth, not a ribbon",
+                  "text": "Block printed here. It ends up as somebody's favourite napkin."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "kitchen",
+        "title": "The kitchen",
+        "seo_title": "The kitchen | Dabba",
+        "seo_description": "Nine people, one roof near Assi Ghat, and Dadi.",
+        "sections": [
+          {
+            "id": "db-k",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:cook",
+              "heading": "One kitchen, nine people, one boss",
+              "body": "<p>It began in 2018, when Dadi gave away thirty jars at a wedding and forty people rang the next week.</p><p>We are still on the same roof near Assi Ghat. Six women from our lane work here, mornings only, so that everyone is home when school ends.</p>",
+              "button_label": "See what is in the kitchen",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "db-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "On the roof and below it",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "db-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pound",
+                  "caption": "By hand, for the smell",
+                  "category": ""
+                }
+              },
+              {
+                "id": "db-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sun",
+                  "caption": "October",
+                  "category": ""
+                }
+              },
+              {
+                "id": "db-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:box",
+                  "caption": "Where it all starts",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Write to Dadi | Dabba",
+        "seo_description": "Orders, recipes, allergies and jars for your shop.",
+        "sections": [
+          {
+            "id": "db-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to Dadi",
+              "text": "She reads all of them. We type the answers.",
+              "email": "dadi@dabba.example",
+              "phone": "+91 98765 43210",
+              "address": "Dabba\nNear Assi Ghat, Varanasi 221005\nMonday to Saturday, 9 to 2",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Assi+Ghat+Varanasi"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "An order\nJars for my shop\nA recipe question\nAn allergy question",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send",
+              "success_text": "Thank you! An answer comes by tomorrow, after Dadi has had her tea.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Dabba",
+        "seo_description": "How jars travel and what happens when one breaks.",
+        "sections": [
+          {
+            "id": "db-sh",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>We pack on the day you order if it is before noon. Jars reach big cities in two to four days and everywhere else within seven. Delivery is free above ₹700.</p><p>If a jar leaks or breaks on the way, send a photo within two days and we send another one.</p><p>We cannot take back an opened jar. If you simply did not like it, write to us anyway. Dadi will want to know why.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Dabba",
+        "description": "Pickles, spices and sweet chunda from one kitchen in Banaras."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffdfc",
+          "surface": "#ffe3da",
+          "ink": "#2b0f0a",
+          "accent": "#b3191c"
+        },
+        "heading_font": "tiro-devanagari-hindi",
+        "body_font": "mukta",
+        "base_size": 18,
+        "radius": 20,
+        "button": "pill",
+        "motion": "fade-up",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "All the jars",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How hot?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#heat"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The year",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#year"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Gift box",
+            "link": {
+              "kind": "page",
+              "page": "gift-box",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "The kitchen",
+            "link": {
+              "kind": "page",
+              "page": "kitchen",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Gift box",
+            "link": {
+              "kind": "page",
+              "page": "gift-box",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The kitchen",
+            "link": {
+              "kind": "page",
+              "page": "kitchen",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Write to Dadi",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Dabba",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Dabba",
+            "text": "Use a dry spoon. Dadi will know.",
+            "email": "dadi@dabba.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Near Assi Ghat\nVaranasi 221005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Namaste, I have a question about a jar",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Jars",
+                "label_1": "All of them",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "How hot?",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#heat"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "mango": {
+        "path": "assets/mango-1600.webp",
+        "widths": {
+          "400": "assets/mango-400.webp",
+          "800": "assets/mango-800.webp",
+          "1200": "assets/mango-1200.webp",
+          "1600": "assets/mango-1600.webp"
+        },
+        "alt": "Raw mangoes, red chillies and a ceramic pickle jar with mango pickle",
+        "mime": "image/webp",
+        "name": "mango.jpg",
+        "bytes": 275122,
+        "width": 1600,
+        "height": 1088
+      },
+      "aam": {
+        "path": "assets/aam-1600.webp",
+        "widths": {
+          "400": "assets/aam-400.webp",
+          "800": "assets/aam-800.webp",
+          "1200": "assets/aam-1200.webp",
+          "1600": "assets/aam-1600.webp"
+        },
+        "alt": "Mango pickle in a white bowl with garlic and red chillies beside it",
+        "mime": "image/webp",
+        "name": "aam.jpg",
+        "bytes": 527236,
+        "width": 1600,
+        "height": 1200
+      },
+      "lemon": {
+        "path": "assets/lemon-1600.webp",
+        "widths": {
+          "400": "assets/lemon-400.webp",
+          "800": "assets/lemon-800.webp",
+          "1200": "assets/lemon-1200.webp",
+          "1600": "assets/lemon-1600.webp"
+        },
+        "alt": "Sliced lemons in a glass jar, seen from above",
+        "mime": "image/webp",
+        "name": "lemon.jpg",
+        "bytes": 97774,
+        "width": 1600,
+        "height": 1111
+      },
+      "mixed": {
+        "path": "assets/mixed-1600.webp",
+        "widths": {
+          "400": "assets/mixed-400.webp",
+          "800": "assets/mixed-800.webp",
+          "1200": "assets/mixed-1200.webp",
+          "1600": "assets/mixed-1600.webp"
+        },
+        "alt": "Mixed vegetable pickle in a clay pot with a raw mango",
+        "mime": "image/webp",
+        "name": "mixed.jpg",
+        "bytes": 70580,
+        "width": 1600,
+        "height": 1067
+      },
+      "chunda": {
+        "path": "assets/chunda-1600.webp",
+        "widths": {
+          "400": "assets/chunda-400.webp",
+          "800": "assets/chunda-800.webp",
+          "1200": "assets/chunda-1200.webp",
+          "1600": "assets/chunda-1600.webp"
+        },
+        "alt": "A spoon lifting golden preserve out of a jar",
+        "mime": "image/webp",
+        "name": "chunda.jpg",
+        "bytes": 233216,
+        "width": 1600,
+        "height": 1211
+      },
+      "haldi": {
+        "path": "assets/haldi-1600.webp",
+        "widths": {
+          "400": "assets/haldi-400.webp",
+          "800": "assets/haldi-800.webp",
+          "1200": "assets/haldi-1200.webp",
+          "1600": "assets/haldi-1600.webp"
+        },
+        "alt": "Ground golden spice in an open glass jar",
+        "mime": "image/webp",
+        "name": "haldi.jpg",
+        "bytes": 31328,
+        "width": 1600,
+        "height": 1067
+      },
+      "box": {
+        "path": "assets/box-1600.webp",
+        "widths": {
+          "400": "assets/box-400.webp",
+          "800": "assets/box-800.webp",
+          "1200": "assets/box-1200.webp",
+          "1600": "assets/box-1600.webp"
+        },
+        "alt": "A round steel box with seven spices, each with its spoon",
+        "mime": "image/webp",
+        "name": "box.jpg",
+        "bytes": 373784,
+        "width": 1600,
+        "height": 2138
+      },
+      "mirch": {
+        "path": "assets/mirch-1600.webp",
+        "widths": {
+          "400": "assets/mirch-400.webp",
+          "800": "assets/mirch-800.webp",
+          "1200": "assets/mirch-1200.webp",
+          "1600": "assets/mirch-1600.webp"
+        },
+        "alt": "A heap of dried red chillies on black",
+        "mime": "image/webp",
+        "name": "mirch.jpg",
+        "bytes": 76680,
+        "width": 1600,
+        "height": 1067
+      },
+      "elaichi": {
+        "path": "assets/elaichi-1600.webp",
+        "widths": {
+          "400": "assets/elaichi-400.webp",
+          "800": "assets/elaichi-800.webp",
+          "1200": "assets/elaichi-1200.webp",
+          "1600": "assets/elaichi-1600.webp"
+        },
+        "alt": "Green cardamom in a small bowl, some pods spilled beside it",
+        "mime": "image/webp",
+        "name": "elaichi.jpg",
+        "bytes": 104992,
+        "width": 1600,
+        "height": 1067
+      },
+      "amla": {
+        "path": "assets/amla-1600.webp",
+        "widths": {
+          "400": "assets/amla-400.webp",
+          "800": "assets/amla-800.webp",
+          "1200": "assets/amla-1200.webp",
+          "1600": "assets/amla-1600.webp"
+        },
+        "alt": "Jars of preserved fruit on a sheet of newspaper",
+        "mime": "image/webp",
+        "name": "amla.jpg",
+        "bytes": 55654,
+        "width": 1600,
+        "height": 1067
+      },
+      "dadi": {
+        "path": "assets/dadi-1600.webp",
+        "widths": {
+          "400": "assets/dadi-400.webp",
+          "800": "assets/dadi-800.webp",
+          "1200": "assets/dadi-1200.webp",
+          "1600": "assets/dadi-1600.webp"
+        },
+        "alt": "An elderly woman in a sari laughing in her kitchen",
+        "mime": "image/webp",
+        "name": "dadi.jpg",
+        "bytes": 119154,
+        "width": 1600,
+        "height": 2000
+      },
+      "pound": {
+        "path": "assets/pound-1600.webp",
+        "widths": {
+          "400": "assets/pound-400.webp",
+          "800": "assets/pound-800.webp",
+          "1200": "assets/pound-1200.webp",
+          "1600": "assets/pound-1600.webp"
+        },
+        "alt": "Hands pounding spices in a brass mortar",
+        "mime": "image/webp",
+        "name": "pound.jpg",
+        "bytes": 101678,
+        "width": 1600,
+        "height": 2400
+      },
+      "cook": {
+        "path": "assets/cook-1600.webp",
+        "widths": {
+          "400": "assets/cook-400.webp",
+          "800": "assets/cook-800.webp",
+          "1200": "assets/cook-1200.webp",
+          "1600": "assets/cook-1600.webp"
+        },
+        "alt": "A woman stirring a wide iron pan over a fire",
+        "mime": "image/webp",
+        "name": "cook.jpg",
+        "bytes": 71990,
+        "width": 1600,
+        "height": 1068
+      },
+      "sun": {
+        "path": "assets/sun-1600.webp",
+        "widths": {
+          "400": "assets/sun-400.webp",
+          "800": "assets/sun-800.webp",
+          "1200": "assets/sun-1200.webp",
+          "1600": "assets/sun-1600.webp"
+        },
+        "alt": "Red chillies spread out to dry",
+        "mime": "image/webp",
+        "name": "sun.jpg",
+        "bytes": 247166,
+        "width": 1600,
+        "height": 1066
+      },
+      "bowls": {
+        "path": "assets/bowls-1600.webp",
+        "widths": {
+          "400": "assets/bowls-400.webp",
+          "800": "assets/bowls-800.webp",
+          "1200": "assets/bowls-1200.webp",
+          "1600": "assets/bowls-1600.webp"
+        },
+        "alt": "Bowls of ground spices on a dark wooden board",
+        "mime": "image/webp",
+        "name": "bowls.jpg",
+        "bytes": 161420,
+        "width": 1600,
+        "height": 1000
+      },
+      "winter": {
+        "path": "assets/winter-1600.webp",
+        "widths": {
+          "400": "assets/winter-400.webp",
+          "800": "assets/winter-800.webp",
+          "1200": "assets/winter-1200.webp",
+          "1600": "assets/winter-1600.webp"
+        },
+        "alt": "A jar of preserved lemon on a wooden board with oranges",
+        "mime": "image/webp",
+        "name": "winter.jpg",
+        "bytes": 96636,
+        "width": 1600,
+        "height": 1600
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Mango pickle in mustard oil",
+          "image": "asset:aam",
+          "description": "Medium hot. Raw mango, fennel, nigella and a lot of sun. 350 g.",
+          "price_minor": 29000,
+          "stock_quantity": 40,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Lemon, forty days",
+          "image": "asset:lemon",
+          "description": "Mild. Only lemon, salt and patience. No oil at all. 300 g.",
+          "price_minor": 24000,
+          "stock_quantity": 28,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Winter vegetables, pickled",
+          "image": "asset:mixed",
+          "description": "Medium hot. Carrot, cauliflower and turnip, sweet with jaggery. 350 g.",
+          "price_minor": 27000,
+          "stock_quantity": 22,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Sweet mango chunda",
+          "image": "asset:chunda",
+          "description": "Mild. Grated mango cooked by the sun with sugar and cumin. Good on toast. 400 g.",
+          "price_minor": 31000,
+          "stock_quantity": 18,
+          "compare_at_minor": 35000
+        },
+        {
+          "name": "Dried red chillies",
+          "image": "asset:mirch",
+          "description": "Very hot. Whole, dried on the roof, stems left on. 150 g.",
+          "price_minor": 18000,
+          "stock_quantity": 35,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Haldi, ground this week",
+          "image": "asset:haldi",
+          "description": "Mild. Turmeric from Sangli, ground slowly so it keeps its smell. 200 g.",
+          "price_minor": 16000,
+          "stock_quantity": 50,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Green cardamom",
+          "image": "asset:elaichi",
+          "description": "Mild. Large pods from Idukki. Four are enough for a whole pot of chai. 50 g.",
+          "price_minor": 34000,
+          "stock_quantity": 20,
+          "compare_at_minor": null
+        },
+        {
+          "name": "The round spice box, filled",
+          "image": "asset:box",
+          "description": "Seven spices in a steel box, from mild to hot, with seven small spoons. Lasts a family about two months.",
+          "price_minor": 145000,
+          "stock_quantity": 9,
+          "compare_at_minor": 165000
+        }
+      ]
+    }
+  }
+}
