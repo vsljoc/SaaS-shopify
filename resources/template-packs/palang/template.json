@@ -1,0 +1,1261 @@
+{
+  "format": 1,
+  "key": "palang",
+  "kind": "ecommerce",
+  "name": "Palang",
+  "description": "A furniture shop in cool grey and walnut: shop by room, a size guide that tells you if it will fit, ready pieces, and a form for made-to-fit furniture with a photo.",
+  "style": "ecommerce-modern-store",
+  "palette": {
+    "canvas": "#fbfcfd",
+    "surface": "#e6ebf1",
+    "ink": "#1d2733",
+    "accent": "#8c430f"
+  },
+  "based_on": "ecommerce-modern-store",
+  "sort_order": 29,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Palang | Solid wood furniture from Jodhpur",
+        "seo_description": "Beds, tables, chairs and desks in solid wood, with every measurement.",
+        "sections": [
+          {
+            "id": "pl-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Furniture your grandchildren will argue over",
+              "text": "Solid sheesham and teak, joined without nails in a workshop in Jodhpur. You can see every measurement before you buy.",
+              "image": "asset:bedroom",
+              "layout": "split",
+              "button_label": "See the furniture",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "button2_label": "Have something made",
+              "button2_link": {
+                "kind": "page",
+                "page": "made-to-fit",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e6ebf1"
+              }
+            }
+          },
+          {
+            "id": "pl-rooms",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Which room is it for?",
+              "text": "",
+              "layout": "overlay",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "rooms"
+            },
+            "blocks": [
+              {
+                "id": "pl-rooms-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:bed",
+                  "title": "Bedroom",
+                  "text": "Beds that do not creak at two in the morning.",
+                  "button_label": "See the pieces",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=bedroom"
+                  }
+                }
+              },
+              {
+                "id": "pl-rooms-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:round",
+                  "title": "Dining",
+                  "text": "Tables with room for one more person.",
+                  "button_label": "See the pieces",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=dining"
+                  }
+                }
+              },
+              {
+                "id": "pl-rooms-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:living",
+                  "title": "Living",
+                  "text": "Chairs people refuse to give up.",
+                  "button_label": "See the pieces",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=living"
+                  }
+                }
+              },
+              {
+                "id": "pl-rooms-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:study",
+                  "title": "Study",
+                  "text": "Desks with space for elbows.",
+                  "button_label": "See the pieces",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=study"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl-shop",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "Ready to go",
+              "text": "These are finished and waiting. Each one leaves the workshop within a week.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "surface",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "pl-size",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Will it fit?",
+              "text": "Put newspaper on the floor in this size. Live with it for a day.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Every room",
+              "note": "Our tables and beds come apart. The longest single piece is 205 cm.",
+              "background": "",
+              "anchor": "sizes"
+            },
+            "blocks": [
+              {
+                "id": "pl-size-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Beds",
+                  "name": "Single",
+                  "text": "90 × 190 cm. Leave 60 cm on one side",
+                  "price": "3 × 6¼ ft",
+                  "diet": "none",
+                  "menus": "Bedroom",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Beds",
+                  "name": "Queen",
+                  "text": "150 × 200 cm. Needs a room 3 m wide",
+                  "price": "5 × 6½ ft",
+                  "diet": "none",
+                  "menus": "Bedroom",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Beds",
+                  "name": "King",
+                  "text": "180 × 200 cm. Needs a room 3.4 m wide",
+                  "price": "6 × 6½ ft",
+                  "diet": "none",
+                  "menus": "Bedroom",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Tables",
+                  "name": "Seats four",
+                  "text": "120 × 80 cm, or 105 cm round",
+                  "price": "4 ft",
+                  "diet": "none",
+                  "menus": "Dining",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Tables",
+                  "name": "Seats six",
+                  "text": "165 × 90 cm",
+                  "price": "5½ ft",
+                  "diet": "none",
+                  "menus": "Dining",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Tables",
+                  "name": "Seats eight",
+                  "text": "210 × 95 cm. Measure the lift first",
+                  "price": "7 ft",
+                  "diet": "none",
+                  "menus": "Dining",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Around it all",
+                  "name": "To walk past a bed",
+                  "text": "Less than this and you will hit your toe",
+                  "price": "60 cm",
+                  "diet": "none",
+                  "menus": "Bedroom",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pl-size-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Around it all",
+                  "name": "To pull out a chair",
+                  "text": "Behind every chair at the table",
+                  "price": "75 cm",
+                  "diet": "none",
+                  "menus": "Dining",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl-joint",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:corner",
+              "heading": "No nails, and no secret plywood",
+              "body": "<p>The legs go through the top and are locked with a wooden wedge. If the weather moves the wood, the joint moves with it.</p><p>Underneath every piece you will find the name of the person who made it. Turn it over. We like it when people check.</p>",
+              "button_label": "Visit the workshop",
+              "button_link": {
+                "kind": "page",
+                "page": "workshop",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1d2733"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "pl-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Years later",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "pl-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "It took four of us to carry it in and nobody has managed to move it since.",
+                  "name": "Harsh V.",
+                  "role": "Dining table for six",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "pl-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I sent a drawing on the back of a bill. They sent back a desk.",
+                  "name": "Tanvi K.",
+                  "role": "Made to fit",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "pl-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The cat has chosen the armchair. We sit on the floor.",
+                  "name": "Reuben and Asha",
+                  "role": "Cane armchair",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tools",
+              "heading": "Have an odd corner?",
+              "text": "Tell us the length, the height and what it has to hold. A photo helps more than you think.",
+              "button_label": "Have something made",
+              "button_link": {
+                "kind": "page",
+                "page": "made-to-fit",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "pl-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you measure",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "pl-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is it really solid wood?",
+                  "answer": "Yes, all of it, including the parts you cannot see. The sofa has a solid frame under the cloth."
+                }
+              },
+              {
+                "id": "pl-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will you carry it up the stairs?",
+                  "answer": "Yes, up to the fourth floor. Above that we need a lift, or lunch."
+                }
+              },
+              {
+                "id": "pl-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "How do I look after it?",
+                  "answer": "A dry cloth, and a little oil once a year. We send a small bottle with every piece."
+                }
+              },
+              {
+                "id": "pl-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "What if it does not fit?",
+                  "answer": "Tell us within seven days and we take it back. You pay only for the truck."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "made-to-fit",
+        "title": "Made to fit",
+        "seo_title": "Furniture made to fit | Palang",
+        "seo_description": "Send the size of your corner and get a drawing and a price in three days.",
+        "sections": [
+          {
+            "id": "pl-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Have something made",
+              "text": "Tell us what it is for and how much room there is. You get a drawing and a price before anything is cut.",
+              "email": "hello@palang.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "A bed\nA table\nA shelf or a cupboard\nA desk\nSeating\nSomething I have a picture of",
+              "form_choice_label": "What shall we make?",
+              "form_date": true,
+              "submit_label": "Ask for a drawing",
+              "success_text": "Thank you! We will send a drawing and a price within three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "made",
+              "form_choices2": "Sheesham\nTeak\nMango wood\nHelp me choose",
+              "form_choice2_label": "Which wood?",
+              "form_date_label": "Needed by",
+              "form_photo": true,
+              "form_photo_label": "A photo of the space, or a sketch"
+            },
+            "blocks": []
+          },
+          {
+            "id": "pl-how",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "pl-how-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You send the space",
+                  "text": "Length, depth, height, and a photo of the corner."
+                }
+              },
+              {
+                "id": "pl-how-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We draw it",
+                  "text": "In three days, with a price. Two changes are free."
+                }
+              },
+              {
+                "id": "pl-how-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. We cut it",
+                  "text": "You pay half now. It takes five to seven weeks."
+                }
+              },
+              {
+                "id": "pl-how-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. We bring it in",
+                  "text": "And take the packing away with us."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "workshop",
+        "title": "The workshop",
+        "seo_title": "The workshop | Palang",
+        "seo_description": "Eleven people behind Sojati Gate in Jodhpur.",
+        "sections": [
+          {
+            "id": "pl-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:worker",
+              "heading": "Eleven people and a lot of sawdust",
+              "body": "<p>Palang is a bed, the old kind, heavy enough to be inherited. Our first one was for our own mother, who complained about the height and then slept in it for thirty years.</p><p>The workshop is behind Sojati Gate in Jodhpur. Wood comes in wet and rests for four months before anybody is allowed to touch it.</p>",
+              "button_label": "See the furniture",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#shop"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "pl-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "In the workshop",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "pl-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:plane",
+                  "caption": "By hand, until it is quiet",
+                  "category": ""
+                }
+              },
+              {
+                "id": "pl-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:shavings",
+                  "caption": "Tuesday",
+                  "category": ""
+                }
+              },
+              {
+                "id": "pl-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tools",
+                  "caption": "Some are older than us",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Where the wood comes from",
+              "body": "<p>Sheesham from farms in Punjab, where it is planted along the fields. Old teak from houses that are being taken down, with the marks left in.</p><p>We can tell you which house.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Palang",
+        "seo_description": "Visit the showroom or ask about an order.",
+        "sections": [
+          {
+            "id": "pl-c",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Come and sit on it",
+              "text": "The showroom is in front of the workshop. Bring your measurements, and take your shoes off if you want to try the beds.",
+              "email": "hello@palang.example",
+              "phone": "+91 98765 43210",
+              "address": "Palang\nBehind Sojati Gate, Jodhpur 342001\nMonday to Saturday, 10 to 7",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Sojati+Gate+Jodhpur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "An order\nA visit to the showroom\nRepair of an old piece\nFurniture for a hotel or a cafe",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send",
+              "success_text": "Thank you! We will write back by tomorrow evening.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "contact"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Palang",
+        "seo_description": "How furniture reaches you, up the stairs included.",
+        "sections": [
+          {
+            "id": "pl-sh",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>Ready pieces leave within a week and reach you in seven to fourteen days, anywhere in India. Delivery is included in the price, and so are the stairs up to the fourth floor.</p><p>Check the piece while our people are still there. If something is scratched or broken, write it on their paper and we will mend it or replace it.</p><p>You can return a ready piece within seven days. You pay for the truck back. Pieces made to your size cannot be returned, which is why we draw them first.</p><p>Every joint is guaranteed for ten years.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Palang",
+        "description": "Solid wood furniture from a workshop in Jodhpur, with every measurement."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfcfd",
+          "surface": "#e6ebf1",
+          "ink": "#1d2733",
+          "accent": "#8c430f"
+        },
+        "heading_font": "libre-baskerville",
+        "body_font": "instrument-sans",
+        "base_size": 17,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "fade",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Furniture",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Rooms",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#rooms"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Sizes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sizes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Made to fit",
+            "link": {
+              "kind": "page",
+              "page": "made-to-fit",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "Workshop",
+            "link": {
+              "kind": "page",
+              "page": "workshop",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Made to fit",
+            "link": {
+              "kind": "page",
+              "page": "made-to-fit",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The workshop",
+            "link": {
+              "kind": "page",
+              "page": "workshop",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Palang",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Palang",
+            "text": "Solid wood, honest joints, and a name underneath.",
+            "email": "hello@palang.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Behind Sojati Gate\nJodhpur 342001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question about a piece",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Furniture",
+                "label_1": "Everything ready",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/shop"
+                },
+                "label_2": "Will it fit?",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sizes"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "pinterest",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.pinterest.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "bedroom": {
+        "path": "assets/bedroom-1600.webp",
+        "widths": {
+          "400": "assets/bedroom-400.webp",
+          "800": "assets/bedroom-800.webp",
+          "1200": "assets/bedroom-1200.webp",
+          "1600": "assets/bedroom-1600.webp"
+        },
+        "alt": "A wooden bed with a checked throw in a white bedroom",
+        "mime": "image/webp",
+        "name": "bedroom.jpg",
+        "bytes": 95046,
+        "width": 1600,
+        "height": 1067
+      },
+      "bed": {
+        "path": "assets/bed-1600.webp",
+        "widths": {
+          "400": "assets/bed-400.webp",
+          "800": "assets/bed-800.webp",
+          "1200": "assets/bed-1200.webp",
+          "1600": "assets/bed-1600.webp"
+        },
+        "alt": "A low wooden bed seen from the front, with two side tables",
+        "mime": "image/webp",
+        "name": "bed.jpg",
+        "bytes": 72630,
+        "width": 1600,
+        "height": 1067
+      },
+      "dining": {
+        "path": "assets/dining-1600.webp",
+        "widths": {
+          "400": "assets/dining-400.webp",
+          "800": "assets/dining-800.webp",
+          "1200": "assets/dining-1200.webp",
+          "1600": "assets/dining-1600.webp"
+        },
+        "alt": "A wooden dining table with six chairs in a white room",
+        "mime": "image/webp",
+        "name": "dining.jpg",
+        "bytes": 108746,
+        "width": 1600,
+        "height": 2048
+      },
+      "corner": {
+        "path": "assets/corner-1600.webp",
+        "widths": {
+          "400": "assets/corner-400.webp",
+          "800": "assets/corner-800.webp",
+          "1200": "assets/corner-1200.webp",
+          "1600": "assets/corner-1600.webp"
+        },
+        "alt": "The corner joint of a wooden table, close up",
+        "mime": "image/webp",
+        "name": "corner.jpg",
+        "bytes": 153626,
+        "width": 1600,
+        "height": 2048
+      },
+      "round": {
+        "path": "assets/round-1600.webp",
+        "widths": {
+          "400": "assets/round-400.webp",
+          "800": "assets/round-800.webp",
+          "1200": "assets/round-1200.webp",
+          "1600": "assets/round-1600.webp"
+        },
+        "alt": "A round wooden dining table with a clay vase",
+        "mime": "image/webp",
+        "name": "round.jpg",
+        "bytes": 42686,
+        "width": 1600,
+        "height": 1067
+      },
+      "chair": {
+        "path": "assets/chair-1600.webp",
+        "widths": {
+          "400": "assets/chair-400.webp",
+          "800": "assets/chair-800.webp",
+          "1200": "assets/chair-1200.webp",
+          "1600": "assets/chair-1600.webp"
+        },
+        "alt": "A wooden chair with a dark seat",
+        "mime": "image/webp",
+        "name": "chair.jpg",
+        "bytes": 35218,
+        "width": 1600,
+        "height": 1600
+      },
+      "arm": {
+        "path": "assets/arm-1600.webp",
+        "widths": {
+          "400": "assets/arm-400.webp",
+          "800": "assets/arm-800.webp",
+          "1200": "assets/arm-1200.webp",
+          "1600": "assets/arm-1600.webp"
+        },
+        "alt": "A teak armchair with a woven cane back in evening light",
+        "mime": "image/webp",
+        "name": "arm.jpg",
+        "bytes": 189622,
+        "width": 1600,
+        "height": 1600
+      },
+      "rocker": {
+        "path": "assets/rocker-1600.webp",
+        "widths": {
+          "400": "assets/rocker-400.webp",
+          "800": "assets/rocker-800.webp",
+          "1200": "assets/rocker-1200.webp",
+          "1600": "assets/rocker-1600.webp"
+        },
+        "alt": "A wooden rocking chair with a blue buttoned seat",
+        "mime": "image/webp",
+        "name": "rocker.jpg",
+        "bytes": 71294,
+        "width": 1600,
+        "height": 1600
+      },
+      "sofa": {
+        "path": "assets/sofa-1600.webp",
+        "widths": {
+          "400": "assets/sofa-400.webp",
+          "800": "assets/sofa-800.webp",
+          "1200": "assets/sofa-1200.webp",
+          "1600": "assets/sofa-1600.webp"
+        },
+        "alt": "A grey three-seat sofa on a wooden floor",
+        "mime": "image/webp",
+        "name": "sofa.jpg",
+        "bytes": 59996,
+        "width": 1600,
+        "height": 1792
+      },
+      "living": {
+        "path": "assets/living-1600.webp",
+        "widths": {
+          "400": "assets/living-400.webp",
+          "800": "assets/living-800.webp",
+          "1200": "assets/living-1200.webp",
+          "1600": "assets/living-1600.webp"
+        },
+        "alt": "A mustard sofa in front of crowded bookshelves",
+        "mime": "image/webp",
+        "name": "living.jpg",
+        "bytes": 106598,
+        "width": 1600,
+        "height": 1068
+      },
+      "study": {
+        "path": "assets/study-1600.webp",
+        "widths": {
+          "400": "assets/study-400.webp",
+          "800": "assets/study-800.webp",
+          "1200": "assets/study-1200.webp",
+          "1600": "assets/study-1600.webp"
+        },
+        "alt": "A writing desk and chair in a bright room",
+        "mime": "image/webp",
+        "name": "study.jpg",
+        "bytes": 96682,
+        "width": 1600,
+        "height": 1997
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "A small wooden desk with a shelf above it",
+        "mime": "image/webp",
+        "name": "desk.jpg",
+        "bytes": 240722,
+        "width": 1600,
+        "height": 2133
+      },
+      "worker": {
+        "path": "assets/worker-1600.webp",
+        "widths": {
+          "400": "assets/worker-400.webp",
+          "800": "assets/worker-800.webp",
+          "1200": "assets/worker-1200.webp",
+          "1600": "assets/worker-1600.webp"
+        },
+        "alt": "A carpenter marking a piece of wood",
+        "mime": "image/webp",
+        "name": "worker.jpg",
+        "bytes": 37366,
+        "width": 1600,
+        "height": 1067
+      },
+      "plane": {
+        "path": "assets/plane-1600.webp",
+        "widths": {
+          "400": "assets/plane-400.webp",
+          "800": "assets/plane-800.webp",
+          "1200": "assets/plane-1200.webp",
+          "1600": "assets/plane-1600.webp"
+        },
+        "alt": "Hands smoothing a plank in a dark workshop",
+        "mime": "image/webp",
+        "name": "plane.jpg",
+        "bytes": 28954,
+        "width": 1600,
+        "height": 1067
+      },
+      "tools": {
+        "path": "assets/tools-1600.webp",
+        "widths": {
+          "400": "assets/tools-400.webp",
+          "800": "assets/tools-800.webp",
+          "1200": "assets/tools-1200.webp",
+          "1600": "assets/tools-1600.webp"
+        },
+        "alt": "Planes, chisels and mallets hung on a workshop wall",
+        "mime": "image/webp",
+        "name": "tools.jpg",
+        "bytes": 81412,
+        "width": 1600,
+        "height": 1067
+      },
+      "shavings": {
+        "path": "assets/shavings-1600.webp",
+        "widths": {
+          "400": "assets/shavings-400.webp",
+          "800": "assets/shavings-800.webp",
+          "1200": "assets/shavings-1200.webp",
+          "1600": "assets/shavings-1600.webp"
+        },
+        "alt": "Curls of pale wood on a workbench",
+        "mime": "image/webp",
+        "name": "shavings.jpg",
+        "bytes": 200408,
+        "width": 1600,
+        "height": 2110
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Low bed, queen",
+          "image": "asset:bed",
+          "description": "For the bedroom. Solid sheesham, 150 × 200 cm, 32 cm high. Two slatted halves, so it goes up any staircase.",
+          "price_minor": 3850000,
+          "stock_quantity": 4,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Dining table for six",
+          "image": "asset:dining",
+          "description": "For the dining room. Solid teak, 165 × 90 × 76 cm. The legs come off with one wooden key.",
+          "price_minor": 4600000,
+          "stock_quantity": 3,
+          "compare_at_minor": 5200000
+        },
+        {
+          "name": "Round table for four",
+          "image": "asset:round",
+          "description": "For a small dining room or a kitchen. Mango wood, 105 cm across, 75 cm high.",
+          "price_minor": 2450000,
+          "stock_quantity": 5,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Plain chair",
+          "image": "asset:chair",
+          "description": "For dining or study. Sheesham with a dark woven seat. Seat height 45 cm. It has been sat on for forty hours.",
+          "price_minor": 720000,
+          "stock_quantity": 24,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Cane armchair",
+          "image": "asset:arm",
+          "description": "For the living room or a balcony out of the rain. Old teak, hand-woven cane, 62 × 70 cm.",
+          "price_minor": 1680000,
+          "stock_quantity": 6,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Rocking chair",
+          "image": "asset:rocker",
+          "description": "For the living room, beside something to read. Buttoned cotton seat, 64 × 92 cm.",
+          "price_minor": 2150000,
+          "stock_quantity": 3,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Three-seat sofa",
+          "image": "asset:sofa",
+          "description": "For the living room. Solid wood frame, grey cotton covers that come off to wash. 205 × 88 cm.",
+          "price_minor": 5400000,
+          "stock_quantity": 2,
+          "compare_at_minor": 6100000
+        },
+        {
+          "name": "Wall desk",
+          "image": "asset:desk",
+          "description": "For the study, or for a bedroom that is also an office. 110 × 50 cm, with the shelf above it.",
+          "price_minor": 1490000,
+          "stock_quantity": 8,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}

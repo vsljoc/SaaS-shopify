@@ -64,6 +64,7 @@ class TemplateFormsTest extends TestCase
         'gamla' => ['dynamic_website', 1],
         'riyaaz' => ['dynamic_website', 1],
         'nikal-pado' => ['dynamic_website', 1],
+        'palang' => ['ecommerce', 2],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -192,6 +193,19 @@ class TemplateFormsTest extends TestCase
             foreach ($this->links($page) as [$href, $text]) {
                 $this->assertLinkWorks($key, $slug === '' ? 'home' : $slug, $href, $text, $host, $ids);
             }
+        }
+
+        // A button that opens a search ("Bedroom") finds something in the shop the site starts with.
+        $searches = [];
+        foreach ($html as $page) {
+            foreach ($this->links($page) as [$href, $text]) {
+                if (preg_match('#/search\?q=[^&]+#', $href, $m)) {
+                    $searches[$m[0]] = $text;
+                }
+            }
+        }
+        foreach ($searches as $path => $text) {
+            $this->assertStringContainsString('/products/', $this->get($host.$path)->assertOk()->getContent(), $key.': "'.$text.'" finds no product');
         }
 
         // A project's own page (a program, a car, a case study) leads back to its list and on to the form.
