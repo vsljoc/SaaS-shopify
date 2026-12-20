@@ -57,6 +57,8 @@ class StorefrontCatalogueTest extends TestCase
         DB::statement('set search_path to '.$schema);
         $this->assertSame(0, Artisan::call('migrate', ['--force' => true]), Artisan::output());
         config()->set('session.driver', 'database');
+        // Laravel sweeps old sessions on 2 requests in 100; that extra query would upset the query counts here.
+        config()->set('session.lottery', [0, 100]);
         // Pages render with the real views; built assets are not needed for that.
         $this->withoutVite();
 
