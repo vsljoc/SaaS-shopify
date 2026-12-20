@@ -88,6 +88,9 @@ All are optional for the visitor, are validated against the section, and are sto
 `fields` under their labels. The date is written like "14 Feb 2027";
 `form_date_past` lets visitors pick a past one (a date of birth).
 
+`form_phone_required` makes the phone number a must (off by default): for owners who reply by
+calling, such as a repair service.
+
 With `form_photo` on, the visitor may attach a picture:
 - **Limits:** JPG, PNG or WebP of 200–9000 px. The size limit is 8 MB, or less when PHP's
   `upload_max_filesize` / `post_max_size` is lower (`LeadForm::photoMaxKb()`); the form shows the

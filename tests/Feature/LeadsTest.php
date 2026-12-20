@@ -296,6 +296,30 @@ class LeadsTest extends TestCase
         $this->assertStringNotContainsString('/forms/', $demo);
     }
 
+    public function test_an_owner_who_calls_back_can_make_the_phone_number_required(): void
+    {
+        $site = $this->published('lead-phone');
+        $home = $this->inTenant($site, fn () => SitePage::query()->where('kind', 'home')->sole());
+        $sections = array_map(function (array $s): array {
+            if ($s['type'] === 'contact') {
+                $s['settings']['form_phone'] = true;
+                $s['settings']['form_phone_required'] = true;
+            }
+
+            return $s;
+        }, $home->published);
+        $this->editor($site, $home->id, $sections);
+        [, $form] = $this->form($site, '/');
+        $this->assertMatchesRegularExpression('/<input[^>]*name="phone"[^>]*\srequired/', $form['html']);
+        $this->travel(5)->seconds();
+
+        $this->postJson($form['action'], $this->visitor($form, ['phone' => '']))
+            ->assertStatus(422)->assertJsonValidationErrors(['phone']);
+        $this->assertSame(0, $this->leads($site));
+        $this->postJson($form['action'], $this->visitor($form))->assertOk();
+        $this->assertSame(1, $this->leads($site));
+    }
+
     public function test_a_custom_order_photo_reaches_only_the_owner(): void
     {
         $site = $this->published('lead-photo');

@@ -291,7 +291,7 @@ class TemplateFormsTest extends TestCase
             }
         }
         $this->travel(5)->seconds();
-        $this->from($url)->post($host.$form['action'], ['_t' => $form['token'], 'name' => 'Ravi Kumar', 'email' => 'ravi@client.test', 'message' => 'Please call me.'] + $picked + $form['hidden'])
+        $this->from($url)->post($host.$form['action'], ['_t' => $form['token'], 'name' => 'Ravi Kumar', 'email' => 'ravi@client.test', 'phone' => '+91 98200 11111', 'message' => 'Please call me.'] + $picked + $form['hidden'])
             ->assertRedirect()->assertSessionHas('lead_sent', $form['section']);
         $this->assertSame($value, $this->inTenant($site, fn () => SiteLead::query()->sole()->fields)[$label] ?? null);
         Mail::assertSent(NewLead::class, fn (NewLead $m) => ($m->fields[$label] ?? null) === $value);

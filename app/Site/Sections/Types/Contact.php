@@ -35,6 +35,7 @@ final class Contact extends SectionType implements CollectsLeads
             // look; new Contact sections and the templates switch it on.
             Field::toggle('form', 'Show a form visitors can send', false),
             Field::toggle('form_phone', 'Ask for a phone number', true),
+            Field::toggle('form_phone_required', 'The phone number must be filled in', false)->help('Switch this on when you reply by calling people.'),
             Field::toggle('form_message', 'Ask for a message', true),
             Field::textarea('form_choices', 'Choices to pick from (optional, one per line)', 800)->help('Like your services or session types: Wedding, Pre-wedding, Portraits. The visitor picks one.'),
             Field::text('form_choice_label', 'Label of the choices', 60),
@@ -77,7 +78,7 @@ final class Contact extends SectionType implements CollectsLeads
         }
         $fields = ['name' => 'required', 'email' => 'required'];
         if (! empty($settings['form_phone'])) {
-            $fields['phone'] = 'optional';
+            $fields['phone'] = empty($settings['form_phone_required']) ? 'optional' : 'required';
         }
         if (! empty($settings['form_message'])) {
             $fields['message'] = 'required';

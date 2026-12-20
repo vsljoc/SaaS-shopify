@@ -551,6 +551,7 @@
               "notify_email": "",
               "background": "",
               "anchor": "call",
+              "form_phone_required": true,
               "form_choices2": "In the morning\nAfter lunch\nAfter six",
               "form_choice2_label": "When can we ring?",
               "form_date_label": "Which day?"
