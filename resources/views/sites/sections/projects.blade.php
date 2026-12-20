@@ -54,7 +54,7 @@
                             <div class="sf-carousel__caption">
                                 <h3>{{ $project->title }}</h3>
                                 @if (filled($project->summary ?? null))<p>{{ $project->summary }}</p>@endif
-                                @if ($url)<a class="sf-btn" href="{{ $url }}">Discover {{ $project->title }}</a>@endif
+                                @if ($url)<a class="sf-btn" href="{{ $url }}">@if ($cueLabel === '' || $cueLabel === 'Read the case study')Discover {{ $project->title }}@else{{ $cueLabel }}<span class="sr-only">: {{ $project->title }}</span>@endif</a>@endif
                             </div>
                         </li>
                     @endforeach

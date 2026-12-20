@@ -63,6 +63,7 @@ class TemplateFormsTest extends TestCase
         'baithak' => ['dynamic_website', 1],
         'gamla' => ['dynamic_website', 1],
         'riyaaz' => ['dynamic_website', 1],
+        'nikal-pado' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -294,6 +295,7 @@ class TemplateFormsTest extends TestCase
             'a talk' => ['baithak', 'Offer a talk', 'Which seat?', 'I want to give a talk'],
             'a packet of seeds' => ['gamla', 'Ask for a packet: Marigold mix', 'Asked about', 'Marigold mix'],
             'a course, from its own page' => ['riyaaz', 'Ask about this', 'Which course?', 'Tabla, from the first bol', '/work/tabla-from-the-first-bol'],
+            'a trip' => ['nikal-pado', 'Ask for a place: Monsoon by train', 'What is it about?', 'Monsoon by train'],
         ];
     }
 

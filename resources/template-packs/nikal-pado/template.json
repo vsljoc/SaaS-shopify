@@ -1,0 +1,1252 @@
+{
+  "format": 1,
+  "key": "nikal-pado",
+  "kind": "dynamic_website",
+  "name": "Nikal Pado",
+  "description": "A travel creator's site in sky blue and mint: free trip plans with their own pages, real daily costs, videos, and small group trips whose button fills in the form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#e6f4fb",
+    "ink": "#0f2438",
+    "accent": "#0b5fa5"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 28,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Nikal Pado | Trip plans with real costs",
+        "seo_description": "Free day by day plans, honest prices and three small trips a year.",
+        "sections": [
+          {
+            "id": "np-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "You have a long weekend. Go",
+              "text": "I am Fatima. I write free trip plans with the real costs in them, film the bad parts too, and three times a year I take ten people along.",
+              "image": "asset:ridge",
+              "layout": "split",
+              "button_label": "Find a trip plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plans",
+                "url": null
+              },
+              "button2_label": "Come with me",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#trips"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 100,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#dcf1ff",
+                  "to": "#d3f7e4",
+                  "angle": 120,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "np-p",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Plans you can copy",
+              "text": "Day by day, with what I spent. Change anything you like.",
+              "limit": 6,
+              "layout": "carousel",
+              "card_icon": "arrow",
+              "cue_label": "Read the plan",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "All the plans",
+              "link": {
+                "kind": "page",
+                "page": "plans",
+                "url": null
+              },
+              "show_count": false,
+              "background": "canvas",
+              "anchor": "plans"
+            },
+            "blocks": []
+          },
+          {
+            "id": "np-trips",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Come with me",
+              "text": "Ten people at most. Half of them usually come alone.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "trips"
+            },
+            "blocks": [
+              {
+                "id": "np-trips-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:van",
+                  "title": "Spiti, the slow way",
+                  "subtitle": "8 to 16 May, ₹28,500",
+                  "text": "Nine days by van. We stop whenever somebody says stop.",
+                  "button_label": "Ask for a place",
+                  "link": {
+                    "kind": "page",
+                    "page": "come",
+                    "url": null
+                  },
+                  "about": "Spiti, the slow way"
+                }
+              },
+              {
+                "id": "np-trips-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:window",
+                  "title": "Monsoon by train",
+                  "subtitle": "11 to 15 July, ₹14,200",
+                  "text": "Konkan railway, windows open, everything damp.",
+                  "button_label": "Ask for a place",
+                  "link": {
+                    "kind": "page",
+                    "page": "come",
+                    "url": null
+                  },
+                  "about": "Monsoon by train"
+                }
+              },
+              {
+                "id": "np-trips-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fire",
+                  "title": "Tents above Chopta",
+                  "subtitle": "3 to 7 October, ₹16,800",
+                  "text": "Easy walking, cold nights, very good dal.",
+                  "button_label": "Ask for a place",
+                  "link": {
+                    "kind": "page",
+                    "page": "come",
+                    "url": null
+                  },
+                  "about": "Tents above Chopta"
+                }
+              }
+            ]
+          },
+          {
+            "id": "np-v",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Watch before you pack",
+              "text": "A new one every second Friday.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "wide",
+              "link_label": "All videos",
+              "link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.youtube.com/"
+              },
+              "background": "",
+              "anchor": "videos"
+            },
+            "blocks": [
+              {
+                "id": "np-v-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:walk",
+                  "title": "I missed the last bus. Here is what happened",
+                  "subtitle": "18 minutes",
+                  "text": "It worked out. It took a tractor.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "np-v-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:rails",
+                  "title": "Eating in Madgaon station for a day",
+                  "subtitle": "11 minutes",
+                  "text": "Nine things, ranked unfairly.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "np-v-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:bag",
+                  "title": "What is in my bag after six years",
+                  "subtitle": "9 minutes",
+                  "text": "Less every year.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "np-cost",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What a day really costs",
+              "text": "My own average from last year, for one person.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everywhere",
+              "note": "Prices go up in December and during long weekends. So do the crowds.",
+              "background": "",
+              "anchor": "costs"
+            },
+            "blocks": [
+              {
+                "id": "np-cost-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Sleeping",
+                  "name": "A hut or a homestay",
+                  "text": "Clean sheet, shared bathroom",
+                  "price": "₹900",
+                  "diet": "none",
+                  "menus": "Beach, Hills",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Sleeping",
+                  "name": "A tent, rented",
+                  "text": "With a mat that has seen things",
+                  "price": "₹450",
+                  "diet": "none",
+                  "menus": "Hills",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Eating",
+                  "name": "Three meals and too much chai",
+                  "text": "Where the drivers eat",
+                  "price": "₹550",
+                  "diet": "none",
+                  "menus": "Beach, Hills",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Eating",
+                  "name": "One good dinner",
+                  "text": "Once a trip, not once a day",
+                  "price": "₹800",
+                  "diet": "none",
+                  "menus": "Beach",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Moving",
+                  "name": "A scooter for the day",
+                  "text": "Helmet included, use it",
+                  "price": "₹400",
+                  "diet": "none",
+                  "menus": "Beach",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Moving",
+                  "name": "Shared jeep",
+                  "text": "You will know everyone by the end",
+                  "price": "₹150",
+                  "diet": "none",
+                  "menus": "Hills",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "np-cost-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Just in case",
+                  "name": "Kept in a sock",
+                  "text": "For the day it rains",
+                  "price": "₹1,000",
+                  "diet": "none",
+                  "menus": "Beach, Hills",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "np-free",
+            "type": "showcase",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Free to copy",
+              "heading": "Take the plan, leave me at home",
+              "subheading": "Every plan here is free, and stays free.",
+              "body": "<ul><li>Day by day, with times that work</li><li>What I paid, in rupees</li><li>What went wrong, so it does not happen to you</li><li>Ask me one question and I will answer it</li></ul>",
+              "button_label": "Ask me one question",
+              "button_link": {
+                "kind": "page",
+                "page": "come",
+                "url": null
+              },
+              "image_side": "left",
+              "autoplay": 4,
+              "background": "accent",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "np-free-1",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:sunset",
+                  "caption": "Palolem, day four"
+                }
+              },
+              {
+                "id": "np-free-2",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:goa",
+                  "caption": "Where I slept"
+                }
+              },
+              {
+                "id": "np-free-3",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:hut",
+                  "caption": "Where I worked, in theory"
+                }
+              }
+            ]
+          },
+          {
+            "id": "np-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Postcards",
+              "layout": "cards",
+              "background": "surface",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "np-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I went alone and came back with nine phone numbers.",
+                  "name": "Ritika D.",
+                  "role": "Spiti, 2026",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "np-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The plan said leave at six. We left at eight. The plan was right.",
+                  "name": "Om and Salil",
+                  "role": "A long weekend by road",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "np-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "First holiday in years with no spreadsheet.",
+                  "name": "Bhavna K.",
+                  "role": "Four slow days in south Goa",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "np-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you pack",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "np-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is it all right to come alone?",
+                  "answer": "Yes. About half of every group does. Rooms are shared with someone of the same gender, or your own for a little more."
+                }
+              },
+              {
+                "id": "np-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "How fit do I have to be?",
+                  "answer": "Able to walk for three hours with stops. If a trip needs more, its page says so."
+                }
+              },
+              {
+                "id": "np-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "What does the price cover?",
+                  "answer": "Beds, local travel, breakfast and dinner, and me. Not your train to the start, and not lunch."
+                }
+              },
+              {
+                "id": "np-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "What if I have to cancel?",
+                  "answer": "Everything back until thirty days before, half until ten days before. After that, send a friend."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "plans",
+        "title": "Plans",
+        "seo_title": "Free trip plans | Nikal Pado",
+        "seo_description": "South Goa, Parvati valley, the long train south and your first night in a tent.",
+        "sections": [
+          {
+            "id": "np-all",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Trip plans",
+              "text": "Six for now. Every one of them slept in, eaten and paid for by me.",
+              "limit": 12,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read the plan",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "canvas",
+              "anchor": "plans"
+            },
+            "blocks": []
+          },
+          {
+            "id": "np-pcta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:van",
+              "heading": "Rather not plan it yourself?",
+              "text": "Ten places on each trip. Spiti goes first.",
+              "button_label": "See the next trips",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#trips"
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "come",
+        "title": "Come along",
+        "seo_title": "Come along | Nikal Pado",
+        "seo_description": "Ask for a place on a trip, or ask one question about a plan.",
+        "sections": [
+          {
+            "id": "np-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Come along, or ask me something",
+              "text": "For a trip, tell me which one. For a plan, ask away. I answer everything, slowly when I am on a train.",
+              "email": "hello@nikalpado.example",
+              "phone": "+91 98765 43210",
+              "address": "",
+              "map_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Spiti, the slow way\nMonsoon by train\nTents above Chopta\nA question about a plan\nWorking together",
+              "form_choice_label": "What is it about?",
+              "form_date": false,
+              "submit_label": "Send to Fatima",
+              "success_text": "Thank you! I will write back within two days, or from the next station with a signal.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "come",
+              "form_choices2": "Just me\nTwo of us\nThree or four\nA whole group",
+              "form_choice2_label": "How many?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "np-next",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "If you are coming with me",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "np-next-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. We talk for ten minutes",
+                  "text": "So you know who you are going with, and so do I."
+                }
+              },
+              {
+                "id": "np-next-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. You pay a quarter",
+                  "text": "That keeps your place. The rest is due a month before."
+                }
+              },
+              {
+                "id": "np-next-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. You get the bag list",
+                  "text": "It is one page. If it is not on it, leave it at home."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Nikal Pado",
+        "seo_description": "From five years of spreadsheets to the first train on the board.",
+        "sections": [
+          {
+            "id": "np-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:bag",
+              "heading": "I used to only plan",
+              "body": "<p>For five years I made beautiful spreadsheets of trips and went on none of them. One Friday I took the first train on the board instead. It went to Ratnagiri.</p><p>Nikal pado means: just leave. It is what my grandmother said to everyone, mostly to make them get out of her kitchen.</p>",
+              "button_label": "Find a trip plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plans",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "np-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three promises",
+              "body": "<p>I pay for my own bed and my own dinner. Nobody buys a good word here.</p><p>I do not show a place that cannot cope with more people. If you ask me where it was, I will say so.</p><p>Every price is what I paid, with the month.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "np-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "np-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:river",
+                  "caption": "Kalga, in May",
+                  "category": ""
+                }
+              },
+              {
+                "id": "np-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:walk",
+                  "caption": "The wrong path, happily",
+                  "category": ""
+                }
+              },
+              {
+                "id": "np-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:fire",
+                  "caption": "Chopta, two degrees",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Nikal Pado",
+        "description": "Free trip plans with real costs, and three small group trips a year."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#e6f4fb",
+          "ink": "#0f2438",
+          "accent": "#0b5fa5"
+        },
+        "heading_font": "rubik",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 18,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Plans",
+            "link": {
+              "kind": "page",
+              "page": "plans",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Trips",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#trips"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Videos",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#videos"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Costs",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#costs"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Plans",
+            "link": {
+              "kind": "page",
+              "page": "plans",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Come along",
+            "link": {
+              "kind": "page",
+              "page": "come",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Nikal Pado",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Come along",
+            "cta_link": {
+              "kind": "page",
+              "page": "come",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Nikal Pado",
+            "text": "Just leave. The washing can wait.",
+            "email": "hello@nikalpado.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Fatima, I have a question about a trip",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Going somewhere",
+                "label_1": "The next trips",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#trips"
+                },
+                "label_2": "What a day costs",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#costs"
+                },
+                "label_3": "Before you pack",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "ridge": {
+        "path": "assets/ridge-1600.webp",
+        "widths": {
+          "400": "assets/ridge-400.webp",
+          "800": "assets/ridge-800.webp",
+          "1200": "assets/ridge-1200.webp",
+          "1600": "assets/ridge-1600.webp"
+        },
+        "alt": "A hiker on a green ridge looking at pine hills",
+        "mime": "image/webp",
+        "name": "ridge.jpg",
+        "bytes": 209540,
+        "width": 1600,
+        "height": 1067
+      },
+      "van": {
+        "path": "assets/van-1600.webp",
+        "widths": {
+          "400": "assets/van-400.webp",
+          "800": "assets/van-800.webp",
+          "1200": "assets/van-1200.webp",
+          "1600": "assets/van-1600.webp"
+        },
+        "alt": "Two people standing on a white van in a wide valley",
+        "mime": "image/webp",
+        "name": "van.jpg",
+        "bytes": 126610,
+        "width": 1600,
+        "height": 1067
+      },
+      "train": {
+        "path": "assets/train-1600.webp",
+        "widths": {
+          "400": "assets/train-400.webp",
+          "800": "assets/train-800.webp",
+          "1200": "assets/train-1200.webp",
+          "1600": "assets/train-1600.webp"
+        },
+        "alt": "A blue Indian train with passengers at the windows",
+        "mime": "image/webp",
+        "name": "train.jpg",
+        "bytes": 99274,
+        "width": 1600,
+        "height": 1065
+      },
+      "window": {
+        "path": "assets/window-1600.webp",
+        "widths": {
+          "400": "assets/window-400.webp",
+          "800": "assets/window-800.webp",
+          "1200": "assets/window-1200.webp",
+          "1600": "assets/window-1600.webp"
+        },
+        "alt": "Green fields through a train window",
+        "mime": "image/webp",
+        "name": "window.jpg",
+        "bytes": 207758,
+        "width": 1600,
+        "height": 2133
+      },
+      "goa": {
+        "path": "assets/goa-1600.webp",
+        "widths": {
+          "400": "assets/goa-400.webp",
+          "800": "assets/goa-800.webp",
+          "1200": "assets/goa-1200.webp",
+          "1600": "assets/goa-1600.webp"
+        },
+        "alt": "Bright beach huts under palm trees",
+        "mime": "image/webp",
+        "name": "goa.jpg",
+        "bytes": 383216,
+        "width": 1600,
+        "height": 1067
+      },
+      "beach": {
+        "path": "assets/beach-1600.webp",
+        "widths": {
+          "400": "assets/beach-400.webp",
+          "800": "assets/beach-800.webp",
+          "1200": "assets/beach-1200.webp",
+          "1600": "assets/beach-1600.webp"
+        },
+        "alt": "A quiet beach below a green hill",
+        "mime": "image/webp",
+        "name": "beach.jpg",
+        "bytes": 313558,
+        "width": 1600,
+        "height": 1067
+      },
+      "river": {
+        "path": "assets/river-1600.webp",
+        "widths": {
+          "400": "assets/river-400.webp",
+          "800": "assets/river-800.webp",
+          "1200": "assets/river-1200.webp",
+          "1600": "assets/river-1600.webp"
+        },
+        "alt": "A river running through a forested valley",
+        "mime": "image/webp",
+        "name": "river.jpg",
+        "bytes": 674820,
+        "width": 1600,
+        "height": 2133
+      },
+      "snow": {
+        "path": "assets/snow-1600.webp",
+        "widths": {
+          "400": "assets/snow-400.webp",
+          "800": "assets/snow-800.webp",
+          "1200": "assets/snow-1200.webp",
+          "1600": "assets/snow-1600.webp"
+        },
+        "alt": "Snow peaks above dark forest",
+        "mime": "image/webp",
+        "name": "snow.jpg",
+        "bytes": 139146,
+        "width": 1600,
+        "height": 1064
+      },
+      "road": {
+        "path": "assets/road-1600.webp",
+        "widths": {
+          "400": "assets/road-400.webp",
+          "800": "assets/road-800.webp",
+          "1200": "assets/road-1200.webp",
+          "1600": "assets/road-1600.webp"
+        },
+        "alt": "A straight road leading into brown mountains",
+        "mime": "image/webp",
+        "name": "road.jpg",
+        "bytes": 188418,
+        "width": 1600,
+        "height": 1200
+      },
+      "tents": {
+        "path": "assets/tents-1600.webp",
+        "widths": {
+          "400": "assets/tents-400.webp",
+          "800": "assets/tents-800.webp",
+          "1200": "assets/tents-1200.webp",
+          "1600": "assets/tents-1600.webp"
+        },
+        "alt": "Three lit tents under a starry sky",
+        "mime": "image/webp",
+        "name": "tents.jpg",
+        "bytes": 164740,
+        "width": 1600,
+        "height": 1067
+      },
+      "fire": {
+        "path": "assets/fire-1600.webp",
+        "widths": {
+          "400": "assets/fire-400.webp",
+          "800": "assets/fire-800.webp",
+          "1200": "assets/fire-1200.webp",
+          "1600": "assets/fire-1600.webp"
+        },
+        "alt": "People around a campfire beside a tent",
+        "mime": "image/webp",
+        "name": "fire.jpg",
+        "bytes": 40946,
+        "width": 1600,
+        "height": 1067
+      },
+      "bag": {
+        "path": "assets/bag-1600.webp",
+        "widths": {
+          "400": "assets/bag-400.webp",
+          "800": "assets/bag-800.webp",
+          "1200": "assets/bag-1200.webp",
+          "1600": "assets/bag-1600.webp"
+        },
+        "alt": "A packed rucksack on a rock above a valley",
+        "mime": "image/webp",
+        "name": "bag.jpg",
+        "bytes": 88806,
+        "width": 1600,
+        "height": 899
+      },
+      "rails": {
+        "path": "assets/rails-1600.webp",
+        "widths": {
+          "400": "assets/rails-400.webp",
+          "800": "assets/rails-800.webp",
+          "1200": "assets/rails-1200.webp",
+          "1600": "assets/rails-1600.webp"
+        },
+        "alt": "Railway tracks seen from a moving train",
+        "mime": "image/webp",
+        "name": "rails.jpg",
+        "bytes": 834496,
+        "width": 1600,
+        "height": 3546
+      },
+      "sunset": {
+        "path": "assets/sunset-1600.webp",
+        "widths": {
+          "400": "assets/sunset-400.webp",
+          "800": "assets/sunset-800.webp",
+          "1200": "assets/sunset-1200.webp",
+          "1600": "assets/sunset-1600.webp"
+        },
+        "alt": "An orange sunset over wet sand",
+        "mime": "image/webp",
+        "name": "sunset.jpg",
+        "bytes": 163184,
+        "width": 1600,
+        "height": 1200
+      },
+      "hut": {
+        "path": "assets/hut-1600.webp",
+        "widths": {
+          "400": "assets/hut-400.webp",
+          "800": "assets/hut-800.webp",
+          "1200": "assets/hut-1200.webp",
+          "1600": "assets/hut-1600.webp"
+        },
+        "alt": "A thatched shack with chairs on a beach",
+        "mime": "image/webp",
+        "name": "hut.jpg",
+        "bytes": 295196,
+        "width": 1600,
+        "height": 1067
+      },
+      "walk": {
+        "path": "assets/walk-1600.webp",
+        "widths": {
+          "400": "assets/walk-400.webp",
+          "800": "assets/walk-800.webp",
+          "1200": "assets/walk-1200.webp",
+          "1600": "assets/walk-1600.webp"
+        },
+        "alt": "A walker on a path through golden hills",
+        "mime": "image/webp",
+        "name": "walk.jpg",
+        "bytes": 312886,
+        "width": 1600,
+        "height": 1067
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Four slow days in south Goa",
+          "summary": "One beach, one scooter, no party. About ₹9,000 for one person.",
+          "image": "asset:beach",
+          "body": "Day one: take the morning train to Canacona and walk to Palolem. Put the bag down. That is enough for one day.\n\nDay two: the path over the hill to Patnem, breakfast there, and back before the sun gets serious. Day three: a scooter to Cabo de Rama, and the long way home.\n\nDay four: do day one again.\n\nWhere the money went: ₹3,600 on a hut, ₹2,900 on food, ₹1,100 on the scooter, the rest on trains and one hat."
+        },
+        {
+          "title": "Sleeper class to the sea",
+          "summary": "Mumbai to Kanyakumari by train, with three stops on the way.",
+          "image": "asset:train",
+          "body": "Book a side lower. You get a window, a table of sorts, and the right to put your feet up after nine.\n\nStop in Madgaon for lunch, in Kozhikode for a night, and in Kochi for as long as you like. The sea stays on your right almost all the way.\n\nCarry: a sheet, a steel bottle, and something to share. The compartment will feed you anyway."
+        },
+        {
+          "title": "Six days in the Parvati valley",
+          "summary": "For a first trip into the mountains. No ropes, no heroics.",
+          "image": "asset:river",
+          "body": "Night bus from Delhi, then go slowly on the first day. Your head needs the time, even if your legs do not.\n\nWalk to Kalga, Pulga and Tulga. Three villages, one day, a great deal of chai. Keep two days for Kheerganga so you are not racing the light.\n\nBest from April to June and in October. Stay away in the rains, when the road goes where it likes."
+        },
+        {
+          "title": "Your first night in a tent",
+          "summary": "What to carry, what to leave, and how to sleep anyway.",
+          "image": "asset:tents",
+          "body": "Borrow before you buy. The only things worth owning at first are good socks and a torch for your head.\n\nPitch before dark, on flat ground, away from water and never right under a dead branch. Sleep with your feet downhill.\n\nYou will wake up at three and hear something. It is a cow."
+        },
+        {
+          "title": "A long weekend by road",
+          "summary": "Three days, five hundred kilometres, two people who still speak to each other.",
+          "image": "asset:road",
+          "body": "Drive before eleven and after four. Sleep in the middle, like everyone else.\n\nFix one thing a day: one lunch, one viewpoint, one bed. Leave the rest of the day empty and it will fill itself.\n\nThe rule in our car is that whoever drives chooses the music, and whoever sits beside reads the map without sighing."
+        },
+        {
+          "title": "Snow, without skiing",
+          "summary": "Where to look at it, touch it and go back inside.",
+          "image": "asset:snow",
+          "body": "You want a village at two thousand metres with a view, not a resort with a queue. January and February are the surest months.\n\nLayers, not one big jacket. Two pairs of gloves, because the first pair will be wet by ten.\n\nAsk about the road every morning, and believe what the shopkeeper says over what your phone says."
+        }
+      ],
+      "products": []
+    }
+  }
+}
