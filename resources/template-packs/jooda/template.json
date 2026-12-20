@@ -1,0 +1,1159 @@
+{
+  "format": 1,
+  "key": "jooda",
+  "kind": "dynamic_website",
+  "name": "Jooda",
+  "description": "A salon site in pale blue and rust: an open rate card for women and men, stylists whose button picks them on the form, bridal work and a page to ask for a chair.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f3f8fb",
+    "surface": "#d5e6ef",
+    "ink": "#2a1a16",
+    "accent": "#b93a1e"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 22,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Jooda | Hair salon in Indiranagar, Bengaluru",
+        "seo_description": "Haircuts, colour, beards, mehndi and bridal hair, with one open price list.",
+        "sections": [
+          {
+            "id": "jd-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Good hair, and home by lunch",
+              "text": "A neighbourhood salon in Indiranagar. Four stylists, one price list, and nobody will sell you a serum.",
+              "image": "asset:floor",
+              "layout": "split",
+              "button_label": "Ask for a chair",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "button2_label": "See the prices",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#prices"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#d5e6ef"
+              }
+            }
+          },
+          {
+            "id": "jd-prices",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The rate card",
+              "text": "Long hair costs the same as short hair, unless it is colour. Tax is already in it.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everyone",
+              "note": "Bridal and mehndi are priced by the day. Ask us.",
+              "background": "surface",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "jd-prices-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Cut",
+                  "name": "Haircut and wash",
+                  "text": "Includes a blow-dry. You leave looking finished",
+                  "price": "₹900",
+                  "diet": "none",
+                  "menus": "Women",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Cut",
+                  "name": "Haircut",
+                  "text": "With a wash and a neck shave",
+                  "price": "₹450",
+                  "diet": "none",
+                  "menus": "Men",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Cut",
+                  "name": "Fringe only",
+                  "text": "Ten minutes. Free within three weeks of a cut",
+                  "price": "₹200",
+                  "diet": "none",
+                  "menus": "Women",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Cut",
+                  "name": "Children under ten",
+                  "text": "We cut while they talk",
+                  "price": "₹350",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Colour",
+                  "name": "Roots",
+                  "text": "Up to two inches of regrowth",
+                  "price": "₹1,600",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Colour",
+                  "name": "Whole head",
+                  "text": "Short to shoulder length",
+                  "price": "₹3,200",
+                  "diet": "none",
+                  "menus": "Women",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Colour",
+                  "name": "Balayage",
+                  "text": "Takes three hours. Bring a book",
+                  "price": "₹6,500",
+                  "diet": "none",
+                  "menus": "Women",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Colour",
+                  "name": "Grey blending",
+                  "text": "Softer than covering it",
+                  "price": "₹1,200",
+                  "diet": "none",
+                  "menus": "Men",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Care",
+                  "name": "Hair spa",
+                  "text": "Steam, oil and a long head massage",
+                  "price": "₹1,400",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Care",
+                  "name": "Champi",
+                  "text": "Twenty minutes, coconut oil, no talking",
+                  "price": "₹400",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Face",
+                  "name": "Beard shape and hot towel",
+                  "text": "",
+                  "price": "₹300",
+                  "diet": "none",
+                  "menus": "Men",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jd-prices-12",
+                "type": "dish",
+                "settings": {
+                  "part": "Face",
+                  "name": "Threading",
+                  "text": "Brows and upper lip",
+                  "price": "₹120",
+                  "diet": "none",
+                  "menus": "Women",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "jd-people",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Who would you like?",
+              "text": "They each have a thing they do best.",
+              "layout": "overlay",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "people"
+            },
+            "blocks": [
+              {
+                "id": "jd-people-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:curls",
+                  "title": "Zoya",
+                  "subtitle": "Curls and long hair",
+                  "text": "Cuts curls dry, one at a time.",
+                  "button_label": "Sit with Zoya",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "With Zoya"
+                }
+              },
+              {
+                "id": "jd-people-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fade",
+                  "title": "Kabir",
+                  "subtitle": "Fades and beards",
+                  "text": "Will not let you leave with a crooked sideburn.",
+                  "button_label": "Sit with Kabir",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "With Kabir"
+                }
+              },
+              {
+                "id": "jd-people-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:red",
+                  "title": "Anjali",
+                  "subtitle": "Colour",
+                  "text": "Will talk you out of it if it will not suit you.",
+                  "button_label": "Sit with Anjali",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "With Anjali"
+                }
+              },
+              {
+                "id": "jd-people-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mehndi",
+                  "title": "Farida",
+                  "subtitle": "Mehndi and brides",
+                  "text": "Draws without a stencil, and has since she was twelve.",
+                  "button_label": "Sit with Farida",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "With Farida"
+                }
+              }
+            ]
+          },
+          {
+            "id": "jd-g",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Lately, in the chair",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jd-g-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bob",
+                  "caption": "Anjali, May",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jd-g-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:braids",
+                  "caption": "Zoya, four hours",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jd-g-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cut",
+                  "caption": "The quiet part",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jd-g-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:beard",
+                  "caption": "Kabir",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jd-g-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:bun",
+                  "caption": "Zoya",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jd-g-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tools",
+                  "caption": "Before ten",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "jd-bride",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:bride",
+              "heading": "Getting married?",
+              "body": "<p>We come to you. Farida does mehndi the evening before, and Zoya does hair on the day, for you and up to six people who all want to go first.</p><p>We do a full trial two weeks earlier, so there are no surprises.</p>",
+              "button_label": "Ask about bridal",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "bridal",
+              "about": "Bridal"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#b93a1e"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "jd-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What people say at the door",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "jd-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I asked for two inches and they cut two inches.",
+                  "name": "Nandini R.",
+                  "role": "Haircut",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "jd-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My son sat still. I do not know what Kabir told him.",
+                  "name": "Arvind S.",
+                  "role": "Children under ten",
+                  "stars": 5
+                }
+              },
+              {
+                "id": "jd-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "Anjali said no to blonde. She was right.",
+                  "name": "Tara M.",
+                  "role": "Roots",
+                  "stars": 5
+                }
+              }
+            ]
+          },
+          {
+            "id": "jd-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you come",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "jd-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I just walk in?",
+                  "answer": "Yes, before noon on weekdays there is usually a chair. Saturdays need a booking."
+                }
+              },
+              {
+                "id": "jd-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "What if I am late?",
+                  "answer": "Fifteen minutes is fine. After that we may have to shorten the blow-dry."
+                }
+              },
+              {
+                "id": "jd-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "What if I do not like it?",
+                  "answer": "Come back within a week and we will fix it. There is no charge."
+                }
+              },
+              {
+                "id": "jd-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do I need a patch test for colour?",
+                  "answer": "Yes, two days before your first colour with us. It is free and takes five minutes."
+                }
+              }
+            ]
+          },
+          {
+            "id": "jd-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:chairs",
+              "heading": "There is a chair free this week",
+              "text": "Tell us the day and what you want done. We will message you back with a time.",
+              "button_label": "Ask for a chair",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Ask for a chair",
+        "seo_title": "Ask for a chair | Jooda",
+        "seo_description": "Choose what you want done, with whom and on which day.",
+        "sections": [
+          {
+            "id": "jd-book",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a chair",
+              "text": "This is a request. We check the diary and message you a time, usually within the hour.",
+              "email": "hello@jooda.example",
+              "phone": "+91 98765 43210",
+              "address": "Jooda\n12th Main, Indiranagar\nBengaluru 560038\nTuesday to Sunday, 10 to 8",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=12th+Main+Indiranagar+Bengaluru"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "Haircut\nBlow-dry or styling\nColour\nHair spa\nBeard and shave\nMehndi\nBridal\nI am not sure yet",
+              "form_choice_label": "What would you like?",
+              "form_date": true,
+              "submit_label": "Ask for a chair",
+              "success_text": "Thank you! We will message you with a time that is free.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "book",
+              "form_choices2": "With Zoya\nWith Kabir\nWith Anjali\nWith Farida\nWhoever is free",
+              "form_choice2_label": "With whom?",
+              "form_date_label": "Which day?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "jd-tips",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three small things",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jd-tips-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Come with clean, dry hair",
+                  "text": "For a colour, skip the oil the night before."
+                }
+              },
+              {
+                "id": "jd-tips-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Bring a picture",
+                  "text": "One you like, and one you do not. Both help."
+                }
+              },
+              {
+                "id": "jd-tips-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Pay how you like",
+                  "text": "Cash, card or UPI, after you have seen the back."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Jooda",
+        "seo_description": "A salon that began with one chair in a tailor's shop.",
+        "sections": [
+          {
+            "id": "jd-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "It started with one chair",
+              "body": "<p>Zoya rented half a tailor's shop in 2016. The tailor moved out in 2018. We kept his mirror.</p><p>Jooda is the knot you tie your hair in when you have work to do. It felt like the right name.</p>",
+              "button_label": "See who works here",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#people"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "jd-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "How we work",
+              "body": "<p>We say the price before we start, and it does not change.</p><p>We take one person at a time. Nobody is washed and left waiting.</p><p>Cut hair goes to a farmer in Hoskote, who swears it keeps the boars away.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "jd-ab",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mirror",
+              "heading": "Come and see for yourself",
+              "text": "",
+              "button_label": "Ask for a chair",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "small",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Jooda",
+        "description": "A neighbourhood salon in Bengaluru with one honest price list."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f3f8fb",
+          "surface": "#d5e6ef",
+          "ink": "#2a1a16",
+          "accent": "#b93a1e"
+        },
+        "heading_font": "dm-serif-display",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 4,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "People",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#people"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Bridal",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#bridal"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a chair",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Jooda",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a chair",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Jooda",
+            "text": "12th Main, Indiranagar. Closed on Mondays.",
+            "email": "hello@jooda.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "12th Main, Indiranagar\nBengaluru 560038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Jooda, is there a chair free this week?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "The salon",
+                "label_1": "Prices",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prices"
+                },
+                "label_2": "Who works here",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#people"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "floor": {
+        "path": "assets/floor-1600.webp",
+        "widths": {
+          "400": "assets/floor-400.webp",
+          "800": "assets/floor-800.webp",
+          "1200": "assets/floor-1200.webp",
+          "1600": "assets/floor-1600.webp"
+        },
+        "alt": "A stylist working on a client by a sunny window",
+        "mime": "image/webp",
+        "name": "floor.jpg",
+        "bytes": 127032,
+        "width": 1600,
+        "height": 2400
+      },
+      "mirror": {
+        "path": "assets/mirror-1600.webp",
+        "widths": {
+          "400": "assets/mirror-400.webp",
+          "800": "assets/mirror-800.webp",
+          "1200": "assets/mirror-1200.webp",
+          "1600": "assets/mirror-1600.webp"
+        },
+        "alt": "A round mirror and bottles in a white salon",
+        "mime": "image/webp",
+        "name": "mirror.jpg",
+        "bytes": 49206,
+        "width": 1600,
+        "height": 1067
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "A white salon with an arch and shelves of bottles",
+        "mime": "image/webp",
+        "name": "desk.jpg",
+        "bytes": 37256,
+        "width": 1600,
+        "height": 1067
+      },
+      "chairs": {
+        "path": "assets/chairs-1600.webp",
+        "widths": {
+          "400": "assets/chairs-400.webp",
+          "800": "assets/chairs-800.webp",
+          "1200": "assets/chairs-1200.webp",
+          "1600": "assets/chairs-1600.webp"
+        },
+        "alt": "A row of empty chairs in a bright salon",
+        "mime": "image/webp",
+        "name": "chairs.jpg",
+        "bytes": 75818,
+        "width": 1600,
+        "height": 1067
+      },
+      "cut": {
+        "path": "assets/cut-1600.webp",
+        "widths": {
+          "400": "assets/cut-400.webp",
+          "800": "assets/cut-800.webp",
+          "1200": "assets/cut-1200.webp",
+          "1600": "assets/cut-1600.webp"
+        },
+        "alt": "Wet hair being trimmed with scissors",
+        "mime": "image/webp",
+        "name": "cut.jpg",
+        "bytes": 185642,
+        "width": 1600,
+        "height": 2000
+      },
+      "curls": {
+        "path": "assets/curls-1600.webp",
+        "widths": {
+          "400": "assets/curls-400.webp",
+          "800": "assets/curls-800.webp",
+          "1200": "assets/curls-1200.webp",
+          "1600": "assets/curls-1600.webp"
+        },
+        "alt": "Long blonde curls under a green beret, seen from behind",
+        "mime": "image/webp",
+        "name": "curls.jpg",
+        "bytes": 386436,
+        "width": 1600,
+        "height": 2400
+      },
+      "red": {
+        "path": "assets/red-1600.webp",
+        "widths": {
+          "400": "assets/red-400.webp",
+          "800": "assets/red-800.webp",
+          "1200": "assets/red-1200.webp",
+          "1600": "assets/red-1600.webp"
+        },
+        "alt": "Bright copper hair under a dark cap",
+        "mime": "image/webp",
+        "name": "red.jpg",
+        "bytes": 77968,
+        "width": 1600,
+        "height": 2400
+      },
+      "fade": {
+        "path": "assets/fade-1600.webp",
+        "widths": {
+          "400": "assets/fade-400.webp",
+          "800": "assets/fade-800.webp",
+          "1200": "assets/fade-1200.webp",
+          "1600": "assets/fade-1600.webp"
+        },
+        "alt": "A barber finishing a short fade",
+        "mime": "image/webp",
+        "name": "fade.jpg",
+        "bytes": 79196,
+        "width": 1600,
+        "height": 1067
+      },
+      "braids": {
+        "path": "assets/braids-1600.webp",
+        "widths": {
+          "400": "assets/braids-400.webp",
+          "800": "assets/braids-800.webp",
+          "1200": "assets/braids-1200.webp",
+          "1600": "assets/braids-1600.webp"
+        },
+        "alt": "Long braids seen from behind",
+        "mime": "image/webp",
+        "name": "braids.jpg",
+        "bytes": 154144,
+        "width": 1600,
+        "height": 2000
+      },
+      "beard": {
+        "path": "assets/beard-1600.webp",
+        "widths": {
+          "400": "assets/beard-400.webp",
+          "800": "assets/beard-800.webp",
+          "1200": "assets/beard-1200.webp",
+          "1600": "assets/beard-1600.webp"
+        },
+        "alt": "A beard being trimmed with scissors",
+        "mime": "image/webp",
+        "name": "beard.jpg",
+        "bytes": 171118,
+        "width": 1600,
+        "height": 2400
+      },
+      "bob": {
+        "path": "assets/bob-1600.webp",
+        "widths": {
+          "400": "assets/bob-400.webp",
+          "800": "assets/bob-800.webp",
+          "1200": "assets/bob-1200.webp",
+          "1600": "assets/bob-1600.webp"
+        },
+        "alt": "A short bob lit by the evening sun",
+        "mime": "image/webp",
+        "name": "bob.jpg",
+        "bytes": 22982,
+        "width": 1600,
+        "height": 900
+      },
+      "mehndi": {
+        "path": "assets/mehndi-1600.webp",
+        "widths": {
+          "400": "assets/mehndi-400.webp",
+          "800": "assets/mehndi-800.webp",
+          "1200": "assets/mehndi-1200.webp",
+          "1600": "assets/mehndi-1600.webp"
+        },
+        "alt": "Two palms covered in dark red mehndi",
+        "mime": "image/webp",
+        "name": "mehndi.jpg",
+        "bytes": 100598,
+        "width": 1600,
+        "height": 1067
+      },
+      "bride": {
+        "path": "assets/bride-1600.webp",
+        "widths": {
+          "400": "assets/bride-400.webp",
+          "800": "assets/bride-800.webp",
+          "1200": "assets/bride-1200.webp",
+          "1600": "assets/bride-1600.webp"
+        },
+        "alt": "A bride in red with mehndi and bangles",
+        "mime": "image/webp",
+        "name": "bride.jpg",
+        "bytes": 322522,
+        "width": 1600,
+        "height": 2400
+      },
+      "tools": {
+        "path": "assets/tools-1600.webp",
+        "widths": {
+          "400": "assets/tools-400.webp",
+          "800": "assets/tools-800.webp",
+          "1200": "assets/tools-1200.webp",
+          "1600": "assets/tools-1600.webp"
+        },
+        "alt": "Scissors laid out on a cloth",
+        "mime": "image/webp",
+        "name": "tools.jpg",
+        "bytes": 103056,
+        "width": 1600,
+        "height": 2000
+      },
+      "bun": {
+        "path": "assets/bun-1600.webp",
+        "widths": {
+          "400": "assets/bun-400.webp",
+          "800": "assets/bun-800.webp",
+          "1200": "assets/bun-1200.webp",
+          "1600": "assets/bun-1600.webp"
+        },
+        "alt": "A woman in a blue kurta holding up her dark hair",
+        "mime": "image/webp",
+        "name": "bun.jpg",
+        "bytes": 197990,
+        "width": 1600,
+        "height": 2400
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -57,6 +57,7 @@ class TemplateFormsTest extends TestCase
         'mitti-and-me' => ['ecommerce', 2],
         'chaukhat' => ['dynamic_website', 2],
         'neem-tale' => ['dynamic_website', 2],
+        'jooda' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -259,7 +260,13 @@ class TemplateFormsTest extends TestCase
         $url = str_starts_with($links[$button], $host) ? $links[$button] : $host.$links[$button];
         $form = $this->forms($this->get($url)->assertOk()->getContent())[0];
         // What the browser would send: the form's own hidden fields and the choice that is already picked.
-        $picked = preg_match('/name="service".*?<option value="([^"]+)" selected/s', $form['html'], $m) ? ['service' => $m[1]] : [];
+        $picked = [];
+        foreach (['service', 'option'] as $name) {
+            $select = preg_match('/<select[^>]*name="'.$name.'".*?<\/select>/s', $form['html'], $m) ? $m[0] : '';
+            if (preg_match('/<option value="([^"]+)" selected/', $select, $m)) {
+                $picked[$name] = $m[1];
+            }
+        }
         $this->travel(5)->seconds();
         $this->from($url)->post($host.$form['action'], ['_t' => $form['token'], 'name' => 'Ravi Kumar', 'email' => 'ravi@client.test', 'message' => 'Please call me.'] + $picked + $form['hidden'])
             ->assertRedirect()->assertSessionHas('lead_sent', $form['section']);
@@ -273,6 +280,8 @@ class TemplateFormsTest extends TestCase
             'a home' => ['chaukhat', 'Book a visit: Garden room for one', 'Asked about', 'Garden room for one, C-Scheme, Jaipur'],
             'a class' => ['neem-tale', 'Ask about a seat: Class 6 to 8', 'Which class?', 'Class 6 to 8'],
             'a notice' => ['neem-tale', 'Open morning', 'What suits you?', 'The open morning'],
+            'a stylist' => ['jooda', 'Sit with Zoya: Zoya', 'With whom?', 'With Zoya'],
+            'a bride' => ['jooda', 'Ask about bridal', 'What would you like?', 'Bridal'],
         ];
     }
 
