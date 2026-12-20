@@ -1,0 +1,1157 @@
+{
+  "format": 1,
+  "key": "riyaaz",
+  "kind": "dynamic_website",
+  "name": "Riyaaz",
+  "description": "A music teacher's site in apricot and clay: courses with their own pages, free first lessons, a week you can switch by day, and a free trial class picked on the form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffdfa",
+    "surface": "#fff0df",
+    "ink": "#33170d",
+    "accent": "#b8420f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 27,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Riyaaz | Guitar, tabla, sitar and piano in Delhi",
+        "seo_description": "Small groups, free first lessons, and fifteen minutes of practice a day.",
+        "sections": [
+          {
+            "id": "ri-hero",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Fifteen minutes a day is enough",
+              "text": "I am Ishaan. I teach guitar, tabla, sitar and piano in small groups, and I put the first lesson of everything online for free.",
+              "image": "asset:teach",
+              "layout": "split",
+              "button_label": "See the courses",
+              "button_link": {
+                "kind": "page",
+                "page": "courses",
+                "url": null
+              },
+              "button2_label": "Try a class free",
+              "button2_link": {
+                "kind": "page",
+                "page": "join",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#fff0db",
+                  "to": "#ffd3c2",
+                  "angle": 110,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "ri-15",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Your practice, every day",
+              "text": "Riyaaz means practice. This is the whole method.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "practice"
+            },
+            "blocks": [
+              {
+                "id": "ri-15-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "5 minutes: the boring part",
+                  "text": "Scales, slowly. Put the kettle on and play until it whistles."
+                }
+              },
+              {
+                "id": "ri-15-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "5 minutes: the hard part",
+                  "text": "One bar you cannot play. Only that bar."
+                }
+              },
+              {
+                "id": "ri-15-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "5 minutes: the good part",
+                  "text": "A song you like, with the mistakes left in."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-c",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Start something",
+              "text": "New groups begin on the first Monday of the month. Six people at most.",
+              "limit": 3,
+              "layout": "horizontal",
+              "card_icon": "arrow",
+              "cue_label": "See the course",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "All six courses",
+              "link": {
+                "kind": "page",
+                "page": "courses",
+                "url": null
+              },
+              "show_count": false,
+              "background": "surface",
+              "anchor": "courses"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ri-free",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "First lessons, free",
+              "text": "Watch one before you spend any money on this.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "wide",
+              "link_label": "All free lessons",
+              "link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.youtube.com/"
+              },
+              "background": "",
+              "anchor": "free"
+            },
+            "blocks": [
+              {
+                "id": "ri-free-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:chords",
+                  "title": "Four chords, a thousand songs",
+                  "subtitle": "Guitar, 12 minutes",
+                  "text": "Start here if you bought a guitar during the lockdown.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "ri-free-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:tablas",
+                  "title": "How to sit with a tabla",
+                  "subtitle": "Tabla, 9 minutes",
+                  "text": "Nobody tells you, and then your back does.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "ri-free-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:keysup",
+                  "title": "Your left hand is not stupid",
+                  "subtitle": "Piano, 14 minutes",
+                  "text": "It is only new.",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-week",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The week",
+              "text": "Press a day.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Every day",
+              "note": "Monday and Thursday classes can also be joined from home.",
+              "background": "surface",
+              "anchor": "week"
+            },
+            "blocks": [
+              {
+                "id": "ri-week-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Sitar",
+                  "text": "Six months",
+                  "price": "7:30",
+                  "diet": "none",
+                  "menus": "Monday, Thursday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Piano",
+                  "text": "Level one",
+                  "price": "10:00",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Children, six to ten",
+                  "text": "Eight children",
+                  "price": "11:30",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Guitar",
+                  "text": "First ten songs",
+                  "price": "18:30",
+                  "diet": "none",
+                  "menus": "Monday, Thursday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Tabla",
+                  "text": "From the first bol",
+                  "price": "19:30",
+                  "diet": "none",
+                  "menus": "Monday, Thursday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Dholak for weddings",
+                  "text": "Four Saturdays",
+                  "price": "17:00",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ri-week-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Open practice",
+                  "text": "Bring anything. Free for students",
+                  "price": "18:30",
+                  "diet": "none",
+                  "menus": "Saturday",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-try",
+            "type": "showcase",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Absolutely free",
+              "heading": "Try one class first",
+              "subheading": "You will know in an hour if you like it, and so will I.",
+              "body": "<ul><li>Sit in on any class, once, for nothing</li><li>Instruments are in the room</li><li>No call from a sales person, because there is none</li></ul>",
+              "button_label": "Try a class free",
+              "button_link": {
+                "kind": "page",
+                "page": "join",
+                "url": null
+              },
+              "image_side": "right",
+              "autoplay": 4,
+              "background": "accent",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ri-try-1",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:home",
+                  "caption": "Between classes"
+                }
+              },
+              {
+                "id": "ri-try-2",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:man",
+                  "caption": "Waiting for the others"
+                }
+              },
+              {
+                "id": "ri-try-3",
+                "type": "picture",
+                "settings": {
+                  "image": "asset:studio",
+                  "caption": "The room, on a Sunday"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-q",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the group",
+              "layout": "cards",
+              "background": "",
+              "anchor": "reviews"
+            },
+            "blocks": [
+              {
+                "id": "ri-q-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I am sixty-four and I played at my own daughter's wedding.",
+                  "name": "Hemant J.",
+                  "role": "Dholak for weddings",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ri-q-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He made me play one bar for a week. I was furious. It was the right bar.",
+                  "name": "Sana P.",
+                  "role": "Piano",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ri-q-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "My guitar was a clothes stand for six years.",
+                  "name": "Vikram T.",
+                  "role": "First ten songs",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-faq",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you ask",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "ri-faq-1",
+                "type": "question",
+                "settings": {
+                  "question": "What does it cost?",
+                  "answer": "₹2,800 a month for two classes a week, ₹1,600 for one. Children's term: ₹6,000."
+                }
+              },
+              {
+                "id": "ri-faq-2",
+                "type": "question",
+                "settings": {
+                  "question": "I have never played anything. Is that a problem?",
+                  "answer": "It is an advantage. There is nothing to unlearn."
+                }
+              },
+              {
+                "id": "ri-faq-3",
+                "type": "question",
+                "settings": {
+                  "question": "What if I miss a class?",
+                  "answer": "Come to open practice on Saturday and I will catch you up."
+                }
+              },
+              {
+                "id": "ri-faq-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you teach one to one?",
+                  "answer": "A few hours a week. Write to me, there is usually a short wait."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ri-cta",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:piano",
+              "heading": "The next groups begin on Monday, 4 January",
+              "text": "Six seats in each. Tell me which one is yours.",
+              "button_label": "Try a class free",
+              "button_link": {
+                "kind": "page",
+                "page": "join",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "courses",
+        "title": "Courses",
+        "seo_title": "Music courses | Riyaaz",
+        "seo_description": "Guitar, tabla, sitar, piano, dholak and a term for children.",
+        "sections": [
+          {
+            "id": "ri-all",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "All the courses",
+              "text": "Open one to see what happens in it, week by week.",
+              "limit": 12,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the course",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "courses"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ri-help",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sitar",
+              "heading": "Not sure which one?",
+              "body": "<p>Tell me what you listen to when nobody else is in the car. That usually settles it.</p>",
+              "button_label": "Ask Ishaan",
+              "button_link": {
+                "kind": "page",
+                "page": "join",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "Help me choose"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "join",
+        "title": "Try a class",
+        "seo_title": "Try a class free | Riyaaz",
+        "seo_description": "Pick a course and come once for nothing.",
+        "sections": [
+          {
+            "id": "ri-form",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Try a class free",
+              "text": "Pick a course, and I will write back with the day and the address. Bring yourself.",
+              "email": "ishaan@riyaaz.example",
+              "phone": "+91 98765 43210",
+              "address": "Riyaaz\nAbove the tailor, Hauz Rani\nNew Delhi 110017",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Hauz+Rani+New+Delhi"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_message": true,
+              "form_choices": "First ten songs on the guitar\nTabla, from the first bol\nSitar for people who thought it was too late\nPiano without the exams\nChildren, six to ten\nDholak for weddings\nHelp me choose",
+              "form_choice_label": "Which course?",
+              "form_date": false,
+              "submit_label": "Keep me a place",
+              "success_text": "Thank you! I will write back tonight with a day. Cut your nails if it is the guitar.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "join",
+              "form_choices2": "In the studio\nFrom home\nOne to one",
+              "form_choice2_label": "How?"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ri-j",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "For your first class",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ri-j-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Wear anything",
+                  "text": "For sitar and tabla we sit on the floor."
+                }
+              },
+              {
+                "id": "ri-j-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Come five minutes early",
+                  "text": "The stairs are steep and the door sticks."
+                }
+              },
+              {
+                "id": "ri-j-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Decide later",
+                  "text": "Nobody will ask you to pay on the day."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Riyaaz",
+        "seo_description": "A teacher who was the slowest in his own class.",
+        "sections": [
+          {
+            "id": "ri-a",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:man",
+              "heading": "I was the worst in my class",
+              "body": "<p>I began at nineteen, which everybody told me was too late. For two years I was the slowest student my teacher had. She kept me, I think, out of curiosity.</p><p>That is why I teach the way I do. I remember exactly what it is like when your hand will not listen.</p>",
+              "button_label": "See the courses",
+              "button_link": {
+                "kind": "page",
+                "page": "courses",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ri-r",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "The room",
+              "body": "<p>One room above a tailor in Hauz Rani. Nine guitars, four pairs of tabla, three sitars and a piano that came up the stairs in pieces.</p><p>The windows are closed after nine, because Mrs. Dutta downstairs has been very patient.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Riyaaz",
+        "description": "Small music classes in Delhi, and free first lessons online."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffdfa",
+          "surface": "#fff0df",
+          "ink": "#33170d",
+          "accent": "#b8420f"
+        },
+        "heading_font": "raleway",
+        "body_font": "mukta",
+        "base_size": 18,
+        "radius": 12,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Courses",
+            "link": {
+              "kind": "page",
+              "page": "courses",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Free lessons",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#free"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The week",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#week"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Courses",
+            "link": {
+              "kind": "page",
+              "page": "courses",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Try a class",
+            "link": {
+              "kind": "page",
+              "page": "join",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Riyaaz",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Try a class free",
+            "cta_link": {
+              "kind": "page",
+              "page": "join",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Riyaaz",
+            "text": "Fifteen minutes a day. That is all.",
+            "email": "ishaan@riyaaz.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Hauz Rani\nNew Delhi 110017",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Ishaan, I'd like to try a class",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Learn",
+                "label_1": "Free lessons",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#free"
+                },
+                "label_2": "The week",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#week"
+                },
+                "label_3": "What it costs",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "teach": {
+        "path": "assets/teach-1600.webp",
+        "widths": {
+          "400": "assets/teach-400.webp",
+          "800": "assets/teach-800.webp",
+          "1200": "assets/teach-1200.webp",
+          "1600": "assets/teach-1600.webp"
+        },
+        "alt": "A teacher showing a student where to put her fingers on a guitar",
+        "mime": "image/webp",
+        "name": "teach.jpg",
+        "bytes": 78190,
+        "width": 1600,
+        "height": 900
+      },
+      "guitar": {
+        "path": "assets/guitar-1600.webp",
+        "widths": {
+          "400": "assets/guitar-400.webp",
+          "800": "assets/guitar-800.webp",
+          "1200": "assets/guitar-1200.webp",
+          "1600": "assets/guitar-1600.webp"
+        },
+        "alt": "Hands playing an acoustic guitar",
+        "mime": "image/webp",
+        "name": "guitar.jpg",
+        "bytes": 62846,
+        "width": 1600,
+        "height": 1067
+      },
+      "chords": {
+        "path": "assets/chords-1600.webp",
+        "widths": {
+          "400": "assets/chords-400.webp",
+          "800": "assets/chords-800.webp",
+          "1200": "assets/chords-1200.webp",
+          "1600": "assets/chords-1600.webp"
+        },
+        "alt": "Fingers on the neck of a guitar in warm light",
+        "mime": "image/webp",
+        "name": "chords.jpg",
+        "bytes": 23834,
+        "width": 1600,
+        "height": 1067
+      },
+      "tabla": {
+        "path": "assets/tabla-1600.webp",
+        "widths": {
+          "400": "assets/tabla-400.webp",
+          "800": "assets/tabla-800.webp",
+          "1200": "assets/tabla-1200.webp",
+          "1600": "assets/tabla-1600.webp"
+        },
+        "alt": "A hand resting on a tabla",
+        "mime": "image/webp",
+        "name": "tabla.jpg",
+        "bytes": 61896,
+        "width": 1600,
+        "height": 1067
+      },
+      "tablas": {
+        "path": "assets/tablas-1600.webp",
+        "widths": {
+          "400": "assets/tablas-400.webp",
+          "800": "assets/tablas-800.webp",
+          "1200": "assets/tablas-1200.webp",
+          "1600": "assets/tablas-1600.webp"
+        },
+        "alt": "A pair of tabla on their rings",
+        "mime": "image/webp",
+        "name": "tablas.jpg",
+        "bytes": 151628,
+        "width": 1600,
+        "height": 1067
+      },
+      "sitar": {
+        "path": "assets/sitar-1600.webp",
+        "widths": {
+          "400": "assets/sitar-400.webp",
+          "800": "assets/sitar-800.webp",
+          "1200": "assets/sitar-1200.webp",
+          "1600": "assets/sitar-1600.webp"
+        },
+        "alt": "Hands playing a sitar",
+        "mime": "image/webp",
+        "name": "sitar.jpg",
+        "bytes": 264044,
+        "width": 1600,
+        "height": 1067
+      },
+      "dholak": {
+        "path": "assets/dholak-1600.webp",
+        "widths": {
+          "400": "assets/dholak-400.webp",
+          "800": "assets/dholak-800.webp",
+          "1200": "assets/dholak-1200.webp",
+          "1600": "assets/dholak-1600.webp"
+        },
+        "alt": "A hand drum held against the body",
+        "mime": "image/webp",
+        "name": "dholak.jpg",
+        "bytes": 89602,
+        "width": 1600,
+        "height": 1068
+      },
+      "keys": {
+        "path": "assets/keys-1600.webp",
+        "widths": {
+          "400": "assets/keys-400.webp",
+          "800": "assets/keys-800.webp",
+          "1200": "assets/keys-1200.webp",
+          "1600": "assets/keys-1600.webp"
+        },
+        "alt": "Two hands on piano keys",
+        "mime": "image/webp",
+        "name": "keys.jpg",
+        "bytes": 390146,
+        "width": 1600,
+        "height": 2400
+      },
+      "keysup": {
+        "path": "assets/keysup-1600.webp",
+        "widths": {
+          "400": "assets/keysup-400.webp",
+          "800": "assets/keysup-800.webp",
+          "1200": "assets/keysup-1200.webp",
+          "1600": "assets/keysup-1600.webp"
+        },
+        "alt": "Hands on an upright piano with sheet music, seen from above",
+        "mime": "image/webp",
+        "name": "keysup.jpg",
+        "bytes": 111910,
+        "width": 1600,
+        "height": 1920
+      },
+      "child": {
+        "path": "assets/child-1600.webp",
+        "widths": {
+          "400": "assets/child-400.webp",
+          "800": "assets/child-800.webp",
+          "1200": "assets/child-1200.webp",
+          "1600": "assets/child-1600.webp"
+        },
+        "alt": "A small boy learning the guitar beside his teacher",
+        "mime": "image/webp",
+        "name": "child.jpg",
+        "bytes": 85266,
+        "width": 1600,
+        "height": 900
+      },
+      "home": {
+        "path": "assets/home-1600.webp",
+        "widths": {
+          "400": "assets/home-400.webp",
+          "800": "assets/home-800.webp",
+          "1200": "assets/home-1200.webp",
+          "1600": "assets/home-1600.webp"
+        },
+        "alt": "A woman practising the guitar on the floor at home",
+        "mime": "image/webp",
+        "name": "home.jpg",
+        "bytes": 66316,
+        "width": 1600,
+        "height": 900
+      },
+      "man": {
+        "path": "assets/man-1600.webp",
+        "widths": {
+          "400": "assets/man-400.webp",
+          "800": "assets/man-800.webp",
+          "1200": "assets/man-1200.webp",
+          "1600": "assets/man-1600.webp"
+        },
+        "alt": "A bearded man playing the guitar on a stool in a white room",
+        "mime": "image/webp",
+        "name": "man.jpg",
+        "bytes": 84100,
+        "width": 1600,
+        "height": 1067
+      },
+      "studio": {
+        "path": "assets/studio-1600.webp",
+        "widths": {
+          "400": "assets/studio-400.webp",
+          "800": "assets/studio-800.webp",
+          "1200": "assets/studio-1200.webp",
+          "1600": "assets/studio-1600.webp"
+        },
+        "alt": "A quiet room with guitars, a desk and a keyboard",
+        "mime": "image/webp",
+        "name": "studio.jpg",
+        "bytes": 96978,
+        "width": 1600,
+        "height": 1067
+      },
+      "piano": {
+        "path": "assets/piano-1600.webp",
+        "widths": {
+          "400": "assets/piano-400.webp",
+          "800": "assets/piano-800.webp",
+          "1200": "assets/piano-1200.webp",
+          "1600": "assets/piano-1600.webp"
+        },
+        "alt": "A man at a piano by a window",
+        "mime": "image/webp",
+        "name": "piano.jpg",
+        "bytes": 90282,
+        "width": 1600,
+        "height": 2399
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "First ten songs on the guitar",
+          "summary": "Eight weeks. Four chords. Songs you would actually sing.",
+          "image": "asset:guitar",
+          "body": "We begin with two chords, not with theory. By the end of the first class you will have played something your neighbours can recognise.\n\nEach week adds one small thing: a chord, a strum, a way to change without stopping. You practise for fifteen minutes a day, along with a recording I make for your group.\n\nYou need any six-string guitar with the strings on. If you do not own one, wait until after the first class to buy it. I will help you choose."
+        },
+        {
+          "title": "Tabla, from the first bol",
+          "summary": "Ten weeks of teentaal, and why your hand hurts on day three.",
+          "image": "asset:tabla",
+          "body": "We speak before we play. Na, tin, dha, dhin: you will say them on the bus and people will look at you.\n\nBy week four you keep teentaal for five minutes without speeding up. By week ten you play for a singer, slowly, in front of the group.\n\nThere are four pairs of tabla in the studio. For practice at home, a wooden table works for the first month."
+        },
+        {
+          "title": "Sitar for people who thought it was too late",
+          "summary": "Six months, small steps. The oldest student is seventy-one.",
+          "image": "asset:sitar",
+          "body": "The first month is about sitting. It sounds like a joke until you try it.\n\nAfter that we play one raag for a long time. You get a new phrase each week, and we keep coming back to the first.\n\nYour fingertips will hurt for three weeks and then never again."
+        },
+        {
+          "title": "Piano without the exams",
+          "summary": "Twelve weeks. Both hands by week three.",
+          "image": "asset:keys",
+          "body": "You learn to read a little, to play by ear a little more, and to finish a piece, which is the hardest of the three.\n\nBring one song you love. We will find the simple version inside it.\n\nA small keyboard with sixty-one keys is enough for the whole course."
+        },
+        {
+          "title": "Children, six to ten",
+          "summary": "One term of rhythm, singing and controlled noise.",
+          "image": "asset:child",
+          "body": "Eight children, one hour, no chairs. They clap, they sing, they try every instrument in the room.\n\nAt the end of the term we tell you honestly which one your child kept walking back to.\n\nA parent may sit in on the first two classes. After that, they play better without you."
+        },
+        {
+          "title": "Dholak for weddings",
+          "summary": "Four Saturdays, so that your family never has to play a song from a phone again.",
+          "image": "asset:dholak",
+          "body": "Two beats get you through most of the evening. The third makes your aunts get up.\n\nWe learn eight wedding songs, and how to follow a room that has decided to go faster.\n\nCome with a cousin. It is better with two."
+        }
+      ],
+      "products": []
+    }
+  }
+}

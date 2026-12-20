@@ -62,6 +62,7 @@ class TemplateFormsTest extends TestCase
         'subah' => ['ecommerce', 2],
         'baithak' => ['dynamic_website', 1],
         'gamla' => ['dynamic_website', 1],
+        'riyaaz' => ['dynamic_website', 1],
     ];
 
     /** First path segments the store answers itself (not page-builder pages). */
@@ -254,12 +255,12 @@ class TemplateFormsTest extends TestCase
 
     /** A visitor presses a card's button, sends the form, and the owner reads which home or class it was. */
     #[DataProvider('subjects')]
-    public function test_what_a_button_is_about_reaches_the_owner(string $key, string $button, string $label, string $value): void
+    public function test_what_a_button_is_about_reaches_the_owner(string $key, string $button, string $label, string $value, string $from = '/'): void
     {
         $this->install($key);
         $site = $this->site($key, self::TEMPLATES[$key][0]);
         $host = 'http://'.$site->platform_host;
-        $links = array_column(array_map('array_reverse', $this->links($this->get($host.'/')->assertOk()->getContent())), 1, 0);
+        $links = array_column(array_map('array_reverse', $this->links($this->get($host.$from)->assertOk()->getContent())), 1, 0);
         $this->assertArrayHasKey($button, $links, implode(' | ', array_keys($links)));
         $url = str_starts_with($links[$button], $host) ? $links[$button] : $host.$links[$button];
         $form = $this->forms($this->get($url)->assertOk()->getContent())[0];
@@ -292,6 +293,7 @@ class TemplateFormsTest extends TestCase
             'a seat' => ['baithak', 'Ask for this seat: Sunday only', 'Which seat?', 'Sunday only'],
             'a talk' => ['baithak', 'Offer a talk', 'Which seat?', 'I want to give a talk'],
             'a packet of seeds' => ['gamla', 'Ask for a packet: Marigold mix', 'Asked about', 'Marigold mix'],
+            'a course, from its own page' => ['riyaaz', 'Ask about this', 'Which course?', 'Tabla, from the first bol', '/work/tabla-from-the-first-bol'],
         ];
     }
 
