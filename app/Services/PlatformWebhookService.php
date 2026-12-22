@@ -39,6 +39,10 @@ class PlatformWebhookService
         $result = $this->events->record($provider, $eventId, $type, $rawBody);
         abort_if($result === 'conflict', 409);
 
+        if ($provider === 'razorpay' && $type === 'payment.captured') {
+            app(WalletService::class)->creditCapturedPayment((array) data_get($payload, 'payload.payment.entity', []));
+        }
+
         return $result;
     }
 }

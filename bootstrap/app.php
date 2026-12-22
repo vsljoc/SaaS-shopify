@@ -16,9 +16,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['central' => EnsureCentralDomain::class]);
+        $middleware->append(\App\Http\Middleware\ReportSuspiciousResponses::class);
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->report(function (\Throwable $error): void {
+            rescue(fn () => app(\App\Support\AdminSecurityAlerts::class)->report($error));
+        });
         // A 404 inside a published online store renders in the store's own style;
         // anywhere else the callback returns null and the platform errors/404 renders.
         $exceptions->render(fn (NotFoundHttpException $e, Request $request) => app(StorefrontContext::class)->notFoundResponse($request));

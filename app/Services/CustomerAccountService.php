@@ -183,7 +183,8 @@ class CustomerAccountService
             ['email' => $customer->email],
             ['token' => hash('sha256', $token), 'created_at' => now()],
         );
-        Mail::to($customer->email)->send(new StorefrontPasswordReset($storeName, (string) $customer->name, $url($token, $customer->email), self::RESET_MINUTES));
+        app(SiteMailService::class)->send(tenancy()->tenant, $customer->email,
+            new StorefrontPasswordReset($storeName, (string) $customer->name, $url($token, $customer->email), self::RESET_MINUTES), true);
     }
 
     /** Sets a new password from a reset link; returns the shopper to sign in. */

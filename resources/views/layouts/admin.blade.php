@@ -87,6 +87,7 @@
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
                 @endif
                 <a class="nav-item" href="{{ route('sites.leads', $shellSite->id) }}" @if($nav === 'leads') aria-current="page" @endif><x-icon name="mail" />Leads @if(($navCounts['leads'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['leads'] }} new {{ \Illuminate\Support\Str::plural('message', $navCounts['leads']) }}">{{ $navCounts['leads'] }}</span>@endif</a>
+                <a class="nav-item" href="{{ route('sites.email.edit', $shellSite->id) }}" @if($nav === 'email') aria-current="page" @endif><x-icon name="mail" />Email settings</a>
                 <a class="nav-item" href="{{ route('sites.design', $shellSite->id) }}" @if($nav === 'design') aria-current="page" @endif><x-icon name="design" />Design</a>
                 <a class="nav-item" href="{{ route('sites.team', $shellSite->id) }}" @if($nav === 'team') aria-current="page" @endif><x-icon name="team" />Team @cannot('invite', $shellSite)<span class="nav-note">Owner only</span>@endcannot</a>
                 @if ($isLive === false)
@@ -99,6 +100,7 @@
             <nav class="nav-group" aria-label="Account">
                 <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
                 <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
+                <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet</a>
             </nav>
             @if ($shellSites->isNotEmpty())
                 <div class="nav-group">
@@ -115,9 +117,11 @@
                 <p class="nav-group__label">Platform</p>
                 @can('manage-billing-catalog')
                 <a class="nav-item" href="{{ route('platform.plans.index') }}" @if($nav === 'plans') aria-current="page" @endif><x-icon name="plans" />Plans</a>
+                <a class="nav-item" href="{{ route('platform.wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet review</a>
                 @endcan
                 @can('manage-templates')
                 <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
+                @if (auth()->user()?->isSuperAdmin())<a class="nav-item" href="{{ route('platform.editor-ai.edit') }}" @if($nav === 'editor-ai') aria-current="page" @endif><x-icon name="design" />Editor AI</a>@endif
                 @if (app('router')->has('platform.shipping'))
                 <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
                 @endif

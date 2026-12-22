@@ -158,7 +158,7 @@ final class LeadService
             // The inbox lives on the central host, not on the site's own address.
             inboxUrl: rtrim((string) config('app.url'), '/').route('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id], false),
         );
-        defer(fn () => rescue(fn () => Mail::to($to)->send($mail)));
+        defer(fn () => rescue(fn () => app(SiteMailService::class)->send($site, $to, $mail)));
     }
 
     private function ownerEmail(Tenant $site): ?string

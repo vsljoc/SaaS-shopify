@@ -612,6 +612,10 @@ body.no-scroll { overflow: hidden; }
 .kind-switch a strong { font-size: 16px; }
 .kind-switch a span { font-size: 13px; color: var(--muted); }
 .kind-switch a[aria-current="page"] { border-color: var(--navy); outline: 1px solid var(--navy); outline-offset: -2px; }
+.template-categories { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.template-categories .btn[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: var(--white); box-shadow: 0 2px 6px rgba(0, 0, 0, .12); }
+.template-categories .btn[aria-current="page"]:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.template-categories .btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .tpl-pick { display: grid; gap: 16px; margin-top: 18px; }
 @media (min-width: 750px) { .tpl-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tpl-card { position: relative; display: grid; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--white); overflow: hidden; cursor: pointer; transition: border-color .15s; }

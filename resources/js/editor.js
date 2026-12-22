@@ -402,6 +402,8 @@ Alpine.data('editor', () => {
     panelOpen: false,   // 990-1199: settings float over the preview while open
     sheet: '',          // < 990: '' | pages | sections | settings
     menusTab: 'header',
+    helper: { open: false, message: '', label: '', pageId: '', proposed: false, busy: false, aiSuggested: false,
+      reply: 'Describe a header link you want to add. I will suggest a change for you to review.' },
     openItem: null,     // id of the expanded block or top-level menu item
     openChild: null,    // id of the expanded menu link under another
     rteFor: null,       // id of the rich text field being typed in
@@ -1879,6 +1881,76 @@ Alpine.data('editor', () => {
     },
 
     /* Menus */
+    async planHeaderLink() {
+      const h = this.helper;
+      if (h.busy) return;
+      if (h.aiSuggested) { this.reviewHeaderLink(); return; }
+      h.proposed = false;
+      h.busy = true;
+      h.reply = 'Thinking…';
+      try {
+        const plan = await api('POST', this.urls.ai_plan, { message: h.message.trim() });
+        h.reply = String(plan.reply || 'Review the suggestion.');
+        if (plan.action === 'add_header_link') {
+          h.label = String(plan.label || '');
+          h.pageId = plan.page_id === null ? '' : String(plan.page_id);
+          h.aiSuggested = true;
+          if (h.pageId) this.reviewHeaderLink();
+        }
+      } catch (e) { h.reply = firstError(e); }
+      h.busy = false;
+    },
+    reviewHeaderLink() {
+      const h = this.helper;
+      if (!h.label) {
+        h.reply = 'What should the new header link say? Enter its name below.';
+        h.proposed = false;
+        return;
+      }
+      if (!this.pages.some((p) => String(p.id) === String(h.pageId))) {
+        h.reply = 'Which existing page should “' + h.label + '” open? Select it below.';
+        h.proposed = false;
+        return;
+      }
+      if (h.label.length > 40 || this.menuCount('header') >= MENU_MAX) {
+        h.reply = h.label.length > 40 ? 'Keep the link name under 40 characters.' : 'The header menu is full.';
+        h.proposed = false;
+        return;
+      }
+      const page = this.pages.find((p) => String(p.id) === String(h.pageId));
+      h.reply = 'Add “' + h.label + '” to this site’s header and link it to “' + page.title + '”?';
+      h.proposed = true;
+    },
+    async applyHeaderLink() {
+      const h = this.helper;
+      if (!h.proposed || h.busy || !this.theme) return;
+      if (this.dirty) {
+        h.reply = 'Save your current page and theme changes first, then apply this header link.';
+        return;
+      }
+      if (this.theme.menus.header.some((item) => item.label.toLowerCase() === h.label.toLowerCase())) {
+        h.reply = 'A header link with that name already exists. Edit it in Menus.';
+        h.proposed = false;
+        return;
+      }
+      h.busy = true;
+      const item = { id: newId('m'), label: h.label.trim(),
+        link: { kind: 'page', page: Number(h.pageId), url: null }, children: [] };
+      this.theme.menus.header.push(item);
+      this.commitNow();
+      this.previewStale = true;
+      const saved = await this.save();
+      if (saved) {
+        h.reply = 'Added “' + item.label + '” to this site’s draft header. Publish when you want visitors to see it.';
+        h.message = ''; h.label = ''; h.pageId = ''; h.proposed = false; h.aiSuggested = false;
+      } else {
+        this.theme.menus.header = this.theme.menus.header.filter((link) => link.id !== item.id);
+        this.commitNow();
+        h.reply = 'I could not save the link. Check the editor errors and try again.';
+        h.proposed = false;
+      }
+      h.busy = false;
+    },
     menuCount(which) { return (this.theme?.menus?.[which] || []).reduce((n, i) => n + 1 + (i.children ? i.children.length : 0), 0); },
     addMenuItem(which, parent = null) {
       if (this.menuCount(which) >= MENU_MAX) { this.say('A menu holds up to ' + MENU_MAX + ' links.'); return; }
