@@ -172,6 +172,7 @@ class SiteEditorService
 
         return [
             'editor' => $base,
+            'ai_plan' => route('sites.editor.ai.plan', $id),
             'state' => route('sites.editor.state', $id),
             'pages' => route('sites.editor.pages.store', $id),
             'page' => $base.'/pages/{id}',

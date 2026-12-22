@@ -22,6 +22,11 @@ use App\Http\Controllers\SiteCollectionController;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteProjectController;
 use App\Http\Controllers\AccountSettingsController;
+use App\Http\Controllers\WalletController;
+use App\Http\Controllers\PlatformWalletController;
+use App\Http\Controllers\SiteEmailSettingsController;
+use App\Http\Controllers\EditorAiController;
+use App\Http\Controllers\PlatformEditorAiController;
 use App\Http\Controllers\StoreOrderController;
 use App\Http\Controllers\StorePaymentSettingsController;
 use App\Http\Controllers\TemplatePreviewController;
@@ -55,6 +60,13 @@ Route::middleware('central')->group(function () {
     });
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
     Route::middleware(['auth', 'verified'])->group(function () {
+        Route::get('/platform/editor-ai', [PlatformEditorAiController::class, 'edit'])->name('platform.editor-ai.edit');
+        Route::put('/platform/editor-ai', [PlatformEditorAiController::class, 'update'])->middleware('throttle:5,1')->name('platform.editor-ai.update');
+        Route::get('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'edit'])->whereUuid('tenantId')->name('sites.email.edit');
+        Route::put('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'update'])->whereUuid('tenantId')->name('sites.email.update');
+        Route::get('/wallet', [WalletController::class, 'index'])->name('wallet.index');
+        Route::post('/wallet/deposits', [WalletController::class, 'deposit'])->middleware('throttle:5,1')->name('wallet.deposit');
+        Route::post('/wallet/withdrawals', [WalletController::class, 'withdraw'])->middleware('throttle:5,1')->name('wallet.withdraw');
         Route::prefix('/sites/{tenantId}/hotels')->whereUuid('tenantId')->name('sites.hotels.')->group(function () {
             Route::get('/', [HotelAdminController::class, 'index'])->name('index');
             Route::put('/palette', [HotelAdminController::class, 'palette'])->name('palette');
@@ -75,6 +87,11 @@ Route::middleware('central')->group(function () {
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
         });
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/wallet')->name('platform.wallet.')->group(function () {
+        Route::get('/', [PlatformWalletController::class, 'index'])->name('index');
+        Route::put('/users/{userId}/fee', [PlatformWalletController::class, 'fee'])->whereNumber('userId')->name('fee');
+        Route::post('/withdrawals/{withdrawalId}', [PlatformWalletController::class, 'review'])->whereUuid('withdrawalId')->name('review');
+    });
     // Studio shipping rate card (stores that choose Studio shipping charge these rates).
     Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {
         Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');
@@ -173,6 +190,7 @@ Route::middleware('central')->group(function () {
             Route::get('/editor/state', [SiteEditorController::class, 'state'])->name('sites.editor.state');
             Route::get('/editor/products', [SiteEditorController::class, 'products'])->name('sites.editor.products');
             Route::post('/editor/pages', [SiteEditorController::class, 'storePage'])->name('sites.editor.pages.store');
+            Route::post('/editor/ai/plan', [EditorAiController::class, 'plan'])->middleware('throttle:10,1')->name('sites.editor.ai.plan');
             Route::get('/editor/pages/{pageId}', [SiteEditorController::class, 'page'])
                 ->whereNumber('pageId')->name('sites.editor.pages.show');
             Route::put('/editor/pages/{pageId}', [SiteEditorController::class, 'updatePage'])

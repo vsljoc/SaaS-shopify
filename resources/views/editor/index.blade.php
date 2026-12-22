@@ -66,6 +66,29 @@
         @include('editor.partials.panel')
     </div>
 
+    <aside class="ed-helper" aria-label="Editor helper">
+        <button class="ed-helper__toggle" type="button" x-on:click="helper.open = !helper.open" :aria-expanded="helper.open" aria-controls="ed-helper-panel">Help me design</button>
+        <div class="ed-helper__panel" id="ed-helper-panel" x-show="helper.open" x-cloak>
+            <div class="ed-helper__head"><h2>Editor helper</h2><button type="button" class="ed-ib" x-on:click="helper.open = false" aria-label="Close helper">×</button></div>
+            <p class="ed-helper__reply" role="status" x-text="helper.reply"></p>
+            <form x-on:submit.prevent="planHeaderLink()">
+                <label for="helper-message">Describe the change</label>
+                <textarea class="input" id="helper-message" x-model="helper.message" x-on:input="helper.aiSuggested = false; helper.proposed = false" maxlength="500" placeholder="Add Blogs to the header and link it to my Blogs page" required></textarea>
+                <p class="hint">Your request text is sent to OpenAI when you submit it. The editor does not send your site's page list or page content.</p>
+                <label for="helper-label">Header link name</label>
+                <input class="input" id="helper-label" x-model="helper.label" x-on:input="helper.proposed = false" maxlength="40" placeholder="Blogs">
+                <label for="helper-page">Page it opens</label>
+                <select class="select" id="helper-page" x-model="helper.pageId" x-on:change="helper.proposed = false">
+                    <option value="">Choose a page</option>
+                    <template x-for="page in pages" :key="page.id"><option :value="String(page.id)" x-text="page.title"></option></template>
+                </select>
+                <button class="btn btn--secondary" type="submit" :disabled="helper.busy" x-text="helper.busy ? 'Thinking…' : (helper.aiSuggested ? 'Review change' : 'Ask AI')"></button>
+            </form>
+            <button class="btn" type="button" x-show="helper.proposed" x-on:click="applyHeaderLink()" :disabled="helper.busy" x-text="helper.busy ? 'Saving…' : 'Apply to this site’s draft'"></button>
+            <p class="hint">Changes affect this site only. Publish separately to make them live.</p>
+        </div>
+    </aside>
+
     <div class="ed-scrim" x-show="sheet" x-cloak x-on:click="closeSheet()" aria-hidden="true"></div>
 
     <nav class="ed-bottom" aria-label="Editor panels">

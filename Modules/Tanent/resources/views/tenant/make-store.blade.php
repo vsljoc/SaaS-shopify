@@ -34,7 +34,7 @@
     </nav>
 
     <section class="wizard__card" aria-label="Find templates">
-        <nav aria-label="Template categories" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <nav class="template-categories" aria-label="Template categories">
             <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['search' => $search])) }}" @if (!$selectedCategory) aria-current="page" @endif>All</a>
             @foreach ($categories as $category)
                 <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['category' => $category->slug, 'search' => $search])) }}" @if ($selectedCategory === $category->slug) aria-current="page" @endif>{{ $category->name }}</a>

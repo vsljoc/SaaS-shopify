@@ -32,8 +32,10 @@ class SendHotelBookingDecision implements ShouldQueue
                 return;
             }
             // The SMTP provider must authorize this owner address (or its domain) as a sender.
-            Mail::to($booking->guest_email)->send(new HotelBookingDecisionMail($booking, $site->store_name, $owner->email));
-            $booking->forceFill(['decision_notified_at' => now()])->save();
+            if (app(\App\Services\SiteMailService::class)->send($site, $booking->guest_email,
+                new HotelBookingDecisionMail($booking, $site->store_name, $owner->email))) {
+                $booking->forceFill(['decision_notified_at' => now()])->save();
+            }
         });
     }
 }

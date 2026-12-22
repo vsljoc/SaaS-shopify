@@ -697,7 +697,6 @@
   .ed-tpl__long, .ed-tpl__wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ed-tpl__short { display: inline; }
 }
-
 /* Apply a template: the three ways in the dialog, and the undo line in Theme */
 .ed-tpl-modes { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
 .ed-tpl-mode { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
@@ -709,3 +708,17 @@
 .ed-tpl-mode small { font-size: 13px; line-height: 1.45; color: var(--muted); }
 .ed-tpl-undo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface, #f6f7f9); font-size: 13px; }
 .ed-tpl-undo p { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--muted); }
+
+.ed-helper { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: grid; justify-items: end; gap: 10px; }
+.ed-helper__toggle { min-height: 44px; padding: 10px 18px; border: 1px solid var(--navy); border-radius: 999px; background: var(--navy); color: #fff; font: 600 14px var(--font-ui); cursor: pointer; box-shadow: 0 8px 24px #0003; }
+.ed-helper__panel { width: min(360px, calc(100vw - 32px)); max-height: min(650px, calc(100vh - 100px)); overflow: auto; padding: 18px; border: 1px solid var(--edge); border-radius: 16px; background: var(--white); box-shadow: 0 16px 48px #0003; }
+.ed-helper__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ed-helper__head h2 { margin: 0; font-size: 17px; }
+.ed-helper__reply { margin: 14px 0; padding: 12px; border-radius: 10px; background: var(--panel); font-size: 14px; line-height: 1.5; }
+.ed-helper__panel form { display: grid; gap: 8px; }
+.ed-helper__panel form label { margin-top: 6px; font-size: 13px; font-weight: 600; }
+.ed-helper__panel textarea { min-height: 70px; resize: vertical; }
+.ed-helper__panel > .btn { width: 100%; margin-top: 12px; }
+.ed-helper__panel .hint { margin-top: 12px; }
+.ed-helper__toggle:focus-visible, .ed-helper__panel button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 749px) { .ed-helper { right: 12px; bottom: 68px; } }

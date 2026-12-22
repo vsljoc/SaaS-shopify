@@ -180,7 +180,7 @@ final class LeadService
             inboxUrl: rtrim((string) config('app.url'), '/').route('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id], false),
             hasPhoto: $lead->attachment !== null,
         );
-        defer(fn () => rescue(fn () => Mail::to($to)->send($mail)));
+        defer(fn () => rescue(fn () => app(SiteMailService::class)->send($site, $to, $mail)));
     }
 
     private function ownerEmail(Tenant $site): ?string
