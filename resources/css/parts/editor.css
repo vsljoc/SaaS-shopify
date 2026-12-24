@@ -722,3 +722,11 @@
 .ed-helper__panel .hint { margin-top: 12px; }
 .ed-helper__toggle:focus-visible, .ed-helper__panel button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 749px) { .ed-helper { right: 12px; bottom: 68px; } }
+
+
+/* Keep account credits visible without crowding page controls on narrow screens. */
+@media (max-width: 749px) {
+  .ed { --ed-top: 94px; }
+  .ed-top { position: relative; padding-top: 32px; }
+  .ed-top .ai-balance { position:absolute; top:5px; right:10px; max-width:calc(100% - 20px); }
+}

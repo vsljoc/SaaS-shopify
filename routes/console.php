@@ -52,3 +52,37 @@ Artisan::command('sites:upgrade-media {--dry-run}', function (): void {
 })->purpose('Add image fields to existing active tenant schemas');
 
 Schedule::command('orders:expire-unpaid')->everyTenMinutes()->withoutOverlapping();
+
+Artisan::command('ai:recover-reservations', function (\App\Services\Ai\AiCredits $credits): void {
+    $this->info('Released '.$credits->recover().' abandoned AI reservations.');
+})->purpose('Release AI reservations older than the bounded provider request window');
+Schedule::command('ai:recover-reservations')->everyMinute()->withoutOverlapping();
+
+Artisan::command('ai:sync-plans', function (\App\Services\Ai\AiPlans $plans): void {
+    DB::connection(config('tenancy.database.central_connection'))->table('workspaces')->orderBy('id')->each(fn ($w) => $plans->sync($w->id));
+    $this->info('AI allowances and assistant plan limits synchronized.');
+})->purpose('Grant current monthly AI allowances and suspend assistants exceeding their current plan');
+Schedule::command('ai:sync-plans')->hourly()->withoutOverlapping();
+
+Artisan::command('ai:extract-knowledge', function (\App\Services\Ai\KnowledgeService $knowledge): void {
+    $db = DB::connection(config('tenancy.database.central_connection'));
+    $db->table('ai_knowledge_versions')->where('status', 'extracting')->where('updated_at', '<', now()->subMinutes(5))
+        ->update(['status' => 'failed', 'error' => 'Extraction was interrupted. Replace this file or paste its text to create a new draft.', 'stored_bytes' => DB::raw('length(original)'), 'updated_at' => now()]);
+    foreach ($db->table('ai_knowledge_versions')->where('status', 'processing')->orderBy('created_at')->limit(10)->pluck('id') as $id) $knowledge->process($id);
+    $this->info('Pending knowledge extraction checked.');
+})->purpose('Recover interrupted knowledge extraction and process pending uploads');
+Schedule::command('ai:extract-knowledge')->everyMinute()->withoutOverlapping();
+
+Artisan::command('ai:expire-playground', function (): void {
+    $count = DB::connection(config('tenancy.database.central_connection'))->table('ai_requests')
+        ->whereIn('action', ['chat.playground', 'chat.visitor'])->where('created_at', '<=', now()->subDay())->whereNotNull('result')->update(['result' => null]);
+    $this->info('Expired '.$count.' encrypted playground results; billing totals retained.');
+})->purpose('Remove playground retry content after 24 hours');
+Schedule::command('ai:expire-playground')->hourly()->withoutOverlapping();
+
+Artisan::command('ai:expire-widget-sessions', function (): void {
+    $db = DB::connection(config('tenancy.database.central_connection'));
+    $count = $db->table('ai_widget_sessions')->where('expires_at', '<=', now())->delete();
+    $this->info('Removed '.$count.' expired widget sessions.');
+})->purpose('Remove expired public chatbot session tokens');
+Schedule::command('ai:expire-widget-sessions')->hourly()->withoutOverlapping();

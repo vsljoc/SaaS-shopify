@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Calendar;
+
+use App\Models\Calendar\EventType;
+use DateTimeImmutable;
+
+/** One week of bookable times, grouped by the visitor's own local dates. */
+final class SlotCalendar
+{
+    public function __construct(private readonly SlotFinder $finder, private readonly Availability $availability) {}
+
+    /**
+     * @return array{days: array<string, list<array{start:string, time:string, seatsLeft:?int}>>, week:int, lastWeek:int, count:int}
+     */
+    public function week(EventType $type, string $tz, int $minutes, int $week, ?int $hostId = null, ?int $ignoreBookingId = null): array
+    {
+        $lastWeek = (int) ceil($type->max_advance_days / 7);
+        $week = max(0, min($week, $lastWeek));
+        $first = Clock::addDays(Clock::localDate(now()->getTimestamp(), $tz), 7 * $week);
+        $from = Clock::zonedToUtc($first, '00:00', $tz);
+        $to = Clock::zonedToUtc(Clock::addDays($first, 7), '00:00', $tz);
+        $hosts = $this->availability->hostsOf($type, $hostId)['hosts'];
+        $view = $this->availability->load($type->workspace_id, $hosts, $from, $to, $ignoreBookingId);
+        $slots = $hosts ? $this->finder->listSlots($type->rules(), $view, $from, $to, null, $minutes) : [];
+        $days = [];
+        for ($i = 0; $i < 7; $i++) {
+            $days[Clock::addDays($first, $i)] = [];
+        }
+        foreach ($slots as $s) {
+            $local = (new DateTimeImmutable('@'.$s['start']))->setTimezone(Clock::zone($tz));
+            $days[$local->format('Y-m-d')][] = ['start' => Clock::iso($s['start']), 'time' => $local->format('H:i'), 'seatsLeft' => $s['seatsLeft'] ?? null];
+        }
+
+        return ['days' => $days, 'week' => $week, 'lastWeek' => $lastWeek, 'count' => count($slots)];
+    }
+
+    /** Where to show times when the visitor's own zone is not known yet: the host's. */
+    public function hostTimezone(EventType $type): string
+    {
+        return $this->availability->hostsOf($type)['hosts'][0]['schedule']->timezone ?? 'UTC';
+    }
+}

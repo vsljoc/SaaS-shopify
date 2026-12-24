@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Services\Ai\AiDatabase;
+use App\Services\Ai\KnowledgeService;
+use App\Services\Ai\WidgetDeployments;
+use Illuminate\Http\Request;
+
+class AiDeploymentController extends Controller
+{
+    use AiDatabase;
+
+    public function index(Request $r, string $assistant, KnowledgeService $knowledge)
+    {
+        return response()->view('ai.deployments', ['assistant' => $knowledge->assistant($r->user(), $assistant), 'deployments' => $this->db()->table('ai_deployments')->where('assistant_id', $assistant)->orderBy('created_at')->get()])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function save(Request $r, string $assistant, WidgetDeployments $deployments, ?string $deployment = null)
+    {
+        $data = $r->validate(['name' => 'required|string|max:100', 'origin' => 'required|string|max:255', 'greeting' => 'required|string|max:250', 'theme' => 'required|in:teal,blue,plum', 'position' => 'required|in:left,right', 'daily_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'monthly_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'enabled' => 'nullable|boolean', 'consent' => 'accepted']);
+        $deployments->save($r->user(), $assistant, $data, $deployment);
+
+        return back()->with('status', 'Deployment saved. Existing visitor sessions have been invalidated.');
+    }
+
+    public function verify(Request $r, string $assistant, string $deployment, WidgetDeployments $deployments)
+    {
+        $deployments->verify($r->user(), $assistant, $deployment);
+
+        return back()->with('status', 'Website origin verified. You can now enable visitor chat.');
+    }
+
+    public function destroy(Request $r, string $assistant, string $deployment, KnowledgeService $knowledge)
+    {
+        $a = $knowledge->assistant($r->user(), $assistant);
+        $r->validate(['confirm' => 'accepted']);
+        $this->db()->transaction(function () use ($a, $deployment) {
+            $this->db()->table('workspaces')->where('id', $a->workspace_id)->lockForUpdate()->firstOrFail();
+            $this->db()->table('ai_deployments')->where(['id' => $deployment, 'assistant_id' => $a->id])->delete();
+        });
+
+        return back()->with('status', 'Deployment removed and sessions revoked. Billing history retained.');
+    }
+}

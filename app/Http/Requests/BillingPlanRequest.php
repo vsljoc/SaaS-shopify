@@ -55,8 +55,8 @@ class BillingPlanRequest extends FormRequest
             'version.integer' => 'Enter the version as a whole number.',
             'version.min' => 'Versions start at 1.',
             'prices.required' => 'Enter all four prices.',
-            'features.required' => 'Every version carries all 20 catalogue features. Reload the page and try again.',
-            'features.size' => 'Every version carries all 20 catalogue features. Reload the page and try again.',
+            'features.required' => 'Every version carries all catalogue features. Reload the page and try again.',
+            'features.size' => 'Every version carries all catalogue features. Reload the page and try again.',
             'features.*.key.in' => 'This feature is not in the catalogue. Reload the page and try again.',
             'features.*.key.distinct' => 'A feature appears twice. Reload the page and try again.',
             'features.*.limit.integer' => 'Enter a whole number, or leave it empty for unlimited.',
@@ -73,5 +73,17 @@ class BillingPlanRequest extends FormRequest
         }
 
         return $attributes;
+    }
+
+    public function after(): array
+    {
+        return [function ($validator): void {
+            foreach ((array) $this->input('features', []) as $index => $feature) {
+                if (($feature['key'] ?? '') === 'ai.monthly_credits' && ! empty($feature['enabled'])
+                    && (! isset($feature['limit']) || $feature['limit'] === '' || (int) $feature['limit'] > 9999999)) {
+                    $validator->errors()->add("features.$index.limit", 'Monthly AI credits require a finite allowance from 0 to 9,999,999.');
+                }
+            }
+        }];
     }
 }

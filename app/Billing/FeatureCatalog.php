@@ -19,6 +19,8 @@ final class FeatureCatalog
         'database.storage_bytes', 'products.count', 'staff.seats',
         'domains.custom', 'templates.premium', 'ads.platform_enabled',
         'exports.enabled', 'backups.frequency',
+        'ai.assistants', 'ai.knowledge_bytes', 'ai.sources', 'ai.deployments', 'ai.monthly_credits', 'ai.models.advanced',
+        'calendar.event_types',
     ];
 
     /** Units a limit can be counted in. */
@@ -30,6 +32,13 @@ final class FeatureCatalog
 
     /** @var array<string, array{label: string, group: string, unit: ?string}> in display order */
     public const DEFINITIONS = [
+        'ai.assistants' => ['label' => 'Active AI assistants', 'group' => 'AI limits', 'unit' => 'assistants'],
+        'ai.knowledge_bytes' => ['label' => 'AI knowledge storage', 'group' => 'AI limits', 'unit' => self::UNIT_BYTES],
+        'ai.sources' => ['label' => 'AI knowledge sources', 'group' => 'AI limits', 'unit' => 'sources'],
+        'ai.deployments' => ['label' => 'AI deployments', 'group' => 'AI limits', 'unit' => 'deployments'],
+        'ai.monthly_credits' => ['label' => 'Monthly AI credits', 'group' => 'AI limits', 'unit' => 'credits'],
+        'ai.models.advanced' => ['label' => 'Advanced AI models', 'group' => 'AI limits', 'unit' => null],
+        'calendar.event_types' => ['label' => 'Bookable meeting types', 'group' => 'Calendar', 'unit' => 'event_types'],
         'site.ecommerce' => ['label' => 'Online store', 'group' => 'Site types', 'unit' => null],
         'site.dynamic_website' => ['label' => 'Business website', 'group' => 'Site types', 'unit' => null],
         'builder.visual_editor' => ['label' => 'Visual editor', 'group' => 'Builder', 'unit' => null],
@@ -104,6 +113,9 @@ final class FeatureCatalog
             return self::bytes($limit);
         }
         $nouns = [
+            'assistants' => ['assistant', 'assistants'], 'sources' => ['source', 'sources'],
+            'deployments' => ['deployment', 'deployments'], 'credits' => ['credit', 'credits'],
+            'event_types' => ['meeting type', 'meeting types'],
             self::UNIT_PRODUCTS => ['product', 'products'], self::UNIT_SEATS => ['seat', 'seats'],
             self::UNIT_DOMAINS => ['domain', 'domains'], self::UNIT_BACKUPS => ['backup', 'backups'],
         ];

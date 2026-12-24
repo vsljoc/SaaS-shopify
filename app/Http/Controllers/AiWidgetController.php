@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Services\Ai\ChatPlayground;
+use App\Services\Ai\WidgetDeployments;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+
+class AiWidgetController extends Controller
+{
+    public function frame(Request $r, string $deployment, WidgetDeployments $deployments)
+    {
+        try {
+            $r->validate(['origin' => 'required|string|max:255']);
+            $d = $deployments->available($deployment, $r->input('origin'));
+
+            return response()->view('ai.widget', ['deployment' => $d])
+                ->header('Cache-Control', 'no-store')
+                ->header('Referrer-Policy', 'no-referrer')
+                ->header('X-Content-Type-Options', 'nosniff')
+                ->header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+                ->header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors ".$d->origin);
+        } catch (\Throwable $error) {
+            $status = $error instanceof HttpExceptionInterface ? $error->getStatusCode() : ($error instanceof ModelNotFoundException ? 404 : 503);
+            if ($status >= 500) {
+                report($error);
+            }
+
+            return response('Chat is currently unavailable. Please contact the website directly.', $status)->header('Cache-Control', 'no-store')->header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+        }
+    }
+
+    public function session(Request $r, string $deployment, WidgetDeployments $deployments)
+    {
+        $data = $r->validate(['origin' => 'required|string|max:255', 'consent' => 'accepted']);
+
+        return response()->json($deployments->start($deployment, $data['origin']));
+    }
+
+    public function message(Request $r, string $deployment, WidgetDeployments $deployments, ChatPlayground $chat)
+    {
+        $data = $r->validate(['question' => 'required|string|max:2000', 'request_id' => 'required|uuid']);
+        abort_unless(strlen($r->bearerToken() ?? '') <= 5000, 401);
+        $visitor = $deployments->visitor($deployment, $r->bearerToken() ?? '');
+        $answer = $chat->visitorAnswer($visitor, $data['question'], $data['request_id']);
+
+        // Never expose account balances, prices, actor IDs, models or internal source identifiers.
+        return response()->json(['answered' => $answer['answered'], 'answer' => $answer['answer'], 'citations' => array_map(fn ($c) => ['title' => $c['title'], 'quote' => $c['quote']], $answer['citations'])]);
+    }
+}

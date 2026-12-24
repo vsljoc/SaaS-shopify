@@ -1,0 +1,345 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Calendar;
+
+use App\Jobs\SendCalendarBookingNotice;
+use App\Models\Calendar\Booking;
+use App\Models\Calendar\BookingAttendee;
+use App\Models\Calendar\BookingHistory;
+use App\Models\Calendar\BookingPage;
+use App\Models\Calendar\Contact;
+use App\Models\Calendar\EventType;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Connection;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+/**
+ * Creates and changes bookings safely. Every write locks the host, reads fresh data, checks again with the
+ * same rules the slot list used, then saves. The database exclusion rule is the last line of defence.
+ * Emails are queued after commit, never sent inside a transaction.
+ */
+final class BookingService
+{
+    public function __construct(private readonly SlotFinder $finder, private readonly Availability $availability) {}
+
+    private function db(): Connection
+    {
+        return DB::connection(config('tenancy.database.central_connection'));
+    }
+
+    /** Serialises every booking change for one host until the transaction ends. */
+    private function lockHost(int $hostId): void
+    {
+        if ($this->db()->getDriverName() === 'pgsql') {
+            $this->db()->select('select pg_advisory_xact_lock(hashtextextended(?, 0))', ['cal-host:'.$hostId]);
+        } else {
+            $this->db()->table('users')->where('id', $hostId)->lockForUpdate()->first();
+        }
+    }
+
+    private static function at(int $ts): CarbonImmutable
+    {
+        return CarbonImmutable::createFromTimestampUTC($ts);
+    }
+
+    /**
+     * Book a time for a visitor. Returns the attendee row (its manage key is the visitor's link).
+     *
+     * @param  array{name:string, email:string, phone?:?string, timezone:string, answers?:array}  $person
+     */
+    public function book(EventType $type, ?BookingPage $page, int $start, int $minutes, array $person, string $idempotencyKey): BookingAttendee
+    {
+        if (! $type->is_active) {
+            throw new CalendarException('This meeting type is not taking bookings right now.');
+        }
+        if (! in_array($minutes, array_map('intval', $type->durations), true)) {
+            throw new CalendarException('Choose one of the offered meeting lengths.');
+        }
+        $email = mb_strtolower(trim($person['email']));
+        if ($existing = $this->replay($idempotencyKey, $type, $email)) {
+            return $existing;
+        }
+        $end = $start + $minutes * Clock::MINUTE;
+        // Someone already in a (possibly full) session should hear that, not that the time is gone.
+        if ($type->isGroup() && BookingAttendee::query()->where(['email' => $email, 'status' => BookingAttendee::CONFIRMED])
+            ->whereHas('booking', fn ($q) => $q->where('event_type_id', $type->id)->whereIn('status', Booking::BLOCKING)
+                ->where('starts_at', self::at($start))->where('ends_at', self::at($end)))->exists()) {
+            throw new CalendarException('You have already booked this session.', 409);
+        }
+        $hosts = $this->availability->hostsOf($type)['hosts'];
+        $rules = $type->rules();
+        // A first, unlocked look only decides who to try first; the real check happens under the lock.
+        $view = $this->availability->load($type->workspace_id, $hosts, $start, $end);
+        $free = $this->offered($rules, $view, $start, $minutes);
+        $order = $this->tryOrder($type, $free);
+
+        try {
+            return $this->db()->transaction(function () use ($type, $page, $start, $end, $person, $email, $idempotencyKey, $hosts, $rules, $order) {
+                foreach ($order as $hostId) {
+                    $this->lockHost($hostId);
+                    // A double click waits on the same lock, then finds the first click's booking.
+                    if ($existing = $this->replay($idempotencyKey, $type, $email)) {
+                        return $existing;
+                    }
+                    $host = collect($hosts)->firstWhere('id', $hostId);
+                    $fresh = $this->availability->load($type->workspace_id, [$host], $start, $end)[0];
+                    if (! $this->finder->isHostFree($fresh, $rules, $start, $end)) {
+                        continue;
+                    }
+
+                    return $this->place($type, $page, $hostId, $start, $end, $person, $email, $idempotencyKey);
+                }
+                throw CalendarException::slotTaken();
+            }, 3);
+        } catch (QueryException $e) {
+            $state = (string) ($e->errorInfo[0] ?? $e->getCode());
+            if ($state === '23505' || $state === '23000') {
+                if ($existing = $this->replay($idempotencyKey, $type, $email)) {
+                    return $existing;
+                }
+                if (str_contains($e->getMessage(), 'cal_one_booking_per_person')) {
+                    throw new CalendarException('You have already booked this session.', 409);
+                }
+            }
+            if ($state === '23P01' || $state === '23505' || $state === '23000') {
+                throw CalendarException::slotTaken();
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * The hosts free at a start the page actually offers. A free host alone is not enough: a crafted request
+     * must not book 09:47 when meetings start on the hour.
+     */
+    private function offered(array $rules, array $view, int $start, int $minutes): array
+    {
+        try {
+            $slot = $this->finder->listSlots($rules, $view, $start, $start + 1, null, $minutes)[0] ?? null;
+        } catch (\InvalidArgumentException) {
+            throw new CalendarException('This meeting length is no longer offered. Please cancel and book a new time.');
+        }
+        if (! $slot || $slot['start'] !== $start) {
+            throw CalendarException::slotTaken();
+        }
+
+        return array_values(array_filter($view, fn ($h) => in_array($h['id'], $slot['hostIds'], true)));
+    }
+
+    /** The booking a repeated request already made, or null. */
+    private function replay(string $key, EventType $type, string $email): ?BookingAttendee
+    {
+        $attendee = BookingAttendee::query()->with('booking')->where('idempotency_key', $key)->first();
+        if (! $attendee) {
+            return null;
+        }
+        if ($attendee->booking->event_type_id !== $type->id || $attendee->email !== $email) {
+            throw new CalendarException('This booking request was already used. Reload the page and try again.', 409);
+        }
+
+        return $attendee;
+    }
+
+    /** Hosts in the order to try: the one host, or a weighted random order for round robin. */
+    private function tryOrder(EventType $type, array $free): array
+    {
+        if ($type->kind !== EventType::KIND_ROUND_ROBIN) {
+            return [$free[0]['id']];
+        }
+        $order = [];
+        while ($free) {
+            $id = SlotFinder::pickWeighted($free);
+            $order[] = $id;
+            $free = array_values(array_filter($free, fn ($h) => $h['id'] !== $id));
+        }
+
+        return $order;
+    }
+
+    private function place(EventType $type, ?BookingPage $page, int $hostId, int $start, int $end, array $person, string $email, string $key): BookingAttendee
+    {
+        $booking = null;
+        $seat = 1;
+        if ($type->isGroup()) {
+            $booking = Booking::query()->where(['event_type_id' => $type->id, 'host_id' => $hostId])
+                ->where('starts_at', self::at($start))->where('ends_at', self::at($end))
+                ->whereIn('status', Booking::BLOCKING)->lockForUpdate()->first();
+            if ($booking) {
+                $active = $booking->attendees()->where('status', BookingAttendee::CONFIRMED);
+                if ((clone $active)->where('email', $email)->exists()) {
+                    throw new CalendarException('You have already booked this session.', 409);
+                }
+                $taken = (clone $active)->pluck('seat')->all();
+                $seat = collect(range(1, $type->seats))->first(fn ($n) => ! in_array($n, $taken, true));
+                if ($seat === null) {
+                    throw CalendarException::slotTaken();
+                }
+            }
+        }
+        $booking ??= Booking::create([
+            'uid' => (string) Str::uuid(), 'workspace_id' => $type->workspace_id, 'event_type_id' => $type->id,
+            'booking_page_id' => $page?->id, 'host_id' => $hostId, 'starts_at' => self::at($start), 'ends_at' => self::at($end),
+            'status' => $type->requires_approval ? Booking::PENDING : Booking::CONFIRMED,
+            'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
+            'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
+        ]);
+        $this->db()->table('cal_contacts')->insertOrIgnore([
+            'workspace_id' => $type->workspace_id, 'email' => $email, 'name' => $person['name'],
+            'phone' => $person['phone'] ?? null, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $attendee = $booking->attendees()->create([
+            'contact_id' => Contact::query()->where(['workspace_id' => $type->workspace_id, 'email' => $email])->value('id'),
+            'seat' => $seat, 'name' => $person['name'], 'email' => $email, 'phone' => $person['phone'] ?? null,
+            'timezone' => $person['timezone'], 'answers' => $person['answers'] ?? [], 'status' => BookingAttendee::CONFIRMED,
+            'manage_key' => bin2hex(random_bytes(24)), 'idempotency_key' => $key,
+        ]);
+        $this->record($booking, 'booked', 'attendee:'.$attendee->id, ['seat' => $seat]);
+        $this->notify($booking, 'created', $attendee);
+
+        return $attendee->setRelation('booking', $booking);
+    }
+
+    /** A visitor cancels from their link. In a group session only their seat is freed. */
+    public function cancelByAttendee(BookingAttendee $attendee, ?string $reason): void
+    {
+        $this->db()->transaction(function () use ($attendee, $reason) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($attendee->booking_id);
+            $attendee = BookingAttendee::query()->lockForUpdate()->findOrFail($attendee->id);
+            if ($attendee->status === BookingAttendee::CANCELLED) {
+                return;
+            }
+            $this->assertChangeable($booking);
+            $attendee->update(['status' => BookingAttendee::CANCELLED]);
+            $others = $booking->attendees()->where('status', BookingAttendee::CONFIRMED)->exists();
+            if (! $others) {
+                $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'attendee', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
+            }
+            $this->record($booking, 'cancelled', 'attendee:'.$attendee->id, array_filter(['reason' => $reason, 'seat_only' => $others]));
+            $this->notify($booking, 'cancelled', $attendee);
+        });
+    }
+
+    public function cancelByHost(Booking $booking, User $actor, ?string $reason): void
+    {
+        $this->db()->transaction(function () use ($booking, $actor, $reason) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            $this->assertChangeable($booking);
+            $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'host', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
+            $this->record($booking, 'cancelled', 'user:'.$actor->id, array_filter(['reason' => $reason]));
+            $this->notify($booking, 'cancelled');
+        });
+    }
+
+    public function approve(Booking $booking, User $actor): void
+    {
+        $this->decide($booking, $actor, Booking::CONFIRMED, 'approved', null);
+    }
+
+    public function decline(Booking $booking, User $actor, ?string $reason): void
+    {
+        $this->decide($booking, $actor, Booking::CANCELLED, 'declined', $reason);
+    }
+
+    private function decide(Booking $booking, User $actor, string $status, string $action, ?string $reason): void
+    {
+        $this->db()->transaction(function () use ($booking, $actor, $status, $action, $reason) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            if ($booking->status !== Booking::PENDING) {
+                throw new CalendarException('Only meetings waiting for approval can be approved or declined.');
+            }
+            $booking->update(['status' => $status, 'sequence' => $booking->sequence + 1]
+                + ($status === Booking::CANCELLED ? ['cancelled_by' => 'host', 'cancel_reason' => $reason] : []));
+            $this->record($booking, $action, 'user:'.$actor->id, array_filter(['reason' => $reason]));
+            $this->notify($booking, $action);
+        });
+    }
+
+    /**
+     * Move a one-on-one or round robin meeting, keeping its host and links. Visitors are limited by the event
+     * type's move allowance; hosts are not, but their moves count toward it.
+     */
+    public function reschedule(Booking $booking, int $start, ?BookingAttendee $byAttendee = null, ?User $byUser = null): Booking
+    {
+        $type = $booking->eventType;
+        if ($type->isGroup()) {
+            throw new CalendarException('Group sessions cannot be moved. Cancel your seat and book another session.');
+        }
+        if ($byAttendee && $booking->reschedule_count >= $type->max_reschedules) {
+            throw new CalendarException('This meeting has been moved as many times as allowed. Please contact the host.');
+        }
+        $end = $start + $booking->minutes() * Clock::MINUTE;
+        $host = $this->availability->hostsOf($type, $booking->host_id)['hosts'][0] ?? null;
+        if (! $host) {
+            throw new CalendarException('This meeting can no longer be moved. Please cancel it and book a new time.');
+        }
+
+        try {
+            return $this->db()->transaction(function () use ($booking, $type, $start, $end, $host, $byAttendee, $byUser) {
+                $this->lockHost($host['id']);
+                $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+                $this->assertChangeable($booking);
+                $fresh = $this->availability->load($type->workspace_id, [$host], $start, $end, $booking->id);
+                $this->offered($type->rules(), $fresh, $start, $booking->minutes());
+                $from = $booking->starts_at->toIso8601ZuluString();
+                $booking->update(['starts_at' => self::at($start), 'ends_at' => self::at($end), 'sequence' => $booking->sequence + 1, 'reschedule_count' => $booking->reschedule_count + 1]);
+                $this->record($booking, 'rescheduled', $byAttendee ? 'attendee:'.$byAttendee->id : 'user:'.$byUser?->id, ['from' => $from, 'to' => Clock::iso($start)]);
+                $this->notify($booking, 'rescheduled');
+
+                return $booking;
+            }, 3);
+        } catch (QueryException $e) {
+            if ((string) ($e->errorInfo[0] ?? '') === '23P01') {
+                throw CalendarException::slotTaken();
+            }
+            throw $e;
+        }
+    }
+
+    /** After the meeting: completed or no-show. */
+    public function markOutcome(Booking $booking, User $actor, string $status): void
+    {
+        $this->db()->transaction(function () use ($booking, $actor, $status) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            if ($booking->status !== Booking::CONFIRMED || $booking->starts_at->isFuture()) {
+                throw new CalendarException('Only confirmed meetings that have started can be marked as completed or no-show.');
+            }
+            $booking->update(['status' => $status]);
+            $this->record($booking, $status, 'user:'.$actor->id);
+        });
+    }
+
+    private function assertChangeable(Booking $booking): void
+    {
+        if (! $booking->isLive()) {
+            throw new CalendarException('This meeting is no longer active.', 409);
+        }
+        if ($booking->ends_at->isPast()) {
+            throw new CalendarException('This meeting has already ended.', 409);
+        }
+    }
+
+    private function record(Booking $booking, string $action, string $actor, array $details = []): void
+    {
+        BookingHistory::create(['booking_id' => $booking->id, 'action' => $action, 'actor' => $actor, 'details' => $details ?: null]);
+    }
+
+    /**
+     * Queue emails for after commit. A visitor's own change only emails that visitor; a meeting-wide
+     * change emails every attendee separately, so nobody sees another attendee's address.
+     */
+    private function notify(Booking $booking, string $kind, ?BookingAttendee $only = null): void
+    {
+        $attendees = $only ? [$only] : $booking->attendees()->where('status', BookingAttendee::CONFIRMED)->get()->all();
+        foreach ($attendees as $a) {
+            SendCalendarBookingNotice::dispatch($booking->id, $kind, 'attendee', $a->id, $booking->sequence)->afterCommit();
+        }
+        if (in_array($kind, ['created', 'cancelled', 'rescheduled'], true)) {
+            SendCalendarBookingNotice::dispatch($booking->id, $kind, 'host', $only?->id, $booking->sequence)->afterCommit();
+        }
+    }
+}

@@ -15,6 +15,7 @@
 <div class="auth">
     <div class="auth__form">
         <header class="auth__top">
+        @include('partials.ai-balance')
             <a class="wordmark" href="{{ url('/') }}" aria-label="{{ config('platform.name') }} home">{{ config('platform.name') }}<i>.</i></a>
             @yield('top')
         </header>

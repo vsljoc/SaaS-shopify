@@ -1,0 +1,67 @@
+{{-- Meeting type fields. Needs $type (new or saved), $members, $schedules, $selectedHosts, $weights. --}}
+@php($v = fn ($field, $default = null) => old($field, $type->exists ? $type->{$field} : $default))
+@php($kind = $v('kind', 'one_on_one'))
+<input type="hidden" name="workspace" value="{{ $workspace->id }}">
+<div class="field-row">
+    <div class="field"><label class="label" for="et-title">Name</label><input class="input" id="et-title" name="title" value="{{ $v('title') }}" required maxlength="120" placeholder="30-minute call"></div>
+    <div class="field"><label class="label" for="et-slug">Link name <span class="opt">(optional)</span></label><input class="input" id="et-slug" name="slug" value="{{ $v('slug') }}" maxlength="60" pattern="[a-z0-9](?:[a-z0-9-]*[a-z0-9])?" placeholder="made from the name"><span class="hint">Lower-case letters, numbers and dashes.</span></div>
+</div>
+<div class="field"><label class="label" for="et-desc">Description <span class="opt">(shown to people booking)</span></label><textarea class="textarea" id="et-desc" name="description" maxlength="2000" rows="3">{{ $v('description') }}</textarea></div>
+
+<fieldset class="cal-fieldset">
+    <legend class="label">Kind</legend>
+    @foreach (\App\Models\Calendar\EventType::KINDS as $key => $label)
+        <label class="check"><input type="radio" name="kind" value="{{ $key }}" @checked($kind === $key) data-cal-kind> <span><strong>{{ $label }}</strong><br><span class="hint">{{ [
+            'one_on_one' => 'One host meets one person. For calls, consultations and demos.',
+            'round_robin' => 'Bookings are shared across several hosts, so the team splits the work.',
+            'group' => 'Many people join the same session. For webinars, classes and workshops.',
+        ][$key] }}</span></span></label>
+    @endforeach
+</fieldset>
+
+<div class="field-row">
+    <div class="field"><label class="label" for="et-durations">Length in minutes</label><input class="input" id="et-durations" name="durations" value="{{ old('durations', $type->exists ? implode(', ', $type->durations) : '30') }}" required maxlength="40"><span class="hint">One length, or several separated by commas, such as "30, 60". The first is the default.</span></div>
+    <div class="field" data-cal-show="group"><label class="label" for="et-seats">Seats per session</label><input class="input" type="number" id="et-seats" name="seats" min="2" max="1000" value="{{ $v('seats', 20) > 1 ? $v('seats', 20) : 20 }}"></div>
+</div>
+
+<fieldset class="cal-fieldset">
+    <legend class="label">Host</legend>
+    <p class="hint" data-cal-show="one_on_one group">Choose one host.</p>
+    <p class="hint" data-cal-show="round_robin">Choose two or more hosts. A higher weight gets more of the bookings.</p>
+    @foreach ($members as $m)
+        <div class="cal-host">
+            <label class="check"><input type="checkbox" name="hosts[]" value="{{ $m->id }}" @checked(in_array($m->id, array_map('intval', old('hosts', $selectedHosts ?: (count($members) === 1 ? [$m->id] : []))), true))> {{ $m->name }}</label>
+            <label class="cal-weight" data-cal-show="round_robin">Weight <input class="input" type="number" name="weights[{{ $m->id }}]" min="1" max="10" value="{{ old('weights.'.$m->id, $weights[$m->id] ?? 1) }}"></label>
+        </div>
+    @endforeach
+</fieldset>
+
+<div class="field-row">
+    <div class="field"><label class="label" for="et-location">Where</label>
+        <select class="select" id="et-location" name="location">@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)<option value="{{ $key }}" @selected($v('location', 'custom_url') === $key)>{{ $label }}</option>@endforeach</select></div>
+    <div class="field"><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
+</div>
+
+<details class="cal-more" @if($errors->hasAny(['min_notice_minutes','max_advance_days','buffer_before','buffer_after','max_per_day','max_per_week','slot_interval','schedule_id','max_reschedules'])) open @endif>
+    <summary>Limits, breaks and working hours</summary>
+    <div class="field-row">
+        <div class="field"><label class="label" for="et-notice">Minimum notice (minutes)</label><input class="input" type="number" id="et-notice" name="min_notice_minutes" min="0" max="43200" value="{{ $v('min_notice_minutes', 240) }}"><span class="hint">240 = nobody can book less than 4 hours ahead.</span></div>
+        <div class="field"><label class="label" for="et-advance">Book up to (days ahead)</label><input class="input" type="number" id="et-advance" name="max_advance_days" min="1" max="365" value="{{ $v('max_advance_days', 60) }}"></div>
+        <div class="field"><label class="label" for="et-bb">Break before (minutes)</label><input class="input" type="number" id="et-bb" name="buffer_before" min="0" max="720" value="{{ $v('buffer_before', 0) }}"></div>
+        <div class="field"><label class="label" for="et-ba">Break after (minutes)</label><input class="input" type="number" id="et-ba" name="buffer_after" min="0" max="720" value="{{ $v('buffer_after', 0) }}"></div>
+        <div class="field"><label class="label" for="et-day">Most per day <span class="opt">(optional)</span></label><input class="input" type="number" id="et-day" name="max_per_day" min="1" max="100" value="{{ $v('max_per_day') }}"></div>
+        <div class="field"><label class="label" for="et-week">Most per week <span class="opt">(optional)</span></label><input class="input" type="number" id="et-week" name="max_per_week" min="1" max="500" value="{{ $v('max_per_week') }}"></div>
+        <div class="field"><label class="label" for="et-interval">Start times every (minutes) <span class="opt">(optional)</span></label><input class="input" type="number" id="et-interval" name="slot_interval" min="5" max="720" value="{{ $v('slot_interval') }}"><span class="hint">Empty = every meeting length.</span></div>
+        <div class="field"><label class="label" for="et-resched">Times a guest may move it</label><input class="input" type="number" id="et-resched" name="max_reschedules" min="0" max="20" value="{{ $v('max_reschedules', 3) }}"></div>
+        <div class="field"><label class="label" for="et-schedule">Working hours</label>
+            <select class="select" id="et-schedule" name="schedule_id"><option value="">Each host's own hours</option>
+                @foreach ($schedules as $s)<option value="{{ $s->id }}" @selected((int) $v('schedule_id') === $s->id)>{{ $s->user?->name }} — {{ $s->name }} ({{ $s->timezone }})</option>@endforeach
+            </select></div>
+    </div>
+</details>
+
+<div class="cal-checks">
+    <label class="check"><input type="hidden" name="requires_approval" value="0"><input type="checkbox" name="requires_approval" value="1" @checked($v('requires_approval', false))> <span>I approve each booking first <span class="hint">(the time is held until you decide)</span></span></label>
+    <label class="check"><input type="hidden" name="is_hidden" value="0"><input type="checkbox" name="is_hidden" value="1" @checked($v('is_hidden', false))> <span>Private: only people with the direct link can book <span class="hint">(not listed on booking pages)</span></span></label>
+    <label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked($v('is_active', true))> <span>Taking bookings</span></label>
+</div>

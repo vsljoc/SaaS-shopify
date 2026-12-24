@@ -9,6 +9,7 @@ export default defineConfig({
                 // Platform: public site, sign-in, onboarding, site admin and platform console.
                 'resources/css/platform.css',
                 'resources/js/platform.js',
+                'resources/js/ai-playground.js',
                 // Tenant storefronts and websites (the four templates).
                 'resources/css/storefront.css',
                 'resources/css/hotel.css',

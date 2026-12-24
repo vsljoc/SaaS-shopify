@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Calendar;
+
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class EventType extends CalendarModel
+{
+    public const KIND_ONE_ON_ONE = 'one_on_one';
+    public const KIND_ROUND_ROBIN = 'round_robin';
+    public const KIND_GROUP = 'group';
+
+    public const KINDS = [
+        self::KIND_ONE_ON_ONE => 'One-on-one meeting',
+        self::KIND_ROUND_ROBIN => 'Round robin (shared by a team)',
+        self::KIND_GROUP => 'Group session or webinar',
+    ];
+
+    public const LOCATIONS = [
+        'custom_url' => 'Online meeting link',
+        'phone' => 'Phone call',
+        'in_person' => 'In person',
+    ];
+
+    protected $table = 'cal_event_types';
+
+    protected $fillable = [
+        'workspace_id', 'slug', 'title', 'description', 'color', 'kind', 'durations', 'slot_interval', 'schedule_id',
+        'location', 'location_details', 'min_notice_minutes', 'max_advance_days', 'buffer_before', 'buffer_after',
+        'max_per_day', 'max_per_week', 'seats', 'max_reschedules', 'requires_approval', 'questions',
+        'is_active', 'is_hidden', 'created_by',
+    ];
+
+    protected $attributes = [
+        'questions' => '[]', 'min_notice_minutes' => 240, 'max_advance_days' => 60, 'buffer_before' => 0, 'buffer_after' => 0,
+        'seats' => 1, 'max_reschedules' => 3, 'requires_approval' => false, 'is_active' => true, 'is_hidden' => false,
+    ];
+
+    protected $casts = [
+        'durations' => 'array', 'questions' => 'array', 'requires_approval' => 'boolean',
+        'is_active' => 'boolean', 'is_hidden' => 'boolean', 'slot_interval' => 'integer',
+        'min_notice_minutes' => 'integer', 'max_advance_days' => 'integer', 'buffer_before' => 'integer',
+        'buffer_after' => 'integer', 'max_per_day' => 'integer', 'max_per_week' => 'integer',
+        'seats' => 'integer', 'max_reschedules' => 'integer', 'schedule_id' => 'integer',
+    ];
+
+    public function schedule(): BelongsTo
+    {
+        return $this->belongsTo(Schedule::class);
+    }
+
+    public function hosts(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'cal_event_type_hosts', 'event_type_id', 'user_id')
+            ->withPivot(['weight', 'is_active']);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function isGroup(): bool
+    {
+        return $this->kind === self::KIND_GROUP;
+    }
+
+    public function defaultDuration(): int
+    {
+        return (int) $this->durations[0];
+    }
+
+    /** The plain shape the slot finder works with. */
+    public function rules(): array
+    {
+        return [
+            'id' => $this->id,
+            'kind' => $this->kind,
+            'durations' => array_map('intval', $this->durations),
+            'slotInterval' => $this->slot_interval,
+            'minNoticeMinutes' => $this->min_notice_minutes,
+            'maxAdvanceDays' => $this->max_advance_days,
+            'bufferBefore' => $this->buffer_before,
+            'bufferAfter' => $this->buffer_after,
+            'maxPerDay' => $this->max_per_day,
+            'maxPerWeek' => $this->max_per_week,
+            'seats' => $this->seats,
+        ];
+    }
+}

@@ -30,6 +30,7 @@
     </div>
 
     <div class="ed-top__right">
+        @include('partials.ai-balance')
         <div class="ed-top__history">
             <button class="ed-ib" type="button" x-on:click="undo()" :disabled="!canUndo" disabled title="Undo (Ctrl+Z)"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span class="sr-only">Undo</span></button>
             <button class="ed-ib" type="button" x-on:click="redo()" :disabled="!canRedo" disabled title="Redo (Ctrl+Shift+Z)"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg><span class="sr-only">Redo</span></button>

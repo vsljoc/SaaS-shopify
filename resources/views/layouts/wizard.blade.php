@@ -17,6 +17,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wizard">
     <header class="wizard__top">
+        @include('partials.ai-balance')
         <a class="wordmark" href="{{ route('dashboard') }}" aria-label="{{ config('platform.name') }}, your sites">{{ config('platform.name') }}<i>.</i></a>
         <a class="btn btn--ghost" href="{{ route('dashboard') }}"><x-icon name="arrow-left" />Your sites</a>
     </header>

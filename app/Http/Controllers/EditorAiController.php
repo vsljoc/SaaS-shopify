@@ -18,8 +18,8 @@ final class EditorAiController extends Controller
     {
         $site = Tenant::findOrFail($tenantId);
         SiteAccess::authorizeManage($request->user(), $site);
-        $data = $request->validate(['message' => ['required', 'string', 'min:3', 'max:500']]);
-        $result = $this->planner->plan($request->user(), $site, $data['message']);
+        $data = $request->validate(['message' => ['required', 'string', 'min:3', 'max:500'], 'request_id' => ['required', 'uuid']]);
+        $result = $this->planner->plan($request->user(), $site, $data['message'], $data['request_id']);
         return response()->json($result)->header('Cache-Control', 'no-store');
     }
 }

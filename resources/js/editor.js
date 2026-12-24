@@ -1896,8 +1896,12 @@ Alpine.data('editor', () => {
       h.proposed = false;
       h.busy = true;
       h.reply = 'Thinking…';
+      if (!h.requestId || h.requestMessage !== h.message.trim()) {
+        h.requestId = crypto.randomUUID();
+        h.requestMessage = h.message.trim();
+      }
       try {
-        const plan = await api('POST', this.urls.ai_plan, { message: h.message.trim() });
+        const plan = await api('POST', this.urls.ai_plan, { message: h.message.trim(), request_id: h.requestId });
         h.reply = String(plan.reply || 'Review the suggestion.');
         if (plan.action === 'add_header_link') {
           h.label = String(plan.label || '');
@@ -1905,8 +1909,12 @@ Alpine.data('editor', () => {
           h.aiSuggested = true;
           if (h.pageId) this.reviewHeaderLink();
         }
-      } catch (e) { h.reply = firstError(e); }
+      } catch (e) {
+        h.reply = firstError(e);
+        if (e.status === 422) h.requestId = null;
+      }
       h.busy = false;
+      window.dispatchEvent(new Event('ai-balance-refresh'));
     },
     reviewHeaderLink() {
       const h = this.helper;

@@ -14,6 +14,16 @@ final class WalletController extends Controller
 {
     public function __construct(private readonly WalletService $wallet) {}
 
+    public function balance(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $account = $this->wallet->account($request->user());
+        $closing = \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'))
+            ->table('wallet_withdrawals')->where('user_id', $request->user()->id)
+            ->where('kind', 'closure')->where('status', '!=', 'rejected')->exists();
+        return response()->json(['available_minor' => $closing ? 0 : max(0, (int) $account->balance_minor - (int) $account->security_fee_minor),
+            'currency' => 'INR'])->header('Cache-Control', 'private, no-store');
+    }
+
     public function index(Request $request): View
     {
         $account = $this->wallet->account($request->user());

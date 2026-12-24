@@ -1,0 +1,71 @@
+@extends('layouts.admin', ['nav' => 'calendar'])
+@section('title', $booking->title)
+@section('content')
+@php($start = $booking->starts_at->setTimezone($timezone))
+@php($end = $booking->ends_at->setTimezone($timezone))
+@php($started = $booking->starts_at->getTimestamp() <= now()->getTimestamp())
+<div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('calendar.bookings.index', ['workspace' => $workspace->id]) }}">Bookings</a><span aria-hidden="true">/</span><span>{{ $booking->uid }}</span></nav>
+    <div><h1>{{ $booking->title }}</h1><p>{{ $start->format('l j F Y, H:i') }}–{{ $end->format('H:i') }} ({{ $timezone }}) · {{ $booking->minutes() }} min</p></div>
+    <span @class(['badge', 'badge--ok' => $booking->status === 'confirmed', 'badge--warn' => $booking->status === 'pending', 'badge--bad' => in_array($booking->status, ['cancelled', 'no_show'], true), 'badge--info' => $booking->status === 'completed'])>{{ \App\Models\Calendar\Booking::LABELS[$booking->status] }}</span>
+</div>
+@if (session('status'))<div class="alert alert--ok" role="status">{{ session('status') }}</div>@endif
+@if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
+
+<div class="cal-detail">
+<section class="sheet cal-sheet">
+    <h2>Details</h2>
+    <dl class="cal-dl">
+        <dt>Host</dt><dd>{{ $booking->host?->name ?? '—' }}</dd>
+        <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}@if($booking->location_details)<br><span class="cal-wrap">{{ $booking->location_details }}</span>@endif</dd>
+        @if ($booking->buffer_before || $booking->buffer_after)<dt>Breaks</dt><dd>{{ $booking->buffer_before }} min before, {{ $booking->buffer_after }} min after</dd>@endif
+        <dt>Booked through</dt><dd>{{ ucfirst(str_replace('_', ' ', $booking->source)) }}</dd>
+        @if ($booking->reschedule_count)<dt>Moved</dt><dd>{{ $booking->reschedule_count }} {{ \Illuminate\Support\Str::plural('time', $booking->reschedule_count) }}</dd>@endif
+        @if ($booking->cancel_reason)<dt>Reason</dt><dd>{{ $booking->cancel_reason }}</dd>@endif
+    </dl>
+
+    <h2>{{ $booking->eventType?->isGroup() ? 'People booked ('.$booking->attendees->where('status', 'confirmed')->count().' of '.$booking->eventType->seats.')' : 'Guest' }}</h2>
+    <ul class="cal-people">
+    @foreach ($booking->attendees as $a)
+        <li @class(['is-off' => $a->status === 'cancelled'])>
+            <strong>{{ $a->name }}</strong> <a href="mailto:{{ $a->email }}">{{ $a->email }}</a>@if($a->phone) · {{ $a->phone }}@endif
+            @if ($a->status === 'cancelled')<span class="badge">Cancelled</span>@endif
+            <span class="hint">Their time zone: {{ $a->timezone }}</span>
+            @foreach (($a->answers ?? []) as $q => $answer)<p class="cal-answer"><span class="hint">{{ ucfirst($q) }}:</span> {{ $answer }}</p>@endforeach
+        </li>
+    @endforeach
+    </ul>
+</section>
+
+<aside class="sheet cal-sheet cal-actions">
+    <h2>Actions</h2>
+    @if ($booking->status === 'pending' && ! $started)
+        <form method="POST" action="{{ route('calendar.bookings.approve', $booking->id) }}">@csrf<button class="btn btn--block">Approve</button></form>
+        <form method="POST" action="{{ route('calendar.bookings.decline', $booking->id) }}" class="cal-form">@csrf
+            <label class="label" for="decline-reason">Reason <span class="opt">(sent to the guest)</span></label>
+            <input class="input" id="decline-reason" name="reason" maxlength="500">
+            <button class="btn btn--danger btn--block">Decline</button>
+        </form>
+    @elseif ($booking->status === 'confirmed' && ! $started)
+        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" class="cal-form" data-confirm="Cancel this meeting and email everyone booked?">@csrf
+            <label class="label" for="cancel-reason">Reason <span class="opt">(sent to the guest)</span></label>
+            <input class="input" id="cancel-reason" name="reason" maxlength="500">
+            <button class="btn btn--danger btn--block">Cancel meeting</button>
+        </form>
+    @elseif ($booking->status === 'confirmed' && $started)
+        <p class="hint">How did it go?</p>
+        <form method="POST" action="{{ route('calendar.bookings.outcome', $booking->id) }}">@csrf<input type="hidden" name="status" value="completed"><button class="btn btn--block">Mark as completed</button></form>
+        <form method="POST" action="{{ route('calendar.bookings.outcome', $booking->id) }}">@csrf<input type="hidden" name="status" value="no_show"><button class="btn btn--secondary btn--block">Guest did not show up</button></form>
+    @else
+        <p class="hint">Nothing left to do for this meeting.</p>
+    @endif
+
+    <h2>History</h2>
+    <ol class="cal-history">
+    @foreach ($booking->history->sortByDesc('id') as $h)
+        <li><span>{{ ucfirst(str_replace('_', ' ', $h->action)) }}</span><time class="hint">{{ $h->created_at?->setTimezone($timezone)->format('j M, H:i') }}</time></li>
+    @endforeach
+    </ol>
+</aside>
+</div>
+@endsection

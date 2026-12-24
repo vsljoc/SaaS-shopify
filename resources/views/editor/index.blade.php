@@ -74,7 +74,7 @@
             <form x-on:submit.prevent="planHeaderLink()">
                 <label for="helper-message">Describe the change</label>
                 <textarea class="input" id="helper-message" x-model="helper.message" x-on:input="helper.aiSuggested = false; helper.proposed = false" maxlength="500" placeholder="Add Blogs to the header and link it to my Blogs page" required></textarea>
-                <p class="hint">Your request text is sent to OpenAI when you submit it. The editor does not send your site's page list or page content.</p>
+                <p class="hint">Your request text is sent to the platform's configured AI providers (OpenAI or Anthropic), including fallback. The editor does not send your site's page list or page content. Successful suggestions use workspace AI credits; failed requests release their reservation.</p>
                 <label for="helper-label">Header link name</label>
                 <input class="input" id="helper-label" x-model="helper.label" x-on:input="helper.proposed = false" maxlength="40" placeholder="Blogs">
                 <label for="helper-page">Page it opens</label>

@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontFlash(['api_key', 'secret']);
         $exceptions->report(function (\Throwable $error): void {
             rescue(fn () => app(\App\Support\AdminSecurityAlerts::class)->report($error));
         });

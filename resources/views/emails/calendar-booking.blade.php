@@ -1,0 +1,46 @@
+@php($seatOnly = $kind === 'cancelled' && $booking->isLive())
+<p>Hello {{ $recipient === 'host' ? ($booking->host->name ?? '') : $attendee->name }},</p>
+@if ($recipient === 'host')
+    @switch($kind)
+        @case('created')
+            <p>{{ $attendee->name ?? 'A guest' }} booked <strong>{{ $booking->title }}</strong>.@if ($booking->status === 'pending') It is waiting for your approval.@endif</p>
+            @break
+        @case('cancelled')
+            <p>@if ($seatOnly){{ $attendee->name ?? 'A guest' }} gave up their seat in <strong>{{ $booking->title }}</strong>. The session still takes place.@else<strong>{{ $booking->title }}</strong> was cancelled.@endif</p>
+            @break
+        @case('rescheduled')
+            <p><strong>{{ $booking->title }}</strong> moved to a new time.</p>
+            @break
+    @endswitch
+@else
+    @switch($kind)
+        @case('created')
+            <p>@if ($booking->status === 'pending')We received your request for <strong>{{ $booking->title }}</strong>. It is not confirmed yet; we will email you as soon as {{ $booking->host->name ?? 'the host' }} answers.@else Your meeting <strong>{{ $booking->title }}</strong> with {{ $booking->host->name ?? 'us' }} is booked.@endif</p>
+            @break
+        @case('approved')
+            <p>Your meeting <strong>{{ $booking->title }}</strong> is confirmed.</p>
+            @break
+        @case('declined')
+            <p>Your request for <strong>{{ $booking->title }}</strong> could not be confirmed.@if ($booking->cancel_reason) {{ $booking->cancel_reason }}@endif</p>
+            @break
+        @case('cancelled')
+            <p>@if ($seatOnly)Your seat in <strong>{{ $booking->title }}</strong> is cancelled.@else<strong>{{ $booking->title }}</strong> is cancelled.@if ($booking->cancel_reason) {{ $booking->cancel_reason }}@endif @endif</p>
+            @break
+        @case('rescheduled')
+            <p>Your meeting <strong>{{ $booking->title }}</strong> moved to a new time. Your links stay the same.</p>
+            @break
+    @endswitch
+@endif
+<p><strong>{{ $start->format('l j F Y') }}, {{ $start->format('H:i') }}–{{ $end->format('H:i') }}</strong> ({{ $timezone }})<br>
+{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? '' }}@if ($booking->location_details && ($recipient === 'host' || $booking->status === 'confirmed')): {{ $booking->location_details }}@endif</p>
+@if ($recipient === 'host' && $attendee && $kind === 'created')
+    <p>Email: {{ $attendee->email }}@if ($attendee->phone)<br>Phone: {{ $attendee->phone }}@endif</p>
+@endif
+@if ($manageUrl && $booking->isLive())
+    <p><a href="{{ $manageUrl }}">Move or cancel this booking</a></p>
+@elseif ($recipient === 'attendee' && $bookAgainUrl && in_array($kind, ['cancelled', 'declined'], true))
+    <p><a href="{{ $bookAgainUrl }}">Choose a new time</a></p>
+@endif
+@if ($adminUrl)
+    <p><a href="{{ $adminUrl }}">Open the booking</a></p>
+@endif

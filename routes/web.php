@@ -34,6 +34,34 @@ use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('central')->group(function () {
+    Route::prefix('/widget')->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ])->group(function () {
+        Route::get('/{deployment}', [\App\Http\Controllers\AiWidgetController::class, 'frame'])->whereUuid('deployment')->middleware('throttle:60,1')->name('ai.widget.frame');
+        Route::middleware([\App\Http\Middleware\WidgetTransport::class, 'throttle:20,1'])->group(function () {
+            Route::post('/{deployment}/session', [\App\Http\Controllers\AiWidgetController::class, 'session'])->whereUuid('deployment')->name('ai.widget.session');
+            Route::post('/{deployment}/message', [\App\Http\Controllers\AiWidgetController::class, 'message'])->whereUuid('deployment')->name('ai.widget.message');
+        });
+    });
+
+    // Public booking: no sign-in. Pages and types are found by slug; a booking only by its secret key.
+    Route::prefix('/book/{page}')->where(['page' => '[a-z0-9-]{3,60}', 'type' => '[a-z0-9-]{1,60}'])->group(function () {
+        Route::get('/', [\App\Http\Controllers\PublicBookingController::class, 'page'])->middleware('throttle:120,1')->name('book.page');
+        Route::get('/{type}', [\App\Http\Controllers\PublicBookingController::class, 'event'])->middleware('throttle:120,1')->name('book.event');
+        Route::post('/{type}', [\App\Http\Controllers\PublicBookingController::class, 'store'])->middleware('throttle:10,1')->name('book.store');
+    });
+    Route::prefix('/booking/{key}')->where(['key' => '[a-f0-9]{48}'])->middleware('throttle:60,1')->group(function () {
+        Route::get('/', [\App\Http\Controllers\BookingManageController::class, 'show'])->name('booking.manage');
+        Route::post('/cancel', [\App\Http\Controllers\BookingManageController::class, 'cancel'])->middleware('throttle:10,1')->name('booking.cancel');
+        Route::get('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'reschedule'])->name('booking.reschedule');
+        Route::post('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'rescheduleStore'])->middleware('throttle:10,1')->name('booking.reschedule.store');
+    });
+
     Route::post('/webhooks/platform/{provider}', [PlatformWebhookController::class, 'receive'])
         ->whereIn('provider', ['stripe', 'razorpay'])
         ->withoutMiddleware(ValidateCsrfToken::class)
@@ -60,6 +88,71 @@ Route::middleware('central')->group(function () {
     });
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
     Route::middleware(['auth', 'verified'])->group(function () {
+        Route::prefix('/ai/assistants/{assistant}/deployments')->whereUuid('assistant')->name('ai.deployments.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\AiDeploymentController::class, 'index'])->name('index');
+            Route::post('/', [\App\Http\Controllers\AiDeploymentController::class, 'save'])->middleware('throttle:10,1')->name('store');
+            Route::put('/{deployment}', [\App\Http\Controllers\AiDeploymentController::class, 'save'])->whereUuid('deployment')->name('update');
+            Route::post('/{deployment}/verify', [\App\Http\Controllers\AiDeploymentController::class, 'verify'])->whereUuid('deployment')->middleware('throttle:3,1')->name('verify');
+            Route::delete('/{deployment}', [\App\Http\Controllers\AiDeploymentController::class, 'destroy'])->whereUuid('deployment')->name('destroy');
+        });
+        Route::prefix('/ai/assistants/{assistant}/playground')->whereUuid('assistant')->name('ai.playground.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\AiPlaygroundController::class, 'index'])->name('index');
+            Route::post('/quote', [\App\Http\Controllers\AiPlaygroundController::class, 'quote'])->middleware('throttle:20,1')->name('quote');
+            Route::post('/answer', [\App\Http\Controllers\AiPlaygroundController::class, 'answer'])->middleware('throttle:10,1')->name('answer');
+        });
+        Route::prefix('/ai/assistants/{assistant}/knowledge')->whereUuid('assistant')->name('ai.knowledge.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\AiKnowledgeController::class, 'index'])->name('index');
+            Route::post('/', [\App\Http\Controllers\AiKnowledgeController::class, 'store'])->middleware('throttle:10,1')->name('store');
+            Route::post('/publish', [\App\Http\Controllers\AiKnowledgeController::class, 'publish'])->middleware('throttle:10,1')->name('publish');
+            Route::get('/export', [\App\Http\Controllers\AiKnowledgeController::class, 'export'])->middleware('throttle:5,1')->name('export');
+            Route::get('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'source'])->whereUuid('source')->name('source');
+            Route::put('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'update'])->whereUuid('source')->middleware('throttle:10,1')->name('update');
+            Route::post('/sources/{source}/review', [\App\Http\Controllers\AiKnowledgeController::class, 'review'])->whereUuid('source')->name('review');
+            Route::post('/sources/{source}/process', [\App\Http\Controllers\AiKnowledgeController::class, 'process'])->whereUuid('source')->middleware('throttle:3,1')->name('process');
+            Route::delete('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'destroy'])->whereUuid('source')->name('destroy');
+        });
+        Route::prefix('/calendar')->name('calendar.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\CalendarBookingController::class, 'index'])->name('bookings.index');
+            Route::prefix('/bookings/{booking}')->whereNumber('booking')->name('bookings.')->group(function () {
+                Route::get('/', [\App\Http\Controllers\CalendarBookingController::class, 'show'])->name('show');
+                Route::post('/approve', [\App\Http\Controllers\CalendarBookingController::class, 'approve'])->name('approve');
+                Route::post('/decline', [\App\Http\Controllers\CalendarBookingController::class, 'decline'])->name('decline');
+                Route::post('/cancel', [\App\Http\Controllers\CalendarBookingController::class, 'cancel'])->name('cancel');
+                Route::post('/outcome', [\App\Http\Controllers\CalendarBookingController::class, 'outcome'])->name('outcome');
+            });
+            Route::get('/types', [\App\Http\Controllers\CalendarEventTypeController::class, 'index'])->name('event-types.index');
+            Route::post('/types', [\App\Http\Controllers\CalendarEventTypeController::class, 'store'])->middleware('throttle:20,1')->name('event-types.store');
+            Route::get('/types/{type}', [\App\Http\Controllers\CalendarEventTypeController::class, 'edit'])->whereNumber('type')->name('event-types.edit');
+            Route::put('/types/{type}', [\App\Http\Controllers\CalendarEventTypeController::class, 'update'])->whereNumber('type')->name('event-types.update');
+            Route::get('/availability', [\App\Http\Controllers\CalendarAvailabilityController::class, 'edit'])->name('availability');
+            Route::put('/availability', [\App\Http\Controllers\CalendarAvailabilityController::class, 'update'])->name('availability.update');
+            Route::post('/availability/holidays', [\App\Http\Controllers\CalendarAvailabilityController::class, 'addHoliday'])->middleware('throttle:30,1')->name('holidays.store');
+            Route::delete('/availability/holidays/{holiday}', [\App\Http\Controllers\CalendarAvailabilityController::class, 'removeHoliday'])->whereNumber('holiday')->name('holidays.destroy');
+            Route::get('/pages', [\App\Http\Controllers\CalendarPageController::class, 'index'])->name('pages.index');
+            Route::post('/pages', [\App\Http\Controllers\CalendarPageController::class, 'store'])->middleware('throttle:20,1')->name('pages.store');
+            Route::put('/pages/{page}', [\App\Http\Controllers\CalendarPageController::class, 'update'])->whereNumber('page')->name('pages.update');
+        });
+        Route::get('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'index'])->name('ai.assistants.index');
+        Route::post('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'save'])->middleware('throttle:10,1')->name('ai.assistants.store');
+        Route::put('/ai/assistants/{id}', [\App\Http\Controllers\AiAssistantController::class, 'save'])->whereUuid('id')->name('ai.assistants.update');
+        Route::get('/ai/balance', [\App\Http\Controllers\AiUsageController::class, 'balance'])->name('ai.balance');
+        Route::get('/ai/usage', [\App\Http\Controllers\AiUsageController::class, 'index'])->name('ai.usage');
+        Route::post('/ai/purchase', [\App\Http\Controllers\AiUsageController::class, 'purchase'])->middleware('throttle:5,1')->name('ai.purchase');
+        Route::get('/wallet/balance', [\App\Http\Controllers\WalletController::class, 'balance'])->name('wallet.balance');
+        Route::prefix('platform/ai')->name('platform.ai.')->middleware('can:manage-billing-catalog')->group(function () {
+            Route::get('/', [\App\Http\Controllers\PlatformAiController::class, 'index'])->name('index');
+            Route::post('/credentials', [\App\Http\Controllers\PlatformAiController::class, 'credential'])->name('credentials.store');
+            Route::put('/credentials/{id}', [\App\Http\Controllers\PlatformAiController::class, 'credential'])->whereNumber('id')->name('credentials.update');
+            Route::post('/models', [\App\Http\Controllers\PlatformAiController::class, 'model'])->name('models.store');
+            Route::put('/models/{id}', [\App\Http\Controllers\PlatformAiController::class, 'model'])->whereNumber('id')->name('models.update');
+            Route::post('/models/{id}/test', [\App\Http\Controllers\PlatformAiController::class, 'testModel'])->whereNumber('id')->middleware('throttle:3,1')->name('models.test');
+            Route::post('/overrides', [\App\Http\Controllers\PlatformAiController::class, 'override'])->name('overrides.store');
+            Route::delete('/overrides/{id}', [\App\Http\Controllers\PlatformAiController::class, 'removeOverride'])->whereNumber('id')->name('overrides.destroy');
+            Route::post('/grants', [\App\Http\Controllers\PlatformAiController::class, 'grant'])->middleware('throttle:10,1')->name('grants');
+            Route::put('/purchase-settings', [\App\Http\Controllers\PlatformAiController::class, 'purchaseSettings'])->name('purchase-settings');
+            Route::post('/import', [\App\Http\Controllers\PlatformAiController::class, 'importLegacy'])->name('import');
+        });
+
         Route::get('/platform/editor-ai', [PlatformEditorAiController::class, 'edit'])->name('platform.editor-ai.edit');
         Route::put('/platform/editor-ai', [PlatformEditorAiController::class, 'update'])->middleware('throttle:5,1')->name('platform.editor-ai.update');
         Route::get('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'edit'])->whereUuid('tenantId')->name('sites.email.edit');

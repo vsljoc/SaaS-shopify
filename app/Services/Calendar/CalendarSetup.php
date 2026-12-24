@@ -1,0 +1,210 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Calendar;
+
+use App\Models\Calendar\Booking;
+use App\Models\Calendar\BookingPage;
+use App\Models\Calendar\EventType;
+use App\Models\Calendar\Holiday;
+use App\Models\Calendar\Schedule;
+use App\Models\User;
+use Illuminate\Database\Connection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+
+/** Owner-side changes: meeting types, working hours, holidays and booking pages. */
+final class CalendarSetup
+{
+    public function __construct(private readonly CalendarAccess $access) {}
+
+    private function db(): Connection
+    {
+        return DB::connection(config('tenancy.database.central_connection'));
+    }
+
+    /** "30, 60" → [30, 60]: whole minutes between 5 and 720, at most six, first is the default. */
+    public static function durations(string $value): array
+    {
+        $list = array_values(array_unique(array_map('intval', array_filter(array_map('trim', explode(',', $value)), 'strlen'))));
+        if (! $list || count($list) > 6 || array_filter($list, fn ($m) => $m < 5 || $m > 720)) {
+            throw ValidationException::withMessages(['durations' => 'List one to six lengths in minutes, each between 5 and 720, such as "30, 60".']);
+        }
+
+        return $list;
+    }
+
+    public function saveEventType(User $user, object $workspace, array $data, ?EventType $type = null): EventType
+    {
+        return $this->db()->transaction(function () use ($user, $workspace, $data, $type) {
+            // Serialises plan-limit checks for this workspace.
+            $this->db()->table('workspaces')->where('id', $workspace->id)->lockForUpdate()->first();
+            $hosts = array_values(array_unique(array_map('intval', $data['hosts'] ?? [])));
+            foreach ($hosts as $id) {
+                if (! $this->access->isMember($workspace, $id)) {
+                    throw ValidationException::withMessages(['hosts' => 'Hosts must be members of this workspace.']);
+                }
+            }
+            if ($data['kind'] !== EventType::KIND_ROUND_ROBIN && count($hosts) !== 1) {
+                throw ValidationException::withMessages(['hosts' => 'Choose exactly one host. Use round robin to share meetings across a team.']);
+            }
+            if ($data['kind'] === EventType::KIND_ROUND_ROBIN && count($hosts) < 1) {
+                throw ValidationException::withMessages(['hosts' => 'Choose at least one host.']);
+            }
+            $scheduleId = isset($data['schedule_id']) ? (int) $data['schedule_id'] : null;
+            if ($scheduleId && ! Schedule::query()->where(['id' => $scheduleId, 'workspace_id' => $workspace->id])->exists()) {
+                throw ValidationException::withMessages(['schedule_id' => 'Choose working hours from this workspace.']);
+            }
+            $active = (bool) ($data['is_active'] ?? false);
+            if ($active && (! $type || ! $type->is_active)) {
+                $count = EventType::query()->where(['workspace_id' => $workspace->id, 'is_active' => true])->count();
+                $limit = $this->access->eventTypeLimit($workspace);
+                if ($limit === 0) {
+                    throw ValidationException::withMessages(['title' => 'Bookable meeting types are not included in your current plan. Ask the platform administrator to enable them.']);
+                }
+                if ($count >= $limit) {
+                    throw ValidationException::withMessages(['title' => 'Your plan allows '.$limit.' active meeting '.Str::plural('type', $limit).'. Archive one or upgrade the plan.']);
+                }
+            }
+            $values = [
+                'title' => $data['title'], 'description' => $data['description'] ?? null, 'kind' => $data['kind'],
+                'durations' => self::durations((string) $data['durations']), 'slot_interval' => $data['slot_interval'] ?? null,
+                'schedule_id' => $scheduleId, 'location' => $data['location'], 'location_details' => $data['location_details'] ?? null,
+                'min_notice_minutes' => (int) $data['min_notice_minutes'], 'max_advance_days' => (int) $data['max_advance_days'],
+                'buffer_before' => (int) $data['buffer_before'], 'buffer_after' => (int) $data['buffer_after'],
+                'max_per_day' => $data['max_per_day'] ?? null, 'max_per_week' => $data['max_per_week'] ?? null,
+                'seats' => $data['kind'] === EventType::KIND_GROUP ? (int) $data['seats'] : 1,
+                'max_reschedules' => (int) $data['max_reschedules'], 'requires_approval' => (bool) ($data['requires_approval'] ?? false),
+                'is_hidden' => (bool) ($data['is_hidden'] ?? false), 'is_active' => $active,
+                'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type),
+            ];
+            if ($type) {
+                $type->update($values);
+            } else {
+                $type = EventType::create($values + ['workspace_id' => $workspace->id, 'created_by' => $user->id]);
+            }
+            $weights = $data['weights'] ?? [];
+            $type->hosts()->sync(collect($hosts)->mapWithKeys(fn ($id) => [$id => [
+                'weight' => max(1, min(10, (int) ($weights[$id] ?? 1))), 'is_active' => true,
+            ]])->all());
+
+            return $type;
+        });
+    }
+
+    /** A typed link name must be free; one made from the title gets a number when needed. */
+    private function slug(object $workspace, ?string $wanted, string $title, ?EventType $type): string
+    {
+        $taken = fn (string $slug) => EventType::query()->where(['workspace_id' => $workspace->id, 'slug' => $slug])
+            ->when($type, fn ($q) => $q->whereKeyNot($type->id))->exists();
+        if ($wanted) {
+            if ($taken($wanted)) {
+                throw ValidationException::withMessages(['slug' => 'Another meeting type already uses this link name.']);
+            }
+
+            return $wanted;
+        }
+        if ($type) {
+            return $type->slug;
+        }
+        $base = Str::limit(Str::slug($title) ?: 'meeting', 50, '');
+        $slug = $base;
+        for ($n = 2; $taken($slug); $n++) {
+            $slug = $base.'-'.$n;
+        }
+
+        return $slug;
+    }
+
+    /** The person's own working hours in this workspace. */
+    public function scheduleFor(User $user, object $workspace): Schedule
+    {
+        return Schedule::query()->firstOrNew(
+            ['workspace_id' => $workspace->id, 'user_id' => $user->id, 'is_default' => true],
+            ['name' => 'Working hours', 'timezone' => 'Asia/Kolkata', 'weekly' => Schedule::defaultWeekly(), 'overrides' => []],
+        );
+    }
+
+    /** @param array<string, array{open?:mixed, ranges?:array}> $days */
+    public function saveSchedule(User $user, object $workspace, string $timezone, array $days): Schedule
+    {
+        if (! Clock::isValidZone($timezone)) {
+            throw ValidationException::withMessages(['timezone' => 'Choose a time zone from the list.']);
+        }
+        $weekly = [];
+        foreach (Schedule::DAYS as $day) {
+            if (empty($days[$day]['open'])) {
+                continue;
+            }
+            $ranges = [];
+            foreach ($days[$day]['ranges'] ?? [] as $r) {
+                $start = (string) ($r['start'] ?? '');
+                $end = (string) ($r['end'] ?? '');
+                if ($start === '' && $end === '') {
+                    continue;
+                }
+                if (! preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $start) || ! preg_match('/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/', $end) || $start >= $end) {
+                    throw ValidationException::withMessages(['days' => ucfirst($day).': each range needs a start before its end, such as 09:00 to 13:00.']);
+                }
+                $ranges[] = ['start' => $start, 'end' => $end];
+            }
+            usort($ranges, fn ($a, $b) => strcmp($a['start'], $b['start']));
+            for ($i = 1; $i < count($ranges); $i++) {
+                if ($ranges[$i]['start'] < $ranges[$i - 1]['end']) {
+                    throw ValidationException::withMessages(['days' => ucfirst($day).': the time ranges overlap.']);
+                }
+            }
+            if (! $ranges) {
+                throw ValidationException::withMessages(['days' => ucfirst($day).' is open but has no hours. Add hours or close the day.']);
+            }
+            $weekly[$day] = $ranges;
+        }
+        $schedule = $this->scheduleFor($user, $workspace);
+        $schedule->fill(['timezone' => $timezone, 'weekly' => $weekly])->save();
+
+        return $schedule;
+    }
+
+    /** Adds a day off; returns how many live meetings already fall on it, so the owner can act on them. */
+    public function addHoliday(User $user, object $workspace, string $day, string $name): int
+    {
+        Holiday::query()->updateOrCreate(['workspace_id' => $workspace->id, 'user_id' => $user->id, 'day' => $day], ['name' => $name, 'is_enabled' => true]);
+        $tz = $this->scheduleFor($user, $workspace)->timezone;
+        $from = Clock::zonedToUtc($day, '00:00', $tz);
+        $to = Clock::zonedToUtc($day, '24:00', $tz);
+
+        return Booking::query()->where('host_id', $user->id)->whereIn('status', Booking::BLOCKING)
+            ->where('starts_at', '<', gmdate('Y-m-d H:i:s', $to))->where('ends_at', '>', gmdate('Y-m-d H:i:s', $from))->count();
+    }
+
+    public function removeHoliday(User $user, object $workspace, int $id): void
+    {
+        Holiday::query()->where(['id' => $id, 'workspace_id' => $workspace->id, 'user_id' => $user->id])->delete();
+    }
+
+    public function savePage(object $workspace, array $data, ?BookingPage $page = null): BookingPage
+    {
+        $slug = $data['slug'];
+        if (BookingPage::query()->where('slug', $slug)->when($page, fn ($q) => $q->whereKeyNot($page->id))->exists()) {
+            throw ValidationException::withMessages(['slug' => 'This page address is taken. Try another.']);
+        }
+        $ids = array_values(array_unique(array_map('intval', $data['event_types'] ?? [])));
+        if (EventType::query()->where('workspace_id', $workspace->id)->whereIn('id', $ids)->count() !== count($ids)) {
+            throw ValidationException::withMessages(['event_types' => 'Choose meeting types from this workspace.']);
+        }
+
+        return $this->db()->transaction(function () use ($workspace, $data, $page, $slug, $ids) {
+            $values = ['slug' => $slug, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'is_active' => (bool) ($data['is_active'] ?? false)];
+            if ($page) {
+                $page->update($values);
+            } else {
+                $page = BookingPage::create($values + ['workspace_id' => $workspace->id]);
+            }
+            $page->eventTypes()->sync(collect($ids)->values()->mapWithKeys(fn ($id, $i) => [$id => ['position' => $i]])->all());
+
+            return $page;
+        });
+    }
+}

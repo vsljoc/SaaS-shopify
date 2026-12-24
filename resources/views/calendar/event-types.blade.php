@@ -1,0 +1,49 @@
+@extends('layouts.admin', ['nav' => 'calendar'])
+@section('title', 'Meeting types')
+@section('content')
+<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>Meeting types are what people can book: a call, a consultation, a webinar.</p></div></div>
+@include('calendar.partials.nav', ['tab' => 'types'])
+
+<section class="sheet cal-sheet">
+    <div class="cal-head">
+        <h2>Meeting types</h2>
+        <span class="hint">{{ $limit === 0 ? 'Not included in your plan' : $active.' of '.$limit.' active' }}</span>
+    </div>
+    @if ($limit === 0)
+        <div class="alert alert--warn" role="note">Bookable meeting types are not part of this workspace's plan yet. Ask the platform administrator to enable "Bookable meeting types". You can still prepare types and keep them switched off.</div>
+    @endif
+    @if ($types->isEmpty())
+        <p class="cal-empty">No meeting types yet. Create your first one below.</p>
+    @else
+        <ul class="cal-list">
+        @foreach ($types as $t)
+            <li class="cal-row">
+                <span class="cal-dot" aria-hidden="true"></span>
+                <div class="cal-row__what">
+                    <a class="cal-row__title" href="{{ route('calendar.event-types.edit', $t->id) }}">{{ $t->title }}</a>
+                    <span class="hint">{{ \App\Models\Calendar\EventType::KINDS[$t->kind] }} · {{ implode(' / ', $t->durations) }} min{{ $t->isGroup() ? ' · '.$t->seats.' seats' : '' }} · {{ $t->hosts->pluck('name')->join(', ') ?: 'No host' }}</span>
+                    @if (! empty($warnings[$t->id]))<span class="error">No working hours for {{ implode(', ', $warnings[$t->id]) }} — nobody can book {{ count($warnings[$t->id]) === 1 ? 'them' : 'these hosts' }}.</span>@endif
+                    @if ($t->is_active && $firstPage)
+                        <span class="hint cal-wrap">Link: <a href="{{ route('book.event', [$firstPage->slug, $t->slug]) }}" target="_blank" rel="noopener">{{ route('book.event', [$firstPage->slug, $t->slug]) }}</a></span>
+                    @endif
+                </div>
+                <span class="cal-tags">
+                    @if ($t->is_hidden)<span class="badge badge--plain">Private link</span>@endif
+                    @if ($t->requires_approval)<span class="badge badge--plain">Needs approval</span>@endif
+                    <span @class(['badge', 'badge--ok' => $t->is_active])>{{ $t->is_active ? 'Taking bookings' : 'Off' }}</span>
+                </span>
+            </li>
+        @endforeach
+        </ul>
+        @if (! $firstPage)<p class="hint">Add types to a <a class="link" href="{{ route('calendar.pages.index', ['workspace' => $workspace->id]) }}">booking page</a> to get links you can share.</p>@endif
+    @endif
+</section>
+
+<section class="sheet cal-sheet">
+    <h2>New meeting type</h2>
+    <form method="POST" action="{{ route('calendar.event-types.store') }}" class="cal-type-form" data-cal-type-form>@csrf
+        @include('calendar.partials.event-type-form', ['type' => new \App\Models\Calendar\EventType])
+        <div class="form-actions"><button class="btn">Create meeting type</button></div>
+    </form>
+</section>
+@endsection

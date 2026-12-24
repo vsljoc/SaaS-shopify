@@ -98,9 +98,12 @@
             </nav>
         @else
             <nav class="nav-group" aria-label="Account">
+                <a class="nav-item" href="{{ route('calendar.bookings.index') }}" @if(str_starts_with((string) $nav, 'calendar')) aria-current="page" @endif><x-icon name="calendar" />Calendar &amp; bookings</a>
+                <a class="nav-item" href="{{ route('ai.assistants.index') }}" @if($nav === 'ai-assistants') aria-current="page" @endif><x-icon name="design" />AI assistants</a>
+                <a class="nav-item" href="{{ route('ai.usage') }}" @if($nav === 'ai-usage') aria-current="page" @endif><x-icon name="design" />AI credits &amp; usage</a>
                 <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
                 <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
-                <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet</a>
+                <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span></a>
             </nav>
             @if ($shellSites->isNotEmpty())
                 <div class="nav-group">
@@ -121,7 +124,7 @@
                 @endcan
                 @can('manage-templates')
                 <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
-                @if (auth()->user()?->isSuperAdmin())<a class="nav-item" href="{{ route('platform.editor-ai.edit') }}" @if($nav === 'editor-ai') aria-current="page" @endif><x-icon name="design" />Editor AI</a>@endif
+                @if (auth()->user()?->isSuperAdmin())<a class="nav-item" href="{{ route('platform.ai.index') }}" @if($nav === 'editor-ai') aria-current="page" @endif><x-icon name="design" />AI providers &amp; credits</a>@endif
                 @if (app('router')->has('platform.shipping'))
                 <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
                 @endif
@@ -149,6 +152,7 @@
         <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><x-icon name="menu" /></button>
         <span class="app-top__title">@hasSection('top')@yield('top')@elseif ($shellSite){{ $shellSite->store_name }}@else @yield('title') @endif</span>
         <div class="app-top__right">
+            @include('partials.ai-balance')
             @if ($shellSite)
                 @if ($isLive === true)
                     <span class="badge badge--ok">Live</span>

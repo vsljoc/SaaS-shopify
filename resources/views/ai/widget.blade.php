@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{{ $deployment->name }} chat</title><link rel="stylesheet" href="{{ url('/widget/frame-v1.css') }}"><script defer src="{{ url('/widget/frame-v1.js') }}"></script></head>
+<body class="theme-{{ $deployment->theme }}" data-widget data-origin="{{ $deployment->origin }}" data-session-url="{{ route('ai.widget.session', $deployment->id) }}" data-message-url="{{ route('ai.widget.message', $deployment->id) }}">
+<header><div><strong>{{ $deployment->name }}</strong><span>AI assistant · published business information</span></div><button type="button" data-close aria-label="Close chat">×</button></header>
+<main id="messages" role="log" aria-live="polite" aria-relevant="additions"><p class="bubble">{{ $deployment->greeting }}</p></main>
+<section class="consent" data-consent-panel><p>Questions and relevant public business information are processed by this website's AI providers. Avoid sharing sensitive information. Answers may be inaccurate; confirm important details with the business. Each question is independent.</p><p>Messages stay in this page during your visit. Encrypted retry results are retained for up to 24 hours; usage totals are retained separately.</p><label><input type="checkbox" data-consent> I agree to this processing.</label><button type="button" data-start disabled>Start chat</button></section>
+<form data-question-form hidden><label class="sr-only" for="question">Your question</label><textarea id="question" name="question" maxlength="2000" rows="2" required placeholder="Ask a question…"></textarea><button type="submit">Send</button></form>
+<p data-status class="status" role="status">Connecting to the website…</p><footer><button type="button" data-reset>New chat</button><span>Powered by Studio</span></footer>
+</body></html>

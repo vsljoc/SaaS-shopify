@@ -5,6 +5,45 @@
 (function () {
   'use strict';
   const root = document.documentElement;
+  // Fetch balances separately so a billing outage cannot prevent the application shell rendering.
+  let balancesBusy = false;
+  async function refreshBalances() {
+    if (balancesBusy || document.hidden) return;
+    balancesBusy = true;
+    try {
+      await Promise.all(Array.from(document.querySelectorAll('[data-ai-balance]')).map(async (link) => {
+        const value = link.querySelector('[data-ai-available]');
+        try {
+          const response = await fetch(link.dataset.aiBalance, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error('unavailable');
+          const data = await response.json();
+          value.textContent = data.available;
+          link.href = data.history_url;
+          link.title = data.workspace + ' · ' + data.reserved + ' reserved · View usage';
+          link.dataset.state = 'ready';
+        } catch (_) {
+          if (value.textContent === '…') value.textContent = 'Unavailable';
+          link.title = 'Balance could not refresh. Open usage history to retry.';
+          link.dataset.state = 'stale';
+        }
+      }));
+      const wallet = document.querySelector('[data-wallet-available]');
+      if (wallet) {
+        try {
+          const response = await fetch(wallet.dataset.walletAvailable, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error('unavailable');
+          const data = await response.json();
+          wallet.textContent = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(data.available_minor / 100);
+          wallet.title = 'Available to spend after security hold and reserved withdrawals';
+        } catch (_) { if (wallet.textContent === '…') wallet.textContent = 'Unavailable'; }
+      }
+    } finally { balancesBusy = false; }
+  }
+  window.addEventListener('focus', refreshBalances);
+  window.addEventListener('ai-balance-refresh', refreshBalances);
+  document.addEventListener('visibilitychange', refreshBalances);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshBalances); else refreshBalances();
+  setInterval(refreshBalances, 30000);
   root.classList.add('js');
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
@@ -222,4 +261,34 @@
 
   /* ---------- Flash toasts disappear after a while ---------- */
   $$('.toast[data-autohide]').forEach((t) => window.setTimeout(() => { t.hidden = true; }, 6000));
+
+  /* ---------- Calendar ---------- */
+  // Selects that apply on change (the form still has a <noscript> button).
+  $$('select[data-autosubmit]').forEach((s) => s.addEventListener('change', () => s.form && s.form.requestSubmit()));
+
+  // Public booking: show times in the visitor's own zone. Only when the page did not get one in the URL.
+  const tzHost = $('[data-bk-detect-tz]');
+  if (tzHost) {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* keep the host's zone */ }
+    const url = new URL(tzHost.dataset.bkDetectTz, window.location.href);
+    const here = new URL(window.location.href).searchParams.get('tz');
+    // One try per tab: if the server does not accept this zone, stay on the host's zone instead of looping.
+    let tried = false;
+    try { tried = window.sessionStorage.getItem('bk-tz-tried') === zone; window.sessionStorage.setItem('bk-tz-tried', zone); } catch (e) { tried = here !== null; }
+    if (zone && !tried && here !== zone && url.origin === window.location.origin) {
+      url.searchParams.set('tz', zone);
+      window.location.replace(url.toString());
+    }
+  }
+
+  // Meeting type form: show the host and seat fields that fit the chosen kind.
+  $$('form[data-cal-type-form]').forEach((form) => {
+    const sync = () => {
+      const kind = ($('input[name="kind"]:checked', form) || {}).value || 'one_on_one';
+      $$('[data-cal-show]', form).forEach((el) => { el.hidden = !el.dataset.calShow.split(' ').includes(kind); });
+    };
+    $$('input[name="kind"]', form).forEach((r) => r.addEventListener('change', sync));
+    sync();
+  });
 })();
