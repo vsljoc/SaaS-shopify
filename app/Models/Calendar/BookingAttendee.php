@@ -15,13 +15,16 @@ class BookingAttendee extends CalendarModel
 
     protected $fillable = [
         'booking_id', 'contact_id', 'seat', 'name', 'email', 'phone', 'timezone', 'answers', 'status',
-        'manage_key', 'idempotency_key',
+        'manage_key', 'idempotency_key', 'join_key',
     ];
 
-    protected $casts = ['answers' => 'array', 'seat' => 'integer', 'booking_id' => 'integer'];
+    protected $casts = [
+        'answers' => 'array', 'seat' => 'integer', 'booking_id' => 'integer', 'seconds_in_meeting' => 'integer',
+        'joined_at' => 'immutable_datetime', 'last_joined_at' => 'immutable_datetime', 'left_at' => 'immutable_datetime', 'removed_at' => 'immutable_datetime',
+    ];
 
     /** The manage key is the attendee's only credential; it never appears in lists or JSON. */
-    protected $hidden = ['manage_key', 'idempotency_key'];
+    protected $hidden = ['manage_key', 'idempotency_key', 'join_key'];
 
     public function booking(): BelongsTo
     {

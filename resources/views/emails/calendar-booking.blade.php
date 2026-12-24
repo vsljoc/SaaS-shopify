@@ -32,7 +32,10 @@
     @endswitch
 @endif
 <p><strong>{{ $start->format('l j F Y') }}, {{ $start->format('H:i') }}–{{ $end->format('H:i') }}</strong> ({{ $timezone }})<br>
-{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? '' }}@if ($booking->location_details && ($recipient === 'host' || $booking->status === 'confirmed')): {{ $booking->location_details }}@endif</p>
+{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? '' }}@if ($booking->location_details && $booking->location !== 'built_in_video' && ($recipient === 'host' || $booking->status === 'confirmed')): {{ $booking->location_details }}@endif</p>
+@if ($joinUrl)
+    <p><a href="{{ $joinUrl }}"><strong>{{ $recipient === 'host' ? 'Start the meeting' : 'Join the meeting' }}</strong></a><br>Opens {{ config('livekit.early_minutes') }} minutes before the start. {{ $recipient === 'host' ? 'This is your host link; do not share it.' : 'This link is just for you.' }}</p>
+@endif
 @if ($recipient === 'host' && $attendee && $kind === 'created')
     <p>Email: {{ $attendee->email }}@if ($attendee->phone)<br>Phone: {{ $attendee->phone }}@endif</p>
 @endif

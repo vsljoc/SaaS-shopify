@@ -10,6 +10,7 @@ use App\Models\Calendar\EventType;
 use App\Models\Calendar\Holiday;
 use App\Models\Calendar\Schedule;
 use App\Models\User;
+use App\Services\Calendar\Video\VideoMeetings;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 /** Owner-side changes: meeting types, working hours, holidays and booking pages. */
 final class CalendarSetup
 {
-    public function __construct(private readonly CalendarAccess $access) {}
+    public function __construct(private readonly CalendarAccess $access, private readonly VideoMeetings $video) {}
 
     private function db(): Connection
     {
@@ -57,6 +58,10 @@ final class CalendarSetup
             if ($scheduleId && ! Schedule::query()->where(['id' => $scheduleId, 'workspace_id' => $workspace->id])->exists()) {
                 throw ValidationException::withMessages(['schedule_id' => 'Choose working hours from this workspace.']);
             }
+            // Keeping an existing video type is fine; choosing video needs the server and the plan.
+            if ($data['location'] === EventType::LOCATION_VIDEO && $type?->location !== EventType::LOCATION_VIDEO && ! $this->video->availableFor($workspace->id)) {
+                throw ValidationException::withMessages(['location' => 'Built-in video is not available for this workspace. Ask the platform administrator to enable "Built-in video meetings".']);
+            }
             $active = (bool) ($data['is_active'] ?? false);
             if ($active && (! $type || ! $type->is_active)) {
                 $count = EventType::query()->where(['workspace_id' => $workspace->id, 'is_active' => true])->count();
@@ -71,7 +76,7 @@ final class CalendarSetup
             $values = [
                 'title' => $data['title'], 'description' => $data['description'] ?? null, 'kind' => $data['kind'],
                 'durations' => self::durations((string) $data['durations']), 'slot_interval' => $data['slot_interval'] ?? null,
-                'schedule_id' => $scheduleId, 'location' => $data['location'], 'location_details' => $data['location_details'] ?? null,
+                'schedule_id' => $scheduleId, 'location' => $data['location'], 'location_details' => $data['location'] === EventType::LOCATION_VIDEO ? null : ($data['location_details'] ?? null),
                 'min_notice_minutes' => (int) $data['min_notice_minutes'], 'max_advance_days' => (int) $data['max_advance_days'],
                 'buffer_before' => (int) $data['buffer_before'], 'buffer_after' => (int) $data['buffer_after'],
                 'max_per_day' => $data['max_per_day'] ?? null, 'max_per_week' => $data['max_per_week'] ?? null,

@@ -42,6 +42,9 @@ class CalendarBookingMail extends Mailable
             'end' => $this->booking->ends_at->setTimezone($this->timezone),
             'manageUrl' => $this->recipient === 'attendee' && $this->attendee ? route('booking.manage', $this->attendee->manage_key) : null,
             'adminUrl' => $this->recipient === 'host' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
+            // Built-in video: each person gets their own join link; shown only while the meeting can happen.
+            'joinUrl' => $this->booking->room_name && $this->booking->status === Booking::CONFIRMED && in_array($this->kind, ['created', 'approved', 'rescheduled'], true)
+                ? route('meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
             'bookAgainUrl' => $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
         ]);
     }

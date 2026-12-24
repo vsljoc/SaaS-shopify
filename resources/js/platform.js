@@ -290,5 +290,13 @@
     };
     $$('input[name="kind"]', form).forEach((r) => r.addEventListener('change', sync));
     sync();
+    // Built-in video needs no link or address.
+    const where = $('[data-cal-location]', form);
+    const details = $('[data-cal-locdet]', form);
+    if (where && details) {
+      const syncWhere = () => { details.hidden = where.value === 'built_in_video'; };
+      where.addEventListener('change', syncWhere);
+      syncWhere();
+    }
   });
 })();

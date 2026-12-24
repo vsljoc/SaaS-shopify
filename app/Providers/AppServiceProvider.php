@@ -22,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(AuthInterface::class, AuthRepository::class);
+        // Built-in video meetings; switched off until LIVEKIT_* settings are complete.
+        $this->app->bind(\App\Services\Calendar\Video\LiveKit::class, fn () => \App\Services\Calendar\Video\LiveKit::fromConfig());
         // Page builder: one section library per request; the renderer resolves pictures from the
         // current site's media library.
         $this->app->singleton(\App\Site\Sections\Registry::class);

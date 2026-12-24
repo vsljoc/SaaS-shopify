@@ -21,7 +21,10 @@ class EventType extends CalendarModel
         self::KIND_GROUP => 'Group session or webinar',
     ];
 
+    public const LOCATION_VIDEO = 'built_in_video';
+
     public const LOCATIONS = [
+        self::LOCATION_VIDEO => 'Video meeting here (no app needed)',
         'custom_url' => 'Online meeting link',
         'phone' => 'Phone call',
         'in_person' => 'In person',

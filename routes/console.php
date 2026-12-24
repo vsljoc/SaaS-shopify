@@ -86,3 +86,18 @@ Artisan::command('ai:expire-widget-sessions', function (): void {
     $this->info('Removed '.$count.' expired widget sessions.');
 })->purpose('Remove expired public chatbot session tokens');
 Schedule::command('ai:expire-widget-sessions')->hourly()->withoutOverlapping();
+
+Artisan::command('calendar:video-sweep', function (\App\Services\Calendar\Video\VideoMeetings $video): void {
+    // Webhooks can get lost: close rooms of meetings that are over, and settle their outcome from attendance.
+    $cutoff = now()->subMinutes((int) config('livekit.late_minutes'));
+    $closed = 0;
+    \App\Models\Calendar\Booking::query()->whereNotNull('room_name')->whereNull('room_closed_at')
+        ->where('ends_at', '<', $cutoff)->orderBy('id')->limit(200)->get()
+        ->each(function ($booking) use ($video, &$closed): void {
+            $video->settle($booking);
+            \App\Jobs\CloseVideoRoom::dispatch($booking->id);
+            $closed++;
+        });
+    $this->info('Closing '.$closed.' finished video rooms.');
+})->purpose('Close video rooms of meetings that are over and record the outcome from attendance');
+Schedule::command('calendar:video-sweep')->everyFiveMinutes()->withoutOverlapping();

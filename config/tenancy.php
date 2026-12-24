@@ -18,11 +18,14 @@ return [
      * Only relevant if you're using the domain or subdomain identification middleware.
      */
     'platform_domain' => strtolower(env('PLATFORM_DOMAIN', 'localhost')),
-    'central_domains' => [
+    'central_domains' => array_values(array_unique(array_filter([
         strtolower(env('PLATFORM_DOMAIN', 'localhost')),
         '127.0.0.1',
         'localhost',
-    ],
+        // Optional extra names for the platform itself, comma separated. Locally, "host.docker.internal"
+        // lets a service in Docker (such as the LiveKit dev server) call back with its webhooks.
+        ...array_map(fn ($d) => strtolower(trim($d)), explode(',', (string) env('CENTRAL_EXTRA_DOMAINS', ''))),
+    ]))),
 
     /**
      * Tenancy bootstrappers are executed when tenancy is initialized.

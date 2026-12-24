@@ -38,8 +38,9 @@
 
 <div class="field-row">
     <div class="field"><label class="label" for="et-location">Where</label>
-        <select class="select" id="et-location" name="location">@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)<option value="{{ $key }}" @selected($v('location', 'custom_url') === $key)>{{ $label }}</option>@endforeach</select></div>
-    <div class="field"><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
+        <select class="select" id="et-location" name="location" data-cal-location>@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)@continue($key === \App\Models\Calendar\EventType::LOCATION_VIDEO && ! $videoAvailable && $v('location') !== $key)<option value="{{ $key }}" @selected($v('location', $videoAvailable ? \App\Models\Calendar\EventType::LOCATION_VIDEO : 'custom_url') === $key)>{{ $label }}</option>@endforeach</select>
+        @unless ($videoAvailable)<span class="hint">Built-in video appears here once your plan includes it.</span>@endunless</div>
+    <div class="field" data-cal-locdet><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
 </div>
 
 <details class="cal-more" @if($errors->hasAny(['min_notice_minutes','max_advance_days','buffer_before','buffer_after','max_per_day','max_per_week','slot_interval','schedule_id','max_reschedules'])) open @endif>

@@ -20,7 +20,7 @@ final class FeatureCatalog
         'domains.custom', 'templates.premium', 'ads.platform_enabled',
         'exports.enabled', 'backups.frequency',
         'ai.assistants', 'ai.knowledge_bytes', 'ai.sources', 'ai.deployments', 'ai.monthly_credits', 'ai.models.advanced',
-        'calendar.event_types',
+        'calendar.event_types', 'calendar.video',
     ];
 
     /** Units a limit can be counted in. */
@@ -39,6 +39,7 @@ final class FeatureCatalog
         'ai.monthly_credits' => ['label' => 'Monthly AI credits', 'group' => 'AI limits', 'unit' => 'credits'],
         'ai.models.advanced' => ['label' => 'Advanced AI models', 'group' => 'AI limits', 'unit' => null],
         'calendar.event_types' => ['label' => 'Bookable meeting types', 'group' => 'Calendar', 'unit' => 'event_types'],
+        'calendar.video' => ['label' => 'Built-in video meetings', 'group' => 'Calendar', 'unit' => null],
         'site.ecommerce' => ['label' => 'Online store', 'group' => 'Site types', 'unit' => null],
         'site.dynamic_website' => ['label' => 'Business website', 'group' => 'Site types', 'unit' => null],
         'builder.visual_editor' => ['label' => 'Visual editor', 'group' => 'Builder', 'unit' => null],

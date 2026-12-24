@@ -10,6 +10,8 @@ export default defineConfig({
                 'resources/css/platform.css',
                 'resources/js/platform.js',
                 'resources/js/ai-playground.js',
+                // Built-in video meeting page (LiveKit client); only on /meet/{key}.
+                'resources/js/meet.js',
                 // Tenant storefronts and websites (the four templates).
                 'resources/css/storefront.css',
                 'resources/css/hotel.css',

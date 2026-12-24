@@ -46,6 +46,7 @@ class CalendarDemoSeeder extends Seeder
                 $db->table('billing_plans')->insert(['id' => $plan, 'code' => 'local-calendar-demo', 'name' => 'Calendar demo (local)', 'category' => 'dynamic_website', 'version' => 1, 'active' => false, 'created_at' => now(), 'updated_at' => now()]);
             }
             $db->table('billing_plan_features')->updateOrInsert(['plan_id' => $plan, 'feature_key' => 'calendar.event_types'], ['enabled' => true, 'limit_quantity' => 10]);
+            $db->table('billing_plan_features')->updateOrInsert(['plan_id' => $plan, 'feature_key' => 'calendar.video'], ['enabled' => true, 'limit_quantity' => null]);
             if (! $db->table('billing_subscriptions')->where(['workspace_id' => $workspace, 'status' => 'active'])->exists()) {
                 $db->table('billing_subscriptions')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $workspace, 'plan_id' => $plan, 'status' => 'active',
                     'period_starts_at' => now(), 'period_ends_at' => now()->addYear(), 'created_at' => now(), 'updated_at' => now()]);
@@ -57,6 +58,7 @@ class CalendarDemoSeeder extends Seeder
                 ['slug' => 'intro-call', 'title' => 'Intro call', 'kind' => 'one_on_one', 'durations' => [30, 60], 'location' => 'custom_url', 'location_details' => 'https://meet.example.test/intro', 'description' => 'A short call to understand what you need.'],
                 ['slug' => 'strategy-session', 'title' => 'Strategy session', 'kind' => 'one_on_one', 'durations' => [60], 'location' => 'phone', 'requires_approval' => true, 'description' => 'A deeper session. I confirm each request personally.'],
                 ['slug' => 'launch-webinar', 'title' => 'Launch webinar', 'kind' => 'group', 'durations' => [60], 'seats' => 25, 'location' => 'custom_url', 'location_details' => 'https://meet.example.test/webinar', 'description' => 'A live walkthrough with Q&A.'],
+                ['slug' => 'video-consult', 'title' => 'Video consultation', 'kind' => 'one_on_one', 'durations' => [30], 'location' => 'built_in_video', 'description' => 'Meet on video right here in your browser. Nothing to install.'],
                 ['slug' => 'vip-review', 'title' => 'VIP review', 'kind' => 'one_on_one', 'durations' => [45], 'location' => 'custom_url', 'location_details' => 'https://meet.example.test/vip', 'is_hidden' => true],
             ];
             $ids = [];

@@ -62,9 +62,19 @@ Route::middleware('central')->group(function () {
         Route::post('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'rescheduleStore'])->middleware('throttle:10,1')->name('booking.reschedule.store');
     });
 
+    // Built-in video: the key in the link is the credential (host or one attendee).
+    Route::prefix('/meet/{key}')->where(['key' => '[a-f0-9]{48}'])->group(function () {
+        Route::get('/', [\App\Http\Controllers\MeetingController::class, 'show'])->middleware('throttle:60,1')->name('meet.show');
+        Route::post('/token', [\App\Http\Controllers\MeetingController::class, 'token'])->middleware('throttle:30,1')->name('meet.token');
+        Route::post('/end', [\App\Http\Controllers\MeetingController::class, 'end'])->middleware('throttle:10,1')->name('meet.end');
+        Route::post('/remove', [\App\Http\Controllers\MeetingController::class, 'remove'])->middleware('throttle:20,1')->name('meet.remove');
+    });
+    Route::post('/webhooks/livekit', \App\Http\Controllers\VideoWebhookController::class)
+        ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])->middleware('throttle:600,1')->name('livekit.webhook');
+
     Route::post('/webhooks/platform/{provider}', [PlatformWebhookController::class, 'receive'])
         ->whereIn('provider', ['stripe', 'razorpay'])
-        ->withoutMiddleware(ValidateCsrfToken::class)
+        ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
         ->name('platform.webhooks.receive');
 
     Route::prefix('auth')->middleware('guest')->group(function () {

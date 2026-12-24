@@ -51,6 +51,8 @@ final class CalendarBookingController extends Controller
         return view('calendar.booking', [
             'workspace' => $workspace, 'booking' => $booking->load(['host:id,name,email', 'attendees', 'history', 'eventType:id,title,kind,seats']),
             'timezone' => $this->viewerTimezone($r, $workspace),
+            // The host link opens the room as this host; anyone else using it would replace them.
+            'canHost' => (int) $r->user()->id === (int) $booking->host_id,
         ]);
     }
 

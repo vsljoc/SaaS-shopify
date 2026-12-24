@@ -17,7 +17,12 @@
     <h2>Details</h2>
     <dl class="cal-dl">
         <dt>Host</dt><dd>{{ $booking->host?->name ?? '—' }}</dd>
-        <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}@if($booking->location_details)<br><span class="cal-wrap">{{ $booking->location_details }}</span>@endif</dd>
+        <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}@if($booking->location_details && ! $booking->room_name)<br><span class="cal-wrap">{{ $booking->location_details }}</span>@endif
+            @if ($booking->room_name && $booking->host_join_key && $booking->status === 'confirmed' && ! $booking->room_closed_at && ($canHost ?? false))
+                <br><a class="btn btn--secondary cal-join" href="{{ route('meet.show', $booking->host_join_key) }}" target="_blank" rel="noreferrer">Start the meeting</a>
+            @elseif ($booking->room_name && $booking->room_closed_at)<br><span class="hint">Video room closed {{ $booking->room_closed_at->setTimezone($timezone)->format('j M, H:i') }}</span>@endif
+        </dd>
+        @if ($booking->room_name && $booking->host_joined_at)<dt>Host joined</dt><dd>{{ $booking->host_joined_at->setTimezone($timezone)->format('j M, H:i') }}</dd>@endif
         @if ($booking->buffer_before || $booking->buffer_after)<dt>Breaks</dt><dd>{{ $booking->buffer_before }} min before, {{ $booking->buffer_after }} min after</dd>@endif
         <dt>Booked through</dt><dd>{{ ucfirst(str_replace('_', ' ', $booking->source)) }}</dd>
         @if ($booking->reschedule_count)<dt>Moved</dt><dd>{{ $booking->reschedule_count }} {{ \Illuminate\Support\Str::plural('time', $booking->reschedule_count) }}</dd>@endif
@@ -31,6 +36,9 @@
             <strong>{{ $a->name }}</strong> <a href="mailto:{{ $a->email }}">{{ $a->email }}</a>@if($a->phone) · {{ $a->phone }}@endif
             @if ($a->status === 'cancelled')<span class="badge">Cancelled</span>@endif
             <span class="hint">Their time zone: {{ $a->timezone }}</span>
+            @if ($booking->room_name)
+                <span class="hint">@if ($a->removed_at)Removed from the video meeting @elseif ($a->joined_at)Joined {{ $a->joined_at->setTimezone($timezone)->format('H:i') }} · {{ (int) ceil($a->seconds_in_meeting / 60) }} min in the meeting @else Has not joined the video meeting @endif</span>
+            @endif
             @foreach (($a->answers ?? []) as $q => $answer)<p class="cal-answer"><span class="hint">{{ ucfirst($q) }}:</span> {{ $answer }}</p>@endforeach
         </li>
     @endforeach

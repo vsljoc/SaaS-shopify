@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Calendar;
 
+use App\Jobs\CloseVideoRoom;
 use App\Jobs\SendCalendarBookingNotice;
 use App\Models\Calendar\Booking;
 use App\Models\Calendar\BookingAttendee;
@@ -12,6 +13,8 @@ use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\Contact;
 use App\Models\Calendar\EventType;
 use App\Models\User;
+use App\Services\Calendar\Video\LiveKit;
+use App\Services\Calendar\Video\VideoMeetings;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Connection;
 use Illuminate\Database\QueryException;
@@ -187,7 +190,10 @@ final class BookingService
             'status' => $type->requires_approval ? Booking::PENDING : Booking::CONFIRMED,
             'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
             'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
-        ]);
+        ] + ($type->location === EventType::LOCATION_VIDEO ? [
+            // Random room and host key: never guessable from booking numbers.
+            'room_name' => app(LiveKit::class)->newRoomName(), 'host_join_key' => VideoMeetings::newKey(),
+        ] : []));
         $this->db()->table('cal_contacts')->insertOrIgnore([
             'workspace_id' => $type->workspace_id, 'email' => $email, 'name' => $person['name'],
             'phone' => $person['phone'] ?? null, 'created_at' => now(), 'updated_at' => now(),
@@ -197,6 +203,7 @@ final class BookingService
             'seat' => $seat, 'name' => $person['name'], 'email' => $email, 'phone' => $person['phone'] ?? null,
             'timezone' => $person['timezone'], 'answers' => $person['answers'] ?? [], 'status' => BookingAttendee::CONFIRMED,
             'manage_key' => bin2hex(random_bytes(24)), 'idempotency_key' => $key,
+            'join_key' => $booking->room_name ? VideoMeetings::newKey() : null,
         ]);
         $this->record($booking, 'booked', 'attendee:'.$attendee->id, ['seat' => $seat]);
         $this->notify($booking, 'created', $attendee);
@@ -220,6 +227,7 @@ final class BookingService
                 $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'attendee', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
             }
             $this->record($booking, 'cancelled', 'attendee:'.$attendee->id, array_filter(['reason' => $reason, 'seat_only' => $others]));
+            $this->closeVideo($booking, $others ? $attendee->id : null);
             $this->notify($booking, 'cancelled', $attendee);
         });
     }
@@ -231,6 +239,7 @@ final class BookingService
             $this->assertChangeable($booking);
             $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'host', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
             $this->record($booking, 'cancelled', 'user:'.$actor->id, array_filter(['reason' => $reason]));
+            $this->closeVideo($booking);
             $this->notify($booking, 'cancelled');
         });
     }
@@ -255,6 +264,9 @@ final class BookingService
             $booking->update(['status' => $status, 'sequence' => $booking->sequence + 1]
                 + ($status === Booking::CANCELLED ? ['cancelled_by' => 'host', 'cancel_reason' => $reason] : []));
             $this->record($booking, $action, 'user:'.$actor->id, array_filter(['reason' => $reason]));
+            if ($status === Booking::CANCELLED) {
+                $this->closeVideo($booking);
+            }
             $this->notify($booking, $action);
         });
     }
@@ -320,6 +332,14 @@ final class BookingService
         }
         if ($booking->ends_at->isPast()) {
             throw new CalendarException('This meeting has already ended.', 409);
+        }
+    }
+
+    /** After commit: close the room, or with an attendee, take just that person out (one seat cancelled). */
+    private function closeVideo(Booking $booking, ?int $onlyAttendeeId = null): void
+    {
+        if ($booking->room_name) {
+            CloseVideoRoom::dispatch($booking->id, $onlyAttendeeId)->afterCommit();
         }
     }
 

@@ -70,6 +70,7 @@ final class CalendarEventTypeController extends Controller
     {
         return [
             'members' => $this->access->members($workspace),
+            'videoAvailable' => app(\App\Services\Calendar\Video\VideoMeetings::class)->availableFor($workspace->id),
             'schedules' => Schedule::query()->where('workspace_id', $workspace->id)->with('user:id,name')->get(),
             'selectedHosts' => $type->exists ? $type->hosts->pluck('id')->all() : [],
             'weights' => $type->exists ? $type->hosts->mapWithKeys(fn ($h) => [$h->id => (int) $h->pivot->weight])->all() : [],

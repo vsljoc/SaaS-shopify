@@ -24,7 +24,10 @@
         <dt>When</dt><dd>{{ $start->format('l j F Y') }}<br>{{ $start->format('H:i') }}–{{ $end->format('H:i') }} <span class="hint">({{ $tz }})</span></dd>
         <dt>With</dt><dd>{{ $booking->host?->name ?? '—' }}</dd>
         <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}
-            @if ($booking->status === 'confirmed' && $live && $booking->location_details)<br><span class="cal-wrap">@if(str_starts_with($booking->location_details, 'https://'))<a class="link" href="{{ $booking->location_details }}" rel="noopener noreferrer" target="_blank">{{ $booking->location_details }}</a>@else{{ $booking->location_details }}@endif</span>
+            @if ($booking->room_name && $attendee->join_key && $booking->status === 'confirmed' && $live && ! $attendee->removed_at)
+                <br><a class="btn btn--action bk-join" href="{{ route('meet.show', $attendee->join_key) }}" rel="noreferrer">Join the meeting</a>
+                <br><span class="hint">Opens {{ config('livekit.early_minutes') }} minutes before the start. Nothing to install.</span>
+            @elseif ($booking->status === 'confirmed' && $live && $booking->location_details && ! $booking->room_name)<br><span class="cal-wrap">@if(str_starts_with($booking->location_details, 'https://'))<a class="link" href="{{ $booking->location_details }}" rel="noopener noreferrer" target="_blank">{{ $booking->location_details }}</a>@else{{ $booking->location_details }}@endif</span>
             @elseif ($booking->status === 'pending')<br><span class="hint">Shared once the host confirms.</span>@endif</dd>
         <dt>Status</dt><dd>
             @if ($cancelled)<span class="badge badge--bad">{{ $booking->cancelled_by === 'host' && $booking->status === 'cancelled' ? 'Cancelled by the host' : 'Cancelled' }}</span>
