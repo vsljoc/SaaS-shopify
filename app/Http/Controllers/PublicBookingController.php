@@ -10,6 +10,7 @@ use App\Models\Calendar\EventType;
 use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarException;
 use App\Services\Calendar\Clock;
+use App\Services\Calendar\Insights;
 use App\Services\Calendar\SlotCalendar;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
@@ -20,7 +21,7 @@ use Illuminate\View\View;
 /** The public booking page: no sign-in. */
 final class PublicBookingController extends Controller
 {
-    public function __construct(private readonly SlotCalendar $calendar, private readonly BookingService $bookings) {}
+    public function __construct(private readonly SlotCalendar $calendar, private readonly BookingService $bookings, private readonly Insights $insights) {}
 
     private function findPage(string $slug): BookingPage
     {
@@ -33,9 +34,10 @@ final class PublicBookingController extends Controller
         return EventType::query()->where(['workspace_id' => $page->workspace_id, 'slug' => $slug, 'is_active' => true])->firstOrFail();
     }
 
-    public function page(string $page): View
+    public function page(Request $r, string $page): View
     {
         $page = $this->findPage($page);
+        $this->insights->recordView($r, $page);
 
         return view('book.page', [
             'page' => $page,
@@ -47,6 +49,7 @@ final class PublicBookingController extends Controller
     {
         $page = $this->findPage($page);
         $type = $this->findType($page, $type);
+        $this->insights->recordView($r, $page, $type);
         $q = $r->validate([
             'tz' => ['nullable', 'string', 'max:64'],
             'duration' => ['nullable', 'integer'],

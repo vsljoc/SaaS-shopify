@@ -47,6 +47,7 @@ class CalendarDemoSeeder extends Seeder
             }
             $db->table('billing_plan_features')->updateOrInsert(['plan_id' => $plan, 'feature_key' => 'calendar.event_types'], ['enabled' => true, 'limit_quantity' => 10]);
             $db->table('billing_plan_features')->updateOrInsert(['plan_id' => $plan, 'feature_key' => 'calendar.video'], ['enabled' => true, 'limit_quantity' => null]);
+            $db->table('billing_plan_features')->updateOrInsert(['plan_id' => $plan, 'feature_key' => 'calendar.sync'], ['enabled' => true, 'limit_quantity' => null]);
             if (! $db->table('billing_subscriptions')->where(['workspace_id' => $workspace, 'status' => 'active'])->exists()) {
                 $db->table('billing_subscriptions')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $workspace, 'plan_id' => $plan, 'status' => 'active',
                     'period_starts_at' => now(), 'period_ends_at' => now()->addYear(), 'created_at' => now(), 'updated_at' => now()]);

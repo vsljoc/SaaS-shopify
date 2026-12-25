@@ -37,6 +37,21 @@ final class SlotCalendar
         return ['days' => $days, 'week' => $week, 'lastWeek' => $lastWeek, 'count' => count($slots)];
     }
 
+    /** Free start times from a local date for a number of days (the API's view), with the same rules as the page. */
+    public function range(EventType $type, string $tz, int $minutes, string $fromDate, int $days): array
+    {
+        $from = max(Clock::zonedToUtc($fromDate, '00:00', $tz), now()->getTimestamp());
+        $to = Clock::zonedToUtc(Clock::addDays($fromDate, $days), '00:00', $tz);
+        if ($to <= $from) {
+            return [];
+        }
+        $hosts = $this->availability->hostsOf($type)['hosts'];
+        $view = $this->availability->load($type->workspace_id, $hosts, $from, $to);
+        $slots = $hosts ? $this->finder->listSlots($type->rules(), $view, $from, $to, null, $minutes) : [];
+
+        return array_map(fn ($s) => array_filter(['start' => Clock::iso($s['start']), 'end' => Clock::iso($s['start'] + $minutes * Clock::MINUTE), 'seats_left' => $s['seatsLeft'] ?? null], fn ($v) => $v !== null), $slots);
+    }
+
     /** Where to show times when the visitor's own zone is not known yet: the host's. */
     public function hostTimezone(EventType $type): string
     {

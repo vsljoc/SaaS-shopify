@@ -36,6 +36,12 @@ final class CalendarAvailabilityController extends Controller
             'holidays' => Holiday::query()->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])
                 ->where('day', '>=', now()->subDay()->format('Y-m-d'))->orderBy('day')->get(),
             'zones' => DateTimeZone::listIdentifiers(),
+            'connections' => \App\Models\Calendar\Connection::query()->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])->orderBy('provider')->get(),
+            'syncProviders' => ($sync = app(\App\Services\Calendar\Sync\CalendarSync::class))->configured(),
+            'syncAvailable' => $sync->availableFor($workspace->id),
+            'feed' => ($feed = \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'))->table('cal_calendar_feeds')
+                ->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])->first())
+                ? ['url' => CalendarFeedController::url($feed->feed_key), 'used' => $feed->last_used_at] : null,
         ]);
     }
 

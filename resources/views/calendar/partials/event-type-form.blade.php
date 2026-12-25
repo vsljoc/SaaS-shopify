@@ -43,6 +43,18 @@
     <div class="field" data-cal-locdet><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
 </div>
 
+@php($chosenReminders = array_map('intval', (array) old('reminders', $type->exists ? ($type->reminders ?? []) : [1440, 60])))
+<fieldset class="cal-fieldset">
+    <legend class="label">Reminder emails to guests</legend>
+    <div class="cal-checks cal-checks-inline">
+        @foreach (\App\Models\Calendar\EventType::REMINDER_CHOICES as $minutes => $label)
+            <label class="check"><input type="checkbox" name="reminders[]" value="{{ $minutes }}" @checked(in_array($minutes, $chosenReminders, true))> <span>{{ $label }}</span></label>
+        @endforeach
+        <label class="check"><input type="hidden" name="follow_up" value="0"><input type="checkbox" name="follow_up" value="1" @checked($v('follow_up', true))> <span>Thank-you an hour after <span class="hint">(only if the meeting took place)</span></span></label>
+    </div>
+    <span class="hint">Each reminder has the join link and a way to move or cancel. A moved meeting gets its reminders again.</span>
+</fieldset>
+
 <details class="cal-more" @if($errors->hasAny(['min_notice_minutes','max_advance_days','buffer_before','buffer_after','max_per_day','max_per_week','slot_interval','schedule_id','max_reschedules'])) open @endif>
     <summary>Limits, breaks and working hours</summary>
     <div class="field-row">

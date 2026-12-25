@@ -101,3 +101,36 @@ Artisan::command('calendar:video-sweep', function (\App\Services\Calendar\Video\
     $this->info('Closing '.$closed.' finished video rooms.');
 })->purpose('Close video rooms of meetings that are over and record the outcome from attendance');
 Schedule::command('calendar:video-sweep')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('calendar:reminders', function (\App\Services\Calendar\Reminders $reminders): void {
+    $this->info('Queued '.$reminders->sendDue().' reminder emails.');
+})->purpose('Queue the booking reminder and thank-you emails that are due, each exactly once');
+Schedule::command('calendar:reminders')->everyMinute()->withoutOverlapping();
+
+Artisan::command('calendar:sync', function (): void {
+    // Read busy times from connected Google and Outlook calendars that have not been checked for 15 minutes.
+    $due = \App\Models\Calendar\Connection::query()->where('status', \App\Models\Calendar\Connection::ACTIVE)->where('check_busy', true)
+        ->where(fn ($q) => $q->whereNull('last_synced_at')->orWhere('last_synced_at', '<', now()->subMinutes(14)))
+        ->orderBy('last_synced_at')->limit(500)->pluck('id');
+    $due->each(fn ($id) => \App\Jobs\SyncCalendarBusy::dispatch($id));
+    $this->info('Checking '.$due->count().' connected calendars.');
+})->purpose('Refresh busy times from connected Google and Outlook calendars');
+Schedule::command('calendar:sync')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('ai:prune-chats', function (\App\Services\Ai\WebChats $chats): void {
+    $total = 0;
+    do {
+        $total += $deleted = $chats->prune();
+    } while ($deleted > 0);
+    $this->info('Deleted '.$total.' website chats past their retention period.');
+})->purpose('Delete saved website chats whose last message is older than the retention period');
+Schedule::command('ai:prune-chats')->dailyAt('03:30')->withoutOverlapping();
+
+Artisan::command('calendar:webhooks', function (): void {
+    // Webhook events whose next try is due: new ones the queue missed, and scheduled retries.
+    $due = \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'))->table('cal_outgoing_events')
+        ->whereNull('delivered_at')->whereNull('gave_up_at')->where('next_attempt_at', '<=', now())->orderBy('next_attempt_at')->limit(500)->pluck('id');
+    $due->each(fn ($id) => \App\Jobs\DeliverCalendarWebhook::dispatch($id));
+    $this->info('Sending '.$due->count().' webhook events.');
+})->purpose('Send booking webhook events that are due, including retries');
+Schedule::command('calendar:webhooks')->everyMinute()->withoutOverlapping();

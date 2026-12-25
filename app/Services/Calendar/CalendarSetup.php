@@ -37,6 +37,15 @@ final class CalendarSetup
         return $list;
     }
 
+    /** @return list<int> */
+    private static function reminders(array $minutes): array
+    {
+        $valid = array_intersect(array_map('intval', $minutes), array_keys(EventType::REMINDER_CHOICES));
+        rsort($valid);
+
+        return array_values(array_unique($valid));
+    }
+
     public function saveEventType(User $user, object $workspace, array $data, ?EventType $type = null): EventType
     {
         return $this->db()->transaction(function () use ($user, $workspace, $data, $type) {
@@ -83,6 +92,10 @@ final class CalendarSetup
                 'seats' => $data['kind'] === EventType::KIND_GROUP ? (int) $data['seats'] : 1,
                 'max_reschedules' => (int) $data['max_reschedules'], 'requires_approval' => (bool) ($data['requires_approval'] ?? false),
                 'is_hidden' => (bool) ($data['is_hidden'] ?? false), 'is_active' => $active,
+                // Longest first, no repeats. Not sent = keep what the type had (a new type starts with the defaults).
+                'reminders' => array_key_exists('reminders', $data) || array_key_exists('follow_up', $data)
+                    ? self::reminders((array) ($data['reminders'] ?? [])) : ($type?->reminders ?? [1440, 60]),
+                'follow_up' => (bool) ($data['follow_up'] ?? ($type?->follow_up ?? true)),
                 'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type),
             ];
             if ($type) {

@@ -48,7 +48,10 @@ class WidgetDeployments
             $monthly = AiCredits::units($data['monthly_limit']);
             abort_unless($daily >= AiCredits::units(1) && $daily <= AiCredits::units(config('ai_widget.workspace_daily_credits')) && $monthly >= $daily && $monthly <= AiCredits::units(config('ai_widget.workspace_monthly_credits')), 422, 'Choose valid daily and monthly credit caps within the platform ceilings.');
             $id ??= (string) Str::uuid();
-            $values = ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now()];
+            $values = ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now(),
+                'ai_replies' => (bool) ($data['ai_replies'] ?? $old->ai_replies ?? true), 'ask_name' => $data['ask_name'] ?? $old->ask_name ?? 'optional', 'ask_email' => $data['ask_email'] ?? $old->ask_email ?? 'optional',
+                'handover_message' => array_key_exists('handover_message', $data) ? (trim((string) $data['handover_message']) ?: null) : ($old->handover_message ?? null),
+                'quick_replies' => json_encode(array_key_exists('quick_replies', $data) ? $this->quickReplies($data['quick_replies'] ?? []) : ($old ? WebChats::quickReplies($old) : WebChats::defaultQuickReplies()))];
             if ($old) {
                 $this->db()->table('ai_deployments')->where('id', $id)->update($values);
             } else {
@@ -57,6 +60,34 @@ class WidgetDeployments
 
             return $id;
         });
+    }
+
+    /** Rows without a label are left out. A link must be a full https address (http only for local testing). */
+    public function quickReplies(array $rows): array
+    {
+        $list = [];
+        foreach (array_slice($rows, 0, 8) as $i => $row) {
+            $label = trim((string) ($row['label'] ?? ''));
+            if ($label === '') {
+                continue;
+            }
+            $type = $row['type'] ?? 'message';
+            $value = trim((string) ($row['value'] ?? ''));
+            if ($type === 'message') {
+                $value = $value !== '' ? $value : $label;
+            } elseif ($type === 'link') {
+                $scheme = parse_url($value, PHP_URL_SCHEME);
+                $ok = filter_var($value, FILTER_VALIDATE_URL) && ($scheme === 'https' || ($scheme === 'http' && app()->environment('local', 'testing')));
+                if (! $ok) {
+                    throw ValidationException::withMessages(['quick_replies.'.$i.'.value' => 'Quick reply "'.$label.'" needs a full https:// address.']);
+                }
+            } else {
+                $value = '';
+            }
+            $list[] = ['type' => $type, 'label' => $label, 'value' => $value];
+        }
+
+        return $list;
     }
 
     public function records(string $host): array
@@ -94,8 +125,15 @@ class WidgetDeployments
     public function start(string $id, string $origin): array
     {
         $d = $this->available($id, $origin);
+        $id = $this->openSession($d);
 
-        return $this->db()->transaction(function () use ($d, $origin) {
+        return ['token' => Crypt::encryptString(json_encode(['session' => $id, 'deployment' => $d->id, 'origin' => $origin], JSON_THROW_ON_ERROR))];
+    }
+
+    /** A new visitor session for a live deployment; also used when a saved chat outlives its session. */
+    public function openSession(object $d): string
+    {
+        return $this->db()->transaction(function () use ($d) {
             $this->db()->table('workspaces')->where('id', $d->workspace_id)->lockForUpdate()->firstOrFail();
             // Also bounds session-table growth from distributed clients.
             $sessions = $this->db()->table('ai_widget_sessions as s')->join('ai_deployments as d', 'd.id', '=', 's.deployment_id')->where('d.workspace_id', $d->workspace_id)->where('s.created_at', '>', now()->subHour())->count();
@@ -103,7 +141,7 @@ class WidgetDeployments
             $id = (string) Str::uuid();
             $this->db()->table('ai_widget_sessions')->insert(['id' => $id, 'deployment_id' => $d->id, 'deployment_version' => $d->version, 'expires_at' => now()->addMinutes(config('ai_widget.session_minutes')), 'created_at' => now()]);
 
-            return ['token' => Crypt::encryptString(json_encode(['session' => $id, 'deployment' => $d->id, 'origin' => $origin], JSON_THROW_ON_ERROR))];
+            return $id;
         });
     }
 

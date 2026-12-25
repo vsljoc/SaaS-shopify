@@ -54,4 +54,66 @@
         <p class="hint">No days off planned.</p>
     @endif
 </section>
+
+<section class="sheet cal-sheet cal-feed" id="connected-calendars">
+    <h2>Connected calendars</h2>
+    <p class="hint">Connect your Google or Outlook calendar. Other appointments there block those times on your booking pages (we only read when you are busy, never the titles), and new bookings are added to it. Moves and cancellations update it too.</p>
+    @error('calendar')<div class="alert alert--bad" role="alert">{{ $message }}</div>@enderror
+    @foreach ($connections as $c)
+        <div class="cal-conn">
+            <div class="cal-conn__head">
+                <strong>{{ $c->label() }}</strong>@if ($c->account_email)<span class="hint">{{ $c->account_email }}</span>@endif
+                @if ($c->isActive())<span class="badge badge--ok">Connected</span>@else<span class="badge badge--bad">Needs reconnecting</span>@endif
+            </div>
+            @if (! $c->isActive())
+                <p class="hint">We can no longer reach this calendar. The busy times we already know still block your booking pages. @if ($syncAvailable && in_array($c->provider, $syncProviders, true))<a class="link" href="{{ route('calendar.connect', ['provider' => $c->provider, 'workspace' => $workspace->id]) }}">Connect it again</a>@endif</p>
+            @else
+                <p class="hint">{{ $c->last_synced_at ? 'Checked '.$c->last_synced_at->diffForHumans().'.' : 'Reading your busy times…' }}@if ($c->last_error) <span class="cal-warn">Last try failed: {{ $c->last_error }} We will try again.</span>@endif</p>
+            @endif
+            <form method="POST" action="{{ route('calendar.connections.update', $c->id) }}" class="cal-checks cal-checks-inline">@csrf @method('PATCH')
+                <label class="check"><input type="hidden" name="check_busy" value="0"><input type="checkbox" name="check_busy" value="1" @checked($c->check_busy) data-autosubmit> <span>Block times when I am busy there</span></label>
+                <label class="check"><input type="hidden" name="add_bookings" value="0"><input type="checkbox" name="add_bookings" value="1" @checked($c->add_bookings) data-autosubmit> <span>Add new bookings to it</span></label>
+                <noscript><button class="btn btn--secondary">Save</button></noscript>
+            </form>
+            <div class="cal-feed-apps">
+                @if ($c->isActive())<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
+                <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay." data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
+            </div>
+        </div>
+    @endforeach
+    @php($missing = array_values(array_diff($syncProviders, $connections->pluck('provider')->all())))
+    @if ($syncAvailable && $missing)
+        <div class="cal-feed-apps">
+            @foreach ($missing as $p)
+                <a class="btn btn--primary" href="{{ route('calendar.connect', ['provider' => $p, 'workspace' => $workspace->id]) }}">Connect {{ \App\Models\Calendar\Connection::PROVIDERS[$p] }}</a>
+            @endforeach
+        </div>
+    @elseif (! $syncAvailable && $connections->isEmpty())
+        <p class="hint">{{ $syncProviders ? 'Calendar sync appears here once your plan includes it.' : 'Calendar sync is not set up on this platform yet. You can still use the calendar link below.' }}</p>
+    @endif
+</section>
+
+<section class="sheet cal-sheet cal-feed" id="calendar-feed">
+    <h2>See your bookings in your own calendar</h2>
+    <p class="hint">Add this private link once to Google Calendar, Outlook or Apple Calendar. New, moved and cancelled bookings show up there by themselves (calendar apps check every few hours). Anyone with the link can see your bookings, so keep it to yourself.</p>
+    @if ($feed)
+        @php($webcal = preg_replace('#^https?://#', 'webcal://', $feed['url']))
+        <div class="cal-feed-link">
+            <input class="input" id="feed-url" value="{{ $feed['url'] }}" readonly aria-label="Your private calendar link" onclick="this.select()">
+            <button type="button" class="btn btn--secondary" data-copy="#feed-url">Copy link</button>
+        </div>
+        <div class="cal-feed-apps">
+            <a class="btn btn--ghost" href="https://calendar.google.com/calendar/r?cid={{ urlencode($webcal) }}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+            <a class="btn btn--ghost" href="https://outlook.live.com/calendar/0/addfromweb?url={{ urlencode($feed['url']) }}&amp;name={{ urlencode($workspace->name.' bookings') }}" target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+            <a class="btn btn--ghost" href="{{ $webcal }}">Add to Apple Calendar</a>
+        </div>
+        <p class="hint">{{ $feed['used'] ? 'Last fetched by a calendar app '.\Illuminate\Support\Carbon::parse($feed['used'])->diffForHumans().'.' : 'Not fetched by a calendar app yet.' }}</p>
+        <div class="cal-feed-apps">
+            <form method="POST" action="{{ route('calendar.feed.store') }}" data-confirm="Make a new link? The current one stops working in every calendar app that uses it." data-confirm-ok-label="Make a new link">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Make a new link</button></form>
+            <form method="POST" action="{{ route('calendar.feed.destroy') }}">@csrf @method('DELETE')<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Turn off</button></form>
+        </div>
+    @else
+        <form method="POST" action="{{ route('calendar.feed.store') }}">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--primary">Get my calendar link</button></form>
+    @endif
+</section>
 @endsection

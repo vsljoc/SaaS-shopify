@@ -6,6 +6,7 @@ namespace App\Mail;
 
 use App\Models\Calendar\Booking;
 use App\Models\Calendar\BookingAttendee;
+use App\Services\Calendar\Ics;
 use Illuminate\Mail\Mailable;
 
 class CalendarBookingMail extends Mailable
@@ -37,6 +38,11 @@ class CalendarBookingMail extends Mailable
             default => 'Update: '.$title,
         };
 
+        if ($method = $this->calendarMethod()) {
+            $this->attachData(Ics::forBooking($this->booking, $this->recipient, $this->attendee, $method), 'invite.ics',
+                ['mime' => 'text/calendar; charset=UTF-8; method='.$method]);
+        }
+
         return $this->subject($subject)->view('emails.calendar-booking', [
             'start' => $this->booking->starts_at->setTimezone($this->timezone),
             'end' => $this->booking->ends_at->setTimezone($this->timezone),
@@ -47,5 +53,23 @@ class CalendarBookingMail extends Mailable
                 ? route('meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
             'bookAgainUrl' => $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
         ]);
+    }
+
+    /**
+     * Which calendar file goes with this email, if any. A confirmed meeting gets an invitation; a cancelled one
+     * removes it. A request still waiting for approval gets none, so nothing lands in a calendar too early.
+     */
+    private function calendarMethod(): ?string
+    {
+        $status = $this->booking->status;
+        if (in_array($this->kind, ['created', 'approved', 'rescheduled'], true)) {
+            return $status === Booking::CONFIRMED ? 'REQUEST' : null;
+        }
+        if ($this->kind === 'cancelled') {
+            // One guest leaving a group session: only their own entry goes; the host's meeting still stands.
+            return $status === Booking::CANCELLED || ($this->recipient === 'attendee' && $this->attendee?->status === BookingAttendee::CANCELLED) ? 'CANCEL' : null;
+        }
+
+        return null;
     }
 }

@@ -37,6 +37,9 @@
 
     @if ($upcoming)
         <div class="bk-manage">
+            @if ($booking->status === 'confirmed' && $attendee->status === 'confirmed')
+                <a class="btn btn--secondary" href="{{ route('booking.calendar', $key) }}" rel="noreferrer" download>Add to my calendar</a>
+            @endif
             @if ($type && ! $type->isGroup() && $booking->reschedule_count < $type->max_reschedules)
                 <a class="btn btn--secondary" href="{{ route('booking.reschedule', $key) }}">Move to another time</a>
             @endif

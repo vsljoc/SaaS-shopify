@@ -74,6 +74,8 @@ final class Availability
         $holidays = Holiday::query()->where('workspace_id', $workspaceId)->where('is_enabled', true)->whereIn('user_id', $ids)
             ->whereBetween('day', [gmdate('Y-m-d', $from - 2 * 86400), gmdate('Y-m-d', $to + 2 * 86400)])
             ->get(['user_id', 'day'])->groupBy('user_id');
+        // Other events in the hosts' own Google or Outlook calendars, from every workspace they connected.
+        $busy = \App\Services\Calendar\Sync\CalendarSync::busyFor($ids, $from - self::MARGIN, $to + self::MARGIN);
 
         return array_map(fn (array $h) => [
             'id' => $h['id'],
@@ -85,7 +87,7 @@ final class Availability
                 'start' => $b->starts_at->getTimestamp(), 'end' => $b->ends_at->getTimestamp(),
                 'bufferBefore' => $b->buffer_before, 'bufferAfter' => $b->buffer_after, 'taken' => max(1, (int) $b->taken),
             ])->values()->all(),
-            'busy' => [],
+            'busy' => $busy[$h['id']] ?? [],
         ], $hosts);
     }
 }

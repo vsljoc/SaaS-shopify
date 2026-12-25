@@ -9,4 +9,6 @@ return [
     'concurrent_requests' => 2,
     'session_questions' => 20,
     'session_minutes' => 60,
+    // Saved website chats are deleted this many days after their last message.
+    'chat_retention_days' => (int) env('AI_CHAT_RETENTION_DAYS', 180),
 ];

@@ -100,6 +100,7 @@
             <nav class="nav-group" aria-label="Account">
                 <a class="nav-item" href="{{ route('calendar.bookings.index') }}" @if(str_starts_with((string) $nav, 'calendar')) aria-current="page" @endif><x-icon name="calendar" />Calendar &amp; bookings</a>
                 <a class="nav-item" href="{{ route('ai.assistants.index') }}" @if($nav === 'ai-assistants') aria-current="page" @endif><x-icon name="design" />AI assistants</a>
+                <a class="nav-item" href="{{ route('ai.inbox.index') }}" @if($nav === 'ai-inbox') aria-current="page" @endif><x-icon name="chat" />Chat inbox</a>
                 <a class="nav-item" href="{{ route('ai.usage') }}" @if($nav === 'ai-usage') aria-current="page" @endif><x-icon name="design" />AI credits &amp; usage</a>
                 <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
                 <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>

@@ -1,9 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{{ $deployment->name }} chat</title><link rel="stylesheet" href="{{ url('/widget/frame-v1.css') }}"><script defer src="{{ url('/widget/frame-v1.js') }}"></script></head>
-<body class="theme-{{ $deployment->theme }}" data-widget data-origin="{{ $deployment->origin }}" data-session-url="{{ route('ai.widget.session', $deployment->id) }}" data-message-url="{{ route('ai.widget.message', $deployment->id) }}">
-<header><div><strong>{{ $deployment->name }}</strong><span>AI assistant · published business information</span></div><button type="button" data-close aria-label="Close chat">×</button></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{{ $deployment->name }} chat</title><link rel="stylesheet" href="{{ url('/widget/frame-v2.css') }}"><script defer src="{{ url('/widget/frame-v2.js') }}"></script></head>
+<body class="theme-{{ $deployment->theme }}" data-widget data-origin="{{ $deployment->origin }}"
+    data-url-start="{{ route('ai.widget.chat.start', $deployment->id) }}" data-url-poll="{{ route('ai.widget.chat.poll', $deployment->id) }}"
+    data-url-send="{{ route('ai.widget.chat.send', $deployment->id) }}" data-url-details="{{ route('ai.widget.chat.details', $deployment->id) }}"
+    data-url-person="{{ route('ai.widget.chat.person', $deployment->id) }}" data-url-forget="{{ route('ai.widget.chat.forget', $deployment->id) }}">
+<header><div><strong>{{ $deployment->name }}</strong><span>{{ $deployment->ai_replies ? 'AI assistant · a person can take over' : 'We reply here as soon as we can' }}</span></div><button type="button" data-close aria-label="Close chat">×</button></header>
 <main id="messages" role="log" aria-live="polite" aria-relevant="additions"><p class="bubble">{{ $deployment->greeting }}</p></main>
-<section class="consent" data-consent-panel><p>Questions and relevant public business information are processed by this website's AI providers. Avoid sharing sensitive information. Answers may be inaccurate; confirm important details with the business. Each question is independent.</p><p>Messages stay in this page during your visit. Encrypted retry results are retained for up to 24 hours; usage totals are retained separately.</p><label><input type="checkbox" data-consent> I agree to this processing.</label><button type="button" data-start disabled>Start chat</button></section>
-<form data-question-form hidden><label class="sr-only" for="question">Your question</label><textarea id="question" name="question" maxlength="2000" rows="2" required placeholder="Ask a question…"></textarea><button type="submit">Send</button></form>
-<p data-status class="status" role="status">Connecting to the website…</p><footer><button type="button" data-reset>New chat</button><span>Powered by Studio</span></footer>
+<p class="typing" data-typing hidden><span></span><span></span><span></span><span class="sr-only">The assistant is writing…</span></p>
+<div class="quick" data-quick hidden>
+@foreach ($quickReplies as $q)
+@if ($q['type'] === 'link')
+<a href="{{ $q['value'] }}" target="_blank" rel="noopener noreferrer nofollow">{{ $q['label'] }}</a>
+@else
+<button type="button" data-quick-type="{{ $q['type'] }}" data-value="{{ $q['value'] }}">{{ $q['label'] }}</button>
+@endif
+@endforeach
+</div>
+<section class="consent" data-consent-panel>
+@if ($deployment->ai_replies)<p>You are chatting with an AI assistant that uses this business's published information. Answers may be inaccurate; confirm important details with the business. You can ask for a person at any time.</p>@endif
+<p>Your messages are saved for up to {{ config('ai_widget.chat_retention_days') }} days so the team can read and answer them{{ $deployment->ai_replies ? ', and they are processed by this website\'s AI providers' : '' }}. Avoid sharing sensitive information. You can delete this chat at any time.</p>
+<label><input type="checkbox" data-consent> I agree.</label><button type="button" data-start disabled>Start chat</button></section>
+<form class="details" data-details hidden novalidate>
+<p data-details-note>So we can get back to you, how can we reach you?</p>
+<label data-field="name">Your name<input name="name" maxlength="120" autocomplete="name"></label>
+<label data-field="email">Email<input name="email" type="email" maxlength="190" autocomplete="email"></label>
+<div><button type="button" data-save>Save</button><button type="button" class="plain" data-skip>Skip</button></div>
+</form>
+<form data-question-form hidden><label class="sr-only" for="question">Your message</label><textarea id="question" name="question" maxlength="2000" rows="2" required placeholder="Write a message…"></textarea><button type="button" data-send-button>Send</button></form>
+<p data-status class="status" role="status">Connecting to the website…</p>
+<footer><span><button type="button" data-person hidden>Talk to a person</button><button type="button" data-forget hidden>Delete chat</button></span><span>Powered by Studio</span></footer>
 </body></html>

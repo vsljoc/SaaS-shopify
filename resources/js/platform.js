@@ -264,7 +264,7 @@
 
   /* ---------- Calendar ---------- */
   // Selects that apply on change (the form still has a <noscript> button).
-  $$('select[data-autosubmit]').forEach((s) => s.addEventListener('change', () => s.form && s.form.requestSubmit()));
+  $$('select[data-autosubmit], input[type="checkbox"][data-autosubmit]').forEach((s) => s.addEventListener('change', () => s.form && s.form.requestSubmit()));
 
   // Public booking: show times in the visitor's own zone. Only when the page did not get one in the URL.
   const tzHost = $('[data-bk-detect-tz]');
@@ -299,4 +299,81 @@
       syncWhere();
     }
   });
+
+  // Copy a value (e.g. the private calendar link) to the clipboard.
+  $$('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const field = $(btn.dataset.copy);
+      if (!field) return;
+      const label = btn.textContent;
+      try { await navigator.clipboard.writeText(field.value); } catch { field.select(); document.execCommand('copy'); }
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = label; }, 1600);
+    });
+  });
+
+  /* ---------- Chat inbox ---------- */
+  // New messages appear within a few seconds without a reload, and a half-written reply stays.
+  const inbox = $('[data-inbox]');
+  if (inbox) {
+    const box = $('[data-inbox-messages]', inbox);
+    const list = $('[data-inbox-list]', inbox);
+    const state = $('[data-inbox-state]', inbox);
+    const typing = $('[data-inbox-typing]', inbox);
+    const reply = $('[data-inbox-reply]', inbox);
+    let last = Number(inbox.dataset.last || 0);
+    let busy = false;
+    let tick = 0;
+    if (box) box.scrollTop = box.scrollHeight;
+    const get = (url) => fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'same-origin' });
+    async function poll() {
+      if (busy || document.hidden) return;
+      busy = true;
+      try {
+        if (inbox.dataset.pollUrl && box) {
+          const url = new URL(inbox.dataset.pollUrl, location.href); url.searchParams.set('after', String(last));
+          const response = await get(url);
+          if (response.ok) {
+            const data = await response.json();
+            if (data.html) {
+              const near = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+              box.insertAdjacentHTML('beforeend', data.html);
+              if (near) box.scrollTop = box.scrollHeight;
+            }
+            last = data.last;
+            if (typing) typing.hidden = !data.typing;
+            // Someone else assigned, replied or closed: show it, unless this person is using those controls.
+            if (state && !state.contains(document.activeElement) && state.innerHTML.trim() !== data.state.trim()) state.innerHTML = data.state;
+          }
+        }
+        if (list && tick++ % 3 === 0) {
+          const response = await fetch(inbox.dataset.listUrl, { cache: 'no-store', credentials: 'same-origin' });
+          if (response.ok) list.innerHTML = await response.text();
+        }
+      } catch (_) { /* try again on the next tick */ } finally { busy = false; }
+    }
+    window.setInterval(poll, 3000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    inbox.addEventListener('change', (e) => { if (e.target.matches('[data-inbox-autosubmit]')) e.target.form.requestSubmit(); });
+    if (reply) {
+      const text = reply.elements.text;
+      const error = $('[data-inbox-error]', reply);
+      text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); reply.requestSubmit(); } });
+      reply.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!text.value.trim()) return;
+        const button = $('button', reply);
+        button.disabled = true;
+        try {
+          const response = await fetch(reply.action, { method: 'POST', body: new FormData(reply), headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+          if (!response.ok) throw new Error(response.status === 419 ? 'This page expired. Copy your reply and reload.' : 'The reply was not sent. Try again.');
+          text.value = '';
+          if (error) error.textContent = '';
+          await poll();
+        } catch (err) {
+          if (error) error.textContent = err.message;
+        } finally { button.disabled = false; text.focus(); }
+      });
+    }
+  }
 })();

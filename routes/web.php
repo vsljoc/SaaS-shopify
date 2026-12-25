@@ -43,10 +43,40 @@ Route::middleware('central')->group(function () {
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
     ])->group(function () {
         Route::get('/{deployment}', [\App\Http\Controllers\AiWidgetController::class, 'frame'])->whereUuid('deployment')->middleware('throttle:60,1')->name('ai.widget.frame');
-        Route::middleware([\App\Http\Middleware\WidgetTransport::class, 'throttle:20,1'])->group(function () {
-            Route::post('/{deployment}/session', [\App\Http\Controllers\AiWidgetController::class, 'session'])->whereUuid('deployment')->name('ai.widget.session');
-            Route::post('/{deployment}/message', [\App\Http\Controllers\AiWidgetController::class, 'message'])->whereUuid('deployment')->name('ai.widget.message');
+        Route::middleware([\App\Http\Middleware\WidgetTransport::class])->group(function () {
+            Route::post('/{deployment}/session', [\App\Http\Controllers\AiWidgetController::class, 'session'])->whereUuid('deployment')->middleware('throttle:20,1')->name('ai.widget.session');
+            Route::post('/{deployment}/message', [\App\Http\Controllers\AiWidgetController::class, 'message'])->whereUuid('deployment')->middleware('throttle:20,1')->name('ai.widget.message');
+            // Saved chats. Separate counters per action, per visitor address.
+            Route::prefix('/{deployment}/chat')->whereUuid('deployment')->name('ai.widget.chat.')->group(function () {
+                Route::post('/start', [\App\Http\Controllers\AiWidgetController::class, 'chatStart'])->middleware('throttle:12,1,chat-start')->name('start');
+                Route::post('/poll', [\App\Http\Controllers\AiWidgetController::class, 'chatPoll'])->middleware('throttle:240,1,chat-read')->name('poll');
+                Route::post('/send', [\App\Http\Controllers\AiWidgetController::class, 'chatSend'])->middleware('throttle:40,1,chat-send')->name('send');
+                Route::post('/details', [\App\Http\Controllers\AiWidgetController::class, 'chatDetails'])->middleware('throttle:20,1,chat-other')->name('details');
+                Route::post('/person', [\App\Http\Controllers\AiWidgetController::class, 'chatPerson'])->middleware('throttle:20,1,chat-other')->name('person');
+                Route::post('/forget', [\App\Http\Controllers\AiWidgetController::class, 'chatForget'])->middleware('throttle:20,1,chat-other')->name('forget');
+            });
         });
+    });
+
+    // Booking API v1: a workspace key, no cookies or session. Each route needs its own right on the key.
+    Route::prefix('/api/v1')->name('api.calendar.')->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ])->middleware([ForceJsonResponse::class, 'throttle:600,1,cal-api-ip'])->group(function () {
+        $api = \App\Http\Controllers\CalendarApiController::class;
+        $key = \App\Http\Middleware\CalendarApiKey::class;
+        Route::get('/event-types', [$api, 'eventTypes'])->middleware($key.':event_types:read')->name('event-types');
+        Route::get('/event-types/{id}/slots', [$api, 'slots'])->whereNumber('id')->middleware($key.':event_types:read')->name('slots');
+        Route::get('/bookings', [$api, 'index'])->middleware($key.':bookings:read')->name('bookings');
+        Route::get('/bookings/{uid}', [$api, 'show'])->whereUuid('uid')->middleware($key.':bookings:read')->name('bookings.show');
+        Route::post('/bookings', [$api, 'store'])->middleware($key.':bookings:write')->name('bookings.store');
+        Route::post('/bookings/{uid}/cancel', [$api, 'cancel'])->whereUuid('uid')->middleware($key.':bookings:write')->name('bookings.cancel');
+        Route::post('/bookings/{uid}/reschedule', [$api, 'reschedule'])->whereUuid('uid')->middleware($key.':bookings:write')->name('bookings.reschedule');
+        Route::get('/analytics/calendar', [$api, 'analytics'])->middleware($key.':analytics:read')->name('analytics');
     });
 
     // Public booking: no sign-in. Pages and types are found by slug; a booking only by its secret key.
@@ -58,9 +88,13 @@ Route::middleware('central')->group(function () {
     Route::prefix('/booking/{key}')->where(['key' => '[a-f0-9]{48}'])->middleware('throttle:60,1')->group(function () {
         Route::get('/', [\App\Http\Controllers\BookingManageController::class, 'show'])->name('booking.manage');
         Route::post('/cancel', [\App\Http\Controllers\BookingManageController::class, 'cancel'])->middleware('throttle:10,1')->name('booking.cancel');
+        Route::get('/calendar.ics', [\App\Http\Controllers\BookingManageController::class, 'calendar'])->name('booking.calendar');
         Route::get('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'reschedule'])->name('booking.reschedule');
         Route::post('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'rescheduleStore'])->middleware('throttle:10,1')->name('booking.reschedule.store');
     });
+
+    // A host's private calendar feed, fetched by calendar apps without signing in. The key is the credential.
+    Route::get('/calendar-feed/{key}.ics', [\App\Http\Controllers\CalendarFeedController::class, 'show'])->where('key', '[a-f0-9]{48}')->middleware('throttle:60,1')->name('calendar.feed');
 
     // Built-in video: the key in the link is the credential (host or one attendee).
     Route::prefix('/meet/{key}')->where(['key' => '[a-f0-9]{48}'])->group(function () {
@@ -105,6 +139,18 @@ Route::middleware('central')->group(function () {
             Route::post('/{deployment}/verify', [\App\Http\Controllers\AiDeploymentController::class, 'verify'])->whereUuid('deployment')->middleware('throttle:3,1')->name('verify');
             Route::delete('/{deployment}', [\App\Http\Controllers\AiDeploymentController::class, 'destroy'])->whereUuid('deployment')->name('destroy');
         });
+        Route::prefix('/ai/inbox')->name('ai.inbox.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\AiInboxController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\AiInboxController::class, 'listPartial'])->middleware('throttle:60,1')->name('list');
+            Route::prefix('/chats/{chat}')->whereUuid('chat')->group(function () {
+                Route::get('/poll', [\App\Http\Controllers\AiInboxController::class, 'poll'])->middleware('throttle:120,1')->name('poll');
+                Route::post('/reply', [\App\Http\Controllers\AiInboxController::class, 'reply'])->middleware('throttle:60,1')->name('reply');
+                Route::post('/mode', [\App\Http\Controllers\AiInboxController::class, 'mode'])->name('mode');
+                Route::post('/assign', [\App\Http\Controllers\AiInboxController::class, 'assign'])->name('assign');
+                Route::post('/status', [\App\Http\Controllers\AiInboxController::class, 'status'])->name('status');
+                Route::delete('/', [\App\Http\Controllers\AiInboxController::class, 'destroy'])->name('destroy');
+            });
+        });
         Route::prefix('/ai/assistants/{assistant}/playground')->whereUuid('assistant')->name('ai.playground.')->group(function () {
             Route::get('/', [\App\Http\Controllers\AiPlaygroundController::class, 'index'])->name('index');
             Route::post('/quote', [\App\Http\Controllers\AiPlaygroundController::class, 'quote'])->middleware('throttle:20,1')->name('quote');
@@ -138,9 +184,25 @@ Route::middleware('central')->group(function () {
             Route::put('/availability', [\App\Http\Controllers\CalendarAvailabilityController::class, 'update'])->name('availability.update');
             Route::post('/availability/holidays', [\App\Http\Controllers\CalendarAvailabilityController::class, 'addHoliday'])->middleware('throttle:30,1')->name('holidays.store');
             Route::delete('/availability/holidays/{holiday}', [\App\Http\Controllers\CalendarAvailabilityController::class, 'removeHoliday'])->whereNumber('holiday')->name('holidays.destroy');
+            Route::get('/connect/{provider}', [\App\Http\Controllers\CalendarConnectionController::class, 'connect'])->whereIn('provider', ['google', 'microsoft'])->middleware('throttle:10,1')->name('connect');
+            Route::get('/connect/{provider}/callback', [\App\Http\Controllers\CalendarConnectionController::class, 'callback'])->whereIn('provider', ['google', 'microsoft'])->middleware('throttle:10,1')->name('connect.callback');
+            Route::patch('/connections/{connection}', [\App\Http\Controllers\CalendarConnectionController::class, 'update'])->whereNumber('connection')->name('connections.update');
+            Route::post('/connections/{connection}/sync', [\App\Http\Controllers\CalendarConnectionController::class, 'sync'])->whereNumber('connection')->middleware('throttle:6,1')->name('connections.sync');
+            Route::delete('/connections/{connection}', [\App\Http\Controllers\CalendarConnectionController::class, 'destroy'])->whereNumber('connection')->name('connections.destroy');
+            Route::post('/feed', [\App\Http\Controllers\CalendarFeedController::class, 'store'])->middleware('throttle:10,1')->name('feed.store');
+            Route::delete('/feed', [\App\Http\Controllers\CalendarFeedController::class, 'destroy'])->name('feed.destroy');
             Route::get('/pages', [\App\Http\Controllers\CalendarPageController::class, 'index'])->name('pages.index');
             Route::post('/pages', [\App\Http\Controllers\CalendarPageController::class, 'store'])->middleware('throttle:20,1')->name('pages.store');
             Route::put('/pages/{page}', [\App\Http\Controllers\CalendarPageController::class, 'update'])->whereNumber('page')->name('pages.update');
+            Route::get('/insights', [\App\Http\Controllers\CalendarInsightsController::class, 'index'])->name('insights');
+            Route::get('/developers', [\App\Http\Controllers\CalendarDevelopersController::class, 'index'])->name('developers');
+            Route::post('/developers/keys', [\App\Http\Controllers\CalendarDevelopersController::class, 'storeKey'])->middleware('throttle:10,1')->name('developers.keys.store');
+            Route::delete('/developers/keys/{id}', [\App\Http\Controllers\CalendarDevelopersController::class, 'revokeKey'])->whereNumber('id')->name('developers.keys.destroy');
+            Route::post('/developers/webhooks', [\App\Http\Controllers\CalendarDevelopersController::class, 'storeEndpoint'])->middleware('throttle:10,1')->name('developers.webhooks.store');
+            Route::post('/developers/webhooks/{id}/secret', [\App\Http\Controllers\CalendarDevelopersController::class, 'rotateSecret'])->whereNumber('id')->middleware('throttle:10,1')->name('developers.webhooks.secret');
+            Route::post('/developers/webhooks/{id}/ping', [\App\Http\Controllers\CalendarDevelopersController::class, 'ping'])->whereNumber('id')->middleware('throttle:6,1')->name('developers.webhooks.ping');
+            Route::patch('/developers/webhooks/{id}', [\App\Http\Controllers\CalendarDevelopersController::class, 'toggleEndpoint'])->whereNumber('id')->name('developers.webhooks.toggle');
+            Route::delete('/developers/webhooks/{id}', [\App\Http\Controllers\CalendarDevelopersController::class, 'destroyEndpoint'])->whereNumber('id')->name('developers.webhooks.destroy');
         });
         Route::get('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'index'])->name('ai.assistants.index');
         Route::post('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'save'])->middleware('throttle:10,1')->name('ai.assistants.store');

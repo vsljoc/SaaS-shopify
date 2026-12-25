@@ -44,6 +44,19 @@ final class BookingManageController extends Controller
         ]));
     }
 
+    /** "Add to calendar": the same entry as the email invitation, so adding both never makes two. */
+    public function calendar(string $key): Response
+    {
+        $attendee = $this->attendee($key);
+        $booking = $attendee->booking->loadMissing('host');
+        abort_unless($booking->status === \App\Models\Calendar\Booking::CONFIRMED && $attendee->status === \App\Models\Calendar\BookingAttendee::CONFIRMED, 404);
+
+        return $this->private(response(\App\Services\Calendar\Ics::forBooking($booking, 'attendee', $attendee, 'PUBLISH'), 200, [
+            'Content-Type' => \App\Services\Calendar\Ics::MIME,
+            'Content-Disposition' => 'attachment; filename="meeting.ics"',
+        ]));
+    }
+
     public function cancel(Request $r, string $key): RedirectResponse
     {
         $reason = $r->validate(['reason' => ['nullable', 'string', 'max:500']])['reason'] ?? null;

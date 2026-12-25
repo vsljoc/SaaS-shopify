@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'ai-assistants'])
 @section('title', 'Deployments · '.$assistant->name)
 @section('content')
-<div class="page-head"><div><a href="{{ route('ai.playground.index', $assistant->id) }}">← Playground</a><h1>{{ $assistant->name }} deployments</h1><p>Add a chatbot to your website. Visitors can use only published public knowledge.</p></div></div>
+<div class="page-head"><div><a href="{{ route('ai.playground.index', $assistant->id) }}">← Playground</a><h1>{{ $assistant->name }} deployments</h1><p>Add a chatbot to your website. Visitors can use only published public knowledge. Chats are answered in the <a href="{{ route('ai.inbox.index', ['workspace' => $assistant->workspace_id]) }}">chat inbox</a>.</p></div></div>
 <section class="sheet ai-settings"><h2>Connect your website</h2><p>Register its exact HTTPS origin, verify the DNS record, then enable chat and copy the script. Subdomains such as www are separate origins. Chat uses the latest published public release.</p><p>Visitor requests use workspace credits at platform model rates; individual user discounts do not apply. Failed provider attempts release credits but still consume their estimated spending allowance to limit abuse.</p><p class="hint">Platform ceilings: {{ config('ai_widget.workspace_daily_credits') }} credits/workspace/day, {{ config('ai_widget.workspace_monthly_credits') }}/month, {{ config('ai_widget.request_credits') }}/request. Up to {{ config('ai_widget.concurrent_requests') }} simultaneous requests. Budget periods use {{ config('app.timezone') }}. Domain restrictions do not authenticate visitors.</p></section>
 @foreach($deployments->concat([null]) as $d)
 <section class="sheet ai-settings"><h2>{{ $d?->name ?? 'New deployment' }}</h2>
@@ -16,6 +16,29 @@
 <label>Daily credits cap<input class="input" name="daily_limit" type="number" step="0.000001" min="1" max="{{ config('ai_widget.workspace_daily_credits') }}" value="{{ $d ? \App\Services\Ai\AiCredits::display($d->daily_limit) : 10 }}" required></label>
 <label>Monthly credits cap<input class="input" name="monthly_limit" type="number" step="0.000001" min="1" max="{{ config('ai_widget.workspace_monthly_credits') }}" value="{{ $d ? \App\Services\Ai\AiCredits::display($d->monthly_limit) : 100 }}" required></label>
 </div>
+@php($quick = $d ? \App\Services\Ai\WebChats::quickReplies($d) : \App\Services\Ai\WebChats::defaultQuickReplies())
+<fieldset class="ai-setting-card"><legend>Chat</legend>
+<p><input type="hidden" name="ai_replies" value="0"><label><input type="checkbox" name="ai_replies" value="1" @checked($d?->ai_replies ?? true)> The AI answers first. Visitors can always ask for a person, and the chat goes to your team when the AI has no answer.</label></p>
+<div class="ai-form-grid">
+@foreach (['ask_name' => 'Ask for the visitor\'s name', 'ask_email' => 'Ask for the visitor\'s email'] as $field => $label)
+<label>{{ $label }}<select class="input" name="{{ $field }}">@foreach (\App\Services\Ai\WebChats::ASK as $value => $text)<option value="{{ $value }}" @selected(($d?->{$field} ?? 'optional') === $value)>{{ $text }}</option>@endforeach</select></label>
+@endforeach
+<label>Message when the chat goes to your team<input class="input" name="handover_message" maxlength="500" value="{{ $d?->handover_message }}" placeholder="{{ \App\Services\Ai\WebChats::DEFAULT_HANDOVER }}"></label>
+</div>
+<p class="hint">Details are asked once, after the visitor's first message. Required details give you more contacts but fewer chats.</p>
+<p><strong>Quick replies</strong> — up to 8 buttons shown before the visitor writes. Leave a label empty to remove a row. A link can point to your booking page.</p>
+<div class="ai-quick">
+@for ($i = 0; $i < 8; $i++)
+@php($q = $quick[$i] ?? ['type' => 'message', 'label' => '', 'value' => ''])
+<div class="ai-quick__row">
+<select class="input" name="quick_replies[{{ $i }}][type]" aria-label="Quick reply {{ $i + 1 }} type">@foreach (\App\Services\Ai\WebChats::QUICK_TYPES as $value => $text)<option value="{{ $value }}" @selected($q['type'] === $value)>{{ $text }}</option>@endforeach</select>
+<input class="input" name="quick_replies[{{ $i }}][label]" maxlength="40" value="{{ $q['label'] }}" placeholder="Button label" aria-label="Quick reply {{ $i + 1 }} label">
+<input class="input" name="quick_replies[{{ $i }}][value]" maxlength="500" value="{{ $q['value'] }}" placeholder="Message to send, or https:// link" aria-label="Quick reply {{ $i + 1 }} message or link">
+</div>
+@endfor
+</div>
+@foreach ($errors->get('quick_replies.*') as $messages) @foreach ($messages as $message)<p class="alert alert--bad">{{ $message }}</p>@endforeach @endforeach
+</fieldset>
 <p><label><input type="checkbox" name="enabled" value="1" @checked($d?->enabled)> Enable visitor chat after verification</label></p>
 <p><label><input type="checkbox" name="consent" value="1" required> I authorize visitor questions and published public excerpts to be sent to configured AI providers and charged to this workspace within these caps.</label></p>
 <button class="btn">Save deployment</button><p class="hint">Saving revokes existing sessions. Changing the origin requires verification again. Uncheck Enable and save to pause.</p></form>

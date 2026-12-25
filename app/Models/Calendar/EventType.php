@@ -36,16 +36,23 @@ class EventType extends CalendarModel
         'workspace_id', 'slug', 'title', 'description', 'color', 'kind', 'durations', 'slot_interval', 'schedule_id',
         'location', 'location_details', 'min_notice_minutes', 'max_advance_days', 'buffer_before', 'buffer_after',
         'max_per_day', 'max_per_week', 'seats', 'max_reschedules', 'requires_approval', 'questions',
-        'is_active', 'is_hidden', 'created_by',
+        'is_active', 'is_hidden', 'created_by', 'reminders', 'follow_up',
     ];
+
+    /** Reminder emails a host can choose, in minutes before the start. */
+    public const REMINDER_CHOICES = [1440 => '24 hours before', 60 => '1 hour before', 15 => '15 minutes before'];
+
+    /** The thank-you email goes this long after the end. */
+    public const FOLLOW_UP_MINUTES = 60;
 
     protected $attributes = [
         'questions' => '[]', 'min_notice_minutes' => 240, 'max_advance_days' => 60, 'buffer_before' => 0, 'buffer_after' => 0,
         'seats' => 1, 'max_reschedules' => 3, 'requires_approval' => false, 'is_active' => true, 'is_hidden' => false,
+        'reminders' => '[1440,60]', 'follow_up' => true,
     ];
 
     protected $casts = [
-        'durations' => 'array', 'questions' => 'array', 'requires_approval' => 'boolean',
+        'durations' => 'array', 'questions' => 'array', 'reminders' => 'array', 'follow_up' => 'boolean', 'requires_approval' => 'boolean',
         'is_active' => 'boolean', 'is_hidden' => 'boolean', 'slot_interval' => 'integer',
         'min_notice_minutes' => 'integer', 'max_advance_days' => 'integer', 'buffer_before' => 'integer',
         'buffer_after' => 'integer', 'max_per_day' => 'integer', 'max_per_week' => 'integer',

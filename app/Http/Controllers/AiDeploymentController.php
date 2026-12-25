@@ -20,7 +20,9 @@ class AiDeploymentController extends Controller
 
     public function save(Request $r, string $assistant, WidgetDeployments $deployments, ?string $deployment = null)
     {
-        $data = $r->validate(['name' => 'required|string|max:100', 'origin' => 'required|string|max:255', 'greeting' => 'required|string|max:250', 'theme' => 'required|in:teal,blue,plum', 'position' => 'required|in:left,right', 'daily_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'monthly_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'enabled' => 'nullable|boolean', 'consent' => 'accepted']);
+        $data = $r->validate(['name' => 'required|string|max:100', 'origin' => 'required|string|max:255', 'greeting' => 'required|string|max:250', 'theme' => 'required|in:teal,blue,plum', 'position' => 'required|in:left,right', 'daily_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'monthly_limit' => ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'], 'enabled' => 'nullable|boolean', 'consent' => 'accepted',
+            'ai_replies' => 'nullable|boolean', 'ask_name' => 'nullable|in:off,optional,required', 'ask_email' => 'nullable|in:off,optional,required', 'handover_message' => 'nullable|string|max:500',
+            'quick_replies' => 'nullable|array|max:8', 'quick_replies.*.type' => 'required|in:message,link,person', 'quick_replies.*.label' => 'nullable|string|max:40', 'quick_replies.*.value' => 'nullable|string|max:500']);
         $deployments->save($r->user(), $assistant, $data, $deployment);
 
         return back()->with('status', 'Deployment saved. Existing visitor sessions have been invalidated.');

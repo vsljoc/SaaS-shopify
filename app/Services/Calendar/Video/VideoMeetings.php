@@ -126,6 +126,7 @@ class VideoMeetings
             if ($outcome) {
                 $booking->update(['status' => $outcome]);
                 BookingHistory::create(['booking_id' => $booking->id, 'action' => $outcome, 'actor' => 'video', 'details' => ['source' => 'attendance']]);
+                app(\App\Services\Calendar\Webhooks::class)->record($booking, $outcome);
             }
 
             return $outcome;

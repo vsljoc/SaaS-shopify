@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Services\Ai\ChatPlayground;
+use App\Services\Ai\WebChats;
 use App\Services\Ai\WidgetDeployments;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ class AiWidgetController extends Controller
             $r->validate(['origin' => 'required|string|max:255']);
             $d = $deployments->available($deployment, $r->input('origin'));
 
-            return response()->view('ai.widget', ['deployment' => $d])
+            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => WebChats::quickReplies($d)])
                 ->header('Cache-Control', 'no-store')
                 ->header('Referrer-Policy', 'no-referrer')
                 ->header('X-Content-Type-Options', 'nosniff')
@@ -50,5 +51,55 @@ class AiWidgetController extends Controller
 
         // Never expose account balances, prices, actor IDs, models or internal source identifiers.
         return response()->json(['answered' => $answer['answered'], 'answer' => $answer['answer'], 'citations' => array_map(fn ($c) => ['title' => $c['title'], 'quote' => $c['quote']], $answer['citations'])]);
+    }
+
+    // ---- Saved chats. The chat's secret travels as a bearer token; only its hash is stored. ----
+
+    public function chatStart(Request $r, string $deployment, WebChats $chats)
+    {
+        $data = $r->validate(['origin' => 'required|string|max:255', 'consent' => 'accepted', 'page' => 'nullable|string|max:2000']);
+
+        return response()->json($chats->start($deployment, $data['origin'], $data['page'] ?? null));
+    }
+
+    public function chatPoll(Request $r, string $deployment, WebChats $chats)
+    {
+        $after = (int) ($r->validate(['after' => 'nullable|integer|min:0'])['after'] ?? 0);
+        [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+
+        return response()->json($chats->state($d, $chat, $after));
+    }
+
+    public function chatSend(Request $r, string $deployment, WebChats $chats)
+    {
+        $data = $r->validate(['text' => 'required|string|max:2000', 'client_id' => 'required|uuid']);
+        [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+        $chats->send($d, $chat, $data['text'], $data['client_id']);
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function chatDetails(Request $r, string $deployment, WebChats $chats)
+    {
+        [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+        $chats->saveDetails($d, $chat, $r->only('name', 'email'));
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function chatPerson(Request $r, string $deployment, WebChats $chats)
+    {
+        [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+        $chats->askForPerson($d, $chat);
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function chatForget(Request $r, string $deployment, WebChats $chats)
+    {
+        [, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+        $chats->forget($chat);
+
+        return response()->json(['ok' => true]);
     }
 }

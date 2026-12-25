@@ -186,7 +186,7 @@ final class BookingService
         }
         $booking ??= Booking::create([
             'uid' => (string) Str::uuid(), 'workspace_id' => $type->workspace_id, 'event_type_id' => $type->id,
-            'booking_page_id' => $page?->id, 'host_id' => $hostId, 'starts_at' => self::at($start), 'ends_at' => self::at($end),
+            'booking_page_id' => $page?->id, 'host_id' => $hostId, 'starts_at' => self::at($start), 'ends_at' => self::at($end), 'times_set_at' => now(),
             'status' => $type->requires_approval ? Booking::PENDING : Booking::CONFIRMED,
             'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
             'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
@@ -298,7 +298,7 @@ final class BookingService
                 $fresh = $this->availability->load($type->workspace_id, [$host], $start, $end, $booking->id);
                 $this->offered($type->rules(), $fresh, $start, $booking->minutes());
                 $from = $booking->starts_at->toIso8601ZuluString();
-                $booking->update(['starts_at' => self::at($start), 'ends_at' => self::at($end), 'sequence' => $booking->sequence + 1, 'reschedule_count' => $booking->reschedule_count + 1]);
+                $booking->update(['starts_at' => self::at($start), 'ends_at' => self::at($end), 'times_set_at' => now(), 'sequence' => $booking->sequence + 1, 'reschedule_count' => $booking->reschedule_count + 1]);
                 $this->record($booking, 'rescheduled', $byAttendee ? 'attendee:'.$byAttendee->id : 'user:'.$byUser?->id, ['from' => $from, 'to' => Clock::iso($start)]);
                 $this->notify($booking, 'rescheduled');
 
@@ -346,6 +346,8 @@ final class BookingService
     private function record(Booking $booking, string $action, string $actor, array $details = []): void
     {
         BookingHistory::create(['booking_id' => $booking->id, 'action' => $action, 'actor' => $actor, 'details' => $details ?: null]);
+        // Same transaction: a webhook goes out only for a change that was really saved.
+        app(Webhooks::class)->record($booking, $action, $details);
     }
 
     /**
@@ -354,6 +356,10 @@ final class BookingService
      */
     private function notify(Booking $booking, string $kind, ?BookingAttendee $only = null): void
     {
+        // Keep the host's own Google or Outlook calendar in step (after commit, so it never shows a time that was rolled back).
+        if (app(\App\Services\Calendar\Sync\CalendarSync::class)->hasLinks($booking)) {
+            \App\Jobs\SyncBookingToCalendars::dispatch($booking->id)->afterCommit();
+        }
         $attendees = $only ? [$only] : $booking->attendees()->where('status', BookingAttendee::CONFIRMED)->get()->all();
         foreach ($attendees as $a) {
             SendCalendarBookingNotice::dispatch($booking->id, $kind, 'attendee', $a->id, $booking->sequence)->afterCommit();

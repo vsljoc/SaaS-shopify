@@ -31,7 +31,7 @@ class Booking extends CalendarModel
 
     protected $fillable = [
         'uid', 'workspace_id', 'event_type_id', 'booking_page_id', 'host_id', 'starts_at', 'ends_at', 'status',
-        'sequence', 'reschedule_count', 'title', 'location', 'location_details', 'buffer_before', 'buffer_after',
+        'times_set_at', 'sequence', 'reschedule_count', 'title', 'location', 'location_details', 'buffer_before', 'buffer_after',
         'source', 'cancelled_by', 'cancel_reason', 'room_name', 'host_join_key', 'host_joined_at', 'room_closed_at',
     ];
 
@@ -42,7 +42,7 @@ class Booking extends CalendarModel
     protected $attributes = ['sequence' => 0, 'reschedule_count' => 0, 'source' => 'booking_page'];
 
     protected $casts = [
-        'starts_at' => 'immutable_datetime', 'ends_at' => 'immutable_datetime', 'sequence' => 'integer',
+        'starts_at' => 'immutable_datetime', 'ends_at' => 'immutable_datetime', 'times_set_at' => 'immutable_datetime', 'sequence' => 'integer',
         'reschedule_count' => 'integer', 'buffer_before' => 'integer', 'buffer_after' => 'integer',
         'host_id' => 'integer', 'event_type_id' => 'integer',
         'host_joined_at' => 'immutable_datetime', 'room_closed_at' => 'immutable_datetime',
