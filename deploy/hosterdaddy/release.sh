@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run as studio, AFTER stopping its background services. Keep traffic in maintenance
+# while uploading an update. Does not pull branches or modify your .env secrets.
+set -Eeuo pipefail
+cd /srv/studio/app
+if [[ $(id -un) != studio ]]; then
+    echo 'Run as the studio user, not root.' >&2
+    exit 1
+fi
+exec 9>/srv/studio/deploy.lock
+flock -n 9 || { echo 'Another release is running.' >&2; exit 1; }
+test -s .env || { echo 'Configure .env first.' >&2; exit 1; }
+test -f public/build/manifest.json || { echo 'Upload locally built public/build first.' >&2; exit 1; }
+test ! -f public/hot || { echo 'Remove the development public/hot file.' >&2; exit 1; }
+mkdir -p storage/app/public storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
+composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts
+composer check-platform-reqs --no-dev
+php8.3 artisan config:clear
+php8.3 artisan package:discover --ansi
+php8.3 artisan mail:check
+php8.3 artisan down --retry=60
+trap 'echo "Release failed. Maintenance stays ON. Fix the error and rerun; do not restart workers yet." >&2' ERR
+php8.3 artisan migrate --force
+php8.3 artisan sites:migrate
+if [[ ! -L public/storage ]]; then
+    php8.3 artisan storage:link
+fi
+php8.3 artisan config:cache
+php8.3 artisan view:cache
+# Intentionally do not route:cache: this application has closure-based routes.
+echo 'Release prepared. Restart its services, then run: php8.3 artisan up'

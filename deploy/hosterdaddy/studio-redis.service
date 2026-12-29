@@ -1,0 +1,21 @@
+[Unit]
+Description=Studio private Redis cache
+After=network.target
+
+[Service]
+User=redis
+Group=redis
+ExecStart=/usr/bin/redis-server /etc/redis/studio.conf
+Restart=on-failure
+RestartSec=3
+StateDirectory=redis-studio
+StateDirectoryMode=0700
+MemoryMax=192M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/redis-studio
+
+[Install]
+WantedBy=multi-user.target

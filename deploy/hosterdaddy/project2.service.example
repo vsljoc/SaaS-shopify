@@ -1,0 +1,24 @@
+[Unit]
+Description=Second project's HTTP application
+After=network.target
+
+[Service]
+User=project2
+Group=project2
+WorkingDirectory=/srv/project2/app
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+# Replace with this project's actual production entry point. It must honor HOST/PORT.
+ExecStart=/usr/bin/node /srv/project2/app/server.js
+Restart=on-failure
+RestartSec=5
+MemoryMax=384M
+CPUQuota=50%
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
