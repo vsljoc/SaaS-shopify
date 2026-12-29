@@ -63,11 +63,20 @@ Commit/review these deployment files and push them to your intended deployment
 branch first. Do not commit `.env` or credentials. On the VPS:
 
 ```bash
-sudo -u studio -H git clone --branch YOUR_BRANCH YOUR_GIT_REPOSITORY_URL /srv/studio/app
+sudo -u studio -H git clone --branch main git@github.com:vsljoc/SaaS-shopify.git /srv/studio/app
 ```
 
-For a private repository, give the `studio` user's SSH key read-only deploy access
-to that repository. Do not put an access token in the clone URL or shell history.
+For a private repository, first create a key for the `studio` user and add its
+public half in GitHub → repository → Settings → Deploy keys (read-only, no write):
+
+```bash
+install -d -o studio -g studio -m 700 /srv/studio/.ssh
+sudo -u studio -H ssh-keygen -t ed25519 -N '' -f /srv/studio/.ssh/id_ed25519 -C studio-vps
+sudo -u studio -H cat /srv/studio/.ssh/id_ed25519.pub
+sudo -u studio -H ssh -o StrictHostKeyChecking=accept-new -T git@github.com
+```
+
+The last command should greet the repository and exit; then run the clone. Do not put an access token in the clone URL or shell history.
 
 Build the frontend on your computer, keeping the 4 GB server free for requests.
 Use Node 22.12+ (22 LTS) or another version supported by the project's Vite release.
@@ -428,6 +437,57 @@ Watch RAM, swap, queue latency, disk, and HTTP response time. Build assets on yo
 computer/CI, build one project at a time, and upgrade to 8 GB if memory stays above
 roughly 80%, swap remains busy, or jobs/requests queue up. Backups and system-wide
 PHP/PostgreSQL upgrades need maintenance planning across all projects.
+
+## 10. Automatic deploys from `main` (GitHub Actions)
+
+After the first manual release works (sections 1–7), every push or merge to `main`
+runs `.github/workflows/deploy.yml`. It builds the frontend on GitHub, uploads it,
+and runs `auto-deploy.sh` on the VPS, which: turns maintenance on, stops workers,
+takes a backup, fast-forwards to the pushed commit, runs `release.sh`, restarts
+services and turns maintenance off. If it fails before migrating, the previous
+release comes back up; if it fails during release, the site stays in maintenance
+for you to fix (see section 8). Each deploy adds a backup in `/var/backups/studio`;
+the deploy refuses to run with under 5 GB free, so prune old copies periodically.
+
+On the VPS, as root:
+
+```bash
+install -m 750 -o root -g root /srv/studio/app/deploy/hosterdaddy/backup.sh /usr/local/sbin/studio-backup
+install -m 440 /srv/studio/app/deploy/hosterdaddy/studio-deploy.sudoers /etc/sudoers.d/studio-deploy
+visudo -c
+```
+
+Re-run the first line whenever `backup.sh` changes. The sudo rule only allows the
+exact service commands and that root-owned copy, never a file `studio` can edit.
+
+Create a separate key that GitHub uses to log in as `studio` (on your computer,
+PowerShell):
+
+```powershell
+ssh-keygen -t ed25519 -N '""' -f "$HOME\.ssh\studio_github_deploy" -C github-actions-deploy
+```
+
+Append the **.pub** file's line to `/srv/studio/.ssh/authorized_keys` on the VPS,
+prefixed with `no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty `
+(owner `studio`, mode 600, folder mode 700). Then, still on your computer:
+
+```powershell
+ssh-keyscan -t ed25519 YOUR_SERVER_IP
+```
+
+In GitHub → repository → Settings → Environments, create `production` (optionally
+require your approval), and add these environment secrets:
+
+| Secret | Value |
+|---|---|
+| `VPS_HOST` | Server IP or hostname |
+| `VPS_SSH_KEY` | Full contents of the private `studio_github_deploy` file |
+| `VPS_KNOWN_HOSTS` | The line printed by `ssh-keyscan` (check its fingerprint against the server's own `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) |
+| `VPS_PORT` | Only if SSH is not on port 22 |
+
+Optionally add an environment **variable** `APP_URL` (e.g. `https://studio.yourdomain.com`)
+so the workflow checks `/up` after deploying. Then delete the private key file from
+your computer, and test with Actions → Deploy to VPS → Run workflow.
 
 ## References
 

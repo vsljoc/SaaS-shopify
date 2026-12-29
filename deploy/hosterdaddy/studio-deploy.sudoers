@@ -1,0 +1,7 @@
+# Install as root:  install -m 440 studio-deploy.sudoers /etc/sudoers.d/studio-deploy && visudo -c
+# Lets the GitHub deploy (as studio) restart Studio's services and run the root-owned backup.
+# Only these exact commands are allowed. Never point a rule at a studio-writable file.
+studio ALL=(root) NOPASSWD: /usr/bin/systemctl stop studio-worker@database studio-worker@provisioning studio-scheduler
+studio ALL=(root) NOPASSWD: /usr/bin/systemctl start studio-worker@database studio-worker@provisioning studio-scheduler
+studio ALL=(root) NOPASSWD: /usr/bin/systemctl reload php8.3-fpm
+studio ALL=(root) NOPASSWD: /usr/local/sbin/studio-backup
