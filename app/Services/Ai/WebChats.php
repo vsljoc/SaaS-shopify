@@ -36,7 +36,7 @@ class WebChats
 
     public const QUICK_TYPES = ['message' => 'Sends a message', 'link' => 'Opens a page', 'person' => 'Asks for a person', 'booking' => 'Opens the booking page'];
 
-    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams, private ChatBooking $booking) {}
+    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams, private ChatBooking $booking, private ChatCostGuard $costs) {}
 
     public static function defaultQuickReplies(): array
     {
@@ -63,7 +63,7 @@ class WebChats
 
     // ---- Visitor side -------------------------------------------------------------------------
 
-    public function start(string $deployment, string $origin, ?string $page): array
+    public function start(string $deployment, string $origin, ?string $page, ?string $ip = null): array
     {
         $d = $this->deployments->available($deployment, $origin);
         $session = $this->deployments->openSession($d);
@@ -73,6 +73,7 @@ class WebChats
             'id' => $id, 'deployment_id' => $d->id, 'workspace_id' => $d->workspace_id, 'widget_session_id' => $session,
             'token_hash' => hash('sha256', $token), 'origin' => $d->origin, 'page_url' => $this->page($page, $d->origin),
             'mode' => 'ai', 'status' => 'open', 'last_message_at' => now(), 'created_at' => now(), 'updated_at' => now(),
+            'visitor_hash' => ChatCostGuard::visitorHash($ip),
         ]);
 
         return ['token' => $token];
@@ -145,7 +146,8 @@ class WebChats
             $this->db()->table('ai_widget_sessions')->where('id', $chat->widget_session_id)->update(['expires_at' => now()->addMinutes(config('ai_widget.session_minutes'))]);
             $after = [];
             if ($chat->mode === 'ai') {
-                if (! $d->ai_replies || self::wantsPerson($text)) {
+                if (! $d->ai_replies || self::wantsPerson($text) || $this->costs->blocked($d, $chat)) {
+                    // A chat or visitor over its AI reply cap goes to the team like any other handover.
                     $after = $this->handover($d, $chat, $values);
                 } elseif (ChatBooking::wantsBooking($text) && $this->booking->target($d)) {
                     // A wish to book gets the booking button straight away, without spending AI credits.
@@ -263,7 +265,7 @@ class WebChats
             } else {
                 $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'ai', 'body' => $answer['answer'], 'citations' => json_encode(array_map(fn ($c) => ['title' => $c['title'], 'quote' => $c['quote']], $answer['citations'] ?? [])), 'created_at' => now()]);
                 $values['last_message_at'] = now();
-                $after = [];
+                $after = [fn () => rescue(fn () => $this->costs->afterReply($chat->deployment_id))];
             }
             $this->db()->table('ai_chats')->where('id', $chat->id)->update($values);
 

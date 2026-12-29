@@ -85,6 +85,7 @@ class AiKnowledgeTest extends TestCase
         (require database_path('migrations/2026_12_28_000001_create_ai_web_chats.php'))->up();
         (require database_path('migrations/2027_01_01_000001_add_chat_teams_hours_alerts.php'))->up();
         (require database_path('migrations/2027_01_02_000001_add_chat_booking_and_presence.php'))->up();
+        (require database_path('migrations/2027_01_03_000001_add_chat_cost_control.php'))->up();
         (require database_path('migrations/2026_12_24_000001_create_calendar_tables.php'))->up();
         $this->owner->forceFill(['role' => 'customer_owner'])->save();
         $this->planId = (string) Str::uuid();

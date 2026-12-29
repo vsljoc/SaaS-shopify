@@ -28,3 +28,5 @@
 .ai-hours__days { display: grid; gap: 8px; margin: 12px 0; }
 .ai-hours__day { display: grid; grid-template-columns: 80px minmax(0, 120px) auto minmax(0, 120px); gap: 8px; align-items: center; }
 @media (max-width: 480px) { .ai-hours__day { grid-template-columns: 64px 1fr auto 1fr; } }
+.ai-budget { display: grid; gap: 6px; margin: 4px 0 12px; max-width: 420px; }
+.ai-budget p { margin: 0; }

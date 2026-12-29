@@ -15,7 +15,18 @@
 <label>Position<select class="input" name="position"><option value="right" @selected(($d?->position ?? 'right') === 'right')>Bottom right</option><option value="left" @selected($d?->position === 'left')>Bottom left</option></select></label>
 <label>Daily credits cap<input class="input" name="daily_limit" type="number" step="0.000001" min="1" max="{{ config('ai_widget.workspace_daily_credits') }}" value="{{ $d ? \App\Services\Ai\AiCredits::display($d->daily_limit) : 10 }}" required></label>
 <label>Monthly credits cap<input class="input" name="monthly_limit" type="number" step="0.000001" min="1" max="{{ config('ai_widget.workspace_monthly_credits') }}" value="{{ $d ? \App\Services\Ai\AiCredits::display($d->monthly_limit) : 100 }}" required></label>
+<label>AI replies per chat<input class="input" name="chat_ai_replies" type="number" min="1" max="{{ \App\Services\Ai\ChatCostGuard::MAX_CHAT_REPLIES }}" value="{{ $d->chat_ai_replies ?? 30 }}" required></label>
+<label>AI replies per visitor per hour<input class="input" name="visitor_hourly_replies" type="number" min="1" max="{{ \App\Services\Ai\ChatCostGuard::MAX_HOURLY_REPLIES }}" value="{{ $d->visitor_hourly_replies ?? 20 }}" required></label>
 </div>
+@if ($d)
+@php($used = $costs->monthUsed($d))
+@php($pct = (int) $d->monthly_limit > 0 ? (int) min(100, round(100 * $used / (int) $d->monthly_limit)) : 0)
+<div class="ai-budget">
+<p><strong>This month:</strong> {{ \App\Services\Ai\AiCredits::display($used) }} of {{ \App\Services\Ai\AiCredits::display($d->monthly_limit) }} credits ({{ $pct }}%)</p>
+<span class="bill-meter" role="meter" aria-label="Monthly AI budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $pct }}"><span style="width: {{ $pct }}%" @class(['is-full' => $pct >= 100, 'is-near' => $pct >= 80 && $pct < 100])></span></span>
+</div>
+@endif
+<p class="hint">When a cap is reached, the chat goes to your team as if the visitor had asked for a person; visitors do not see a limit. You get an email at 80% of the monthly cap and when it runs out.</p>
 @php($quick = $d ? \App\Services\Ai\WebChats::quickReplies($d) : \App\Services\Ai\WebChats::defaultQuickReplies())
 <fieldset class="ai-setting-card"><legend>Chat</legend>
 <p><input type="hidden" name="ai_replies" value="0"><label><input type="checkbox" name="ai_replies" value="1" @checked($d?->ai_replies ?? true)> The AI answers first. Visitors can always ask for a person, and the chat goes to your team when the AI has no answer.</label></p>

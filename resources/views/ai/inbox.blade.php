@@ -54,6 +54,7 @@
             <dt>Page</dt><dd>@if ($chat->page_url)<span class="inbox__url">{{ $chat->page_url }}</span>@else — @endif</dd>
             <dt>Website</dt><dd>{{ $chat->origin }}</dd>
             <dt>Team</dt><dd>{{ $teams->firstWhere('id', $chat->team_id)?->name ?? '—' }}</dd>
+            <dt>AI cost</dt><dd>{{ $aiCost['replies'] }} {{ \Illuminate\Support\Str::plural('reply', $aiCost['replies']) }} · {{ $aiCost['credits'] }} credits</dd>
         </dl>
         <form method="POST" action="{{ route('ai.inbox.destroy', $chat->id) }}" data-confirm="Delete this chat and all its messages? This cannot be undone.">@csrf @method('DELETE')<button class="btn btn--secondary">Delete chat</button></form>
         <p class="hint">Chats are deleted automatically {{ config('ai_widget.chat_retention_days') }} days after the last message.</p>

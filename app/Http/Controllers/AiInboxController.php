@@ -37,6 +37,7 @@ class AiInboxController extends Controller
             'names' => $this->names($messages), 'members' => $chats->members($workspace), 'teams' => app(ChatTeams::class)->list($workspace->id), 'bot' => $chat ? $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->value('name') : null,
             'typing' => $chat && $chats->typing($chat),
             'presence' => $chat ? $this->presence($chat->id, $user->id, false) : null,
+            'aiCost' => $chat ? ['replies' => $messages->where('role', 'ai')->count(), 'credits' => \App\Services\Ai\AiCredits::display(app(\App\Services\Ai\ChatCostGuard::class)->chatUsed($chat))] : null,
             'canBook' => $chat && ($d = $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->first()) && app(ChatBooking::class)->target($d) !== null,
         ])->header('Cache-Control', 'private, no-store');
     }

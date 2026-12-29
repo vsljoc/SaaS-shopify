@@ -63,7 +63,7 @@ class AiWidgetController extends Controller
     {
         $data = $r->validate(['origin' => 'required|string|max:255', 'consent' => 'accepted', 'page' => 'nullable|string|max:2000']);
 
-        return response()->json($chats->start($deployment, $data['origin'], $data['page'] ?? null));
+        return response()->json($chats->start($deployment, $data['origin'], $data['page'] ?? null, $r->ip()));
     }
 
     public function chatPoll(Request $r, string $deployment, WebChats $chats)

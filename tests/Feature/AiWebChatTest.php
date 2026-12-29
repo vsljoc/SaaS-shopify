@@ -77,7 +77,7 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->owner = User::create(['name' => 'Asha Owner', 'email' => 'owner@example.test', 'password' => 'password', 'role' => 'customer_owner']);
@@ -628,5 +628,96 @@ class AiWebChatTest extends TestCase
         // A browser that unsubscribed (410) is forgotten.
         app(\App\Services\Push\WebPush::class)->send($this->owner->id, ['title' => 'x', 'body' => 'y', 'url' => '/', 'tag' => 't']);
         $this->assertSame(0, DB::table('web_push_subscriptions')->count());
+    }
+
+    // ---- AI cost control ----------------------------------------------------------------------
+
+    public function test_a_chat_over_its_ai_reply_cap_goes_to_the_team_quietly(): void
+    {
+        Mail::fake();
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        DB::table('ai_deployments')->where('id', $this->deploymentId)->update(['chat_ai_replies' => 2]);
+        $token = $this->startChat();
+        foreach (['When does check-in start?', 'And breakfast?'] as $q) {
+            $this->say($token, $q)->assertOk();
+            $this->travel(15)->seconds();
+        }
+        $this->say($token, 'One more question')->assertOk();
+        Http::assertSentCount(2);
+        $chat = $this->chat();
+        $this->assertSame('human', $chat->mode);
+        // The visitor sees the ordinary handover message, nothing about a limit.
+        $this->assertSame(WebChats::DEFAULT_HANDOVER, DB::table('ai_chat_messages')->where('role', 'system')->value('body'));
+        Mail::assertQueued(WebChatAlertMail::class, fn ($m) => $m->kind === 'person');
+    }
+
+    public function test_one_visitor_is_capped_per_hour_across_chats_without_storing_their_address(): void
+    {
+        Mail::fake();
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        DB::table('ai_deployments')->where('id', $this->deploymentId)->update(['visitor_hourly_replies' => 1]);
+        $first = $this->startChat();
+        $this->say($first, 'When does check-in start?')->assertOk();
+        $this->travel(15)->seconds();
+        $second = $this->startChat();
+        $this->say($second, 'When is breakfast?')->assertOk();
+        Http::assertSentCount(1);
+        $chats = DB::table('ai_chats')->orderBy('created_at')->get();
+        $this->assertSame($chats[0]->visitor_hash, $chats[1]->visitor_hash);
+        $this->assertSame(64, strlen($chats[0]->visitor_hash));
+        $this->assertStringNotContainsString('127.0.0.1', json_encode($chats));
+        $this->assertSame(['ai', 'human'], $chats->pluck('mode')->all());
+
+        // A new hour (on a new day the hash changes too) answers again.
+        $this->travel(61)->minutes();
+        $third = $this->startChat();
+        $this->say($third, 'What time does check-in start?')->assertOk();
+        Http::assertSentCount(2);
+    }
+
+    public function test_the_owner_is_warned_at_80_percent_and_when_the_budget_runs_out_once_a_month(): void
+    {
+        Mail::fake();
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?')->assertOk();
+        Mail::assertNotQueued(\App\Mail\ChatBudgetMail::class); // 0.4 of 100 credits.
+        $guard = app(\App\Services\Ai\ChatCostGuard::class);
+        $charged = (int) DB::table('ai_requests')->value('charged');
+        $this->assertSame($charged, $guard->monthUsed(DB::table('ai_deployments')->where('id', $this->deploymentId)->first()));
+        $this->assertSame($charged, $guard->chatUsed($this->chat()));
+
+        config(['ai_widget.request_credits' => '0.000001']);
+        DB::table('ai_deployments')->where('id', $this->deploymentId)->update(['monthly_limit' => intdiv($charged * 100, 85)]);
+        $guard->afterReply($this->deploymentId);
+        $guard->afterReply($this->deploymentId);
+        Mail::assertQueued(\App\Mail\ChatBudgetMail::class, 1);
+        Mail::assertQueued(\App\Mail\ChatBudgetMail::class, fn ($m) => $m->kind === 'warn' && $m->hasTo('owner@example.test') && $m->used === '0.4');
+
+        DB::table('ai_deployments')->where('id', $this->deploymentId)->update(['monthly_limit' => $charged]);
+        $guard->afterReply($this->deploymentId);
+        $guard->afterReply($this->deploymentId);
+        Mail::assertQueued(\App\Mail\ChatBudgetMail::class, 2);
+        Mail::assertQueued(\App\Mail\ChatBudgetMail::class, fn ($m) => $m->kind === 'out');
+
+        // Next month starts fresh.
+        $this->travel(1)->months();
+        DB::table('ai_requests')->update(['created_at' => now()]);
+        $guard->afterReply($this->deploymentId);
+        Mail::assertQueued(\App\Mail\ChatBudgetMail::class, 3);
+    }
+
+    public function test_caps_are_saved_and_spending_is_shown_to_the_team(): void
+    {
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        app(WidgetDeployments::class)->save($this->owner, $this->assistantId, $this->deploymentData(['enabled' => true, 'chat_ai_replies' => 12, 'visitor_hourly_replies' => 6]), $this->deploymentId);
+        $d = DB::table('ai_deployments')->where('id', $this->deploymentId)->first();
+        $this->assertSame([12, 6], [(int) $d->chat_ai_replies, (int) $d->visitor_hourly_replies]);
+        $this->post('/ai/assistants/'.$this->assistantId.'/deployments/'.$this->deploymentId, $this->deploymentData(['_method' => 'PUT', 'chat_ai_replies' => 0]))->assertSessionHasErrors('chat_ai_replies');
+
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?')->assertOk();
+        $this->get('/ai/assistants/'.$this->assistantId.'/deployments')->assertOk()->assertSee('This month:')->assertSee('0.4 of 100 credits', false);
+        $this->get('/ai/inbox?workspace='.$this->workspace->id.'&chat='.$this->chat()->id)->assertOk()->assertSee('1 reply · 0.4 credits');
     }
 }
