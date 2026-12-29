@@ -64,8 +64,26 @@
         <p class="hint">How did it go?</p>
         <form method="POST" action="{{ route('calendar.bookings.outcome', $booking->id) }}">@csrf<input type="hidden" name="status" value="completed"><button class="btn btn--block">Mark as completed</button></form>
         <form method="POST" action="{{ route('calendar.bookings.outcome', $booking->id) }}">@csrf<input type="hidden" name="status" value="no_show"><button class="btn btn--secondary btn--block">Guest did not show up</button></form>
+    @elseif ($booking->status === 'awaiting_payment')
+        <p class="hint">The guest is paying. The time is held until the payment arrives or the hold runs out.</p>
+        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" data-confirm="Release this time? The guest will not be able to finish paying.">@csrf<button class="btn btn--secondary btn--block">Release the time</button></form>
     @else
         <p class="hint">Nothing left to do for this meeting.</p>
+    @endif
+
+    @php($payments = $booking->payments()->get())
+    @if ($payments->isNotEmpty())
+        <h2>Payment</h2>
+        <ul class="cal-history">
+        @foreach ($payments as $p)
+            <li><span>{{ $p->amount() }} · {{ \App\Models\Calendar\BookingPayment::LABELS[$p->status] ?? $p->status }}</span><time class="hint">{{ ($p->paid_at ?? $p->created_at)?->setTimezone($timezone)->format('j M, H:i') }}</time></li>
+            @if ($p->status === 'refund_failed')
+                <li class="hint">{{ $p->refund_error }}</li>
+                <li><form method="POST" action="{{ route('calendar.payments.retry-refund', ['payment' => $p->id, 'workspace' => $booking->workspace_id]) }}">@csrf<button class="btn btn--secondary">Try the refund again</button></form></li>
+            @endif
+        @endforeach
+        </ul>
+        @if ($booking->status === 'confirmed' && ! $started)<p class="hint">Cancelling refunds the guest in full.</p>@endif
     @endif
 
     <h2>History</h2>

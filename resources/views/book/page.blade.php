@@ -13,7 +13,7 @@
         @foreach ($types as $t)
             <li><a class="bk-type" href="{{ route('book.event', [$page->slug, $t->slug]) }}">
                 <span class="bk-type__title">{{ $t->title }}</span>
-                <span class="bk-type__meta">{{ implode(' / ', $t->durations) }} min · {{ \App\Models\Calendar\EventType::LOCATIONS[$t->location] }}@if($t->isGroup()) · group session @endif</span>
+                <span class="bk-type__meta">{{ implode(' / ', $t->durations) }} min · {{ \App\Models\Calendar\EventType::LOCATIONS[$t->location] }}@if($t->isGroup()) · group session @endif @if($t->isPaid()) · {{ $t->priceLabel() }} @endif</span>
                 @if ($t->description)<span class="bk-type__desc">{{ \Illuminate\Support\Str::limit($t->description, 160) }}</span>@endif
                 <x-icon name="arrow-right" />
             </a></li>

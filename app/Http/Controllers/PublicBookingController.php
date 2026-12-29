@@ -95,6 +95,15 @@ final class PublicBookingController extends Controller
                 ->withInput($r->except(['start', 'request_id', 'website']))->withErrors(['start' => $e->getMessage()]);
         }
 
+        if ($attendee->booking->status === \App\Models\Calendar\Booking::AWAITING_PAYMENT) {
+            // The time is held; the provider's page takes the money. Only its confirmation books the meeting.
+            try {
+                return redirect()->away(app(\App\Services\Calendar\Payments\PaidBookings::class)->checkoutUrl($attendee));
+            } catch (CalendarException $e) {
+                return redirect()->route('booking.manage', $attendee->manage_key)->withErrors(['pay' => $e->getMessage()]);
+            }
+        }
+
         return redirect()->route('booking.manage', $attendee->manage_key)->with('just_booked', true);
     }
 

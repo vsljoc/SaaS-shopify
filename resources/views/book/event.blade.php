@@ -8,7 +8,7 @@
     <header class="bk-intro">
         @unless ($type->is_hidden)<a class="bk-back" href="{{ route('book.page', $page->slug) }}"><x-icon name="arrow-left" />{{ $page->title }}</a>@endunless
         <h1>{{ $type->title }}</h1>
-        <p class="bk-meta">{{ $minutes }} min · {{ \App\Models\Calendar\EventType::LOCATIONS[$type->location] }}@if($type->isGroup()) · up to {{ $type->seats }} people @endif @if($type->requires_approval) · confirmed by the host @endif</p>
+        <p class="bk-meta">{{ $minutes }} min · {{ \App\Models\Calendar\EventType::LOCATIONS[$type->location] }}@if($type->isGroup()) · up to {{ $type->seats }} people @endif @if($type->requires_approval) · confirmed by the host @endif @if($type->isPaid()) · <strong>{{ $type->priceLabel() }}</strong>, paid when you book @endif</p>
         @if ($type->description)<p class="bk-desc">{{ $type->description }}</p>@endif
     </header>
 
@@ -43,7 +43,7 @@
         <div class="field"><label class="label" for="bk-phone">Phone <span class="opt">(optional)</span></label><input class="input" type="tel" id="bk-phone" name="phone" value="{{ old('phone') }}" maxlength="32" autocomplete="tel">@error('phone')<span class="error">{{ $message }}</span>@enderror</div>
         <div class="field"><label class="label" for="bk-notes">Anything to share before the meeting? <span class="opt">(optional)</span></label><textarea class="textarea" id="bk-notes" name="notes" rows="3" maxlength="2000">{{ old('notes') }}</textarea></div>
         @error('website')<p class="error">{{ $message }}</p>@enderror
-        <div class="form-actions"><button class="btn btn--action">{{ $type->requires_approval ? 'Request this time' : 'Confirm booking' }}</button><a class="btn btn--ghost" href="{{ $link(['week' => $calendar['week']]) }}">Pick another time</a></div>
+        <div class="form-actions"><button class="btn btn--action">{{ $type->isPaid() ? 'Continue to payment · '.$type->priceLabel() : ($type->requires_approval ? 'Request this time' : 'Confirm booking') }}</button><a class="btn btn--ghost" href="{{ $link(['week' => $calendar['week']]) }}">Pick another time</a></div>
         <p class="hint">We'll email you a confirmation with a link to cancel or move it.</p>
     </form>
     @endif

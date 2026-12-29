@@ -55,6 +55,9 @@ class CalendarEventTypeRequest extends FormRequest
             'hosts.*' => ['integer'],
             'weights' => ['nullable', 'array'],
             'weights.*' => ['nullable', 'integer', 'min:1', 'max:10'],
+            'price' => ['nullable', 'string', 'max:12'],
+            'currency' => ['nullable', Rule::in(array_keys(\App\Services\Calendar\Payments\Money::CURRENCIES))],
+            'refund_on_cancel' => ['nullable', 'boolean'],
         ];
     }
 

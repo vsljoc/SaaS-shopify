@@ -79,7 +79,7 @@ final class CalendarApiController extends Controller
 
     public function index(Request $r): JsonResponse
     {
-        $q = $r->validate(['status' => ['nullable', Rule::in([Booking::PENDING, Booking::CONFIRMED, Booking::CANCELLED, Booking::COMPLETED, Booking::NO_SHOW])],
+        $q = $r->validate(['status' => ['nullable', Rule::in(array_keys(Booking::LABELS))],
             'from' => ['nullable', 'date'], 'to' => ['nullable', 'date'], 'per_page' => ['nullable', 'integer', 'min:1', 'max:100']]);
         $page = Booking::query()->with(['eventType', 'host', 'attendees'])->where('workspace_id', $this->workspace($r)->id)
             ->when($q['status'] ?? null, fn ($b, $s) => $b->where('status', $s))
@@ -121,9 +121,18 @@ final class CalendarApiController extends Controller
         } catch (CalendarException $e) {
             return response()->json(['message' => $e->getMessage()], $e->status ?? 409);
         }
+        $extra = ['manage_url' => route('booking.manage', $attendee->manage_key)];
+        if ($attendee->booking->status === Booking::AWAITING_PAYMENT) {
+            // Send the guest to this page; the booking is confirmed by the provider, then booking.paid is sent.
+            try {
+                $extra['checkout_url'] = app(\App\Services\Calendar\Payments\PaidBookings::class)->checkoutUrl($attendee);
+            } catch (CalendarException $e) {
+                $extra['checkout_error'] = $e->getMessage();
+            }
+        }
         $booking = $this->booking($r, $attendee->booking->uid);
 
-        return response()->json(['data' => Webhooks::booking($booking) + ['manage_url' => route('booking.manage', $attendee->manage_key)]], $attendee->wasRecentlyCreated ? 201 : 200);
+        return response()->json(['data' => Webhooks::booking($booking) + $extra], $attendee->wasRecentlyCreated ? 201 : 200);
     }
 
     public function cancel(Request $r, string $uid): JsonResponse

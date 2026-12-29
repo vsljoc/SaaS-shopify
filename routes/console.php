@@ -134,3 +134,9 @@ Artisan::command('calendar:webhooks', function (): void {
     $this->info('Sending '.$due->count().' webhook events.');
 })->purpose('Send booking webhook events that are due, including retries');
 Schedule::command('calendar:webhooks')->everyMinute()->withoutOverlapping();
+
+Artisan::command('calendar:payment-holds', function (): void {
+    // Paid bookings whose time to pay ran out: ask the provider, then confirm or free the time.
+    $this->info('Handled '.app(\App\Services\Calendar\Payments\PaidBookings::class)->expireHolds().' payment holds.');
+})->purpose('Confirm or release booking times held for payment');
+Schedule::command('calendar:payment-holds')->everyMinute()->withoutOverlapping();

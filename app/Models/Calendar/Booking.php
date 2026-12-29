@@ -10,16 +10,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Booking extends CalendarModel
 {
+    public const AWAITING_PAYMENT = 'awaiting_payment';
     public const PENDING = 'pending';
     public const CONFIRMED = 'confirmed';
     public const CANCELLED = 'cancelled';
     public const COMPLETED = 'completed';
     public const NO_SHOW = 'no_show';
+    public const EXPIRED = 'expired';
 
-    /** Statuses that hold the host's time. */
-    public const BLOCKING = [self::PENDING, self::CONFIRMED];
+    /** Statuses that hold the host's time. A time held for payment counts until the hold runs out. */
+    public const BLOCKING = [self::AWAITING_PAYMENT, self::PENDING, self::CONFIRMED];
 
     public const LABELS = [
+        self::AWAITING_PAYMENT => 'Awaiting payment',
+        self::EXPIRED => 'Not paid in time',
         self::PENDING => 'Awaiting approval',
         self::CONFIRMED => 'Confirmed',
         self::CANCELLED => 'Cancelled',
@@ -71,6 +75,11 @@ class Booking extends CalendarModel
     public function activeAttendees(): HasMany
     {
         return $this->attendees()->where('status', BookingAttendee::CONFIRMED);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(BookingPayment::class)->orderBy('id');
     }
 
     public function history(): HasMany

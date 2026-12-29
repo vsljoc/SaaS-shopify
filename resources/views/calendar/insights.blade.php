@@ -20,6 +20,9 @@
     <div class="sheet cal-stat"><span>Took place</span><strong>{{ number_format($t['completed']) }}</strong></div>
     <div class="sheet cal-stat"><span>Cancelled</span><strong>{{ number_format($t['cancelled']) }}</strong></div>
     <div class="sheet cal-stat"><span>No-shows</span><strong>{{ number_format($t['no_show']) }}</strong>@if ($t['no_show_rate'] !== null)<small>{{ $t['no_show_rate'] }}% of finished meetings</small>@endif</div>
+    @foreach ($t['revenue'] as $m)
+    <div class="sheet cal-stat"><span>Paid · {{ $m['currency'] }}</span><strong>{{ \App\Services\Calendar\Payments\Money::format($m['net'], $m['currency']) }}</strong><small>{{ $m['payments'] }} {{ \Illuminate\Support\Str::plural('payment', $m['payments']) }}@if ($m['refunded']) · {{ \App\Services\Calendar\Payments\Money::format($m['refunded'], $m['currency']) }} refunded @endif</small></div>
+    @endforeach
     @if ($report['views_shown'])
     <div class="sheet cal-stat"><span>Page visitors</span><strong>{{ number_format($t['views']) }}</strong>@if ($t['rate'] !== null)<small>{{ $t['rate'] }}% booked</small>@endif</div>
     @endif

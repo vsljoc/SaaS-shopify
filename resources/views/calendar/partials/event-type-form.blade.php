@@ -73,6 +73,22 @@
     </div>
 </details>
 
+<fieldset class="cal-fieldset" id="et-price">
+    <legend class="label">Price</legend>
+    @php($priced = $type->exists && $type->price_minor !== null)
+    @if (($paymentsReady ?? false) || $priced)
+        <div class="field-row">
+            <div class="field"><label class="label" for="et-amount">Price <span class="opt">(empty = free)</span></label><input class="input" id="et-amount" name="price" inputmode="decimal" maxlength="12" value="{{ old('price', \App\Services\Calendar\Payments\Money::toInput($type->price_minor)) }}" placeholder="500.00"><span class="hint">Guests pay when they book. One price for every meeting length. Not for group sessions.</span></div>
+            <div class="field"><label class="label" for="et-currency">Currency</label>
+                <select class="select" id="et-currency" name="currency">@foreach (\App\Services\Calendar\Payments\Money::CURRENCIES as $code => $sym)<option value="{{ $code }}" @selected(old('currency', $type->currency ?? 'INR') === $code)>{{ $code }}</option>@endforeach</select></div>
+        </div>
+        <label class="check"><input type="hidden" name="refund_on_cancel" value="0"><input type="checkbox" name="refund_on_cancel" value="1" @checked($v('refund_on_cancel', true))> <span>Refund guests who cancel <span class="hint">(cancelling or declining yourself always refunds in full)</span></span></label>
+        @if (! ($paymentsReady ?? false))<p class="hint">Payments are switched off, so this priced meeting type takes no bookings. <a class="link" href="{{ route('calendar.payments', ['workspace' => $workspace->id]) }}">Payment settings</a></p>@endif
+    @else
+        <p class="hint">Free. To charge for meetings, <a class="link" href="{{ route('calendar.payments', ['workspace' => $workspace->id]) }}">connect a payment account</a>.</p>
+    @endif
+</fieldset>
+
 <div class="cal-checks">
     <label class="check"><input type="hidden" name="requires_approval" value="0"><input type="checkbox" name="requires_approval" value="1" @checked($v('requires_approval', false))> <span>I approve each booking first <span class="hint">(the time is held until you decide)</span></span></label>
     <label class="check"><input type="hidden" name="is_hidden" value="0"><input type="checkbox" name="is_hidden" value="1" @checked($v('is_hidden', false))> <span>Private: only people with the direct link can book <span class="hint">(not listed on booking pages)</span></span></label>

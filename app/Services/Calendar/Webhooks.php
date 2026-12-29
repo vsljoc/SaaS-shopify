@@ -32,13 +32,14 @@ final class Webhooks
         'booking.cancelled' => 'A meeting or a seat was cancelled or declined',
         'booking.completed' => 'A meeting took place',
         'booking.no_show' => 'The guest did not come',
+        'booking.paid' => 'A guest paid for a meeting',
     ];
 
     /** Booking history actions and the webhook event each one sends. */
     private const ACTIONS = [
         'booked' => 'booking.created', 'approved' => 'booking.confirmed', 'declined' => 'booking.cancelled',
         'cancelled' => 'booking.cancelled', 'rescheduled' => 'booking.rescheduled',
-        'completed' => 'booking.completed', 'no_show' => 'booking.no_show',
+        'completed' => 'booking.completed', 'no_show' => 'booking.no_show', 'paid' => 'booking.paid',
     ];
 
     /** Minutes to wait before each new try: 1 min, 5 min, 30 min, 2 h, 12 h. Then the endpoint is switched off. */
@@ -108,6 +109,10 @@ final class Webhooks
             'attendees' => $b->attendees->map(fn ($a) => [
                 'name' => $a->name, 'email' => $a->email, 'phone' => $a->phone, 'timezone' => $a->timezone,
                 'status' => $a->status, 'seat' => $a->seat, 'answers' => $a->answers ?: (object) [],
+            ])->values()->all(),
+            'payments' => $b->payments->map(fn ($p) => [
+                'amount' => $p->amount_minor, 'currency' => $p->currency, 'status' => $p->status, 'provider' => $p->provider,
+                'paid_at' => $p->paid_at?->toIso8601ZuluString(), 'refunded_at' => $p->refunded_at?->toIso8601ZuluString(),
             ])->values()->all(),
             'created_at' => $b->created_at?->toIso8601ZuluString(),
             'updated_at' => $b->updated_at?->toIso8601ZuluString(),

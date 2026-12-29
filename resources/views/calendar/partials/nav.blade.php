@@ -5,6 +5,7 @@
     'types' => $manage ? ['Meeting types', route('calendar.event-types.index', ['workspace' => $workspace->id])] : null,
     'availability' => ['My availability', route('calendar.availability', ['workspace' => $workspace->id])],
     'pages' => $manage ? ['Booking pages', route('calendar.pages.index', ['workspace' => $workspace->id])] : null,
+    'payments' => $manage ? ['Payments', route('calendar.payments', ['workspace' => $workspace->id])] : null,
     'insights' => ['Insights', route('calendar.insights', ['workspace' => $workspace->id])],
     'developers' => $manage ? ['API & webhooks', route('calendar.developers', ['workspace' => $workspace->id])] : null,
 ]))

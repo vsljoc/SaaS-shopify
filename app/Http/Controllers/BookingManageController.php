@@ -37,11 +37,28 @@ final class BookingManageController extends Controller
     {
         $attendee = $this->attendee($key);
         $tz = $attendee->timezone;
-
-        return $this->private(response()->view('book.manage', [
-            'attendee' => $attendee, 'booking' => $attendee->booking, 'key' => $key, 'tz' => $tz,
+        $payment = \App\Models\Calendar\BookingPayment::query()->where('attendee_id', $attendee->id)->latest('id')->first();
+        $response = $this->private(response()->view('book.manage', [
+            'attendee' => $attendee, 'booking' => $attendee->booking, 'key' => $key, 'tz' => $tz, 'payment' => $payment,
             'start' => $attendee->booking->starts_at->setTimezone($tz), 'end' => $attendee->booking->ends_at->setTimezone($tz),
         ]));
+        // While we wait for the provider's confirmation, the page checks again on its own.
+        if ($attendee->booking->status === \App\Models\Calendar\Booking::AWAITING_PAYMENT) {
+            $response->header('Refresh', '8');
+        }
+
+        return $response;
+    }
+
+    /** Opens (or reopens) the payment page for a booking held for payment. Never confirms anything itself. */
+    public function pay(string $key): RedirectResponse
+    {
+        $attendee = $this->attendee($key);
+        try {
+            return redirect()->away(app(\App\Services\Calendar\Payments\PaidBookings::class)->checkoutUrl($attendee));
+        } catch (\App\Services\Calendar\CalendarException $e) {
+            return redirect()->route('booking.manage', $key)->withErrors(['pay' => $e->getMessage()]);
+        }
     }
 
     /** "Add to calendar": the same entry as the email invitation, so adding both never makes two. */

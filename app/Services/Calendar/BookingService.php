@@ -45,6 +45,14 @@ final class BookingService
         }
     }
 
+    /** For payment confirmations: take the same host lock as every other change to this booking. */
+    public function lockHostFor(Booking $booking): void
+    {
+        if ($booking->host_id) {
+            $this->lockHost($booking->host_id);
+        }
+    }
+
     private static function at(int $ts): CarbonImmutable
     {
         return CarbonImmutable::createFromTimestampUTC($ts);
@@ -62,6 +70,10 @@ final class BookingService
         }
         if (! in_array($minutes, array_map('intval', $type->durations), true)) {
             throw new CalendarException('Choose one of the offered meeting lengths.');
+        }
+        // A priced type never books for free: without a working payment account it takes no bookings.
+        if ($type->isPaid() && ! app(Payments\PaidBookings::class)->ready($type->workspace_id)) {
+            throw new CalendarException('This meeting type is not taking bookings right now.', 409);
         }
         $email = mb_strtolower(trim($person['email']));
         if ($existing = $this->replay($idempotencyKey, $type, $email)) {
@@ -187,7 +199,7 @@ final class BookingService
         $booking ??= Booking::create([
             'uid' => (string) Str::uuid(), 'workspace_id' => $type->workspace_id, 'event_type_id' => $type->id,
             'booking_page_id' => $page?->id, 'host_id' => $hostId, 'starts_at' => self::at($start), 'ends_at' => self::at($end), 'times_set_at' => now(),
-            'status' => $type->requires_approval ? Booking::PENDING : Booking::CONFIRMED,
+            'status' => $type->isPaid() ? Booking::AWAITING_PAYMENT : ($type->requires_approval ? Booking::PENDING : Booking::CONFIRMED),
             'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
             'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
         ] + ($type->location === EventType::LOCATION_VIDEO ? [
@@ -205,8 +217,13 @@ final class BookingService
             'manage_key' => bin2hex(random_bytes(24)), 'idempotency_key' => $key,
             'join_key' => $booking->room_name ? VideoMeetings::newKey() : null,
         ]);
-        $this->record($booking, 'booked', 'attendee:'.$attendee->id, ['seat' => $seat]);
-        $this->notify($booking, 'created', $attendee);
+        if ($booking->status === Booking::AWAITING_PAYMENT) {
+            // Nobody is told and nothing is sent until the payment is confirmed.
+            $this->record($booking, 'held', 'attendee:'.$attendee->id, ['until_minutes' => Payments\PaidBookings::HOLD_MINUTES]);
+        } else {
+            $this->record($booking, 'booked', 'attendee:'.$attendee->id, ['seat' => $seat]);
+            $this->notify($booking, 'created', $attendee);
+        }
 
         return $attendee->setRelation('booking', $booking);
     }
@@ -221,14 +238,18 @@ final class BookingService
                 return;
             }
             $this->assertChangeable($booking);
+            $held = $booking->status === Booking::AWAITING_PAYMENT;
             $attendee->update(['status' => BookingAttendee::CANCELLED]);
             $others = $booking->attendees()->where('status', BookingAttendee::CONFIRMED)->exists();
             if (! $others) {
                 $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'attendee', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
             }
             $this->record($booking, 'cancelled', 'attendee:'.$attendee->id, array_filter(['reason' => $reason, 'seat_only' => $others]));
+            app(Payments\PaidBookings::class)->onCancel($booking, $attendee->id, (bool) $booking->eventType?->refund_on_cancel);
             $this->closeVideo($booking, $others ? $attendee->id : null);
-            $this->notify($booking, 'cancelled', $attendee);
+            if (! $held) {
+                $this->notify($booking, 'cancelled', $attendee);
+            }
         });
     }
 
@@ -237,10 +258,14 @@ final class BookingService
         $this->db()->transaction(function () use ($booking, $actor, $reason) {
             $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
             $this->assertChangeable($booking);
+            $held = $booking->status === Booking::AWAITING_PAYMENT;
             $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'host', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
             $this->record($booking, 'cancelled', 'user:'.$actor->id, array_filter(['reason' => $reason]));
+            app(Payments\PaidBookings::class)->onCancel($booking, null, true);
             $this->closeVideo($booking);
-            $this->notify($booking, 'cancelled');
+            if (! $held) {
+                $this->notify($booking, 'cancelled');
+            }
         });
     }
 
@@ -265,6 +290,7 @@ final class BookingService
                 + ($status === Booking::CANCELLED ? ['cancelled_by' => 'host', 'cancel_reason' => $reason] : []));
             $this->record($booking, $action, 'user:'.$actor->id, array_filter(['reason' => $reason]));
             if ($status === Booking::CANCELLED) {
+                app(Payments\PaidBookings::class)->onCancel($booking, null, true);
                 $this->closeVideo($booking);
             }
             $this->notify($booking, $action);
@@ -280,6 +306,9 @@ final class BookingService
         $type = $booking->eventType;
         if ($type->isGroup()) {
             throw new CalendarException('Group sessions cannot be moved. Cancel your seat and book another session.');
+        }
+        if ($booking->status === Booking::AWAITING_PAYMENT) {
+            throw new CalendarException('Pay for this meeting first, or cancel it and pick another time.', 409);
         }
         if ($byAttendee && $booking->reschedule_count >= $type->max_reschedules) {
             throw new CalendarException('This meeting has been moved as many times as allowed. Please contact the host.');
@@ -310,6 +339,27 @@ final class BookingService
             }
             throw $e;
         }
+    }
+
+    /**
+     * The provider confirmed the money (called by PaidBookings inside its transaction, host and booking locked).
+     * Now the meeting is booked: emails, calendar sync and the booking.created and booking.paid webhooks.
+     */
+    public function markPaid(Booking $booking, BookingAttendee $attendee, array $details): void
+    {
+        $type = $booking->eventType;
+        $booking->update(['status' => $type?->requires_approval ? Booking::PENDING : Booking::CONFIRMED, 'sequence' => $booking->sequence + 1]);
+        $this->record($booking, 'paid', 'attendee:'.$attendee->id, $details);
+        app(Webhooks::class)->record($booking, 'booked');
+        $this->notify($booking, 'created', $attendee);
+    }
+
+    /** Not paid in time: the time is free again. */
+    public function expireHold(Booking $booking): void
+    {
+        $booking->update(['status' => Booking::EXPIRED]);
+        $this->record($booking, 'expired', 'payments');
+        $this->closeVideo($booking);
     }
 
     /** After the meeting: completed or no-show. */

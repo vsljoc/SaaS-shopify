@@ -67,7 +67,9 @@ final class Insights
         $since = self::since($period);
         $bookings = Booking::query()->where('workspace_id', $workspace)
             ->when($since, fn ($q) => $q->where('created_at', '>=', $since))
-            ->when($onlyHost, fn ($q) => $q->where('host_id', $onlyHost));
+            ->when($onlyHost, fn ($q) => $q->where('host_id', $onlyHost))
+            // A time held for payment is not a booking until it is paid.
+            ->whereNotIn('status', [Booking::AWAITING_PAYMENT, Booking::EXPIRED]);
         $column = ['type' => 'event_type_id', 'host' => 'host_id', 'page' => 'booking_page_id'][$group];
         $counts = (clone $bookings)->toBase()->selectRaw($column.' as k, status, COUNT(*) as n')->groupBy($column, 'status')->get();
 
@@ -113,6 +115,8 @@ final class Insights
         $totals['rate'] = $totalViews ? round(100 * $totals['booked'] / $totalViews, 1) : null;
         $ended = $totals['completed'] + $totals['no_show'];
         $totals['no_show_rate'] = $ended ? round(100 * $totals['no_show'] / $ended, 1) : null;
+
+        $totals['revenue'] = app(Payments\PaidBookings::class)->revenue($workspace, $since, $onlyHost);
 
         return ['rows' => array_values($rows), 'totals' => $totals, 'views_shown' => $totalViews !== null, 'row_views' => $totalViews !== null && $group !== 'host'];
     }

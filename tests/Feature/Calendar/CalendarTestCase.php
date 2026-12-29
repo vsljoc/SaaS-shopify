@@ -64,6 +64,7 @@ abstract class CalendarTestCase extends TestCase
         (require database_path('migrations/2026_12_26_000001_add_calendar_reminders_and_feeds.php'))->up();
         (require database_path('migrations/2026_12_27_000001_create_calendar_sync.php'))->up();
         (require database_path('migrations/2026_12_29_000001_create_calendar_insights_api_webhooks.php'))->up();
+        (require database_path('migrations/2026_12_30_000001_create_calendar_payments.php'))->up();
         Carbon::setTestNow(Carbon::parse(self::NOW, 'UTC'));
 
         $this->owner = $this->user('Asha', 'asha@example.test');

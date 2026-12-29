@@ -312,6 +312,21 @@
     });
   });
 
+  // Payment settings: show only the chosen provider's key fields.
+  const payForm = $('[data-pay-form]');
+  if (payForm) {
+    const showFields = () => {
+      const chosen = ($('[data-pay-provider]:checked', payForm) || {}).value;
+      $$('[data-pay-fields]', payForm).forEach((box) => {
+        const on = box.dataset.payFields === chosen;
+        box.hidden = !on;
+        $$('input', box).forEach((i) => { i.disabled = !on; i.required = on; });
+      });
+    };
+    $$('[data-pay-provider]', payForm).forEach((r) => r.addEventListener('change', showFields));
+    showFields();
+  }
+
   /* ---------- Chat inbox ---------- */
   // New messages appear within a few seconds without a reload, and a half-written reply stays.
   const inbox = $('[data-inbox]');

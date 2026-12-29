@@ -36,7 +36,7 @@ class EventType extends CalendarModel
         'workspace_id', 'slug', 'title', 'description', 'color', 'kind', 'durations', 'slot_interval', 'schedule_id',
         'location', 'location_details', 'min_notice_minutes', 'max_advance_days', 'buffer_before', 'buffer_after',
         'max_per_day', 'max_per_week', 'seats', 'max_reschedules', 'requires_approval', 'questions',
-        'is_active', 'is_hidden', 'created_by', 'reminders', 'follow_up',
+        'is_active', 'is_hidden', 'created_by', 'reminders', 'follow_up', 'price_minor', 'currency', 'refund_on_cancel',
     ];
 
     /** Reminder emails a host can choose, in minutes before the start. */
@@ -57,6 +57,7 @@ class EventType extends CalendarModel
         'min_notice_minutes' => 'integer', 'max_advance_days' => 'integer', 'buffer_before' => 'integer',
         'buffer_after' => 'integer', 'max_per_day' => 'integer', 'max_per_week' => 'integer',
         'seats' => 'integer', 'max_reschedules' => 'integer', 'schedule_id' => 'integer',
+        'price_minor' => 'integer', 'refund_on_cancel' => 'boolean',
     ];
 
     public function schedule(): BelongsTo
@@ -78,6 +79,17 @@ class EventType extends CalendarModel
     public function isGroup(): bool
     {
         return $this->kind === self::KIND_GROUP;
+    }
+
+    /** Group sessions are free: paid seats are not supported yet. */
+    public function isPaid(): bool
+    {
+        return $this->price_minor !== null && $this->price_minor > 0 && $this->currency !== null && ! $this->isGroup();
+    }
+
+    public function priceLabel(): ?string
+    {
+        return $this->isPaid() ? \App\Services\Calendar\Payments\Money::format($this->price_minor, $this->currency) : null;
     }
 
     public function defaultDuration(): int

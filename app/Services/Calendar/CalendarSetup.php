@@ -71,6 +71,7 @@ final class CalendarSetup
             if ($data['location'] === EventType::LOCATION_VIDEO && $type?->location !== EventType::LOCATION_VIDEO && ! $this->video->availableFor($workspace->id)) {
                 throw ValidationException::withMessages(['location' => 'Built-in video is not available for this workspace. Ask the platform administrator to enable "Built-in video meetings".']);
             }
+            [$priceMinor, $currency] = $this->price($workspace, $data, $type);
             $active = (bool) ($data['is_active'] ?? false);
             if ($active && (! $type || ! $type->is_active)) {
                 $count = EventType::query()->where(['workspace_id' => $workspace->id, 'is_active' => true])->count();
@@ -97,6 +98,8 @@ final class CalendarSetup
                     ? self::reminders((array) ($data['reminders'] ?? [])) : ($type?->reminders ?? [1440, 60]),
                 'follow_up' => (bool) ($data['follow_up'] ?? ($type?->follow_up ?? true)),
                 'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type),
+                'price_minor' => $priceMinor, 'currency' => $currency,
+                'refund_on_cancel' => (bool) ($data['refund_on_cancel'] ?? ($type?->refund_on_cancel ?? true)),
             ];
             if ($type) {
                 $type->update($values);
@@ -146,6 +149,35 @@ final class CalendarSetup
     }
 
     /** @param array<string, array{open?:mixed, ranges?:array}> $days */
+    /** The price in minor units, or null for free. Not sent = keep the current price. */
+    private function price(object $workspace, array $data, ?EventType $type): array
+    {
+        if (! array_key_exists('price', $data)) {
+            return [$type?->price_minor, $type?->currency];
+        }
+        try {
+            $minor = \App\Services\Calendar\Payments\Money::toMinor($data['price']);
+        } catch (\InvalidArgumentException $e) {
+            throw ValidationException::withMessages(['price' => $e->getMessage()]);
+        }
+        if ($minor === null) {
+            return [null, null];
+        }
+        if ($minor < \App\Services\Calendar\Payments\Money::MIN_MINOR || $minor > \App\Services\Calendar\Payments\Money::MAX_MINOR) {
+            throw ValidationException::withMessages(['price' => 'Set a price of at least 1.00, or leave it empty for a free meeting.']);
+        }
+        if ($data['kind'] === EventType::KIND_GROUP) {
+            throw ValidationException::withMessages(['price' => 'Group sessions cannot take payments yet. Leave the price empty.']);
+        }
+        $currency = $data['currency'] ?? 'INR';
+        // A new price needs a payment account; an unchanged one may stay while payments are off.
+        if (($type?->price_minor !== $minor || $type?->currency !== $currency) && ! app(\App\Services\Calendar\Payments\PaidBookings::class)->ready($workspace->id)) {
+            throw ValidationException::withMessages(['price' => 'Connect a payment account and switch payments on before setting a price.']);
+        }
+
+        return [$minor, $currency];
+    }
+
     public function saveSchedule(User $user, object $workspace, string $timezone, array $days): Schedule
     {
         if (! Clock::isValidZone($timezone)) {

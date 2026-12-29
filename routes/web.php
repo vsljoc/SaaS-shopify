@@ -79,6 +79,17 @@ Route::middleware('central')->group(function () {
         Route::get('/analytics/calendar', [$api, 'analytics'])->middleware($key.':analytics:read')->name('analytics');
     });
 
+    // Payment providers confirm paid bookings here. The signature (the workspace's own webhook secret) is the credential.
+    Route::post('/webhooks/calendar-payments/{workspace}', \App\Http\Controllers\CalendarPaymentWebhookController::class)->whereUuid('workspace')
+        ->withoutMiddleware([
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            ValidateCsrfToken::class,
+            \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        ])->middleware('throttle:300,1,cal-pay-hook')->name('calendar.payments.webhook');
+
     // Public booking: no sign-in. Pages and types are found by slug; a booking only by its secret key.
     Route::prefix('/book/{page}')->where(['page' => '[a-z0-9-]{3,60}', 'type' => '[a-z0-9-]{1,60}'])->group(function () {
         Route::get('/', [\App\Http\Controllers\PublicBookingController::class, 'page'])->middleware('throttle:120,1')->name('book.page');
@@ -88,6 +99,7 @@ Route::middleware('central')->group(function () {
     Route::prefix('/booking/{key}')->where(['key' => '[a-f0-9]{48}'])->middleware('throttle:60,1')->group(function () {
         Route::get('/', [\App\Http\Controllers\BookingManageController::class, 'show'])->name('booking.manage');
         Route::post('/cancel', [\App\Http\Controllers\BookingManageController::class, 'cancel'])->middleware('throttle:10,1')->name('booking.cancel');
+        Route::post('/pay', [\App\Http\Controllers\BookingManageController::class, 'pay'])->middleware('throttle:10,1')->name('booking.pay');
         Route::get('/calendar.ics', [\App\Http\Controllers\BookingManageController::class, 'calendar'])->name('booking.calendar');
         Route::get('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'reschedule'])->name('booking.reschedule');
         Route::post('/reschedule', [\App\Http\Controllers\BookingManageController::class, 'rescheduleStore'])->middleware('throttle:10,1')->name('booking.reschedule.store');
@@ -195,6 +207,11 @@ Route::middleware('central')->group(function () {
             Route::post('/pages', [\App\Http\Controllers\CalendarPageController::class, 'store'])->middleware('throttle:20,1')->name('pages.store');
             Route::put('/pages/{page}', [\App\Http\Controllers\CalendarPageController::class, 'update'])->whereNumber('page')->name('pages.update');
             Route::get('/insights', [\App\Http\Controllers\CalendarInsightsController::class, 'index'])->name('insights');
+            Route::get('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'index'])->name('payments');
+            Route::post('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'connect'])->middleware('throttle:10,1')->name('payments.connect');
+            Route::patch('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'toggle'])->name('payments.toggle');
+            Route::delete('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'remove'])->name('payments.remove');
+            Route::post('/payments/{payment}/retry-refund', [\App\Http\Controllers\CalendarPaymentsController::class, 'retryRefund'])->whereNumber('payment')->middleware('throttle:10,1')->name('payments.retry-refund');
             Route::get('/developers', [\App\Http\Controllers\CalendarDevelopersController::class, 'index'])->name('developers');
             Route::post('/developers/keys', [\App\Http\Controllers\CalendarDevelopersController::class, 'storeKey'])->middleware('throttle:10,1')->name('developers.keys.store');
             Route::delete('/developers/keys/{id}', [\App\Http\Controllers\CalendarDevelopersController::class, 'revokeKey'])->whereNumber('id')->name('developers.keys.destroy');
