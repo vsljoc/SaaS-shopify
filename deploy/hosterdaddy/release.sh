@@ -17,7 +17,12 @@ composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader -
 composer check-platform-reqs --no-dev
 php8.3 artisan config:clear
 php8.3 artisan package:discover --ansi
-php8.3 artisan mail:check
+# Production must have real SMTP. A bare-IP staging test (APP_ENV=staging) logs mail instead.
+if grep -qx 'APP_ENV=production' .env; then
+    php8.3 artisan mail:check
+else
+    echo 'Not production: skipping the SMTP check.'
+fi
 php8.3 artisan down --retry=60
 trap 'echo "Release failed. Maintenance stays ON. Fix the error and rerun; do not restart workers yet." >&2' ERR
 php8.3 artisan migrate --force
