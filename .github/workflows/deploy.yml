@@ -1,0 +1,67 @@
+# Deploys main to the HosterDaddy VPS on every push (and on manual "Run workflow").
+# Requires repository secrets: VPS_HOST, VPS_SSH_KEY, VPS_KNOWN_HOSTS (optional: VPS_PORT).
+# Setup: deploy/hosterdaddy/README.md, section 10.
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build frontend
+        run: |
+          npm ci
+          npm run build
+          test -f public/build/manifest.json
+          tar -czf studio-build.tar.gz -C public build
+
+      - name: Configure SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload build and release
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          common=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes)
+          scp "${common[@]}" -P "$VPS_PORT" studio-build.tar.gz "studio@$VPS_HOST:/srv/studio/tmp/studio-build.tar.gz"
+          ssh "${common[@]}" -p "$VPS_PORT" "studio@$VPS_HOST" "bash /srv/studio/app/deploy/hosterdaddy/auto-deploy.sh $GITHUB_SHA"
+
+      - name: Health check
+        if: success()
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -n "$APP_URL" ]; then curl --fail --show-error --retry 5 --retry-delay 5 "$APP_URL/up"; fi
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
