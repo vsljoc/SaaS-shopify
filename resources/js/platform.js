@@ -392,7 +392,11 @@
     const state = $('[data-inbox-state]', inbox);
     const typing = $('[data-inbox-typing]', inbox);
     const reply = $('[data-inbox-reply]', inbox);
+    const presence = $('[data-inbox-presence]', inbox);
     let last = Number(inbox.dataset.last || 0);
+    // Others see "writing a reply" for a few seconds after each keystroke.
+    let keyAt = 0;
+    if (reply) reply.elements.text.addEventListener('input', () => { keyAt = Date.now(); });
     let busy = false;
     let tick = 0;
     if (box) box.scrollTop = box.scrollHeight;
@@ -403,6 +407,7 @@
       try {
         if (inbox.dataset.pollUrl && box) {
           const url = new URL(inbox.dataset.pollUrl, location.href); url.searchParams.set('after', String(last));
+          if (Date.now() - keyAt < 6000 && reply && reply.elements.text.value.trim()) url.searchParams.set('typing', '1');
           const response = await get(url);
           if (response.ok) {
             const data = await response.json();
@@ -413,6 +418,7 @@
             }
             last = data.last;
             if (typing) typing.hidden = !data.typing;
+            if (presence) { presence.hidden = !data.presence; presence.textContent = data.presence || ''; }
             // Someone else assigned, replied or closed: show it, unless this person is using those controls.
             if (state && !state.contains(document.activeElement) && state.innerHTML.trim() !== data.state.trim()) state.innerHTML = data.state;
           }

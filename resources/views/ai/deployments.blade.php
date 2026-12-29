@@ -39,6 +39,20 @@
 </div>
 @foreach ($errors->get('quick_replies.*') as $messages) @foreach ($messages as $message)<p class="alert alert--bad">{{ $message }}</p>@endforeach @endforeach
 </fieldset>
+<fieldset class="ai-setting-card"><legend>Booking</legend>
+@php($bookingValue = $d?->booking_event_type_id ? 'type:'.$d->booking_page_id.':'.$d->booking_event_type_id : ($d?->booking_page_id ? 'page:'.$d->booking_page_id : ''))
+<label>“Book a time” opens<select class="input" name="booking">
+<option value="">No booking button</option>
+@foreach ($bookingPages as $bp)
+<optgroup label="{{ $bp->title }}">
+<option value="page:{{ $bp->id }}" @selected($bookingValue === 'page:'.$bp->id)>{{ $bp->title }}: all meeting types</option>
+@foreach ($bp->eventTypes as $et)<option value="type:{{ $bp->id }}:{{ $et->id }}" @selected($bookingValue === 'type:'.$bp->id.':'.$et->id)>{{ $bp->title }}: {{ $et->title }}</option>@endforeach
+</optgroup>
+@endforeach
+</select></label>
+<p class="hint">Visitors get a “Book a time” button, and asking to book (“can I book a call?”) shows it straight away without using AI credits. Their name and email are filled in for them. Bookings made from the chat appear in it. You can also add a quick reply that opens the booking page.@if ($bookingPages->isEmpty()) Create a booking page in Calendar first.@endif</p>
+@error('booking')<p class="alert alert--bad">{{ $message }}</p>@enderror
+</fieldset>
 @php($hrs = is_string($d?->hours) ? json_decode($d->hours, true) : null)
 <fieldset class="ai-setting-card ai-hours"><legend>Business hours</legend>
 <p><input type="hidden" name="hours_enabled" value="0"><label><input type="checkbox" name="hours_enabled" value="1" @checked($hrs !== null)> Set the hours your team answers chats</label></p>

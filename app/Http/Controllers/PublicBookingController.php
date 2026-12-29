@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PublicBookingRequest;
+use App\Services\Ai\ChatBooking;
 use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\EventType;
 use App\Services\Calendar\BookingService;
@@ -34,9 +35,29 @@ final class PublicBookingController extends Controller
         return EventType::query()->where(['workspace_id' => $page->workspace_id, 'slug' => $slug, 'is_active' => true])->firstOrFail();
     }
 
-    public function page(Request $r, string $page): View
+    /**
+     * A link from the chat carries a single-use id. Its name and email move into the session, and the id is
+     * taken out of the address so it is not kept in history or shared by accident.
+     */
+    private function takeHandoff(Request $r, BookingPage $page): ?RedirectResponse
+    {
+        if (! $r->has('handoff')) {
+            return null;
+        }
+        $handoff = app(ChatBooking::class)->redeem((string) $r->query('handoff'), $page);
+        if ($handoff) {
+            $r->session()->put(ChatBooking::SESSION_KEY, $handoff);
+        }
+
+        return redirect()->to($r->fullUrlWithoutQuery(['handoff']));
+    }
+
+    public function page(Request $r, string $page): View|RedirectResponse
     {
         $page = $this->findPage($page);
+        if ($redirect = $this->takeHandoff($r, $page)) {
+            return $redirect;
+        }
         $this->insights->recordView($r, $page);
 
         return view('book.page', [
@@ -45,10 +66,13 @@ final class PublicBookingController extends Controller
         ]);
     }
 
-    public function event(Request $r, string $page, string $type): View
+    public function event(Request $r, string $page, string $type): View|RedirectResponse
     {
         $page = $this->findPage($page);
         $type = $this->findType($page, $type);
+        if ($redirect = $this->takeHandoff($r, $page)) {
+            return $redirect;
+        }
         $this->insights->recordView($r, $page, $type);
         $q = $r->validate([
             'tz' => ['nullable', 'string', 'max:64'],
@@ -74,6 +98,7 @@ final class PublicBookingController extends Controller
             'calendar' => $calendar, 'start' => $offered ? $start : null, 'startGone' => $start && ! $offered,
             'selected' => $offered ? Carbon::parse($start)->setTimezone($tz) : null, 'seatsLeft' => $offered['seatsLeft'] ?? null,
             'zones' => $zones,
+            'prefill' => ChatBooking::fromSession($r->session()->get(ChatBooking::SESSION_KEY), $page),
         ]);
     }
 
@@ -93,6 +118,15 @@ final class PublicBookingController extends Controller
             return redirect()->route('book.event', ['page' => $page->slug, 'type' => $type->slug, 'tz' => $data['tz'],
                 'duration' => $data['duration'], 'week' => $this->weekOf($data['start'], $data['tz'])])
                 ->withInput($r->except(['start', 'request_id', 'website']))->withErrors(['start' => $e->getMessage()]);
+        }
+
+        // Booked from a chat link: say so in the chat, once.
+        if ($handoff = ChatBooking::fromSession($r->session()->pull(ChatBooking::SESSION_KEY), $page)) {
+            try {
+                app(ChatBooking::class)->booked($handoff['chat_id'], $attendee);
+            } catch (\Throwable $e) {
+                report($e);
+            }
         }
 
         if ($attendee->booking->status === \App\Models\Calendar\Booking::AWAITING_PAYMENT) {

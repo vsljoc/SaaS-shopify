@@ -77,7 +77,7 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->owner = User::create(['name' => 'Asha Owner', 'email' => 'owner@example.test', 'password' => 'password', 'role' => 'customer_owner']);

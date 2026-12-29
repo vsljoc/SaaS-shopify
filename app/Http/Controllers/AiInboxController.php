@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\Ai\AiDatabase;
+use App\Services\Ai\ChatBooking;
 use App\Services\Ai\ChatTeams;
 use App\Services\Push\WebPush;
 use App\Services\Ai\WebChats;
@@ -35,6 +36,8 @@ class AiInboxController extends Controller
             'list' => $this->chatList($workspace, $user, $filter, $search), 'chat' => $chat, 'messages' => $messages,
             'names' => $this->names($messages), 'members' => $chats->members($workspace), 'teams' => app(ChatTeams::class)->list($workspace->id), 'bot' => $chat ? $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->value('name') : null,
             'typing' => $chat && $chats->typing($chat),
+            'presence' => $chat ? $this->presence($chat->id, $user->id, false) : null,
+            'canBook' => $chat && ($d = $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->first()) && app(ChatBooking::class)->target($d) !== null,
         ])->header('Cache-Control', 'private, no-store');
     }
 
@@ -76,7 +79,9 @@ class AiInboxController extends Controller
     public function poll(Request $r, string $chat, WebChats $chats)
     {
         $chat = $chats->chatFor($r->user(), $chat);
-        $after = (int) ($r->validate(['after' => 'nullable|integer|min:0'])['after'] ?? 0);
+        $q = $r->validate(['after' => 'nullable|integer|min:0', 'typing' => 'nullable|boolean']);
+        $after = (int) ($q['after'] ?? 0);
+        $presence = $this->presence($chat->id, $r->user()->id, (bool) ($q['typing'] ?? false));
         $messages = $this->db()->table('ai_chat_messages')->where('chat_id', $chat->id)->where('id', '>', $after)->orderBy('id')->limit(100)->get();
         $workspace = $this->db()->table('workspaces')->where('id', $chat->workspace_id)->first();
 
@@ -84,6 +89,7 @@ class AiInboxController extends Controller
             'html' => $messages->isEmpty() ? '' : view('ai.inbox._messages', ['messages' => $messages, 'names' => $this->names($messages)])->render(),
             'last' => (int) ($messages->max('id') ?? $after),
             'typing' => $chats->typing($chat),
+            'presence' => $presence,
             'state' => view('ai.inbox._state', ['chat' => $chat, 'members' => $chats->members($workspace), 'teams' => app(ChatTeams::class)->list($workspace->id)])->render(),
         ])->header('Cache-Control', 'private, no-store');
     }
@@ -120,6 +126,48 @@ class AiInboxController extends Controller
         $chats->assignTeam($chat, $r->validate(['team_id' => 'nullable|uuid'])['team_id'] ?? null);
 
         return $this->back($chat);
+    }
+
+    /** Posts a "Book a time" button into the chat from a team member. */
+    public function booking(Request $r, string $chat, WebChats $chats, ChatBooking $booking)
+    {
+        $chat = $chats->chatFor($r->user(), $chat);
+        $d = $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->first();
+        abort_unless($d && $booking->target($d), 422);
+        $booking->offer($chat->id, $r->user()->id);
+
+        return $this->back($chat);
+    }
+
+    /**
+     * Marks this person as looking at the chat and says who else is: "Ravi is writing a reply" or "Mia is here".
+     * Seen in the last 20 seconds counts as here; a keystroke in the last 8 as writing.
+     */
+    private function presence(string $chat, int $userId, bool $typing): ?string
+    {
+        $values = ['seen_at' => now()] + ($typing ? ['typing_at' => now()] : []);
+        if ($this->db()->table('ai_chat_viewers')->where(['chat_id' => $chat, 'user_id' => $userId])->exists()) {
+            $this->db()->table('ai_chat_viewers')->where(['chat_id' => $chat, 'user_id' => $userId])->update($values + ($typing ? [] : ['typing_at' => null]));
+        } else {
+            $this->db()->table('ai_chat_viewers')->insert($values + ['chat_id' => $chat, 'user_id' => $userId]);
+        }
+        $others = $this->db()->table('ai_chat_viewers as v')->join('users as u', 'u.id', '=', 'v.user_id')->where('v.chat_id', $chat)
+            ->where('v.user_id', '!=', $userId)->where('v.seen_at', '>', now()->subSeconds(20))->orderBy('u.name')->get(['u.name', 'v.typing_at']);
+        if ($others->isEmpty()) {
+            return null;
+        }
+        $first = fn ($n) => \Illuminate\Support\Str::before(trim((string) $n), ' ') ?: 'Someone';
+        $writing = $others->filter(fn ($o) => $o->typing_at && now()->subSeconds(8)->lt($o->typing_at))->map(fn ($o) => $first($o->name));
+        $here = $others->map(fn ($o) => $first($o->name))->diff($writing);
+        $parts = [];
+        if ($writing->isNotEmpty()) {
+            $parts[] = $writing->join(', ', ' and ').($writing->count() === 1 ? ' is' : ' are').' writing a reply';
+        }
+        if ($here->isNotEmpty()) {
+            $parts[] = $here->join(', ', ' and ').($here->count() === 1 ? ' is' : ' are').' also here';
+        }
+
+        return implode(' · ', $parts).'.';
     }
 
     /** Chats waiting for this person, for the badge in the menu. */

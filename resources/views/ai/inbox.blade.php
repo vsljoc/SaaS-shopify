@@ -33,10 +33,12 @@
         </header>
         <div class="inbox__messages" data-inbox-messages role="log" aria-live="polite">@include('ai.inbox._messages')</div>
         <p class="inbox__typing" data-inbox-typing @if (! $typing) hidden @endif>The AI is writing a reply…</p>
+        <p class="inbox__presence" data-inbox-presence role="status" @if (! $presence) hidden @endif>{{ $presence }}</p>
+        @if ($canBook)<form method="POST" action="{{ route('ai.inbox.booking', $chat->id) }}" id="inbox-booking" hidden>@csrf</form>@endif
         <form method="POST" action="{{ route('ai.inbox.reply', $chat->id) }}" class="inbox__reply" data-inbox-reply>@csrf
             <label class="sr-only" for="inbox-reply">Your reply</label>
             <textarea class="input" id="inbox-reply" name="text" rows="3" maxlength="5000" required placeholder="Write a reply…"></textarea>
-            <div><button class="btn">Send</button><span class="hint" data-inbox-error role="status">@if ($chat->mode === 'ai') Replying takes the chat over from the AI. @endif</span></div>
+            <div><button class="btn">Send</button>@if ($canBook)<button class="btn btn--secondary" type="submit" form="inbox-booking">Send booking link</button>@endif<span class="hint" data-inbox-error role="status">@if ($chat->mode === 'ai') Replying takes the chat over from the AI. @endif</span></div>
         </form>
         @else
         <div class="inbox__empty"><x-icon name="chat" /><p>{{ $list->isEmpty() ? 'No chats here yet. They appear when visitors write to your website chatbot.' : 'Choose a chat to read it and reply.' }}</p></div>

@@ -19,7 +19,11 @@ class AiWidgetController extends Controller
             $r->validate(['origin' => 'required|string|max:255']);
             $d = $deployments->available($deployment, $r->input('origin'));
 
-            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => WebChats::quickReplies($d)])
+            // A booking button only shows while its booking page is live.
+            $canBook = app(\App\Services\Ai\ChatBooking::class)->target($d) !== null;
+            $quick = array_values(array_filter(WebChats::quickReplies($d), fn ($q) => $q['type'] !== 'booking' || $canBook));
+
+            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => $quick])
                 ->header('Cache-Control', 'no-store')
                 ->header('Referrer-Policy', 'no-referrer')
                 ->header('X-Content-Type-Options', 'nosniff')
@@ -94,6 +98,14 @@ class AiWidgetController extends Controller
         $chats->askForPerson($d, $chat, $team);
 
         return response()->json(['ok' => true]);
+    }
+
+    /** A single-use booking link carrying this visitor's name and email. */
+    public function chatBooking(Request $r, string $deployment, WebChats $chats, \App\Services\Ai\ChatBooking $booking)
+    {
+        [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
+
+        return response()->json(['url' => $booking->link($d, $chat)]);
     }
 
     public function chatForget(Request $r, string $deployment, WebChats $chats)

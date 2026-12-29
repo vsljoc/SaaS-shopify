@@ -59,7 +59,8 @@ class WidgetDeployments
             } else {
                 $hourValues = [];
             }
-            $values = $hourValues + ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now(),
+            $bookingValues = array_key_exists('booking', $data) ? app(ChatBooking::class)->parse($a->workspace_id, $data['booking']) : [];
+            $values = $bookingValues + $hourValues + ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now(),
                 'ai_replies' => (bool) ($data['ai_replies'] ?? $old->ai_replies ?? true), 'ask_name' => $data['ask_name'] ?? $old->ask_name ?? 'optional', 'ask_email' => $data['ask_email'] ?? $old->ask_email ?? 'optional',
                 'handover_message' => array_key_exists('handover_message', $data) ? (trim((string) $data['handover_message']) ?: null) : ($old->handover_message ?? null),
                 'quick_replies' => json_encode(array_key_exists('quick_replies', $data) ? $this->quickReplies($data['quick_replies'] ?? []) : ($old ? WebChats::quickReplies($old) : WebChats::defaultQuickReplies()))];

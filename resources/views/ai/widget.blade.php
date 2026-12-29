@@ -3,7 +3,7 @@
 <body class="theme-{{ $deployment->theme }}" data-widget data-origin="{{ $deployment->origin }}"
     data-url-start="{{ route('ai.widget.chat.start', $deployment->id) }}" data-url-poll="{{ route('ai.widget.chat.poll', $deployment->id) }}"
     data-url-send="{{ route('ai.widget.chat.send', $deployment->id) }}" data-url-details="{{ route('ai.widget.chat.details', $deployment->id) }}"
-    data-url-person="{{ route('ai.widget.chat.person', $deployment->id) }}" data-url-forget="{{ route('ai.widget.chat.forget', $deployment->id) }}">
+    data-url-person="{{ route('ai.widget.chat.person', $deployment->id) }}" data-url-booking="{{ route('ai.widget.chat.booking', $deployment->id) }}" data-url-forget="{{ route('ai.widget.chat.forget', $deployment->id) }}">
 <header><div><strong>{{ $deployment->name }}</strong><span>{{ $deployment->ai_replies ? 'AI assistant · a person can take over' : 'We reply here as soon as we can' }}</span></div><button type="button" data-close aria-label="Close chat">×</button></header>
 <p class="away" data-away hidden></p>
 <main id="messages" role="log" aria-live="polite" aria-relevant="additions"><p class="bubble">{{ $deployment->greeting }}</p></main>
@@ -30,5 +30,5 @@
 </form>
 <form data-question-form hidden><label class="sr-only" for="question">Your message</label><textarea id="question" name="question" maxlength="2000" rows="2" required placeholder="Write a message…"></textarea><button type="button" data-send-button>Send</button></form>
 <p data-status class="status" role="status">Connecting to the website…</p>
-<footer><span><button type="button" data-person hidden>Talk to a person</button><button type="button" data-forget hidden>Delete chat</button></span><span>Powered by Studio</span></footer>
+<footer><span><button type="button" data-book hidden>Book a time</button><button type="button" data-person hidden>Talk to a person</button><button type="button" data-forget hidden>Delete chat</button></span><span>Powered by Studio</span></footer>
 </body></html>

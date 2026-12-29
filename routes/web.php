@@ -54,6 +54,7 @@ Route::middleware('central')->group(function () {
                 Route::post('/details', [\App\Http\Controllers\AiWidgetController::class, 'chatDetails'])->middleware('throttle:20,1,chat-other')->name('details');
                 Route::post('/person', [\App\Http\Controllers\AiWidgetController::class, 'chatPerson'])->middleware('throttle:20,1,chat-other')->name('person');
                 Route::post('/forget', [\App\Http\Controllers\AiWidgetController::class, 'chatForget'])->middleware('throttle:20,1,chat-other')->name('forget');
+                Route::post('/booking', [\App\Http\Controllers\AiWidgetController::class, 'chatBooking'])->middleware('throttle:10,1,chat-booking')->name('booking');
             });
         });
     });
@@ -168,6 +169,7 @@ Route::middleware('central')->group(function () {
                 Route::post('/mode', [\App\Http\Controllers\AiInboxController::class, 'mode'])->name('mode');
                 Route::post('/assign', [\App\Http\Controllers\AiInboxController::class, 'assign'])->name('assign');
                 Route::post('/team', [\App\Http\Controllers\AiInboxController::class, 'team'])->name('team');
+                Route::post('/booking', [\App\Http\Controllers\AiInboxController::class, 'booking'])->middleware('throttle:10,1')->name('booking');
                 Route::post('/status', [\App\Http\Controllers\AiInboxController::class, 'status'])->name('status');
                 Route::delete('/', [\App\Http\Controllers\AiInboxController::class, 'destroy'])->name('destroy');
             });

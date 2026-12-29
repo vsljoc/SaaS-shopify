@@ -34,9 +34,9 @@ class WebChats
 
     public const ASK = ['off' => 'Do not ask', 'optional' => 'Optional', 'required' => 'Required'];
 
-    public const QUICK_TYPES = ['message' => 'Sends a message', 'link' => 'Opens a page', 'person' => 'Asks for a person'];
+    public const QUICK_TYPES = ['message' => 'Sends a message', 'link' => 'Opens a page', 'person' => 'Asks for a person', 'booking' => 'Opens the booking page'];
 
-    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams) {}
+    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams, private ChatBooking $booking) {}
 
     public static function defaultQuickReplies(): array
     {
@@ -99,6 +99,7 @@ class WebChats
                 'role' => $m->role,
                 'text' => $m->body,
                 'author' => $m->role === 'agent' ? ($names[$m->user_id] ?? 'Team') : null,
+                'action' => $m->action ?? null,
                 'sources' => array_map(fn ($c) => ['title' => (string) ($c['title'] ?? ''), 'quote' => (string) ($c['quote'] ?? '')], json_decode($m->citations ?? '[]', true) ?: []),
             ])->all(),
             'typing' => $this->typing($chat),
@@ -108,6 +109,7 @@ class WebChats
             // Teams to choose from when asking for a person, and the hours while the team is away.
             'teams' => $chat->mode === 'ai' ? $this->teams->public($chat->workspace_id) : [],
             'away' => ($h = BusinessHours::for($d))->open() ? null : $h->summary(),
+            'booking' => $this->booking->target($d) !== null,
         ];
     }
 
@@ -145,6 +147,9 @@ class WebChats
             if ($chat->mode === 'ai') {
                 if (! $d->ai_replies || self::wantsPerson($text)) {
                     $after = $this->handover($d, $chat, $values);
+                } elseif (ChatBooking::wantsBooking($text) && $this->booking->target($d)) {
+                    // A wish to book gets the booking button straight away, without spending AI credits.
+                    $this->booking->offer($chat->id);
                 } else {
                     $values['ai_typing_at'] = now();
                     AnswerWebChat::dispatch($id)->afterCommit();
@@ -422,6 +427,8 @@ class WebChats
 
     public function prune(): int
     {
+        $this->db()->table('ai_chat_viewers')->where('seen_at', '<', now()->subDay())->delete();
+        $this->db()->table('ai_chat_handoffs')->where('expires_at', '<', now()->subDay())->delete();
         $ids = $this->db()->table('ai_chats')->where('last_message_at', '<', now()->subDays(config('ai_widget.chat_retention_days')))->limit(1000)->pluck('id');
         if ($ids->isEmpty()) {
             return 0;

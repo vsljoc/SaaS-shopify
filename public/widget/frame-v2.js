@@ -6,7 +6,7 @@
     const form = $('[data-question-form]'), panel = $('[data-consent-panel]'), consent = $('[data-consent]'), start = $('[data-start]');
     const status = $('[data-status]'), messages = $('#messages'), typing = $('[data-typing]'), quick = $('[data-quick]');
     const details = $('[data-details]'), person = $('[data-person]'), forget = $('[data-forget]');
-    const teams = $('[data-teams]'), teamList = $('[data-team-list]'), away = $('[data-away]');
+    const teams = $('[data-teams]'), teamList = $('[data-team-list]'), away = $('[data-away]'), book = $('[data-book]');
     const key = 'studio-chat:' + deployment;
     // Storage can be blocked in a third-party frame; the chat then lasts for this page only.
     const store = { get() { try { return localStorage.getItem(key); } catch (_) { return null; } }, set(v) { try { v ? localStorage.setItem(key, v) : localStorage.removeItem(key); } catch (_) { } } };
@@ -46,6 +46,7 @@
         const group = document.createElement('article'); group.className = 'msg msg--' + m.role;
         if (m.role === 'ai' || m.role === 'agent') { const who = document.createElement('small'); who.textContent = m.role === 'ai' ? 'AI assistant' : m.author; group.append(who); }
         const p = document.createElement('p'); p.className = 'bubble' + (m.role === 'visitor' ? ' visitor' : '') + (m.role === 'system' ? ' note' : ''); p.append(linked(m.text)); group.append(p);
+        if (m.action === 'booking') { const b = document.createElement('button'); b.type = 'button'; b.className = 'action'; b.dataset.booking = '1'; b.textContent = 'Choose a time'; group.append(b); }
         for (const s of m.sources || []) {
             const d = document.createElement('details'), t = document.createElement('summary'), q = document.createElement('blockquote');
             t.textContent = 'Source: ' + s.title; q.textContent = s.quote; d.append(t, q); group.append(d);
@@ -65,6 +66,7 @@
         typing.hidden = !next.typing;
         quick.hidden = wrote;
         person.hidden = next.mode !== 'ai';
+        book.hidden = !next.booking;
         if (next.mode !== 'ai') teams.hidden = true;
         away.hidden = !next.away;
         if (next.away) away.textContent = 'Our team is away. We reply ' + next.away + '.';
@@ -104,7 +106,7 @@
     function reset(text) {
         clearTimeout(timer); token = null; store.set(null); last = 0; wrote = false; state = null; sending = null; unread = 0;
         messages.querySelectorAll('article').forEach(a => a.remove());
-        form.hidden = true; details.hidden = true; quick.hidden = true; person.hidden = true; forget.hidden = true; typing.hidden = true; teams.hidden = true; away.hidden = true;
+        form.hidden = true; details.hidden = true; quick.hidden = true; person.hidden = true; forget.hidden = true; typing.hidden = true; teams.hidden = true; away.hidden = true; book.hidden = true;
         panel.hidden = false; consent.checked = false; start.disabled = true;
         status.textContent = text || '';
         tell({ type: 'studio-chat-state', active: false, unread: 0 });
@@ -160,9 +162,22 @@
     teamList.addEventListener('click', e => { const b = e.target.closest('button[data-team]'); if (b) askPerson(b.dataset.team); });
     $('[data-team-any]').addEventListener('click', () => askPerson(null));
     person.addEventListener('click', () => askPerson());
+
+    // The booking page opens in a new tab with the visitor's name and email filled in. The tab is opened
+    // during the click, so popup blockers allow it, then sent to the single-use link.
+    async function openBooking() {
+        if (!token) return;
+        const tab = window.open('about:blank', '_blank');
+        try {
+            const data = await post(root.dataset.urlBooking);
+            if (tab) { tab.opener = null; tab.location.href = data.url; } else { location.assign(data.url); }
+        } catch (error) { if (tab) tab.close(); status.textContent = error.message; }
+    }
+    book.addEventListener('click', openBooking);
+    messages.addEventListener('click', e => { if (e.target.closest('button[data-booking]')) openBooking(); });
     quick.addEventListener('click', e => {
         const b = e.target.closest('button[data-quick-type]'); if (!b) return;
-        if (b.dataset.quickType === 'person') askPerson(); else send(b.dataset.value || b.textContent.trim());
+        if (b.dataset.quickType === 'person') askPerson(); else if (b.dataset.quickType === 'booking') openBooking(); else send(b.dataset.value || b.textContent.trim());
     });
 
     details.addEventListener('submit', e => e.preventDefault());
