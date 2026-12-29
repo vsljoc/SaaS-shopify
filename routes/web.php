@@ -154,8 +154,8 @@ Route::middleware('central')->group(function () {
         });
         Route::prefix('/ai/inbox')->name('ai.inbox.')->group(function () {
             Route::get('/', [\App\Http\Controllers\AiInboxController::class, 'index'])->name('index');
-            Route::get('/list', [\App\Http\Controllers\AiInboxController::class, 'listPartial'])->middleware('throttle:60,1')->name('list');
-            Route::get('/count', [\App\Http\Controllers\AiInboxController::class, 'count'])->middleware('throttle:60,1')->name('count');
+            Route::get('/list', [\App\Http\Controllers\AiInboxController::class, 'listPartial'])->middleware(['throttle:60,1', 'session.readonly'])->name('list');
+            Route::get('/count', [\App\Http\Controllers\AiInboxController::class, 'count'])->middleware(['throttle:60,1', 'session.readonly'])->name('count');
             Route::get('/settings', [\App\Http\Controllers\AiInboxController::class, 'settings'])->name('settings');
             Route::post('/teams', [\App\Http\Controllers\AiInboxController::class, 'saveTeam'])->middleware('throttle:20,1')->name('teams.store');
             Route::put('/teams/{team}', [\App\Http\Controllers\AiInboxController::class, 'saveTeam'])->whereUuid('team')->middleware('throttle:20,1')->name('teams.update');
@@ -164,7 +164,7 @@ Route::middleware('central')->group(function () {
             Route::post('/push', [\App\Http\Controllers\AiInboxController::class, 'subscribe'])->middleware('throttle:10,1')->name('push.subscribe');
             Route::delete('/push', [\App\Http\Controllers\AiInboxController::class, 'unsubscribe'])->middleware('throttle:10,1')->name('push.unsubscribe');
             Route::prefix('/chats/{chat}')->whereUuid('chat')->group(function () {
-                Route::get('/poll', [\App\Http\Controllers\AiInboxController::class, 'poll'])->middleware('throttle:120,1')->name('poll');
+                Route::get('/poll', [\App\Http\Controllers\AiInboxController::class, 'poll'])->middleware(['throttle:120,1', 'session.readonly'])->name('poll');
                 Route::post('/reply', [\App\Http\Controllers\AiInboxController::class, 'reply'])->middleware('throttle:60,1')->name('reply');
                 Route::post('/mode', [\App\Http\Controllers\AiInboxController::class, 'mode'])->name('mode');
                 Route::post('/assign', [\App\Http\Controllers\AiInboxController::class, 'assign'])->name('assign');
@@ -235,10 +235,11 @@ Route::middleware('central')->group(function () {
         Route::get('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'index'])->name('ai.assistants.index');
         Route::post('/ai/assistants', [\App\Http\Controllers\AiAssistantController::class, 'save'])->middleware('throttle:10,1')->name('ai.assistants.store');
         Route::put('/ai/assistants/{id}', [\App\Http\Controllers\AiAssistantController::class, 'save'])->whereUuid('id')->name('ai.assistants.update');
-        Route::get('/ai/balance', [\App\Http\Controllers\AiUsageController::class, 'balance'])->name('ai.balance');
+        // Background refreshes read the session but never write it, so they cannot eat one-time messages.
+        Route::get('/ai/balance', [\App\Http\Controllers\AiUsageController::class, 'balance'])->middleware('session.readonly')->name('ai.balance');
         Route::get('/ai/usage', [\App\Http\Controllers\AiUsageController::class, 'index'])->name('ai.usage');
         Route::post('/ai/purchase', [\App\Http\Controllers\AiUsageController::class, 'purchase'])->middleware('throttle:5,1')->name('ai.purchase');
-        Route::get('/wallet/balance', [\App\Http\Controllers\WalletController::class, 'balance'])->name('wallet.balance');
+        Route::get('/wallet/balance', [\App\Http\Controllers\WalletController::class, 'balance'])->middleware('session.readonly')->name('wallet.balance');
         Route::prefix('platform/ai')->name('platform.ai.')->middleware('can:manage-billing-catalog')->group(function () {
             Route::get('/', [\App\Http\Controllers\PlatformAiController::class, 'index'])->name('index');
             Route::post('/credentials', [\App\Http\Controllers\PlatformAiController::class, 'credential'])->name('credentials.store');
