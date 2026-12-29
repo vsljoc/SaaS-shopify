@@ -1,0 +1,25 @@
+[Unit]
+Description=Studio scheduled tasks
+After=network.target postgresql.service studio-redis.service
+Requires=studio-redis.service
+
+[Service]
+User=studio
+Group=studio
+WorkingDirectory=/srv/studio/app
+ExecStart=/usr/bin/php8.3 -d memory_limit=384M artisan schedule:work
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=180
+MemoryMax=512M
+CPUQuota=75%
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/studio/app/storage /srv/studio/app/bootstrap/cache /srv/studio/tmp
+
+[Install]
+WantedBy=multi-user.target
