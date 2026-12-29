@@ -102,6 +102,9 @@ final class WebPush
 
     // ---- Subscriptions ------------------------------------------------------------------------
 
+    /** Browsers one user can get alerts on. */
+    public const MAX_PER_USER = 10;
+
     public static function allowedEndpoint(string $endpoint): bool
     {
         $p = parse_url($endpoint);
@@ -141,6 +144,9 @@ final class WebPush
         } else {
             $this->db()->table('web_push_subscriptions')->insert($values + ['endpoint_hash' => $hash, 'created_at' => now()]);
         }
+        // Each alert goes to every browser of the user, so keep only the most recent few.
+        $keep = $this->db()->table('web_push_subscriptions')->where('user_id', $userId)->orderByDesc('updated_at')->orderByDesc('id')->limit(self::MAX_PER_USER)->pluck('id');
+        $this->db()->table('web_push_subscriptions')->where('user_id', $userId)->whereNotIn('id', $keep)->delete();
     }
 
     public function unsubscribe(int $userId, string $endpoint): void

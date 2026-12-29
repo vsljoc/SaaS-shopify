@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['central' => EnsureCentralDomain::class, 'session.readonly' => \App\Http\Middleware\ReadOnlySession::class]);
         $middleware->append(\App\Http\Middleware\ReportSuspiciousResponses::class);
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -720,4 +720,20 @@ class AiWebChatTest extends TestCase
         $this->get('/ai/assistants/'.$this->assistantId.'/deployments')->assertOk()->assertSee('This month:')->assertSee('0.4 of 100 credits', false);
         $this->get('/ai/inbox?workspace='.$this->workspace->id.'&chat='.$this->chat()->id)->assertOk()->assertSee('1 reply · 0.4 credits');
     }
+
+    public function test_one_user_keeps_only_their_most_recent_push_browsers(): void
+    {
+        $push = app(\App\Services\Push\WebPush::class);
+        $conf = dirname(PHP_BINARY).'/extras/ssl/openssl.cnf';
+        $ec = openssl_pkey_get_details(openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1'] + (PHP_OS_FAMILY === 'Windows' && is_file($conf) ? ['config' => $conf] : [])))['ec'];
+        $keys = ['p256dh' => \App\Services\Push\WebPush::b64("\x04".str_pad($ec['x'], 32, "\0", STR_PAD_LEFT).str_pad($ec['y'], 32, "\0", STR_PAD_LEFT)), 'auth' => \App\Services\Push\WebPush::b64(random_bytes(16))];
+        for ($i = 1; $i <= \App\Services\Push\WebPush::MAX_PER_USER + 3; $i++) {
+            $push->subscribe($this->owner->id, ['endpoint' => 'https://fcm.googleapis.com/fcm/send/b'.$i, 'keys' => $keys], 'Browser '.$i);
+            $this->travel(1)->seconds();
+        }
+        $left = DB::table('web_push_subscriptions')->where('user_id', $this->owner->id)->pluck('endpoint');
+        $this->assertCount(\App\Services\Push\WebPush::MAX_PER_USER, $left);
+        $this->assertNotContains('https://fcm.googleapis.com/fcm/send/b1', $left);
+        $this->assertContains('https://fcm.googleapis.com/fcm/send/b13', $left);
+    }
 }
