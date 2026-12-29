@@ -63,8 +63,14 @@ Commit/review these deployment files and push them to your intended deployment
 branch first. Do not commit `.env` or credentials. On the VPS:
 
 ```bash
-sudo -u studio -H git clone --branch main git@github.com:vsljoc/SaaS-shopify.git /srv/studio/app
+sudo -u studio -H git clone --branch main https://github.com/vsljoc/SaaS-shopify.git /srv/studio/app
+sudo -u studio -H git -C /srv/studio/app config core.fileMode false
 ```
+
+The second line stops the permission changes below from counting as local edits,
+which would otherwise make the automatic deploy (section 10) refuse to run. The
+repository is public, so HTTPS needs no key; if you make it private, use the
+deploy key below and the `git@github.com:` URL instead.
 
 For a private repository, first create a key for the `studio` user and add its
 public half in GitHub → repository → Settings → Deploy keys (read-only, no write):
