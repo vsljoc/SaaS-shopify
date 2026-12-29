@@ -89,8 +89,9 @@ class AiWidgetController extends Controller
 
     public function chatPerson(Request $r, string $deployment, WebChats $chats)
     {
+        $team = $r->validate(['team' => 'nullable|uuid'])['team'] ?? null;
         [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
-        $chats->askForPerson($d, $chat);
+        $chats->askForPerson($d, $chat, $team);
 
         return response()->json(['ok' => true]);
     }

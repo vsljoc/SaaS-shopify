@@ -11,6 +11,15 @@
             @foreach ($members as $m)<option value="{{ $m->id }}" @selected((int) $chat->assigned_user_id === (int) $m->id)>{{ $m->name }}</option>@endforeach
         </select>
     </form>
+    @if (($teams ?? collect())->isNotEmpty())
+    <form method="POST" action="{{ route('ai.inbox.team', $chat->id) }}">@csrf
+        <label class="sr-only" for="team-{{ $chat->id }}">Team</label>
+        <select class="input" id="team-{{ $chat->id }}" name="team_id" data-inbox-autosubmit>
+            <option value="">No team</option>
+            @foreach ($teams as $t)<option value="{{ $t->id }}" @selected($chat->team_id === $t->id)>{{ $t->name }}</option>@endforeach
+        </select>
+    </form>
+    @endif
     @if ($chat->status === 'open')
         <form method="POST" action="{{ route('ai.inbox.mode', $chat->id) }}">@csrf
             @if ($chat->mode === 'ai')<input type="hidden" name="mode" value="human"><button class="btn btn--secondary">Take over</button>

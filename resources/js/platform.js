@@ -37,6 +37,20 @@
           wallet.title = 'Available to spend after security hold and reserved withdrawals';
         } catch (_) { if (wallet.textContent === '…') wallet.textContent = 'Unavailable'; }
       }
+      // Chats waiting for this person: a badge in the menu and a count in the tab title.
+      const badge = document.querySelector('[data-inbox-count]');
+      if (badge) {
+        try {
+          const response = await fetch(badge.dataset.inboxCount, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error('unavailable');
+          const n = Number((await response.json()).count) || 0;
+          badge.hidden = n === 0;
+          badge.textContent = n > 99 ? '99+' : String(n);
+          badge.setAttribute('aria-label', n + (n === 1 ? ' chat needs' : ' chats need') + ' a reply');
+          document.title = document.title.replace(/^\(\d+\+?\) /, '');
+          if (n > 0) document.title = '(' + badge.textContent + ') ' + document.title;
+        } catch (_) { /* keep the last count */ }
+      }
     } finally { balancesBusy = false; }
   }
   window.addEventListener('focus', refreshBalances);
@@ -325,6 +339,48 @@
     };
     $$('[data-pay-provider]', payForm).forEach((r) => r.addEventListener('change', showFields));
     showFields();
+  }
+
+  /* ---------- Chat inbox: push notifications in this browser ---------- */
+  const pushBox = document.querySelector('[data-push]');
+  if (pushBox) {
+    const stateText = pushBox.querySelector('[data-push-state]'), on = pushBox.querySelector('[data-push-on]'), off = pushBox.querySelector('[data-push-off]');
+    const token = pushBox.dataset.csrf || '';
+    const send = (method, body) => fetch(pushBox.dataset.subscribe, { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(body) });
+    const keyBytes = (b64) => { const s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - b64.length % 4) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+    const show = (text, sub) => { stateText.textContent = text; on.hidden = sub !== false; off.hidden = sub !== true; };
+    async function current() {
+      const reg = await navigator.serviceWorker.getRegistration(pushBox.dataset.sw);
+      return reg ? reg.pushManager.getSubscription() : null;
+    }
+    (async () => {
+      if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { show('This browser cannot show notifications from this address. Open the site over HTTPS to use them.', null); return; }
+      if (Notification.permission === 'denied') { show('Notifications are blocked for this site in your browser settings.', null); return; }
+      const sub = await current().catch(() => null);
+      show(sub ? 'Notifications are on in this browser.' : 'Notifications are off in this browser.', !!sub);
+    })();
+    on.addEventListener('click', async () => {
+      on.disabled = true;
+      try {
+        if (await Notification.requestPermission() !== 'granted') { show('Notifications were not allowed.', null); return; }
+        const reg = await navigator.serviceWorker.register(pushBox.dataset.sw);
+        await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(pushBox.dataset.key) });
+        const response = await send('POST', sub.toJSON());
+        if (!response.ok) { await sub.unsubscribe(); throw new Error('rejected'); }
+        show('Notifications are on in this browser.', true);
+      } catch (_) { show('Notifications could not be turned on. Try again, or use another browser.', false); }
+      finally { on.disabled = false; }
+    });
+    off.addEventListener('click', async () => {
+      off.disabled = true;
+      try {
+        const sub = await current();
+        if (sub) { await send('DELETE', { endpoint: sub.endpoint }); await sub.unsubscribe(); }
+        show('Notifications are off in this browser.', false);
+      } catch (_) { show('Notifications could not be turned off. Try again.', true); }
+      finally { off.disabled = false; }
+    });
   }
 
   /* ---------- Chat inbox ---------- */

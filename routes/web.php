@@ -154,11 +154,20 @@ Route::middleware('central')->group(function () {
         Route::prefix('/ai/inbox')->name('ai.inbox.')->group(function () {
             Route::get('/', [\App\Http\Controllers\AiInboxController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\AiInboxController::class, 'listPartial'])->middleware('throttle:60,1')->name('list');
+            Route::get('/count', [\App\Http\Controllers\AiInboxController::class, 'count'])->middleware('throttle:60,1')->name('count');
+            Route::get('/settings', [\App\Http\Controllers\AiInboxController::class, 'settings'])->name('settings');
+            Route::post('/teams', [\App\Http\Controllers\AiInboxController::class, 'saveTeam'])->middleware('throttle:20,1')->name('teams.store');
+            Route::put('/teams/{team}', [\App\Http\Controllers\AiInboxController::class, 'saveTeam'])->whereUuid('team')->middleware('throttle:20,1')->name('teams.update');
+            Route::delete('/teams/{team}', [\App\Http\Controllers\AiInboxController::class, 'deleteTeam'])->whereUuid('team')->name('teams.destroy');
+            Route::put('/alerts', [\App\Http\Controllers\AiInboxController::class, 'saveAlerts'])->name('alerts');
+            Route::post('/push', [\App\Http\Controllers\AiInboxController::class, 'subscribe'])->middleware('throttle:10,1')->name('push.subscribe');
+            Route::delete('/push', [\App\Http\Controllers\AiInboxController::class, 'unsubscribe'])->middleware('throttle:10,1')->name('push.unsubscribe');
             Route::prefix('/chats/{chat}')->whereUuid('chat')->group(function () {
                 Route::get('/poll', [\App\Http\Controllers\AiInboxController::class, 'poll'])->middleware('throttle:120,1')->name('poll');
                 Route::post('/reply', [\App\Http\Controllers\AiInboxController::class, 'reply'])->middleware('throttle:60,1')->name('reply');
                 Route::post('/mode', [\App\Http\Controllers\AiInboxController::class, 'mode'])->name('mode');
                 Route::post('/assign', [\App\Http\Controllers\AiInboxController::class, 'assign'])->name('assign');
+                Route::post('/team', [\App\Http\Controllers\AiInboxController::class, 'team'])->name('team');
                 Route::post('/status', [\App\Http\Controllers\AiInboxController::class, 'status'])->name('status');
                 Route::delete('/', [\App\Http\Controllers\AiInboxController::class, 'destroy'])->name('destroy');
             });

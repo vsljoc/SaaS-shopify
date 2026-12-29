@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Ai;
 
 use App\Jobs\AnswerWebChat;
+use App\Jobs\SendWebPush;
 use App\Mail\WebChatAlertMail;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
@@ -35,7 +36,7 @@ class WebChats
 
     public const QUICK_TYPES = ['message' => 'Sends a message', 'link' => 'Opens a page', 'person' => 'Asks for a person'];
 
-    public function __construct(private WidgetDeployments $deployments) {}
+    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams) {}
 
     public static function defaultQuickReplies(): array
     {
@@ -104,6 +105,9 @@ class WebChats
             'mode' => $chat->mode,
             'status' => $chat->status,
             'details' => $this->details($d, $chat),
+            // Teams to choose from when asking for a person, and the hours while the team is away.
+            'teams' => $chat->mode === 'ai' ? $this->teams->public($chat->workspace_id) : [],
+            'away' => ($h = BusinessHours::for($d))->open() ? null : $h->summary(),
         ];
     }
 
@@ -145,9 +149,12 @@ class WebChats
                     $values['ai_typing_at'] = now();
                     AnswerWebChat::dispatch($id)->afterCommit();
                 }
-            } elseif (! $chat->alerted_at || now()->subMinutes(self::ALERT_GAP_MINUTES)->gte($chat->alerted_at)) {
-                $values['alerted_at'] = now();
-                $after = [fn () => $this->alert($chat, 'message', $text)];
+            } else {
+                $this->offlineNote($d, $chat, $values);
+                if (! $chat->alerted_at || now()->subMinutes(self::ALERT_GAP_MINUTES)->gte($chat->alerted_at)) {
+                    $values['alerted_at'] = now();
+                    $after = [fn () => $this->alert($chat, 'message', $text)];
+                }
             }
             $this->db()->table('ai_chats')->where('id', $chat->id)->update($values);
 
@@ -158,14 +165,21 @@ class WebChats
         }
     }
 
-    public function askForPerson(object $d, object $chat): void
+    public function askForPerson(object $d, object $chat, ?string $team = null): void
     {
-        $after = $this->db()->transaction(function () use ($d, $chat) {
+        if ($team !== null && ! in_array($team, array_column($this->teams->public($chat->workspace_id), 'id'), true)) {
+            abort(422);
+        }
+        $after = $this->db()->transaction(function () use ($d, $chat, $team) {
             $chat = $this->db()->table('ai_chats')->where('id', $chat->id)->lockForUpdate()->firstOrFail();
             if ($chat->mode !== 'ai') {
                 return [];
             }
             $values = ['status' => 'open', 'closed_at' => null, 'updated_at' => now()];
+            if ($team !== null) {
+                $values['team_id'] = $team;
+                $chat->team_id = $team;
+            }
             $after = $this->handover($d, $chat, $values);
             $this->db()->table('ai_chats')->where('id', $chat->id)->update($values);
 
@@ -288,8 +302,13 @@ class WebChats
         $values['mode'] = 'human';
         $values['ai_typing_at'] = null;
         if (! $chat->handover_sent_at) {
-            // One handover message, not one per visitor message.
-            $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'system', 'body' => ($d?->handover_message ?: self::DEFAULT_HANDOVER), 'created_at' => now()]);
+            // One handover message, not one per visitor message. Outside business hours it says when the team is back.
+            $hours = $d ? BusinessHours::for($d) : null;
+            if ($hours && ! $hours->open()) {
+                $this->offlineNote($d, $chat, $values);
+            } else {
+                $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'system', 'body' => ($d?->handover_message ?: self::DEFAULT_HANDOVER), 'created_at' => now()]);
+            }
             $values['handover_sent_at'] = now();
             $values['last_message_at'] = now();
         }
@@ -301,6 +320,18 @@ class WebChats
         $preview = (string) $this->db()->table('ai_chat_messages')->where('chat_id', $chat->id)->where('role', 'visitor')->orderByDesc('id')->value('body');
 
         return [fn () => $this->alert($chat, 'person', $preview)];
+    }
+
+    /** Outside business hours, tell the visitor when the team is back: at most once every few hours per chat. */
+    private function offlineNote(object $d, object $chat, array &$values): void
+    {
+        $hours = BusinessHours::for($d);
+        if ($hours->open() || ($chat->offline_sent_at && now()->subHours(BusinessHours::OFFLINE_GAP_HOURS)->lt($chat->offline_sent_at))) {
+            return;
+        }
+        $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'system', 'body' => mb_substr($hours->offlineMessage($d->offline_message ?? null), 0, 700), 'created_at' => now()]);
+        $values['offline_sent_at'] = now();
+        $values['last_message_at'] = now();
     }
 
     // ---- Team side ----------------------------------------------------------------------------
@@ -345,7 +376,7 @@ class WebChats
             // The first person who replies gets the chat, and the AI stops.
             $this->db()->table('ai_chats')->where('id', $chat->id)->update([
                 'mode' => 'human', 'status' => 'open', 'closed_at' => null, 'ai_typing_at' => null, 'needs_person_at' => null,
-                'assigned_user_id' => $chat->assigned_user_id ?? $user->id, 'last_message_at' => now(), 'updated_at' => now(),
+                'assigned_user_id' => $chat->assigned_user_id ?? $user->id, 'last_message_at' => now(), 'last_agent_at' => now(), 'updated_at' => now(),
             ]);
         });
     }
@@ -374,6 +405,12 @@ class WebChats
             abort_unless($this->members($workspace)->contains('id', $userId), 422);
         }
         $this->db()->table('ai_chats')->where('id', $chat->id)->update(['assigned_user_id' => $userId, 'updated_at' => now()]);
+    }
+
+    public function assignTeam(object $chat, ?string $teamId): void
+    {
+        abort_if($teamId !== null && ! $this->db()->table('ai_chat_teams')->where(['id' => $teamId, 'workspace_id' => $chat->workspace_id])->exists(), 422);
+        $this->db()->table('ai_chats')->where('id', $chat->id)->update(['team_id' => $teamId, 'updated_at' => now()]);
     }
 
     public function setStatus(object $chat, string $status): void
@@ -415,13 +452,22 @@ class WebChats
         }
         $workspace = $this->db()->table('workspaces')->where('id', $chat->workspace_id)->first();
         $members = $workspace ? $this->members($workspace) : collect();
-        $to = $chat->assigned_user_id ? $members->where('id', (int) $chat->assigned_user_id) : $members;
-        $to = $to->isEmpty() ? $members : $to;
+        $to = $this->teams->recipients($chat, $members);
         $deployment = (string) $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->value('name');
         $who = $chat->visitor_name ?: ($chat->visitor_email ?: 'A visitor');
         $link = route('ai.inbox.index', ['workspace' => $chat->workspace_id, 'chat' => $chat->id]);
+        $team = $chat->team_id ? $this->db()->table('ai_chat_teams')->where('id', $chat->team_id)->value('name') : null;
         foreach ($to as $user) {
-            Mail::to($user->email)->queue(new WebChatAlertMail($kind, $deployment, $who, mb_substr($preview, 0, 300), $link));
+            $wants = $this->teams->settings((int) $user->id);
+            if ($wants['email']) {
+                Mail::to($user->email)->queue(new WebChatAlertMail($kind, $deployment, $who, mb_substr($preview, 0, 300), $link));
+            }
+            if ($wants['push']) {
+                SendWebPush::dispatch((int) $user->id, [
+                    'title' => ($kind === 'person' ? $who.' wants a person' : $who.' wrote').($team ? ' · '.$team : ''),
+                    'body' => mb_substr($preview, 0, 180), 'url' => $link, 'tag' => 'chat-'.$chat->id,
+                ]);
+            }
         }
     }
 

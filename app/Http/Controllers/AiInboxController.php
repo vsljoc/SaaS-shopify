@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\Ai\AiDatabase;
+use App\Services\Ai\ChatTeams;
+use App\Services\Push\WebPush;
 use App\Services\Ai\WebChats;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -15,7 +17,7 @@ class AiInboxController extends Controller
 {
     use AiDatabase;
 
-    public const FILTERS = ['waiting' => 'Waiting', 'mine' => 'Mine', 'unassigned' => 'Unassigned', 'ai' => 'With AI', 'open' => 'Open', 'closed' => 'Closed', 'all' => 'All'];
+    public const FILTERS = ['waiting' => 'Waiting', 'mine' => 'Mine', 'teams' => 'My teams', 'unassigned' => 'Unassigned', 'ai' => 'With AI', 'open' => 'Open', 'closed' => 'Closed', 'all' => 'All'];
 
     public function index(Request $r, WebChats $chats)
     {
@@ -31,7 +33,7 @@ class AiInboxController extends Controller
         return response()->view('ai.inbox', [
             'workspaces' => $workspaces, 'workspace' => $workspace, 'filter' => $filter, 'search' => $search,
             'list' => $this->chatList($workspace, $user, $filter, $search), 'chat' => $chat, 'messages' => $messages,
-            'names' => $this->names($messages), 'members' => $chats->members($workspace), 'bot' => $chat ? $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->value('name') : null,
+            'names' => $this->names($messages), 'members' => $chats->members($workspace), 'teams' => app(ChatTeams::class)->list($workspace->id), 'bot' => $chat ? $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->value('name') : null,
             'typing' => $chat && $chats->typing($chat),
         ])->header('Cache-Control', 'private, no-store');
     }
@@ -47,10 +49,12 @@ class AiInboxController extends Controller
 
     private function chatList(object $workspace, User $user, string $filter, string $search): Collection
     {
-        $q = $this->db()->table('ai_chats as c')->join('ai_deployments as d', 'd.id', '=', 'c.deployment_id')->where('c.workspace_id', $workspace->id)->select('c.*', 'd.name as bot');
+        $q = $this->db()->table('ai_chats as c')->join('ai_deployments as d', 'd.id', '=', 'c.deployment_id')->leftJoin('ai_chat_teams as t', 't.id', '=', 'c.team_id')
+            ->where('c.workspace_id', $workspace->id)->select('c.*', 'd.name as bot', 't.name as team_name');
         match ($filter) {
             'waiting' => $q->where('c.status', 'open')->where('c.mode', 'human')->whereNotNull('c.needs_person_at'),
             'mine' => $q->where('c.status', 'open')->where('c.assigned_user_id', $user->id),
+            'teams' => $q->where('c.status', 'open')->whereIn('c.team_id', $this->db()->table('ai_chat_team_members')->select('team_id')->where('user_id', $user->id)),
             'unassigned' => $q->where('c.status', 'open')->where('c.mode', 'human')->whereNull('c.assigned_user_id'),
             'ai' => $q->where('c.status', 'open')->where('c.mode', 'ai'),
             'open' => $q->where('c.status', 'open'),
@@ -80,7 +84,7 @@ class AiInboxController extends Controller
             'html' => $messages->isEmpty() ? '' : view('ai.inbox._messages', ['messages' => $messages, 'names' => $this->names($messages)])->render(),
             'last' => (int) ($messages->max('id') ?? $after),
             'typing' => $chats->typing($chat),
-            'state' => view('ai.inbox._state', ['chat' => $chat, 'members' => $chats->members($workspace)])->render(),
+            'state' => view('ai.inbox._state', ['chat' => $chat, 'members' => $chats->members($workspace), 'teams' => app(ChatTeams::class)->list($workspace->id)])->render(),
         ])->header('Cache-Control', 'private, no-store');
     }
 
@@ -108,6 +112,75 @@ class AiInboxController extends Controller
         $chats->assign($chat, $id !== null ? (int) $id : null);
 
         return $this->back($chat);
+    }
+
+    public function team(Request $r, string $chat, WebChats $chats)
+    {
+        $chat = $chats->chatFor($r->user(), $chat);
+        $chats->assignTeam($chat, $r->validate(['team_id' => 'nullable|uuid'])['team_id'] ?? null);
+
+        return $this->back($chat);
+    }
+
+    /** Chats waiting for this person, for the badge in the menu. */
+    public function count(Request $r, ChatTeams $teams)
+    {
+        return response()->json(['count' => $teams->needsMe($r->user())])->header('Cache-Control', 'private, no-store');
+    }
+
+    // ---- Inbox settings: teams, and each person's alerts ----------------------------------------
+
+    public function settings(Request $r, WebChats $chats, ChatTeams $teams, WebPush $push)
+    {
+        $workspaces = $chats->teamWorkspaces($r->user());
+        abort_if($workspaces->isEmpty(), 404);
+        $workspace = $r->filled('workspace') ? $chats->team($r->user(), (string) $r->query('workspace')) : $workspaces->first();
+
+        return response()->view('ai.inbox-settings', [
+            'workspaces' => $workspaces, 'workspace' => $workspace, 'teams' => $teams->list($workspace->id), 'members' => $chats->members($workspace),
+            'manage' => $teams->manages($r->user(), $workspace), 'alerts' => $teams->settings($r->user()->id), 'vapid' => $push->publicKey(),
+            'devices' => $this->db()->table('web_push_subscriptions')->where('user_id', $r->user()->id)->count(),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function saveTeam(Request $r, WebChats $chats, ChatTeams $teams, ?string $team = null)
+    {
+        $workspace = $chats->team($r->user(), (string) $r->query('workspace'));
+        abort_unless($teams->manages($r->user(), $workspace), 403);
+        $data = $r->validate(['name' => 'required|string|max:60', 'public' => 'nullable|boolean', 'members' => 'nullable|array|max:200', 'members.*' => 'integer']);
+        $teams->save($workspace, $team, $data['name'], $r->boolean('public'), $data['members'] ?? [], $chats->members($workspace));
+
+        return redirect()->route('ai.inbox.settings', ['workspace' => $workspace->id])->with('status', $team ? 'Team saved.' : 'Team added.');
+    }
+
+    public function deleteTeam(Request $r, string $team, WebChats $chats, ChatTeams $teams)
+    {
+        $workspace = $chats->team($r->user(), (string) $r->query('workspace'));
+        abort_unless($teams->manages($r->user(), $workspace), 403);
+        $teams->delete($workspace, $team);
+
+        return redirect()->route('ai.inbox.settings', ['workspace' => $workspace->id])->with('status', 'Team deleted. Its chats now go to everyone.');
+    }
+
+    public function saveAlerts(Request $r, ChatTeams $teams)
+    {
+        $teams->saveSettings($r->user()->id, $r->boolean('email'), $r->boolean('push'));
+
+        return back()->with('status', 'Your alert settings are saved.');
+    }
+
+    public function subscribe(Request $r, WebPush $push)
+    {
+        $push->subscribe($r->user()->id, $r->only('endpoint', 'keys'), $r->userAgent());
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function unsubscribe(Request $r, WebPush $push)
+    {
+        $push->unsubscribe($r->user()->id, (string) $r->validate(['endpoint' => 'required|string|max:1000'])['endpoint']);
+
+        return response()->json(['ok' => true]);
     }
 
     public function status(Request $r, string $chat, WebChats $chats)

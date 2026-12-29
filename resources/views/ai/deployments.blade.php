@@ -39,6 +39,26 @@
 </div>
 @foreach ($errors->get('quick_replies.*') as $messages) @foreach ($messages as $message)<p class="alert alert--bad">{{ $message }}</p>@endforeach @endforeach
 </fieldset>
+@php($hrs = is_string($d?->hours) ? json_decode($d->hours, true) : null)
+<fieldset class="ai-setting-card ai-hours"><legend>Business hours</legend>
+<p><input type="hidden" name="hours_enabled" value="0"><label><input type="checkbox" name="hours_enabled" value="1" @checked($hrs !== null)> Set the hours your team answers chats</label></p>
+<p class="hint">Outside these hours the AI still replies. When a visitor asks for a person, they see your offline message with the hours instead, at most once every {{ \App\Services\Ai\BusinessHours::OFFLINE_GAP_HOURS }} hours. A range that ends before it starts, such as 22:00 to 06:00, runs past midnight.</p>
+<label>Time zone<select class="input" name="timezone">@foreach (\DateTimeZone::listIdentifiers() as $tz)<option value="{{ $tz }}" @selected(($d?->timezone ?? 'Asia/Kolkata') === $tz)>{{ $tz }}</option>@endforeach</select></label>
+<div class="ai-hours__days">
+@foreach (\App\Services\Ai\BusinessHours::DAYS as $key => $day)
+@php($range = $hrs[$key] ?? null)
+<div class="ai-hours__day">
+<label><input type="checkbox" name="hours[{{ $key }}][open]" value="1" @checked($hrs === null ? ! in_array($key, ['sat', 'sun'], true) : $range !== null)> {{ $day }}</label>
+<input class="input" type="time" name="hours[{{ $key }}][from]" value="{{ $range[0] ?? '09:00' }}" aria-label="{{ $day }} from">
+<span aria-hidden="true">–</span>
+<input class="input" type="time" name="hours[{{ $key }}][to]" value="{{ $range[1] ?? '18:00' }}" aria-label="{{ $day }} to">
+</div>
+@endforeach
+</div>
+<label>Offline message<input class="input" name="offline_message" maxlength="500" value="{{ $d?->offline_message }}" placeholder="{{ \App\Services\Ai\BusinessHours::DEFAULT_OFFLINE }}"></label>
+<p class="hint">{hours} becomes your hours, such as "Mon–Fri 09:00–18:00 (Asia/Kolkata)".</p>
+@foreach (['hours', 'timezone'] as $field) @error($field)<p class="alert alert--bad">{{ $message }}</p>@enderror @endforeach
+</fieldset>
 <p><label><input type="checkbox" name="enabled" value="1" @checked($d?->enabled)> Enable visitor chat after verification</label></p>
 <p><label><input type="checkbox" name="consent" value="1" required> I authorize visitor questions and published public excerpts to be sent to configured AI providers and charged to this workspace within these caps.</label></p>
 <button class="btn">Save deployment</button><p class="hint">Saving revokes existing sessions. Changing the origin requires verification again. Uncheck Enable and save to pause.</p></form>

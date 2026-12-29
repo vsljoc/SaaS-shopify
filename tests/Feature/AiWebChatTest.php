@@ -77,7 +77,7 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->owner = User::create(['name' => 'Asha Owner', 'email' => 'owner@example.test', 'password' => 'password', 'role' => 'customer_owner']);
@@ -446,5 +446,187 @@ class AiWebChatTest extends TestCase
         foreach (['When does check-in start?', 'Is the person count per room?', 'I am a travel agent'] as $text) {
             $this->assertFalse(WebChats::wantsPerson($text), $text);
         }
+    }
+
+    // ---- Business hours, teams, alerts and push ----------------------------------------------
+
+    private function member(string $name, string $email, string $role = 'editor'): User
+    {
+        $user = User::create(['name' => $name, 'email' => $email, 'password' => 'password', 'role' => 'customer_owner']);
+        DB::table('workspace_memberships')->insert(['workspace_id' => $this->workspace->id, 'user_id' => $user->id, 'role' => $role, 'created_at' => now(), 'updated_at' => now()]);
+
+        return $user;
+    }
+
+    private function team(string $name, array $members, bool $public = true): string
+    {
+        $this->actingAs($this->owner)->post('/ai/inbox/teams?workspace='.$this->workspace->id, ['name' => $name, 'public' => $public ? 1 : 0, 'members' => array_map(fn ($u) => $u->id, $members)])->assertRedirect();
+
+        return (string) DB::table('ai_chat_teams')->where('name', $name)->value('id');
+    }
+
+    public function test_business_hours_know_open_closed_night_shifts_and_read_well(): void
+    {
+        $h = new \App\Services\Ai\BusinessHours(['mon' => ['09:00', '18:00'], 'tue' => ['09:00', '18:00'], 'wed' => ['09:00', '18:00'], 'fri' => ['22:00', '06:00']], 'Asia/Kolkata');
+        $at = fn (string $utc) => \Carbon\CarbonImmutable::parse($utc, 'UTC');
+        $this->assertTrue($h->open($at('2027-01-04 04:00')));   // Mon 09:30 IST
+        $this->assertFalse($h->open($at('2027-01-04 13:00')));  // Mon 18:30 IST
+        $this->assertFalse($h->open($at('2027-01-07 05:00')));  // Thu: closed
+        $this->assertTrue($h->open($at('2027-01-08 17:00')));   // Fri 22:30 IST
+        $this->assertTrue($h->open($at('2027-01-09 00:00')));   // Sat 05:30 IST, still Friday's shift
+        $this->assertFalse($h->open($at('2027-01-09 01:00')));  // Sat 06:30 IST
+        $this->assertSame('Mon–Wed 09:00–18:00, Fri 22:00–06:00 (Asia/Kolkata)', $h->summary());
+        $this->assertTrue((new \App\Services\Ai\BusinessHours(null, 'UTC'))->open());
+        $this->assertFalse((new \App\Services\Ai\BusinessHours([], 'UTC'))->open());
+    }
+
+    public function test_outside_hours_a_visitor_asking_for_a_person_gets_the_hours_once_every_six_hours(): void
+    {
+        Mail::fake();
+        Http::fake();
+        $days = array_fill_keys(['mon', 'tue', 'wed', 'thu', 'fri'], ['open' => 1, 'from' => '09:00', 'to' => '18:00']);
+        app(WidgetDeployments::class)->save($this->owner, $this->assistantId, $this->deploymentData(['enabled' => true, 'hours_enabled' => true, 'hours' => $days, 'timezone' => 'Asia/Kolkata', 'offline_message' => 'Back {hours}.']), $this->deploymentId);
+        \Illuminate\Support\Carbon::setTestNow('2027-01-09 06:00:00'); // Saturday
+        $token = $this->startChat();
+        $this->assertSame('Mon–Fri 09:00–18:00 (Asia/Kolkata)', $this->poll($token)['away']);
+        $this->say($token, 'Can I talk to a person?')->assertOk();
+        $this->say($token, 'Hello?')->assertOk();
+        $notes = DB::table('ai_chat_messages')->where('role', 'system')->pluck('body')->all();
+        $this->assertSame(['Back Mon–Fri 09:00–18:00 (Asia/Kolkata).'], $notes);
+        Mail::assertQueued(WebChatAlertMail::class, fn ($m) => $m->kind === 'person'); // The team still hears about it.
+
+        \Illuminate\Support\Carbon::setTestNow('2027-01-09 12:30:00');
+        $this->say($token, 'Still there?')->assertOk();
+        $this->assertSame(2, DB::table('ai_chat_messages')->where('role', 'system')->count());
+
+        \Illuminate\Support\Carbon::setTestNow('2027-01-11 05:00:00'); // Monday 10:30 IST: open, no note.
+        $this->assertNull($this->poll($token)['away']);
+        $this->say($token, 'Good morning')->assertOk();
+        $this->assertSame(2, DB::table('ai_chat_messages')->where('role', 'system')->count());
+        \Illuminate\Support\Carbon::setTestNow();
+    }
+
+    public function test_hours_need_a_real_time_zone_and_valid_times(): void
+    {
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        app(WidgetDeployments::class)->save($this->owner, $this->assistantId, $this->deploymentData(['hours_enabled' => true, 'hours' => ['mon' => ['open' => 1, 'from' => '09:00', 'to' => '09:00']], 'timezone' => 'Asia/Kolkata']), $this->deploymentId);
+    }
+
+    public function test_a_visitor_picks_a_public_team_and_only_that_team_is_alerted(): void
+    {
+        Mail::fake();
+        Http::fake();
+        $sales = $this->member('Ravi Sales', 'sales@example.test');
+        $this->member('Mia Support', 'support@example.test');
+        $salesTeam = $this->team('Sales', [$sales]);
+        $hidden = $this->team('Back office', [$this->owner], false);
+
+        $token = $this->startChat();
+        $this->assertSame([['id' => $salesTeam, 'name' => 'Sales']], $this->poll($token)['teams']);
+        $this->withToken($token)->postJson($this->url('person'), ['team' => $hidden])->assertStatus(422);
+        $this->withToken($token)->postJson($this->url('person'), ['team' => $salesTeam])->assertOk();
+
+        $this->assertSame($salesTeam, $this->chat()->team_id);
+        Mail::assertQueued(WebChatAlertMail::class, 1);
+        Mail::assertQueued(WebChatAlertMail::class, fn ($m) => $m->hasTo('sales@example.test'));
+        $this->assertSame([], $this->poll($token)['teams']); // No picker once a person has it.
+
+        // Only the team (and nobody else) sees it on their badge; a reply clears it.
+        $this->assertSame(1, $this->actingAs($sales)->getJson('/ai/inbox/count')->json('count'));
+        $this->assertSame(0, $this->actingAs($this->owner)->getJson('/ai/inbox/count')->json('count'));
+        $this->actingAs($sales)->post('/ai/inbox/chats/'.$this->chat()->id.'/reply', ['text' => 'Yes, we do!'])->assertRedirect();
+        $this->assertSame(0, $this->actingAs($sales)->getJson('/ai/inbox/count')->json('count'));
+        $this->travel(1)->minutes();
+        $this->say($token, 'Great, for 12 people')->assertOk();
+        $this->assertSame(1, $this->actingAs($sales)->getJson('/ai/inbox/count')->json('count'));
+        $this->actingAs($sales)->get('/ai/inbox?workspace='.$this->workspace->id.'&filter=teams')->assertOk()->assertSee('Sales');
+    }
+
+    public function test_a_team_with_nobody_in_it_alerts_everyone_and_deleting_it_frees_its_chats(): void
+    {
+        Mail::fake();
+        Http::fake();
+        $this->member('Mia Support', 'support@example.test');
+        $empty = $this->team('Sales', []);
+        $token = $this->startChat();
+        $this->say($token, 'hi')->assertOk();
+        $this->withToken($token)->postJson($this->url('person'), ['team' => $empty])->assertOk();
+        Mail::assertQueued(WebChatAlertMail::class, 2);
+        $this->actingAs($this->owner)->delete('/ai/inbox/teams/'.$empty.'?workspace='.$this->workspace->id)->assertRedirect();
+        $this->assertNull($this->chat()->team_id);
+    }
+
+    public function test_only_owners_and_admins_change_teams_and_inbox_assigns_a_team(): void
+    {
+        $editor = $this->member('Ed Editor', 'editor@example.test');
+        $admin = $this->member('Ada Admin', 'admin@example.test', 'admin');
+        $outsider = User::create(['name' => 'Out', 'email' => 'out@example.test', 'password' => 'password', 'role' => 'customer_owner']);
+        $this->actingAs($editor)->post('/ai/inbox/teams?workspace='.$this->workspace->id, ['name' => 'Sales'])->assertForbidden();
+        $this->actingAs($admin)->post('/ai/inbox/teams?workspace='.$this->workspace->id, ['name' => 'Sales', 'members' => [$outsider->id]])->assertSessionHasErrors('members');
+        $this->actingAs($admin)->post('/ai/inbox/teams?workspace='.$this->workspace->id, ['name' => 'Sales', 'members' => [$editor->id]])->assertRedirect();
+        $this->actingAs($admin)->post('/ai/inbox/teams?workspace='.$this->workspace->id, ['name' => 'sales'])->assertSessionHasErrors('name');
+        $team = (string) DB::table('ai_chat_teams')->value('id');
+        $this->actingAs($editor)->get('/ai/inbox/settings?workspace='.$this->workspace->id)->assertOk()->assertSee('Ed Editor')->assertDontSee('Add a team');
+
+        $token = $this->startChat();
+        $id = $this->chat()->id;
+        $this->actingAs($editor)->post('/ai/inbox/chats/'.$id.'/team', ['team_id' => $team])->assertRedirect();
+        $this->assertSame($team, $this->chat()->team_id);
+        $this->actingAs($editor)->post('/ai/inbox/chats/'.$id.'/team', ['team_id' => (string) Str::uuid()])->assertStatus(422);
+        $this->actingAs($outsider)->post('/ai/inbox/chats/'.$id.'/team', ['team_id' => null])->assertNotFound();
+        $this->assertNotEmpty($token);
+    }
+
+    public function test_alert_settings_and_push_notifications(): void
+    {
+        Mail::fake();
+        $sent = [];
+        Http::fake(function ($request) use (&$sent) {
+            $sent[] = $request;
+
+            return Http::response('', count($sent) === 1 ? 201 : 410);
+        });
+        $conf = dirname(PHP_BINARY).'/extras/ssl/openssl.cnf';
+        $ua = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1'] + (PHP_OS_FAMILY === 'Windows' && is_file($conf) ? ['config' => $conf] : []));
+        $ec = openssl_pkey_get_details($ua)['ec'];
+        $p256dh = \App\Services\Push\WebPush::b64("\x04".str_pad($ec['x'], 32, "\0", STR_PAD_LEFT).str_pad($ec['y'], 32, "\0", STR_PAD_LEFT));
+        $auth = \App\Services\Push\WebPush::b64(random_bytes(16));
+
+        // Only real push services, and only well-formed keys.
+        foreach (['https://127.0.0.1/push', 'https://evil.example/fcm.googleapis.com', 'http://fcm.googleapis.com/x', 'https://fcm.googleapis.com:8443/x'] as $bad) {
+            $this->postJson('/ai/inbox/push', ['endpoint' => $bad, 'keys' => ['p256dh' => $p256dh, 'auth' => $auth]])->assertStatus(422);
+        }
+        $this->postJson('/ai/inbox/push', ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc', 'keys' => ['p256dh' => 'short', 'auth' => $auth]])->assertStatus(422);
+        $this->postJson('/ai/inbox/push', ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc', 'keys' => ['p256dh' => $p256dh, 'auth' => $auth]])->assertOk();
+        $this->put('/ai/inbox/alerts', ['email' => 0, 'push' => 1])->assertRedirect();
+
+        $token = $this->startChat();
+        $this->say($token, 'I need a human please')->assertOk();
+        Mail::assertNothingQueued();
+        $this->assertCount(1, $sent);
+        $r = $sent[0];
+        $this->assertSame('aes128gcm', $r->header('Content-Encoding')[0]);
+        $this->assertMatchesRegularExpression('/^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=[\w-]{87}$/', $r->header('Authorization')[0]);
+
+        // The browser can read it with its own key.
+        $body = $r->body();
+        $salt = substr($body, 0, 16);
+        $as = substr($body, 21, 65);
+        $asKey = openssl_pkey_get_public("-----BEGIN PUBLIC KEY-----\n".chunk_split(base64_encode(hex2bin('3059301306072a8648ce3d020106082a8648ce3d030107034200').$as), 64, "\n")."-----END PUBLIC KEY-----\n");
+        $ecdh = openssl_pkey_derive($asKey, $ua, 32);
+        $prkKey = hash_hmac('sha256', $ecdh, \App\Services\Push\WebPush::unb64($auth), true);
+        $ikm = hash_hmac('sha256', "WebPush: info\0".\App\Services\Push\WebPush::unb64($p256dh).$as."\x01", $prkKey, true);
+        $prk = hash_hmac('sha256', $ikm, $salt, true);
+        $cek = substr(hash_hmac('sha256', "Content-Encoding: aes128gcm\0\x01", $prk, true), 0, 16);
+        $nonce = substr(hash_hmac('sha256', "Content-Encoding: nonce\0\x01", $prk, true), 0, 12);
+        $cipher = substr($body, 86);
+        $plain = openssl_decrypt(substr($cipher, 0, -16), 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, substr($cipher, -16));
+        $message = json_decode(rtrim($plain, "\x02"), true);
+        $this->assertSame('A visitor wants a person', $message['title']);
+        $this->assertStringContainsString($this->chat()->id, $message['url']);
+
+        // A browser that unsubscribed (410) is forgotten.
+        app(\App\Services\Push\WebPush::class)->send($this->owner->id, ['title' => 'x', 'body' => 'y', 'url' => '/', 'tag' => 't']);
+        $this->assertSame(0, DB::table('web_push_subscriptions')->count());
     }
 }

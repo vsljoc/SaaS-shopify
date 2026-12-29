@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{{ $deployment->name }} chat</title><link rel="stylesheet" href="{{ url('/widget/frame-v2.css') }}"><script defer src="{{ url('/widget/frame-v2.js') }}"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{{ $deployment->name }} chat</title><link rel="stylesheet" href="{{ url('/widget/frame-v2.css') }}?v={{ @filemtime(public_path('widget/frame-v2.css')) }}"><script defer src="{{ url('/widget/frame-v2.js') }}?v={{ @filemtime(public_path('widget/frame-v2.js')) }}"></script></head>
 <body class="theme-{{ $deployment->theme }}" data-widget data-origin="{{ $deployment->origin }}"
     data-url-start="{{ route('ai.widget.chat.start', $deployment->id) }}" data-url-poll="{{ route('ai.widget.chat.poll', $deployment->id) }}"
     data-url-send="{{ route('ai.widget.chat.send', $deployment->id) }}" data-url-details="{{ route('ai.widget.chat.details', $deployment->id) }}"
     data-url-person="{{ route('ai.widget.chat.person', $deployment->id) }}" data-url-forget="{{ route('ai.widget.chat.forget', $deployment->id) }}">
 <header><div><strong>{{ $deployment->name }}</strong><span>{{ $deployment->ai_replies ? 'AI assistant · a person can take over' : 'We reply here as soon as we can' }}</span></div><button type="button" data-close aria-label="Close chat">×</button></header>
+<p class="away" data-away hidden></p>
 <main id="messages" role="log" aria-live="polite" aria-relevant="additions"><p class="bubble">{{ $deployment->greeting }}</p></main>
 <p class="typing" data-typing hidden><span></span><span></span><span></span><span class="sr-only">The assistant is writing…</span></p>
 <div class="quick" data-quick hidden>
@@ -20,6 +21,7 @@
 @if ($deployment->ai_replies)<p>You are chatting with an AI assistant that uses this business's published information. Answers may be inaccurate; confirm important details with the business. You can ask for a person at any time.</p>@endif
 <p>Your messages are saved for up to {{ config('ai_widget.chat_retention_days') }} days so the team can read and answer them{{ $deployment->ai_replies ? ', and they are processed by this website\'s AI providers' : '' }}. Avoid sharing sensitive information. You can delete this chat at any time.</p>
 <label><input type="checkbox" data-consent> I agree.</label><button type="button" data-start disabled>Start chat</button></section>
+<div class="teams" data-teams hidden role="group" aria-labelledby="teams-label"><p id="teams-label">Who would you like to talk to?</p><div data-team-list></div><button type="button" class="plain" data-team-any>Anyone</button></div>
 <form class="details" data-details hidden novalidate>
 <p data-details-note>So we can get back to you, how can we reach you?</p>
 <label data-field="name">Your name<input name="name" maxlength="120" autocomplete="name"></label>

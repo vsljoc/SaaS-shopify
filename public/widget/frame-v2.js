@@ -6,6 +6,7 @@
     const form = $('[data-question-form]'), panel = $('[data-consent-panel]'), consent = $('[data-consent]'), start = $('[data-start]');
     const status = $('[data-status]'), messages = $('#messages'), typing = $('[data-typing]'), quick = $('[data-quick]');
     const details = $('[data-details]'), person = $('[data-person]'), forget = $('[data-forget]');
+    const teams = $('[data-teams]'), teamList = $('[data-team-list]'), away = $('[data-away]');
     const key = 'studio-chat:' + deployment;
     // Storage can be blocked in a third-party frame; the chat then lasts for this page only.
     const store = { get() { try { return localStorage.getItem(key); } catch (_) { return null; } }, set(v) { try { v ? localStorage.setItem(key, v) : localStorage.removeItem(key); } catch (_) { } } };
@@ -64,6 +65,9 @@
         typing.hidden = !next.typing;
         quick.hidden = wrote;
         person.hidden = next.mode !== 'ai';
+        if (next.mode !== 'ai') teams.hidden = true;
+        away.hidden = !next.away;
+        if (next.away) away.textContent = 'Our team is away. We reply ' + next.away + '.';
         const d = next.details;
         details.hidden = !d.needed;
         if (d.needed) {
@@ -100,7 +104,7 @@
     function reset(text) {
         clearTimeout(timer); token = null; store.set(null); last = 0; wrote = false; state = null; sending = null; unread = 0;
         messages.querySelectorAll('article').forEach(a => a.remove());
-        form.hidden = true; details.hidden = true; quick.hidden = true; person.hidden = true; forget.hidden = true; typing.hidden = true;
+        form.hidden = true; details.hidden = true; quick.hidden = true; person.hidden = true; forget.hidden = true; typing.hidden = true; teams.hidden = true; away.hidden = true;
         panel.hidden = false; consent.checked = false; start.disabled = true;
         status.textContent = text || '';
         tell({ type: 'studio-chat-state', active: false, unread: 0 });
@@ -142,11 +146,20 @@
     form.querySelector('[data-send-button]').addEventListener('click', submitMessage);
     form.elements.question.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitMessage(); } });
 
-    async function askPerson() {
+    // With teams to choose from, the visitor picks one first (or anyone).
+    async function askPerson(team) {
         if (!token) return;
-        try { await post(root.dataset.urlPerson); await poll(); } catch (error) { status.textContent = error.message; }
+        const list = state?.teams || [];
+        if (team === undefined && list.length) {
+            teamList.replaceChildren(...list.map(t => { const b = document.createElement('button'); b.type = 'button'; b.dataset.team = t.id; b.textContent = t.name; return b; }));
+            teams.hidden = false; teamList.querySelector('button')?.focus(); return;
+        }
+        teams.hidden = true;
+        try { await post(root.dataset.urlPerson, team ? { team } : {}); await poll(); } catch (error) { status.textContent = error.message; }
     }
-    person.addEventListener('click', askPerson);
+    teamList.addEventListener('click', e => { const b = e.target.closest('button[data-team]'); if (b) askPerson(b.dataset.team); });
+    $('[data-team-any]').addEventListener('click', () => askPerson(null));
+    person.addEventListener('click', () => askPerson());
     quick.addEventListener('click', e => {
         const b = e.target.closest('button[data-quick-type]'); if (!b) return;
         if (b.dataset.quickType === 'person') askPerson(); else send(b.dataset.value || b.textContent.trim());

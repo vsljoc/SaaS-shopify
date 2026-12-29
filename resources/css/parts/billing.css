@@ -20,3 +20,11 @@
 .bill-plan__features { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
 .bill-plan__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
 @media print { .admin-nav, .page-head .btn, .topbar { display: none !important; } .bill-receipt { border: 0; box-shadow: none; } }
+/* Chat inbox extras */
+.nav-badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--bad, #c53030); color: #fff; font: 650 11px/20px var(--font-ui); text-align: center; font-variant-numeric: tabular-nums; }
+.inbox-push { margin-top: 16px; display: grid; gap: 8px; justify-items: start; }
+.inbox-team-members { display: flex; flex-wrap: wrap; gap: 8px 16px; border: 0; padding: 0; margin: 12px 0; }
+.inbox-team-members legend { font-weight: 600; margin-bottom: 6px; }
+.ai-hours__days { display: grid; gap: 8px; margin: 12px 0; }
+.ai-hours__day { display: grid; grid-template-columns: 80px minmax(0, 120px) auto minmax(0, 120px); gap: 8px; align-items: center; }
+@media (max-width: 480px) { .ai-hours__day { grid-template-columns: 64px 1fr auto 1fr; } }

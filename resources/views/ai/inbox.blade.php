@@ -2,10 +2,11 @@
 @section('title', 'Chat inbox')
 @section('content')
 <div class="page-head"><div><h1>Chat inbox</h1><p>Chats from your website chatbots. The AI answers first; anything it cannot answer, or where the visitor asks for a person, waits here for your team.</p></div>
+<div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('ai.inbox.settings', ['workspace' => $workspace->id]) }}">Teams &amp; alerts</a>
 @if ($workspaces->count() > 1)
 <form method="GET" action="{{ route('ai.inbox.index') }}"><label class="sr-only" for="inbox-workspace">Workspace</label><select class="input" id="inbox-workspace" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></form>
 @endif
-</div>
+</div></div>
 
 <div class="inbox @if ($chat) inbox--open @endif" data-inbox
     data-list-url="{{ route('ai.inbox.list', ['workspace' => $workspace->id, 'filter' => $filter, 'q' => $search, 'chat' => $chat?->id]) }}"
@@ -28,7 +29,7 @@
         <a class="inbox__back" href="{{ route('ai.inbox.index', ['workspace' => $workspace->id, 'filter' => $filter, 'q' => $search]) }}">← All chats</a>
         <header class="inbox__head">
             <div><h2>{{ $chat->visitor_name ?: ($chat->visitor_email ?: 'Visitor') }}</h2><p class="hint">{{ $bot }} · started {{ \Illuminate\Support\Carbon::parse($chat->created_at)->diffForHumans() }}</p></div>
-            <div data-inbox-state>@include('ai.inbox._state', ['chat' => $chat, 'members' => $members])</div>
+            <div data-inbox-state>@include('ai.inbox._state', ['chat' => $chat, 'members' => $members, 'teams' => $teams])</div>
         </header>
         <div class="inbox__messages" data-inbox-messages role="log" aria-live="polite">@include('ai.inbox._messages')</div>
         <p class="inbox__typing" data-inbox-typing @if (! $typing) hidden @endif>The AI is writing a reply…</p>
@@ -50,6 +51,7 @@
             <dt>Email</dt><dd>@if ($chat->visitor_email)<a href="mailto:{{ $chat->visitor_email }}">{{ $chat->visitor_email }}</a>@else — @endif</dd>
             <dt>Page</dt><dd>@if ($chat->page_url)<span class="inbox__url">{{ $chat->page_url }}</span>@else — @endif</dd>
             <dt>Website</dt><dd>{{ $chat->origin }}</dd>
+            <dt>Team</dt><dd>{{ $teams->firstWhere('id', $chat->team_id)?->name ?? '—' }}</dd>
         </dl>
         <form method="POST" action="{{ route('ai.inbox.destroy', $chat->id) }}" data-confirm="Delete this chat and all its messages? This cannot be undone.">@csrf @method('DELETE')<button class="btn btn--secondary">Delete chat</button></form>
         <p class="hint">Chats are deleted automatically {{ config('ai_widget.chat_retention_days') }} days after the last message.</p>

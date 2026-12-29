@@ -83,6 +83,7 @@ class AiKnowledgeTest extends TestCase
         Http::preventStrayRequests();
         (require database_path('migrations/2026_12_23_000002_create_ai_knowledge.php'))->up();
         (require database_path('migrations/2026_12_28_000001_create_ai_web_chats.php'))->up();
+        (require database_path('migrations/2027_01_01_000001_add_chat_teams_hours_alerts.php'))->up();
         $this->owner->forceFill(['role' => 'customer_owner'])->save();
         $this->planId = (string) Str::uuid();
         DB::table('billing_plans')->insert(['id' => $this->planId, 'code' => 'knowledge-test', 'name' => 'Knowledge', 'category' => 'ecommerce', 'version' => 1, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
