@@ -16,7 +16,14 @@ Artisan::command('billing:expire-subscriptions', function (SubscriptionService $
     $this->info('Expired '.$subscriptions->expireDue().' subscriptions.');
 })->purpose('Expire subscriptions whose billing period ended');
 
-Schedule::command('billing:expire-subscriptions')->hourly()->withoutOverlapping();
+Artisan::command('billing:renew-subscriptions', function (\App\Services\Billing\WalletBilling $billing): void {
+    $s = $billing->renewDue();
+    $this->info("Renewed {$s['renewed']}, short of money {$s['short']}, reminded {$s['reminded']}.");
+})->purpose('Renew plans from the owner wallet before they end, and warn owners who need to add money');
+
+// Renew first, so a plan paid from the wallet never lapses for an hour.
+Schedule::command('billing:renew-subscriptions')->hourlyAt(5)->withoutOverlapping();
+Schedule::command('billing:expire-subscriptions')->hourlyAt(15)->withoutOverlapping();
 
 Artisan::command('mail:check', function (): void {
     ProductionMailConfiguration::assertReady();

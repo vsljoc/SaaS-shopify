@@ -246,6 +246,10 @@ Route::middleware('central')->group(function () {
         Route::put('/platform/editor-ai', [PlatformEditorAiController::class, 'update'])->middleware('throttle:5,1')->name('platform.editor-ai.update');
         Route::get('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'edit'])->whereUuid('tenantId')->name('sites.email.edit');
         Route::put('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'update'])->whereUuid('tenantId')->name('sites.email.update');
+        Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
+        Route::post('/billing/plan', [\App\Http\Controllers\BillingController::class, 'subscribe'])->middleware('throttle:6,1')->name('billing.subscribe');
+        Route::patch('/billing/renewal', [\App\Http\Controllers\BillingController::class, 'renewal'])->middleware('throttle:10,1')->name('billing.renewal');
+        Route::get('/billing/invoices/{id}', [\App\Http\Controllers\BillingController::class, 'invoice'])->whereUuid('id')->name('billing.invoice');
         Route::get('/wallet', [WalletController::class, 'index'])->name('wallet.index');
         Route::post('/wallet/deposits', [WalletController::class, 'deposit'])->middleware('throttle:5,1')->name('wallet.deposit');
         Route::post('/wallet/withdrawals', [WalletController::class, 'withdraw'])->middleware('throttle:5,1')->name('wallet.withdraw');

@@ -84,6 +84,45 @@ final class WalletService
         });
     }
 
+    /** Money above the security hold, or 0 while an account closure is pending. Read inside a locked transaction. */
+    public function spendable(object $lockedAccount): int
+    {
+        if ($this->db()->table('wallet_withdrawals')->where('user_id', $lockedAccount->user_id)->where('kind', 'closure')->where('status', '!=', 'rejected')->exists()) {
+            return 0;
+        }
+
+        return max(0, (int) $lockedAccount->balance_minor - (int) $lockedAccount->security_fee_minor);
+    }
+
+    /** Locks the wallet for the rest of the caller's transaction, creating it if needed. */
+    public function lock(int $userId): object
+    {
+        $this->db()->table('wallet_accounts')->insertOrIgnore([
+            'user_id' => $userId, 'currency' => 'INR', 'balance_minor' => 0,
+            'security_fee_minor' => 200000, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return $this->db()->table('wallet_accounts')->where('user_id', $userId)->lockForUpdate()->first();
+    }
+
+    /**
+     * Moves money in (+) or out (-) of a locked wallet with a ledger line. Call inside a transaction after lock().
+     * Spending never goes into the security hold. Returns the new balance.
+     */
+    public function move(object $lockedAccount, int $delta, string $sourceType, string $sourceId): int
+    {
+        if ($delta < 0 && -$delta > $this->spendable($lockedAccount)) {
+            throw ValidationException::withMessages(['wallet' => 'Not enough money in your wallet above the security hold.']);
+        }
+        $balance = (int) $lockedAccount->balance_minor + $delta;
+        $this->db()->table('wallet_accounts')->where('user_id', $lockedAccount->user_id)->update(['balance_minor' => $balance, 'updated_at' => now()]);
+        $this->db()->table('wallet_ledger')->insert(['user_id' => $lockedAccount->user_id, 'delta_minor' => $delta,
+            'balance_after_minor' => $balance, 'source_type' => $sourceType, 'source_id' => $sourceId, 'created_at' => now()]);
+        $lockedAccount->balance_minor = $balance;
+
+        return $balance;
+    }
+
     public function requestWithdrawal(User $user, int $amountMinor, string $kind, string $payoutDetails): void
     {
         if ($amountMinor < 100 || ! in_array($kind, ['ordinary', 'closure'], true) || trim($payoutDetails) === '') {

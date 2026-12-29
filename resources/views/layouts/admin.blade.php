@@ -104,6 +104,7 @@
                 <a class="nav-item" href="{{ route('ai.usage') }}" @if($nav === 'ai-usage') aria-current="page" @endif><x-icon name="design" />AI credits &amp; usage</a>
                 <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
                 <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
+                <a class="nav-item" href="{{ route('billing.index') }}" @if($nav === 'billing') aria-current="page" @endif><x-icon name="plans" />Billing &amp; plan</a>
                 <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span></a>
             </nav>
             @if ($shellSites->isNotEmpty())
