@@ -243,7 +243,7 @@ class StoreOperationsTest extends TestCase
         $this->post(route('platform.plans.store'), $payload)->assertRedirectToRoute('platform.plans.index');
         $this->get(route('platform.plans.index'))->assertOk()
             ->assertSee('Store Starter')->assertSee('₹499')->assertSee('₹4,990')->assertSee('$9.50')->assertSee('$90')
-            ->assertSee('100 products')->assertSee('2 GB')->assertSee('<span class="num">3</span> of 20 features', false);
+            ->assertSee('100 products')->assertSee('2 GB')->assertSee('<span class="num">3</span> of '.count(FeatureCatalog::KEYS).' features', false);
 
         $create = route('platform.plans.create');
         $bad = ['code' => 'Store Starter', 'category' => 'dynamic_website'] + $payload;

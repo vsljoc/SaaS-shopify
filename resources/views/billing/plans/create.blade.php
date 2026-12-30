@@ -10,6 +10,11 @@
     ];
     $intervalWord = ['monthly' => 'a month', 'annual' => 'a year'];
     $unitHint = [
+        'assistants' => 'Number of active AI assistants in the workspace.',
+        'sources' => 'Number of documents, pages and texts the assistants can learn from.',
+        'deployments' => 'Number of websites a chatbot can be shown on.',
+        'credits' => 'AI credits added to the workspace each month.',
+        'event_types' => 'Number of active meeting types people can book.',
         FeatureCatalog::UNIT_PRODUCTS => 'Number of products the site can publish.',
         FeatureCatalog::UNIT_SEATS => 'Number of staff accounts on the site.',
         FeatureCatalog::UNIT_DOMAINS => 'Custom domains the site can connect.',
@@ -164,7 +169,7 @@
                                                     @if ($unit === FeatureCatalog::UNIT_BYTES)
                                                         In bytes: 1073741824 = 1 GB.<span class="readout" data-readout-for="f{{ $i }}-limit" @if (! $validBytes) hidden @endif> Reads as <b>{{ $validBytes ? FeatureCatalog::bytes((int) $limit) : '' }}</b>.</span>
                                                     @else
-                                                        {{ $unitHint[$unit] }}
+                                                        {{ $unitHint[$unit] ?? '' }}
                                                     @endif
                                                 </p>
                                             @else

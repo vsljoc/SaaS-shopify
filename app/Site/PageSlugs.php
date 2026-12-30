@@ -23,6 +23,12 @@ final class PageSlugs
         'search', 'shop', 'tenancy', 'storage', 'build', 'images', 'up', 'api', 'admin', 'forms',
     ];
 
+    /**
+     * First segments of central routes that a page may still use, because nothing answers at the word alone:
+     * public booking pages are at /book/{page}, so a site can have its own /book page.
+     */
+    private const FREE = ['book'];
+
     private static ?array $routeSegments = null;
 
     public static function isValid(string $slug): bool
@@ -64,7 +70,7 @@ final class PageSlugs
                     $segments[strtolower($first)] = true;
                 }
             }
-            self::$routeSegments = array_keys($segments);
+            self::$routeSegments = array_values(array_diff(array_keys($segments), self::FREE));
         }
 
         return self::$routeSegments;
