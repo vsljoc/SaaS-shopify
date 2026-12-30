@@ -31,7 +31,7 @@ final class CalendarEventTypeController extends Controller
     public function index(Request $r): View
     {
         $workspace = $this->managed($r);
-        $types = EventType::query()->where('workspace_id', $workspace->id)->with('hosts:id,name')->orderByDesc('is_active')->orderBy('title')->get();
+        $types = EventType::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->with('hosts:id,name')->orderByDesc('is_active')->orderBy('title')->get();
         $firstPage = BookingPage::query()->where('workspace_id', $workspace->id)->where('is_active', true)->orderBy('id')->first();
 
         return view('calendar.event-types', [
@@ -45,6 +45,7 @@ final class CalendarEventTypeController extends Controller
     public function edit(Request $r, EventType $type): View
     {
         $workspace = $this->managed($r, $type->workspace_id);
+        abort_if($type->archived_at !== null, 404);
 
         return view('calendar.event-type-edit', ['workspace' => $workspace, 'type' => $type->load('hosts:id,name')] + $this->formData($workspace, $type));
     }
@@ -61,9 +62,19 @@ final class CalendarEventTypeController extends Controller
     public function update(CalendarEventTypeRequest $r, EventType $type): RedirectResponse
     {
         $workspace = $this->managed($r, $type->workspace_id);
+        abort_if($type->archived_at !== null, 404);
         $this->setup->saveEventType($r->user(), $workspace, $r->validated(), $type);
 
         return redirect()->route('calendar.event-types.index', ['workspace' => $workspace->id])->with('status', 'Saved. Meetings already booked keep their original details.');
+    }
+
+    public function destroy(Request $r, EventType $type): RedirectResponse
+    {
+        $workspace = $this->managed($r, $type->workspace_id);
+        abort_if($type->archived_at !== null, 404);
+        $this->setup->deleteEventType($type);
+
+        return redirect()->route('calendar.event-types.index', ['workspace' => $workspace->id])->with('status', '"'.$type->title.'" is deleted. Past meetings stay in your bookings.');
     }
 
     private function formData(object $workspace, EventType $type): array

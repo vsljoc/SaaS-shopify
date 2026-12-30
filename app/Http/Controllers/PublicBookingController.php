@@ -12,7 +12,9 @@ use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarException;
 use App\Services\Calendar\Clock;
 use App\Services\Calendar\Insights;
+use App\Services\Calendar\Questions;
 use App\Services\Calendar\SlotCalendar;
+use App\Services\SiteConnections;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,11 +24,17 @@ use Illuminate\View\View;
 /** The public booking page: no sign-in. */
 final class PublicBookingController extends Controller
 {
-    public function __construct(private readonly SlotCalendar $calendar, private readonly BookingService $bookings, private readonly Insights $insights) {}
+    public function __construct(private readonly SlotCalendar $calendar, private readonly BookingService $bookings, private readonly Insights $insights, private readonly SiteConnections $sites) {}
 
     private function findPage(string $slug): BookingPage
     {
         return BookingPage::query()->where(['slug' => $slug, 'is_active' => true])->firstOrFail();
+    }
+
+    /** The site to lead back to, when the visitor came from one. */
+    private function fromSite(Request $r, BookingPage $page): ?array
+    {
+        return SiteConnections::back($r->session()->get(SiteConnections::SESSION_KEY), (int) $page->id);
     }
 
     /** Hidden types still open from a direct link; inactive ones never do. */
@@ -58,11 +66,13 @@ final class PublicBookingController extends Controller
         if ($redirect = $this->takeHandoff($r, $page)) {
             return $redirect;
         }
+        $this->sites->remember($r, $page);
         $this->insights->recordView($r, $page);
 
         return view('book.page', [
             'page' => $page,
             'types' => $page->eventTypes()->where('is_active', true)->where('is_hidden', false)->get(),
+            'fromSite' => $this->fromSite($r, $page),
         ]);
     }
 
@@ -73,6 +83,7 @@ final class PublicBookingController extends Controller
         if ($redirect = $this->takeHandoff($r, $page)) {
             return $redirect;
         }
+        $this->sites->remember($r, $page);
         $this->insights->recordView($r, $page, $type);
         $q = $r->validate([
             'tz' => ['nullable', 'string', 'max:64'],
@@ -82,7 +93,7 @@ final class PublicBookingController extends Controller
         ]);
         $given = Clock::canonicalZone($q['tz'] ?? null);
         $tzGiven = $given !== null;
-        $tz = $given ?? $this->calendar->hostTimezone($type);
+        $tz = $given ?? $this->calendar->hostTimezone($type, $page);
         $zones = DateTimeZone::listIdentifiers();
         if (! in_array($tz, $zones, true)) {
             array_unshift($zones, $tz);
@@ -90,7 +101,7 @@ final class PublicBookingController extends Controller
         $minutes = in_array((int) ($q['duration'] ?? 0), $type->durations, true) ? (int) $q['duration'] : $type->defaultDuration();
         $start = $q['start'] ?? null;
         $week = isset($q['week']) ? (int) $q['week'] : ($start ? $this->weekOf($start, $tz) : 0);
-        $calendar = $this->calendar->week($type, $tz, $minutes, $week);
+        $calendar = $this->calendar->week($type, $tz, $minutes, $week, page: $page);
         $offered = $start ? collect($calendar['days'])->flatten(1)->firstWhere('start', $start) : null;
 
         return view('book.event', [
@@ -98,6 +109,10 @@ final class PublicBookingController extends Controller
             'calendar' => $calendar, 'start' => $offered ? $start : null, 'startGone' => $start && ! $offered,
             'selected' => $offered ? Carbon::parse($start)->setTimezone($tz) : null, 'seatsLeft' => $offered['seatsLeft'] ?? null,
             'zones' => $zones,
+            'hosts' => $type->hosts()->wherePivot('is_active', true)->orderBy('cal_event_type_hosts.user_id')->pluck('users.name')
+                ->take($type->kind === EventType::KIND_ROUND_ROBIN ? 10 : 1),
+            'questions' => Questions::of($type),
+            'fromSite' => $this->fromSite($r, $page),
             'prefill' => ChatBooking::fromSession($r->session()->get(ChatBooking::SESSION_KEY), $page),
         ]);
     }
@@ -111,7 +126,7 @@ final class PublicBookingController extends Controller
         try {
             $attendee = $this->bookings->book($type, $page, Clock::toTs($data['start']), (int) $data['duration'], [
                 'name' => $data['name'], 'email' => $data['email'], 'phone' => $data['phone'] ?? null,
-                'timezone' => $data['tz'], 'answers' => array_filter(['notes' => $data['notes'] ?? null]),
+                'timezone' => $data['tz'], 'answers' => Questions::answers($type, $data['answers'] ?? [], $data['notes'] ?? null),
             ], $data['request_id']);
         } catch (CalendarException $e) {
             // Keep what they typed, drop the lost time, and show fresh times for that week.

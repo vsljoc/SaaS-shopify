@@ -59,11 +59,9 @@ final class ChatCostGuard
     /** Credits the AI spent on one chat. */
     public function chatUsed(object $chat): int
     {
-        if (! $chat->widget_session_id) {
-            return 0;
-        }
-
-        return (int) $this->db()->table('ai_requests')->where(['visitor_session_id' => $chat->widget_session_id, 'action' => 'chat.visitor', 'status' => 'completed'])->sum('charged');
+        // Replies from before chats were recorded on the request are found through the visitor session.
+        return (int) $this->db()->table('ai_requests')->where(['action' => 'chat.visitor', 'status' => 'completed'])
+            ->where(fn ($q) => $q->where('chat_id', $chat->id)->when($chat->widget_session_id, fn ($q) => $q->orWhere('visitor_session_id', $chat->widget_session_id)))->sum('charged');
     }
 
     /** After each AI reply: warn the owner once a month at 80%, and once when the next reply would not fit. */

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services\Ai;
 
+use App\Models\Calendar\Schedule;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -32,29 +35,37 @@ class WidgetDeployments
     public function save(User $user, string $assistant, array $data, ?string $id = null): string
     {
         $a = $this->knowledge->assistant($user, $assistant);
-        $origin = $this->origin($data['origin']);
 
-        return $this->db()->transaction(function () use ($a, $data, $id, $origin) {
+        return $this->db()->transaction(function () use ($user, $a, $data, $id) {
             $this->db()->table('workspaces')->where('id', $a->workspace_id)->lockForUpdate()->firstOrFail();
             $limit = $this->plans->limit($a->workspace_id, 'ai.deployments');
             $old = $id ? $this->db()->table('ai_deployments')->where(['id' => $id, 'assistant_id' => $a->id])->firstOrFail() : null;
             $count = $this->db()->table('ai_deployments')->where('workspace_id', $a->workspace_id)->count();
             abort_unless(($old && empty($data['enabled'])) || ($limit > 0 && ($old || $count < $limit)), 422, 'Your plan has no deployment slots left. Remove an unused deployment or upgrade.');
-            $sameOrigin = $old && $old->origin === $origin;
-            $verified = $sameOrigin ? $old->verified_at : null;
+            $site = $this->site($user, $data, $old);
+            $origin = $site ? self::siteOrigin($site) : $this->origin((string) ($data['origin'] ?? ''));
+            // Moving from an own site to any other address always needs a new proof of ownership.
+            $sameOrigin = $old && $old->origin === $origin && ($old->tenant_id ?? null) === ($site ? (string) $site->getKey() : null);
+            // An own site needs no DNS record: managing it is the proof.
+            $verified = $sameOrigin ? $old->verified_at : ($site ? now() : null);
             $enabled = (bool) ($data['enabled'] ?? false);
             abort_unless(! $enabled || $verified, 422, 'Save and verify the website origin before enabling visitor chat.');
             $daily = AiCredits::units($data['daily_limit']);
             $monthly = AiCredits::units($data['monthly_limit']);
             abort_unless($daily >= AiCredits::units(1) && $daily <= AiCredits::units(config('ai_widget.workspace_daily_credits')) && $monthly >= $daily && $monthly <= AiCredits::units(config('ai_widget.workspace_monthly_credits')), 422, 'Choose valid daily and monthly credit caps within the platform ceilings.');
             $id ??= (string) Str::uuid();
-            if (array_key_exists('hours_enabled', $data)) {
+            if (! empty($data['hours_enabled']) && ! empty($data['hours_schedule'])) {
+                if (! Schedule::query()->where(['id' => (int) $data['hours_schedule'], 'workspace_id' => $a->workspace_id])->exists()) {
+                    throw ValidationException::withMessages(['hours' => 'Choose hours saved in this workspace.']);
+                }
+                $hourValues = ['schedule_id' => (int) $data['hours_schedule'], 'offline_message' => trim((string) ($data['offline_message'] ?? '')) ?: null];
+            } elseif (array_key_exists('hours_enabled', $data)) {
                 $tz = (string) ($data['timezone'] ?? '');
                 if ($data['hours_enabled'] && ! BusinessHours::validZone($tz)) {
                     throw ValidationException::withMessages(['timezone' => 'Choose the time zone your team works in.']);
                 }
                 $hours = BusinessHours::fromInput((bool) $data['hours_enabled'], (array) ($data['hours'] ?? []));
-                $hourValues = ['hours' => $hours === null ? null : json_encode($hours), 'timezone' => BusinessHours::validZone($tz) ? $tz : null,
+                $hourValues = ['schedule_id' => null, 'hours' => $hours === null ? null : json_encode($hours), 'timezone' => BusinessHours::validZone($tz) ? $tz : null,
                     'offline_message' => trim((string) ($data['offline_message'] ?? '')) ?: null];
             } else {
                 $hourValues = [];
@@ -66,8 +77,20 @@ class WidgetDeployments
                 // A new monthly cap gets fresh 80% and used-up emails.
                 $capValues += ['budget_warned_for' => null, 'budget_out_for' => null];
             }
-            $values = $capValues + $bookingValues + $hourValues + ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now(),
-                'ai_replies' => (bool) ($data['ai_replies'] ?? $old->ai_replies ?? true), 'ask_name' => $data['ask_name'] ?? $old->ask_name ?? 'optional', 'ask_email' => $data['ask_email'] ?? $old->ask_email ?? 'optional',
+            $look = [];
+            foreach (['title', 'subtitle', 'launcher_label'] as $field) {
+                if (array_key_exists($field, $data)) {
+                    $look[$field] = trim((string) $data[$field]) ?: null;
+                }
+            }
+            if (array_key_exists('accent', $data)) {
+                $look['accent'] = ! empty($data['own_colour']) && preg_match('/\A#[0-9a-f]{6}\z/i', (string) $data['accent']) ? strtolower($data['accent']) : null;
+            }
+            if (array_key_exists('fields', $data)) {
+                $look['fields'] = json_encode($this->fields($data['fields'] ?? []), JSON_UNESCAPED_UNICODE);
+            }
+            $values = $look + $capValues + $bookingValues + $hourValues + ['assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'name' => $data['name'], 'tenant_id' => $site?->getKey(), 'origin' => $origin, 'verification_token' => $sameOrigin ? $old->verification_token : Str::random(40), 'verified_at' => $verified, 'enabled' => $enabled, 'version' => $old ? $old->version + 1 : 1, 'greeting' => $data['greeting'], 'theme' => $data['theme'], 'position' => $data['position'], 'daily_limit' => $daily, 'monthly_limit' => $monthly, 'updated_at' => now(),
+                'ai_replies' => (bool) ($data['ai_replies'] ?? $old->ai_replies ?? true), 'ask_name' => $data['ask_name'] ?? $old->ask_name ?? 'optional', 'ask_email' => $data['ask_email'] ?? $old->ask_email ?? 'optional', 'ask_phone' => $data['ask_phone'] ?? $old->ask_phone ?? 'off',
                 'handover_message' => array_key_exists('handover_message', $data) ? (trim((string) $data['handover_message']) ?: null) : ($old->handover_message ?? null),
                 'quick_replies' => json_encode(array_key_exists('quick_replies', $data) ? $this->quickReplies($data['quick_replies'] ?? []) : ($old ? WebChats::quickReplies($old) : WebChats::defaultQuickReplies()))];
             if ($old) {
@@ -78,6 +101,43 @@ class WidgetDeployments
 
             return $id;
         });
+    }
+
+    /**
+     * The own site a chatbot shows on, or null for any other website. Choosing a site needs the right to manage
+     * it, and a site has one chatbot. Not sent = keep the current one.
+     */
+    private function site(User $user, array $data, ?object $old): ?Tenant
+    {
+        $current = $old->tenant_id ?? null;
+        $wanted = array_key_exists('site', $data) ? ($data['site'] ?: null) : $current;
+        if ($wanted === null) {
+            return null;
+        }
+        // Locked, so two chatbots saved at once cannot both take the site.
+        $site = Tenant::query()->where('status', 'active')->lockForUpdate()->find($wanted);
+        if (! $site || ($wanted !== $current && ! $user->can('manage', $site))) {
+            throw ValidationException::withMessages(['site' => 'Choose a site you manage.']);
+        }
+        $other = $this->db()->table('ai_deployments')->where('tenant_id', $wanted)->when($old, fn ($q) => $q->where('id', '!=', $old->id))->value('name');
+        if ($other !== null) {
+            throw ValidationException::withMessages(['site' => $site->store_name.' already shows the chatbot "'.$other.'". A site has one chatbot, so take that one off the site first.']);
+        }
+
+        return $site;
+    }
+
+    /** The address visitors' browsers report for one of our own sites. */
+    public static function siteOrigin(Tenant $site): string
+    {
+        return rtrim($site->publicUrl(), '/');
+    }
+
+    /** Takes a chatbot off a site and pauses it. Its settings and chats stay. */
+    public function detach(Tenant $site): void
+    {
+        $this->db()->table('ai_deployments')->where('tenant_id', $site->getKey())
+            ->update(['tenant_id' => null, 'enabled' => false, 'verified_at' => null, 'verification_token' => Str::random(40), 'version' => DB::raw('version + 1'), 'updated_at' => now()]);
     }
 
     /** Rows without a label are left out. A link must be a full https address (http only for local testing). */
@@ -108,6 +168,26 @@ class WidgetDeployments
         return $list;
     }
 
+    /** The owner's own contact questions, kept under short keys. Rows without a question are left out. */
+    public function fields(array $rows): array
+    {
+        $list = [];
+        foreach (array_slice($rows, 0, WebChats::MAX_FIELDS) as $i => $row) {
+            $label = trim((string) ($row['label'] ?? ''));
+            if ($label === '') {
+                continue;
+            }
+            $options = array_values(array_unique(array_filter(array_map(fn ($o) => mb_substr(trim($o), 0, 80), explode(',', (string) ($row['options'] ?? ''))), 'strlen')));
+            if (($row['type'] ?? 'text') === 'choice' && count($options) < 2) {
+                throw ValidationException::withMessages(['fields.'.$i.'.options' => 'Give "'.$label.'" at least two choices, separated by commas.']);
+            }
+            $choice = ($row['type'] ?? 'text') === 'choice';
+            $list['f'.(count($list) + 1)] = ['label' => $label, 'type' => $choice ? 'choice' : 'text', 'options' => $choice ? array_slice($options, 0, 12) : [], 'required' => ! empty($row['required'])];
+        }
+
+        return $list;
+    }
+
     public function records(string $host): array
     {
         // DNS only: no URL fetching, redirects, or access to origin/private HTTP services.
@@ -118,6 +198,9 @@ class WidgetDeployments
     {
         $this->knowledge->assistant($user, $assistant);
         $d = $this->db()->table('ai_deployments')->where(['id' => $id, 'assistant_id' => $assistant])->firstOrFail();
+        if ($d->tenant_id ?? null) {
+            return; // Its own site: verified when it was chosen.
+        }
         $host = parse_url($d->origin, PHP_URL_HOST);
         $local = app()->environment('local', 'testing') && in_array($host, ['localhost', '127.0.0.1'], true);
         $expected = 'studio-chat='.$d->id.'.'.$d->verification_token;
@@ -130,12 +213,20 @@ class WidgetDeployments
     {
         abort_unless(config('ai_widget.enabled'), 503);
         $d = $this->db()->table('ai_deployments')->where('id', $id)->where('enabled', true)->whereNotNull('verified_at')->firstOrFail();
+        if ($d->tenant_id ?? null) {
+            // Follow the site itself, so the chatbot stops with the site and survives a change of its address.
+            $site = Tenant::query()->where('status', 'active')->find($d->tenant_id);
+            // https on the site's own host is always the site, also behind a proxy that hands us plain http.
+            abort_unless($site && in_array($origin, [self::siteOrigin($site), 'https://'.$site->platform_host], true), 403);
+            $d->origin = $origin;
+        }
         abort_unless(hash_equals($d->origin, $origin), 403);
         $this->plans->sync($d->workspace_id);
         $eligible = $this->db()->table('ai_deployments')->where('workspace_id', $d->workspace_id)->orderBy('created_at')->orderBy('id')->limit($this->plans->limit($d->workspace_id, 'ai.deployments'))->pluck('id');
         abort_unless($eligible->contains($d->id) && $this->plans->limit($d->workspace_id, 'ai.storefront_chatbot') > 0, 403);
         $a = $this->db()->table('ai_assistants')->where('id', $d->assistant_id)->firstOrFail();
-        abort_unless($a->active && ! $a->suspended && $a->active_release_id, 403);
+        // With the AI off, people answer every chat, so published knowledge is not needed.
+        abort_unless($a->active && ! $a->suspended && ($a->active_release_id || ! $d->ai_replies), 403);
 
         return $d;
     }

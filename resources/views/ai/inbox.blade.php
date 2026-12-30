@@ -51,6 +51,8 @@
         <dl>
             <dt>Name</dt><dd>{{ $chat->visitor_name ?: '—' }}</dd>
             <dt>Email</dt><dd>@if ($chat->visitor_email)<a href="mailto:{{ $chat->visitor_email }}">{{ $chat->visitor_email }}</a>@else — @endif</dd>
+            @if ($chat->visitor_phone)<dt>Phone</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $chat->visitor_phone) }}">{{ $chat->visitor_phone }}</a></dd>@endif
+            @foreach (json_decode($chat->visitor_fields ?? '[]', true) ?: [] as $question => $answer)<dt>{{ $question }}</dt><dd>{{ $answer }}</dd>@endforeach
             <dt>Page</dt><dd>@if ($chat->page_url)<span class="inbox__url">{{ $chat->page_url }}</span>@else — @endif</dd>
             <dt>Website</dt><dd>{{ $chat->origin }}</dd>
             <dt>Team</dt><dd>{{ $teams->firstWhere('id', $chat->team_id)?->name ?? '—' }}</dd>

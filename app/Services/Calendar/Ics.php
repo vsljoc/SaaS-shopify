@@ -18,9 +18,10 @@ final class Ics
     public const MIME = 'text/calendar; charset=UTF-8';
 
     /** One invitation for one person: the guest sees only themselves, never the other guests. */
-    public static function forBooking(Booking $booking, string $recipient, ?BookingAttendee $attendee, string $method = 'REQUEST'): string
+    public static function forBooking(Booking $booking, string $recipient, ?BookingAttendee $attendee, string $method = 'REQUEST', bool $gone = false): string
     {
-        $cancelled = $booking->status === Booking::CANCELLED || $booking->status === Booking::NO_SHOW
+        // $gone: the meeting goes on, but not for this person, and its links are no longer theirs.
+        $cancelled = $gone || $booking->status === Booking::CANCELLED || $booking->status === Booking::NO_SHOW
             || ($recipient === 'attendee' && $attendee?->status === BookingAttendee::CANCELLED);
         $method = $cancelled && $method === 'REQUEST' ? 'CANCEL' : $method;
 
@@ -29,7 +30,7 @@ final class Ics
             $link = $booking->room_name && $attendee->join_key ? route('meet.show', $attendee->join_key) : null;
             $manage = route('booking.manage', $attendee->manage_key);
         } else {
-            $link = $booking->room_name && $booking->host_join_key ? route('meet.show', $booking->host_join_key) : null;
+            $link = ! $gone && $booking->room_name && $booking->host_join_key ? route('meet.show', $booking->host_join_key) : null;
             $manage = route('calendar.bookings.show', ['booking' => $booking->id, 'workspace' => $booking->workspace_id]);
         }
         $people = $recipient === 'attendee'

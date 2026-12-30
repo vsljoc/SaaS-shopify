@@ -29,20 +29,22 @@ final class Reminders
     public function sendDue(?CarbonImmutable $now = null): int
     {
         $now ??= CarbonImmutable::now();
-        $lead = max(array_keys(EventType::REMINDER_CHOICES));
         $queued = 0;
 
-        // Before the start.
-        Booking::query()->with(['eventType:id,reminders,follow_up', 'attendees'])
-            ->where('status', Booking::CONFIRMED)
-            ->where('starts_at', '>', $now)
-            ->where('starts_at', '<=', $now->addMinutes($lead))
-            ->orderBy('starts_at')->limit(1000)->get()
-            ->each(function (Booking $b) use ($now, &$queued) {
-                foreach ($this->minutesBefore($b) as $minutes) {
-                    $queued += $this->queue($b, 'before:'.$minutes, $b->starts_at->subMinutes($minutes), $now);
-                }
-            });
+        // Before the start: one small window per choice, so meetings a week away never crowd out the ones in an hour.
+        foreach (array_keys(EventType::REMINDER_CHOICES) as $minutes) {
+            Booking::query()->with(['eventType:id,reminders,follow_up', 'attendees'])
+                ->where('status', Booking::CONFIRMED)
+                ->where('starts_at', '>', $now->addMinutes(max(0, $minutes - self::GRACE - 1)))
+                ->where('starts_at', '>', $now)
+                ->where('starts_at', '<=', $now->addMinutes($minutes))
+                ->orderBy('starts_at')->limit(1000)->get()
+                ->each(function (Booking $b) use ($now, $minutes, &$queued) {
+                    if (in_array($minutes, $this->minutesBefore($b), true)) {
+                        $queued += $this->queue($b, 'before:'.$minutes, $b->starts_at->subMinutes($minutes), $now);
+                    }
+                });
+        }
 
         // The thank-you after the end.
         $after = EventType::FOLLOW_UP_MINUTES;

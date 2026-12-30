@@ -114,6 +114,19 @@ Artisan::command('calendar:reminders', function (\App\Services\Calendar\Reminder
 })->purpose('Queue the booking reminder and thank-you emails that are due, each exactly once');
 Schedule::command('calendar:reminders')->everyMinute()->withoutOverlapping();
 
+Artisan::command('calendar:settle', function (\App\Services\Calendar\BookingService $bookings): void {
+    // Requests nobody answered end when their time comes. Meetings nobody marked count as held a day later;
+    // only recent ones, so a first run never changes a long history.
+    $lapsed = $done = 0;
+    \App\Models\Calendar\Booking::query()->where('status', \App\Models\Calendar\Booking::PENDING)->where('starts_at', '<=', now())->orderBy('id')->limit(200)->get()
+        ->each(function ($b) use ($bookings, &$lapsed): void { $lapsed += (int) $bookings->lapse($b); });
+    \App\Models\Calendar\Booking::query()->where('status', \App\Models\Calendar\Booking::CONFIRMED)->whereNull('room_name')
+        ->whereBetween('ends_at', [now()->subDays(7), now()->subDay()])->orderBy('id')->limit(500)->get()
+        ->each(function ($b) use ($bookings, &$done): void { $done += (int) $bookings->completeUnmarked($b); });
+    $this->info('Ended '.$lapsed.' unanswered requests and completed '.$done.' meetings.');
+})->purpose('End unanswered booking requests and complete meetings that took place');
+Schedule::command('calendar:settle')->everyFiveMinutes()->withoutOverlapping();
+
 Artisan::command('calendar:sync', function (): void {
     // Read busy times from connected Google and Outlook calendars that have not been checked for 15 minutes.
     $due = \App\Models\Calendar\Connection::query()->where('status', \App\Models\Calendar\Connection::ACTIVE)->where('check_busy', true)

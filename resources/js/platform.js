@@ -296,6 +296,109 @@
     }
   }
 
+  // Time ranges of a day: add and remove rows. The spare empty row is only for pages without JavaScript.
+  $$('[data-ranges]').forEach((box) => {
+    const rows = () => $$('[data-range]', box);
+    const add = $('[data-range-add]', box);
+    const max = Number(box.dataset.max) || 6;
+    const changed = () => box.dispatchEvent(new Event('input', { bubbles: true }));
+    let next = rows().length;
+    $$('[data-spare]', box).forEach((row) => row.remove());
+    const sync = () => {
+      const list = rows();
+      list.forEach((row) => { $('[data-range-remove]', row).hidden = list.length < 2; });
+      add.hidden = list.length >= max;
+    };
+    add.addEventListener('click', () => {
+      const list = rows();
+      const row = list[list.length - 1].cloneNode(true);
+      // Every row keeps its own number, so removing one never mixes up the others.
+      const n = next++;
+      $$('input', row).forEach((input) => { input.value = ''; input.placeholder = ''; input.name = input.name.replace(/\[\d+\](\[\w+\])$/, '[' + n + ']$1'); });
+      add.before(row);
+      sync();
+      $('input', row).focus();
+      changed();
+    });
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-range-remove]');
+      if (!btn || rows().length < 2) return;
+      btn.closest('[data-range]').remove();
+      sync();
+      add.hidden ? $('input', box).focus() : add.focus();
+      changed();
+    });
+    sync();
+  });
+
+  // Chatbot form: an own site needs no address, and calendar hours replace the hours typed here.
+  $$('[data-chat-site], [data-chat-hours]').forEach((select) => {
+    const target = $(select.matches('[data-chat-site]') ? '[data-chat-origin]' : '[data-chat-own-hours]', select.form);
+    const sync = () => { target.hidden = select.value !== ''; };
+    select.addEventListener('change', sync);
+    sync();
+  });
+
+  // Chatbot look: the small preview follows the fields as you type.
+  $$('[data-chat-look]').forEach((box) => {
+    const form = box.closest('form');
+    const field = (name) => $('[data-look="' + name + '"]', form);
+    const preview = $('[data-look-preview]', box);
+    const light = (hex) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const sync = () => {
+      for (const name of ['title', 'subtitle', 'launcher', 'greeting']) $('[data-look-' + name + ']', preview).textContent = field(name).value.trim() || field(name).placeholder;
+      const own = field('own').checked;
+      field('accent').hidden = !own;
+      const hex = own ? field('accent').value : field('theme').selectedOptions[0].dataset.hex;
+      preview.style.setProperty('--chat', hex);
+      preview.style.setProperty('--chat-on', ratio(light(hex), 1) >= ratio(light(hex), light('#172b36')) ? '#ffffff' : '#172b36');
+      preview.classList.toggle('is-left', field('position').value === 'left');
+    };
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    sync();
+  });
+
+  // A refused save: put back what was typed, into the form it came from (partials/old-input).
+  const oldInput = $('script[data-old-input]');
+  if (oldInput) {
+    const old = JSON.parse(oldInput.textContent);
+    const form = $$('form').find((f) => f.elements._form && f.elements._form.value === String(old._form));
+    const flat = new Map();
+    const walk = (value, name) => {
+      if (value !== null && typeof value === 'object') Object.entries(value).forEach(([k, v]) => walk(v, name ? name + '[' + k + ']' : k));
+      else flat.set(name, value === null ? '' : String(value));
+    };
+    walk(old, '');
+    if (form) {
+      // Hours of a day: as many rows as there were, whatever number each row had.
+      $$('[data-ranges]', form).forEach((box) => {
+        const base = $('input', box).name.replace(/\[\d+\]\[\w+\]$/, '');
+        const typed = new Map();
+        for (const [name, value] of flat) {
+          const part = name.startsWith(base + '[') && /^\[(\d+)\]\[(\w+)\]$/.exec(name.slice(base.length));
+          if (part) typed.set(part[1], { ...typed.get(part[1]), [part[2]]: value });
+        }
+        for (let i = $$('[data-range]', box).length; i < typed.size; i++) $('[data-range-add]', box).click();
+        [...typed.values()].forEach((row, i) => $$('input', $$('[data-range]', box)[i]).forEach((input) => {
+          flat.set(input.name, row[/\[(\w+)\]$/.exec(input.name)[1]] || '');
+        }));
+      });
+      for (const el of form.elements) {
+        if (!el.name || ['_token', '_method', '_form', 'consent', 'confirm'].includes(el.name) || el.type === 'file' || el.type === 'hidden') continue;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = flat.get(el.name) === el.value;
+        else if (flat.has(el.name)) el.value = flat.get(el.name);
+      }
+      form.dispatchEvent(new Event('input', { bubbles: true }));
+      $$('select', form).forEach((el) => el.dispatchEvent(new Event('change', { bubbles: true })));
+      ($('[data-form-errors]', form.closest('section') || form) || form).scrollIntoView({ block: 'center' });
+    }
+  }
+
   // Meeting type form: show the host and seat fields that fit the chosen kind.
   $$('form[data-cal-type-form]').forEach((form) => {
     const sync = () => {

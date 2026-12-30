@@ -71,7 +71,10 @@ final class Insights
             // A time held for payment is not a booking until it is paid.
             ->whereNotIn('status', [Booking::AWAITING_PAYMENT, Booking::EXPIRED]);
         $column = ['type' => 'event_type_id', 'host' => 'host_id', 'page' => 'booking_page_id'][$group];
-        $counts = (clone $bookings)->toBase()->selectRaw($column.' as k, status, COUNT(*) as n')->groupBy($column, 'status')->get();
+        // A confirmed meeting whose time is over is not upcoming; it waits for someone to say how it went.
+        $over = 'CASE WHEN ends_at < ? THEN 1 ELSE 0 END';
+        $counts = (clone $bookings)->toBase()->selectRaw($column.' as k, status, '.$over.' as ended, COUNT(*) as n', [now()->format('Y-m-d H:i:s')])
+            ->groupBy($column, 'status', 'ended')->get();
 
         $views = [];
         $totalViews = null;
@@ -92,7 +95,7 @@ final class Insights
             $key = $c->k === null ? 'none' : (string) $c->k;
             $rows[$key] ??= $this->blank($key, $group, $labels);
             $rows[$key]['booked'] += (int) $c->n;
-            $rows[$key][$this->bucket($c->status)] += (int) $c->n;
+            $rows[$key][$this->bucket($c->status, (bool) $c->ended)] += (int) $c->n;
         }
         foreach ($views as $k => $n) {
             $key = (string) $k;
@@ -105,7 +108,7 @@ final class Insights
         unset($row);
         uasort($rows, fn ($a, $b) => [$b['booked'], $b['views'] ?? 0] <=> [$a['booked'], $a['views'] ?? 0]);
 
-        $totals = ['booked' => 0, 'upcoming' => 0, 'cancelled' => 0, 'completed' => 0, 'no_show' => 0];
+        $totals = ['booked' => 0, 'upcoming' => 0, 'unmarked' => 0, 'cancelled' => 0, 'completed' => 0, 'no_show' => 0];
         foreach ($rows as $row) {
             foreach ($totals as $k => $_) {
                 $totals[$k] += $row[$k];
@@ -121,13 +124,13 @@ final class Insights
         return ['rows' => array_values($rows), 'totals' => $totals, 'views_shown' => $totalViews !== null, 'row_views' => $totalViews !== null && $group !== 'host'];
     }
 
-    private function bucket(string $status): string
+    private function bucket(string $status, bool $over): string
     {
         return match ($status) {
             Booking::CANCELLED => 'cancelled',
             Booking::COMPLETED => 'completed',
             Booking::NO_SHOW => 'no_show',
-            default => 'upcoming',
+            default => $over ? 'unmarked' : 'upcoming',
         };
     }
 
@@ -135,7 +138,7 @@ final class Insights
     {
         $none = ['type' => 'Removed meeting type', 'host' => 'No host', 'page' => 'Direct link or API'][$group];
 
-        return ['key' => $key, 'label' => $labels[$key] ?? ($key === 'none' ? $none : 'Removed'), 'booked' => 0, 'upcoming' => 0, 'cancelled' => 0, 'completed' => 0, 'no_show' => 0, 'views' => null];
+        return ['key' => $key, 'label' => $labels[$key] ?? ($key === 'none' ? $none : 'Removed'), 'booked' => 0, 'upcoming' => 0, 'unmarked' => 0, 'cancelled' => 0, 'completed' => 0, 'no_show' => 0, 'views' => null];
     }
 
     private function labels(string $workspace, string $group): array

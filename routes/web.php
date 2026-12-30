@@ -43,6 +43,7 @@ Route::middleware('central')->group(function () {
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
     ])->group(function () {
         Route::get('/{deployment}', [\App\Http\Controllers\AiWidgetController::class, 'frame'])->whereUuid('deployment')->middleware('throttle:60,1')->name('ai.widget.frame');
+        Route::get('/{deployment}/launcher', [\App\Http\Controllers\AiWidgetController::class, 'launcher'])->whereUuid('deployment')->middleware('throttle:240,1,chat-launcher')->name('ai.widget.launcher');
         Route::middleware([\App\Http\Middleware\WidgetTransport::class])->group(function () {
             Route::post('/{deployment}/session', [\App\Http\Controllers\AiWidgetController::class, 'session'])->whereUuid('deployment')->middleware('throttle:20,1')->name('ai.widget.session');
             Route::post('/{deployment}/message', [\App\Http\Controllers\AiWidgetController::class, 'message'])->whereUuid('deployment')->middleware('throttle:20,1')->name('ai.widget.message');
@@ -187,6 +188,7 @@ Route::middleware('central')->group(function () {
             Route::get('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'source'])->whereUuid('source')->name('source');
             Route::put('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'update'])->whereUuid('source')->middleware('throttle:10,1')->name('update');
             Route::post('/sources/{source}/review', [\App\Http\Controllers\AiKnowledgeController::class, 'review'])->whereUuid('source')->name('review');
+            Route::post('/sources/{source}/refetch', [\App\Http\Controllers\AiKnowledgeController::class, 'refetch'])->whereUuid('source')->middleware('throttle:10,1')->name('refetch');
             Route::post('/sources/{source}/process', [\App\Http\Controllers\AiKnowledgeController::class, 'process'])->whereUuid('source')->middleware('throttle:3,1')->name('process');
             Route::delete('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'destroy'])->whereUuid('source')->name('destroy');
         });
@@ -198,13 +200,29 @@ Route::middleware('central')->group(function () {
                 Route::post('/decline', [\App\Http\Controllers\CalendarBookingController::class, 'decline'])->name('decline');
                 Route::post('/cancel', [\App\Http\Controllers\CalendarBookingController::class, 'cancel'])->name('cancel');
                 Route::post('/outcome', [\App\Http\Controllers\CalendarBookingController::class, 'outcome'])->name('outcome');
+                Route::get('/move', [\App\Http\Controllers\CalendarBookingController::class, 'move'])->name('move');
+                Route::post('/move', [\App\Http\Controllers\CalendarBookingController::class, 'moveStore'])->name('move.store');
+                Route::post('/host', [\App\Http\Controllers\CalendarBookingController::class, 'reassign'])->middleware('throttle:20,1')->name('reassign');
             });
+            Route::get('/new', [\App\Http\Controllers\CalendarManualBookingController::class, 'create'])->name('bookings.create');
+            Route::post('/new', [\App\Http\Controllers\CalendarManualBookingController::class, 'store'])->middleware('throttle:30,1')->name('bookings.store');
+            Route::get('/contacts', [\App\Http\Controllers\CalendarContactController::class, 'index'])->name('contacts.index');
+            Route::get('/contacts/export', [\App\Http\Controllers\CalendarContactController::class, 'export'])->middleware('throttle:10,1')->name('contacts.export');
+            Route::get('/contacts/{contact}', [\App\Http\Controllers\CalendarContactController::class, 'show'])->whereNumber('contact')->name('contacts.show');
+            Route::put('/contacts/{contact}', [\App\Http\Controllers\CalendarContactController::class, 'update'])->whereNumber('contact')->name('contacts.update');
+            Route::delete('/contacts/{contact}', [\App\Http\Controllers\CalendarContactController::class, 'destroy'])->whereNumber('contact')->name('contacts.destroy');
             Route::get('/types', [\App\Http\Controllers\CalendarEventTypeController::class, 'index'])->name('event-types.index');
             Route::post('/types', [\App\Http\Controllers\CalendarEventTypeController::class, 'store'])->middleware('throttle:20,1')->name('event-types.store');
             Route::get('/types/{type}', [\App\Http\Controllers\CalendarEventTypeController::class, 'edit'])->whereNumber('type')->name('event-types.edit');
             Route::put('/types/{type}', [\App\Http\Controllers\CalendarEventTypeController::class, 'update'])->whereNumber('type')->name('event-types.update');
+            Route::delete('/types/{type}', [\App\Http\Controllers\CalendarEventTypeController::class, 'destroy'])->whereNumber('type')->name('event-types.destroy');
             Route::get('/availability', [\App\Http\Controllers\CalendarAvailabilityController::class, 'edit'])->name('availability');
             Route::put('/availability', [\App\Http\Controllers\CalendarAvailabilityController::class, 'update'])->name('availability.update');
+            Route::post('/availability/schedules', [\App\Http\Controllers\CalendarAvailabilityController::class, 'storeSchedule'])->middleware('throttle:20,1')->name('schedules.store');
+            Route::post('/availability/schedules/{schedule}/default', [\App\Http\Controllers\CalendarAvailabilityController::class, 'makeDefault'])->whereNumber('schedule')->name('schedules.default');
+            Route::delete('/availability/schedules/{schedule}', [\App\Http\Controllers\CalendarAvailabilityController::class, 'destroySchedule'])->whereNumber('schedule')->name('schedules.destroy');
+            Route::post('/availability/schedules/{schedule}/dates', [\App\Http\Controllers\CalendarAvailabilityController::class, 'storeDate'])->whereNumber('schedule')->middleware('throttle:60,1')->name('schedules.dates.store');
+            Route::delete('/availability/schedules/{schedule}/dates/{date}', [\App\Http\Controllers\CalendarAvailabilityController::class, 'destroyDate'])->whereNumber('schedule')->where('date', '\d{4}-\d{2}-\d{2}')->name('schedules.dates.destroy');
             Route::post('/availability/holidays', [\App\Http\Controllers\CalendarAvailabilityController::class, 'addHoliday'])->middleware('throttle:30,1')->name('holidays.store');
             Route::delete('/availability/holidays/{holiday}', [\App\Http\Controllers\CalendarAvailabilityController::class, 'removeHoliday'])->whereNumber('holiday')->name('holidays.destroy');
             Route::get('/connect/{provider}', [\App\Http\Controllers\CalendarConnectionController::class, 'connect'])->whereIn('provider', ['google', 'microsoft'])->middleware('throttle:10,1')->name('connect');
@@ -217,6 +235,7 @@ Route::middleware('central')->group(function () {
             Route::get('/pages', [\App\Http\Controllers\CalendarPageController::class, 'index'])->name('pages.index');
             Route::post('/pages', [\App\Http\Controllers\CalendarPageController::class, 'store'])->middleware('throttle:20,1')->name('pages.store');
             Route::put('/pages/{page}', [\App\Http\Controllers\CalendarPageController::class, 'update'])->whereNumber('page')->name('pages.update');
+            Route::delete('/pages/{page}', [\App\Http\Controllers\CalendarPageController::class, 'destroy'])->whereNumber('page')->name('pages.destroy');
             Route::get('/insights', [\App\Http\Controllers\CalendarInsightsController::class, 'index'])->name('insights');
             Route::get('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'index'])->name('payments');
             Route::post('/payments', [\App\Http\Controllers\CalendarPaymentsController::class, 'connect'])->middleware('throttle:10,1')->name('payments.connect');
@@ -258,6 +277,11 @@ Route::middleware('central')->group(function () {
         Route::put('/platform/editor-ai', [PlatformEditorAiController::class, 'update'])->middleware('throttle:5,1')->name('platform.editor-ai.update');
         Route::get('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'edit'])->whereUuid('tenantId')->name('sites.email.edit');
         Route::put('/sites/{tenantId}/email', [SiteEmailSettingsController::class, 'update'])->whereUuid('tenantId')->name('sites.email.update');
+        Route::prefix('/sites/{tenantId}/booking-chat')->whereUuid('tenantId')->name('sites.connections.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\SiteConnectionsController::class, 'edit'])->name('edit');
+            Route::put('/', [\App\Http\Controllers\SiteConnectionsController::class, 'update'])->middleware('throttle:30,1')->name('update');
+            Route::delete('/chat', [\App\Http\Controllers\SiteConnectionsController::class, 'removeChat'])->middleware('throttle:10,1')->name('chat.destroy');
+        });
         Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
         Route::post('/billing/plan', [\App\Http\Controllers\BillingController::class, 'subscribe'])->middleware('throttle:6,1')->name('billing.subscribe');
         Route::patch('/billing/renewal', [\App\Http\Controllers\BillingController::class, 'renewal'])->middleware('throttle:10,1')->name('billing.renewal');

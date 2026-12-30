@@ -7,8 +7,11 @@ namespace App\Http\Controllers;
 use App\Services\Ai\ChatPlayground;
 use App\Services\Ai\WebChats;
 use App\Services\Ai\WidgetDeployments;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use App\Services\Ai\WidgetLook;
+use Illuminate\Database\RecordNotFoundException;
+use Illuminate\Database\RecordsNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class AiWidgetController extends Controller
@@ -23,20 +26,43 @@ class AiWidgetController extends Controller
             $canBook = app(\App\Services\Ai\ChatBooking::class)->target($d) !== null;
             $quick = array_values(array_filter(WebChats::quickReplies($d), fn ($q) => $q['type'] !== 'booking' || $canBook));
 
-            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => $quick])
+            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => $quick, 'look' => WidgetLook::colours($d), 'fields' => WebChats::fields($d)])
                 ->header('Cache-Control', 'no-store')
                 ->header('Referrer-Policy', 'no-referrer')
                 ->header('X-Content-Type-Options', 'nosniff')
                 ->header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
                 ->header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors ".$d->origin);
         } catch (\Throwable $error) {
-            $status = $error instanceof HttpExceptionInterface ? $error->getStatusCode() : ($error instanceof ModelNotFoundException ? 404 : 503);
+            $status = $error instanceof HttpExceptionInterface ? $error->getStatusCode() : ($error instanceof RecordNotFoundException || $error instanceof RecordsNotFoundException ? 404 : 503);
             if ($status >= 500) {
                 report($error);
             }
 
             return response('Chat is currently unavailable. Please contact the website directly.', $status)->header('Cache-Control', 'no-store')->header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
         }
+    }
+
+    /**
+     * What the chat button looks like, read by the script on the website. A paused chatbot answers 404, and the
+     * script then shows no button at all. Only public looks are in it, so any website may read it.
+     */
+    public function launcher(Request $r, string $deployment, WidgetDeployments $deployments)
+    {
+        $origin = (string) $r->query('origin', '');
+        try {
+            abort_if($origin === '' || strlen($origin) > 255, 404);
+            // Website pages load often; a change or a pause reaches them within a minute. The chat itself stops at once.
+            $look = Cache::remember('widget-look:'.$deployment.':'.sha1($origin), 60, fn () => WidgetLook::launcher($deployments->available($deployment, $origin)));
+            $response = response()->json($look)->header('Cache-Control', 'public, max-age=60');
+        } catch (\Throwable $error) {
+            $status = $error instanceof HttpExceptionInterface ? $error->getStatusCode() : ($error instanceof RecordNotFoundException || $error instanceof RecordsNotFoundException ? 404 : 503);
+            if ($status >= 500 && ! $error instanceof HttpExceptionInterface) {
+                report($error);
+            }
+            $response = response()->json([], $status === 403 ? 404 : $status)->header('Cache-Control', 'no-store');
+        }
+
+        return $response->header('Access-Control-Allow-Origin', '*')->header('X-Content-Type-Options', 'nosniff');
     }
 
     public function session(Request $r, string $deployment, WidgetDeployments $deployments)
@@ -86,7 +112,7 @@ class AiWidgetController extends Controller
     public function chatDetails(Request $r, string $deployment, WebChats $chats)
     {
         [$d, $chat] = $chats->open($deployment, $r->bearerToken() ?? '');
-        $chats->saveDetails($d, $chat, $r->only('name', 'email'));
+        $chats->saveDetails($d, $chat, $r->only('name', 'email', 'phone', ...array_keys(WebChats::fields($d))));
 
         return response()->json(['ok' => true]);
     }

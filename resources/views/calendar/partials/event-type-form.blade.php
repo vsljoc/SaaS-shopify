@@ -69,8 +69,26 @@
         <div class="field"><label class="label" for="et-schedule">Working hours</label>
             <select class="select" id="et-schedule" name="schedule_id"><option value="">Each host's own hours</option>
                 @foreach ($schedules as $s)<option value="{{ $s->id }}" @selected((int) $v('schedule_id') === $s->id)>{{ $s->user?->name }} — {{ $s->name }} ({{ $s->timezone }})</option>@endforeach
-            </select></div>
+            </select><span class="hint" data-cal-show="round_robin">In a round robin each host's own hours count. The hours chosen here are only for hosts who have not set any.</span></div>
     </div>
+</details>
+
+@php($asked = array_values((array) old('questions', array_map(fn ($q) => ['options' => implode(', ', $q['options'] ?? [])] + $q, $type->exists ? \App\Services\Calendar\Questions::of($type) : []))))
+<details class="cal-more" @if ($asked && ! empty($asked[0]['label']) || $errors->has('questions.*')) open @endif>
+    <summary>Questions for the guest</summary>
+    <p class="hint">Name, email, phone and a free note are always asked. Add up to {{ \App\Services\Calendar\Questions::MAX }} of your own. The answers are in the booking and in your email.</p>
+    <div class="cal-questions">
+    @for ($i = 0; $i < \App\Services\Calendar\Questions::MAX; $i++)
+        @php($q = ($asked[$i] ?? []) + ['label' => '', 'type' => 'text', 'options' => '', 'required' => false])
+        <div class="cal-question">
+            <input class="input" name="questions[{{ $i }}][label]" value="{{ $q['label'] }}" maxlength="120" placeholder="{{ $i === 0 ? 'What would you like to talk about?' : 'Question' }}" aria-label="Question {{ $i + 1 }}">
+            <select class="select" name="questions[{{ $i }}][type]" aria-label="Question {{ $i + 1 }} answer type">@foreach (\App\Services\Calendar\Questions::TYPES as $key => $label)<option value="{{ $key }}" @selected($q['type'] === $key)>{{ $label }}</option>@endforeach</select>
+            <input class="input" name="questions[{{ $i }}][options]" value="{{ $q['options'] }}" maxlength="1000" placeholder="Choices, separated by commas" aria-label="Question {{ $i + 1 }} choices">
+            <label class="check"><input type="checkbox" name="questions[{{ $i }}][required]" value="1" @checked($q['required'])> <span>Required</span></label>
+        </div>
+    @endfor
+    </div>
+    @foreach ($errors->get('questions.*') as $messages) @foreach ($messages as $message)<p class="error">{{ $message }}</p>@endforeach @endforeach
 </details>
 
 <fieldset class="cal-fieldset" id="et-price">
@@ -90,7 +108,7 @@
 </fieldset>
 
 <div class="cal-checks">
-    <label class="check"><input type="hidden" name="requires_approval" value="0"><input type="checkbox" name="requires_approval" value="1" @checked($v('requires_approval', false))> <span>I approve each booking first <span class="hint">(the time is held until you decide)</span></span></label>
+    <label class="check"><input type="hidden" name="requires_approval" value="0"><input type="checkbox" name="requires_approval" value="1" @checked($v('requires_approval', false))> <span>I approve each booking first <span class="hint">(the time is held until you decide)</span><span class="hint" data-cal-show="group"> For a group session you approve the session once. After that, more people can take the free seats.</span></span></label>
     <label class="check"><input type="hidden" name="is_hidden" value="0"><input type="checkbox" name="is_hidden" value="1" @checked($v('is_hidden', false))> <span>Private: only people with the direct link can book <span class="hint">(not listed on booking pages)</span></span></label>
     <label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked($v('is_active', true))> <span>Taking bookings</span></label>
 </div>

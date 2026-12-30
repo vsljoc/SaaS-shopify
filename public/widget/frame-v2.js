@@ -10,6 +10,10 @@
     const key = 'studio-chat:' + deployment;
     // Storage can be blocked in a third-party frame; the chat then lasts for this page only.
     const store = { get() { try { return localStorage.getItem(key); } catch (_) { return null; } }, set(v) { try { v ? localStorage.setItem(key, v) : localStorage.removeItem(key); } catch (_) { } } };
+    // Colours come from the settings. Set from here because this page allows no inline styles.
+    for (const [name, value] of [['--accent', root.dataset.accent], ['--on-accent', root.dataset.on], ['--accent-text', root.dataset.accentText], ['--soft', root.dataset.soft]]) {
+        if (/^#[0-9a-f]{6}$/.test(value || '')) document.documentElement.style.setProperty(name, value);
+    }
     let ready = false, token = store.get(), last = 0, timer = null, visible = true, page = null, sending = null, unread = 0, wrote = false, state = null;
 
     // Focus must never shift the whole frame, or the header would scroll out of sight.
@@ -44,7 +48,7 @@
 
     function render(m) {
         const group = document.createElement('article'); group.className = 'msg msg--' + m.role;
-        if (m.role === 'ai' || m.role === 'agent') { const who = document.createElement('small'); who.textContent = m.role === 'ai' ? 'AI assistant' : m.author; group.append(who); }
+        if (m.role === 'ai' || m.role === 'agent') { const who = document.createElement('small'); who.textContent = m.author || 'AI assistant'; group.append(who); }
         const p = document.createElement('p'); p.className = 'bubble' + (m.role === 'visitor' ? ' visitor' : '') + (m.role === 'system' ? ' note' : ''); p.append(linked(m.text)); group.append(p);
         if (m.action === 'booking') { const b = document.createElement('button'); b.type = 'button'; b.className = 'action'; b.dataset.booking = '1'; b.textContent = 'Choose a time'; group.append(b); }
         for (const s of m.sources || []) {
@@ -62,7 +66,6 @@
             render(m); last = m.id; fresh = true;
             if (m.role === 'visitor') wrote = true; else if (!visible) unread++;
         }
-        if (fresh) messages.scrollTop = messages.scrollHeight;
         typing.hidden = !next.typing;
         quick.hidden = wrote;
         person.hidden = next.mode !== 'ai';
@@ -70,17 +73,21 @@
         if (next.mode !== 'ai') teams.hidden = true;
         away.hidden = !next.away;
         if (next.away) away.textContent = 'Our team is away. We reply ' + next.away + '.';
-        const d = next.details;
+        const d = next.details, opened = details.hidden && d.needed;
         details.hidden = !d.needed;
         if (d.needed) {
             for (const label of details.querySelectorAll('[data-field]')) {
                 const ask = d.fields[label.dataset.field]; label.hidden = !ask;
-                label.querySelector('input').required = ask === 'required';
+                label.querySelector('input, select').required = ask === 'required';
+                label.querySelector('[data-optional]').hidden = ask === 'required';
             }
             details.querySelector('[data-skip]').hidden = d.blocking;
         }
         form.querySelectorAll('textarea, button').forEach(e => e.disabled = d.blocking);
-        if (next.mode === 'human' && next.status === 'open') status.textContent = 'A person from the team will reply here.';
+        // Last, because the questions above take room from the messages: the newest one stays in view.
+        if (fresh || opened) messages.scrollTop = messages.scrollHeight;
+        if (next.status === 'closed') status.textContent = 'This chat is closed. Write to open it again.';
+        else if (next.mode === 'human' && next.status === 'open') status.textContent = 'A person from the team will reply here.';
         else if (next.typing) status.textContent = 'The assistant is writing…';
         else if (!sending) status.textContent = '';
         tell({ type: 'studio-chat-state', active: true, unread });
@@ -185,7 +192,7 @@
     details.querySelector('[data-save]').addEventListener('click', () => saveDetails());
     async function saveDetails() {
         if (!details.reportValidity()) return;
-        const body = {}; for (const label of details.querySelectorAll('[data-field]')) if (!label.hidden) body[label.dataset.field] = label.querySelector('input').value.trim();
+        const body = {}; for (const label of details.querySelectorAll('[data-field]')) if (!label.hidden) body[label.dataset.field] = label.querySelector('input, select').value.trim();
         try { await post(root.dataset.urlDetails, body); details.hidden = true; await poll(); } catch (error) { status.textContent = error.status === 422 ? 'Please check your details.' : error.message; }
     }
     details.querySelector('[data-skip]').addEventListener('click', async () => {

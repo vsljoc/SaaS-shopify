@@ -10,6 +10,7 @@ use App\Mail\WebChatAlertMail;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -29,6 +30,15 @@ class WebChats
     public const HISTORY = 8;
 
     public const DEFAULT_HANDOVER = 'Thanks! A member of our team will reply here as soon as they can.';
+
+    /** While other visitors are being answered, a reply waits this long, this many times. */
+    public const BUSY_SECONDS = 6;
+
+    public const BUSY_TRIES = 15;
+
+    public const MAX_FIELDS = 5;
+
+    public const CLOSED = 'This chat was closed. Write again any time to open it.';
 
     public const BACK_TO_AI = 'You are chatting with our AI assistant again.';
 
@@ -58,7 +68,9 @@ class WebChats
     {
         $who = '(a |an |the |some |)(real |actual |live |)(person|human|someone|somebody|agent|representative|operator|staff|team)';
 
-        return (bool) preg_match('/\b(talk|speak|chat|connect me)\s+(to|with)\s+'.$who.'\b|\b(real|live|actual)\s+(person|human|agent)\b|\bhuman\s+(please|agent|support)\b|\bcustomer\s+(service|support)\b/iu', $text);
+        // "Customer service" alone or asked for is a person; "customer service hours?" is a question the AI can answer.
+        return (bool) preg_match('/\b(talk|speak|chat|connect me)\s+(to|with)\s+'.$who.'\b|\b(real|live|actual)\s+(person|human|agent)\b|\bhuman\s+(please|agent|support)\b'
+            .'|\A\W*customer\s+(service|support)(\s+(please|now))?\W*\z|\b(talk|speak|chat|connect me|transfer me|put me through|need|want|get me)\b.{0,20}\bcustomer\s+(service|support)\b(?!\s+(hours?|times?|number|phone|email|address))/iu', $text);
     }
 
     // ---- Visitor side -------------------------------------------------------------------------
@@ -94,12 +106,19 @@ class WebChats
         $rows = $this->db()->table('ai_chat_messages')->where('chat_id', $chat->id)->where('id', '>', $after)->orderBy('id')->limit(100)->get();
         $names = $this->firstNames($rows->pluck('user_id')->filter()->unique()->all());
 
+        $assistant = $rows->contains('role', 'ai') ? (string) $this->db()->table('ai_assistants')->where('id', $d->assistant_id)->value('name') : '';
+
         return [
             'messages' => $rows->map(fn ($m) => [
                 'id' => (int) $m->id,
                 'role' => $m->role,
                 'text' => $m->body,
-                'author' => $m->role === 'agent' ? ($names[$m->user_id] ?? 'Team') : null,
+                // The AI goes by its own name, and always says that it is an AI.
+                'author' => match ($m->role) {
+                    'agent' => $names[$m->user_id] ?? 'Team',
+                    'ai' => $assistant === '' ? 'AI assistant' : (preg_match('/\b(ai|assistant|bot)\b/i', $assistant) ? $assistant : $assistant.' · AI assistant'),
+                    default => null,
+                },
                 'action' => $m->action ?? null,
                 'sources' => array_map(fn ($c) => ['title' => (string) ($c['title'] ?? ''), 'quote' => (string) ($c['quote'] ?? '')], json_decode($m->citations ?? '[]', true) ?: []),
             ])->all(),
@@ -123,11 +142,20 @@ class WebChats
     /** Asked once, after the first visitor message. Required fields block further messages. */
     public function details(object $d, object $chat): array
     {
-        $fields = array_filter(['name' => $d->ask_name ?? 'optional', 'email' => $d->ask_email ?? 'optional'], fn ($v) => $v !== 'off');
+        $fields = array_filter(['name' => $d->ask_name ?? 'optional', 'email' => $d->ask_email ?? 'optional', 'phone' => $d->ask_phone ?? 'off'], fn ($v) => $v !== 'off')
+            + array_map(fn ($f) => $f['required'] ? 'required' : 'optional', self::fields($d));
         $written = $this->db()->table('ai_chat_messages')->where('chat_id', $chat->id)->where('role', 'visitor')->exists();
         $needed = $fields && $written && ! $chat->details_at;
 
         return ['fields' => $fields, 'needed' => (bool) $needed, 'blocking' => $needed && in_array('required', $fields, true)];
+    }
+
+    /** The owner's own questions in the contact form: key => label, type, options, required. */
+    public static function fields(object $d): array
+    {
+        $list = is_string($d->fields ?? null) ? json_decode($d->fields, true) : null;
+
+        return is_array($list) ? $list : [];
     }
 
     public function send(object $d, object $chat, string $text, string $clientId): void
@@ -158,6 +186,10 @@ class WebChats
                 }
             } else {
                 $this->offlineNote($d, $chat, $values);
+                if ($chat->status === 'closed') {
+                    // Writing in a closed chat puts it back in "Waiting", or nobody would notice.
+                    $values['needs_person_at'] = now();
+                }
                 if (! $chat->alerted_at || now()->subMinutes(self::ALERT_GAP_MINUTES)->gte($chat->alerted_at)) {
                     $values['alerted_at'] = now();
                     $after = [fn () => $this->alert($chat, 'message', $text)];
@@ -199,16 +231,31 @@ class WebChats
 
     public function saveDetails(object $d, object $chat, array $input): void
     {
+        $kinds = ['name' => ['min:1', 'max:120'], 'email' => ['email:rfc', 'max:190'], 'phone' => ['regex:/^[0-9+()\-.\s]{6,40}$/']];
         $rules = [];
-        foreach (['name' => $d->ask_name, 'email' => $d->ask_email] as $field => $ask) {
+        foreach (['name' => $d->ask_name, 'email' => $d->ask_email, 'phone' => $d->ask_phone ?? 'off'] as $field => $ask) {
             if ($ask !== 'off') {
-                $rules[$field] = [$ask === 'required' ? 'required' : 'nullable', 'string', $field === 'email' ? 'email:rfc' : 'min:1', $field === 'email' ? 'max:190' : 'max:120'];
+                $rules[$field] = [$ask === 'required' ? 'required' : 'nullable', 'string', ...$kinds[$field]];
             }
         }
+        $own = self::fields($d);
+        // "Skip" sends nothing at all, which is fine unless something is required.
+        foreach ($own as $key => $field) {
+            $rules[$key] = [$field['required'] ? 'required' : 'nullable', 'string', 'max:500', ...($field['type'] === 'choice' ? [Rule::in($field['options'])] : [])];
+        }
         $data = validator($input, $rules)->validate();
+        $answers = [];
+        foreach ($own as $key => $field) {
+            $value = trim(strip_tags((string) ($data[$key] ?? '')));
+            if ($value !== '') {
+                $answers[$field['label']] = $value;
+            }
+        }
         $this->db()->table('ai_chats')->where('id', $chat->id)->update([
             'visitor_name' => isset($data['name']) ? trim(strip_tags($data['name'])) ?: null : $chat->visitor_name,
             'visitor_email' => isset($data['email']) ? mb_strtolower(trim($data['email'])) : $chat->visitor_email,
+            'visitor_phone' => isset($data['phone']) ? trim($data['phone']) : ($chat->visitor_phone ?? null),
+            'visitor_fields' => $answers ? json_encode($answers, JSON_UNESCAPED_UNICODE) : ($chat->visitor_fields ?? null),
             'details_at' => now(), 'updated_at' => now(),
         ]);
     }
@@ -223,7 +270,7 @@ class WebChats
 
     // ---- The AI, from the queue ---------------------------------------------------------------
 
-    public function answer(int $messageId, ChatPlayground $engine): void
+    public function answer(int $messageId, ChatPlayground $engine, int $waits = 0): void
     {
         $message = $this->db()->table('ai_chat_messages')->where('id', $messageId)->first();
         $chat = $message ? $this->db()->table('ai_chats')->where('id', $message->chat_id)->first() : null;
@@ -245,6 +292,14 @@ class WebChats
             $d = $this->deployments->available($chat->deployment_id, $chat->origin);
             $key = Uuid::uuid5(Uuid::NAMESPACE_URL, 'studio-chat-message:'.$messageId)->toString();
             $answer = $engine->visitorAnswer($this->visitorContext($d, $chat), $question, $key, $history);
+        } catch (ChatBusy) {
+            // Other visitors are being answered right now. This one waits a moment and keeps seeing "is writing".
+            if ($waits < self::BUSY_TRIES) {
+                $this->db()->table('ai_chats')->where('id', $chat->id)->where('mode', 'ai')->update(['ai_typing_at' => now()]);
+                AnswerWebChat::dispatch($messageId, $waits + 1)->delay(now()->addSeconds(self::BUSY_SECONDS));
+
+                return;
+            }
         } catch (\Throwable $error) {
             // Any AI problem becomes a normal handover. A visitor never sees a technical message.
             if (! $error instanceof HttpExceptionInterface && ! $error instanceof ValidationException) {
@@ -259,7 +314,12 @@ class WebChats
                 return [];
             }
             $values = ['ai_typing_at' => null, 'updated_at' => now()];
-            if (! ($answer['answered'] ?? false)) {
+            if (($answer['kind'] ?? null) === 'booking' && $d && $this->booking->target($d)) {
+                // Asked to book in words the quick check does not know, such as another language.
+                $this->booking->offer($chat->id);
+                $values['last_message_at'] = now();
+                $after = [fn () => rescue(fn () => $this->costs->afterReply($chat->deployment_id))];
+            } elseif (! ($answer['answered'] ?? false)) {
                 $d ??= $this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->first();
                 $after = $this->handover($d, $chat, $values);
             } else {
@@ -276,11 +336,28 @@ class WebChats
         }
     }
 
-    public function stopTyping(int $messageId): void
+    /** The reply job crashed or ran out of time: the chat goes to the team, so the visitor is never left waiting. */
+    public function recover(int $messageId): void
     {
         $chatId = $this->db()->table('ai_chat_messages')->where('id', $messageId)->value('chat_id');
-        if ($chatId) {
-            $this->db()->table('ai_chats')->where('id', $chatId)->update(['ai_typing_at' => null]);
+        if (! $chatId) {
+            return;
+        }
+        $after = $this->db()->transaction(function () use ($chatId, $messageId) {
+            $chat = $this->db()->table('ai_chats')->where('id', $chatId)->lockForUpdate()->first();
+            $answered = $chat && $this->db()->table('ai_chat_messages')->where('chat_id', $chatId)->where('id', '>', $messageId)->exists();
+            if (! $chat || $chat->mode !== 'ai' || $chat->status !== 'open' || $answered) {
+                // Answered already, or a newer message has its own job.
+                return [];
+            }
+            $values = ['updated_at' => now()];
+            $after = $this->handover($this->db()->table('ai_deployments')->where('id', $chat->deployment_id)->first(), $chat, $values);
+            $this->db()->table('ai_chats')->where('id', $chatId)->update($values);
+
+            return $after;
+        });
+        foreach ($after as $run) {
+            $run();
         }
     }
 
@@ -300,7 +377,7 @@ class WebChats
             $session = $find($id);
         }
 
-        return new VisitorChatContext($d, $session, $this->deployments);
+        return new VisitorChatContext($d, $session, $this->deployments, $chat->id);
     }
 
     /** Call inside a transaction holding the chat. Adds to $values and returns what to run after commit. */
@@ -422,9 +499,21 @@ class WebChats
 
     public function setStatus(object $chat, string $status): void
     {
-        $this->db()->table('ai_chats')->where('id', $chat->id)->update($status === 'closed'
-            ? ['status' => 'closed', 'closed_at' => now(), 'ai_typing_at' => null, 'needs_person_at' => null, 'updated_at' => now()]
-            : ['status' => 'open', 'closed_at' => null, 'updated_at' => now()]);
+        $this->db()->transaction(function () use ($chat, $status) {
+            $chat = $this->db()->table('ai_chats')->where('id', $chat->id)->lockForUpdate()->firstOrFail();
+            if ($chat->status === $status) {
+                return;
+            }
+            if ($status === 'closed') {
+                $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'system', 'body' => self::CLOSED, 'created_at' => now()]);
+                $values = ['status' => 'closed', 'closed_at' => now(), 'ai_typing_at' => null, 'needs_person_at' => null];
+            } else {
+                // Opened again with the visitor's last message unanswered: it waits for a person.
+                $last = $this->db()->table('ai_chat_messages')->where('chat_id', $chat->id)->where('role', '!=', 'system')->orderByDesc('id')->value('role');
+                $values = ['status' => 'open', 'closed_at' => null] + ($chat->mode === 'human' && $last === 'visitor' ? ['needs_person_at' => now()] : []);
+            }
+            $this->db()->table('ai_chats')->where('id', $chat->id)->update($values + ['updated_at' => now()]);
+        });
     }
 
     public function prune(): int

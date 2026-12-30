@@ -10,6 +10,8 @@
 .ai-form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:16px; align-items:end; margin:18px 0; }
 .ai-form-grid label { display:grid; gap:7px; font-size:14px; }
 .ai-form-grid input[type="checkbox"] { width:18px; height:18px; }
+.ai-form-grid label:has(> input[type="checkbox"]) { display:flex; align-items:flex-start; gap:10px; align-self:center; line-height:1.4; }
+.ai-form-grid label > input[type="checkbox"] { flex:none; margin:1px 0 0; }
 .ai-form-grid .input { width:100%; min-width:0; }
 .ai-section-nav { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
 .ai-section-nav a { padding:8px 14px; background:white; border:1px solid #d8e2e9; border-radius:8px; }
@@ -96,3 +98,23 @@
   .inbox__back { display:block; }
   .inbox-msg { max-width:92%; }
 }
+
+.ai-form-grid__wide { grid-column:1/-1; }
+.ai-quick__row--field { grid-template-columns:minmax(140px,1.4fr) minmax(140px,170px) minmax(140px,1.4fr) auto; align-items:center; }
+.ai-quick__row--field label { display:flex; align-items:center; gap:7px; font-size:14px; }
+.ai-faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:8px; margin:0 0 8px; align-items:start; }
+@media (max-width:700px) { .ai-quick__row--field, .ai-faq { grid-template-columns:1fr; } .ai-faq { padding-bottom:10px; border-bottom:1px solid #e3eaef; } }
+.ai-look { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:24px; align-items:start; }
+.ai-look__own { align-self:end; }
+.ai-look__own > span { display:flex; align-items:center; gap:7px; }
+.ai-look__own input[type="color"] { height:44px; padding:4px; }
+.ai-look__preview { display:flex; flex-direction:column; gap:10px; align-items:flex-end; margin-top:18px; padding:14px; border-radius:12px; background:#eef2f5; }
+.ai-look__preview.is-left { align-items:flex-start; }
+.ai-look__window { width:100%; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 4px 18px #0002; }
+.ai-look__head { display:grid; gap:2px; padding:12px 14px; background:var(--chat); color:var(--chat-on); overflow-wrap:anywhere; }
+.ai-look__head span { font-size:12px; }
+.ai-look__window p { margin:12px 14px 34px; padding:9px 11px; border-radius:10px; background:color-mix(in srgb, var(--chat) 9%, #fff); font-size:13px; overflow-wrap:anywhere; }
+.ai-look__button { padding:10px 16px; border-radius:999px; background:var(--chat); color:var(--chat-on); font-size:14px; font-weight:600; max-width:100%; overflow-wrap:anywhere; }
+@media (max-width:900px) { .ai-look { grid-template-columns:1fr; } .ai-look__preview { max-width:300px; margin-top:0; } }
+.inbox__count { min-width:22px; padding:1px 7px; border-radius:999px; background:#a3312a; color:#fff; font-size:12px; font-weight:700; line-height:20px; text-align:center; }
+.alert ul { margin:0; padding-left:18px; }

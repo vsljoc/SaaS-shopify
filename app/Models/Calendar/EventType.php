@@ -36,11 +36,11 @@ class EventType extends CalendarModel
         'workspace_id', 'slug', 'title', 'description', 'color', 'kind', 'durations', 'slot_interval', 'schedule_id',
         'location', 'location_details', 'min_notice_minutes', 'max_advance_days', 'buffer_before', 'buffer_after',
         'max_per_day', 'max_per_week', 'seats', 'max_reschedules', 'requires_approval', 'questions',
-        'is_active', 'is_hidden', 'created_by', 'reminders', 'follow_up', 'price_minor', 'currency', 'refund_on_cancel',
+        'is_active', 'is_hidden', 'created_by', 'reminders', 'follow_up', 'price_minor', 'currency', 'refund_on_cancel', 'archived_at',
     ];
 
     /** Reminder emails a host can choose, in minutes before the start. */
-    public const REMINDER_CHOICES = [1440 => '24 hours before', 60 => '1 hour before', 15 => '15 minutes before'];
+    public const REMINDER_CHOICES = [10080 => '1 week before', 2880 => '2 days before', 1440 => '24 hours before', 180 => '3 hours before', 60 => '1 hour before', 30 => '30 minutes before', 15 => '15 minutes before'];
 
     /** The thank-you email goes this long after the end. */
     public const FOLLOW_UP_MINUTES = 60;
@@ -57,7 +57,7 @@ class EventType extends CalendarModel
         'min_notice_minutes' => 'integer', 'max_advance_days' => 'integer', 'buffer_before' => 'integer',
         'buffer_after' => 'integer', 'max_per_day' => 'integer', 'max_per_week' => 'integer',
         'seats' => 'integer', 'max_reschedules' => 'integer', 'schedule_id' => 'integer',
-        'price_minor' => 'integer', 'refund_on_cancel' => 'boolean',
+        'price_minor' => 'integer', 'refund_on_cancel' => 'boolean', 'archived_at' => 'immutable_datetime',
     ];
 
     public function schedule(): BelongsTo
@@ -97,10 +97,13 @@ class EventType extends CalendarModel
         return (int) $this->durations[0];
     }
 
-    /** The plain shape the slot finder works with. */
-    public function rules(): array
+    /**
+     * The plain shape the slot finder works with. The host's own bookings skip the notice time and the daily and
+     * weekly limits: those protect the host from visitors, not from themselves.
+     */
+    public function rules(bool $byHost = false): array
     {
-        return [
+        return ($byHost ? ['minNoticeMinutes' => 0, 'maxPerDay' => null, 'maxPerWeek' => null] : []) + [
             'id' => $this->id,
             'kind' => $this->kind,
             'durations' => array_map('intval', $this->durations),

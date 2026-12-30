@@ -6,7 +6,6 @@
 <form method="GET"><label class="sr-only" for="set-ws">Workspace</label><select class="input" id="set-ws" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></form>
 @endif
 </div>
-@if (session('status'))<div class="alert alert--ok" role="status">{{ session('status') }}</div>@endif
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
 <section class="sheet cal-sheet" aria-labelledby="alerts-title">

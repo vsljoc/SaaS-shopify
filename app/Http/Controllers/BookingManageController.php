@@ -9,6 +9,7 @@ use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarException;
 use App\Services\Calendar\Clock;
 use App\Services\Calendar\SlotCalendar;
+use App\Services\SiteConnections;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -33,7 +34,7 @@ final class BookingManageController extends Controller
         return $response->header('Referrer-Policy', 'no-referrer')->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex');
     }
 
-    public function show(string $key): Response
+    public function show(Request $r, string $key): Response
     {
         $attendee = $this->attendee($key);
         $tz = $attendee->timezone;
@@ -41,6 +42,7 @@ final class BookingManageController extends Controller
         $response = $this->private(response()->view('book.manage', [
             'attendee' => $attendee, 'booking' => $attendee->booking, 'key' => $key, 'tz' => $tz, 'payment' => $payment,
             'start' => $attendee->booking->starts_at->setTimezone($tz), 'end' => $attendee->booking->ends_at->setTimezone($tz),
+            'fromSite' => SiteConnections::back($r->session()->get(SiteConnections::SESSION_KEY), $attendee->booking->booking_page_id),
         ]));
         // While we wait for the provider's confirmation, the page checks again on its own.
         if ($attendee->booking->status === \App\Models\Calendar\Booking::AWAITING_PAYMENT) {
@@ -93,7 +95,7 @@ final class BookingManageController extends Controller
         abort_if($booking->eventType->isGroup() || ! $booking->isUpcoming(), 404);
         $q = $r->validate(['week' => ['nullable', 'integer', 'min:0', 'max:60'], 'start' => ['nullable', 'date_format:Y-m-d\TH:i:s\Z']]);
         $tz = $attendee->timezone;
-        $calendar = $this->calendar->week($booking->eventType, $tz, $booking->minutes(), (int) ($q['week'] ?? 0), $booking->host_id, $booking->id);
+        $calendar = $this->calendar->week($booking->eventType, $tz, $booking->minutes(), (int) ($q['week'] ?? 0), $booking->host_id, $booking->id, $booking->page);
         $start = $q['start'] ?? null;
         $offered = $start && collect($calendar['days'])->flatten(1)->contains('start', $start);
 

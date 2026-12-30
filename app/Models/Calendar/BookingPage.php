@@ -4,17 +4,35 @@ declare(strict_types=1);
 
 namespace App\Models\Calendar;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class BookingPage extends CalendarModel
 {
     protected $table = 'cal_booking_pages';
 
-    protected $fillable = ['workspace_id', 'slug', 'title', 'description', 'is_active'];
+    protected $fillable = ['workspace_id', 'slug', 'title', 'description', 'is_active', 'schedule_id', 'accent', 'logo_path'];
 
     protected $attributes = ['is_active' => true];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'schedule_id' => 'integer'];
+
+    /** The page's own colour in shades that stay readable, or null for the standard look. */
+    public function look(): ?array
+    {
+        return $this->accent ? \App\Services\Ai\WidgetLook::colours((object) ['theme' => 'teal', 'accent' => $this->accent]) : null;
+    }
+
+    public function logoUrl(): ?string
+    {
+        return $this->logo_path ? global_asset('storage/'.ltrim($this->logo_path, '/')) : null;
+    }
+
+    /** The page's own hours; none = the hours of each meeting type or host. */
+    public function schedule(): BelongsTo
+    {
+        return $this->belongsTo(Schedule::class);
+    }
 
     public function eventTypes(): BelongsToMany
     {

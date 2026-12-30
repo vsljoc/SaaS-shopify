@@ -6,6 +6,7 @@ namespace App\Services\Calendar;
 
 use App\Models\Calendar\Booking;
 use App\Models\Calendar\BookingAttendee;
+use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\EventType;
 use App\Models\Calendar\Holiday;
 use App\Models\Calendar\Schedule;
@@ -19,33 +20,41 @@ final class Availability
     /**
      * Active hosts of an event type, each with weight and resolved schedule. A host with no schedule is
      * returned under 'missing' so the owner can be warned; they are never treated as always free.
+     * A booking page with its own hours uses those for every host; days off and other meetings still block.
+     * Asking for one host also finds someone who took over a meeting without hosting the type; their own hours count.
      *
      * @return array{hosts: list<array{id:int, weight:int, name:string, schedule:Schedule}>, missing: list<string>}
      */
-    public function hostsOf(EventType $type, ?int $onlyHostId = null): array
+    public function hostsOf(EventType $type, ?int $onlyHostId = null, ?BookingPage $page = null): array
     {
         $members = $type->hosts()->wherePivot('is_active', true)->orderBy('cal_event_type_hosts.user_id')
             ->when($onlyHostId, fn ($q) => $q->where('users.id', $onlyHostId))->get(['users.id', 'users.name']);
+        if ($onlyHostId && $members->isEmpty()) {
+            $members = \App\Models\User::on(config('tenancy.database.central_connection'))->whereKey($onlyHostId)->get(['id', 'name']);
+        }
         // One-on-one and group meetings have exactly one host.
         if ($type->kind !== EventType::KIND_ROUND_ROBIN) {
             $members = $members->take(1);
         }
         $defaults = Schedule::query()->where('workspace_id', $type->workspace_id)->where('is_default', true)
             ->whereIn('user_id', $members->pluck('id'))->get()->keyBy('user_id');
+        // Only for meeting types on that page: another page's address must not open a type outside its own hours.
+        $pageSchedule = $page?->schedule_id && $page->eventTypes()->whereKey($type->id)->exists()
+            ? Schedule::query()->where('workspace_id', $type->workspace_id)->find($page->schedule_id) : null;
         $typeSchedule = $type->schedule_id ? Schedule::query()->where('workspace_id', $type->workspace_id)->find($type->schedule_id) : null;
         $hosts = [];
         $missing = [];
         foreach ($members as $m) {
             // Round robin uses each person's own hours; the others use the hours chosen on the event type.
-            $schedule = $type->kind === EventType::KIND_ROUND_ROBIN
+            $schedule = $pageSchedule ?? ($type->kind === EventType::KIND_ROUND_ROBIN || ! $m->pivot
                 ? ($defaults[$m->id] ?? $typeSchedule)
-                : ($typeSchedule ?? $defaults[$m->id] ?? null);
+                : ($typeSchedule ?? $defaults[$m->id] ?? null));
             if (! $schedule) {
                 $missing[] = $m->name;
 
                 continue;
             }
-            $hosts[] = ['id' => (int) $m->id, 'weight' => (int) $m->pivot->weight, 'name' => $m->name, 'schedule' => $schedule];
+            $hosts[] = ['id' => (int) $m->id, 'weight' => (int) ($m->pivot->weight ?? 1), 'name' => $m->name, 'schedule' => $schedule];
         }
 
         return ['hosts' => $hosts, 'missing' => $missing];

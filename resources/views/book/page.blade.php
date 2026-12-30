@@ -2,6 +2,7 @@
 @section('title', $page->title)
 @section('content')
 <div class="bk-card">
+    @if ($fromSite ?? null)<a class="bk-back" href="{{ $fromSite['url'] }}"><x-icon name="arrow-left" />Back to {{ $fromSite['name'] }}</a>@endif
     <header class="bk-intro">
         <h1>{{ $page->title }}</h1>
         @if ($page->description)<p class="bk-desc">{{ $page->description }}</p>@endif

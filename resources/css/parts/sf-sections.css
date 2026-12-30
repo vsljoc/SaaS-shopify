@@ -803,6 +803,37 @@ body:not(.is-editing) .sf-float-btn--wa::before { content: ""; position: absolut
 @keyframes sf-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sf-float-btn--wa::before { animation: none !important; display: none; } }
 @media (max-width: 749px) { body:has(.cat-dock) .sf-float-btns { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+
+/* The site's booking button and chatbot (Booking & chat). They share the corners with the buttons above, so whatever
+   is higher up moves past the ones below it. The chat launcher draws itself (public/widget/v1.js) and reads --studio-chat-bottom. */
+body { --dock: 0px; --studio-chat-bottom: calc(20px + var(--dock)); }
+@media (max-width: 749px) { body:has(.cat-dock) { --dock: calc(60px + env(safe-area-inset-bottom)); } }
+.sf-book-btn { --lift: 0px; position: fixed; z-index: 45; bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--dock) + var(--lift)); display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 16px/1.2 var(--font-text); text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); transition: transform .2s; }
+.sf-book-btn:hover { transform: translateY(-3px); }
+.sf-book-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sf-book-btn--left { left: max(16px, env(safe-area-inset-left)); }
+.sf-book-btn--right { right: max(16px, env(safe-area-inset-right)); }
+.sf-book-btn__icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.has-chat-left .sf-book-btn--left, .has-chat-right .sf-book-btn--right { --lift: 66px; }
+@media (max-width: 480px) { :is(.has-chat-left, .has-chat-right) .sf-book-btn { --lift: 66px; } }
+:is(.has-chat-right, .has-book-right) .sf-float-btns { margin-bottom: 66px; }
+.has-chat-right.has-book-right .sf-float-btns { margin-bottom: 132px; }
+@media print { .sf-book-btn { display: none; } }
+
+/* Booking section (booking): meeting types from the calendar. */
+.sf-booking { margin: 0; padding: 0; list-style: none; }
+.sf-booking + .sf-booking__page { margin-top: clamp(32px, 4vw, 56px); }
+.sf-booking__page { margin: 0 0 18px; font: 700 20px/1.3 var(--font-text); }
+.sf-booking--cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.sf-booking--cards .sf-booking__item { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); }
+.sf-booking--cards .sf-btn { align-self: flex-start; }
+.sf-booking--list .sf-booking__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: clamp(18px, 2vw, 26px) 0; border-top: 1px solid var(--line); }
+.sf-booking--list .sf-booking__item:last-child { border-bottom: 1px solid var(--line); }
+.sf-booking--list .sf-booking__what { flex: 1 1 320px; }
+.sf-booking__title { margin: 0; font: 600 clamp(18px, 1.5vw, 21px)/1.3 var(--font-text); }
+.sf-booking__meta { margin: 6px 0 0; font-size: 15px; opacity: .75; }
+.sf-booking__text { margin: 12px 0 0; max-width: 62ch; line-height: 1.55; }
+
 body[data-template] .sf-foot--columns .sf-foot__col { display: block; }
 body[data-template="ecommerce-editorial-boutique"] .sf-footer.sf-foot--columns .wrap { justify-items: start; text-align: left; }
 body[data-template="ecommerce-editorial-boutique"] .sf-foot--columns .sf-foot__text { margin-left: 0; }

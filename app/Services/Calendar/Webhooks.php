@@ -29,6 +29,7 @@ final class Webhooks
         'booking.created' => 'A meeting was booked',
         'booking.confirmed' => 'A meeting waiting for approval was approved',
         'booking.rescheduled' => 'A meeting was moved',
+        'booking.reassigned' => 'A meeting was given to another host',
         'booking.cancelled' => 'A meeting or a seat was cancelled or declined',
         'booking.completed' => 'A meeting took place',
         'booking.no_show' => 'The guest did not come',
@@ -38,7 +39,7 @@ final class Webhooks
     /** Booking history actions and the webhook event each one sends. */
     private const ACTIONS = [
         'booked' => 'booking.created', 'approved' => 'booking.confirmed', 'declined' => 'booking.cancelled',
-        'cancelled' => 'booking.cancelled', 'rescheduled' => 'booking.rescheduled',
+        'cancelled' => 'booking.cancelled', 'lapsed' => 'booking.cancelled', 'reassigned' => 'booking.reassigned', 'rescheduled' => 'booking.rescheduled',
         'completed' => 'booking.completed', 'no_show' => 'booking.no_show', 'paid' => 'booking.paid',
     ];
 
@@ -264,8 +265,12 @@ final class Webhooks
         return $url;
     }
 
-    /** Resolves the host now and refuses private, local and reserved addresses. The request is pinned to that address. */
-    private function target(string $url): array
+    /**
+     * Resolves the host now and refuses private, local and reserved addresses. The request is pinned to that address.
+     *
+     * @return array{0: string, 1: string, 2: int} host, address and port
+     */
+    public function target(string $url): array
     {
         $this->checkUrl($url);
         $p = parse_url($url);

@@ -60,10 +60,11 @@ final class BookingService
 
     /**
      * Book a time for a visitor. Returns the attendee row (its manage key is the visitor's link).
+     * With $byUser the workspace books for someone: no notice time, approval or payment, and it counts as manual.
      *
      * @param  array{name:string, email:string, phone?:?string, timezone:string, answers?:array}  $person
      */
-    public function book(EventType $type, ?BookingPage $page, int $start, int $minutes, array $person, string $idempotencyKey): BookingAttendee
+    public function book(EventType $type, ?BookingPage $page, int $start, int $minutes, array $person, string $idempotencyKey, ?User $byUser = null): BookingAttendee
     {
         if (! $type->is_active) {
             throw new CalendarException('This meeting type is not taking bookings right now.');
@@ -72,7 +73,7 @@ final class BookingService
             throw new CalendarException('Choose one of the offered meeting lengths.');
         }
         // A priced type never books for free: without a working payment account it takes no bookings.
-        if ($type->isPaid() && ! app(Payments\PaidBookings::class)->ready($type->workspace_id)) {
+        if ($type->isPaid() && ! $byUser && ! app(Payments\PaidBookings::class)->ready($type->workspace_id)) {
             throw new CalendarException('This meeting type is not taking bookings right now.', 409);
         }
         $email = mb_strtolower(trim($person['email']));
@@ -86,15 +87,15 @@ final class BookingService
                 ->where('starts_at', self::at($start))->where('ends_at', self::at($end)))->exists()) {
             throw new CalendarException('You have already booked this session.', 409);
         }
-        $hosts = $this->availability->hostsOf($type)['hosts'];
-        $rules = $type->rules();
+        $hosts = $this->availability->hostsOf($type, null, $page)['hosts'];
+        $rules = $type->rules($byUser !== null);
         // A first, unlocked look only decides who to try first; the real check happens under the lock.
         $view = $this->availability->load($type->workspace_id, $hosts, $start, $end);
         $free = $this->offered($rules, $view, $start, $minutes);
         $order = $this->tryOrder($type, $free);
 
         try {
-            return $this->db()->transaction(function () use ($type, $page, $start, $end, $person, $email, $idempotencyKey, $hosts, $rules, $order) {
+            return $this->db()->transaction(function () use ($type, $page, $start, $end, $person, $email, $idempotencyKey, $hosts, $rules, $order, $byUser) {
                 foreach ($order as $hostId) {
                     $this->lockHost($hostId);
                     // A double click waits on the same lock, then finds the first click's booking.
@@ -107,7 +108,7 @@ final class BookingService
                         continue;
                     }
 
-                    return $this->place($type, $page, $hostId, $start, $end, $person, $email, $idempotencyKey);
+                    return $this->place($type, $page, $hostId, $start, $end, $person, $email, $idempotencyKey, $byUser);
                 }
                 throw CalendarException::slotTaken();
             }, 3);
@@ -176,7 +177,7 @@ final class BookingService
         return $order;
     }
 
-    private function place(EventType $type, ?BookingPage $page, int $hostId, int $start, int $end, array $person, string $email, string $key): BookingAttendee
+    private function place(EventType $type, ?BookingPage $page, int $hostId, int $start, int $end, array $person, string $email, string $key, ?User $byUser = null): BookingAttendee
     {
         $booking = null;
         $seat = 1;
@@ -199,7 +200,13 @@ final class BookingService
         $booking ??= Booking::create([
             'uid' => (string) Str::uuid(), 'workspace_id' => $type->workspace_id, 'event_type_id' => $type->id,
             'booking_page_id' => $page?->id, 'host_id' => $hostId, 'starts_at' => self::at($start), 'ends_at' => self::at($end), 'times_set_at' => now(),
-            'status' => $type->isPaid() ? Booking::AWAITING_PAYMENT : ($type->requires_approval ? Booking::PENDING : Booking::CONFIRMED),
+            'status' => match (true) {
+                $byUser !== null => Booking::CONFIRMED,
+                $type->isPaid() => Booking::AWAITING_PAYMENT,
+                $type->requires_approval => Booking::PENDING,
+                default => Booking::CONFIRMED,
+            },
+            'source' => $byUser ? 'manual' : 'booking_page',
             'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
             'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
         ] + ($type->location === EventType::LOCATION_VIDEO ? [
@@ -221,7 +228,7 @@ final class BookingService
             // Nobody is told and nothing is sent until the payment is confirmed.
             $this->record($booking, 'held', 'attendee:'.$attendee->id, ['until_minutes' => Payments\PaidBookings::HOLD_MINUTES]);
         } else {
-            $this->record($booking, 'booked', 'attendee:'.$attendee->id, ['seat' => $seat]);
+            $this->record($booking, 'booked', $byUser ? 'user:'.$byUser->id : 'attendee:'.$attendee->id, ['seat' => $seat]);
             $this->notify($booking, 'created', $attendee);
         }
 
@@ -286,6 +293,9 @@ final class BookingService
             if ($booking->status !== Booking::PENDING) {
                 throw new CalendarException('Only meetings waiting for approval can be approved or declined.');
             }
+            if ($status === Booking::CONFIRMED && $booking->starts_at->isPast()) {
+                throw new CalendarException('This time has already passed. Decline the request, or ask the guest to pick a new time.', 409);
+            }
             $booking->update(['status' => $status, 'sequence' => $booking->sequence + 1]
                 + ($status === Booking::CANCELLED ? ['cancelled_by' => 'host', 'cancel_reason' => $reason] : []));
             $this->record($booking, $action, 'user:'.$actor->id, array_filter(['reason' => $reason]));
@@ -295,6 +305,91 @@ final class BookingService
             }
             $this->notify($booking, $action);
         });
+    }
+
+    /**
+     * Nobody answered a request before its time came: it ends, the money goes back, and the guest hears it.
+     * Requests from long ago end quietly; an email about them would only confuse.
+     */
+    public function lapse(Booking $booking): bool
+    {
+        return $this->db()->transaction(function () use ($booking) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            if ($booking->status !== Booking::PENDING || $booking->starts_at->isFuture()) {
+                return false;
+            }
+            $reason = 'The request was not answered before the meeting time.';
+            $booking->update(['status' => Booking::CANCELLED, 'cancelled_by' => 'system', 'cancel_reason' => $reason, 'sequence' => $booking->sequence + 1]);
+            $this->record($booking, 'lapsed', 'system', ['reason' => $reason]);
+            app(Payments\PaidBookings::class)->onCancel($booking, null, true);
+            $this->closeVideo($booking);
+            if ($booking->starts_at->isAfter(now()->subDay())) {
+                $this->notify($booking, 'declined');
+            }
+
+            return true;
+        });
+    }
+
+    /** A day after a meeting nobody marked: it took place. Video meetings are settled from attendance instead. */
+    public function completeUnmarked(Booking $booking): bool
+    {
+        return $this->db()->transaction(function () use ($booking) {
+            $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            if ($booking->status !== Booking::CONFIRMED || $booking->room_name || $booking->ends_at->isFuture()) {
+                return false;
+            }
+            $booking->update(['status' => Booking::COMPLETED]);
+            $this->record($booking, Booking::COMPLETED, 'system');
+
+            return true;
+        });
+    }
+
+    /**
+     * Give a meeting to someone else in the team at the same time. The new host may have other working hours,
+     * but not another meeting, a busy calendar or a day off. The old host's meeting link stops working.
+     */
+    public function reassign(Booking $booking, User $to, User $actor): void
+    {
+        $type = $booking->eventType;
+        if ($type->isGroup()) {
+            throw new CalendarException('A group session keeps its host. Change the host in the meeting type for new sessions.');
+        }
+        try {
+            $this->db()->transaction(function () use ($booking, $type, $to, $actor) {
+                foreach (collect([(int) $booking->host_id, (int) $to->id])->filter()->unique()->sort() as $id) {
+                    $this->lockHost($id);
+                }
+                $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+                if (! in_array($booking->status, [Booking::PENDING, Booking::CONFIRMED], true) || $booking->starts_at->isPast()) {
+                    throw new CalendarException('Only a meeting that has not started can be given to someone else.', 409);
+                }
+                if ((int) $booking->host_id === (int) $to->id) {
+                    throw new CalendarException($to->name.' already hosts this meeting.');
+                }
+                $start = $booking->starts_at->getTimestamp();
+                $end = $booking->ends_at->getTimestamp();
+                $always = new \App\Models\Calendar\Schedule(['timezone' => 'UTC', 'overrides' => [],
+                    'weekly' => array_fill_keys(\App\Models\Calendar\Schedule::DAYS, [['start' => '00:00', 'end' => '24:00']])]);
+                $view = $this->availability->load($type->workspace_id, [['id' => (int) $to->id, 'weight' => 1, 'schedule' => $always]], $start, $end, $booking->id)[0];
+                if (! $this->finder->isHostFree($view, ['maxAdvanceDays' => 3650] + $type->rules(true), $start, $end)) {
+                    throw new CalendarException($to->name.' has another meeting or a day off at this time.', 409);
+                }
+                $from = (int) $booking->host_id;
+                $booking->update(['host_id' => $to->id, 'sequence' => $booking->sequence + 1] + ($booking->room_name ? ['host_join_key' => VideoMeetings::newKey(), 'host_joined_at' => null] : []));
+                $this->record($booking, 'reassigned', 'user:'.$actor->id, ['from_host' => $from, 'to_host' => (int) $to->id]);
+                $this->notify($booking, 'reassigned');
+                if ($from) {
+                    SendCalendarBookingNotice::dispatch($booking->id, 'unassigned', 'host', null, $booking->sequence, $from)->afterCommit();
+                }
+            }, 3);
+        } catch (QueryException $e) {
+            if ((string) ($e->errorInfo[0] ?? '') === '23P01') {
+                throw new CalendarException($to->name.' has another meeting at this time.', 409);
+            }
+            throw $e;
+        }
     }
 
     /**
@@ -314,7 +409,7 @@ final class BookingService
             throw new CalendarException('This meeting has been moved as many times as allowed. Please contact the host.');
         }
         $end = $start + $booking->minutes() * Clock::MINUTE;
-        $host = $this->availability->hostsOf($type, $booking->host_id)['hosts'][0] ?? null;
+        $host = $this->availability->hostsOf($type, $booking->host_id, $booking->page)['hosts'][0] ?? null;
         if (! $host) {
             throw new CalendarException('This meeting can no longer be moved. Please cancel it and book a new time.');
         }
@@ -325,7 +420,8 @@ final class BookingService
                 $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
                 $this->assertChangeable($booking);
                 $fresh = $this->availability->load($type->workspace_id, [$host], $start, $end, $booking->id);
-                $this->offered($type->rules(), $fresh, $start, $booking->minutes());
+                // It keeps its own length, even when the type no longer offers it.
+                $this->offered(['durations' => [$booking->minutes()]] + $type->rules($byUser !== null), $fresh, $start, $booking->minutes());
                 $from = $booking->starts_at->toIso8601ZuluString();
                 $booking->update(['starts_at' => self::at($start), 'ends_at' => self::at($end), 'times_set_at' => now(), 'sequence' => $booking->sequence + 1, 'reschedule_count' => $booking->reschedule_count + 1]);
                 $this->record($booking, 'rescheduled', $byAttendee ? 'attendee:'.$byAttendee->id : 'user:'.$byUser?->id, ['from' => $from, 'to' => Clock::iso($start)]);
@@ -362,13 +458,16 @@ final class BookingService
         $this->closeVideo($booking);
     }
 
-    /** After the meeting: completed or no-show. */
+    /** After the meeting: completed or no-show. Either can be put right later, also when it was set automatically. */
     public function markOutcome(Booking $booking, User $actor, string $status): void
     {
         $this->db()->transaction(function () use ($booking, $actor, $status) {
             $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
-            if ($booking->status !== Booking::CONFIRMED || $booking->starts_at->isFuture()) {
+            if (! in_array($booking->status, [Booking::CONFIRMED, Booking::COMPLETED, Booking::NO_SHOW], true) || $booking->starts_at->isFuture()) {
                 throw new CalendarException('Only confirmed meetings that have started can be marked as completed or no-show.');
+            }
+            if ($booking->status === $status) {
+                return;
             }
             $booking->update(['status' => $status]);
             $this->record($booking, $status, 'user:'.$actor->id);
@@ -414,7 +513,7 @@ final class BookingService
         foreach ($attendees as $a) {
             SendCalendarBookingNotice::dispatch($booking->id, $kind, 'attendee', $a->id, $booking->sequence)->afterCommit();
         }
-        if (in_array($kind, ['created', 'cancelled', 'rescheduled'], true)) {
+        if (in_array($kind, ['created', 'cancelled', 'rescheduled', 'reassigned'], true)) {
             SendCalendarBookingNotice::dispatch($booking->id, $kind, 'host', $only?->id, $booking->sequence)->afterCommit();
         }
     }

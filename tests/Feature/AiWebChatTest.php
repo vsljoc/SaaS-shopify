@@ -23,10 +23,13 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Support\ViewErrorBag;
+use Tests\Concerns\MakesSites;
 use Tests\TestCase;
 
 class AiWebChatTest extends TestCase
 {
+    use MakesSites;
+
     private const ORIGIN = 'http://localhost:9000';
 
     private User $owner;
@@ -77,9 +80,10 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables', '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
+        $this->createSitesTable();
         $this->owner = User::create(['name' => 'Asha Owner', 'email' => 'owner@example.test', 'password' => 'password', 'role' => 'customer_owner']);
         $this->owner->forceFill(['email_verified_at' => now()])->save();
         $this->credits = app(AiCredits::class);
@@ -127,6 +131,15 @@ class AiWebChatTest extends TestCase
     private function aiReply(string $answer = 'Check-in starts at 2 pm.', string $quote = 'Check-in starts at 2 pm.'): array
     {
         return ['status' => 'completed', 'usage' => ['input_tokens' => 2000, 'input_tokens_details' => ['cached_tokens' => 0], 'output_tokens' => 500], 'output' => [['content' => [['type' => 'output_text', 'text' => json_encode(['answered' => true, 'answer' => $answer, 'citations' => [['source_id' => $this->source->id, 'quote' => $quote]]])]]]]];
+    }
+
+    /** A reply that is not an answer from the sources: a greeting, a question back, or a wish the AI recognised. */
+    private function aiKind(string $kind, string $text = ''): array
+    {
+        $reply = $this->aiReply();
+        $reply['output'][0]['content'][0]['text'] = json_encode(['answered' => $text !== '', 'kind' => $kind, 'answer' => $text, 'citations' => []]);
+
+        return $reply;
     }
 
     private function url(string $action): string
@@ -239,13 +252,16 @@ class AiWebChatTest extends TestCase
         $this->assertSame('human', $state['mode']);
         $this->assertSame('100', AiCredits::display($this->credits->account($this->workspace->id)->balance));
 
-        // Nothing in the knowledge: the AI is not even asked, and the visitor still gets a person.
+        // The knowledge does not say: the AI says so, and the visitor still gets a person.
         DB::table('ai_chats')->delete();
-        Http::fake();
+        DB::table('ai_credentials')->update(['cooldown_until' => null]);
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(['api.openai.com/*' => Http::response($this->aiKind('unknown'))]);
         $token = $this->startChat();
         $this->say($token, 'Is there a helipad?')->assertOk();
-        Http::assertNothingSent();
+        Http::assertSentCount(1);
         $this->assertSame('human', $this->chat()->mode);
+        $this->assertSame(['visitor', 'system'], array_column($this->poll($token)['messages'], 'role'));
         Mail::assertQueued(WebChatAlertMail::class, 2);
     }
 
@@ -405,6 +421,30 @@ class AiWebChatTest extends TestCase
         $this->assertSame(0, DB::table('ai_chats')->count());
     }
 
+    public function test_a_refused_save_keeps_what_was_typed_and_explains_it_once(): void
+    {
+        $page = '/ai/assistants/'.$this->assistantId.'/deployments';
+        $data = $this->deploymentData(['_form' => $this->deploymentId, 'title' => 'Typed </script> title', 'quick_replies' => [['type' => '', 'label' => 'Call us', 'value' => 'x']]]);
+        unset($data['consent']);
+        $this->from($page)->put($page.'/'.$this->deploymentId, $data)->assertRedirect($page)->assertSessionHasErrors(['quick_replies.0.type', 'consent']);
+        $messages = session('errors')->all();
+        $this->assertContains('The quick reply type field is required.', $messages);
+        $this->assertContains('Tick the box that allows visitor questions to be sent to the AI provider.', $messages);
+        $this->withoutVite()->get($page)->assertOk()->assertSee('name="_form" value="'.$this->deploymentId.'"', false)->assertSee('name="_form" value="new"', false);
+
+        // The two shared pieces: the messages belong to one form, and what was typed cannot break out of its script.
+        session()->put('_old_input', $data + ['_token' => 'secret-token']);
+        request()->setLaravelSession(session()->driver());
+        $this->withViewErrors(['title' => $messages]);
+        $this->view('partials.form-errors', ['form' => $this->deploymentId])->assertSee('data-form-errors', false)->assertSee('The quick reply type field is required.');
+        $this->view('partials.form-errors', ['form' => 'new'])->assertDontSee('data-form-errors', false);
+        $this->view('partials.form-errors', ['form' => null])->assertDontSee('data-form-errors', false);
+        $html = (string) $this->view('partials.old-input')->assertDontSee('secret-token')->assertDontSee('Typed </script> title', false);
+        preg_match('/data-old-input>(.*?)<\/script>/s', $html, $m);
+        $old = json_decode($m[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame(['Typed </script> title', 'Call us', $this->deploymentId], [$old['title'], $old['quick_replies'][0]['label'], $old['_form']]);
+    }
+
     public function test_quick_replies_are_saved_safely_and_shown_in_the_widget(): void
     {
         $url = '/ai/assistants/'.$this->assistantId.'/deployments/'.$this->deploymentId;
@@ -443,9 +483,180 @@ class AiWebChatTest extends TestCase
         foreach (['Can I talk to a person?', 'speak with someone please', 'I want a real person', 'human please', 'customer service'] as $text) {
             $this->assertTrue(WebChats::wantsPerson($text), $text);
         }
-        foreach (['When does check-in start?', 'Is the person count per room?', 'I am a travel agent'] as $text) {
+        foreach (['Customer support please', 'I need customer service'] as $text) {
+            $this->assertTrue(WebChats::wantsPerson($text), $text);
+        }
+        foreach (['When does check-in start?', 'Is the person count per room?', 'I am a travel agent', 'What are your customer service hours?', 'customer service number?'] as $text) {
             $this->assertFalse(WebChats::wantsPerson($text), $text);
         }
+    }
+
+    // ---- What the owner decides about the assistant ------------------------------------------
+
+    public function test_name_tone_language_and_instructions_reach_the_ai_and_contact_details_only_when_shared(): void
+    {
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        $save = ['workspace' => $this->workspace->id, 'name' => 'Asha', 'language' => 'Hindi', 'tone' => 'concise', 'purpose' => 'Help guests', 'instructions' => 'Suggest the lake view room.', 'contact' => 'desk@hotel.example', 'active' => 1];
+        $this->put('/ai/assistants/'.$this->assistantId, $save)->assertRedirect()->assertSessionHasNoErrors();
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?');
+        $sent = json_decode(Http::recorded()[0][0]['input'], true);
+        $this->assertSame(['name' => 'Asha', 'language' => 'Hindi', 'tone' => 'concise', 'purpose' => 'Help guests', 'instructions' => 'Suggest the lake view room.'], $sent['assistant']);
+        $this->assertStringNotContainsString('desk@hotel.example', json_encode($sent));
+        // Visitors see its name, and always that it is an AI.
+        $this->assertSame('Asha · AI assistant', collect($this->poll($token)['messages'])->firstWhere('role', 'ai')['author']);
+
+        $this->put('/ai/assistants/'.$this->assistantId, $save + ['share_contact' => 1])->assertSessionHasNoErrors();
+        $this->say($token, 'How can I reach you?');
+        $this->assertSame(['source_id' => 'contact', 'version_id' => null, 'title' => 'Contact details', 'text' => 'desk@hotel.example'], collect(json_decode(Http::recorded()[1][0]['input'], true)['sources'])->last());
+        $this->withoutVite()->get('/ai/assistants')->assertOk()->assertSee('Suggest the lake view room.')->assertSee('How it should behave');
+    }
+
+    public function test_greetings_and_open_questions_get_a_reply_instead_of_a_handover(): void
+    {
+        Mail::fake();
+        Http::fakeSequence('api.openai.com/*')->push($this->aiKind('greeting', 'Hello! How can I help?'))->push($this->aiKind('clarify', 'Sure. What would you like to know?'))
+            ->push($this->aiKind('greeting', str_repeat('Our rooms cost 100. ', 40)));
+        $token = $this->startChat();
+        $this->say($token, 'hi');
+        $this->say($token, 'I have a question');
+        $this->assertSame('ai', $this->chat()->mode);
+        $this->assertSame(['Hello! How can I help?', 'Sure. What would you like to know?'], DB::table('ai_chat_messages')->where('role', 'ai')->orderBy('id')->pluck('body')->all());
+        // A long "greeting" is not one. Facts without a source are never shown.
+        $this->say($token, 'thanks');
+        $this->assertSame('human', $this->chat()->mode);
+        $this->assertDatabaseMissing('ai_chat_messages', ['body' => trim(str_repeat('Our rooms cost 100. ', 40))]);
+    }
+
+    public function test_a_visitor_waits_while_others_are_answered_instead_of_being_handed_over(): void
+    {
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        Queue::fake([AnswerWebChat::class]);
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?');
+        config(['ai_widget.concurrent_requests' => 0]);
+        $id = (int) DB::table('ai_chat_messages')->max('id');
+        $chats = app(WebChats::class);
+        $chats->answer($id, app(ChatPlayground::class));
+        Queue::assertPushed(AnswerWebChat::class, fn ($job) => $job->messageId === $id && $job->waits === 1 && $job->delay !== null);
+        $this->assertSame('ai', $this->chat()->mode);
+        $this->assertTrue($this->poll($token)['typing']);
+        Http::assertNothingSent();
+
+        // Its turn comes: answered as usual. After too many waits it goes to the team.
+        config(['ai_widget.concurrent_requests' => 2]);
+        $chats->answer($id, app(ChatPlayground::class), 1);
+        $this->assertSame('ai', DB::table('ai_chat_messages')->orderByDesc('id')->value('role'));
+        config(['ai_widget.concurrent_requests' => 0]);
+        $this->say($token, 'And breakfast?');
+        $chats->answer((int) DB::table('ai_chat_messages')->max('id'), app(ChatPlayground::class), WebChats::BUSY_TRIES);
+        $this->assertSame('human', $this->chat()->mode);
+    }
+
+    public function test_a_crashed_reply_goes_to_the_team_once(): void
+    {
+        Mail::fake();
+        Queue::fake([AnswerWebChat::class]);
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?');
+        $job = new AnswerWebChat((int) DB::table('ai_chat_messages')->max('id'));
+        $job->failed(new \RuntimeException('worker stopped'));
+        $job->failed(new \RuntimeException('worker stopped'));
+        $chat = $this->chat();
+        $this->assertSame(['human', null], [$chat->mode, $chat->ai_typing_at]);
+        $this->assertNotNull($chat->needs_person_at);
+        $this->assertSame(1, DB::table('ai_chat_messages')->where('role', 'system')->count());
+        Mail::assertQueued(WebChatAlertMail::class, 1);
+    }
+
+    public function test_a_long_saved_chat_is_not_stopped_by_the_short_session_limit(): void
+    {
+        config(['ai_widget.session_questions' => 1]);
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        $token = $this->startChat();
+        foreach (['When does check-in start?', 'When is check-in?', 'Check-in time?'] as $text) {
+            $this->say($token, $text);
+        }
+        $this->assertSame(3, DB::table('ai_chat_messages')->where('role', 'ai')->count());
+        // The cost stays with the chat after its visitor session is replaced.
+        DB::table('ai_chats')->update(['widget_session_id' => null]);
+        $this->assertSame('1.2', AiCredits::display(app(\App\Services\Ai\ChatCostGuard::class)->chatUsed($this->chat())));
+    }
+
+    public function test_closing_tells_the_visitor_and_writing_again_puts_the_chat_back_in_waiting(): void
+    {
+        Mail::fake();
+        $token = $this->startChat();
+        $this->say($token, 'human please');
+        $id = $this->chat()->id;
+        $this->post('/ai/inbox/chats/'.$id.'/reply', ['text' => 'All sorted.'])->assertRedirect();
+        $this->post('/ai/inbox/chats/'.$id.'/status', ['status' => 'closed'])->assertRedirect();
+        $state = $this->poll($token);
+        $this->assertSame(['closed', WebChats::CLOSED], [$state['status'], last($state['messages'])['text']]);
+        $this->say($token, 'One more thing')->assertOk();
+        $this->say($token, 'It is urgent')->assertOk();
+        $this->assertSame('open', $this->chat()->status);
+        $this->assertNotNull($this->chat()->needs_person_at);
+        $this->withoutVite()->get('/ai/inbox?filter=waiting')->assertOk()->assertSee('title="Messages without a reply">2</span>', false);
+
+        // Opened again by the team with the visitor's message still unanswered.
+        $this->post('/ai/inbox/chats/'.$id.'/status', ['status' => 'closed']);
+        $this->assertNull($this->chat()->needs_person_at);
+        $this->post('/ai/inbox/chats/'.$id.'/status', ['status' => 'open']);
+        $this->assertNotNull($this->chat()->needs_person_at);
+    }
+
+    public function test_phone_and_own_questions_are_asked_checked_and_shown_to_the_team(): void
+    {
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        $save = fn (array $fields) => $this->put('/ai/assistants/'.$this->assistantId.'/deployments/'.$this->deploymentId, $this->deploymentData(['enabled' => 1, 'ask_name' => 'off', 'ask_email' => 'off', 'ask_phone' => 'optional', 'fields' => $fields]));
+        $save([['label' => 'Room type', 'type' => 'choice', 'options' => 'Single']])->assertSessionHasErrors('fields.0.options');
+        session()->forget('errors');
+        $save([['label' => '', 'type' => 'text'], ['label' => 'Booking number', 'type' => 'text', 'required' => 1], ['label' => 'Room type', 'type' => 'choice', 'options' => 'Single, Double']])->assertSessionHasNoErrors();
+        $this->get('/widget/'.$this->deploymentId.'?origin='.urlencode(self::ORIGIN))->assertOk()->assertSee('Booking number')->assertSee('<option>Double</option>', false);
+
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?')->assertOk();
+        $this->assertSame(['fields' => ['phone' => 'optional', 'f1' => 'required', 'f2' => 'optional'], 'needed' => true, 'blocking' => true], $this->poll($token)['details']);
+        $details = fn (array $d) => $this->withToken($token)->postJson($this->url('details'), $d);
+        $details([])->assertStatus(422);
+        $details(['f1' => 'A-12', 'f2' => 'Penthouse'])->assertStatus(422);
+        $details(['f1' => 'A-12', 'phone' => 'call me'])->assertStatus(422);
+        $details(['f1' => '<b>A-12</b>', 'f2' => 'Double', 'phone' => '+91 98765 43210', 'visitor_email' => 'x@example.com'])->assertOk();
+        $chat = $this->chat();
+        $this->assertSame(['+91 98765 43210', ['Booking number' => 'A-12', 'Room type' => 'Double'], null], [$chat->visitor_phone, json_decode($chat->visitor_fields, true), $chat->visitor_email]);
+        $this->withoutVite()->get('/ai/inbox?filter=all&chat='.$chat->id)->assertOk()->assertSee('tel:+919876543210', false)->assertSee('Booking number')->assertSee('A-12');
+        $this->withoutVite()->get('/ai/assistants/'.$this->assistantId.'/deployments')->assertOk()->assertSee('value="Single, Double"', false);
+    }
+
+    public function test_the_chat_button_follows_the_settings_and_disappears_when_paused(): void
+    {
+        $update = '/ai/assistants/'.$this->assistantId.'/deployments/'.$this->deploymentId;
+        $look = fn (string $origin = self::ORIGIN) => $this->getJson('/widget/'.$this->deploymentId.'/launcher?origin='.urlencode($origin));
+        $look()->assertOk()->assertHeader('Access-Control-Allow-Origin', '*')->assertExactJson(['label' => 'Chat with us', 'position' => 'right', 'accent' => '#075b50', 'on' => '#ffffff']);
+        $look('https://evil.example')->assertNotFound();
+        $this->put($update, $this->deploymentData(['enabled' => 1, 'title' => 'Lake Hotel', 'subtitle' => 'We are here to help', 'launcher_label' => 'Ask us', 'position' => 'left', 'own_colour' => 1, 'accent' => '#FFD400']))->assertSessionHasNoErrors();
+        \Illuminate\Support\Facades\Cache::flush();
+        // Yellow needs dark text on it, and a darker shade where it is the text.
+        $look()->assertExactJson(['label' => 'Ask us', 'position' => 'left', 'accent' => '#ffd400', 'on' => '#172b36']);
+        $this->get('/widget/'.$this->deploymentId.'?origin='.urlencode(self::ORIGIN))->assertOk()->assertSee('Lake Hotel')->assertSee('We are here to help')->assertSee('data-accent="#ffd400" data-on="#172b36"', false);
+        $this->put($update, $this->deploymentData(['accent' => 'red;}']))->assertSessionHasErrors('accent');
+        session()->forget('errors');
+
+        $this->put($update, $this->deploymentData())->assertSessionHasNoErrors();
+        \Illuminate\Support\Facades\Cache::flush();
+        $look()->assertNotFound()->assertHeader('Access-Control-Allow-Origin', '*');
+        $this->getJson('/widget/'.Str::uuid().'/launcher?origin='.urlencode(self::ORIGIN))->assertNotFound();
+    }
+
+    public function test_live_chat_without_the_ai_needs_no_published_knowledge(): void
+    {
+        DB::table('ai_assistants')->update(['active_release_id' => null]);
+        $this->postJson($this->url('start'), ['origin' => self::ORIGIN, 'consent' => 1])->assertForbidden();
+        DB::table('ai_deployments')->update(['ai_replies' => false]);
+        $token = $this->startChat();
+        $this->say($token, 'Hello')->assertOk();
+        $this->assertSame('human', $this->chat()->mode);
     }
 
     // ---- Business hours, teams, alerts and push ----------------------------------------------

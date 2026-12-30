@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="page-head"><div><h1>Email for {{ $site->store_name }}</h1><p>Choose whether lead and booking notices are sent and which SMTP service delivers site email. Account security messages remain enabled.</p></div></div>
-@if (session('status'))<div class="alert" role="status">{{ session('status') }}</div>@endif
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <section class="sheet"><form method="POST" action="{{ route('sites.email.update', $site->id) }}">@csrf @method('PUT')
     <p><label><input type="checkbox" name="enabled" value="1" @checked($settings->enabled)> Send lead and booking email</label></p>

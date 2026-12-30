@@ -33,7 +33,7 @@ final class ChatBooking
     /** A visitor asking to book, in their own words. */
     public static function wantsBooking(string $text): bool
     {
-        return (bool) preg_match('/\b(book|schedule|reserve|arrange|set up)\s+(a|an|the|my|some)?\s*(time|slot|call|meeting|appointment|demo|session|consultation|visit)\b|\b(make|get|need|want)\s+(an?\s+)?(appointment|booking|demo|consultation)\b|\bfree\s+(time|slots?)\b|\bwhen\s+are\s+you\s+(free|available)\b|\bavailability\b/iu', $text);
+        return (bool) preg_match('/\b(book|schedule|reserve|arrange|set up)\s+(a|an|the|my|some)?\s*(time|slot|call|meeting|appointment|demo|session|consultation|visit)\b|\b(make|get|need|want)\s+(an?\s+)?(appointment|booking|demo|consultation)\b|\bfree\s+(time|slots?)\b|\bwhen\s+are\s+you\s+(free|available)\b|\b(your|you\s+have)\s+availability\b/iu', $text);
     }
 
     // ---- Settings -----------------------------------------------------------------------------

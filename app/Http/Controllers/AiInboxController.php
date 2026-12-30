@@ -74,7 +74,16 @@ class AiInboxController extends Controller
         $rows = $q->orderByRaw('CASE WHEN c.needs_person_at IS NULL OR c.status = ? THEN 1 ELSE 0 END', ['closed'])->orderBy('c.needs_person_at')->orderByDesc('c.last_message_at')->limit(100)->get();
         $last = $rows->isEmpty() ? collect() : $this->db()->table('ai_chat_messages')->whereIn('id', $this->db()->table('ai_chat_messages')->selectRaw('MAX(id)')->whereIn('chat_id', $rows->pluck('id'))->where('role', '!=', 'system')->groupBy('chat_id'))->get()->keyBy('chat_id');
 
-        return $rows->map(fn ($c) => tap($c, fn ($c) => $c->preview = $last[$c->id] ?? null));
+        // How much the visitor wrote since anyone last replied, in chats that people answer.
+        $human = $rows->where('mode', 'human')->where('status', 'open')->pluck('id');
+        $open = $human->isEmpty() ? collect() : $this->db()->table('ai_chat_messages as m')->whereIn('m.chat_id', $human)->where('m.role', 'visitor')
+            ->whereRaw("m.id > COALESCE((SELECT MAX(r.id) FROM ai_chat_messages r WHERE r.chat_id = m.chat_id AND r.role IN ('agent', 'ai')), 0)")
+            ->groupBy('m.chat_id')->selectRaw('m.chat_id, COUNT(*) as n')->pluck('n', 'chat_id');
+
+        return $rows->map(fn ($c) => tap($c, function ($c) use ($last, $open) {
+            $c->preview = $last[$c->id] ?? null;
+            $c->unanswered = (int) ($open[$c->id] ?? 0);
+        }));
     }
 
     public function poll(Request $r, string $chat, WebChats $chats)

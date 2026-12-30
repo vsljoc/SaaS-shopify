@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Models\Calendar\EventType;
+use App\Services\Calendar\Questions;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -58,6 +59,11 @@ class CalendarEventTypeRequest extends FormRequest
             'price' => ['nullable', 'string', 'max:12'],
             'currency' => ['nullable', Rule::in(array_keys(\App\Services\Calendar\Payments\Money::CURRENCIES))],
             'refund_on_cancel' => ['nullable', 'boolean'],
+            'questions' => ['nullable', 'array', 'max:'.Questions::MAX],
+            'questions.*.label' => ['nullable', 'string', 'max:120'],
+            'questions.*.type' => ['nullable', Rule::in(array_keys(Questions::TYPES))],
+            'questions.*.options' => ['nullable', 'string', 'max:1000'],
+            'questions.*.required' => ['nullable', 'boolean'],
         ];
     }
 

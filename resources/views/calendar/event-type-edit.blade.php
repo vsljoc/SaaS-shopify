@@ -11,5 +11,7 @@
         @include('calendar.partials.event-type-form')
         <div class="form-actions"><button class="btn">Save</button><a class="btn btn--ghost" href="{{ route('calendar.event-types.index', ['workspace' => $workspace->id]) }}">Back</a></div>
     </form>
+    <form method="POST" action="{{ route('calendar.event-types.destroy', $type->id) }}" class="cal-delete" data-confirm="Delete the meeting type &quot;{{ $type->title }}&quot;? Its links stop working and it leaves your booking pages. Past meetings stay in your bookings. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete meeting type">@csrf @method('DELETE')<button class="btn btn--danger">Delete meeting type</button></form>
+    @error('type')<p class="error">{{ $message }}</p>@enderror
 </section>
 @endsection

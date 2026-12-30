@@ -20,10 +20,13 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Support\ViewErrorBag;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Tests\Concerns\MakesSites;
 use Tests\TestCase;
 
 class AiKnowledgeTest extends TestCase
 {
+    use MakesSites;
+
     private User $owner;
 
     private object $workspace;
@@ -87,6 +90,10 @@ class AiKnowledgeTest extends TestCase
         (require database_path('migrations/2027_01_02_000001_add_chat_booking_and_presence.php'))->up();
         (require database_path('migrations/2027_01_03_000001_add_chat_cost_control.php'))->up();
         (require database_path('migrations/2026_12_24_000001_create_calendar_tables.php'))->up();
+        (require database_path('migrations/2027_01_04_000001_add_booking_page_hours_and_sites.php'))->up();
+        (require database_path('migrations/2027_01_04_000002_add_chat_site_and_schedule.php'))->up();
+        (require database_path('migrations/2027_01_05_000001_add_chatbot_settings.php'))->up();
+        $this->createSitesTable();
         $this->owner->forceFill(['role' => 'customer_owner'])->save();
         $this->planId = (string) Str::uuid();
         DB::table('billing_plans')->insert(['id' => $this->planId, 'code' => 'knowledge-test', 'name' => 'Knowledge', 'category' => 'ecommerce', 'version' => 1, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
@@ -315,19 +322,102 @@ class AiKnowledgeTest extends TestCase
         $this->assertEquals(0, $this->credits->account($this->workspace->id)->reserved);
     }
 
-    public function test_playground_excludes_private_and_draft_content_and_abstains_without_cost(): void
+    // ---- Other ways to add knowledge ----------------------------------------------------------
+
+    public function test_a_web_page_is_read_safely_and_can_be_read_again(): void
+    {
+        \App\Services\Calendar\Webhooks::$resolver = fn (string $host) => ['inside.example' => ['10.0.0.8'], 'meta.example' => ['169.254.169.254']][$host] ?? ['93.184.216.34'];
+        try {
+            $page = fn (string $time) => '<html><head><title>Rooms and rates</title></head><body><main><h1>Rooms</h1><p>Check-in starts at '.$time.'. Our lake view rooms have a balcony, and breakfast is included for every guest.</p></main></body></html>';
+            Http::fake([
+                'https://hotel.example/rooms' => Http::sequence()->push($page('2 pm'), 200, ['Content-Type' => 'text/html; charset=utf-8'])->push($page('2 pm'), 200, ['Content-Type' => 'text/html'])->push($page('3 pm'), 200, ['Content-Type' => 'text/html']),
+                'https://hotel.example/old' => Http::response('', 301, ['Location' => '/rooms']),
+                'https://hotel.example/trick' => Http::response('', 302, ['Location' => 'https://inside.example/admin']),
+                'https://hotel.example/empty' => Http::response('<body><div id="app"></div></body>', 200, ['Content-Type' => 'text/html']),
+                'https://hotel.example/file' => Http::response('%PDF-', 200, ['Content-Type' => 'application/pdf']),
+                '*' => Http::response('secret', 200),
+            ]);
+            $add = fn (string $url) => $this->post($this->url(), ['audience' => 'public', 'url' => $url]);
+            foreach (['https://inside.example/', 'https://meta.example/latest', 'https://127.0.0.1/', 'http://localhost/', 'file:///etc/passwd', 'https://hotel.example/trick', 'https://hotel.example/empty', 'https://hotel.example/file', 'https://user:pass@hotel.example/rooms'] as $bad) {
+                $add($bad)->assertSessionHasErrors('url');
+            }
+            Http::assertNotSent(fn ($r) => str_contains($r->url(), 'inside.example') || str_contains($r->url(), 'meta.example') || str_contains($r->url(), 'localhost'));
+            $this->assertSame(0, DB::table('ai_knowledge_sources')->count());
+
+            // Followed to the new address, with the page's own title.
+            session()->forget('errors');
+            $add('hotel.example/old')->assertRedirect()->assertSessionHasNoErrors();
+            $source = DB::table('ai_knowledge_sources')->sole();
+            $version = DB::table('ai_knowledge_versions')->sole();
+            $this->assertSame(['Rooms and rates', 'https://hotel.example/rooms', 'web', 'draft'], [$source->title, $version->source_url, $version->format, $version->status]);
+            $this->assertStringContainsString('Check-in starts at 2 pm.', $version->body);
+
+            $again = $this->url('/sources/'.$source->id.'/refetch');
+            $this->withoutVite()->get($this->url('/sources/'.$source->id))->assertOk()->assertSee('Read the page again');
+            $this->post($again)->assertSessionHas('status', 'The page has not changed since you last added it.');
+            $this->post($again)->assertSessionHas('status', 'The page has changed. Check the new text, approve it, then publish.');
+            $this->assertSame(['draft', 2], [DB::table('ai_knowledge_versions')->orderByDesc('number')->value('status'), (int) DB::table('ai_knowledge_versions')->max('number')]);
+        } finally {
+            \App\Services\Calendar\Webhooks::$resolver = null;
+        }
+    }
+
+    public function test_questions_and_answers_are_added_as_pairs_and_only_one_way_at_a_time(): void
+    {
+        $post = fn (array $data) => $this->post($this->url(), $data + ['title' => 'FAQ', 'audience' => 'public']);
+        $post(['faq' => [['q' => 'Parking?', 'a' => '']]])->assertSessionHasErrors('faq.0.a');
+        $post(['faq' => [['q' => 'Parking?', 'a' => 'Free.']], 'content' => 'Something else'])->assertSessionHasErrors('file');
+        $post([])->assertSessionHasErrors('file');
+        $this->post($this->url(), ['audience' => 'public', 'content' => 'No title'])->assertSessionHasErrors('title');
+        session()->forget('errors');
+        $post(['faq' => [['q' => 'Parking?', 'a' => 'Free for guests.'], ['q' => '', 'a' => ''], ['q' => 'Pets?', 'a' => 'Small dogs.']]])->assertSessionHasNoErrors();
+        $this->assertSame("Question: Parking?\nAnswer: Free for guests.\n\nQuestion: Pets?\nAnswer: Small dogs.", DB::table('ai_knowledge_versions')->value('body'));
+    }
+
+    public function test_a_large_knowledge_base_sends_the_passages_that_fit_the_question(): void
     {
         $source = $this->chatReady();
+        $filler = str_repeat("The garden has roses and old trees that people like to look at.\n", 200);
+        $this->post($this->url(), ['title' => 'Guide', 'audience' => 'public', 'content' => $filler."The airport shuttle leaves every hour from gate four.\n".$filler])->assertRedirect();
+        $this->publishCurrent();
+        Http::fake(['api.openai.com/*' => Http::response($this->unknownReply())]);
+        $this->postJson($this->chatUrl('/answer'), $this->chatPayload('Is there an airport shuttle?'))->assertOk();
+        $this->postJson($this->chatUrl('/answer'), $this->chatPayload('hello'))->assertOk();
+        [$first, $second] = [Http::recorded()[0][0]['input'], Http::recorded()[1][0]['input']];
+        $this->assertStringContainsString('airport shuttle leaves every hour', $first);
+        $this->assertLessThan(5000, strlen($first));
+        // Nothing matches a greeting, yet the AI still gets something to work with.
+        $this->assertCount(2, json_decode($second, true)['sources']);
+    }
+
+    private function unknownReply(): array
+    {
+        return ['status' => 'completed', 'usage' => ['input_tokens' => 1000, 'input_tokens_details' => ['cached_tokens' => 0], 'output_tokens' => 20], 'output' => [['content' => [['type' => 'output_text', 'text' => json_encode(['answered' => false, 'kind' => 'unknown', 'answer' => '', 'citations' => []])]]]]];
+    }
+
+    public function test_an_assistant_without_published_knowledge_abstains_without_cost(): void
+    {
+        $source = $this->chatReady();
+        $this->knowledge->delete($this->owner, $this->assistantId, $source->id);
+        Http::fake();
+        $this->postJson($this->chatUrl('/answer'), $this->chatPayload())->assertOk()->assertJsonPath('answered', false)->assertJsonPath('credits', '0');
+        Http::assertNothingSent();
+        $this->withoutVite()->get('/ai/usage')->assertOk()->assertSee('chat.playground');
+    }
+
+    public function test_playground_never_sends_private_or_draft_content(): void
+    {
+        $source = $this->chatReady();
+        Http::fake(['api.openai.com/*' => Http::response($this->unknownReply())]);
         $this->post($this->url(), ['title' => 'Private', 'audience' => 'editor', 'content' => 'Secret access code is violet.'])->assertRedirect();
         $this->publishCurrent();
         $payload = $this->chatPayload('What is the secret access code?');
-        $this->postJson($this->chatUrl('/answer'), $payload)->assertOk()->assertJsonPath('answered', false)->assertJsonPath('credits', '0');
-        Http::assertNothingSent();
-        $this->withoutVite()->get('/ai/usage')->assertOk()->assertSee('chat.playground');
+        $this->postJson($this->chatUrl('/answer'), $payload)->assertOk()->assertJsonPath('answered', false);
+        Http::assertSent(fn ($r) => str_contains($r['input'], 'Check-in starts') && ! str_contains($r['input'], 'violet'));
         $editor = $this->postJson($this->chatUrl('/quote'), ['question' => 'What is the secret access code?', 'audience' => 'editor'])->assertOk();
-        $this->assertEquals(1, $editor->json('source_count'));
+        $this->assertEquals(2, $editor->json('source_count'));
         $this->post($this->url(), ['title' => 'Unpublished', 'audience' => 'public', 'content' => 'Helicopter landing costs 500.'])->assertRedirect();
-        $this->postJson($this->chatUrl('/quote'), ['question' => 'Helicopter landing?', 'audience' => 'public'])->assertOk()->assertJsonPath('source_count', 0);
+        $this->postJson($this->chatUrl('/quote'), ['question' => 'Helicopter landing?', 'audience' => 'public'])->assertOk()->assertJsonPath('source_count', 1);
     }
 
     public function test_playground_rejects_fabricated_citations_and_releases_reservation(): void
@@ -454,12 +544,17 @@ class AiKnowledgeTest extends TestCase
         $this->post($this->url(), ['title' => 'Secret', 'audience' => 'editor', 'content' => 'Secret access code is violet.'])->assertRedirect();
         $this->publishCurrent();
         $this->post($this->url(), ['title' => 'Draft', 'audience' => 'public', 'content' => 'Helicopter landing costs 500.'])->assertRedirect();
+        Http::fake(['api.openai.com/*' => Http::response($this->unknownReply())]);
         $payload = ['question' => 'What is the secret access code?', 'request_id' => (string) Str::uuid(), 'audience' => 'editor'];
         $this->withToken($token)->postJson('/widget/'.$id.'/message', $payload)->assertOk()->assertJsonPath('answered', false);
         $other = app(WidgetDeployments::class)->start($id, 'http://localhost:9000')['token'];
         $this->withToken($other)->postJson('/widget/'.$id.'/message', $payload)->assertConflict();
         $this->postJson('/widget/'.$id.'/message', ['question' => 'Helicopter landing?', 'request_id' => (string) Str::uuid()])->assertOk()->assertJsonPath('answered', false);
-        Http::assertNothingSent();
+        Http::assertSentCount(2);
+        foreach (Http::recorded() as [$sent]) {
+            $this->assertStringNotContainsString('violet', $sent['input']);
+            $this->assertStringNotContainsString('costs 500', $sent['input']);
+        }
     }
 
     public function test_widget_origin_session_expiry_and_immediate_pause(): void

@@ -10,6 +10,7 @@ use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarException;
 use App\Services\Calendar\Clock;
 use App\Services\Calendar\Insights;
+use App\Services\Calendar\Questions;
 use App\Services\Calendar\SlotCalendar;
 use App\Services\Calendar\Webhooks;
 use Illuminate\Http\JsonResponse;
@@ -51,12 +52,13 @@ final class CalendarApiController extends Controller
     {
         return ['id' => $t->id, 'slug' => $t->slug, 'title' => $t->title, 'description' => $t->description, 'kind' => $t->kind,
             'durations' => array_map('intval', $t->durations), 'default_duration' => $t->defaultDuration(), 'location' => $t->location,
-            'requires_approval' => (bool) $t->requires_approval, 'seats' => $t->isGroup() ? $t->seats : null, 'active' => (bool) $t->is_active, 'hidden' => (bool) $t->is_hidden];
+            'requires_approval' => (bool) $t->requires_approval, 'seats' => $t->isGroup() ? $t->seats : null, 'active' => (bool) $t->is_active, 'hidden' => (bool) $t->is_hidden,
+            'questions' => Questions::of($t)];
     }
 
     public function eventTypes(Request $r): JsonResponse
     {
-        $types = EventType::query()->where('workspace_id', $this->workspace($r)->id)->orderBy('title')->get();
+        $types = EventType::query()->where('workspace_id', $this->workspace($r)->id)->whereNull('archived_at')->orderBy('title')->get();
 
         return response()->json(['data' => $types->map(fn ($t) => $this->eventType($t))->values()]);
     }
@@ -108,6 +110,8 @@ final class CalendarApiController extends Controller
             'timezone' => ['required', 'string', 'max:64'], 'notes' => ['nullable', 'string', 'max:2000'],
         ]);
         $type = $this->type($r, (int) $data['event_type_id']);
+        // Answers by question id. Missing required ones are accepted: a client may not know a new question yet.
+        $answers = $r->validate(Questions::rules($type, false), [], Questions::names($type))['answers'] ?? [];
         $tz = Clock::canonicalZone($data['timezone']);
         if (! $tz) {
             return response()->json(['message' => 'Unknown time zone. Use an IANA name such as Asia/Kolkata.'], 422);
@@ -115,7 +119,7 @@ final class CalendarApiController extends Controller
         try {
             $attendee = $this->bookings->book($type, null, Clock::toTs($data['start']), (int) ($data['duration'] ?? $type->defaultDuration()), [
                 'name' => $data['name'], 'email' => $data['email'], 'phone' => $data['phone'] ?? null, 'timezone' => $tz,
-                'answers' => array_filter(['notes' => $data['notes'] ?? null]),
+                'answers' => Questions::answers($type, $answers, $data['notes'] ?? null),
             ], // Keys from different workspaces can never meet.
                 Uuid::uuid5(Uuid::NAMESPACE_URL, 'cal-api:'.$this->workspace($r)->id.':'.strtolower($key))->toString());
         } catch (CalendarException $e) {

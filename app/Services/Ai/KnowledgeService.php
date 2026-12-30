@@ -52,7 +52,7 @@ class KnowledgeService
         }
     }
 
-    public function add(User $user, string $assistantId, array $data, string $bytes, string $format, ?string $filename, ?string $sourceId = null, ?string $expected = null): string
+    public function add(User $user, string $assistantId, array $data, string $bytes, string $format, ?string $filename, ?string $sourceId = null, ?string $expected = null, ?string $url = null): string
     {
         $a = $this->assistant($user, $assistantId);
         if (strlen($bytes) > 2097152) {
@@ -62,7 +62,7 @@ class KnowledgeService
         // Reserve worst-case normalized text and metadata while extraction is pending.
         $reservedBytes = strlen($encoded) + OkfDocument::MAX_BODY + 32768;
 
-        return $this->db()->transaction(function () use ($a, $user, $data, $encoded, $format, $filename, $sourceId, $expected, $reservedBytes) {
+        return $this->db()->transaction(function () use ($a, $user, $data, $encoded, $format, $filename, $sourceId, $expected, $reservedBytes, $url) {
             $this->lock($a);
             $source = $sourceId ? $this->db()->table('ai_knowledge_sources')->where(['id' => $sourceId, 'assistant_id' => $a->id])->whereNull('revoked_at')->firstOrFail() : null;
             if ($source) {
@@ -75,7 +75,7 @@ class KnowledgeService
                 $this->db()->table('ai_knowledge_sources')->insert(['id' => $sourceId, 'assistant_id' => $a->id, 'workspace_id' => $a->workspace_id, 'title' => $data['title'], 'created_at' => now(), 'updated_at' => now()]);
             }
             $number = 1 + (int) $this->db()->table('ai_knowledge_versions')->where('source_id', $sourceId)->max('number');
-            $this->db()->table('ai_knowledge_versions')->insert(['id' => $versionId, 'source_id' => $sourceId, 'number' => $number, 'title' => $data['title'], 'audience' => $data['audience'], 'format' => $format, 'filename' => $filename, 'original' => $encoded, 'stored_bytes' => $reservedBytes, 'created_by' => $user->id, 'created_at' => now(), 'updated_at' => now()]);
+            $this->db()->table('ai_knowledge_versions')->insert(['id' => $versionId, 'source_id' => $sourceId, 'number' => $number, 'title' => $data['title'], 'audience' => $data['audience'], 'format' => $format, 'filename' => $filename, 'source_url' => $url, 'original' => $encoded, 'stored_bytes' => $reservedBytes, 'created_by' => $user->id, 'created_at' => now(), 'updated_at' => now()]);
             // Tighten immediately; widening to public requires a new approved publication.
             $audience = $data['audience'] === 'editor' ? 'editor' : ($source->audience ?? 'editor');
             $this->db()->table('ai_knowledge_sources')->where('id', $sourceId)->update(['title' => $data['title'], 'audience' => $audience, 'latest_version_id' => $versionId, 'updated_at' => now()]);

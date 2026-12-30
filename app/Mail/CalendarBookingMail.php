@@ -28,6 +28,8 @@ class CalendarBookingMail extends Mailable
             'created' => ($this->booking->status === Booking::PENDING ? 'Approval needed: ' : 'New booking: ').$who.', '.$when,
             'cancelled' => 'Cancelled: '.$title.' on '.$when,
             'rescheduled' => 'Moved: '.$title.' to '.$when,
+            'reassigned' => 'You now host: '.$title.', '.$when,
+            'unassigned' => 'No longer yours: '.$title.' on '.$when,
             default => 'Update: '.$title,
         } : match ($this->kind) {
             'created' => ($this->booking->status === Booking::PENDING ? 'Request received: ' : 'Confirmed: ').$title.' on '.$when,
@@ -35,11 +37,12 @@ class CalendarBookingMail extends Mailable
             'declined' => 'Not confirmed: '.$title,
             'cancelled' => 'Cancelled: '.$title.' on '.$when,
             'rescheduled' => 'New time: '.$title.' on '.$when,
+            'reassigned' => 'New host: '.$title.' on '.$when,
             default => 'Update: '.$title,
         };
 
         if ($method = $this->calendarMethod()) {
-            $this->attachData(Ics::forBooking($this->booking, $this->recipient, $this->attendee, $method), 'invite.ics',
+            $this->attachData(Ics::forBooking($this->booking, $this->recipient, $this->attendee, $method, $this->kind === 'unassigned'), 'invite.ics',
                 ['mime' => 'text/calendar; charset=UTF-8; method='.$method]);
         }
 
@@ -47,9 +50,9 @@ class CalendarBookingMail extends Mailable
             'start' => $this->booking->starts_at->setTimezone($this->timezone),
             'end' => $this->booking->ends_at->setTimezone($this->timezone),
             'manageUrl' => $this->recipient === 'attendee' && $this->attendee ? route('booking.manage', $this->attendee->manage_key) : null,
-            'adminUrl' => $this->recipient === 'host' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
+            'adminUrl' => $this->recipient === 'host' && $this->kind !== 'unassigned' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
             // Built-in video: each person gets their own join link; shown only while the meeting can happen.
-            'joinUrl' => $this->booking->room_name && $this->booking->status === Booking::CONFIRMED && in_array($this->kind, ['created', 'approved', 'rescheduled'], true)
+            'joinUrl' => $this->booking->room_name && $this->booking->status === Booking::CONFIRMED && in_array($this->kind, ['created', 'approved', 'rescheduled', 'reassigned'], true)
                 ? route('meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
             'bookAgainUrl' => $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
         ]);
@@ -62,7 +65,10 @@ class CalendarBookingMail extends Mailable
     private function calendarMethod(): ?string
     {
         $status = $this->booking->status;
-        if (in_array($this->kind, ['created', 'approved', 'rescheduled'], true)) {
+        if ($this->kind === 'unassigned') {
+            return 'CANCEL'; // It leaves the old host's calendar; the meeting itself goes on.
+        }
+        if (in_array($this->kind, ['created', 'approved', 'rescheduled', 'reassigned'], true)) {
             return $status === Booking::CONFIRMED ? 'REQUEST' : null;
         }
         if ($this->kind === 'cancelled') {

@@ -70,6 +70,9 @@ class AiPlatformTest extends TestCase
         (require database_path('migrations/2026_12_23_000001_create_ai_assistants_and_grants.php'))->up();
         (require database_path('migrations/2026_12_23_000003_add_ai_playground.php'))->up();
         (require database_path('migrations/2026_12_23_000004_create_ai_deployments.php'))->up();
+        (require database_path('migrations/2026_12_23_000002_create_ai_knowledge.php'))->up();
+        (require database_path('migrations/2026_12_28_000001_create_ai_web_chats.php'))->up();
+        (require database_path('migrations/2027_01_05_000001_add_chatbot_settings.php'))->up();
         $this->owner = User::create(['name' => 'Owner', 'email' => 'owner@example.test', 'password' => 'password', 'role' => 'super_admin']);
         $this->owner->forceFill(['email_verified_at' => now()])->save();
         $this->credits = app(AiCredits::class);

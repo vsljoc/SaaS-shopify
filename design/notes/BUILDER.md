@@ -123,6 +123,18 @@ and `sf-sections.css` ("Motion & full-bleed") styles them. Nothing moves by itse
 
 With site style `motion` on, card pictures also lean in a little on hover and linked cards lift.
 
+### Booking and chat
+
+A site shows what its owner connected on the site's **Booking & chat** screen (`SiteConnectionsController`,
+`App\Services\SiteConnections`): booking pages (many per site) and chatbots (one deployment per site).
+
+| Where | Setting | Effect |
+|---|---|---|
+| Every page | booking button text and corner, set on the Booking & chat screen | a "Book a time" button fixed in the corner; the chat button takes the other corner |
+| Booking (`booking`) | heading, text, `layout` cards/list, `button_label`, `details`, background, anchor | the live meeting types of the connected booking pages; empty (and hidden) when no page is connected. Picking a time happens on `/book/{page}/{type}` on the central host |
+
+`book` stays usable as a page address on a site (`PageSlugs::FREE`): the calendar only uses `/book/{page}`.
+
 ### Food store options
 
 | Where | Setting | Effect |

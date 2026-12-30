@@ -13,12 +13,16 @@
     const launcher = document.createElement('button');
     const label = document.createElement('span'); label.textContent = 'Chat with us';
     const badge = document.createElement('span');
-    badge.style.cssText = 'margin-left:8px;min-width:22px;padding:1px 7px;border-radius:999px;background:#fff;color:#075b50;font:700 13px/20px system-ui;display:none;';
+    badge.style.cssText = 'margin-left:8px;min-width:22px;padding:1px 7px;border-radius:999px;background:#fff;color:#172b36;font:700 13px/20px system-ui;display:none;';
     const showBadge = (on) => { badge.style.display = on ? 'inline-block' : 'none'; };
     launcher.append(label, badge);
     launcher.type = 'button'; launcher.setAttribute('aria-expanded', 'false');
-    const left = script.dataset.position === 'left';
-    launcher.style.cssText = 'position:fixed;bottom:20px;' + (left ? 'left' : 'right') + ':20px;z-index:2147483000;border:0;border-radius:999px;background:#075b50;color:#fff;padding:15px 22px;font:600 16px system-ui;cursor:pointer;box-shadow:0 4px 20px #0003;';
+    // Used until, or instead of, the chatbot's own settings.
+    let left = script.dataset.position === 'left', words = 'Chat with us';
+    function dress(accent, on) {
+        launcher.style.cssText = 'position:fixed;bottom:var(--studio-chat-bottom,20px);' + (left ? 'left' : 'right') + ':20px;z-index:2147483000;border:0;border-radius:999px;background:' + accent + ';color:' + on + ';padding:15px 22px;font:600 16px system-ui;cursor:pointer;box-shadow:0 4px 20px #0003;max-width:calc(100vw - 40px);';
+        label.textContent = open ? 'Close chat' : words;
+    }
     let frame, open = false, loaded = false;
     const page = () => location.origin + location.pathname;
     const send = (data) => frame && loaded && frame.contentWindow.postMessage(Object.assign({ deployment: id }, data), base.origin);
@@ -26,7 +30,7 @@
         const phone = window.matchMedia('(max-width: 480px)').matches;
         frame.style.cssText = phone
             ? 'position:fixed;inset:0;z-index:2147483001;width:100%;height:100%;border:0;background:white;'
-            : 'position:fixed;bottom:80px;' + (left ? 'left' : 'right') + ':12px;z-index:2147483001;width:380px;max-width:calc(100vw - 24px);height:640px;max-height:calc(100dvh - 92px);border:1px solid #d7e0e7;border-radius:18px;background:white;box-shadow:0 12px 50px #0003;';
+            : 'position:fixed;bottom:calc(var(--studio-chat-bottom,20px) + 60px);' + (left ? 'left' : 'right') + ':12px;z-index:2147483001;width:380px;max-width:calc(100vw - 24px);height:640px;max-height:calc(100dvh - 92px);border:1px solid #d7e0e7;border-radius:18px;background:white;box-shadow:0 12px 50px #0003;';
         frame.hidden = !open;
     }
     function load(visible) {
@@ -42,7 +46,7 @@
         if (!frame) load(open);
         place();
         launcher.setAttribute('aria-expanded', String(open));
-        label.textContent = open ? 'Close chat' : 'Chat with us';
+        label.textContent = open ? 'Close chat' : words;
         launcher.hidden = open && window.matchMedia('(max-width: 480px)').matches;
         send({ type: 'studio-chat-visibility', open });
         if (open) { showBadge(false); frame.focus(); } else launcher.focus();
@@ -58,8 +62,24 @@
         }
     });
     window.addEventListener('resize', () => frame && place());
-    shadow.append(launcher); (document.body || document.documentElement).append(host);
-    // A chat in progress loads hidden, so new replies show as a number on the bubble.
-    if (remembered()) load(false);
-    window.SiteChat = window.SiteChat || { open: () => show(true), close: () => show(false) };
+    // The button follows the chatbot's settings, so changing them needs no new script. A paused chatbot shows nothing.
+    async function look() {
+        try {
+            const url = new URL('/widget/' + id + '/launcher', base.origin); url.searchParams.set('origin', location.origin);
+            const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(6000) });
+            if (response.status === 404) return false;
+            return response.ok ? await response.json() : null;
+        } catch (_) { return null; } // Slow, or blocked by this website's security rules: show the plain button.
+    }
+    (document.body || document.documentElement).append(host); // Marks this chatbot as present, so a second copy of the script stops.
+    look().then((found) => {
+        if (found === false) return;
+        const colour = (v, or) => /^#[0-9a-f]{6}$/.test(v || '') ? v : or;
+        if (found) { left = found.position === 'left'; words = String(found.label || words).slice(0, 40); }
+        dress(colour(found?.accent, '#075b50'), colour(found?.on, '#ffffff'));
+        shadow.append(launcher);
+        // A chat in progress loads hidden, so new replies show as a number on the bubble.
+        if (remembered()) load(false);
+        window.SiteChat = window.SiteChat || { open: () => show(true), close: () => show(false) };
+    });
 })();

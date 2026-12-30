@@ -4,39 +4,95 @@
 <div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you in this workspace. Meetings you host in other workspaces still block these hours.</p></div></div>
 @include('calendar.partials.nav', ['tab' => 'availability'])
 
-<section class="sheet cal-sheet">
-    <h2>Working hours</h2>
+<section class="sheet cal-sheet" id="hours">
+    <div class="cal-head"><h2>Working hours</h2>@if ($schedules->count() > 1)<span class="hint">{{ $schedules->count() }} sets of hours</span>@endif</div>
+    <p class="hint">Keep several sets of hours, such as "Working hours", "Evenings" or "Saturday clinic". Choose one for a meeting type, a booking page or a chatbot. Where none is chosen, your default applies.</p>
+    @if ($schedules->isNotEmpty())
+        <nav class="cal-sets" aria-label="Your sets of hours">
+            @foreach ($schedules as $s)
+                <a class="cal-set" href="{{ route('calendar.availability', ['workspace' => $workspace->id, 'schedule' => $s->id]) }}" @if ($s->id === $schedule->id) aria-current="true" @endif>{{ $s->name }}@if ($s->is_default) <span class="badge">Default</span>@endif</a>
+            @endforeach
+        </nav>
+    @endif
     @if (! $schedule->exists)<div class="alert" role="note">You have no working hours yet, so nobody can book you. The hours below are a suggestion until you save.</div>@endif
     <form method="POST" action="{{ route('calendar.availability.update') }}" data-dirty-guard>@csrf @method('PUT')
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">
-        <div class="field cal-tz"><label class="label" for="av-tz">Time zone</label>
-            <select class="select" id="av-tz" name="timezone">@foreach ($zones as $z)<option @selected(old('timezone', $schedule->timezone) === $z)>{{ $z }}</option>@endforeach</select></div>
+        @if ($schedule->exists)<input type="hidden" name="schedule" value="{{ $schedule->id }}">@endif
+        <div class="field-row">
+            <div class="field"><label class="label" for="av-name">Name</label><input class="input" id="av-name" name="name" value="{{ old('days') !== null ? old('name', $schedule->name) : $schedule->name }}" minlength="2" maxlength="80" required></div>
+            <div class="field"><label class="label" for="av-tz">Time zone</label>
+                <select class="select" id="av-tz" name="timezone">@foreach ($zones as $z)<option @selected(old('timezone', $schedule->timezone) === $z)>{{ $z }}</option>@endforeach</select></div>
+        </div>
         <div class="cal-week">
-        @foreach (\App\Models\Calendar\Schedule::DAYS as $day)
-            @php($ranges = old('days.'.$day.'.ranges', $schedule->weekly[$day] ?? []))
+        @foreach (['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'] as $day => $dayName)
+            @php($ranges = old('days') !== null ? old('days.'.$day.'.ranges', []) : ($schedule->weekly[$day] ?? []))
             @php($open = old('days') !== null ? ! empty(old('days.'.$day.'.open')) : ! empty($schedule->weekly[$day] ?? []))
             <div class="cal-day">
-                <label class="check cal-day__name"><input type="checkbox" name="days[{{ $day }}][open]" value="1" @checked($open)> {{ ucfirst($day) }}</label>
+                <label class="check cal-day__name"><input type="checkbox" name="days[{{ $day }}][open]" value="1" @checked($open)> {{ $dayName }}</label>
                 <div class="cal-day__ranges">
-                    @foreach (array_pad(array_values($ranges), 2, ['start' => '', 'end' => '']) as $i => $r)
-                        <div class="cal-range">
-                            <input class="input" type="text" inputmode="numeric" pattern="([01]\d|2[0-3]):[0-5]\d" name="days[{{ $day }}][ranges][{{ $i }}][start]" value="{{ $r['start'] ?? '' }}" placeholder="{{ $i === 0 ? '09:00' : '' }}" aria-label="{{ ucfirst($day) }} from{{ $i ? ' (second range)' : '' }}">
-                            <span aria-hidden="true">–</span>
-                            <input class="input" type="text" inputmode="numeric" pattern="([01]\d|2[0-3]):[0-5]\d|24:00" name="days[{{ $day }}][ranges][{{ $i }}][end]" value="{{ $r['end'] ?? '' }}" placeholder="{{ $i === 0 ? '17:00' : '' }}" aria-label="{{ ucfirst($day) }} until{{ $i ? ' (second range)' : '' }}">
-                        </div>
-                    @endforeach
+                    @include('calendar.partials.ranges', ['name' => 'days['.$day.'][ranges]', 'ranges' => $ranges, 'label' => $dayName])
                     <span class="hint cal-day__closed">Closed</span>
                 </div>
             </div>
         @endforeach
         </div>
-        <p class="hint">Use 24-hour times. A second row lets you take a break, such as 09:00–13:00 and 14:00–18:00. Use 24:00 to work until midnight.</p>
+        <p class="hint">Use 24-hour times. Add hours to a day for breaks or split shifts, such as 09:00–13:00 and 14:00–18:00. Use 24:00 to work until midnight.</p>
         <div class="form-actions"><button class="btn">Save working hours</button><span class="hint" data-save-state></span></div>
     </form>
+    @if ($schedule->exists)
+        <div class="cal-set-foot">
+            <p class="hint">
+                @if ($uses)Used by {{ implode(', ', $uses) }}.@elseif ($schedule->is_default)Used wherever no other hours are chosen.@else Not used yet. Choose it on a meeting type, a booking page or a chatbot.@endif
+            </p>
+            @unless ($schedule->is_default)
+                <div class="cal-feed-apps">
+                    <form method="POST" action="{{ route('calendar.schedules.default', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}">@csrf<button class="btn btn--ghost">Make default</button></form>
+                    <form method="POST" action="{{ route('calendar.schedules.destroy', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" data-confirm="Delete &quot;{{ $schedule->name }}&quot;? This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete hours">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form>
+                </div>
+            @endunless
+        </div>
+        <details class="cal-more" @if ($errors->has('name') && old('_new')) open @endif>
+            <summary>Add another set of hours</summary>
+            <form method="POST" action="{{ route('calendar.schedules.store') }}" class="cal-inline">@csrf
+                <input type="hidden" name="workspace" value="{{ $workspace->id }}"><input type="hidden" name="_new" value="1">
+                <div class="field"><label class="label" for="set-name">Name</label><input class="input" id="set-name" name="name" value="{{ old('_new') ? old('name') : '' }}" required minlength="2" maxlength="80" placeholder="Evenings"></div>
+                <div class="field"><label class="label" for="set-copy">Start with</label>
+                    <select class="select" id="set-copy" name="copy"><option value="">Monday to Friday, 09:00–17:00</option>
+                        @foreach ($schedules as $s)<option value="{{ $s->id }}">A copy of {{ $s->name }}</option>@endforeach
+                    </select></div>
+                <button class="btn btn--secondary">Create</button>
+            </form>
+        </details>
+    @endif
 </section>
+
+@if ($schedule->exists)
+<section class="sheet cal-sheet" id="dates">
+    <h2>Special dates @if ($schedules->count() > 1)for {{ $schedule->name }}@endif</h2>
+    <p class="hint">Give one date its own hours, or close it. That day's weekly hours are ignored. This applies only to this set of hours; to block a date everywhere, add a day off.</p>
+    @if ($dates->isNotEmpty())
+        <ul class="cal-list">
+        @foreach ($dates as $date => $value)
+            <li class="cal-row"><div class="cal-row__what"><strong>{{ \Illuminate\Support\Carbon::parse($date)->format('l j F Y') }}</strong><span class="hint">@if (! empty($value['closed']))Closed @else{{ collect($value['ranges'] ?? [])->map(fn ($r) => $r['start'].'–'.$r['end'])->implode(', ') }}@endif</span></div>
+                <form method="POST" action="{{ route('calendar.schedules.dates.destroy', ['schedule' => $schedule->id, 'date' => $date, 'workspace' => $workspace->id]) }}">@csrf @method('DELETE')<button class="btn btn--ghost">Remove<span class="sr-only"> {{ $date }}</span></button></form></li>
+        @endforeach
+        </ul>
+    @endif
+    <form method="POST" action="{{ route('calendar.schedules.dates.store', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" class="cal-date-form">@csrf
+        <div class="field"><label class="label" for="sd-date">Date</label><input class="input" type="date" id="sd-date" name="date" value="{{ old('date') }}" min="{{ now($schedule->timezone)->format('Y-m-d') }}" required></div>
+        <fieldset class="cal-date-kind"><legend class="label">On this date</legend>
+            <label class="check"><input type="radio" name="kind" value="hours" @checked(old('kind', 'hours') === 'hours')> Open at these hours</label>
+            @include('calendar.partials.ranges', ['name' => 'ranges', 'ranges' => old('date') ? old('ranges', []) : [], 'label' => 'special date'])
+            <label class="check"><input type="radio" name="kind" value="closed" @checked(old('kind') === 'closed')> Closed</label>
+        </fieldset>
+        <button class="btn btn--secondary">Save date</button>
+    </form>
+</section>
+@endif
 
 <section class="sheet cal-sheet">
     <h2>Days off</h2>
+    <p class="hint">Nobody can book you on these dates, whichever hours a page uses.</p>
     <form method="POST" action="{{ route('calendar.holidays.store') }}" class="cal-inline">@csrf
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">
         <div class="field"><label class="label" for="h-day">Date</label><input class="input" type="date" id="h-day" name="day" min="{{ now($schedule->timezone)->format('Y-m-d') }}" required></div>

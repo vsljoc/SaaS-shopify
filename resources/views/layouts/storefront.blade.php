@@ -51,6 +51,12 @@
         ? app(\App\Repositories\SiteCustomCodeRepository::class)->published($ctx->site, $page['id'] ?? null)
         : ['html' => '', 'css' => '', 'js' => ''];
 
+    // The site's booking button and chatbot (Booking & chat). Nobody books halfway through paying.
+    $widgets = $private ? ['button' => null, 'chat' => null] : app(\App\Services\SiteConnections::class)->widgets($ctx->site);
+    if (request()->routeIs('storefront.cart', 'storefront.checkout')) {
+        $widgets['button'] = null;
+    }
+
     // Colours and fonts: template palette, then the owner's site style (design/notes/STYLE.md §4).
     $siteStyle = \App\Site\Sections\SectionStyle::siteAttributes(is_array($theme['style'] ?? null) ? $theme['style'] : []);
     $bodyVars = ['--accent' => $accent];
@@ -58,7 +64,8 @@
         $bodyVars += ['--canvas' => $manifest['theme']['canvas'], '--ink' => $manifest['theme']['ink'], '--surface' => $manifest['theme']['surface']];
     }
     $bodyVars = array_merge($bodyVars, $siteStyle['vars']);
-    $bodyClasses = array_merge($ctx->editing ? ['is-editing'] : [], $siteStyle['classes']);
+    $bodyClasses = array_merge($ctx->editing ? ['is-editing'] : [], $siteStyle['classes'],
+        $widgets['button'] ? ['has-book-'.$widgets['button']['side']] : [], $widgets['chat'] ? ['has-chat-'.$widgets['chat']['side']] : []);
     // Fonts chosen in styles: the site style, the page's sections (rendered before this layout)
     // and the header, announcement and footer.
     $fontKeys = array_merge($siteStyle['fonts'], \App\Site\Sections\Renderer::usedFonts());
@@ -124,6 +131,12 @@
 </main>
 
 {!! $renderer->global('footer', is_array($theme['sections']['footer'] ?? null) ? $theme['sections']['footer'] : [], $ctx) !!}
+@if ($widgets['button'])
+<a class="sf-book-btn sf-book-btn--{{ $widgets['button']['side'] }}" href="{{ $widgets['button']['url'] }}"><x-icon name="calendar" class="sf-book-btn__icon" />{{ $widgets['button']['label'] }}</a>
+@endif
+@if ($widgets['chat'])
+<script async src="{{ $widgets['chat']['src'] }}" data-chatbot="{{ $widgets['chat']['id'] }}" data-position="{{ $widgets['chat']['side'] }}"></script>
+@endif
 {!! $customCode['html'] !!}
 @if ($customCode['js'] !== '')<script defer src="{{ route('public.custom-code', ['kind' => 'js', 'pageId' => $page['id'] ?? null]) }}"></script>@endif
 @stack('scripts')

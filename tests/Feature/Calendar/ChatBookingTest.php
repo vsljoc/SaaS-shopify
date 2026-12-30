@@ -23,11 +23,6 @@ final class ChatBookingTest extends CalendarTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground',
-            '2026_12_23_000004_create_ai_deployments', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts',
-            '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control'] as $m) {
-            (require database_path('migrations/'.$m.'.php'))->up();
-        }
         $type = $this->eventType(['slug' => 'intro']);
         $this->page = BookingPage::create(['workspace_id' => $this->workspace->id, 'slug' => 'asha', 'title' => 'Book Asha']);
         $this->page->eventTypes()->sync([$type->id => ['position' => 0]]);

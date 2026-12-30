@@ -17,6 +17,7 @@
 <section class="cal-stats" aria-label="Totals">
     <div class="sheet cal-stat"><span>Booked</span><strong>{{ number_format($t['booked']) }}</strong></div>
     <div class="sheet cal-stat"><span>Upcoming or waiting</span><strong>{{ number_format($t['upcoming']) }}</strong></div>
+    @if ($t['unmarked'])<div class="sheet cal-stat"><span>Over, not marked</span><strong>{{ number_format($t['unmarked']) }}</strong><small>Say how they went in Past</small></div>@endif
     <div class="sheet cal-stat"><span>Took place</span><strong>{{ number_format($t['completed']) }}</strong></div>
     <div class="sheet cal-stat"><span>Cancelled</span><strong>{{ number_format($t['cancelled']) }}</strong></div>
     <div class="sheet cal-stat"><span>No-shows</span><strong>{{ number_format($t['no_show']) }}</strong>@if ($t['no_show_rate'] !== null)<small>{{ $t['no_show_rate'] }}% of finished meetings</small>@endif</div>
@@ -34,10 +35,10 @@
         <p class="hint">No bookings or visits in this period yet.</p>
     @else
     <div class="ai-table-wrap"><table class="ai-table cal-num">
-        <thead><tr><th scope="col">{{ $groups[$group] }}</th><th scope="col">Booked</th><th scope="col">Upcoming</th><th scope="col">Took place</th><th scope="col">Cancelled</th><th scope="col">No-show</th>@if ($report['row_views'])<th scope="col">Visitors</th><th scope="col">Booking rate</th>@endif</tr></thead>
+        <thead><tr><th scope="col">{{ $groups[$group] }}</th><th scope="col">Booked</th><th scope="col">Upcoming</th>@if ($t['unmarked'])<th scope="col">Not marked</th>@endif<th scope="col">Took place</th><th scope="col">Cancelled</th><th scope="col">No-show</th>@if ($report['row_views'])<th scope="col">Visitors</th><th scope="col">Booking rate</th>@endif</tr></thead>
         <tbody>
         @foreach ($report['rows'] as $row)
-            <tr><th scope="row">{{ $row['label'] }}</th><td>{{ $row['booked'] }}</td><td>{{ $row['upcoming'] }}</td><td>{{ $row['completed'] }}</td><td>{{ $row['cancelled'] }}</td><td>{{ $row['no_show'] }}</td>
+            <tr><th scope="row">{{ $row['label'] }}</th><td>{{ $row['booked'] }}</td><td>{{ $row['upcoming'] }}</td>@if ($t['unmarked'])<td>{{ $row['unmarked'] }}</td>@endif<td>{{ $row['completed'] }}</td><td>{{ $row['cancelled'] }}</td><td>{{ $row['no_show'] }}</td>
             @if ($report['row_views'])<td>{{ $row['views'] ?? '—' }}</td><td>{{ $row['rate'] !== null ? $row['rate'].'%' : '—' }}</td>@endif</tr>
         @endforeach
         </tbody>

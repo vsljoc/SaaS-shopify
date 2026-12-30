@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Calendar;
 
+use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\EventType;
 use DateTimeImmutable;
 
@@ -13,18 +14,22 @@ final class SlotCalendar
     public function __construct(private readonly SlotFinder $finder, private readonly Availability $availability) {}
 
     /**
+     * With $byHost, the times the host may choose themselves: no notice time and no daily or weekly limit.
+     * A meeting being moved keeps its own length, even when the type no longer offers it.
+     *
      * @return array{days: array<string, list<array{start:string, time:string, seatsLeft:?int}>>, week:int, lastWeek:int, count:int}
      */
-    public function week(EventType $type, string $tz, int $minutes, int $week, ?int $hostId = null, ?int $ignoreBookingId = null): array
+    public function week(EventType $type, string $tz, int $minutes, int $week, ?int $hostId = null, ?int $ignoreBookingId = null, ?BookingPage $page = null, bool $byHost = false): array
     {
+        $rules = ($ignoreBookingId ? ['durations' => [$minutes]] : []) + $type->rules($byHost);
         $lastWeek = (int) ceil($type->max_advance_days / 7);
         $week = max(0, min($week, $lastWeek));
         $first = Clock::addDays(Clock::localDate(now()->getTimestamp(), $tz), 7 * $week);
         $from = Clock::zonedToUtc($first, '00:00', $tz);
         $to = Clock::zonedToUtc(Clock::addDays($first, 7), '00:00', $tz);
-        $hosts = $this->availability->hostsOf($type, $hostId)['hosts'];
+        $hosts = $this->availability->hostsOf($type, $hostId, $page)['hosts'];
         $view = $this->availability->load($type->workspace_id, $hosts, $from, $to, $ignoreBookingId);
-        $slots = $hosts ? $this->finder->listSlots($type->rules(), $view, $from, $to, null, $minutes) : [];
+        $slots = $hosts ? $this->finder->listSlots($rules, $view, $from, $to, null, $minutes) : [];
         $days = [];
         for ($i = 0; $i < 7; $i++) {
             $days[Clock::addDays($first, $i)] = [];
@@ -53,8 +58,8 @@ final class SlotCalendar
     }
 
     /** Where to show times when the visitor's own zone is not known yet: the host's. */
-    public function hostTimezone(EventType $type): string
+    public function hostTimezone(EventType $type, ?BookingPage $page = null): string
     {
-        return $this->availability->hostsOf($type)['hosts'][0]['schedule']->timezone ?? 'UTC';
+        return $this->availability->hostsOf($type, null, $page)['hosts'][0]['schedule']->timezone ?? 'UTC';
     }
 }

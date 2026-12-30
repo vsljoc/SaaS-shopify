@@ -6,8 +6,10 @@ namespace App\Http\Controllers;
 
 use App\Jobs\ExtractAiKnowledge;
 use App\Services\Ai\AiDatabase;
+use App\Services\Ai\KnowledgeExtractor;
 use App\Services\Ai\KnowledgeService;
 use App\Services\Ai\OkfDocument;
+use App\Services\Ai\WebPageReader;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -17,7 +19,7 @@ class AiKnowledgeController extends Controller
 {
     use AiDatabase;
 
-    public function __construct(private KnowledgeService $knowledge, private OkfDocument $okf) {}
+    public function __construct(private KnowledgeService $knowledge, private OkfDocument $okf, private WebPageReader $pages) {}
 
     public function index(Request $r, string $assistant)
     {
@@ -37,28 +39,28 @@ class AiKnowledgeController extends Controller
     public function store(Request $r, string $assistant)
     {
         $this->knowledge->assistant($r->user(), $assistant);
-        $data = $r->validate(['title' => 'required|string|max:150', 'audience' => ['required', Rule::in(['editor', 'public'])],
-            'file' => 'nullable|file|max:2048', 'content' => 'nullable|string|max:250000']);
-        if ($r->hasFile('file') === $r->filled('content')) {
-            throw ValidationException::withMessages(['file' => 'Upload one file or paste content, not both.']);
+        // A web page brings its own title, so there the field may stay empty.
+        $data = $r->validate(['title' => 'nullable|required_without:url|string|max:150', 'audience' => ['required', Rule::in(['editor', 'public'])],
+            'file' => 'nullable|file|max:2048', 'content' => 'nullable|string|max:250000', 'url' => 'nullable|string|max:500',
+            'faq' => 'nullable|array|max:30', 'faq.*.q' => 'nullable|string|max:500', 'faq.*.a' => 'nullable|string|max:5000'],
+            ['title.required_without' => 'Give this source a title.']);
+        $faq = $this->faq($data['faq'] ?? []);
+        if (count(array_filter([$r->hasFile('file'), $r->filled('content'), $r->filled('url'), $faq !== ''])) !== 1) {
+            throw ValidationException::withMessages(['file' => 'Use one way at a time: a file, a web page, questions and answers, or pasted text.']);
         }
         $format = 'txt';
         $filename = null;
+        $url = null;
         if ($r->hasFile('file')) {
-            $file = $r->file('file');
-            $format = strtolower($file->getClientOriginalExtension());
-            if (! in_array($format, ['txt', 'md', 'markdown', 'pdf'], true)) {
-                throw ValidationException::withMessages(['file' => 'Supported files: UTF-8 .txt, .md, .markdown, or text-based .pdf.']);
-            }
-            $bytes = file_get_contents($file->getRealPath());
-            if ($format === 'pdf' && ! str_starts_with($bytes, '%PDF-')) {
-                throw ValidationException::withMessages(['file' => 'This file is not a PDF.']);
-            }
-            $filename = mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 200);
+            [$format, $bytes, $filename] = $this->upload($r);
+        } elseif ($r->filled('url')) {
+            $page = $this->pages->read($data['url']);
+            [$format, $bytes, $url] = ['web', $page['text'], $page['url']];
+            $data['title'] = trim((string) ($data['title'] ?? '')) ?: ($page['title'] ?: (string) parse_url($url, PHP_URL_HOST));
         } else {
-            $bytes = $data['content'];
+            $bytes = $faq !== '' ? $faq : $data['content'];
         }
-        $id = $this->knowledge->add($r->user(), $assistant, $data, $bytes, $format, $filename);
+        $id = $this->knowledge->add($r->user(), $assistant, $data, $bytes, $format, $filename, url: $url);
         if ($format === 'pdf') {
             ExtractAiKnowledge::dispatch($id);
         } else {
@@ -78,6 +80,7 @@ class AiKnowledgeController extends Controller
 
         return response()->view('ai.knowledge-source', ['assistant' => $a, 'source' => $s, 'version' => $v, 'activeVersion' => $activeVersion,
             'workspace' => $this->db()->table('workspaces')->where('id', $a->workspace_id)->firstOrFail(),
+            'pageUrl' => $this->db()->table('ai_knowledge_versions')->where('source_id', $source)->whereNotNull('source_url')->orderByDesc('number')->value('source_url'),
             'okf' => $v->body ? $this->okf->document($v, $source) : null,
             'versions' => $this->db()->table('ai_knowledge_versions')->where('source_id', $source)->select('id', 'number', 'status', 'created_at', 'reviewed_at', 'body', 'title', 'audience')->orderByDesc('number')->paginate(10),
         ])->header('Cache-Control', 'private, no-store');
@@ -96,16 +99,7 @@ class AiKnowledgeController extends Controller
         $format = 'md';
         $filename = null;
         if ($r->hasFile('file')) {
-            $file = $r->file('file');
-            $format = strtolower($file->getClientOriginalExtension());
-            if (! in_array($format, ['txt', 'md', 'markdown', 'pdf'], true)) {
-                throw ValidationException::withMessages(['file' => 'Upload a text, Markdown or PDF document.']);
-            }
-            $bytes = file_get_contents($file->getRealPath());
-            if ($format === 'pdf' && ! str_starts_with($bytes, '%PDF-')) {
-                throw ValidationException::withMessages(['file' => 'This file is not a PDF.']);
-            }
-            $filename = mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 200);
+            [$format, $bytes, $filename] = $this->upload($r);
         } else {
             $bytes = ($metadata ? "---\n".Yaml::dump($metadata, 24, 2)."---\n" : '').$data['content'];
         }
@@ -117,6 +111,53 @@ class AiKnowledgeController extends Controller
         }
 
         return back()->with('status', 'New draft saved. Review it again, then publish to replace the current release.');
+    }
+
+    /** @return array{0: string, 1: string, 2: string} format, content and file name */
+    private function upload(Request $r): array
+    {
+        $file = $r->file('file');
+        $format = strtolower($file->getClientOriginalExtension());
+        $bytes = file_get_contents($file->getRealPath());
+        KnowledgeExtractor::check($format, $bytes);
+
+        return [$format, $bytes, mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 200)];
+    }
+
+    /** Filled question and answer rows as text. Half a pair is a mistake worth pointing out. */
+    private function faq(array $rows): string
+    {
+        $out = [];
+        foreach ($rows as $i => $row) {
+            [$q, $a] = [trim((string) ($row['q'] ?? '')), trim((string) ($row['a'] ?? ''))];
+            if ($q === '' && $a === '') {
+                continue;
+            }
+            if ($q === '' || $a === '') {
+                throw ValidationException::withMessages(['faq.'.$i.'.a' => 'Question '.($i + 1).' needs both a question and an answer.']);
+            }
+            $out[] = 'Question: '.$q."\nAnswer: ".$a;
+        }
+
+        return implode("\n\n", $out);
+    }
+
+    /** Reads a web page source again. A changed page becomes a new draft; what visitors get stays until you publish. */
+    public function refetch(Request $r, string $assistant, string $source)
+    {
+        $this->knowledge->assistant($r->user(), $assistant);
+        $s = $this->db()->table('ai_knowledge_sources')->where(['id' => $source, 'assistant_id' => $assistant])->whereNull('revoked_at')->firstOrFail();
+        $v = $this->db()->table('ai_knowledge_versions')->where('id', $s->latest_version_id)->firstOrFail();
+        $url = $this->db()->table('ai_knowledge_versions')->where('source_id', $source)->whereNotNull('source_url')->orderByDesc('number')->value('source_url');
+        abort_unless($url, 404);
+        $page = $this->pages->read($url);
+        if (trim((string) $v->body) === trim($page['text'])) {
+            return back()->with('status', 'The page has not changed since you last added it.');
+        }
+        $id = $this->knowledge->add($r->user(), $assistant, ['title' => $s->title, 'audience' => $v->audience], $page['text'], 'web', null, $source, $s->latest_version_id, $page['url']);
+        $this->knowledge->process($id);
+
+        return back()->with('status', 'The page has changed. Check the new text, approve it, then publish.');
     }
 
     public function review(Request $r, string $assistant, string $source)

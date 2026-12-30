@@ -3,7 +3,6 @@
 @section('content')
 @php($credit = fn ($value) => \App\Services\Ai\AiCredits::display((int) $value))
 <div class="page-head"><div><h1>AI credits &amp; usage</h1><p>Track shared workspace credits and the requests that use them.</p></div></div>
-@if(session('status'))<div class="alert" role="status">{{ session('status') }}</div>@endif
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <section class="sheet ai-settings">
     <form method="GET" class="ai-form-grid"><label>Workspace<select class="input" name="workspace">@foreach($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></label><button class="btn btn--secondary">Switch workspace</button></form>

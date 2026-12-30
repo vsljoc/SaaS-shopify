@@ -75,6 +75,7 @@
     @elseif ($cancelled && $booking->page && $booking->page->is_active)
         <p><a class="btn btn--secondary" href="{{ route('book.page', $booking->page->slug) }}">Book a new time</a></p>
     @endif
+    @if ($fromSite ?? null)<p><a class="btn btn--ghost" href="{{ $fromSite['url'] }}" rel="noreferrer"><x-icon name="arrow-left" />Back to {{ $fromSite['name'] }}</a></p>@endif
     <p class="hint">Keep this link private: anyone with it can change your booking.</p>
 </div>
 @endsection

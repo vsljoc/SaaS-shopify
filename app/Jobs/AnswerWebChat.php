@@ -10,7 +10,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 
-/** The AI's reply to a website chat message. Never retried: a lost reply becomes a handover instead. */
+/**
+ * The AI's reply to a website chat message. Never retried: a lost reply becomes a handover instead.
+ * When other visitors are being answered it waits its turn, as a new job a few seconds later.
+ */
 class AnswerWebChat implements ShouldQueue
 {
     use Queueable;
@@ -19,7 +22,7 @@ class AnswerWebChat implements ShouldQueue
 
     public int $timeout = 120;
 
-    public function __construct(public int $messageId) {}
+    public function __construct(public int $messageId, public int $waits = 0) {}
 
     public function middleware(): array
     {
@@ -28,11 +31,11 @@ class AnswerWebChat implements ShouldQueue
 
     public function handle(WebChats $chats, ChatPlayground $engine): void
     {
-        $chats->answer($this->messageId, $engine);
+        $chats->answer($this->messageId, $engine, $this->waits);
     }
 
     public function failed(?\Throwable $error): void
     {
-        app(WebChats::class)->stopTyping($this->messageId);
+        app(WebChats::class)->recover($this->messageId);
     }
 }

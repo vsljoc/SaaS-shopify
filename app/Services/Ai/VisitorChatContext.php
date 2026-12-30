@@ -10,7 +10,7 @@ final class VisitorChatContext
 {
     use AiDatabase;
 
-    public function __construct(public readonly object $deployment, public readonly object $session, private WidgetDeployments $deployments) {}
+    public function __construct(public readonly object $deployment, public readonly object $session, private WidgetDeployments $deployments, public readonly ?string $chatId = null) {}
 
     public function owner(): User
     {
@@ -37,11 +37,13 @@ final class VisitorChatContext
                 $requests = $this->db()->table('ai_requests')->where('account_id', $account->id)->where('action', 'chat.visitor');
                 $session = (clone $requests)->where('visitor_session_id', $this->session->id);
                 $deployment = (clone $requests)->where('deployment_id', $this->deployment->id);
-                abort_if((clone $session)->count() >= config('ai_widget.session_questions'), 429);
+                // A saved chat has its own cap in the chatbot's settings; it must not stop earlier because of this one.
+                $questions = max((int) config('ai_widget.session_questions'), $this->chatId ? (int) ($this->deployment->chat_ai_replies ?? 30) + 10 : 0);
+                abort_if((clone $session)->count() >= $questions, 429);
                 foreach ([[$session, 5], [$deployment, 30], [$requests, 60]] as [$query, $rpm]) {
-                    abort_if((clone $query)->where('created_at', '>', now()->subMinute())->count() >= $rpm, 429);
+                    throw_if((clone $query)->where('created_at', '>', now()->subMinute())->count() >= $rpm, new ChatBusy);
                 }
-                abort_if((clone $session)->whereIn('status', ['reserved', 'running'])->exists() || (clone $requests)->whereIn('status', ['reserved', 'running'])->count() >= config('ai_widget.concurrent_requests'), 429);
+                throw_if((clone $session)->whereIn('status', ['reserved', 'running'])->exists() || (clone $requests)->whereIn('status', ['reserved', 'running'])->count() >= config('ai_widget.concurrent_requests'), new ChatBusy);
                 foreach ([[$deployment, $this->deployment->daily_limit, $this->deployment->monthly_limit], [$requests, AiCredits::units(config('ai_widget.workspace_daily_credits')), AiCredits::units(config('ai_widget.workspace_monthly_credits'))]] as [$query, $daily, $monthly]) {
                     foreach ([[now()->startOfDay(), $daily], [now()->startOfMonth(), $monthly]] as [$start, $limit]) {
                         $used = (clone $query)->where(fn ($q) => $q->where('created_at', '>=', $start)->orWhereIn('status', ['reserved', 'running']))->selectRaw("COALESCE(SUM(CASE WHEN status = 'completed' THEN charged ELSE reserved END), 0) as total")->value('total');
@@ -51,7 +53,7 @@ final class VisitorChatContext
             }
             $request = app(AiCredits::class)->reserve($account, $actor, null, $key, $hash, $maximum, 'chat.visitor');
             abort_unless($request->action === 'chat.visitor' && hash_equals($request->payload_hash, $hash), 409);
-            $this->db()->table('ai_requests')->where('id', $request->id)->update(['deployment_id' => $this->deployment->id, 'visitor_session_id' => $this->session->id]);
+            $this->db()->table('ai_requests')->where('id', $request->id)->update(['deployment_id' => $this->deployment->id, 'visitor_session_id' => $this->session->id] + ($this->chatId ? ['chat_id' => $this->chatId] : []));
 
             return $request;
         });

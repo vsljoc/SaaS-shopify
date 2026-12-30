@@ -42,7 +42,7 @@ class AiAssistantController extends Controller
     {
         $w = $this->workspace($r);
         abort_unless($this->canManage($r, $w), 403);
-        $d = $r->validate(['name' => 'required|string|max:100', 'language' => 'required|string|max:60', 'tone' => 'required|in:friendly,professional,concise', 'purpose' => 'required|string|max:2000', 'contact' => 'nullable|string|max:250', 'active' => 'nullable|boolean']);
+        $d = $r->validate(['name' => 'required|string|max:100', 'language' => 'required|string|max:60', 'tone' => 'required|in:friendly,professional,concise', 'purpose' => 'required|string|max:2000', 'contact' => 'nullable|string|max:250', 'share_contact' => 'nullable|boolean', 'instructions' => 'nullable|string|max:4000', 'active' => 'nullable|boolean']);
         $this->db()->transaction(function () use ($r, $w, $id, $d) {
             $this->db()->table('workspaces')->where('id', $w->id)->lockForUpdate()->firstOrFail();
             $old = $id ? $this->db()->table('ai_assistants')->where(['id' => $id, 'workspace_id' => $w->id])->firstOrFail() : null;
@@ -59,6 +59,7 @@ class AiAssistantController extends Controller
             }
             $data = $d;
             $data['active'] = $active;
+            $data['share_contact'] = $r->boolean('share_contact');
             $data['updated_at'] = now();
             if ($id) {
                 $this->db()->table('ai_assistants')->where('id', $id)->update($data);

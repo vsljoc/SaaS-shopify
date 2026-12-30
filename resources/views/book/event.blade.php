@@ -5,10 +5,12 @@
 @php($base = ['page' => $page->slug, 'type' => $type->slug, 'tz' => $tz, 'duration' => $minutes])
 @php($link = fn (array $q) => route('book.event', array_merge($base, $q)))
 <div class="bk-card bk-card--wide" @unless($tzGiven) data-bk-detect-tz="{{ $link(['week' => $calendar['week']]) }}" @endunless>
+    @if ($type->is_hidden && ($fromSite ?? null))<a class="bk-back" href="{{ $fromSite['url'] }}"><x-icon name="arrow-left" />Back to {{ $fromSite['name'] }}</a>@endif
     <header class="bk-intro">
         @unless ($type->is_hidden)<a class="bk-back" href="{{ route('book.page', $page->slug) }}"><x-icon name="arrow-left" />{{ $page->title }}</a>@endunless
         <h1>{{ $type->title }}</h1>
         <p class="bk-meta">{{ $minutes }} min · {{ \App\Models\Calendar\EventType::LOCATIONS[$type->location] }}@if($type->isGroup()) · up to {{ $type->seats }} people @endif @if($type->requires_approval) · confirmed by the host @endif @if($type->isPaid()) · <strong>{{ $type->priceLabel() }}</strong>, paid when you book @endif</p>
+        @if ($hosts->isNotEmpty())<p class="bk-with">With {{ $hosts->count() <= 3 ? $hosts->join(', ', ' or ') : 'one of our team' }}</p>@endif
         @if ($type->description)<p class="bk-desc">{{ $type->description }}</p>@endif
     </header>
 
@@ -41,6 +43,7 @@
             <div class="field"><label class="label" for="bk-email">Email</label><input class="input" type="email" id="bk-email" name="email" value="{{ old('email', $prefill['email'] ?? '') }}" required maxlength="255" autocomplete="email" @error('email') aria-invalid="true" @enderror>@error('email')<span class="error">{{ $message }}</span>@enderror</div>
         </div>
         <div class="field"><label class="label" for="bk-phone">Phone <span class="opt">(optional)</span></label><input class="input" type="tel" id="bk-phone" name="phone" value="{{ old('phone') }}" maxlength="32" autocomplete="tel">@error('phone')<span class="error">{{ $message }}</span>@enderror</div>
+        @include('book.partials.questions')
         <div class="field"><label class="label" for="bk-notes">Anything to share before the meeting? <span class="opt">(optional)</span></label><textarea class="textarea" id="bk-notes" name="notes" rows="3" maxlength="2000">{{ old('notes') }}</textarea></div>
         @error('website')<p class="error">{{ $message }}</p>@enderror
         <div class="form-actions"><button class="btn btn--action">{{ $type->isPaid() ? 'Continue to payment · '.$type->priceLabel() : ($type->requires_approval ? 'Request this time' : 'Confirm booking') }}</button><a class="btn btn--ghost" href="{{ $link(['week' => $calendar['week']]) }}">Pick another time</a></div>

@@ -100,6 +100,8 @@ final class CalendarSetup
                 'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type),
                 'price_minor' => $priceMinor, 'currency' => $currency,
                 'refund_on_cancel' => (bool) ($data['refund_on_cancel'] ?? ($type?->refund_on_cancel ?? true)),
+                // Not sent = keep the questions the type had.
+                'questions' => array_key_exists('questions', $data) ? Questions::fromForm((array) $data['questions']) : ($type?->questions ?? []),
             ];
             if ($type) {
                 $type->update($values);
@@ -112,6 +114,29 @@ final class CalendarSetup
             ]])->all());
 
             return $type;
+        });
+    }
+
+    /**
+     * Removes a meeting type for good when nobody ever booked it. Otherwise it is put away: gone from every list
+     * and page, its link name free again, and its past meetings stay complete.
+     */
+    public function deleteEventType(EventType $type): void
+    {
+        $this->db()->transaction(function () use ($type) {
+            $type = EventType::query()->lockForUpdate()->findOrFail($type->id);
+            $live = $type->bookings()->whereIn('status', Booking::BLOCKING)->where('ends_at', '>=', now())->count();
+            if ($live) {
+                throw ValidationException::withMessages(['type' => 'People still have '.$live.' upcoming '.Str::plural('meeting', $live).' of this type. Cancel '.($live === 1 ? 'it' : 'them').' first, or switch "Taking bookings" off and delete the type later.']);
+            }
+            $this->db()->table('ai_deployments')->where('booking_event_type_id', $type->id)->update(['booking_event_type_id' => null]);
+            if (! $type->bookings()->exists()) {
+                $type->delete();
+
+                return;
+            }
+            $this->db()->table('cal_booking_page_event_types')->where('event_type_id', $type->id)->delete();
+            $type->update(['is_active' => false, 'archived_at' => now(), 'slug' => Str::limit($type->slug, 40, '').'-old-'.$type->id]);
         });
     }
 
@@ -148,7 +173,6 @@ final class CalendarSetup
         );
     }
 
-    /** @param array<string, array{open?:mixed, ranges?:array}> $days */
     /** The price in minor units, or null for free. Not sent = keep the current price. */
     private function price(object $workspace, array $data, ?EventType $type): array
     {
@@ -178,7 +202,12 @@ final class CalendarSetup
         return [$minor, $currency];
     }
 
-    public function saveSchedule(User $user, object $workspace, string $timezone, array $days): Schedule
+    /**
+     * Saves one set of hours: the given one, or the person's default.
+     *
+     * @param array<string, array{open?:mixed, ranges?:array}> $days
+     */
+    public function saveSchedule(User $user, object $workspace, string $timezone, array $days, ?Schedule $schedule = null): Schedule
     {
         if (! Clock::isValidZone($timezone)) {
             throw ValidationException::withMessages(['timezone' => 'Choose a time zone from the list.']);
@@ -188,30 +217,9 @@ final class CalendarSetup
             if (empty($days[$day]['open'])) {
                 continue;
             }
-            $ranges = [];
-            foreach ($days[$day]['ranges'] ?? [] as $r) {
-                $start = (string) ($r['start'] ?? '');
-                $end = (string) ($r['end'] ?? '');
-                if ($start === '' && $end === '') {
-                    continue;
-                }
-                if (! preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $start) || ! preg_match('/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/', $end) || $start >= $end) {
-                    throw ValidationException::withMessages(['days' => ucfirst($day).': each range needs a start before its end, such as 09:00 to 13:00.']);
-                }
-                $ranges[] = ['start' => $start, 'end' => $end];
-            }
-            usort($ranges, fn ($a, $b) => strcmp($a['start'], $b['start']));
-            for ($i = 1; $i < count($ranges); $i++) {
-                if ($ranges[$i]['start'] < $ranges[$i - 1]['end']) {
-                    throw ValidationException::withMessages(['days' => ucfirst($day).': the time ranges overlap.']);
-                }
-            }
-            if (! $ranges) {
-                throw ValidationException::withMessages(['days' => ucfirst($day).' is open but has no hours. Add hours or close the day.']);
-            }
-            $weekly[$day] = $ranges;
+            $weekly[$day] = Schedules::ranges((array) ($days[$day]['ranges'] ?? []), $day);
         }
-        $schedule = $this->scheduleFor($user, $workspace);
+        $schedule ??= $this->scheduleFor($user, $workspace);
         $schedule->fill(['timezone' => $timezone, 'weekly' => $weekly])->save();
 
         return $schedule;
@@ -241,12 +249,18 @@ final class CalendarSetup
             throw ValidationException::withMessages(['slug' => 'This page address is taken. Try another.']);
         }
         $ids = array_values(array_unique(array_map('intval', $data['event_types'] ?? [])));
-        if (EventType::query()->where('workspace_id', $workspace->id)->whereIn('id', $ids)->count() !== count($ids)) {
+        if (EventType::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->whereIn('id', $ids)->count() !== count($ids)) {
             throw ValidationException::withMessages(['event_types' => 'Choose meeting types from this workspace.']);
         }
+        // Not sent = keep the page's hours.
+        $hours = array_key_exists('schedule_id', $data) ? ['schedule_id' => $data['schedule_id'] ? (int) $data['schedule_id'] : null] : [];
+        if (! empty($hours['schedule_id']) && ! Schedule::query()->where(['id' => $hours['schedule_id'], 'workspace_id' => $workspace->id])->exists()) {
+            throw ValidationException::withMessages(['schedule_id' => 'Choose hours from this workspace.']);
+        }
 
-        return $this->db()->transaction(function () use ($workspace, $data, $page, $slug, $ids) {
-            $values = ['slug' => $slug, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'is_active' => (bool) ($data['is_active'] ?? false)];
+        return $this->db()->transaction(function () use ($workspace, $data, $page, $slug, $ids, $hours) {
+            $values = $hours + ['slug' => $slug, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'is_active' => (bool) ($data['is_active'] ?? false)]
+                + array_intersect_key($data, ['accent' => 1, 'logo_path' => 1]);
             if ($page) {
                 $page->update($values);
             } else {
@@ -255,6 +269,18 @@ final class CalendarSetup
             $page->eventTypes()->sync(collect($ids)->values()->mapWithKeys(fn ($id, $i) => [$id => ['position' => $i]])->all());
 
             return $page;
+        });
+    }
+
+    /**
+     * Removes a booking page. Meetings booked through it stay, with their links; sites stop showing it, and a
+     * chatbot that opened it loses its booking button.
+     */
+    public function deletePage(BookingPage $page): void
+    {
+        $this->db()->transaction(function () use ($page) {
+            $this->db()->table('ai_deployments')->where('booking_page_id', $page->id)->update(['booking_page_id' => null, 'booking_event_type_id' => null]);
+            $page->delete();
         });
     }
 }

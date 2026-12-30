@@ -26,6 +26,8 @@ class SendCalendarBookingNotice implements ShouldQueue
         public readonly string $recipient,
         public readonly ?int $attendeeId,
         public readonly int $sequence,
+        /** Someone who no longer hosts the meeting; everyone else is found from the booking. */
+        public readonly ?int $hostId = null,
     ) {}
 
     public function handle(): void
@@ -44,10 +46,16 @@ class SendCalendarBookingNotice implements ShouldQueue
 
             return;
         }
-        if (! $booking->host) {
+        // Jobs queued before this field existed do not have it.
+        $hostId = $this->hostId ?? null;
+        $host = $hostId ? \App\Models\User::on($booking->getConnectionName())->find($hostId) : $booking->host;
+        if (! $host) {
             return;
         }
-        $timezone = Schedule::query()->where(['workspace_id' => $booking->workspace_id, 'user_id' => $booking->host_id, 'is_default' => true])->value('timezone') ?? 'UTC';
-        Mail::to($booking->host->email, $booking->host->name)->send(new CalendarBookingMail($booking, $this->kind, 'host', $attendee, $timezone));
+        $timezone = Schedule::query()->where(['workspace_id' => $booking->workspace_id, 'user_id' => $host->id, 'is_default' => true])->value('timezone') ?? 'UTC';
+        if (in_array($this->kind, ['reassigned', 'unassigned'], true)) {
+            $attendee ??= $booking->activeAttendees()->first();
+        }
+        Mail::to($host->email, $host->name)->send(new CalendarBookingMail($booking, $this->kind, 'host', $attendee, $timezone));
     }
 }
