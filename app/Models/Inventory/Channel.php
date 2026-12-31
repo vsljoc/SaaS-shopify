@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Inventory;
+
+use App\Models\Tenant;
+use App\Platform\MarketplaceCatalog;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/** One place the seller sells: an own store, or an account on a marketplace. */
+class Channel extends InventoryModel
+{
+    public const SITE = 'site';
+
+    /** Connected; both numbers are shown and nothing is sent yet. */
+    public const REVIEW = 'review';
+    public const ACTIVE = 'active';
+    public const PAUSED = 'paused';
+    /** The marketplace refused the keys: the seller must act. */
+    public const PROBLEM = 'problem';
+
+    protected $table = 'inv_channels';
+
+    protected $fillable = [
+        'workspace_id', 'kind', 'name', 'tenant_id', 'credentials', 'access_token', 'token_expires_at', 'settings', 'status', 'last_error', 'failures',
+        'next_try_at', 'counting_from', 'orders_checked_at', 'listings_read_at', 'synced_at', 'busy_until', 'queued_at', 'connected_by', 'removed_at',
+    ];
+
+    protected $attributes = ['status' => self::REVIEW, 'failures' => 0];
+
+    protected $casts = [
+        'credentials' => 'encrypted:array', 'access_token' => 'encrypted', 'settings' => 'array', 'failures' => 'integer',
+        'token_expires_at' => 'immutable_datetime', 'next_try_at' => 'immutable_datetime', 'counting_from' => 'immutable_datetime',
+        'orders_checked_at' => 'immutable_datetime', 'listings_read_at' => 'immutable_datetime', 'synced_at' => 'immutable_datetime',
+        'busy_until' => 'immutable_datetime', 'queued_at' => 'immutable_datetime', 'removed_at' => 'immutable_datetime',
+    ];
+
+    /** Keys are credentials: never in arrays, JSON or logs. */
+    protected $hidden = ['credentials', 'access_token'];
+
+    public function listings(): HasMany
+    {
+        return $this->hasMany(Listing::class, 'channel_id');
+    }
+
+    public function site(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class, 'tenant_id');
+    }
+
+    public function scopeConnected(Builder $query): void
+    {
+        $query->whereNull('removed_at');
+    }
+
+    public function isSite(): bool
+    {
+        return $this->kind === self::SITE;
+    }
+
+    /** Works with files the seller uploads and downloads, because there is no open connection. */
+    public function isByFile(): bool
+    {
+        return ! $this->isSite() && (MarketplaceCatalog::find($this->kind)['by'] ?? null) === 'file';
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === self::ACTIVE && $this->removed_at === null;
+    }
+
+    public function kindLabel(): string
+    {
+        return $this->isSite() ? 'Your store' : (MarketplaceCatalog::find($this->kind)['label'] ?? $this->kind);
+    }
+
+    public function setting(string $key, mixed $default = null): mixed
+    {
+        return $this->settings[$key] ?? $default;
+    }
+
+    /** @return array{0: string, 1: string} badge colour and words */
+    public function state(): array
+    {
+        return match ($this->status) {
+            self::ACTIVE => $this->last_error ? ['warn', 'Trying again'] : ['ok', $this->isByFile() ? 'By file' : 'In step'],
+            self::PAUSED => ['', 'Paused'],
+            self::PROBLEM => ['bad', 'Needs attention'],
+            default => ['info', 'Compare and start'],
+        };
+    }
+}

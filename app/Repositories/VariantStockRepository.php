@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Models\SiteProduct;
+use App\Models\Tenant\Order;
 use App\Models\Tenant\SiteProductVariant;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -18,12 +19,17 @@ use Illuminate\Support\Facades\DB;
  * site_products.stock_quantity equal to the sum of the product's active variants, in the same
  * transaction.
  *
+ * Every change is also written to stock_changes (StockChangeRepository), which keeps the store in
+ * step with the shared inventory.
+ *
  * Rows are locked FOR NO KEY UPDATE: it excludes every other stock writer (and FOR UPDATE), but
  * not the key-share locks that inserting a cart or order line referencing the row takes.
  */
 class VariantStockRepository
 {
     private const LOCK = 'for no key update';
+
+    public function __construct(private readonly StockChangeRepository $changes) {}
 
     /**
      * @param  list<int>  $ids
@@ -48,9 +54,12 @@ class VariantStockRepository
     }
 
     /** Takes sold pieces off a variant locked by lockVariants(). */
-    public function take(SiteProductVariant $variant, int $quantity): void
+    public function take(SiteProductVariant $variant, int $quantity, ?Order $order = null, ?int $unitPriceMinor = null): void
     {
         $variant->decrement('stock_quantity', $quantity);
+        $this->changes->add(StockChangeRepository::SALE, [
+            ['variant_id' => (int) $variant->id, 'product_id' => (int) $variant->product_id, 'quantity' => -$quantity, 'unit_price_minor' => $unitPriceMinor],
+        ], $order);
     }
 
     /**
@@ -59,7 +68,7 @@ class VariantStockRepository
      *
      * @param  array<int, int>  $quantities  variant id => quantity
      */
-    public function putBack(array $quantities): void
+    public function putBack(array $quantities, ?Order $order = null): void
     {
         $quantities = array_filter($quantities, static fn ($quantity): bool => (int) $quantity > 0);
         if ($quantities === []) {
@@ -72,6 +81,38 @@ class VariantStockRepository
             $variant->increment('stock_quantity', (int) $quantities[$variant->id]);
         }
         $this->syncProductTotals($productIds);
+        $this->changes->add(StockChangeRepository::CANCEL, $variants->map(static fn (SiteProductVariant $v): array => [
+            'variant_id' => (int) $v->id, 'product_id' => (int) $v->product_id, 'quantity' => (int) $quantities[$v->id],
+        ])->values()->all(), $order);
+    }
+
+    /**
+     * Moves variants by the difference the shared inventory asks for, never below zero. A variant with a newer
+     * correction than the inventory knows of is left alone: two runs at once must not both correct it.
+     *
+     * @param  array<int, array{by: int, last: int}>  $wanted  variant id => difference and last known correction
+     * @return list<int> variants that no longer exist
+     */
+    public function correct(array $wanted): array
+    {
+        $variants = $this->lockVariants(array_keys($wanted));
+        $last = $this->changes->lastSync(array_keys($wanted));
+        $rows = [];
+        foreach ($variants as $id => $variant) {
+            $by = max(0, $variant->stock_quantity + $wanted[$id]['by']) - $variant->stock_quantity;
+            if ($by !== 0 && ($last[$id] ?? 0) === $wanted[$id]['last']) {
+                $variant->increment('stock_quantity', $by);
+                $rows[] = ['variant_id' => (int) $id, 'product_id' => (int) $variant->product_id, 'quantity' => $by];
+            }
+        }
+        if ($rows !== []) {
+            $products = array_column($rows, 'product_id');
+            $this->lockProducts($products);
+            $this->syncProductTotals($products);
+            $this->changes->add(StockChangeRepository::SYNC, $rows);
+        }
+
+        return array_values(array_diff(array_keys($wanted), $variants->keys()->all()));
     }
 
     /**

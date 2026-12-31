@@ -124,6 +124,9 @@
             </nav>
         @else
             <nav class="nav-group" aria-label="Account">
+                @tool('inventory')
+                <a class="nav-item" href="{{ route('inventory.stock') }}" @if($nav === 'inventory') aria-current="page" @endif><x-icon name="products" />Inventory</a>
+                @endtool
                 @tool('calendar')
                 <a class="nav-item" href="{{ route('calendar.bookings.index') }}" @if(str_starts_with((string) $nav, 'calendar')) aria-current="page" @endif><x-icon name="calendar" />Calendar &amp; bookings</a>
                 @endtool

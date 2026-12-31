@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Inventory\Connectors;
+
+use App\Models\Inventory\Channel;
+use App\Models\Inventory\Listing;
+use Carbon\CarbonImmutable;
+
+/**
+ * One marketplace API. Long lists come page by page, so a run can stop and go on later: a method gets the cursor
+ * it returned last (null = from the start) and returns the next one (null = done).
+ */
+interface Connector
+{
+    /**
+     * Tries the keys. Returns the account's name, an id that is the same whenever this account is connected, and
+     * settings to keep.
+     *
+     * @return array{name: string, account: string, settings: array<string, mixed>}
+     *
+     * @throws ConnectorFailed
+     */
+    public function check(Channel $channel): array;
+
+    /**
+     * What is for sale there. quantity null = stock is not tracked there yet.
+     *
+     * @return array{0: list<array{external_id: string, sku: string, title: string, quantity: ?int, fulfilled_by_channel?: bool, meta?: array<string, mixed>}>, 1: ?string}
+     *
+     * @throws ConnectorFailed
+     */
+    public function listings(Channel $channel, ?string $cursor): array;
+
+    /** How many listings send() takes at once. */
+    public function batch(): int;
+
+    /**
+     * Sets stock.
+     *
+     * @param  list<array{0: Listing, 1: int}>  $updates
+     * @return array<int, ?string> listing id => null when accepted, or why not
+     *
+     * @throws ConnectorFailed when nothing could be sent
+     */
+    public function send(Channel $channel, array $updates): array;
+
+    /**
+     * Orders placed or changed since a moment. Never asks for the buyer's name, address or phone number.
+     *
+     * @return array{0: list<array<string, mixed>>, 1: ?string} orders as OrderBook::record() takes them
+     *
+     * @throws ConnectorFailed
+     */
+    public function orders(Channel $channel, CarbonImmutable $since, ?string $cursor): array;
+}

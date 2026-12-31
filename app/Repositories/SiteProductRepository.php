@@ -37,6 +37,7 @@ class SiteProductRepository
         private readonly SiteMediaRepository $media,
         private readonly SiteCategoryRepository $categories,
         private readonly SiteCollectionRepository $collections,
+        private readonly StockChangeRepository $changes,
     ) {}
 
     public function all(Tenant $site): Collection
@@ -450,7 +451,12 @@ class SiteProductRepository
         $gone = $existing->pluck('id')->map(fn ($id) => (int) $id)->diff($keep)->values()->all();
         if ($gone !== []) {
             $db->table('site_product_variants')->whereIn('id', $gone)->delete();
+            $this->changes->add(StockChangeRepository::REMOVED, array_map(static fn (int $id): array => [
+                'variant_id' => $id, 'product_id' => $productId, 'quantity' => -(int) $byId->get($id)->stock_quantity,
+            ], $gone), null, auth()->id());
         }
+        $added = [];
+        $edited = [];
         if ($keep !== []) {
             $db->table('site_product_variants')->whereIn('id', $keep)->update(['sku' => null]);
         }
@@ -468,10 +474,16 @@ class SiteProductRepository
             ];
             if ($f['id'] !== null) {
                 $db->table('site_product_variants')->where('id', $f['id'])->update($row);
+                if ($row['stock_quantity'] !== (int) $byId->get($f['id'])->stock_quantity) {
+                    $edited[] = ['variant_id' => (int) $f['id'], 'product_id' => $productId, 'quantity' => $row['stock_quantity'] - (int) $byId->get($f['id'])->stock_quantity];
+                }
             } else {
-                $db->table('site_product_variants')->insert($row + ['product_id' => $productId, 'compare_at_minor' => null, 'created_at' => $now]);
+                $id = (int) $db->table('site_product_variants')->insertGetId($row + ['product_id' => $productId, 'compare_at_minor' => null, 'created_at' => $now]);
+                $added[] = ['variant_id' => $id, 'product_id' => $productId, 'quantity' => $row['stock_quantity']];
             }
         }
+        $this->changes->add(StockChangeRepository::EDIT, $edited, null, auth()->id());
+        $this->changes->add(StockChangeRepository::ADDED, $added, null, auth()->id());
 
         return $review;
     }

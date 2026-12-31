@@ -192,6 +192,39 @@ Route::middleware('central')->group(function () {
             Route::post('/sources/{source}/process', [\App\Http\Controllers\AiKnowledgeController::class, 'process'])->whereUuid('source')->middleware('throttle:3,1')->name('process');
             Route::delete('/sources/{source}', [\App\Http\Controllers\AiKnowledgeController::class, 'destroy'])->whereUuid('source')->name('destroy');
         });
+        Route::prefix('/inventory')->name('inventory.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\InventoryController::class, 'index'])->name('stock');
+            Route::post('/', [\App\Http\Controllers\InventoryController::class, 'store'])->middleware('throttle:60,1,inv-item')->name('items.store');
+            Route::get('/orders', [\App\Http\Controllers\InventoryController::class, 'orders'])->name('orders');
+            Route::get('/history', [\App\Http\Controllers\InventoryController::class, 'history'])->name('history');
+            Route::get('/history/export', [\App\Http\Controllers\InventoryController::class, 'export'])->middleware('throttle:10,1,inv-history.export')->name('history.export');
+            Route::prefix('/products/{item}')->whereNumber('item')->name('items.')->group(function () {
+                Route::get('/', [\App\Http\Controllers\InventoryController::class, 'show'])->name('show');
+                Route::put('/', [\App\Http\Controllers\InventoryController::class, 'update'])->middleware('throttle:60,1,inv-update')->name('update');
+                Route::post('/stock', [\App\Http\Controllers\InventoryController::class, 'move'])->middleware('throttle:120,1,inv-move')->name('move');
+                Route::post('/archive', [\App\Http\Controllers\InventoryController::class, 'archive'])->middleware('throttle:60,1,inv-archive')->name('archive');
+            });
+            Route::prefix('/channels')->name('channels.')->group(function () {
+                Route::get('/', [\App\Http\Controllers\InventoryChannelController::class, 'index'])->name('index');
+                Route::post('/store', [\App\Http\Controllers\InventoryChannelController::class, 'connectStore'])->middleware('throttle:10,1,inv-connect')->name('store.connect');
+                Route::get('/connect/{kind}', [\App\Http\Controllers\InventoryChannelController::class, 'create'])->where('kind', '[a-z]+')->name('create');
+                Route::post('/connect/{kind}', [\App\Http\Controllers\InventoryChannelController::class, 'store'])->where('kind', '[a-z]+')->middleware('throttle:10,1,inv-store')->name('store');
+                Route::prefix('/{channel}')->whereNumber('channel')->group(function () {
+                    Route::get('/', [\App\Http\Controllers\InventoryChannelController::class, 'show'])->name('show');
+                    Route::put('/keys', [\App\Http\Controllers\InventoryChannelController::class, 'keys'])->middleware('throttle:10,1,inv-keys')->name('keys');
+                    Route::post('/start', [\App\Http\Controllers\InventoryChannelController::class, 'start'])->middleware('throttle:10,1,inv-start')->name('start');
+                    Route::post('/pause', [\App\Http\Controllers\InventoryChannelController::class, 'pause'])->middleware('throttle:20,1,inv-pause')->name('pause');
+                    Route::post('/resume', [\App\Http\Controllers\InventoryChannelController::class, 'resume'])->middleware('throttle:10,1,inv-resume')->name('resume');
+                    Route::post('/read', [\App\Http\Controllers\InventoryChannelController::class, 'read'])->middleware('throttle:6,1,inv-read')->name('read');
+                    Route::post('/listings/add', [\App\Http\Controllers\InventoryChannelController::class, 'addAll'])->middleware('throttle:10,1,inv-listings.add')->name('listings.add');
+                    Route::post('/listings/{listing}', [\App\Http\Controllers\InventoryChannelController::class, 'link'])->whereNumber('listing')->middleware('throttle:120,1,inv-listings.link')->name('listings.link');
+                    Route::get('/stock-file', [\App\Http\Controllers\InventoryChannelController::class, 'stockFile'])->middleware('throttle:20,1,inv-stock-file')->name('stock-file');
+                    Route::post('/stock-sheet', [\App\Http\Controllers\InventoryChannelController::class, 'stockSheet'])->middleware('throttle:20,1,inv-stock-sheet')->name('stock-sheet');
+                    Route::post('/order-file', [\App\Http\Controllers\InventoryChannelController::class, 'orderFile'])->middleware('throttle:20,1,inv-order-file')->name('order-file');
+                    Route::delete('/', [\App\Http\Controllers\InventoryChannelController::class, 'destroy'])->middleware('throttle:10,1,inv-destroy')->name('destroy');
+                });
+            });
+        });
         Route::prefix('/calendar')->name('calendar.')->group(function () {
             Route::get('/', [\App\Http\Controllers\CalendarBookingController::class, 'index'])->name('bookings.index');
             Route::prefix('/bookings/{booking}')->whereNumber('booking')->name('bookings.')->group(function () {

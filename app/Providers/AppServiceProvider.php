@@ -30,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
         // Which tools are on is read once per request or queued job.
         $this->app->scoped(\App\Services\ToolSwitches::class);
+        // Remembers which products changed until their channels are told.
+        $this->app->scoped(\App\Services\Inventory\StockBook::class);
         // Templates are read from the central table once per request or queued job.
         $this->app->scoped(\App\Site\TemplateRegistry::class);
     }

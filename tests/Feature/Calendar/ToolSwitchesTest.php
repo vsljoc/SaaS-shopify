@@ -66,10 +66,10 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->put('/platform/tools', ['shown' => $all])->assertForbidden();
         $this->assertSame([], app(PlatformSettingsRepository::class)->read('tools'));
 
-        $this->actingAs($this->admin)->get('/platform/tools')->assertOk()->assertSee('Calendar &amp; bookings', false)->assertSee('Always on: Your sites, Account settings.')->assertSee('Everything is on.');
+        $this->actingAs($this->admin)->get('/platform/tools')->assertOk()->assertSee('Calendar &amp; bookings', false)->assertSee('Always on: Your sites, Account settings.')->assertSee('Not changed yet.');
         $this->put('/platform/tools', ['shown' => $all, 'on' => array_values(array_diff($all, ['wallet', 'calendar.video']))])->assertRedirect('/platform/tools')
-            ->assertSessionHas('status', 'Saved. Switched off: Calendar & bookings: Video meetings, Wallet.');
-        $this->assertSame(['off' => ['calendar.video', 'wallet']], app(PlatformSettingsRepository::class)->read('tools'));
+            ->assertSessionHas('status', 'Saved. Switched off: Calendar & bookings: Video meetings, Wallet. Switched on: Inventory.');
+        $this->assertSame(['off' => ['calendar.video', 'wallet'], 'on' => ['inventory']], app(PlatformSettingsRepository::class)->read('tools'));
         $html = $this->get('/platform/tools')->assertOk()->assertSee('by Root')->getContent();
         $this->assertMatchesRegularExpression('/value="calendar" checked/', $html);
         $this->assertDoesNotMatchRegularExpression('/value="wallet" checked/', $html);
@@ -90,6 +90,19 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->off('billing');
         $this->put('/platform/tools', ['shown' => ['wallet'], 'on' => []])->assertSessionHasNoErrors();
         $this->assertSame(['billing', 'wallet'], app(PlatformSettingsRepository::class)->read('tools')['off']);
+    }
+
+    public function test_a_tool_that_starts_off_waits_for_the_platform_owner(): void
+    {
+        $tools = fn (): ToolSwitches => tap(app(), fn ($app) => $app->forgetScopedInstances())->make(ToolSwitches::class);
+        $this->assertSame([false, false, true], [$tools()->on('inventory'), $tools()->on('inventory.amazon'), $tools()->on('calendar')]);
+        // A choice saved before the tool existed does not switch it on, and saving something else does not either.
+        app(PlatformSettingsRepository::class)->write('tools', ['off' => ['wallet']], $this->admin->id);
+        $this->assertFalse($tools()->on('inventory'));
+        $this->actingAs($this->admin)->put('/platform/tools', ['shown' => ['wallet'], 'on' => ['wallet']])->assertSessionHasNoErrors();
+        $this->assertSame([false, true], [$tools()->on('inventory'), $tools()->on('wallet')]);
+        $this->put('/platform/tools', ['shown' => ['inventory', 'inventory.amazon'], 'on' => ['inventory']]);
+        $this->assertSame([true, false, true], [$tools()->on('inventory'), $tools()->on('inventory.amazon'), $tools()->on('inventory.flipkart')]);
     }
 
     public function test_an_option_goes_off_with_its_tool_and_comes_back_as_it_was(): void

@@ -111,7 +111,7 @@ class StoreOrderRepository
             ->mapWithKeys(static fn ($quantity, $variantId): array => [(int) $variantId => (int) $quantity])
             ->all();
 
-        $this->stock->putBack($quantities);
+        $this->stock->putBack($quantities, $order);
     }
 
     private function within(Tenant $site, Closure $callback): mixed

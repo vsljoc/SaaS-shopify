@@ -160,3 +160,8 @@ Artisan::command('calendar:payment-holds', function (): void {
     $this->info('Handled '.app(\App\Services\Calendar\Payments\PaidBookings::class)->expireHolds().' payment holds.');
 })->purpose('Confirm or release booking times held for payment');
 Schedule::command('calendar:payment-holds')->everyMinute()->withoutOverlapping();
+
+Artisan::command('inventory:sync', function (\App\Services\Inventory\ChannelSync $sync): void {
+    $this->info('Queued '.$sync->queueDue().' stores and marketplaces.');
+})->purpose('Look for marketplace orders and bring every connected store and marketplace in step with the shared stock');
+Schedule::command('inventory:sync')->everyFiveMinutes()->withoutOverlapping();

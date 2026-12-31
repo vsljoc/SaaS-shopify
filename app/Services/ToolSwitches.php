@@ -13,7 +13,8 @@ use Throwable;
 
 /**
  * Which tools of the platform are on (Platform → Sidebar & tools). Only what was switched off is stored, so a new
- * tool starts on. Switching a tool off hides and blocks it; nothing of a customer is changed or deleted.
+ * tool starts on; a tool marked starts_off in the catalogue starts off, and is stored once it is switched on.
+ * Switching a tool off hides and blocks it; nothing of a customer is changed or deleted.
  */
 final class ToolSwitches
 {
@@ -102,10 +103,17 @@ final class ToolSwitches
         $before = $this->off();
         $after = array_values(array_filter(ToolCatalog::keys(), static fn (string $key): bool => in_array($key, $shown, true)
             ? ! in_array($key, $on, true) : in_array($key, $before, true)));
-        $this->settings->write(self::SETTING, ['off' => $after], $actorId);
+        $startsOff = self::startsOff();
+        $this->settings->write(self::SETTING, ['off' => array_values(array_diff($after, $startsOff)), 'on' => array_values(array_diff($startsOff, $after))], $actorId);
         $this->off = $after;
 
         return ['on' => array_values(array_diff($before, $after)), 'off' => array_values(array_diff($after, $before))];
+    }
+
+    /** @return list<string> tools that are off until the platform owner switches them on */
+    private static function startsOff(): array
+    {
+        return array_keys(array_filter(ToolCatalog::all(), static fn (array $tool): bool => $tool['starts_off'] ?? false));
     }
 
     /** @return list<string> */
@@ -113,12 +121,14 @@ final class ToolSwitches
     {
         if ($this->off === null) {
             try {
-                $saved = $this->settings->read(self::SETTING)['off'] ?? [];
-                $this->off = array_values(array_intersect(ToolCatalog::keys(), is_array($saved) ? $saved : []));
+                $saved = $this->settings->read(self::SETTING);
+                $off = is_array($saved['off'] ?? null) ? $saved['off'] : [];
+                $on = is_array($saved['on'] ?? null) ? $saved['on'] : [];
+                $this->off = array_values(array_intersect(ToolCatalog::keys(), [...$off, ...array_diff(self::startsOff(), $on)]));
             } catch (Throwable $e) {
-                // Sites must open even when the setting cannot be read: everything counts as on.
+                // Sites must open even when the setting cannot be read: everything counts as on, unless it starts off.
                 report($e);
-                $this->off = [];
+                $this->off = self::startsOff();
             }
         }
 

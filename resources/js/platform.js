@@ -276,6 +276,13 @@
   /* ---------- Flash toasts disappear after a while ---------- */
   $$('.toast[data-autohide]').forEach((t) => window.setTimeout(() => { t.hidden = true; }, 6000));
 
+  /* ---------- Inventory ---------- */
+  // Something is being read in the background: look again, as long as the page is in front.
+  const again = $('[data-reload-after]');
+  if (again) {
+    const timer = window.setInterval(() => { if (!document.hidden) { window.clearInterval(timer); window.location.reload(); } }, Number(again.dataset.reloadAfter) * 1000);
+  }
+
   /* ---------- Calendar ---------- */
   // Selects that apply on change (the form still has a <noscript> button).
   $$('select[data-autosubmit], input[type="checkbox"][data-autosubmit]').forEach((s) => s.addEventListener('change', () => s.form && s.form.requestSubmit()));

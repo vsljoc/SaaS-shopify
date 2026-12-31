@@ -1,0 +1,128 @@
+@extends('layouts.admin', ['nav' => 'inventory'])
+@section('title', $channel->name)
+@php
+    [$colour, $words] = $channel->state();
+    $review = $channel->status === \App\Models\Inventory\Channel::REVIEW;
+    $byFile = $channel->isByFile();
+    $url = fn (string $to) => route('inventory.channels.show', ['channel' => $channel->id, 'show' => $to]);
+@endphp
+@section('content')
+<div class="page-head">
+    <div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>{{ $channel->name }}</h1>
+        <p>{{ $channel->kindLabel() }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span>@if ($channel->setting('location_name')) · stock at {{ $channel->setting('location_name') }}@endif @if ($channel->synced_at && ! $byFile) · checked {{ $channel->synced_at->diffForHumans() }}@endif</p></div>
+    <div class="page-head__actions">
+        @if (! $byFile && ! $reading)<form method="POST" action="{{ route('inventory.channels.read', $channel->id) }}">@csrf<button class="btn btn--secondary">Read again</button></form>@endif
+        @if ($channel->status === \App\Models\Inventory\Channel::ACTIVE)<form method="POST" action="{{ route('inventory.channels.pause', $channel->id) }}">@csrf<button class="btn btn--secondary">Pause</button></form>@endif
+        @if ($channel->status === \App\Models\Inventory\Channel::PAUSED)<form method="POST" action="{{ route('inventory.channels.resume', $channel->id) }}">@csrf<button class="btn">Go on</button></form>@endif
+    </div>
+</div>
+@include('inventory.partials.nav', ['tab' => 'channels'])
+
+@if ($channel->last_error)<div class="alert alert--{{ $channel->status === 'problem' ? 'bad' : 'warn' }}" role="alert" style="margin-bottom:20px"><x-icon name="alert" /><span>{{ $channel->last_error }} @if ($channel->status === 'problem') Nothing is sent and no orders are read until this is fixed. @elseif ($channel->next_try_at?->isFuture()) We try again {{ $channel->next_try_at->diffForHumans() }}. @endif</span></div>@endif
+@if ($reading)<div class="alert alert--info" role="status" data-reload-after="6" style="margin-bottom:20px"><x-icon name="info" /><span>Reading your listings: {{ number_format($counts['all']) }} so far. This page refreshes by itself.</span></div>@endif
+
+@if ($review && ! $reading && $channel->listings_read_at)
+<section class="sheet cal-sheet">
+    <h2>Compare, then start</h2>
+    <p>{{ number_format($counts['all'] - $counts['unlinked']) }} of {{ number_format($counts['all']) }} listings belong to a product of yours. @if ($counts['differ']) In {{ number_format($counts['differ']) }} of them the numbers differ (listed below). @else All their numbers agree. @endif Nothing is sent before you start.</p>
+    <form class="inv-form" method="POST" action="{{ route('inventory.channels.start', $channel->id) }}" style="margin-top:16px">@csrf
+        @if ($counts['differ'])
+        <fieldset class="inv-choice"><legend class="label" style="margin-bottom:10px">Where they differ, whose numbers are right?</legend>
+            <label class="check"><input type="radio" name="side" value="ours" @checked(old('side', 'ours') === 'ours')><span>My stock here<span class="hint">{{ $channel->name }} gets these numbers.</span></span></label>
+            <label class="check"><input type="radio" name="side" value="theirs" @checked(old('side') === 'theirs')><span>{{ $channel->name }}<span class="hint">Your stock here takes its numbers, and so do your other channels.</span></span></label>
+        </fieldset>
+        @else
+        <input type="hidden" name="side" value="ours">
+        @endif
+        <div class="form-actions"><button class="btn">Start {{ $channel->name }}</button></div>
+    </form>
+</section>
+@endif
+
+@if ($byFile && $channel->isActive())
+<div class="inv-two" style="margin-bottom:20px">
+    <section class="sheet cal-sheet">
+        <h2>Send your stock</h2>
+        <form class="inv-form" method="POST" action="{{ route('inventory.channels.stock-sheet', $channel->id) }}" enctype="multipart/form-data">@csrf
+            <div class="field"><label class="label" for="f-sheet">Their stock sheet (CSV)</label><input class="input" type="file" id="f-sheet" name="file" accept=".csv,.txt,.tsv,text/csv" required><p class="hint">You get the same sheet back with your numbers in its stock column. Everything else stays as it was.</p></div>
+            <details><summary class="hint" style="cursor:pointer">Its columns have unusual names?</summary>
+                <div class="field-row" style="margin-top:12px"><div class="field"><label class="label" for="f-sku">SKU column</label><input class="input" id="f-sku" name="sku_column" maxlength="100"></div><div class="field"><label class="label" for="f-stock">Stock column</label><input class="input" id="f-stock" name="stock_column" maxlength="100"></div></div>
+            </details>
+            <div class="form-actions"><button class="btn" data-no-pending>Fill in my stock</button><a class="btn btn--ghost" href="{{ route('inventory.channels.stock-file', $channel->id) }}">Or a simple list of all products</a></div>
+        </form>
+    </section>
+    <section class="sheet cal-sheet">
+        <h2>Take in their orders</h2>
+        <form class="inv-form" method="POST" action="{{ route('inventory.channels.order-file', $channel->id) }}" enctype="multipart/form-data">@csrf
+            <div class="field"><label class="label" for="f-orders">Their order file (CSV)</label><input class="input" type="file" id="f-orders" name="file" accept=".csv,.txt,.tsv,text/csv" required><p class="hint">Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
+            <div class="form-actions"><button class="btn">Read orders</button>@if ($channel->orders_checked_at)<span class="hint">Last file {{ $channel->orders_checked_at->diffForHumans() }}</span>@endif</div>
+        </form>
+    </section>
+</div>
+@endif
+
+@if ($counts['all'] > 0)
+<section class="sheet cal-sheet">
+    <div class="cal-head"><h2>Listings</h2>
+        @if ($counts['unlinked'] && ! $reading)<form method="POST" action="{{ route('inventory.channels.listings.add', $channel->id) }}" data-confirm="Add {{ $counts['unlinked'] }} {{ \Illuminate\Support\Str::plural('listing', $counts['unlinked']) }} to your stock as new products, with the stock {{ $channel->name }} shows? Link the ones you already have first.">@csrf<button class="btn btn--secondary btn--sm">Add all {{ number_format($counts['unlinked']) }} unlinked as products</button></form>@endif
+    </div>
+    <nav class="inv-pills" aria-label="Show">
+        @foreach (['all' => 'All', 'differ' => $review ? 'Numbers differ' : 'Being updated', 'unlinked' => 'Not linked', 'errors' => 'With a problem'] as $key => $label)
+            @continue($key !== 'all' && $key !== $show && ($counts[$key] === 0 || ($byFile && $key === 'differ')))
+            <a href="{{ $url($key) }}" @if ($show === $key) aria-current="true" @endif>{{ $label }} <span>{{ number_format($counts[$key]) }}</span></a>
+        @endforeach
+    </nav>
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a listing"><input type="hidden" name="show" value="{{ $show }}">
+        <div class="field"><label class="sr-only" for="ls-q">Search</label><input class="input" type="search" id="ls-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button>
+    </form>
+    @if ($skus->isNotEmpty())<datalist id="inv-skus">@foreach ($skus as $s)<option value="{{ $s->sku }}">{{ $s->name }}</option>@endforeach</datalist>@endif
+    @if ($listings->isEmpty())
+        <p class="cal-empty">Nothing here.</p>
+    @else
+    <table class="table table--stack inv-table">
+        <caption class="sr-only">Listings on {{ $channel->name }}</caption>
+        <thead><tr><th scope="col">On {{ $channel->name }}</th>@unless ($byFile)<th scope="col" class="r">Shows</th>@endunless<th scope="col" class="r">You offer</th><th scope="col" class="r">Your product</th></tr></thead>
+        <tbody>
+        @foreach ($listings as $l)
+            <tr>
+                <td><div class="id-cell"><div><strong>{{ $l->title ?: $l->sku }}</strong><span>{{ $l->sku ?: 'No SKU' }}</span>@if ($l->error)<span class="error">{{ $l->error }}</span>@endif</div></div></td>
+                @unless ($byFile)<td class="r" data-label="Shows">{{ $l->quantity === null ? ($review ? 'Not tracked' : 'Sending') : number_format($l->quantity) }}</td>@endunless
+                <td class="r" data-label="You offer">{{ $l->fulfilled_by_channel ? '—' : ($l->item ? number_format($l->item->available()) : '—') }}</td>
+                <td class="r" data-label="Your product">
+                    @if ($l->fulfilled_by_channel)
+                        <span class="hint">Shipped by {{ $channel->kindLabel() }}: we leave its stock alone</span>
+                    @elseif ($l->item)
+                        <div class="inv-link"><a class="row-link" href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</a>
+                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}" data-confirm="Unlink this listing? {{ $channel->name }} keeps the number it shows, and its sales no longer change your stock.">@csrf<input type="hidden" name="do" value="unlink"><button class="btn btn--ghost btn--sm">Unlink<span class="sr-only"> {{ $l->title }}</span></button></form></div>
+                    @else
+                        <div class="inv-link">
+                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}">@csrf<input type="hidden" name="do" value="link"><input class="input" name="sku" list="inv-skus" maxlength="100" placeholder="SKU of your product" aria-label="SKU of your product for {{ $l->title ?: $l->sku }}" required autocomplete="off"><button class="btn btn--secondary btn--sm">Link</button></form>
+                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}">@csrf<input type="hidden" name="do" value="new"><button class="btn btn--ghost btn--sm">Add as new<span class="sr-only"> {{ $l->title }}</span></button></form>
+                        </div>
+                    @endif
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+    @include('inventory.partials.pages', ['rows' => $listings])
+    @endif
+</section>
+@elseif (! $reading && $channel->listings_read_at)
+    <p class="cal-empty">{{ $channel->isSite() ? 'This store has no products of your own yet. Products you add there appear here by themselves.' : 'We found no listings in this account.' }}</p>
+@endif
+
+@if (! $channel->isSite() && ! $byFile)
+<details class="cal-more" @if ($channel->status === 'problem' || $errors->hasAny(array_keys($market['fields']))) open @endif>
+    <summary>Change the keys</summary>
+    <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.channels.keys', $channel->id) }}" autocomplete="off">@csrf @method('PUT')
+        @include('inventory.partials.keys', ['saved' => array_intersect_key($channel->credentials ?? [], array_filter($market['fields'], fn ($f) => $f['type'] !== 'password'))])
+        <div class="form-actions"><button class="btn">Save keys</button></div>
+    </form>
+</details>
+@endif
+
+<form class="cal-delete" method="POST" action="{{ route('inventory.channels.destroy', $channel->id) }}" data-confirm="Disconnect {{ $channel->name }}? It keeps the stock it shows now. Your products, its past sales and the history stay.">@csrf @method('DELETE')
+    <button class="btn btn--danger">Disconnect {{ $channel->name }}</button>
+</form>
+@endsection

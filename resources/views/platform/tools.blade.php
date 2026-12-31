@@ -48,7 +48,7 @@
         </div>
 
         <div class="savebar">
-            <span class="state" data-save-state>{{ $changed ? 'Last changed '.$changed['at']->diffForHumans().($changed['by'] ? ' by '.$changed['by'] : '').'.' : 'Everything is on.' }}</span>
+            <span class="state" data-save-state>{{ $changed ? 'Last changed '.$changed['at']->diffForHumans().($changed['by'] ? ' by '.$changed['by'] : '').'.' : 'Not changed yet.' }}</span>
             <div class="form-actions" style="margin:0"><button class="btn" type="submit">Save switches</button></div>
         </div>
     </form>

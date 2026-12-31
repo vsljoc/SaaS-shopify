@@ -119,7 +119,7 @@ class CheckoutService
                     'unit_price_minor' => $item->unit_price_minor,
                     'line_total_minor' => $item->quantity * $item->unit_price_minor,
                 ]);
-                $this->stock->take($variant, $item->quantity);
+                $this->stock->take($variant, $item->quantity, $order, $item->unit_price_minor);
             }
             $this->stock->syncProductTotals($products->keys()->all());
 

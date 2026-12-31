@@ -20,6 +20,7 @@ namespace App\Platform;
  *  visitors  the message for people without an account, on the routes in public
  *  needs     works only while at least one of these tools is on
  *  features  plan features not shown to customers while the tool is off
+ *  starts_off  off until the platform owner switches it on
  */
 final class ToolCatalog
 {
@@ -39,6 +40,26 @@ final class ToolCatalog
     /** @var array<string, array<string, mixed>> in the order of the menus */
     private const TOOLS = [
         // ---- Account menu -------------------------------------------------------------------
+        'inventory' => [
+            'group' => 'account', 'icon' => 'products', 'label' => 'Inventory', 'starts_off' => true,
+            'about' => 'One stock for a customer\'s own stores and marketplaces. While off, nothing is sent and no orders are read. Stores and marketplaces keep the stock they show, and what was sold meanwhile is counted when it is on again.',
+            'routes' => ['inventory.*'],
+        ],
+        'inventory.amazon' => ['parent' => 'inventory', 'label' => 'Amazon', 'about' => 'Connected directly.'],
+        'inventory.flipkart' => ['parent' => 'inventory', 'label' => 'Flipkart', 'about' => 'Connected directly.'],
+        'inventory.shopify' => ['parent' => 'inventory', 'label' => 'Shopify', 'about' => 'Connected directly.'],
+        'inventory.woocommerce' => ['parent' => 'inventory', 'label' => 'WooCommerce', 'about' => 'Connected directly.'],
+        'inventory.meesho' => ['parent' => 'inventory', 'label' => 'Meesho', 'about' => 'By stock file and order file.'],
+        'inventory.myntra' => ['parent' => 'inventory', 'label' => 'Myntra', 'about' => 'By stock file and order file.'],
+        'inventory.ajio' => ['parent' => 'inventory', 'label' => 'AJIO', 'about' => 'By stock file and order file.'],
+        'inventory.nykaa' => ['parent' => 'inventory', 'label' => 'Nykaa', 'about' => 'By stock file and order file.'],
+        'inventory.snapdeal' => ['parent' => 'inventory', 'label' => 'Snapdeal', 'about' => 'By stock file and order file.'],
+        'inventory.jiomart' => ['parent' => 'inventory', 'label' => 'JioMart', 'about' => 'By stock file and order file.'],
+        'inventory.tatacliq' => ['parent' => 'inventory', 'label' => 'Tata CLiQ', 'about' => 'By stock file and order file.'],
+        'inventory.ebay' => ['parent' => 'inventory', 'label' => 'eBay', 'about' => 'By stock file and order file.'],
+        'inventory.etsy' => ['parent' => 'inventory', 'label' => 'Etsy', 'about' => 'By stock file and order file.'],
+        'inventory.walmart' => ['parent' => 'inventory', 'label' => 'Walmart', 'about' => 'By stock file and order file.'],
+        'inventory.other' => ['parent' => 'inventory', 'label' => 'Other marketplaces by file', 'about' => 'Any place we have no name for.'],
         'calendar' => [
             'group' => 'account', 'icon' => 'calendar', 'label' => 'Calendar & bookings',
             'about' => 'Booking pages, meeting types, hours and bookings. While off, nobody can make a new booking. Guests can still open, move or cancel a booking they already made, and get its reminders.',
