@@ -170,7 +170,6 @@ fieldset.field legend { padding: 0; margin-bottom: 8px; }
 .settings__panel .switch-row { padding-top: 0; }
 
 /* ---------- Platform console ---------- */
-.app--ops .app-top__title { display: flex; align-items: center; gap: 8px; }
 .app--ops .ops-env { position: relative; z-index: 31; padding: 0 16px; }
 .app--ops .nav-group__label { color: var(--muted); }
 .ops-env .sep { opacity: .5; }

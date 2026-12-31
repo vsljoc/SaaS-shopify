@@ -14,7 +14,7 @@
     @if ($upcoming)
         <p class="hint">People still have {{ $upcoming }} upcoming {{ \Illuminate\Support\Str::plural('meeting', $upcoming) }} of this type, so it can't be deleted yet. Switch "Taking bookings" off to stop new ones.</p>
     @else
-    <form method="POST" action="{{ route('calendar.event-types.destroy', $type->id) }}" class="cal-delete" data-confirm="Delete the meeting type &quot;{{ $type->title }}&quot;? Its links stop working and it leaves your booking pages. Past meetings stay in your bookings. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete meeting type">@csrf @method('DELETE')<button class="btn btn--danger">Delete meeting type</button></form>
+    <form method="POST" action="{{ route('calendar.event-types.destroy', $type->id) }}" class="cal-delete" data-confirm-title="Delete this meeting type?" data-confirm="Delete the meeting type &quot;{{ $type->title }}&quot;? Its links stop working and it leaves your booking pages. Past meetings stay in your bookings. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete meeting type">@csrf @method('DELETE')<button class="btn btn--danger">Delete meeting type</button></form>
     @endif
     @error('type')<p class="error">{{ $message }}</p>@enderror
 </section>

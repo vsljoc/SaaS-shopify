@@ -139,6 +139,21 @@ final class ToolShellTest extends InventoryTestCase
         $this->getJson('/find?q=blue_mug')->assertUnauthorized();
     }
 
+    public function test_find_anything_finds_the_persons_own_sites_by_name_or_address(): void
+    {
+        $mine = $this->site($this->owner, 'Varnam Handlooms', ['site_type' => 'ecommerce']);
+        $new = $this->site($this->owner, 'Varnam Studio', ['status' => 'provisioning_failed']);
+        $this->site($this->user('Ravi', 'ravi@example.test'), 'Varnam of Ravi');
+
+        $found = $this->getJson('/find?q=VARNAM')->assertOk()->assertJsonCount(2, 'found')->json('found');
+        $urls = array_column($found, 'url', 'title');
+        $this->assertSame(['Site', 'Site'], array_column($found, 'kind'));
+        $this->assertSame(route('admin.orders.index', $mine->id), $urls['Varnam Handlooms']);
+        $this->assertSame(route('sites.provisioning', $new->id), $urls['Varnam Studio']);
+        $this->getJson('/find?q=varnam-handlooms.local')->assertOk()->assertJsonCount(1, 'found');
+        $this->getJson('/find?q=%25%25')->assertOk()->assertJsonCount(0, 'found');
+    }
+
     public function test_asking_before_saving_gives_the_words_of_the_save_and_saves_nothing(): void
     {
         $this->item('TAKEN', 1);

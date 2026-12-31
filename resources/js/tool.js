@@ -116,10 +116,20 @@ const find = (() => {
       return [k, parts.every((p) => tokens.some((t) => t.startsWith(p))) ? (title.startsWith(words) ? 2 : 1) : 0];
     }).filter(([, score]) => score).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => k);
   };
-  const draw = (words, records) => {
+  const draw = (words, records, missed) => {
     const rows = [...inTool(words).map((k) => row(k.t, k.a, k.u)), ...(records || []).map((f) => row(f.title, `${f.kind} · ${f.about}`, f.url))];
     list.replaceChildren(...rows);
-    if (rows.length === 0) list.append(make(`<li class="find-list__none">${records ? 'Nothing found. Try a name, an order number or a job like “invite”.' : 'Looking…'}</li>`));
+    const say = missed ? 'Your own records did not answer in time.' : !records ? 'Looking in your records…' : rows.length ? '' : 'Nothing found. Try a name, an order number or a job like “invite”.';
+    if (say) {
+      const li = make('<li class="find-list__none"></li>');
+      li.textContent = say;
+      if (missed) {
+        const again = make('<button class="btn btn--ghost btn--sm" type="button">Look again</button>');
+        again.addEventListener('click', () => { input.focus(); show(); });
+        li.append(' ', again);
+      }
+      list.append(li);
+    }
     $('a', list)?.classList.add('is-on');
   };
   const show = () => {
@@ -128,7 +138,7 @@ const find = (() => {
     draw(words, words.length < 2 ? [] : cache.get(words));
     if (words.length < 2 || cache.has(words)) return;
     timer = window.setTimeout(async () => {
-      let found = [];
+      let found = null;
       try {
         const url = new URL(panel.dataset.find, location.href);
         url.searchParams.set('q', words);
@@ -136,7 +146,7 @@ const find = (() => {
         const response = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
         if (response.ok) { found = (await response.json()).found; cache.set(words, found); }
       } catch { /* the tool's own screens are still found */ }
-      if (input.value.trim().toLowerCase() === words) draw(words, found);
+      if (input.value.trim().toLowerCase() === words) draw(words, found || [], !found);
     }, 250);
   };
   input.addEventListener('input', show);
@@ -507,7 +517,11 @@ function ring() {
   const all = rows();
   let hit = all.filter((r) => key(r) && !was.keys.includes(key(r)));
   if (hit.length === 0 || hit.length > 3) hit = all.filter((r) => was.touched && key(r) === was.touched).slice(0, 1);
-  hit.forEach((r) => r.classList.add('is-new'));
+  hit.forEach((r) => {
+    r.classList.add('is-new');
+    // Rows without room at their sides get the ring around them, not through their text.
+    if (!r.matches('tr') && parseFloat(getComputedStyle(r).paddingLeft) < 8) r.classList.add('is-flush');
+  });
   hit[0]?.scrollIntoView({ block: 'center' });
 }
 

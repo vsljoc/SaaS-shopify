@@ -50,7 +50,7 @@
                     @if ($uses)
                         <span class="hint">Choose other hours there before you can delete these.</span>
                     @else
-                    <form method="POST" action="{{ route('calendar.schedules.destroy', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" data-confirm="Delete &quot;{{ $schedule->name }}&quot;? This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete hours">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form>
+                    <form method="POST" action="{{ route('calendar.schedules.destroy', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" data-confirm-title="Delete these hours?" data-confirm="Delete &quot;{{ $schedule->name }}&quot;? This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete hours">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form>
                     @endif
                 </div>
             @endunless
@@ -151,7 +151,7 @@
             @endif
             <div class="cal-feed-apps">
                 @if ($syncOn && $c->isActive())<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
-                <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay." data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
+                <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm-title="Disconnect this calendar?" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay." data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
             </div>
         </div>
     @endforeach
@@ -184,7 +184,7 @@
         </div>
         <p class="hint">{{ $feed['used'] ? 'Last fetched by a calendar app '.\Illuminate\Support\Carbon::parse($feed['used'])->diffForHumans().'.' : 'Not fetched by a calendar app yet.' }}</p>
         <div class="cal-feed-apps">
-            <form method="POST" action="{{ route('calendar.feed.store') }}" data-confirm="Make a new link? The current one stops working in every calendar app that uses it." data-confirm-ok-label="Make a new link">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Make a new link</button></form>
+            <form method="POST" action="{{ route('calendar.feed.store') }}" data-confirm-title="Make a new link?" data-confirm="The current one stops working in every calendar app that uses it." data-confirm-ok-label="Make a new link">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Make a new link</button></form>
             <form method="POST" action="{{ route('calendar.feed.destroy') }}" data-confirm="Your bookings stop showing in every calendar app that uses the link." data-confirm-title="Turn this link off?" data-confirm-ok-label="Turn off">@csrf @method('DELETE')<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Turn off</button></form>
         </div>
     @else

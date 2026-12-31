@@ -18,7 +18,7 @@
             @include('calendar.partials.page-form', ['page' => $p, 'prefix' => 'p'.$p->id])
             <div class="form-actions"><button class="btn">Save page</button></div>
         </form>
-        <form method="POST" action="{{ route('calendar.pages.destroy', $p->id) }}" class="cal-delete" data-confirm="Delete the booking page &quot;{{ $p->title }}&quot;? Its link stops working, websites and chatbots stop showing it, and its visit counts are removed. Meetings already booked stay. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete page">@csrf @method('DELETE')<button class="btn btn--danger">Delete page</button></form>
+        <form method="POST" action="{{ route('calendar.pages.destroy', $p->id) }}" class="cal-delete" data-confirm-title="Delete this booking page?" data-confirm="Delete the booking page &quot;{{ $p->title }}&quot;? Its link stops working, websites and chatbots stop showing it, and its visit counts are removed. Meetings already booked stay. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete page">@csrf @method('DELETE')<button class="btn btn--danger">Delete page</button></form>
     </div>
 </section>
 @endforeach

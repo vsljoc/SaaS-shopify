@@ -93,6 +93,7 @@ body.tool { --control: #aebac6; --edge: #dfe5ec; --r-ctl: 8px; --amber: #c98a00;
 .tool .is-new, .tool main :target:not(section, form, h1, h2) { animation: ring 2.6s ease-out; border-radius: 8px; scroll-margin: 96px; }
 /* On a phone rows go from edge to edge, so the ring stands around them. */
 @keyframes ring-out { 0%, 60% { box-shadow: 0 0 0 5px var(--sky-pale), 0 0 0 8px var(--focus); background-color: var(--sky-pale); } 100% { box-shadow: 0 0 0 5px transparent, 0 0 0 8px transparent; } }
+.tool .is-new.is-flush { animation-name: ring-out; }
 @media (max-width: 749px) { .tool .is-new:is(tr, li) { animation-name: ring-out; } }
 .tool main :target { scroll-margin: 80px; }
 
@@ -235,6 +236,7 @@ body.tool { --control: #aebac6; --edge: #dfe5ec; --r-ctl: 8px; --amber: #c98a00;
 .in-job .job::backdrop { background: var(--sheet); }
 
 @media (prefers-reduced-motion: reduce) { .tool .is-new { outline: 3px solid var(--focus); outline-offset: -3px; } }
+@media (prefers-reduced-motion: reduce) { .tool .is-new.is-flush { outline-offset: 5px; } }
 @media (prefers-reduced-motion: reduce) and (max-width: 749px) { .tool .is-new:is(tr, li) { outline-offset: 5px; } }
 
 .tool .alert--info { background: var(--info-bg); color: var(--info); }

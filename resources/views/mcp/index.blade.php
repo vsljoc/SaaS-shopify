@@ -33,7 +33,7 @@
 @if ($apps->isNotEmpty())
 <section class="sheet cal-sheet" id="apps">
     <h2>Connected apps</h2>
-    @include('mcp.partials.access', ['rows' => $apps, 'confirm' => 'Remove this app? It stops working at once.'])
+    @include('mcp.partials.access', ['rows' => $apps, 'title' => 'Remove this app?', 'confirm' => 'It stops working at once.'])
 </section>
 @endif
 <section class="sheet cal-sheet" id="keys">
@@ -45,7 +45,7 @@
         </div></div>
     @endif
     <p class="hint">For an app that cannot log in, or for your own scripts. It sends the key as <code>Authorization: Bearer YOUR_KEY</code>. Never paste a key into a chat, and never put yours in a connector that others use too.</p>
-    @includeWhen($keys->isNotEmpty(), 'mcp.partials.access', ['rows' => $keys, 'confirm' => 'Remove this key? Apps using it stop working at once.'])
+    @includeWhen($keys->isNotEmpty(), 'mcp.partials.access', ['rows' => $keys, 'title' => 'Remove this key?', 'confirm' => 'Apps using it stop working at once.'])
     <details class="cal-more" @if($errors->any()) open @endif>
         <summary>New key</summary>
         <form method="POST" action="{{ route('mcp.keys.store') }}" class="cal-form">@csrf
@@ -69,7 +69,7 @@
                 <tr><th scope="row">{{ $t->name }}@if ($t->description !== '')<br><span class="hint">{{ $t->description }}</span>@endif</th>
                     <td>{{ $t->kind === 'ecommerce' ? 'Online stores' : 'Websites' }}</td><td>{{ $t->updated_at?->diffForHumans() }}</td>
                     <td><div class="mcp-actions"><a class="btn btn--secondary" href="{{ route('mcp.templates.preview', $t->id) }}">Preview</a>
-                        <form method="POST" action="{{ route('mcp.templates.destroy', $t->id) }}" data-confirm="Delete this template for good? Sites made with it stay as they are.">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form></div></td></tr>
+                        <form method="POST" action="{{ route('mcp.templates.destroy', $t->id) }}" data-confirm-title="Delete this template?" data-confirm="Delete this template for good? Sites made with it stay as they are.">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form></div></td></tr>
             @endforeach
             </tbody>
         </table></div>

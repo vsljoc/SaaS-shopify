@@ -64,7 +64,7 @@
             @if ($type && ! $type->isGroup() && $booking->status !== 'awaiting_payment' && $booking->reschedule_count < $type->max_reschedules)
                 <a class="btn btn--secondary" href="{{ route('booking.reschedule', $key) }}">Move to another time</a>
             @endif
-            <form method="POST" action="{{ route('booking.cancel', $key) }}" data-confirm="Cancel this booking? The host will be told." data-confirm-danger data-confirm-ok-label="Cancel booking" data-confirm-cancel-label="Keep it">@csrf
+            <form method="POST" action="{{ route('booking.cancel', $key) }}" data-confirm-title="Cancel this booking?" data-confirm="The host will be told." data-confirm-danger data-confirm-ok-label="Cancel booking" data-confirm-cancel-label="Keep it">@csrf
                 <details class="bk-cancel"><summary>Cancel booking</summary>
                     <label class="label" for="bk-reason">Reason <span class="opt">(optional, shared with the host)</span></label>
                     <textarea class="textarea" id="bk-reason" name="reason" rows="2" maxlength="500"></textarea>

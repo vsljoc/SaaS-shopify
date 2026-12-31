@@ -14,6 +14,7 @@ use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Modules\Tanent\Services\TenantServiceInterface;
@@ -36,12 +37,14 @@ final class FindController extends Controller
             return $this->answer([]);
         }
         $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $words).'%'; // read with "escape '!'"
-        $site = $this->site($request);
+        $sites = $this->tenants->listOwned($request->user());
+        $site = $this->site($request, $sites);
         $managed = $this->ask(fn () => $this->calendars->workspaces($request->user())
             ->filter(fn (object $w): bool => ! $request->user()->isSuperAdmin() || (int) $w->owner_id === (int) $request->user()->id)
             ->filter(fn (object $w): bool => $this->calendars->canManage($request->user(), $w))->pluck('id')->all());
 
         return $this->answer(array_merge(
+            $this->named($sites, $words),
             $site ? $this->ask(fn () => TenantScope::run($site, fn () => $this->inSite($site, $like))) : [],
             $this->tools->on('inventory') ? $this->ask(fn () => $this->stock($managed, $like)) : [],
             $this->tools->on('calendar') ? $this->ask(fn () => $this->meetings($request->user()->id, $managed, $like)) : [],
@@ -49,12 +52,18 @@ final class FindController extends Controller
     }
 
     /** The site in the menu: one the person can open, never one from another account. */
-    private function site(Request $request): ?Tenant
+    private function site(Request $request, Collection $sites): ?Tenant
     {
         $id = (string) $request->query('site', '');
-        $mine = $this->tenants->listOwned($request->user())->where('status', 'active');
 
-        return $id !== '' && $mine->contains('id', $id) ? Tenant::query()->find($id) : null;
+        return $id !== '' && $sites->where('status', 'active')->contains('id', $id) ? Tenant::query()->find($id) : null;
+    }
+
+    /** The person's sites with these words in their name or address. They open where "Open" on Home leads. */
+    private function named(Collection $sites, string $words): array
+    {
+        return $sites->filter(fn (Tenant $s): bool => str_contains(mb_strtolower($s->store_name.' '.$s->platform_host), $words))->take(self::EACH)
+            ->map(fn (Tenant $s): array => ['kind' => 'Site', 'title' => (string) $s->store_name, 'about' => (string) $s->platform_host, 'url' => $this->tools->siteHome($s)])->values()->all();
     }
 
     /** @return list<array{kind: string, title: string, about: string, url: string}> */

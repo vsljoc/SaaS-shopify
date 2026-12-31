@@ -36,7 +36,7 @@
         <span class="hint">Only owners and admins of this workspace see notes.</span>
         <button class="btn btn--block">Save</button>
     </form>
-    <form method="POST" action="{{ route('calendar.contacts.destroy', $contact->id) }}" class="cal-form" data-confirm="Delete this contact and its notes? Meetings already booked keep the guest's details. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete contact">@csrf @method('DELETE')<button class="btn btn--danger btn--block">Delete contact</button></form>
+    <form method="POST" action="{{ route('calendar.contacts.destroy', $contact->id) }}" class="cal-form" data-confirm-title="Delete this contact?" data-confirm="Delete this contact and its notes? Meetings already booked keep the guest's details. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete contact">@csrf @method('DELETE')<button class="btn btn--danger btn--block">Delete contact</button></form>
 </aside>
 </div>
 @endsection
