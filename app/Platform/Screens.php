@@ -40,7 +40,8 @@ final class Screens
 
         'inventory' => ['area' => 'sell', 'icon' => 'products', 'route' => 'inventory.stock', 'tool' => 'inventory', 'on' => ['inventory.*'],
             'rule' => 'Every change of stock is kept with its reason and who made it', 'words' => 'stock sku count warehouse',
-            'jobs' => ['Add a product to inventory' => 'inventory.stock#new-item', 'See every change of stock' => 'inventory.history', 'See orders from all channels' => 'inventory.orders']],
+            'jobs' => ['Add a product to inventory' => 'inventory.stock#new-item', 'See what to order again' => 'inventory.reorder', 'See what sells where' => 'inventory.analytics', 'Set how long new stock takes to arrive' => 'inventory.reorder#times',
+                'See every change of stock' => 'inventory.history', 'See orders from all channels' => 'inventory.orders']],
         'marketplaces' => ['area' => 'sell', 'label' => 'Marketplaces', 'icon' => 'globe', 'route' => 'inventory.channels.index', 'tool' => 'inventory', 'on' => ['inventory.channels.*'], 'nav' => 'inventory-channels',
             'rule' => 'Nothing is sent to a marketplace before you have checked the numbers and pressed start', 'words' => 'amazon flipkart shopify woocommerce meesho myntra channels',
             'jobs' => ['Connect a marketplace' => 'inventory.channels.index#connect']],

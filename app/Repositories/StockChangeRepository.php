@@ -81,6 +81,12 @@ class StockChangeRepository
         return $this->ready() ? $this->db()->table('stock_changes')->whereNull('taken_at')->orderBy('id')->limit($limit)->get() : collect();
     }
 
+    /** Which of these orders the shared inventory still has to take over. @param list<int> $orderIds @return array<int, true> */
+    public function ordersWaiting(array $orderIds): array
+    {
+        return $this->ready() ? $this->db()->table('stock_changes')->whereIn('order_id', $orderIds)->whereNull('taken_at')->distinct()->pluck('order_id')->mapWithKeys(static fn ($id): array => [(int) $id => true])->all() : [];
+    }
+
     /** @param list<int> $ids */
     public function markTaken(array $ids): void
     {

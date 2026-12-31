@@ -32,7 +32,7 @@ final class CheckBeforeSaving
         'calendar.pages.store', 'calendar.pages.update', 'calendar.holidays.store',
         'calendar.schedules.store', 'calendar.schedules.dates.store', 'calendar.developers.keys.store',
         'ai.assistants.store', 'ai.assistants.update',
-        'inventory.items.store', 'inventory.items.update', 'inventory.items.move',
+        'inventory.items.store', 'inventory.items.update', 'inventory.items.move', 'inventory.items.cost', 'inventory.reorder.times',
         'wallet.deposit', 'wallet.withdraw', 'sites.email.update', 'admin.payment-settings.cod',
         'platform.shipping.update', 'platform.wallet.fee',
         'platform.ai.models.store', 'platform.ai.models.update', 'platform.ai.overrides.store', 'platform.ai.grants', 'platform.ai.purchase-settings',

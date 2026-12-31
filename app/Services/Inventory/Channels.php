@@ -137,6 +137,8 @@ final class Channels
             // The store kept selling while we compared: its number of this moment counts.
             $site = $this->sites->site($channel) ?? throw ValidationException::withMessages(['side' => 'This store is not live any more.']);
             $this->sites->import($channel, $site, true);
+            // What it sold while it was paused is part of that number, so only the reports still need it.
+            StoreHistory::forget($channel);
         } elseif (! $channel->isByFile()) {
             if ($channel->listings_read_at === null || $channel->setting('reading')) {
                 throw ValidationException::withMessages(['side' => 'The listings are still being read. Try again in a minute.']);

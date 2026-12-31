@@ -520,7 +520,7 @@ function ring() {
   hit.forEach((r) => {
     r.classList.add('is-new');
     // Rows without room at their sides get the ring around them, not through their text.
-    if (!r.matches('tr') && parseFloat(getComputedStyle(r).paddingLeft) < 8) r.classList.add('is-flush');
+    if (parseFloat(getComputedStyle(r.matches('tr') ? r.cells[0] : r).paddingLeft) < 8) r.classList.add('is-flush');
   });
   hit[0]?.scrollIntoView({ block: 'center' });
 }

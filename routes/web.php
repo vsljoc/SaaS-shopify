@@ -227,10 +227,16 @@ Route::middleware('central')->group(function () {
             Route::get('/orders', [\App\Http\Controllers\InventoryController::class, 'orders'])->name('orders');
             Route::get('/history', [\App\Http\Controllers\InventoryController::class, 'history'])->name('history');
             Route::get('/history/export', [\App\Http\Controllers\InventoryController::class, 'export'])->middleware('throttle:10,1,inv-history.export')->name('history.export');
+            Route::get('/analytics', [\App\Http\Controllers\InventoryAnalyticsController::class, 'sales'])->name('analytics');
+            Route::get('/analytics/export', [\App\Http\Controllers\InventoryAnalyticsController::class, 'salesFile'])->middleware('throttle:10,1,inv-analytics.export')->name('analytics.export');
+            Route::get('/reorder', [\App\Http\Controllers\InventoryAnalyticsController::class, 'reorder'])->name('reorder');
+            Route::get('/reorder/export', [\App\Http\Controllers\InventoryAnalyticsController::class, 'reorderFile'])->middleware('throttle:10,1,inv-reorder.export')->name('reorder.export');
+            Route::put('/reorder/times', [\App\Http\Controllers\InventoryAnalyticsController::class, 'times'])->middleware('throttle:30,1,inv-reorder.times')->name('reorder.times');
             Route::prefix('/products/{item}')->whereNumber('item')->name('items.')->group(function () {
                 Route::get('/', [\App\Http\Controllers\InventoryController::class, 'show'])->name('show');
                 Route::put('/', [\App\Http\Controllers\InventoryController::class, 'update'])->middleware('throttle:60,1,inv-update')->name('update');
                 Route::post('/stock', [\App\Http\Controllers\InventoryController::class, 'move'])->middleware('throttle:120,1,inv-move')->name('move');
+                Route::post('/cost', [\App\Http\Controllers\InventoryController::class, 'cost'])->middleware('throttle:120,1,inv-cost')->name('cost');
                 Route::post('/archive', [\App\Http\Controllers\InventoryController::class, 'archive'])->middleware('throttle:60,1,inv-archive')->name('archive');
             });
             Route::prefix('/channels')->name('channels.')->group(function () {

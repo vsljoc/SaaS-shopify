@@ -32,6 +32,7 @@ final class ChannelSync
         private readonly StockBook $book,
         private readonly OrderBook $orders,
         private readonly SiteStock $sites,
+        private readonly StoreHistory $history,
         private readonly ToolSwitches $tools,
     ) {}
 
@@ -117,7 +118,8 @@ final class ChannelSync
         $more = false;
         try {
             if ($this->allowed($channel->kind) && ! $channel->isByFile() && in_array($channel->status, [Channel::ACTIVE, Channel::REVIEW], true)) {
-                $more = ! ($channel->isSite() ? $this->store($channel) : $this->marketplace($channel, microtime(true) + config('inventory.run_seconds')));
+                $until = microtime(true) + config('inventory.run_seconds');
+                $more = ! ($channel->isSite() ? $this->store($channel, $until) : $this->marketplace($channel, $until));
                 $channel->fill(['last_error' => null, 'failures' => 0, 'next_try_at' => null, 'synced_at' => now()])->save();
             }
         } catch (ConnectorFailed $e) {
@@ -136,7 +138,7 @@ final class ChannelSync
         return true;
     }
 
-    private function store(Channel $channel): bool
+    private function store(Channel $channel, float $until): bool
     {
         $site = $this->sites->site($channel);
         if (! $site) {
@@ -151,7 +153,8 @@ final class ChannelSync
             $this->sites->import($channel, $site);
         }
 
-        return true;
+        // Only for the reports, so it comes last.
+        return $this->history->run($channel, $site, $until);
     }
 
     /** True when everything is done, false when the time was up. */

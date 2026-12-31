@@ -16,11 +16,11 @@ class Item extends InventoryModel
     protected $table = 'inv_items';
 
     // on_hand is only changed by StockBook, together with a movement.
-    protected $fillable = ['workspace_id', 'sku', 'name', 'buffer', 'low_at', 'cost_minor', 'price_minor', 'currency', 'archived_at'];
+    protected $fillable = ['workspace_id', 'sku', 'name', 'buffer', 'low_at', 'lead_days', 'cost_minor', 'price_minor', 'currency', 'archived_at'];
 
     protected $attributes = ['on_hand' => 0, 'buffer' => 0, 'low_at' => 5, 'currency' => 'INR'];
 
-    protected $casts = ['on_hand' => 'integer', 'buffer' => 'integer', 'low_at' => 'integer', 'cost_minor' => 'integer', 'price_minor' => 'integer', 'archived_at' => 'immutable_datetime'];
+    protected $casts = ['on_hand' => 'integer', 'buffer' => 'integer', 'low_at' => 'integer', 'lead_days' => 'integer', 'cost_minor' => 'integer', 'price_minor' => 'integer', 'archived_at' => 'immutable_datetime'];
 
     public function listings(): HasMany
     {

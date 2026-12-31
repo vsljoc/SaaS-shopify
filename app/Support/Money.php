@@ -25,6 +25,22 @@ final class Money
         return $negative ? '−'.$text : $text;
     }
 
+    /** For the scale of a chart: ₹950, ₹12.5k, ₹1.5 L, ₹2 Cr. */
+    public static function short(int $minor, string $currency = 'INR'): string
+    {
+        $major = $minor / 100;
+        $steps = strtoupper($currency) === 'INR' ? [[10000000, ' Cr'], [100000, ' L'], [1000, 'k']] : [[1000000, 'M'], [1000, 'k']];
+        [$by, $word] = [1, ''];
+        foreach ($steps as [$step, $name]) {
+            if (abs($major) >= $step) {
+                [$by, $word] = [$step, $name];
+                break;
+            }
+        }
+
+        return (self::SYMBOLS[strtoupper($currency)] ?? strtoupper($currency).' ').rtrim(rtrim(number_format($major / $by, 1, '.', ''), '0'), '.').$word;
+    }
+
     private static function indianGrouping(int $value): string
     {
         $digits = (string) $value;

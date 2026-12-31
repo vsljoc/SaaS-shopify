@@ -13,6 +13,7 @@ use App\Platform\ToolCatalog;
 use App\Repositories\SiteThemeRepository;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\ChatTeams;
+use App\Services\Inventory\ReorderReport;
 use App\Shipping\ShippingSettings;
 use Closure;
 use Illuminate\Database\Connection;
@@ -219,6 +220,14 @@ final class Attention
         }
         if ((int) $counts->low > 0) {
             $items[] = $this->item('warn', 'inventory', $counts->low.' '.Str::plural('product', (int) $counts->low).' running low', 'See them', 'inventory.stock', ['show' => 'low']);
+        }
+        if ($this->tools->on('inventory.analytics')) {
+            foreach ($workspaces as $workspace) {
+                $due = app(ReorderReport::class)->due($workspace);
+                if ($due > 0) {
+                    $items[] = $this->item('warn', 'inventory', $due.' '.Str::plural('product', $due).' '.($due === 1 ? 'runs' : 'run').' out before new stock can arrive', 'See what to order', 'inventory.reorder', ['workspace' => $workspace]);
+                }
+            }
         }
 
         return $items;

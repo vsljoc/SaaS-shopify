@@ -4,7 +4,8 @@
 sale anywhere lowers it everywhere. Nobody types stock into five panels again.
 
 **Switches.** Platform → Sidebar & tools has a switch for the whole tool and one for each marketplace. The tool
-starts **off** for everybody until the platform owner switches it on.
+starts **off** for everybody until the platform owner switches it on. "Analytics and reorder" has its own switch; while it is off the
+numbers are still kept, so nothing is missing later.
 
 ## Phases
 
@@ -14,7 +15,7 @@ starts **off** for everybody until the platform owner switches it on.
 | 2. Marketplaces | Connect Amazon, Flipkart, Shopify and WooCommerce; compare numbers first, then send stock | built, needs a trial with real seller accounts |
 | 3. Orders | Marketplace orders lower the shared stock, cancellations put it back | built, same trial |
 | 4. By file | Meesho, Myntra and others: fill in their stock sheet, read their order file | built (CSV) |
-| 5. Analytics | Sales by channel and product, days of stock left, slow and fast sellers, profit | next; its data is already being kept |
+| 5. Analytics | Sales by channel and product, days of stock left, when to reorder and how many, slow and fast sellers, profit | built |
 | 6. More control | Several warehouses, bundles and packs, purchase orders, low-stock emails, XLSX sheets | later |
 | 7. More direct connections | eBay, Etsy, Walmart; Meesho, Myntra and others once they grant API access | later, each needs its own approval |
 
@@ -65,9 +66,40 @@ database transaction, so they talk through a small table in the store, `stock_ch
 | `inv_orders` | one order from any channel, own stores included | sales by channel, day and month |
 | `inv_order_lines` | one product in an order: pieces, cancelled pieces, price | best sellers, cancellation rate |
 | `inv_items` | one product with its cost | profit |
+| `inv_settings` | how long deliveries take and how long an order should last | when to reorder |
 
 All of them carry `workspace_id`, so one seller's data never mixes with another's. A disconnected channel keeps its
 row (without keys), so old sales still know where they came from.
+
+## How the analytics count
+
+**Sales** (`SalesReport`, Inventory → Analytics)
+
+- A piece is sold on the day of its order. Orders not paid yet, cancelled pieces and orders sent back are no sales.
+- Orders from before a connection count, because they were sales; they never touched the stock.
+- Sales are the prices of the products: without shipping, before marketplace fees and tax. The screen says so.
+- Profit uses the cost saved with the sale (`inv_movements.unit_cost_minor`), or today's cost when none was saved. Pieces
+  without any cost are left out, and the screen says how many are in it. A cost in another currency is not used.
+  A missing cost is filled in right in the list (`inventory.items.cost`).
+- Two currencies are never added up: the screen shows one at a time.
+- "Before" is the same length of time just before, up to the same time of day. It is only shown when orders are known
+  from that whole time; otherwise "twice as much" would only mean "connected later".
+- Days are Indian days (`Days`), not the UTC days the times are stored in.
+
+**Reorder** (`ReorderReport`, Inventory → Reorder)
+
+| Number | How |
+|---|---|
+| Sold a day | pieces sold in the last 30 (or 90) days ÷ days the product could be bought, at least 7 |
+| Lasts | pieces offered (after the ones kept back) ÷ sold a day |
+| Order by | the day it runs out − the days new stock takes (7 unless the seller sets it, for all products or for one) |
+| How many | enough for 30 days (the seller sets it) − what is still there when it arrives + pieces already sold twice |
+
+Days without stock are left out, or a product that was sold out for weeks would look slow. With less than a week to go by
+there is no estimate. Seasons and sales are not foreseen, and the screen says that too.
+
+**Own stores** bring what the reports need and the stock does not (`StoreHistory`): up to two years of orders from before
+the connection, once and in parts, and whether an order was shipped, cancelled or sent back. It never changes stock.
 
 ## Where it lives
 
@@ -80,6 +112,8 @@ row (without keys), so old sales still know where they came from.
 | Connections, sending, order pickup, retries | `app/Services/Inventory/ChannelSync.php`, `Channels.php` |
 | One class per marketplace API | `app/Services/Inventory/Connectors/` |
 | Stock and order files | `app/Services/Inventory/StockFiles.php` |
+| What sells where, when to reorder | `app/Services/Inventory/SalesReport.php`, `ReorderReport.php` |
+| Older orders and returns of own stores | `app/Services/Inventory/StoreHistory.php` |
 | Every five minutes | `inventory:sync` in `routes/console.php` |
 
 **Adding a marketplace:** add it to `MarketplaceCatalog`, add its switch `inventory.<kind>` to `ToolCatalog`, and for

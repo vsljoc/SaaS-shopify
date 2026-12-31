@@ -88,7 +88,7 @@ body.tool { --control: #aebac6; --edge: #dfe5ec; --r-ctl: 8px; --amber: #c98a00;
 }
 
 /* ---------- Rows: a problem is tinted, what just changed is ringed ---------- */
-.tool main tr:has(> td .badge--bad) { background: color-mix(in srgb, var(--bad-bg) 45%, transparent); }
+.tool main tr:has(> td .badge--bad) { --tint: color-mix(in srgb, var(--bad-bg) 45%, transparent); background: var(--tint); box-shadow: -8px 0 0 var(--tint), 8px 0 0 var(--tint); }
 @keyframes ring { 0%, 60% { box-shadow: inset 0 0 0 3px var(--focus); background-color: var(--sky-pale); } 100% { box-shadow: inset 0 0 0 3px transparent; } }
 .tool .is-new, .tool main :target:not(section, form, h1, h2) { animation: ring 2.6s ease-out; border-radius: 8px; scroll-margin: 96px; }
 /* On a phone rows go from edge to edge, so the ring stands around them. */

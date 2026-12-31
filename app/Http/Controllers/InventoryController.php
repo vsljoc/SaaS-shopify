@@ -11,8 +11,10 @@ use App\Models\Inventory\Movement;
 use App\Models\Inventory\Order;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
+use App\Services\Inventory\ReorderReport;
 use App\Services\Inventory\StockBook;
 use App\Services\Inventory\StockFiles;
+use App\Services\ToolSwitches;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,12 +62,13 @@ final class InventoryController extends Controller
         return redirect()->route('inventory.items.show', $item->id)->with('status', $item->name.' added.');
     }
 
-    public function show(Request $r, Item $item): View
+    public function show(Request $r, Item $item, ReorderReport $report, ToolSwitches $tools): View
     {
         $workspace = $this->access->managed($r->user(), $item->workspace_id);
 
         return view('inventory.item', $this->shell($r, $workspace) + [
             'item' => $item,
+            'plan' => $tools->on('inventory.analytics') ? $report->rows($workspace->id, 30, $item->id)->first() : null,
             'listings' => $item->listings()->live()->with('channel')->orderBy('channel_id')->orderBy('id')->get(),
             'movements' => $item->movements()->with(['channel:id,name,kind', 'user:id,name', 'order:id,number'])->orderByDesc('id')->paginate(25),
         ]);
@@ -80,6 +83,16 @@ final class InventoryController extends Controller
         $this->sync->announce();
 
         return back()->with('status', 'Product saved.');
+    }
+
+    /** Only the cost price, from the lists where it is missing. */
+    public function cost(Request $r, Item $item): RedirectResponse
+    {
+        $this->access->managed($r->user(), $item->workspace_id);
+        $d = $r->validate(['cost' => ['required', 'numeric', 'min:0', 'max:100000000']], [], ['cost' => 'cost price']);
+        $item->update(['cost_minor' => (int) round((float) $d['cost'] * 100)]);
+
+        return back()->with('status', 'Cost of '.$item->name.' saved. Its profit is counted now, for older sales too.');
     }
 
     /** New stock, returns, damage, or a new count. */
@@ -193,6 +206,7 @@ final class InventoryController extends Controller
                 }
             }],
             'buffer' => ['nullable', 'integer', 'min:0', 'max:'.self::MAX], 'low_at' => ['nullable', 'integer', 'min:0', 'max:'.self::MAX],
+            'lead_days' => ['nullable', 'integer', 'min:1', 'max:'.ReorderReport::MAX_DAYS],
             'cost' => ['nullable', 'numeric', 'min:0', 'max:100000000'], 'price' => ['nullable', 'numeric', 'min:0', 'max:100000000'],
         ];
     }
@@ -201,11 +215,13 @@ final class InventoryController extends Controller
     {
         $minor = static fn ($v): ?int => $v === null || $v === '' ? null : (int) round((float) $v * 100);
 
-        return ['name' => trim($d['name']), 'sku' => trim($d['sku']), 'buffer' => (int) ($d['buffer'] ?? 0), 'low_at' => (int) ($d['low_at'] ?? 5), 'cost_minor' => $minor($d['cost'] ?? null), 'price_minor' => $minor($d['price'] ?? null)];
+        return ['name' => trim($d['name']), 'sku' => trim($d['sku']), 'buffer' => (int) ($d['buffer'] ?? 0), 'low_at' => (int) ($d['low_at'] ?? 5), 'cost_minor' => $minor($d['cost'] ?? null), 'price_minor' => $minor($d['price'] ?? null)]
+            // The field is only there while the reorder screen is on.
+            + (array_key_exists('lead_days', $d) ? ['lead_days' => $d['lead_days'] === null ? null : (int) $d['lead_days']] : []);
     }
 
     private function names(): array
     {
-        return ['sku' => 'SKU', 'on_hand' => 'pieces in stock', 'pieces' => 'number of pieces', 'low_at' => 'low stock number', 'buffer' => 'pieces kept back'];
+        return ['sku' => 'SKU', 'on_hand' => 'pieces in stock', 'pieces' => 'number of pieces', 'low_at' => 'low stock number', 'buffer' => 'pieces kept back', 'lead_days' => 'days until new stock arrives'];
     }
 }

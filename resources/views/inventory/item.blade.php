@@ -11,6 +11,14 @@
     <div><dt>Kept back</dt><dd>{{ number_format($item->buffer) }}</dd></div>
     <div><dt>Offered everywhere</dt><dd>{{ number_format($item->available()) }}</dd></div>
 </dl>
+@if ($plan)
+    @php([$level, $say] = \App\Services\Inventory\ReorderReport::LABELS[$plan->state])
+    <p class="inv-plan"><span @class(['badge', 'badge--'.$level => $level])>{{ $say }}</span>
+        <span>@if ($plan->a_day === null){{ $plan->why }}.@elseif ($plan->lasts > 365)Sold {{ number_format($plan->sold) }} in 30 days. What you have lasts more than a year.
+        @elseif ($plan->state === 'out')Sold {{ number_format($plan->sold) }} in 30 days. Order {{ number_format($plan->quantity) }} to have enough again.
+        @else Sold {{ number_format($plan->sold) }} in 30 days. What you have lasts until {{ $plan->runs_out->format('j M Y') }}: @if ($plan->quantity)order {{ number_format($plan->quantity) }} {{ $plan->state === 'now' ? 'now' : 'by '.$plan->order_by->format('j M') }}.@else order again by {{ $plan->order_by->format('j M Y') }}.@endif @endif</span>
+        <a href="{{ route('inventory.reorder', ['workspace' => $workspace->id]) }}">See all products to order</a></p>
+@endif
 @if ($item->on_hand < 0)
     <div class="alert alert--warn" role="note"><x-icon name="alert" /><span><strong>Sold {{ abs($item->on_hand) }} more than you had.</strong> Two channels sold the last pieces at nearly the same moment. Cancel an order, or add the pieces when they arrive.</span></div>
 @endif
@@ -65,7 +73,7 @@
     @include('inventory.partials.movements', ['movements' => $movements])
 </section>
 
-<section class="sheet cal-sheet" id="details" data-job="{{ $item->name }}" data-job-note="Name, SKU and rules" data-job-edit @if ($errors->hasAny(['name', 'sku', 'buffer', 'low_at', 'cost', 'price'])) data-job-open @endif>
+<section class="sheet cal-sheet" id="details" data-job="{{ $item->name }}" data-job-note="Name, SKU and rules" data-job-edit @if ($errors->hasAny(['name', 'sku', 'buffer', 'low_at', 'lead_days', 'cost', 'price'])) data-job-open @endif>
     <h2 data-job-hide>Details</h2>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.items.update', $item->id) }}">@csrf @method('PUT')
         @include('inventory.partials.product-fields', ['item' => $item, 'prefix' => 'ed'])

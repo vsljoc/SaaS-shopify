@@ -45,6 +45,10 @@ final class ToolCatalog
             'about' => 'One stock for a customer\'s own stores and marketplaces. While off, nothing is sent and no orders are read. Stores and marketplaces keep the stock they show, and what was sold meanwhile is counted when it is on again.',
             'routes' => ['inventory.*'],
         ],
+        'inventory.analytics' => [
+            'parent' => 'inventory', 'label' => 'Analytics and reorder', 'routes' => ['inventory.analytics', 'inventory.analytics.*', 'inventory.reorder', 'inventory.reorder.*', 'inventory.items.cost'],
+            'about' => 'What sells where, what it earns, and when to order again. While off, the numbers are still kept, so nothing is missing later.',
+        ],
         'inventory.amazon' => ['parent' => 'inventory', 'label' => 'Amazon', 'about' => 'Connected directly.'],
         'inventory.flipkart' => ['parent' => 'inventory', 'label' => 'Flipkart', 'about' => 'Connected directly.'],
         'inventory.shopify' => ['parent' => 'inventory', 'label' => 'Shopify', 'about' => 'Connected directly.'],

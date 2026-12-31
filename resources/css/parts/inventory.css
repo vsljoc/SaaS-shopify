@@ -53,3 +53,40 @@
   .inv-link form, .inv-link .input { flex: 1 1 auto; }
   .inv-count .input { min-height: 44px; }
 }
+
+/* Analytics and reorder. One colour for every bar; words stay in the ink colours. */
+.inv-chart { margin: 0; padding: 10px 0 26px 58px; }
+.inv-chart__plot { position: relative; height: 220px; }
+.inv-chart__line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
+.inv-chart__line:nth-child(3) { border-color: var(--edge); }
+.inv-chart__line i { position: absolute; right: 100%; top: 0; transform: translateY(-50%); margin-right: 10px; color: var(--muted); font: 400 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inv-chart__cols { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; }
+.inv-chart__cols li { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; justify-content: center; outline: 0; }
+.inv-chart__col { width: calc(100% - 2px); max-width: 24px; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--data); }
+.inv-chart__cols li:is(:hover, :focus)::before { content: ""; position: absolute; inset: 0; background: var(--data-pale); opacity: .55; }
+.inv-chart__cols li:is(:hover, :focus) .inv-chart__col { position: relative; }
+.inv-chart__when { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 8px; color: var(--muted); font: 400 12px/1 var(--font-ui); white-space: nowrap; }
+.inv-chart__tip { display: none; position: absolute; z-index: 2; top: 0; left: calc(100% + 6px); padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--sheet); box-shadow: 0 6px 20px rgb(14 24 34 / .12); color: var(--ink); font: 400 13px/1.45 var(--font-ui); white-space: nowrap; pointer-events: none; }
+.inv-chart__tip strong { display: block; font-weight: 600; }
+.inv-chart__cols li.is-late .inv-chart__tip { left: auto; right: calc(100% + 6px); }
+.inv-chart__cols li:is(:hover, :focus) .inv-chart__tip { display: block; }
+.inv-bar { display: block; height: 8px; margin-top: 8px; max-width: 460px; min-width: 120px; }
+.inv-bar i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--data); }
+.inv-where-table td:first-child { width: 36%; }
+.inv-where strong { font-variant-numeric: tabular-nums; }
+.inv-more { margin-top: 14px; }
+.inv-more summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.inv-more ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch; color: var(--muted); font-size: 14px; }
+.inv-how { margin: 0 0 20px; }
+.inv-small { max-width: 520px; }
+@media (min-width: 1200px) { .inv-table td.r > div.hint { white-space: nowrap; } }
+.inv-foot { margin: 16px 0 0; }
+.inv-times { margin-top: 20px; }
+.inv-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: -4px 0 20px; font-size: 14px; }
+@media (max-width: 600px) {
+  .inv-chart { padding-left: 46px; }
+  .inv-chart__plot { height: 180px; }
+  .inv-where-table td:first-child { width: 100%; }
+  .inv-bar { max-width: none; margin-bottom: 6px; }
+}
+@media (forced-colors: active) { .inv-chart__col, .inv-bar i { background: CanvasText; forced-color-adjust: none; } }

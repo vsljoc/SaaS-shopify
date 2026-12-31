@@ -26,7 +26,10 @@ use App\Repositories\VariantStockRepository;
 use App\Services\CheckoutService;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
+use App\Services\Inventory\ReorderReport;
+use App\Services\Inventory\SalesReport;
 use App\Services\Inventory\StockBook;
+use App\Services\Inventory\StoreHistory;
 use App\Services\ToolSwitches;
 use App\Support\TenantScope;
 use Illuminate\Support\Facades\Artisan;
@@ -76,7 +79,7 @@ final class SiteStockTest extends TestCase
         DB::statement('set search_path to '.self::$schemas[0]);
         $this->owner = User::query()->findOrFail(self::$ownerId);
         // Every test starts with no inventory and empty, live stores.
-        DB::statement('truncate inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
+        DB::statement('truncate inv_settings, inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
         DB::table('tenants')->update(['status' => 'active']);
         foreach (self::$stores as $id) {
             TenantScope::run(Tenant::query()->findOrFail($id), fn () => DB::connection('tenant')->statement('truncate site_products, carts, orders, customers, stock_changes cascade'));
@@ -223,7 +226,8 @@ final class SiteStockTest extends TestCase
         Queue::assertPushed(SyncInventoryChannel::class, fn ($job) => $job->channelId === $channel->id && $job->connection === 'provisioning');
         $this->work();
         $this->assertSame([3, 8], [$this->item('KUR-S')->on_hand, $this->item('MUG')->on_hand]);
-        $saved = InventoryOrder::query()->sole();
+        $saved = InventoryOrder::query()->where('counted', true)->sole();
+        $this->assertSame(1, InventoryOrder::query()->where('counted', false)->count()); // the one from before, for the reports
         $this->assertSame([$order->order_number, 150000, true, 2], [$saved->number, $saved->total_minor, $saved->counted, $saved->lines()->count()]);
         $this->assertSame(['quantity' => -2, 'unit_price_minor' => 50000], Movement::query()->where(['kind' => 'sale', 'item_id' => $this->item('KUR-S')->id])->sole()->only(['quantity', 'unit_price_minor']));
 
@@ -251,6 +255,90 @@ final class SiteStockTest extends TestCase
         $this->assertNotNull(Listing::query()->where('sku', 'KUR-M')->sole()->gone_at);
         $this->assertSame(20, $this->item('KUR-M')->on_hand, 'the pieces are still there');
         $this->assertInStep();
+    }
+
+    public function test_older_orders_and_returns_of_a_store_count_for_the_reports_and_never_for_the_stock(): void
+    {
+        $store = $this->store('Varnam');
+        $this->product($store, 'Mug', ['MUG' => 50], 25000);
+        $orders = app(StoreOrderRepository::class);
+        $state = fn (Order $order, string $status) => $orders->withLockedOrder($store, $order->id, fn (Order $o) => $orders->setStatus($o, $status, null, 'Test'));
+        $first = $this->buy($store, ['MUG' => 3]);
+        $state($this->buy($store, ['MUG' => 2]), Order::STATUS_RETURNED);
+        $cancelled = $this->buy($store, ['MUG' => 1]);
+        $orders->withLockedOrder($store, $cancelled->id, fn (Order $o) => $orders->restock($o));
+        $state($cancelled, Order::STATUS_CANCELLED);
+
+        $channel = $this->connect($store);
+        $this->work();
+        $sales = function (): array {
+            $t = (new SalesReport(app(StockBook::class), $this->workspace->id, '30d', null, 'INR'))->overview()['totals'];
+
+            return [$t->pieces, $t->value, $t->back, $t->undone, $t->orders];
+        };
+        $this->assertSame([3, 150000, 2, 1, 1], $sales());
+        $this->assertSame([45, 0], [$this->item('MUG')->on_hand, InventoryOrder::query()->where('counted', true)->count()]);
+        $this->assertSame([$this->item('MUG')->id], InventoryOrder::query()->first()->lines()->pluck('item_id')->unique()->values()->all());
+        $this->assertInStep();
+
+        // A new sale comes once, by the usual way, also when the old orders are read again.
+        $this->buy($store, ['MUG' => 4]);
+        $this->work();
+        $this->assertSame([7, 350000, 2, 1, 2], $sales());
+        $channel->refresh();
+        StoreHistory::forget($channel);
+        $channel->save();
+        $this->assertTrue(app(ChannelSync::class)->run($channel->id));
+        $this->assertSame([7, 350000, 2, 1, 2], $sales());
+        $this->assertSame([41, true], [$this->item('MUG')->on_hand, $channel->refresh()->setting('history')]);
+
+        // Sent back in the store: no sale any more, and the seller decides about the pieces.
+        $state($first, Order::STATUS_SHIPPED);
+        $this->assertTrue(app(ChannelSync::class)->run($channel->id));
+        $this->assertSame(1, InventoryOrder::query()->where('status', InventoryOrder::SHIPPED)->count());
+        $state($first, Order::STATUS_RETURNED);
+        $this->assertTrue(app(ChannelSync::class)->run($channel->id));
+        $this->assertSame([4, 200000, 5, 1, 1], $sales());
+        $this->assertSame(41, $this->item('MUG')->on_hand);
+
+        // Sold during a pause: part of the store's number when it goes on, and still a sale.
+        app(Channels::class)->pause($channel->refresh());
+        $this->buy($store, ['MUG' => 5]);
+        app(Channels::class)->start($channel->refresh(), Channels::THEIRS, $this->owner);
+        $this->work();
+        $this->assertSame([9, 450000, 5, 1, 2], $sales());
+        $this->assertSame(36, $this->item('MUG')->on_hand);
+
+        // Disconnected and connected again: nothing twice.
+        app(Channels::class)->disconnect($channel->refresh());
+        $this->connect($store);
+        $this->work();
+        $this->assertSame([9, 450000, 5, 1, 2], $sales());
+        $this->assertInStep();
+
+        // Every question of the reports, asked to PostgreSQL.
+        $this->item('MUG')->update(['cost_minor' => 10000]);
+        foreach (array_keys(SalesReport::PERIODS) as $period) {
+            $report = new SalesReport(app(StockBook::class), $this->workspace->id, $period, null, 'INR');
+            $this->assertSame([9, 450000], [array_sum(array_column($report->overview()['days'], 'pieces')), array_sum(array_column($report->overview()['days'], 'value'))], $period);
+            foreach (array_keys(SalesReport::SORTS) as $sort) {
+                $this->assertSame([9, 360000, 5], [$report->products($sort)->items()[0]->pieces, $report->products($sort)->items()[0]->profit, $report->products($sort)->items()[0]->back], $sort);
+            }
+            $this->assertSame(9, array_sum(array_map(static fn (object $row): int => $row->pieces, iterator_to_array($report->lines(), false))));
+        }
+        $plan = app(ReorderReport::class);
+        $this->assertSame(['unknown', 9], [$plan->rows($this->workspace->id)->sole()->state, $plan->rows($this->workspace->id)->sole()->sold]);
+        $this->assertSame(0, $plan->due($this->workspace->id));
+        $this->assertCount(1, $plan->lastSold($this->workspace->id, [$this->item('MUG')->id]));
+        $plan->save($this->workspace->id, 5, 20);
+        $plan->save($this->workspace->id, 6, 20);
+        $this->assertSame(['lead_days' => 6, 'cover_days' => 20], $plan->settings($this->workspace->id));
+        // Three weeks later, with the stock of all those days in the history.
+        $this->travel(20)->days();
+        $row = $plan->rows($this->workspace->id)->sole();
+        $this->assertEqualsWithDelta(9 / 21, $row->a_day, 1e-9);
+        $this->assertSame(['enough', 84], [$row->state, $row->lasts]);
+        $this->travelBack();
     }
 
     public function test_two_stores_sell_from_one_stock(): void
