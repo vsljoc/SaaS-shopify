@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
+use App\Models\Inventory\Purchase;
 use App\Models\Tenant;
 use App\Models\Tenant\Order;
 use App\Models\User;
@@ -13,6 +14,7 @@ use App\Platform\ToolCatalog;
 use App\Repositories\SiteThemeRepository;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\ChatTeams;
+use App\Services\Inventory\Days;
 use App\Services\Inventory\ReorderReport;
 use App\Shipping\ShippingSettings;
 use Closure;
@@ -220,6 +222,14 @@ final class Attention
         }
         if ((int) $counts->low > 0) {
             $items[] = $this->item('warn', 'inventory', $counts->low.' '.Str::plural('product', (int) $counts->low).' running low', 'See them', 'inventory.stock', ['show' => 'low']);
+        }
+        if ($this->tools->on('inventory.purchases')) {
+            $late = $db->table('inv_purchases')->whereIn('workspace_id', $workspaces)->where('status', Purchase::ORDERED)->where('expected_on', '<', Days::today()->format('Y-m-d'))->orderBy('expected_on')->limit(2)->get(['id', 'seq', 'workspace_id']);
+            if ($late->isNotEmpty()) {
+                $first = $late->first();
+                $items[] = $late->count() === 1 ? $this->item('warn', 'inventory', 'Purchase order PO-'.str_pad((string) $first->seq, 4, '0', STR_PAD_LEFT).' should have arrived', 'Book it in', 'inventory.purchases.show', [$first->id])
+                    : $this->item('warn', 'inventory', 'Several purchase orders should have arrived', 'See them', 'inventory.purchases.index', ['workspace' => $first->workspace_id]);
+            }
         }
         if ($this->tools->on('inventory.analytics')) {
             foreach ($workspaces as $workspace) {

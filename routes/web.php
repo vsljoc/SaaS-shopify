@@ -232,10 +232,45 @@ Route::middleware('central')->group(function () {
             Route::get('/reorder', [\App\Http\Controllers\InventoryAnalyticsController::class, 'reorder'])->name('reorder');
             Route::get('/reorder/export', [\App\Http\Controllers\InventoryAnalyticsController::class, 'reorderFile'])->middleware('throttle:10,1,inv-reorder.export')->name('reorder.export');
             Route::put('/reorder/times', [\App\Http\Controllers\InventoryAnalyticsController::class, 'times'])->middleware('throttle:30,1,inv-reorder.times')->name('reorder.times');
+            Route::put('/low-stock-email', [\App\Http\Controllers\InventoryController::class, 'lowMail'])->middleware('throttle:20,1,inv-low-mail')->name('low-mail');
+            Route::prefix('/bundles')->name('bundles.')->group(function () {
+                Route::get('/new', [\App\Http\Controllers\InventoryBundleController::class, 'create'])->name('create');
+                Route::post('/', [\App\Http\Controllers\InventoryBundleController::class, 'store'])->middleware('throttle:60,1,inv-bundles.store')->name('store');
+                Route::get('/{item}', [\App\Http\Controllers\InventoryBundleController::class, 'edit'])->whereNumber('item')->name('edit');
+                Route::put('/{item}', [\App\Http\Controllers\InventoryBundleController::class, 'update'])->whereNumber('item')->middleware('throttle:60,1,inv-bundles.update')->name('update');
+                Route::delete('/{item}', [\App\Http\Controllers\InventoryBundleController::class, 'destroy'])->whereNumber('item')->middleware('throttle:30,1,inv-bundles.destroy')->name('destroy');
+            });
+            Route::prefix('/places')->name('places.')->group(function () {
+                Route::get('/', [\App\Http\Controllers\InventoryPlaceController::class, 'index'])->name('index');
+                Route::post('/', [\App\Http\Controllers\InventoryPlaceController::class, 'store'])->middleware('throttle:20,1,inv-places.store')->name('store');
+                Route::post('/move', [\App\Http\Controllers\InventoryPlaceController::class, 'carry'])->middleware('throttle:60,1,inv-places.carry')->name('carry');
+                Route::get('/{place}', [\App\Http\Controllers\InventoryPlaceController::class, 'show'])->whereNumber('place')->name('show');
+                Route::put('/{place}', [\App\Http\Controllers\InventoryPlaceController::class, 'update'])->whereNumber('place')->middleware('throttle:30,1,inv-places.update')->name('update');
+                Route::post('/{place}/main', [\App\Http\Controllers\InventoryPlaceController::class, 'main'])->whereNumber('place')->middleware('throttle:20,1,inv-places.main')->name('main');
+                Route::delete('/{place}', [\App\Http\Controllers\InventoryPlaceController::class, 'destroy'])->whereNumber('place')->middleware('throttle:20,1,inv-places.destroy')->name('destroy');
+            });
+            Route::prefix('/purchases')->name('purchases.')->group(function () {
+                Route::get('/', [\App\Http\Controllers\InventoryPurchaseController::class, 'index'])->name('index');
+                Route::get('/new', [\App\Http\Controllers\InventoryPurchaseController::class, 'create'])->name('create');
+                Route::post('/', [\App\Http\Controllers\InventoryPurchaseController::class, 'store'])->middleware('throttle:30,1,inv-purchases.store')->name('store');
+                Route::prefix('/{purchase}')->whereNumber('purchase')->group(function () {
+                    Route::get('/', [\App\Http\Controllers\InventoryPurchaseController::class, 'show'])->name('show');
+                    Route::get('/edit', [\App\Http\Controllers\InventoryPurchaseController::class, 'edit'])->name('edit');
+                    Route::put('/', [\App\Http\Controllers\InventoryPurchaseController::class, 'update'])->middleware('throttle:60,1,inv-purchases.update')->name('update');
+                    Route::post('/order', [\App\Http\Controllers\InventoryPurchaseController::class, 'order'])->middleware('throttle:30,1,inv-purchases.order')->name('order');
+                    Route::post('/receive', [\App\Http\Controllers\InventoryPurchaseController::class, 'receive'])->middleware('throttle:60,1,inv-purchases.receive')->name('receive');
+                    Route::post('/close', [\App\Http\Controllers\InventoryPurchaseController::class, 'close'])->middleware('throttle:30,1,inv-purchases.close')->name('close');
+                    Route::get('/file', [\App\Http\Controllers\InventoryPurchaseController::class, 'file'])->middleware('throttle:20,1,inv-purchases.file')->name('file');
+                    Route::delete('/', [\App\Http\Controllers\InventoryPurchaseController::class, 'destroy'])->middleware('throttle:30,1,inv-purchases.destroy')->name('destroy');
+                });
+            });
+            Route::put('/suppliers/{supplier}', [\App\Http\Controllers\InventoryPurchaseController::class, 'updateSupplier'])->whereNumber('supplier')->middleware('throttle:30,1,inv-suppliers.update')->name('suppliers.update');
+            Route::delete('/suppliers/{supplier}', [\App\Http\Controllers\InventoryPurchaseController::class, 'removeSupplier'])->whereNumber('supplier')->middleware('throttle:30,1,inv-suppliers.destroy')->name('suppliers.destroy');
             Route::prefix('/products/{item}')->whereNumber('item')->name('items.')->group(function () {
                 Route::get('/', [\App\Http\Controllers\InventoryController::class, 'show'])->name('show');
                 Route::put('/', [\App\Http\Controllers\InventoryController::class, 'update'])->middleware('throttle:60,1,inv-update')->name('update');
                 Route::post('/stock', [\App\Http\Controllers\InventoryController::class, 'move'])->middleware('throttle:120,1,inv-move')->name('move');
+                Route::post('/place', [\App\Http\Controllers\InventoryController::class, 'carry'])->middleware('throttle:120,1,inv-carry')->name('carry');
                 Route::post('/cost', [\App\Http\Controllers\InventoryController::class, 'cost'])->middleware('throttle:120,1,inv-cost')->name('cost');
                 Route::post('/archive', [\App\Http\Controllers\InventoryController::class, 'archive'])->middleware('throttle:60,1,inv-archive')->name('archive');
             });
@@ -247,6 +282,7 @@ Route::middleware('central')->group(function () {
                 Route::prefix('/{channel}')->whereNumber('channel')->group(function () {
                     Route::get('/', [\App\Http\Controllers\InventoryChannelController::class, 'show'])->name('show');
                     Route::put('/keys', [\App\Http\Controllers\InventoryChannelController::class, 'keys'])->middleware('throttle:10,1,inv-keys')->name('keys');
+                    Route::put('/place', [\App\Http\Controllers\InventoryChannelController::class, 'place'])->middleware('throttle:20,1,inv-channel.place')->name('place');
                     Route::post('/start', [\App\Http\Controllers\InventoryChannelController::class, 'start'])->middleware('throttle:10,1,inv-start')->name('start');
                     Route::post('/pause', [\App\Http\Controllers\InventoryChannelController::class, 'pause'])->middleware('throttle:20,1,inv-pause')->name('pause');
                     Route::post('/resume', [\App\Http\Controllers\InventoryChannelController::class, 'resume'])->middleware('throttle:10,1,inv-resume')->name('resume');

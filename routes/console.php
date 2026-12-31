@@ -166,6 +166,11 @@ Artisan::command('inventory:sync', function (\App\Services\Inventory\ChannelSync
 })->purpose('Look for marketplace orders and bring every connected store and marketplace in step with the shared stock');
 Schedule::command('inventory:sync')->everyFiveMinutes()->withoutOverlapping();
 
+Artisan::command('inventory:low-stock', function (\App\Services\Inventory\LowStock $low): void {
+    $this->info('Emails sent: '.$low->run());
+})->purpose('Tell sellers who asked for it which products ran low or sold out since the last email');
+Schedule::command('inventory:low-stock')->dailyAt('08:00')->timezone(\App\Services\Inventory\Days::ZONE)->withoutOverlapping();
+
 Artisan::command('mcp:prune', function (\App\Services\Mcp\McpKeys $keys, \App\Services\Mcp\McpSignIn $signIn): void {
     $this->info('Deleted '.$keys->prune().' lines of what connected AI apps did and '.$signIn->prune().' ended sign-in records.');
 })->purpose('Delete the activity of connected AI apps past its retention period, and ended sign-in codes and tokens');

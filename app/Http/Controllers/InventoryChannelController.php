@@ -11,7 +11,10 @@ use App\Platform\MarketplaceCatalog;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
+use App\Services\Inventory\Places;
+use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockFiles;
+use App\Services\ToolSwitches;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -67,7 +70,7 @@ final class InventoryChannelController extends Controller
             ? $channel->name.' is set up.' : $channel->name.' is connected. We are reading your listings now; nothing is sent until you start.');
     }
 
-    public function show(Request $r, Channel $channel): View
+    public function show(Request $r, Channel $channel, Places $places, ToolSwitches $tools): View
     {
         $workspace = $this->mine($r, $channel);
         $f = $r->validate(['show' => ['nullable', Rule::in(['differ', 'unlinked', 'errors', 'all'])], 'q' => ['nullable', 'string', 'max:100']]) + ['q' => ''];
@@ -88,7 +91,8 @@ final class InventoryChannelController extends Controller
 
         return view('inventory.channel', $this->shell($r, $workspace) + [
             'channel' => $channel, 'market' => MarketplaceCatalog::find($channel->kind), 'counts' => $counts, 'show' => $show, 'q' => $f['q'] ?? '',
-            'listings' => $listings->with('item')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(40)->withQueryString(),
+            'places' => $tools->on('inventory.places') ? $places->all($channel->workspace_id) : collect(),
+            'listings' => $listings->with('item.parts')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(40)->withQueryString(),
             'skus' => $counts['unlinked'] ? Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->orderBy('name')->limit(1000)->get(['sku', 'name']) : collect(),
             'reading' => ! $channel->isSite() && ! $channel->isByFile() && in_array($channel->status, [Channel::REVIEW, Channel::ACTIVE], true) && ! $channel->last_error && ($channel->listings_read_at === null || $channel->setting('reading')),
         ]);
@@ -110,6 +114,17 @@ final class InventoryChannelController extends Controller
         $this->channels->start($channel, $side, $r->user());
 
         return redirect()->route('inventory.channels.show', $channel->id)->with('status', $channel->name.' now follows your stock.');
+    }
+
+    /** The place its sales are taken from first. */
+    public function place(Request $r, Channel $channel, Places $places): RedirectResponse
+    {
+        $this->mine($r, $channel);
+        $place = $places->find($channel->workspace_id, (int) $r->validate(['place' => ['required', 'integer']], ['place.*' => 'Choose a place.'])['place'])
+            ?? throw ValidationException::withMessages(['place' => 'This place is gone. Choose another one.']);
+        $channel->update(['place_id' => $place->is_main ? null : $place->id]);
+
+        return back()->with('status', 'Sales at '.$channel->name.' come from '.$place->name.' first.');
     }
 
     public function pause(Request $r, Channel $channel): RedirectResponse
@@ -178,12 +193,7 @@ final class InventoryChannelController extends Controller
     {
         $this->mine($r, $channel);
 
-        return $this->csv('stock-'.$channel->name, function ($out) use ($files, $channel): void {
-            fwrite($out, "\xEF\xBB\xBF");
-            foreach ($files->stockRows($channel) as $row) {
-                fputcsv($out, $row, ',', '"', '');
-            }
-        });
+        return SheetDownload::table($r, 'stock-'.$channel->name, ['SKU', 'Product', 'Stock'], fn (): iterable => $files->stockRows($channel));
     }
 
     public function stockSheet(Request $r, Channel $channel, StockFiles $files): StreamedResponse
@@ -191,14 +201,16 @@ final class InventoryChannelController extends Controller
         $this->mine($r, $channel);
         abort_unless($channel->isByFile(), 404);
         $d = $r->validate($this->fileRules() + ['sku_column' => ['nullable', 'string', 'max:100'], 'stock_column' => ['nullable', 'string', 'max:100']], $this->fileMessages());
-        $done = $files->fill($channel, (string) $r->file('file')->get(), $d['sku_column'] ?? null, $d['stock_column'] ?? null);
+        $done = $files->fill($channel, $r->file('file')->getRealPath(), $d['sku_column'] ?? null, $d['stock_column'] ?? null);
         if ($done['filled'] === 0) {
             throw ValidationException::withMessages(['file' => 'None of the SKUs in this sheet is in your stock. The first ones are: '.implode(', ', array_slice($done['unknown'], 0, 5)).'.']);
         }
         // The answer is a file, so the message waits for the next page.
         $r->session()->flash('status', 'Your sheet is ready: '.$done['filled'].' '.Str::plural('row', $done['filled']).' filled in.'.$this->unknown($done['unknown']));
 
-        return $this->csv('stock-sheet-'.$channel->name, static fn ($out) => fwrite($out, $done['csv']));
+        return SheetDownload::answer('stock-sheet-'.$channel->name, $done['type'], static function () use ($done): void {
+            echo $done['file'];
+        });
     }
 
     public function orderFile(Request $r, Channel $channel, StockFiles $files): RedirectResponse
@@ -206,7 +218,7 @@ final class InventoryChannelController extends Controller
         $this->mine($r, $channel);
         abort_unless($channel->isByFile() && $channel->isActive(), 404);
         $r->validate($this->fileRules(), $this->fileMessages());
-        $done = $files->orders($channel, (string) $r->file('file')->get());
+        $done = $files->orders($channel, $r->file('file')->getRealPath());
         $say = [$done['new'].' new '.Str::plural('order', $done['new']).', '.$done['known'].' already known.'];
         $done['early'] ? $say[] = $done['early'].' from before you connected: kept, but not taken off your stock.' : null;
         $done['skipped'] ? $say[] = $done['skipped'].' '.Str::plural('row', $done['skipped']).' without an order number, SKU or quantity skipped.' : null;
@@ -249,26 +261,16 @@ final class InventoryChannelController extends Controller
 
     private function fileRules(): array
     {
-        return ['file' => ['required', 'file', 'max:8192', 'extensions:csv,txt,tsv,xlsx,xls']];
+        return ['file' => ['required', 'file', 'max:8192', 'extensions:csv,txt,tsv,xlsx,xlsm,xls']];
     }
 
     private function fileMessages(): array
     {
-        return ['file.required' => 'Choose a file.', 'file.max' => 'The file may be up to 8 MB.', 'file.extensions' => 'Upload a CSV file.', 'file.uploaded' => 'The file could not be uploaded. It may be too large.'];
+        return ['file.required' => 'Choose a file.', 'file.max' => 'The file may be up to 8 MB.', 'file.extensions' => 'Upload an Excel (.xlsx) or CSV file.', 'file.uploaded' => 'The file could not be uploaded. It may be too large.'];
     }
 
     private function unknown(array $skus): string
     {
         return $skus === [] ? '' : ' Not in your stock: '.implode(', ', array_slice($skus, 0, 8)).(count($skus) > 8 ? ' and '.(count($skus) - 8).' more' : '').'.';
-    }
-
-    /** @param callable(resource): void $write */
-    private function csv(string $name, callable $write): StreamedResponse
-    {
-        return response()->streamDownload(function () use ($write): void {
-            $out = fopen('php://output', 'w');
-            $write($out);
-            fclose($out);
-        }, Str::slug($name).'-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'no-store']);
     }
 }

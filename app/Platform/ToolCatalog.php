@@ -49,6 +49,22 @@ final class ToolCatalog
             'parent' => 'inventory', 'label' => 'Analytics and reorder', 'routes' => ['inventory.analytics', 'inventory.analytics.*', 'inventory.reorder', 'inventory.reorder.*', 'inventory.items.cost'],
             'about' => 'What sells where, what it earns, and when to order again. While off, the numbers are still kept, so nothing is missing later.',
         ],
+        'inventory.purchases' => [
+            'parent' => 'inventory', 'label' => 'Purchase orders', 'routes' => ['inventory.purchases.*', 'inventory.suppliers.*'],
+            'about' => 'Orders at suppliers, and booking in what arrives. While off, open orders stay as they are and are not counted as on their way.',
+        ],
+        'inventory.bundles' => [
+            'parent' => 'inventory', 'label' => 'Bundles and packs', 'routes' => ['inventory.bundles.*'],
+            'about' => 'Products made of other products. While off, nobody can make or change one. Those that exist go on selling and take their parts off the stock.',
+        ],
+        'inventory.places' => [
+            'parent' => 'inventory', 'label' => 'Several warehouses', 'routes' => ['inventory.places.*', 'inventory.items.carry', 'inventory.channels.place'],
+            'about' => 'Stock at more than one place. While off, the screens show one number for all places, and the pieces stay counted where they are.',
+        ],
+        'inventory.alerts' => [
+            'parent' => 'inventory', 'label' => 'Low-stock emails', 'routes' => ['inventory.low-mail'],
+            'about' => 'An email in the morning when products run low, for those who asked for it. While off, none is sent. The warnings inside the tool stay.',
+        ],
         'inventory.amazon' => ['parent' => 'inventory', 'label' => 'Amazon', 'about' => 'Connected directly.'],
         'inventory.flipkart' => ['parent' => 'inventory', 'label' => 'Flipkart', 'about' => 'Connected directly.'],
         'inventory.shopify' => ['parent' => 'inventory', 'label' => 'Shopify', 'about' => 'Connected directly.'],

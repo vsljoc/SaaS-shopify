@@ -20,6 +20,7 @@ use Illuminate\Support\Collection;
  * before a connection count too: they never touched the stock, but they were sales.
  * Profit uses the cost saved with the sale, or today's cost of the product when none was saved. Pieces without
  * any cost are left out of the profit, and "costed" says how many are in it.
+ * A bundle is sold as itself, and costs what its parts cost together.
  */
 final class SalesReport
 {
@@ -127,14 +128,16 @@ final class SalesReport
         [$from, $to] = [$from->utc(), $to->utc()];
         $costs = $db->table('inv_movements')->where('workspace_id', $this->workspaceId)->where('kind', 'sale')->whereNotNull('order_id')->whereNotNull('unit_cost_minor')->whereBetween('happened_at', [$from, $to])
             ->groupBy('order_id', 'item_id')->selectRaw('order_id, item_id, max(unit_cost_minor) as cost');
-        $lines = $db->table('inv_order_lines as l')->join('inv_orders as o', 'o.id', '=', 'l.order_id')->leftJoin('inv_items as i', 'i.id', '=', 'l.item_id')
+        $bundles = $db->table('inv_line_parts as n')->join('inv_order_lines as nl', 'nl.id', '=', 'n.order_line_id')->join('inv_items as ni', 'ni.id', '=', 'n.item_id')->where('nl.workspace_id', $this->workspaceId)
+            ->groupBy('n.order_line_id')->selectRaw('n.order_line_id, case when count(*) = count(case when ni.currency = ? then coalesce(n.unit_cost_minor, ni.cost_minor) end) then sum(n.pieces * coalesce(n.unit_cost_minor, ni.cost_minor)) end as cost', [$this->currency]);
+        $lines = $db->table('inv_order_lines as l')->join('inv_orders as o', 'o.id', '=', 'l.order_id')->leftJoin('inv_items as i', 'i.id', '=', 'l.item_id')->leftJoinSub($bundles, 'b', 'b.order_line_id', '=', 'l.id')
             ->leftJoinSub($costs, 'k', fn ($on) => $on->on('k.order_id', '=', 'l.order_id')->on('k.item_id', '=', 'l.item_id'))
             ->where('o.workspace_id', $this->workspaceId)->where('o.currency', $this->currency)->whereBetween('o.ordered_at', [$from, $to])->when($this->channelId, fn ($q) => $q->where('o.channel_id', $this->channelId))
             ->selectRaw('o.id as order_id, o.channel_id, l.item_id, l.unit_price_minor as price, '
                 ."case when o.status in ('".Order::OPEN."', '".Order::SHIPPED."') then l.quantity - l.cancelled else 0 end as sold, "
                 ."case when o.status = '".Order::RETURNED."' then l.quantity - l.cancelled else 0 end as back, "
                 ."case when o.status = '".Order::CANCELLED."' then l.quantity when o.status = '".Order::WAITING."' then 0 else l.cancelled end as undone, "
-                .'case when i.currency = o.currency then coalesce(k.cost, i.cost_minor) end as cost, '.Days::sql($db, 'o.ordered_at').' as day');
+                .'case when b.order_line_id is not null then b.cost when i.currency = o.currency then coalesce(k.cost, i.cost_minor) end as cost, '.Days::sql($db, 'o.ordered_at').' as day');
 
         return $db->query()->fromSub($lines, 'r');
     }
@@ -148,8 +151,8 @@ final class SalesReport
 
     private function byProduct(string $sort): Builder
     {
-        $rows = $this->sold($this->from, $this->to)->join('inv_items as p', 'p.id', '=', 'r.item_id')->groupBy('r.item_id', 'p.name', 'p.sku', 'p.archived_at', 'p.cost_minor', 'p.currency')
-            ->havingRaw('sum(sold) + sum(back) > 0')->selectRaw('r.item_id, p.name, p.sku, p.archived_at, p.cost_minor, p.currency, '.self::SUMS);
+        $rows = $this->sold($this->from, $this->to)->join('inv_items as p', 'p.id', '=', 'r.item_id')->groupBy('r.item_id', 'p.name', 'p.sku', 'p.archived_at', 'p.cost_minor', 'p.currency', 'p.is_bundle')
+            ->havingRaw('sum(sold) + sum(back) > 0')->selectRaw('r.item_id, p.name, p.sku, p.archived_at, p.cost_minor, p.currency, p.is_bundle, '.self::SUMS);
         match ($sort) {
             'pieces' => $rows->orderByRaw('sum(sold) desc'),
             'slow' => $rows->orderByRaw('sum(sold) asc'),

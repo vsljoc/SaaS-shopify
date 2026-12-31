@@ -149,7 +149,8 @@ final class Channels
             }
         }
         if ($side === self::THEIRS) {
-            foreach ($this->differences($channel)->whereNotNull('inv_listings.quantity')->with('item')->lazyById(200, 'inv_listings.id', 'id') as $listing) {
+            // What a bundle can offer comes from its parts, so there its number is not asked.
+            foreach ($this->differences($channel)->where('inv_items.is_bundle', false)->whereNotNull('inv_listings.quantity')->with('item')->lazyById(200, 'inv_listings.id', 'id') as $listing) {
                 $this->book->setTo($listing->item_id, max(0, $listing->quantity) + $listing->item->buffer, ['channel_id' => $channel->id, 'user_id' => $user->id, 'note' => 'Number of '.$channel->name]);
             }
         } elseif (! $channel->isSite()) {

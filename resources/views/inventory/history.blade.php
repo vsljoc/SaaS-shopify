@@ -7,7 +7,7 @@
     <div class="field field--short"><label class="sr-only" for="hi-kind">Reason</label><select class="select" id="hi-kind" name="kind" data-autosubmit><option value="">Every reason</option>@foreach (\App\Models\Inventory\Movement::LABELS as $key => $label)<option value="{{ $key }}" @selected($filters['kind'] === $key)>{{ $label }}</option>@endforeach</select></div>
     <div class="field field--short"><label class="sr-only" for="hi-ch">Store or marketplace</label><select class="select" id="hi-ch" name="channel" data-autosubmit><option value="">All channels</option>@foreach ($channels as $id => $name)<option value="{{ $id }}" @selected((int) $filters['channel'] === $id)>{{ $name }}</option>@endforeach</select></div>
     <noscript><button class="btn btn--secondary">Show</button></noscript>
-    @if ($movements->total())<a class="btn btn--ghost" href="{{ route('inventory.history.export', array_filter(['workspace' => $workspace->id, 'kind' => $filters['kind'], 'channel' => $filters['channel']])) }}">Download as CSV</a>@endif
+    @if ($movements->total())@include('inventory.partials.downloads', ['to' => 'inventory.history.export', 'with' => array_filter(['workspace' => $workspace->id, 'kind' => $filters['kind'], 'channel' => $filters['channel']])])@endif
 </form>
 @if ($movements->isEmpty())
     <p class="cal-empty">Nothing yet.</p>

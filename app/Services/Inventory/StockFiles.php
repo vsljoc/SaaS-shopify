@@ -8,17 +8,22 @@ use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
 use App\Models\Inventory\Listing;
 use App\Models\Inventory\Order;
+use App\Support\XlsxFile;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Throwable;
 
 /**
  * Marketplaces without an open connection: their own stock sheet goes in and comes back with our numbers, and
- * their order file is read like orders from an API. CSV only; column names are recognised or typed in.
+ * their order file is read like orders from an API. Excel (.xlsx) or CSV; column names are recognised or typed in.
  */
 final class StockFiles
 {
     public const MAX_ROWS = 20000;
+
+    /** The names of the columns stand somewhere in these first rows. */
+    private const TOP = 15;
 
     private const SKU = ['sku', 'seller sku', 'seller sku code', 'sku id', 'sku code', 'seller sku id', 'supplier sku', 'style id', 'product sku', 'item sku', 'skuid', 'vendor sku'];
     private const STOCK = ['stock', 'inventory', 'quantity', 'qty', 'available stock', 'your stock count', 'stock count', 'stock quantity', 'available quantity', 'inventory count', 'new stock', 'updated stock', 'inventory quantity'];
@@ -33,35 +38,45 @@ final class StockFiles
 
     public function __construct(private readonly StockBook $book, private readonly OrderBook $orders, private readonly ChannelSync $sync) {}
 
-    /** Every product with what may be sold. @return iterable<list<string>> */
+    /** Every product with what may be sold: SKU, name, pieces. @return iterable<array{0: string, 1: string, 2: int}> */
     public function stockRows(Channel $channel): iterable
     {
-        yield ['SKU', 'Product', 'Stock'];
         $names = $this->skuNames($channel);
-        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->orderBy('name')->orderBy('id')->lazy(500) as $item) {
-            yield [self::safe($names[$item->id] ?? $item->sku), self::safe($item->name), (string) $item->available()];
+        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->with('parts')->orderBy('name')->orderBy('id')->lazy(500) as $item) {
+            yield [$names[$item->id] ?? $item->sku, $item->name, $item->available()];
         }
     }
 
     /**
      * The marketplace's own sheet with the stock column filled in; every other cell stays as it was.
      *
-     * @return array{csv: string, filled: int, unknown: list<string>}
+     * @param  string  $path  the uploaded file
+     * @return array{file: string, type: string, filled: int, unknown: list<string>}
      */
-    public function fill(Channel $channel, string $csv, ?string $skuColumn = null, ?string $stockColumn = null): array
+    public function fill(Channel $channel, string $path, ?string $skuColumn = null, ?string $stockColumn = null): array
     {
-        [$rows, $delimiter] = $this->read($csv);
-        [$head, $at] = $this->header($rows, ['sku' => $skuColumn ? [$skuColumn] : self::SKU, 'stock' => $stockColumn ? [$stockColumn] : self::STOCK], ['sku', 'stock']);
-        $stock = [];
-        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->lazyById(500) as $item) {
-            $stock[mb_strtolower($item->sku)] = $item->available();
-        }
-        // A listing with its own SKU follows the product it is linked to.
-        foreach ($channel->listings()->live()->whereNotNull('item_id')->with('item')->get() as $listing) {
-            $stock[mb_strtolower($listing->sku)] = $listing->item->available();
-        }
+        $names = ['sku' => $skuColumn ? [$skuColumn] : self::SKU, 'stock' => $stockColumn ? [$stockColumn] : self::STOCK];
+        $stock = $this->offered($channel);
         $filled = 0;
         $unknown = [];
+        if ($excel = $this->excel($path)) {
+            return $this->reading(function () use ($excel, $names, $stock): array {
+                [$part, $rows, , $at] = $this->sheet($excel, $names, ['sku', 'stock']);
+                $numbers = $unknown = [];
+                foreach ($rows as $n => $row) {
+                    $sku = $row[$at['sku']] ?? '';
+                    if (isset($stock[mb_strtolower($sku)])) {
+                        $numbers[$n] = $stock[mb_strtolower($sku)];
+                    } elseif ($sku !== '') {
+                        $unknown[] = $sku;
+                    }
+                }
+
+                return ['file' => $numbers === [] ? '' : $excel->withNumbers($part, $at['stock'], $numbers), 'type' => $excel->hasMacros() ? 'xlsm' : 'xlsx', 'filled' => count($numbers), 'unknown' => array_values(array_unique($unknown))];
+            });
+        }
+        [$rows, $delimiter] = $this->read((string) file_get_contents($path));
+        [$head, $at] = $this->header($rows, $names, ['sku', 'stock']);
         foreach ($rows as $i => $row) {
             $sku = trim($row[$at['sku']] ?? '');
             if ($i <= $head || $sku === '') {
@@ -81,18 +96,24 @@ final class StockFiles
         }
         rewind($out);
 
-        return ['csv' => (string) stream_get_contents($out), 'filled' => $filled, 'unknown' => array_values(array_unique($unknown))];
+        return ['file' => (string) stream_get_contents($out), 'type' => 'csv', 'filled' => $filled, 'unknown' => array_values(array_unique($unknown))];
     }
 
     /**
      * Orders from a file. The same file twice changes nothing.
      *
+     * @param  string  $path  the uploaded file
      * @return array{new: int, known: int, early: int, unknown: list<string>, skipped: int}
      */
-    public function orders(Channel $channel, string $csv): array
+    public function orders(Channel $channel, string $path): array
     {
-        [$rows] = $this->read($csv);
-        [$head, $at] = $this->header($rows, ['sku' => self::SKU] + self::ORDER, ['sku', 'id', 'quantity']);
+        [$names, $needed] = [['sku' => self::SKU] + self::ORDER, ['sku', 'id', 'quantity']];
+        if ($excel = $this->excel($path)) {
+            [, $rows, $head, $at] = $this->reading(fn (): array => $this->sheet($excel, $names, $needed));
+        } else {
+            [$rows] = $this->read((string) file_get_contents($path));
+            [$head, $at] = $this->header($rows, $names, $needed);
+        }
         $orders = [];
         $skipped = 0;
         foreach ($rows as $i => $row) {
@@ -136,13 +157,86 @@ final class StockFiles
         return preg_match('/-?\d+(\.\d+)?/', str_replace(',', '', $text), $m) === 1 ? (float) $m[0] : 0.0;
     }
 
+    /** What this channel may be offered, by the SKU in lower case. @return array<string, int> */
+    private function offered(Channel $channel): array
+    {
+        $stock = [];
+        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->with('parts')->lazyById(500) as $item) {
+            $stock[mb_strtolower($item->sku)] = $item->available();
+        }
+        // A listing with its own SKU follows the product it is linked to.
+        foreach ($channel->listings()->live()->whereNotNull('item_id')->with('item.parts')->get() as $listing) {
+            $stock[mb_strtolower($listing->sku)] = $listing->item->available();
+        }
+
+        return $stock;
+    }
+
+    /** The Excel file, or null when it is a text file. */
+    private function excel(string $path): ?XlsxFile
+    {
+        $first = (string) file_get_contents($path, length: 8);
+        if (XlsxFile::isOld($first)) {
+            throw ValidationException::withMessages(['file' => 'This is an old Excel file (.xls), or one with a password. In Excel choose File → Save as → Excel Workbook (.xlsx), without a password, and upload that file.']);
+        }
+
+        return XlsxFile::is($first) ? $this->reading(static fn (): XlsxFile => new XlsxFile($path)) : null;
+    }
+
+    /** What is wrong with the file is said under the file. */
+    private function reading(callable $work): mixed
+    {
+        try {
+            return $work();
+        } catch (RuntimeException $e) {
+            throw ValidationException::withMessages(['file' => $e->getMessage()]);
+        }
+    }
+
+    /**
+     * The first sheet that has the columns we need: many of these files begin with a sheet of instructions.
+     *
+     * @return array{0: string, 1: array<int, array<int, string>>, 2: int, 3: array<string, int>} part of the file, its rows by number (only these columns), row of the names, columns
+     */
+    private function sheet(XlsxFile $file, array $names, array $needed): array
+    {
+        foreach (array_keys($file->sheets()) as $part) {
+            $top = [];
+            foreach ($file->rows($part) as $n => $row) {
+                $top[$n] = $row;
+                if (count($top) === self::TOP) {
+                    break;
+                }
+            }
+            if (! $found = $this->find($top, $names, $needed)) {
+                continue;
+            }
+            [$head, $at] = $found;
+            $rows = [];
+            foreach ($file->rows($part) as $n => $row) {
+                $row = $n > $head ? array_intersect_key($row, array_flip($at)) : [];
+                if ($row !== []) {
+                    $rows[$n] = $row;
+                    $this->notTooMany(count($rows));
+                }
+            }
+
+            return [$part, $rows, $head, $at];
+        }
+        $this->missing($needed);
+    }
+
+    private function notTooMany(int $rows): void
+    {
+        if ($rows > self::MAX_ROWS) {
+            throw ValidationException::withMessages(['file' => 'This file has more than '.number_format(self::MAX_ROWS).' rows. Split it and upload the parts.']);
+        }
+    }
+
     /** @return array{0: list<list<string>>, 1: string} rows and the separator the file uses */
     private function read(string $csv): array
     {
         $csv = preg_replace('/^\xEF\xBB\xBF/', '', $csv);
-        if (str_starts_with($csv, "PK\x03\x04") || str_starts_with($csv, "\xD0\xCF\x11\xE0")) {
-            throw ValidationException::withMessages(['file' => 'This is an Excel file. Open it, choose File → Save as → CSV, and upload that file.']);
-        }
         if (! mb_check_encoding($csv, 'UTF-8')) {
             $csv = mb_convert_encoding($csv, 'UTF-8', 'Windows-1252');
         }
@@ -154,9 +248,7 @@ final class StockFiles
         $rows = [];
         while (($row = fgetcsv($in, null, $delimiter, '"', '')) !== false) {
             $rows[] = array_map('strval', $row);
-            if (count($rows) > self::MAX_ROWS) {
-                throw ValidationException::withMessages(['file' => 'This file has more than '.number_format(self::MAX_ROWS).' rows. Split it and upload the parts.']);
-            }
+            $this->notTooMany(count($rows));
         }
 
         return [$rows, $delimiter];
@@ -171,8 +263,14 @@ final class StockFiles
      */
     private function header(array $rows, array $names, array $needed): array
     {
+        return $this->find($rows, $names, $needed) ?? $this->missing($needed);
+    }
+
+    /** @return array{0: int, 1: array<string, int>}|null */
+    private function find(array $rows, array $names, array $needed): ?array
+    {
         $clean = static fn (string $cell): string => trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($cell)));
-        foreach (array_slice($rows, 0, 15, true) as $i => $row) {
+        foreach (array_slice($rows, 0, self::TOP, true) as $i => $row) {
             $cells = array_map($clean, $row);
             $at = [];
             foreach ($names as $name => $words) {
@@ -188,6 +286,13 @@ final class StockFiles
                 return [$i, $at];
             }
         }
+
+        return null;
+    }
+
+    /** @param list<string> $needed */
+    private function missing(array $needed): never
+    {
         $words = ['sku' => 'SKU', 'stock' => 'stock', 'id' => 'order number', 'quantity' => 'quantity'];
         throw ValidationException::withMessages(['file' => 'We need columns for '.implode(', ', array_map(static fn (string $n): string => $words[$n], $needed)).' and could not find them all in this file. Check the column names in its first rows.']);
     }

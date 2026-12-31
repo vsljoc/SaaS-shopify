@@ -100,8 +100,8 @@ final class FindController extends Controller
     private function stock(array $workspaces, string $like): array
     {
         return $this->db()->table('inv_items')->whereIn('workspace_id', $workspaces)->whereNull('archived_at')
-            ->where(fn ($q) => $q->whereRaw("lower(name) like ? escape '!'", [$like])->orWhereRaw("lower(sku) like ? escape '!'", [$like]))->orderBy('name')->limit(self::EACH)->get(['id', 'name', 'sku', 'on_hand'])
-            ->map(fn (object $i): array => ['kind' => 'Stock', 'title' => $i->name, 'about' => $i->sku.' · '.$i->on_hand.' on hand', 'url' => route('inventory.items.show', $i->id)])->all();
+            ->where(fn ($q) => $q->whereRaw("lower(name) like ? escape '!'", [$like])->orWhereRaw("lower(sku) like ? escape '!'", [$like]))->orderBy('name')->limit(self::EACH)->get(['id', 'name', 'sku', 'on_hand', 'is_bundle'])
+            ->map(fn (object $i): array => ['kind' => 'Stock', 'title' => $i->name, 'about' => $i->sku.' · '.($i->is_bundle ? 'bundle' : $i->on_hand.' on hand'), 'url' => route('inventory.items.show', $i->id)])->all();
     }
 
     private function meetings(int $userId, array $managed, string $like): array

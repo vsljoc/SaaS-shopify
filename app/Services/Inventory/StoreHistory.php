@@ -35,7 +35,7 @@ final class StoreHistory
         StoreOrder::STATUS_RETURNED => Order::RETURNED, StoreOrder::STATUS_CANCELLED => Order::CANCELLED,
     ];
 
-    public function __construct(private readonly StockBook $book, private readonly StockChangeRepository $changes) {}
+    public function __construct(private readonly StockBook $book, private readonly StockChangeRepository $changes, private readonly Bundles $bundles) {}
 
     /** True when everything is done, false when the time was up. Call it after SiteStock::run(). */
     public function run(Channel $channel, Tenant $site, float $until): bool
@@ -100,6 +100,7 @@ final class StoreHistory
             }
             foreach (array_chunk($rows, 500) as $chunk) {
                 OrderLine::query()->insert($chunk);
+                $this->bundles->remember(static fn ($lines) => $lines->whereIn('l.order_id', array_unique(array_column($chunk, 'order_id'))));
             }
         });
 

@@ -11,14 +11,16 @@ use App\Models\Inventory\Movement;
 use App\Models\Inventory\Order;
 use App\Models\Inventory\OrderLine;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Query\Builder;
 
 /**
  * Orders of every channel, and what they take off the shared stock. An order can be recorded any number of
  * times: each line remembers how many pieces it has taken (`taken`), so only the difference moves the stock.
+ * A line of a bundle takes the parts of the bundle instead (Bundles).
  */
 final class OrderBook
 {
-    public function __construct(private readonly StockBook $book) {}
+    public function __construct(private readonly StockBook $book, private readonly Bundles $bundles) {}
 
     // ---- Marketplaces and files ---------------------------------------------------------------
 
@@ -55,7 +57,9 @@ final class OrderBook
                         $unknown[] = $l['sku'];
                     }
                 }
+                $linked = $line->item_id !== null && $line->isDirty('item_id');
                 $line->save();
+                $linked ? $this->remember($line) : null;
                 $lines->put($line->external_id, $line);
                 $states[$line->external_id] = $status;
                 $this->settle($channel, $order, $line, $status);
@@ -84,6 +88,7 @@ final class OrderBook
                     $line->taken = $order->counted ? $this->wanted($line, $order->status) : 0;
                 }
                 $line->save();
+                $this->remember($line);
                 $this->settle($channel, $order, $line, $order->status);
             });
         }
@@ -95,7 +100,7 @@ final class OrderBook
     public function storeSale(Channel $channel, Listing $listing, object $row): void
     {
         $pieces = -(int) $row->quantity;
-        $order = null;
+        $order = $line = null;
         if ($row->order_id !== null) {
             $order = Order::query()->firstOrCreate(['channel_id' => $channel->id, 'external_id' => (string) $row->order_id], [
                 'workspace_id' => $channel->workspace_id, 'number' => (string) $row->order_number, 'status' => Order::OPEN, 'ordered_at' => $row->created_at,
@@ -104,10 +109,11 @@ final class OrderBook
                 ['workspace_id' => $channel->workspace_id, 'item_id' => $listing->item_id, 'listing_id' => $listing->id, 'sku' => $listing->sku, 'title' => $listing->title, 'quantity' => 0]);
             // Not linked to a product: nothing is taken now, but it is as soon as the owner links it (adopt).
             $line->fill(['quantity' => $line->quantity + $pieces, 'taken' => $line->taken + ($listing->item_id !== null ? $pieces : 0), 'unit_price_minor' => (int) $row->unit_price_minor])->save();
+            $line->item_id !== null ? $this->remember($line) : null;
             $order->increment('total_minor', $pieces * (int) $row->unit_price_minor);
         }
         if ($listing->item_id !== null) {
-            $this->book->move($listing->item_id, Movement::SALE, -$pieces, ['channel_id' => $channel->id, 'order_id' => $order?->id,
+            $this->move($line, $listing->item_id, Movement::SALE, -$pieces, ['channel_id' => $channel->id, 'order_id' => $order?->id,
                 'unit_price_minor' => $row->unit_price_minor, 'happened_at' => CarbonImmutable::parse($row->created_at)]);
         }
     }
@@ -125,7 +131,7 @@ final class OrderBook
             }
         }
         if ($listing->item_id !== null) {
-            $this->book->move($listing->item_id, Movement::CANCELLED, $pieces, ['channel_id' => $channel->id, 'order_id' => $order?->id, 'happened_at' => CarbonImmutable::parse($row->created_at)]);
+            $this->move($line, $listing->item_id, Movement::CANCELLED, $pieces, ['channel_id' => $channel->id, 'order_id' => $order?->id, 'happened_at' => CarbonImmutable::parse($row->created_at)]);
         }
     }
 
@@ -166,7 +172,7 @@ final class OrderBook
             return;
         }
         $line->update(['taken' => $line->taken + $take]);
-        $this->book->move($line->item_id, $take > 0 ? Movement::SALE : Movement::CANCELLED, -$take, [
+        $this->move($line, $line->item_id, $take > 0 ? Movement::SALE : Movement::CANCELLED, -$take, [
             'channel_id' => $channel->id, 'order_id' => $order->id, 'unit_price_minor' => $line->unit_price_minor, 'happened_at' => $take > 0 ? $order->ordered_at : now(),
         ]);
         // The marketplace changed its own number too, so the last one we sent says nothing any more: send it again,
@@ -176,6 +182,24 @@ final class OrderBook
             $known = collect([$listing?->sent_at, $channel->listings_read_at])->filter()->max();
             $listing?->update(['shown' => max(0, $listing->lastShown() - ($known === null || $order->ordered_at->greaterThan($known) ? $take : 0)), 'quantity' => null]);
         }
+    }
+
+    /** Moves the product of a line, or the parts it is a bundle of. */
+    private function move(?OrderLine $line, int $itemId, string $kind, int $quantity, array $details): void
+    {
+        $parts = $this->bundles->taken($line?->id, $itemId);
+        if ($parts === []) {
+            $this->book->move($itemId, $kind, $quantity, $details);
+        }
+        foreach ($parts as $id => $pieces) {
+            // The price belongs to the bundle, not to one of its parts.
+            $this->book->move($id, $kind, $quantity * $pieces, ['unit_price_minor' => null] + $details);
+        }
+    }
+
+    private function remember(OrderLine $line): void
+    {
+        $this->bundles->remember(static fn (Builder $lines) => $lines->where('l.id', $line->id));
     }
 
     /** How many pieces the line should have taken. A return gives none back: the seller checks the pieces first. */

@@ -95,6 +95,10 @@ body.tool { --control: #aebac6; --edge: #dfe5ec; --r-ctl: 8px; --amber: #c98a00;
 @keyframes ring-out { 0%, 60% { box-shadow: 0 0 0 5px var(--sky-pale), 0 0 0 8px var(--focus); background-color: var(--sky-pale); } 100% { box-shadow: 0 0 0 5px transparent, 0 0 0 8px transparent; } }
 .tool .is-new.is-flush { animation-name: ring-out; }
 @media (max-width: 749px) { .tool .is-new:is(tr, li) { animation-name: ring-out; } }
+/* Neighbours share one mark: two rings would lie on top of each other. */
+@keyframes ring-sides { 0%, 60% { box-shadow: -5px 0 0 var(--sky-pale), 5px 0 0 var(--sky-pale), -8px 0 0 var(--focus), 8px 0 0 var(--focus); background-color: var(--sky-pale); } 100% { box-shadow: -5px 0 0 transparent, 5px 0 0 transparent, -8px 0 0 transparent, 8px 0 0 transparent; } }
+.tool .is-new.is-flush:has(+ .is-new), .tool .is-new + .is-new.is-flush { animation-name: ring-sides; border-radius: 0; }
+@media (max-width: 749px) { .tool .is-new:is(tr, li):has(+ .is-new), .tool .is-new + .is-new:is(tr, li) { animation-name: ring-sides; border-radius: 0; } }
 .tool main :target { scroll-margin: 80px; }
 
 /* ---------- Notes at the foot of the screen ---------- */
@@ -238,6 +242,7 @@ body.tool { --control: #aebac6; --edge: #dfe5ec; --r-ctl: 8px; --amber: #c98a00;
 @media (prefers-reduced-motion: reduce) { .tool .is-new { outline: 3px solid var(--focus); outline-offset: -3px; } }
 @media (prefers-reduced-motion: reduce) { .tool .is-new.is-flush { outline-offset: 5px; } }
 @media (prefers-reduced-motion: reduce) and (max-width: 749px) { .tool .is-new:is(tr, li) { outline-offset: 5px; } }
+@media (prefers-reduced-motion: reduce) { .tool .is-new:has(+ .is-new), .tool .is-new + .is-new { outline-offset: -3px; } }
 
 .tool .alert--info { background: var(--info-bg); color: var(--info); }
 

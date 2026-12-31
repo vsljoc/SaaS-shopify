@@ -72,6 +72,7 @@ abstract class InventoryTestCase extends TestCase
         (require database_path('migrations/2026_12_07_000001_create_platform_settings_table.php'))->up();
         (require database_path('migrations/2027_01_07_000001_create_inventory_tables.php'))->up();
         (require database_path('migrations/2027_01_09_000001_add_inventory_reorder_settings.php'))->up();
+        (require database_path('migrations/2027_01_10_000001_create_inventory_control_tables.php'))->up();
         $this->createSitesTable();
         Carbon::setTestNow(Carbon::parse(self::NOW, 'UTC'));
         Queue::fake();
@@ -170,7 +171,7 @@ abstract class InventoryTestCase extends TestCase
     {
         foreach (Item::query()->get() as $item) {
             $this->assertSame($item->on_hand, (int) Movement::query()->where('item_id', $item->id)->sum('quantity'), $item->sku);
-            $this->assertSame($item->on_hand, Movement::query()->where('item_id', $item->id)->orderByDesc('id')->value('balance'), $item->sku);
+            $this->assertSame($item->on_hand, (int) Movement::query()->where('item_id', $item->id)->orderByDesc('id')->value('balance'), $item->sku);
         }
     }
 

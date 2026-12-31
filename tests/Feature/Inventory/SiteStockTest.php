@@ -79,7 +79,7 @@ final class SiteStockTest extends TestCase
         DB::statement('set search_path to '.self::$schemas[0]);
         $this->owner = User::query()->findOrFail(self::$ownerId);
         // Every test starts with no inventory and empty, live stores.
-        DB::statement('truncate inv_settings, inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
+        DB::statement('truncate inv_purchase_lines, inv_purchases, inv_suppliers, inv_line_parts, inv_item_parts, inv_place_stock, inv_places, inv_settings, inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
         DB::table('tenants')->update(['status' => 'active']);
         foreach (self::$stores as $id) {
             TenantScope::run(Tenant::query()->findOrFail($id), fn () => DB::connection('tenant')->statement('truncate site_products, carts, orders, customers, stock_changes cascade'));

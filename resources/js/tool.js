@@ -20,6 +20,10 @@
  *   data-confirm-off="…" (form) asks first when a tick was taken away, and names what goes off
  *   data-taken-say="…"   other words for "taken"             data-among="pages[]" one of the boxes ticked under that name
  *   data-limits='[["kind","closure",500,500,"…"]]'  from … to …, by another answer
+ *   data-differs="name"  other than that field               data-need-any="…"    at least one of the fields that say this
+ *   data-decides="a b"   when this changes, what the server said about a and b is forgotten (it is asked again)
+ *   data-pieces          a number of what its label names: summed up as "3 × Mug"
+ *   data-listed="…"      one of its datalist (empty: say its name, but let the server judge); fills [cost] of its row
  *   on a group of ticks:  data-need-one="…"  at least one     data-need-count='[["kind","round_robin",2,50,"…"]]'  so many, by another answer
  *   on a day's hours (data-ranges):  data-empty="…"  not without hours     data-night  may go past midnight
  *
@@ -202,6 +206,22 @@ const parts = (form) => $$('[data-when]', form).forEach((el) => {
   if (el.hasAttribute('data-when-only')) $$('input, select, textarea', el).forEach((i) => { i.disabled = el.hidden; });
 });
 
+/** The choice of a field with a list that has been typed in, such as the product with this SKU. */
+const offered = (el) => Array.from(el.list?.options || []).find((o) => o.value.toLowerCase() === el.value.trim().toLowerCase());
+/** Says what the chosen one is called, and fills in what is known about it. */
+function tell(el, fill = true) {
+  const option = offered(el);
+  let name = $('.told', el.parentElement);
+  if (!name && !option) return;
+  if (!name) { name = make('<span class="msg told"></span>'); el.after(name); }
+  name.hidden = !option;
+  name.textContent = option ? option.label : '';
+  const cost = fill && option?.dataset.cost && $('input[name$="[cost]"]', el.closest('[data-rep-row]') || el.parentElement);
+  if (cost && cost.value === '') { cost.value = option.dataset.cost; cost.dispatchEvent(new Event('input', { bubbles: true })); }
+}
+document.addEventListener('input', (e) => { if (e.target.dataset?.listed !== undefined) tell(e.target); });
+$$('[data-listed]').forEach((el) => tell(el, false));
+
 /** What is wrong with an answer, in plain words; '' when nothing is. */
 function problem(el) {
   const d = el.dataset;
@@ -235,6 +255,7 @@ function problem(el) {
     const hours = rangeProblem(el);
     const row = d.rowFull !== undefined && el.closest('[data-rep-row]');
     const needed = el.required || (d.needIf && counts(el)) || (row && $$('input, select', row).some((i) => i.value.trim() !== ''));
+    if (d.needAny && $$('[data-need-any]', el.form)[0] === el && $$('[data-need-any]', el.form).every((i) => i.value.trim() === '')) return d.needAny;
     return hours || (needed ? d.miss || (el.tagName === 'SELECT' ? 'Choose one to go on' : 'This is still empty') : '');
   }
   if (v.typeMismatch) return d.wrong || (el.type === 'email' ? 'Write a full email address, like name@shop.in' : 'Write the full address, starting with https://');
@@ -247,6 +268,8 @@ function problem(el) {
   if (v.stepMismatch) return el.type === 'number' ? (Number(el.step || 1) === 1 ? 'Whole numbers only' : `In steps of ${el.step}`) : d.wrong || 'Choose a full step of the clock';
   if (d.listMin && counts(el) && text.split(',').filter((p) => p.trim()).length < Number(d.listMin)) return d.wrong || `At least ${d.listMin}, separated by commas`;
   if (d.noTwice !== undefined && $$('[data-no-twice]', el.form).some((o) => o !== el && (o.compareDocumentPosition(el) & 4) && o.value.trim().toLowerCase() === text.toLowerCase())) return `“${text}” is there twice`;
+  if (d.listed && !offered(el)) return d.listed;
+  if (d.differs) { const other = near(el, d.differs); if (other && other.value.trim().toLowerCase() === text.toLowerCase()) return d.wrong; }
   if (d.taken && JSON.parse(d.taken).some((t) => String(t).toLowerCase() === text.toLowerCase())) return d.takenSay || `You already have “${text}”. Write another one`;
   if (d.among && !$$('input:checked', el.form).some((c) => c.name === d.among && c.value === el.value)) return d.wrong;
   const limit = JSON.parse(d.limits || '[]').find(([name, value]) => valueOf(el.form, name) === value);
@@ -284,6 +307,7 @@ function watch(el) {
 const said = new WeakMap();      // where the words of a field stand
 const looked = new WeakSet();    // fields the person has been at
 const refused = new WeakMap();   // what the server said, until the answer changes
+const about = new WeakMap();     // and which answer it was about: a list has no field of its own, its first row says it
 let count = 0;
 const lead = (el) => (el.type === 'radio' ? $$('input[type="radio"]', el.form).find((r) => r.name === el.name) : el);
 const group = (el) => (['radio', 'checkbox'].includes(el.type) && !el.closest('.switch') ? el.closest('[data-need-one], [data-need-count], fieldset, [role="radiogroup"], .choices') || el.closest('label') : null);
@@ -333,13 +357,27 @@ function point(bad) {
   part.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
+/** Forgets what the server said where it may no longer hold. It is asked again before anything is saved. */
+function forget(form, over) {
+  answers(form).forEach((o) => {
+    const key = about.get(lead(o));
+    if (key === undefined || !refused.has(lead(o)) || !over(key, dotted(o.name))) return;
+    refused.delete(lead(o));
+    if (looked.has(o)) look(o); else say(o, '');
+  });
+}
+
 const strict = (el) => el?.form && el.name && saves(el.form) && !el.closest('[data-unchecked]');
 const waits = new WeakMap();
 function typed(e) {
   const el = e.target;
+  // A row was added or taken away.
+  if (el.matches?.('form') && saves(el)) { forget(el, (key, own) => key !== own); jobOf(el)?.count(); return; }
   if (el.form && e.type === 'change') parts(el.form);
   if (!strict(el)) return;
   refused.delete(lead(el));
+  const decides = (el.dataset.decides || '').split(' ').filter(Boolean);
+  forget(el.form, (key, own) => (key !== own && (dotted(el.name) + '.').startsWith(key + '.')) || decides.some((d) => (key + '.').startsWith(d + '.')));
   // What the last page said about this answer no longer holds.
   $$('.error', el.closest('.field') || el.parentElement).forEach((p) => { p.hidden = true; });
   if (!said.has(lead(el))) el.removeAttribute('aria-invalid');
@@ -413,6 +451,7 @@ async function accepted(form, box = form, again = true) {
     if (!el) { if (box === form) lost.push(words[0]); return; }
     if (box !== form && !box.contains(el)) return;
     refused.set(lead(el), words[0]);
+    about.set(lead(el), key);
     bad.push(el);
   });
   $('.form-say', form)?.remove();
@@ -528,24 +567,36 @@ function ring() {
 /* ---------- Jobs that slide in ---------- */
 const jobs = new Map();
 const jobOf = (el) => { const box = el?.closest?.('.is-in-job'); return box ? jobs.get(box) : null; };
+/** The words of a label without the hint below them. */
+const plain = (label) => { const copy = label?.cloneNode(true); if (copy) $$('.hint', copy).forEach((h) => h.remove()); return copy?.textContent.trim(); };
 const words = (step) => {
   const out = [];
   const seen = new Set();
+  // Rows of "product, how many" read as one thing each.
+  $$('[data-rep-row]', step).forEach((row) => {
+    const what = $('[data-listed]', row);
+    if (!what) return;
+    answers(row).forEach((el) => seen.add(el.name));
+    const many = $('input[name$="[pieces]"]', row)?.value;
+    if (what.value.trim() !== '') out.push(`${many ? `${many} × ` : ''}${offered(what)?.label || what.value.trim()}`);
+  });
   answers(step).forEach((el) => {
     if (el.closest('[data-hush]') || seen.has(el.name)) return;
     if (el.type === 'radio' || el.type === 'checkbox') {
       if (!el.checked) return;
       const box = el.closest('label');
-      out.push(el.dataset.say || $('.choice__title, b, strong', box || el.parentElement)?.textContent.trim() || (box || $(`label[for="${el.id}"]`))?.textContent.trim());
+      out.push(el.dataset.say || $('.choice__title, b, strong', box || el.parentElement)?.textContent.trim() || plain(box || $(`label[for="${el.id}"]`)));
     } else if (el.value.trim() === '') return;
     else if (el.type === 'password') out.push('••••');
     else if (el.type === 'file') out.push(Array.from(el.files).map((f) => f.name).join(', '));
+    else if (el.dataset.pieces !== undefined) out.push(`${el.value} × ${$(`label[for="${el.id}"]`)?.firstChild?.textContent.trim() || ''}`);
     else if (el.type === 'number' && !el.closest('.input-affix')) out.push(`${((el.id && $(`label[for="${el.id}"]`)) || el.closest('label'))?.firstChild?.textContent.trim() || ''} ${el.value}`.trim());
     else if (el.tagName === 'SELECT') out.push(el.selectedOptions[0]?.textContent.trim());
     else { const affix = el.closest('.input-affix'); const v = ['date'].includes(el.type) ? day(el.value) : el.value.trim(); out.push(affix ? affix.textContent.trim() === '₹' ? '₹' + v : `${v} ${affix.textContent.trim()}` : v.length > 70 ? v.slice(0, 68) + '…' : v); }
     if (el.type !== 'checkbox') seen.add(el.name);
   });
-  return out.filter(Boolean).slice(0, 8).join(', ');
+  const all = out.filter(Boolean);
+  return all.slice(0, 8).join(', ') + (all.length > 8 ? ` and ${all.length - 8} more` : '');
 };
 
 class Job {
@@ -795,6 +846,11 @@ $$('.todo[data-more]').forEach((list) => {
     if (here && (here.offsetTop < side.scrollTop || here.offsetTop + here.offsetHeight > side.scrollTop + side.clientHeight)) side.scrollTop = here.offsetTop - (side.clientHeight - here.offsetHeight) / 2;
     window.addEventListener('pagehide', () => keep.put('menu', side.scrollTop));
   }
+  // A row of tabs wider than the screen starts at the open one.
+  $$('.tabs').forEach((row) => {
+    const here = $('[aria-current]', row);
+    if (here && row.scrollWidth > row.clientWidth) row.scrollLeft += here.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - here.offsetWidth) / 2;
+  });
 }
 const own = $('[data-job-page]');
 if (inJob && own) {

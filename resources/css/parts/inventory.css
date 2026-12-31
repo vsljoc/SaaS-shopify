@@ -32,6 +32,8 @@
 .inv-form { display: grid; gap: 14px; }
 .inv-form .field + .field, .inv-form .field-row { margin-top: 0; }
 .inv-form .form-actions { margin-top: 4px; }
+/* Opened as a page of its own, the steps stand below each other. */
+.inv-form [data-step]:not(.step) { display: grid; gap: 14px; min-width: 0; }
 .inv-markets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .inv-markets li { display: grid; align-content: start; gap: 6px; padding: 16px; border: 1px solid var(--edge); border-radius: var(--r-card); }
 .inv-markets strong { font-weight: 650; }
@@ -39,7 +41,8 @@
 .inv-sub { margin: 24px 0 12px; font: 600 15px/1.3 var(--font-ui); }
 .inv-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .inv-choice { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
-.inv-choice .hint { display: block; margin-top: 2px; }
+.inv-choice .hint, .inv-cost .check .hint { display: block; margin-top: 2px; }
+.inv-cost .step__body > .field + .check, .inv-cost .step__body > .check + .field { margin-top: 18px; }
 .inv-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .inv-link form { display: flex; gap: 6px; }
 .inv-link .input { width: 190px; min-height: 38px; padding: 6px 10px; }
@@ -90,3 +93,23 @@
   .inv-bar { max-width: none; margin-bottom: 6px; }
 }
 @media (forced-colors: active) { .inv-chart__col, .inv-bar i { background: CanvasText; forced-color-adjust: none; } }
+
+/* Bundles, places and purchase orders: rows of "product, how many". */
+.rep--lines .rep__head, .rep--lines .rep__row { grid-template-columns: minmax(0, 1fr) 120px 44px; }
+.rep--priced .rep__head, .rep--priced .rep__row { grid-template-columns: minmax(0, 1fr) 110px 130px 44px; }
+.rep--lines .told { margin-top: 0; color: var(--muted); font-weight: 400; }
+.hint + .rep--lines, .rep--lines + .hint { margin-top: 12px; }
+.rep--lines + .field { margin-top: 18px; }
+.inv-arrived .input { max-width: 160px; }
+.hint + .inv-arrived { margin-top: 14px; }
+.inv-down { display: inline-flex; }
+.inv-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+.inv-tick { width: 44px; }
+@media (max-width: 749px) {
+  .rep--lines .rep__head { display: none; }
+  .rep--lines .rep__row, .rep--priced .rep__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; }
+  .rep--lines:not(.rep--priced) .rep__row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .rep--lines .rep__row > .rep__cell:first-child { grid-column: 1 / -1; }
+  .rep--lines .rep__row + .rep__row { padding-top: 14px; border-top: 1px solid var(--edge); }
+  .inv-tick { width: auto; }
+}

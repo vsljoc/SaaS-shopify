@@ -285,7 +285,7 @@ final class InventoryAnalyticsTest extends InventoryTestCase
         $this->assertStringContainsString("Not linked to a product\",'=Shop,1,2,1000,0,,0,0,INR", $sales);
         // On the shelf for 16 of its 21 days: 0.75 a day, 30 days of that is 23.
         $order = $this->get('/inventory/reorder/export')->assertOk()->streamedContent();
-        $this->assertStringContainsString("MUG,'=1+1,\"Sold out\",0,12,0.75,2027-01-04,2027-01-04,23,7,120.5,2771.5,INR", $order);
+        $this->assertStringContainsString("MUG,'=1+1,\"Sold out\",0,12,0.75,2027-01-04,2027-01-04,23,0,7,120.5,2771.5,INR", $order);
         $this->get('/inventory/reorder')->assertOk()->assertSee('₹2,771.50');
     }
 

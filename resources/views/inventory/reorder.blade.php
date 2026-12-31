@@ -27,7 +27,7 @@
     <div class="field field--short"><label class="label" for="re-days">Worked out from</label><select class="select" id="re-days" name="days" data-autosubmit>@foreach (ReorderReport::BASES as $key => $label)<option value="{{ $key }}" @selected((int) $filters['days'] === $key)>{{ Str::ucfirst(Str::after($label, 'the ')) }}</option>@endforeach</select></div>
     <div class="field"><label class="label" for="re-q">Find a product</label><input class="input" type="search" id="re-q" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Name or SKU"></div>
     <button class="btn btn--secondary">Search</button>
-    @if ($rows->total())<a class="btn btn--ghost" href="{{ route('inventory.reorder.export', ['show' => $show] + $base) }}">Download as CSV</a>@endif
+    @if ($rows->total())@include('inventory.partials.downloads', ['to' => 'inventory.reorder.export', 'with' => ['show' => $show] + $base])@endif
 </form>
 
 <section class="cal-stats" aria-label="At a glance">
@@ -38,7 +38,7 @@
 </section>
 
 <nav class="inv-pills" aria-label="Show">
-    @foreach (['order' => 'To order', 'enough' => 'Enough', 'still' => 'Not selling', 'unknown' => 'Too early to say'] as $key => $label)
+    @foreach (['order' => 'To order', 'coming' => 'On its way', 'enough' => 'Enough', 'still' => 'Not selling', 'unknown' => 'Too early to say'] as $key => $label)
         @continue($key !== $show && $counts[$key] === 0)
         <a href="{{ route('inventory.reorder', ['show' => $key] + $base) }}" @if ($show === $key) aria-current="true" @endif>{{ $label }} <span>{{ number_format($counts[$key]) }}</span></a>
     @endforeach
@@ -46,20 +46,27 @@
 
 @if ($rows->isEmpty())
     <p class="cal-empty">{{ $filters['q'] ? 'No product matches.' : ($show === 'order' ? 'Nothing to order. Everything that sells has enough stock.' : 'No products here.') }}</p>
-@elseif (in_array($show, ['order', 'enough'], true))
+@elseif (in_array($show, ['order', 'coming', 'enough'], true))
+@php($buy = $show === 'order' && app(\App\Services\ToolSwitches::class)->on('inventory.purchases'))
+@if ($buy)
+<form class="inv-buy" id="to-buy" method="GET" action="{{ route('inventory.purchases.create') }}"><input type="hidden" name="workspace" value="{{ $workspace->id }}">
+    <button class="btn">Make a purchase order</button><span class="hint">Tick what you order from one supplier. The numbers below are filled in for you.</span></form>
+@endif
 <table class="table table--stack inv-table">
-    <caption class="sr-only">{{ $show === 'order' ? 'Products to order again, most urgent first' : 'Products with enough stock, the first to run out on top' }}</caption>
-    <thead><tr><th scope="col">Product</th><th scope="col">State</th><th scope="col" class="r">Offered now</th><th scope="col" class="r">Sold a day</th><th scope="col" class="r">Runs out</th><th scope="col" class="r">Order by</th>@if ($show === 'order')<th scope="col" class="r">How many</th>@endif</tr></thead>
+    <caption class="sr-only">{{ $show === 'order' ? 'Products to order again, most urgent first' : ($show === 'coming' ? 'Products that run low, but more is on its way' : 'Products with enough stock, the first to run out on top') }}</caption>
+    <thead><tr>@if ($buy)<th scope="col" class="inv-tick"><span class="sr-only">Order it</span></th>@endif<th scope="col">Product</th><th scope="col">State</th><th scope="col" class="r">Offered now</th><th scope="col" class="r">Sold a day</th><th scope="col" class="r">Runs out</th><th scope="col" class="r">{{ $show === 'coming' ? 'More arrives' : 'Order by' }}</th>@if ($show === 'order')<th scope="col" class="r">How many</th>@endif</tr></thead>
     <tbody>
     @foreach ($rows as $row)
         @php([$colour, $words] = ReorderReport::LABELS[$row->state])
         <tr>
+            @if ($buy)<td class="inv-tick"><label class="check"><input type="checkbox" name="products[]" value="{{ $row->id }}" form="to-buy"><span class="sr-only">Order {{ $row->name }}</span></label></td>@endif
             <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</a><span>{{ $row->sku }}</span></div></div></td>
             <td data-label="State"><span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></td>
-            <td class="r" data-label="Offered now">{{ number_format($row->offered) }}@if ($row->on_hand < 0)<div class="hint">{{ number_format(-$row->on_hand) }} owed to buyers</div>@endif</td>
+            <td class="r" data-label="Offered now">{{ number_format($row->offered) }}@if ($row->on_hand < 0)<div class="hint">{{ number_format(-$row->on_hand) }} owed to buyers</div>@endif @if ($row->coming)<div class="hint">+{{ number_format($row->coming) }} on the way</div>@endif</td>
             <td class="r" data-label="Sold a day">@if ($row->a_day === null)<span class="hint">{{ $row->why }}</span>@else{{ $rate($row->a_day) }}<div class="hint">{{ $row->why ?: number_format($row->sold).' in '.$filters['days'].' days' }}</div>@endif</td>
             <td class="r" data-label="Runs out">@if ($row->runs_out === null)–@elseif ($row->lasts === 0){{ $row->offered ? 'Today' : 'Already out' }}@elseif ($row->lasts > 365)In more than a year @else{{ $day($row->runs_out) }}<div class="hint">in {{ $row->lasts }} {{ Str::plural('day', $row->lasts) }}</div>@endif</td>
-            <td class="r" data-label="Order by">@if ($row->order_by === null)–@elseif ($row->order_by->lessThanOrEqualTo($today))<strong>Now</strong>@elseif ($row->lasts > 365)–@else{{ $day($row->order_by) }}@endif @if ($row->order_by)<div class="hint">{{ $row->lead }} {{ Str::plural('day', $row->lead) }} to arrive</div>@endif</td>
+            @if ($show === 'coming')<td class="r" data-label="More arrives">{{ $row->arrives ? $day($row->arrives) : 'Not known' }}@if ($row->runs_out && $row->arrives?->greaterThan($row->runs_out))<div class="hint">{{ $row->offered ? 'Runs out before that' : 'Sold out until then' }}</div>@endif</td>@else
+            <td class="r" data-label="Order by">@if ($row->order_by === null)–@elseif ($row->order_by->lessThanOrEqualTo($today))<strong>Now</strong>@elseif ($row->lasts > 365)–@else{{ $day($row->order_by) }}@endif @if ($row->order_by)<div class="hint">{{ $row->lead }} {{ Str::plural('day', $row->lead) }} to arrive</div>@endif</td>@endif
             @if ($show === 'order')<td class="r" data-label="How many">@if ($row->quantity === null)<span class="hint">You decide</span>@else<strong>{{ number_format($row->quantity) }}</strong>@if ($row->cost_minor !== null)<div class="hint">{{ Money::format($row->quantity * $row->cost_minor, $row->currency) }}</div>@endif @endif</td>@endif
         </tr>
     @endforeach
@@ -111,7 +118,8 @@
         <li>Sold a day is what was sold in {{ $time }}, divided by the days the product could be bought. Days without stock are left out, so a product that was sold out does not look slow.</li>
         <li>It runs out when what you offer now is sold at that pace. Pieces you keep back are not counted as offered.</li>
         <li>Order by is that day, less the days a delivery takes.</li>
-        <li>The number to order lasts {{ $times['cover_days'] }} days, less what is still there when it arrives.</li>
+        <li>The number to order lasts {{ $times['cover_days'] }} days, less what is still there when it arrives and less what is on its way already.</li>
+        <li>A bundle is never ordered. What it sells counts for the products it is made of.</li>
         <li>A product with less than {{ ReorderReport::ENOUGH_DAYS }} days to go by gets no estimate. A sale, a festival or a new season is not foreseen: look at the numbers before you order.</li>
     </ul>
 </details>

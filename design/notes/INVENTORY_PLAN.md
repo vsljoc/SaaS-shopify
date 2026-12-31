@@ -4,8 +4,15 @@
 sale anywhere lowers it everywhere. Nobody types stock into five panels again.
 
 **Switches.** Platform → Sidebar & tools has a switch for the whole tool and one for each marketplace. The tool
-starts **off** for everybody until the platform owner switches it on. "Analytics and reorder" has its own switch; while it is off the
-numbers are still kept, so nothing is missing later.
+starts **off** for everybody until the platform owner switches it on. These parts have a switch of their own:
+
+| Switch | While it is off |
+|---|---|
+| Analytics and reorder | the numbers are still kept, so nothing is missing later |
+| Purchase orders | the screens are gone and pieces on their way no longer count when we say what to order |
+| Bundles and packs | nobody can make or change one; those that exist go on selling |
+| Several warehouses | every screen shows one number; where the pieces are is still kept |
+| Low-stock email | nothing is sent |
 
 ## Phases
 
@@ -14,9 +21,9 @@ numbers are still kept, so nothing is missing later.
 | 1. Shared stock | Product list with one stock number, stock changes with a reason, full history, own stores connected | built |
 | 2. Marketplaces | Connect Amazon, Flipkart, Shopify and WooCommerce; compare numbers first, then send stock | built, needs a trial with real seller accounts |
 | 3. Orders | Marketplace orders lower the shared stock, cancellations put it back | built, same trial |
-| 4. By file | Meesho, Myntra and others: fill in their stock sheet, read their order file | built (CSV) |
+| 4. By file | Meesho, Myntra and others: fill in their stock sheet, read their order file | built (CSV and Excel) |
 | 5. Analytics | Sales by channel and product, days of stock left, when to reorder and how many, slow and fast sellers, profit | built |
-| 6. More control | Several warehouses, bundles and packs, purchase orders, low-stock emails, XLSX sheets | later |
+| 6. More control | Several warehouses, bundles and packs, purchase orders, low-stock emails, XLSX sheets | built |
 | 7. More direct connections | eBay, Etsy, Walmart; Meesho, Myntra and others once they grant API access | later, each needs its own approval |
 
 ## Which marketplaces connect how (checked 31 December 2026)
@@ -47,6 +54,46 @@ Not stated in the official pages, so the first real trial must confirm it: the h
    Shopify is the exception: it says for each refunded piece whether it was put back, and we follow that.
 7. **No buyer data.** Names, addresses and phone numbers of marketplace buyers are never asked for or stored.
 
+## More control
+
+**Places** (`Places`, `inv_places`, `inv_place_stock`)
+
+- A seller without places sees nothing of it. The first one they add asks what to call the place they have now: that is the main place.
+- `inv_items.on_hand` stays the one truth. `inv_place_stock` only holds the other places; the main place has the rest, so the parts always add up.
+- Every channel is offered the total, wherever the pieces are.
+- A sale is taken from the place its channel ships from, then from where there are most. An order can come from two places. Pieces
+  that are not there are owed by the place it ships from. A cancelled order goes back where it was taken from.
+- Moving pieces is one history line with quantity 0 and the number in `moved`; no channel hears of it.
+- With pieces at several places, a count is for one of them, and the form says which numbers it saw: a sale in between is not overwritten.
+
+**Bundles** (`Bundles`, `inv_item_parts`)
+
+- A bundle has no stock. It can be sold as often as its parts allow, worked out in SQL and in PHP (`Item::AVAILABLE_SQL`, `available()`; a test compares the two).
+- A sale takes the parts. The order line remembers what was in it (`inv_line_parts`), so a cancelled order gives back the right pieces after the bundle changed.
+- A bundle cannot be in a bundle, and needs two products or two pieces of one.
+- An ordinary product can become a bundle. The number counted for it goes, with a line in the history.
+- Reorder counts the parts, sold alone or in a bundle. Analytics shows the bundle as what was sold, with the cost of its parts.
+
+**Purchase orders** (`Purchases`, `inv_suppliers`, `inv_purchases`, `inv_purchase_lines`)
+
+- Draft → ordered → arrived (in parts, if it comes in parts) → closed. Stock changes only when pieces are booked in.
+- Nothing is sent to a supplier by us. The seller downloads the list or writes the email.
+- The form that books pieces in says what it saw, so the same box cannot be booked in twice from two screens.
+- What is on its way is taken off "how many to order". A late order is said on Home.
+- Its prices become the cost of the products only when the seller ticks that.
+
+**Low-stock email** (`LowStock`, `inventory:low-stock`, 8:00 in India)
+
+- Off until the seller switches it on and says who gets it: owners and admins with a confirmed address.
+- A product is told once when it runs low and once when it is sold out, and again only after it had enough in between.
+
+**Excel** (`App\Support\XlsxFile`, `XlsxWriter`, no package needed)
+
+- A marketplace's own sheet comes back with only the stock numbers changed. Colours, dates, formulas and other sheets stay as they are.
+  A stock column made of formulas is refused with words, and so are old .xls files, broken files and files with outside references.
+- Our lists are written as text and numbers, never as formulas.
+- Checked with Excel 2010: it opens both kinds without repairing anything.
+
 ## Own stores
 
 A store keeps its stock in its own schema, because checkout must lock it. The two sides cannot share one
@@ -66,7 +113,9 @@ database transaction, so they talk through a small table in the store, `stock_ch
 | `inv_orders` | one order from any channel, own stores included | sales by channel, day and month |
 | `inv_order_lines` | one product in an order: pieces, cancelled pieces, price | best sellers, cancellation rate |
 | `inv_items` | one product with its cost | profit |
-| `inv_settings` | how long deliveries take and how long an order should last | when to reorder |
+| `inv_settings` | how long deliveries take, how long an order should last, who gets the low-stock email | when to reorder |
+| `inv_purchases`, `inv_purchase_lines` | one order at a supplier: pieces, price, when it should and did arrive | how reliable a supplier is, how costs change |
+| `inv_place_stock` | pieces of one product at one place | where stock lies unused |
 
 All of them carry `workspace_id`, so one seller's data never mixes with another's. A disconnected channel keeps its
 row (without keys), so old sales still know where they came from.
@@ -93,7 +142,7 @@ row (without keys), so old sales still know where they came from.
 | Sold a day | pieces sold in the last 30 (or 90) days ÷ days the product could be bought, at least 7 |
 | Lasts | pieces offered (after the ones kept back) ÷ sold a day |
 | Order by | the day it runs out − the days new stock takes (7 unless the seller sets it, for all products or for one) |
-| How many | enough for 30 days (the seller sets it) − what is still there when it arrives + pieces already sold twice |
+| How many | enough for 30 days (the seller sets it) − what is still there when it arrives − what is on its way + pieces already sold twice |
 
 Days without stock are left out, or a product that was sold out for weeks would look slow. With less than a week to go by
 there is no estimate. Seasons and sales are not foreseen, and the screen says that too.
@@ -111,10 +160,13 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 | Own stores | `app/Services/Inventory/SiteStock.php`, `app/Repositories/StockChangeRepository.php` |
 | Connections, sending, order pickup, retries | `app/Services/Inventory/ChannelSync.php`, `Channels.php` |
 | One class per marketplace API | `app/Services/Inventory/Connectors/` |
-| Stock and order files | `app/Services/Inventory/StockFiles.php` |
+| Stock and order files | `app/Services/Inventory/StockFiles.php`, `app/Support/XlsxFile.php` |
+| Downloads as Excel or CSV | `app/Services/Inventory/SheetDownload.php`, `app/Support/XlsxWriter.php` |
+| Places, bundles, purchase orders | `app/Services/Inventory/Places.php`, `Bundles.php`, `Purchases.php` |
+| The morning email | `app/Services/Inventory/LowStock.php`, `app/Mail/LowStockMail.php` |
 | What sells where, when to reorder | `app/Services/Inventory/SalesReport.php`, `ReorderReport.php` |
 | Older orders and returns of own stores | `app/Services/Inventory/StoreHistory.php` |
-| Every five minutes | `inventory:sync` in `routes/console.php` |
+| Every five minutes, and every morning | `inventory:sync`, `inventory:low-stock` in `routes/console.php` |
 
 **Adding a marketplace:** add it to `MarketplaceCatalog`, add its switch `inventory.<kind>` to `ToolCatalog`, and for
 a direct connection write one `Connector`. A test fails while one of the first two is missing.

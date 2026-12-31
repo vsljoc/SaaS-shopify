@@ -34,6 +34,7 @@ final class ChannelSync
         private readonly SiteStock $sites,
         private readonly StoreHistory $history,
         private readonly ToolSwitches $tools,
+        private readonly Bundles $bundles,
     ) {}
 
     public function connector(string $kind): Connector
@@ -57,7 +58,8 @@ final class ChannelSync
     {
         $items = $this->book->takeTouched();
         foreach (array_chunk($items, 500) as $chunk) {
-            $channels = Listing::query()->whereIn('item_id', $chunk)->live()->when($exceptChannel, fn ($q) => $q->where('channel_id', '<>', $exceptChannel))->distinct()->pluck('channel_id');
+            // A bundle can be sold more or less often when one of its parts changes.
+            $channels = Listing::query()->whereIn('item_id', array_values(array_unique([...$chunk, ...$this->bundles->using($chunk)])))->live()->when($exceptChannel, fn ($q) => $q->where('channel_id', '<>', $exceptChannel))->distinct()->pluck('channel_id');
             foreach ($channels as $id) {
                 $this->queue((int) $id);
             }

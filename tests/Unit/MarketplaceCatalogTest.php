@@ -15,7 +15,7 @@ final class MarketplaceCatalogTest extends TestCase
 {
     public function test_every_marketplace_has_its_own_switch(): void
     {
-        $switches = array_filter(array_keys(ToolCatalog::all()), static fn (string $key): bool => str_starts_with($key, 'inventory.') && $key !== 'inventory.analytics');
+        $switches = array_filter(array_keys(ToolCatalog::all()), static fn (string $key): bool => str_starts_with($key, 'inventory.') && ! in_array($key, ['inventory.analytics', 'inventory.purchases', 'inventory.bundles', 'inventory.places', 'inventory.alerts'], true));
         $this->assertEqualsCanonicalizing(array_map(static fn (string $kind): string => 'inventory.'.$kind, array_keys(MarketplaceCatalog::all())), array_values($switches));
         $this->assertTrue(ToolCatalog::find('inventory')['starts_off']);
     }

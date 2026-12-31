@@ -19,10 +19,12 @@ class Movement extends InventoryModel
     public const DAMAGED = 'damaged';
     public const COUNT = 'count';
     public const STORE_EDIT = 'store_edit';
+    /** From one place to another: `moved` pieces, and the stock as a whole stays the same. */
+    public const MOVED = 'moved';
 
     public const LABELS = [
         self::OPENING => 'Starting stock', self::SALE => 'Sold', self::CANCELLED => 'Order cancelled', self::RETURNED => 'Returned and put back',
-        self::RECEIVED => 'New stock', self::DAMAGED => 'Damaged or lost', self::COUNT => 'Counted', self::STORE_EDIT => 'Changed in the store',
+        self::RECEIVED => 'New stock', self::DAMAGED => 'Damaged or lost', self::COUNT => 'Counted', self::STORE_EDIT => 'Changed in the store', self::MOVED => 'Moved to another place',
     ];
 
     /** What a person can enter: reason => does it add (+1) or take away (-1). COUNT sets the number itself. */
@@ -34,7 +36,7 @@ class Movement extends InventoryModel
 
     protected $guarded = [];
 
-    protected $casts = ['quantity' => 'integer', 'balance' => 'integer', 'unit_price_minor' => 'integer', 'unit_cost_minor' => 'integer',
+    protected $casts = ['quantity' => 'integer', 'balance' => 'integer', 'unit_price_minor' => 'integer', 'unit_cost_minor' => 'integer', 'place_id' => 'integer', 'to_place_id' => 'integer', 'moved' => 'integer',
         'happened_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime'];
 
     protected static function booted(): void
@@ -55,6 +57,21 @@ class Movement extends InventoryModel
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class, 'order_id');
+    }
+
+    public function place(): BelongsTo
+    {
+        return $this->belongsTo(Place::class, 'place_id');
+    }
+
+    public function toPlace(): BelongsTo
+    {
+        return $this->belongsTo(Place::class, 'to_place_id');
+    }
+
+    public function purchase(): BelongsTo
+    {
+        return $this->belongsTo(Purchase::class, 'purchase_id');
     }
 
     public function user(): BelongsTo

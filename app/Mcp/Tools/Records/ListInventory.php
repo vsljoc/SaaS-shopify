@@ -53,11 +53,11 @@ final class ListInventory extends AccountTool
                 'low' => $q->whereRaw($available.' > 0 and '.$available.' <= inv_items.low_at'),
                 'out' => $q->whereRaw($available.' = 0'),
                 'oversold' => $q->where('on_hand', '<', 0),
-            })->orderBy('name')->orderBy('id')->paginate(self::PER_PAGE, page: (int) ($input['page'] ?? 1));
+            })->with('parts')->orderBy('name')->orderBy('id')->paginate(self::PER_PAGE, page: (int) ($input['page'] ?? 1));
 
         return [
             'items' => array_map(static fn (Item $i): array => [
-                'id' => $i->id, 'name' => $i->name, 'sku' => $i->sku, 'in_stock' => $i->on_hand, 'for_sale' => $i->available(), 'state' => $i->level()[1],
+                'id' => $i->id, 'name' => $i->name, 'sku' => $i->sku, 'in_stock' => $i->is_bundle ? null : $i->on_hand, 'is_bundle' => $i->is_bundle, 'for_sale' => $i->available(), 'state' => $i->level()[1],
                 'price' => $i->price_minor === null ? null : Money::format($i->price_minor, $i->currency), 'business' => $names[$i->workspace_id] ?? null,
             ], $items->items()),
             'total' => $items->total(), 'page' => $items->currentPage(), 'pages' => $items->lastPage(),

@@ -10,8 +10,8 @@ use App\Services\Inventory\Days;
 use App\Services\Inventory\InventoryAccess;
 use App\Services\Inventory\ReorderReport;
 use App\Services\Inventory\SalesReport;
+use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockBook;
-use App\Services\Inventory\StockFiles;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,7 +30,7 @@ final class InventoryAnalyticsController extends Controller
 
     /** What each list of the reorder screen holds. */
     private const LISTS = [
-        'order' => [ReorderReport::OUT, ReorderReport::NOW, ReorderReport::SOON], 'enough' => [ReorderReport::ENOUGH], 'still' => [ReorderReport::STILL], 'unknown' => [ReorderReport::UNKNOWN],
+        'order' => [ReorderReport::OUT, ReorderReport::NOW, ReorderReport::SOON], 'coming' => [ReorderReport::COMING], 'enough' => [ReorderReport::ENOUGH], 'still' => [ReorderReport::STILL], 'unknown' => [ReorderReport::UNKNOWN],
     ];
 
     public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly ReorderReport $reorder) {}
@@ -53,9 +53,9 @@ final class InventoryAnalyticsController extends Controller
         [$f] = $this->salesFilters($r, $workspace->id);
         $report = $this->report($workspace->id, $f);
 
-        return $this->file('sales-'.Str::slug(SalesReport::PERIODS[$f['period']]), ['SKU', 'Product', 'Channel', 'Orders', 'Pieces sold', 'Sales', 'Pieces with a cost', 'Profit of those', 'Sent back', 'Cancelled', 'Currency'], function () use ($report): iterable {
+        return SheetDownload::table($r, 'sales-'.Str::slug(SalesReport::PERIODS[$f['period']]), ['SKU', 'Product', 'Channel', 'Orders', 'Pieces sold', 'Sales', 'Pieces with a cost', 'Profit of those', 'Sent back', 'Cancelled', 'Currency'], function () use ($report): iterable {
             foreach ($report->lines() as $row) {
-                yield [StockFiles::safe((string) $row->sku), StockFiles::safe($row->name ?? 'Not linked to a product'), StockFiles::safe($row->channel), $row->orders, $row->pieces, $row->value / 100, $row->costed, $row->costed > 0 ? $row->profit / 100 : '', $row->back, $row->undone, $report->currency];
+                yield [(string) $row->sku, $row->name ?? 'Not linked to a product', $row->channel, $row->orders, $row->pieces, $row->value / 100, $row->costed, $row->costed > 0 ? $row->profit / 100 : '', $row->back, $row->undone, $report->currency];
             }
         });
     }
@@ -89,11 +89,11 @@ final class InventoryAnalyticsController extends Controller
         $f = $this->reorderFilters($r);
         $rows = $this->search($this->reorder->rows($workspace->id, (int) $f['days'])->whereIn('state', self::LISTS[$f['show'] ?: 'order'])->values(), (string) $f['q']);
 
-        return $this->file('to-order', ['SKU', 'Product', 'State', 'Offered now', 'Sold in '.$f['days'].' days', 'Sold a day', 'Runs out', 'Order by', 'Order this many', 'Days until it arrives', 'Cost of one', 'Cost of the order', 'Currency'], static function () use ($rows): iterable {
+        return SheetDownload::table($r, 'to-order', ['SKU', 'Product', 'State', 'Offered now', 'Sold in '.$f['days'].' days', 'Sold a day', 'Runs out', 'Order by', 'Order this many', 'On the way', 'Days until it arrives', 'Cost of one', 'Cost of the order', 'Currency'], static function () use ($rows): iterable {
             $today = Days::today();
             foreach ($rows as $row) {
-                yield [StockFiles::safe($row->sku), StockFiles::safe($row->name), ReorderReport::LABELS[$row->state][1], $row->offered, $row->sold, $row->a_day === null ? '' : round($row->a_day, 2), (string) $row->runs_out?->format('Y-m-d'), (string) $row->order_by?->max($today)->format('Y-m-d'), // a day that has passed means today
-                    $row->quantity ?? '', $row->lead, $row->cost_minor === null ? '' : $row->cost_minor / 100, $row->cost_minor === null || $row->quantity === null ? '' : $row->cost_minor * $row->quantity / 100, $row->currency];
+                yield [$row->sku, $row->name, ReorderReport::LABELS[$row->state][1], $row->offered, $row->sold, $row->a_day === null ? '' : round($row->a_day, 2), (string) $row->runs_out?->format('Y-m-d'), (string) $row->order_by?->max($today)->format('Y-m-d'), // a day that has passed means today
+                    $row->quantity ?? '', $row->coming, $row->lead, $row->cost_minor === null ? '' : $row->cost_minor / 100, $row->cost_minor === null || $row->quantity === null ? '' : $row->cost_minor * $row->quantity / 100, $row->currency];
             }
         });
     }
@@ -156,19 +156,5 @@ final class InventoryAnalyticsController extends Controller
     private function channelNames(string $workspaceId): array
     {
         return Channel::query()->where('workspace_id', $workspaceId)->orderBy('name')->get()->mapWithKeys(static fn (Channel $c): array => [$c->id => $c->name.($c->removed_at ? ' (disconnected)' : '')])->all();
-    }
-
-    /** @param list<string> $head @param callable(): iterable<list<mixed>> $rows */
-    private function file(string $name, array $head, callable $rows): StreamedResponse
-    {
-        return response()->streamDownload(static function () use ($head, $rows): void {
-            $out = fopen('php://output', 'w');
-            fwrite($out, "\xEF\xBB\xBF"); // Excel reads the file as UTF-8.
-            fputcsv($out, $head, ',', '"', '');
-            foreach ($rows() as $row) {
-                fputcsv($out, $row, ',', '"', '');
-            }
-            fclose($out);
-        }, $name.'-'.Days::today()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'no-store']);
     }
 }

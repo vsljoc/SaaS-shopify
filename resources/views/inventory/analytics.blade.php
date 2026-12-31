@@ -28,7 +28,7 @@
     <div class="field field--short"><label class="label" for="an-channel">Store or marketplace</label><select class="select" id="an-channel" name="channel" data-autosubmit><option value="">All of them</option>@foreach ($channels as $id => $name)<option value="{{ $id }}" @selected((int) $filters['channel'] === $id)>{{ $name }}</option>@endforeach</select></div>
     @if (count($currencies) > 1)<div class="field field--short"><label class="label" for="an-currency">Orders in</label><select class="select" id="an-currency" name="currency" data-autosubmit>@foreach ($currencies as $currency)<option @selected($filters['currency'] === $currency)>{{ $currency }}</option>@endforeach</select></div>@endif
     <noscript><button class="btn btn--secondary">Show</button></noscript>
-    @if ($totals->pieces + $totals->back + $totals->undone > 0)<a class="btn btn--ghost" href="{{ route('inventory.analytics.export', $base) }}">Download as CSV</a>@endif
+    @if ($totals->pieces + $totals->back + $totals->undone > 0)@include('inventory.partials.downloads', ['to' => 'inventory.analytics.export', 'with' => $base])@endif
 </form>
 
 @if ($totals->pieces + $totals->back + $totals->undone === 0)
@@ -115,7 +115,7 @@
                 <td data-label="Where"><span class="inv-where">@forelse ($row->where as $w)<a href="{{ route('inventory.analytics', ['channel' => $w['id']] + $base) }}">{{ $w['name'] }}&nbsp;<strong>{{ number_format($w['pieces']) }}</strong></a>@empty<span class="hint">All sent back</span>@endforelse</span></td>
                 <td class="r" data-label="Pieces">{{ number_format($row->pieces) }}</td>
                 <td class="r" data-label="Sales">{{ $round($row->value) }}</td>
-                <td class="r" data-label="Profit">@if ($row->costed){{ $round($row->profit) }}@if ($row->costed_value > 0)<div class="hint">{{ number_format($row->profit / $row->costed_value * 100, 0) }}%</div>@endif @elseif ($row->pieces && $row->cost_minor === null)@include('inventory.partials.cost', ['id' => $row->item_id, 'name' => $row->name, 'currency' => $row->currency])@elseif ($row->pieces)<span class="hint">Cost is in {{ $row->currency }}</span>@else –@endif</td>
+                <td class="r" data-label="Profit">@if ($row->costed){{ $round($row->profit) }}@if ($row->costed_value > 0)<div class="hint">{{ number_format($row->profit / $row->costed_value * 100, 0) }}%</div>@endif @elseif ($row->pieces && $row->is_bundle)<span class="hint">Give its products a cost</span>@elseif ($row->pieces && $row->cost_minor === null)@include('inventory.partials.cost', ['id' => $row->item_id, 'name' => $row->name, 'currency' => $row->currency])@elseif ($row->pieces)<span class="hint">Cost is in {{ $row->currency }}</span>@else –@endif</td>
                 <td class="r" data-label="Sent back">{{ number_format($row->back) }}</td>
             </tr>
         @endforeach

@@ -26,13 +26,13 @@ class Channel extends InventoryModel
 
     protected $fillable = [
         'workspace_id', 'kind', 'name', 'tenant_id', 'credentials', 'access_token', 'token_expires_at', 'settings', 'status', 'last_error', 'failures',
-        'next_try_at', 'counting_from', 'orders_checked_at', 'listings_read_at', 'synced_at', 'busy_until', 'queued_at', 'connected_by', 'removed_at',
+        'next_try_at', 'counting_from', 'orders_checked_at', 'listings_read_at', 'synced_at', 'busy_until', 'queued_at', 'connected_by', 'removed_at', 'place_id',
     ];
 
     protected $attributes = ['status' => self::REVIEW, 'failures' => 0];
 
     protected $casts = [
-        'credentials' => 'encrypted:array', 'access_token' => 'encrypted', 'settings' => 'array', 'failures' => 'integer',
+        'place_id' => 'integer', 'credentials' => 'encrypted:array', 'access_token' => 'encrypted', 'settings' => 'array', 'failures' => 'integer',
         'token_expires_at' => 'immutable_datetime', 'next_try_at' => 'immutable_datetime', 'counting_from' => 'immutable_datetime',
         'orders_checked_at' => 'immutable_datetime', 'listings_read_at' => 'immutable_datetime', 'synced_at' => 'immutable_datetime',
         'busy_until' => 'immutable_datetime', 'queued_at' => 'immutable_datetime', 'removed_at' => 'immutable_datetime',

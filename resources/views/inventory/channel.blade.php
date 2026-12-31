@@ -44,17 +44,17 @@
     <section class="sheet cal-sheet">
         <h2>Send your stock</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.stock-sheet', $channel->id) }}" enctype="multipart/form-data">@csrf
-            <div class="field"><label class="label" for="f-sheet">Their stock sheet (CSV)</label><input class="input" type="file" id="f-sheet" name="file" accept=".csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the sheet you downloaded" data-wrong="Open this file, save it as CSV, and choose that one"><p class="hint">You get the same sheet back with your numbers in its stock column. Everything else stays as it was.</p></div>
+            <div class="field"><label class="label" for="f-sheet">Their stock sheet</label><input class="input" type="file" id="f-sheet" name="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the sheet you downloaded" data-wrong="Choose an Excel (.xlsx) or CSV file. An older .xls has to be saved as .xlsx in Excel first"><p class="hint">Excel or CSV, as they gave it to you. You get the same sheet back with your numbers in its stock column. Everything else stays as it was.</p></div>
             <details><summary class="hint" style="cursor:pointer">Its columns have unusual names?</summary>
                 <div class="field-row" style="margin-top:12px"><div class="field"><label class="label" for="f-sku">SKU column</label><input class="input" id="f-sku" name="sku_column" maxlength="100"></div><div class="field"><label class="label" for="f-stock">Stock column</label><input class="input" id="f-stock" name="stock_column" maxlength="100"></div></div>
             </details>
-            <div class="form-actions"><button class="btn" data-no-pending>Fill in my stock</button><a class="btn btn--ghost" href="{{ route('inventory.channels.stock-file', $channel->id) }}">Or a simple list of all products</a></div>
+            <div class="form-actions"><button class="btn" data-no-pending>Fill in my stock</button><a class="btn btn--ghost" href="{{ route('inventory.channels.stock-file', ['channel' => $channel->id, 'as' => 'xlsx']) }}">Or a simple list of all products</a></div>
         </form>
     </section>
     <section class="sheet cal-sheet">
         <h2>Take in their orders</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.order-file', $channel->id) }}" enctype="multipart/form-data">@csrf
-            <div class="field"><label class="label" for="f-orders">Their order file (CSV)</label><input class="input" type="file" id="f-orders" name="file" accept=".csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the order file you downloaded" data-wrong="Open this file, save it as CSV, and choose that one"><p class="hint">Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
+            <div class="field"><label class="label" for="f-orders">Their order file</label><input class="input" type="file" id="f-orders" name="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the order file you downloaded" data-wrong="Choose an Excel (.xlsx) or CSV file. An older .xls has to be saved as .xlsx in Excel first"><p class="hint">Excel or CSV. Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
             <div class="form-actions"><button class="btn">Read orders</button>@if ($channel->orders_checked_at)<span class="hint">Last file {{ $channel->orders_checked_at->diffForHumans() }}</span>@endif</div>
         </form>
     </section>
@@ -110,6 +110,17 @@
 </section>
 @elseif (! $reading && $channel->listings_read_at)
     <p class="cal-empty">{{ $channel->isSite() ? 'This store has no products of your own yet. Products you add there appear here by themselves.' : 'We found no listings in this account.' }}</p>
+@endif
+
+@if ($places->count() > 1)
+<section class="sheet cal-sheet" id="ships-from">
+    <h2>Ships from</h2>
+    <form class="inv-filters" style="margin-bottom:0" method="POST" action="{{ route('inventory.channels.place', $channel->id) }}">@csrf @method('PUT')
+        <div class="field"><label class="sr-only" for="ch-place">Place</label><select class="select" id="ch-place" name="place">@foreach ($places as $place)<option value="{{ $place->id }}" @selected($place->id === ($channel->place_id ?? $places->first()->id))>{{ $place->name }}</option>@endforeach</select></div>
+        <button class="btn btn--secondary">Save</button>
+    </form>
+    <p class="hint inv-foot">Sales at {{ $channel->name }} are taken from this place first, and from your others when it has none left. The number it shows is still your total.</p>
+</section>
 @endif
 
 @if (! $channel->isSite() && ! $byFile)

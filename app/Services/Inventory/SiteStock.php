@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Inventory;
 
 use App\Models\Inventory\Channel;
+use App\Models\Inventory\Item;
 use App\Models\Inventory\Listing;
 use App\Models\Inventory\Movement;
 use App\Models\SiteProduct;
@@ -168,7 +169,8 @@ final class SiteStock
         match ($row->reason) {
             StockChangeRepository::SALE => $this->orders->storeSale($channel, $listing, $row),
             StockChangeRepository::CANCEL => $this->orders->storeCancel($channel, $listing, $row),
-            StockChangeRepository::EDIT => $listing->item_id === null ? null
+            // A bundle has no number to edit: push() puts back what its parts allow.
+            StockChangeRepository::EDIT => $listing->item_id === null || Item::query()->whereKey($listing->item_id)->value('is_bundle') ? null
                 : $this->book->move($listing->item_id, Movement::STORE_EDIT, (int) $row->quantity, ['channel_id' => $channel->id, 'user_id' => $userId]),
             default => null,
         };
