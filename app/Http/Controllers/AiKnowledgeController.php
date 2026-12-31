@@ -29,7 +29,11 @@ class AiKnowledgeController extends Controller
         $r->validate(['q' => 'nullable|string|max:100']);
         $published = $this->knowledge->published($r->user(), $assistant, $r->boolean('public_only'), (string) $r->input('q', ''));
 
-        return response()->view('ai.knowledge', ['assistant' => $a,
+        // Where the person is: what still has to be checked, and whether visitors already get all of it.
+        $now = $this->db()->table('ai_knowledge_sources as s')->join('ai_knowledge_versions as v', 'v.id', '=', 's.latest_version_id')->where('s.assistant_id', $a->id)->whereNull('s.revoked_at')->orderByDesc('v.created_at')->get(['s.id', 's.title', 'v.status', 'v.audience']);
+
+        return response()->view('ai.knowledge', ['assistant' => $a, 'now' => $now, 'waiting' => $now->where('status', '!=', 'approved')->values(),
+            'current' => $a->active_release_id !== null && $this->db()->table('ai_knowledge_releases')->where(['id' => $a->active_release_id, 'draft_revision' => $a->knowledge_revision])->exists(),
             'workspace' => $this->db()->table('workspaces')->where('id', $a->workspace_id)->firstOrFail(),
             'sources' => $sources, 'usage' => $this->knowledge->usage($a->workspace_id), 'published' => $published,
             'releases' => $this->db()->table('ai_knowledge_releases')->where('assistant_id', $a->id)->orderByDesc('number')->limit(10)->get(),
@@ -68,7 +72,7 @@ class AiKnowledgeController extends Controller
         }
         $source = $this->db()->table('ai_knowledge_versions')->where('id', $id)->value('source_id');
 
-        return redirect()->route('ai.knowledge.source', [$assistant, $source])->with('status', 'Source added as a private draft unless you selected public. Review it before publishing.');
+        return redirect()->route('ai.knowledge.source', [$assistant, $source])->with('status', 'Added. Check the text below, then approve it.');
     }
 
     public function source(Request $r, string $assistant, string $source)
@@ -110,7 +114,7 @@ class AiKnowledgeController extends Controller
             $this->knowledge->process($id);
         }
 
-        return back()->with('status', 'New draft saved. Review it again, then publish to replace the current release.');
+        return back()->with('status', 'New draft saved. Check it, then approve and publish it.');
     }
 
     /** @return array{0: string, 1: string, 2: string} format, content and file name */
@@ -167,7 +171,7 @@ class AiKnowledgeController extends Controller
         $this->db()->table('ai_knowledge_sources')->where(['id' => $source, 'assistant_id' => $assistant, 'latest_version_id' => $r->input('version')])->whereNull('revoked_at')->firstOrFail();
         $this->knowledge->review($r->user(), $assistant, $r->input('version'));
 
-        return back()->with('status', 'This version is approved. Publish the assistant knowledge to activate it.');
+        return back()->with('status', 'Approved. Visitors get it once you publish.');
     }
 
     public function publish(Request $r, string $assistant)
@@ -176,7 +180,7 @@ class AiKnowledgeController extends Controller
         $data = $r->validate(['revision' => 'required|integer|min:0', 'confirm' => 'accepted']);
         $this->knowledge->publish($r->user(), $assistant, (int) $data['revision']);
 
-        return back()->with('status', 'Reviewed knowledge published. Future drafts will not change this release until you publish again.');
+        return back()->with('status', 'Published. Your assistant answers from this now.');
     }
 
     public function destroy(Request $r, string $assistant, string $source)
@@ -185,7 +189,7 @@ class AiKnowledgeController extends Controller
         $r->validate(['confirm' => 'accepted']);
         $this->knowledge->delete($r->user(), $assistant, $source);
 
-        return redirect()->route('ai.knowledge.index', $assistant)->with('status', 'Source removed immediately from all releases. Its stored text and original file have been erased.');
+        return redirect()->route('ai.knowledge.index', $assistant)->with('status', 'Removed everywhere, and erased.');
     }
 
     public function process(Request $r, string $assistant, string $source)
@@ -194,7 +198,7 @@ class AiKnowledgeController extends Controller
         $s = $this->db()->table('ai_knowledge_sources')->where(['id' => $source, 'assistant_id' => $a->id])->whereNull('revoked_at')->firstOrFail();
         $this->knowledge->process($s->latest_version_id);
 
-        return back()->with('status', 'Extraction checked. Refresh to see the current review status.');
+        return back()->with('status', 'Done. This is how it stands now.');
     }
 
     public function export(Request $r, string $assistant)

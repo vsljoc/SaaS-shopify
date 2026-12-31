@@ -80,19 +80,20 @@
     @endif
 
     <form class="cat-form" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
+          data-job-page="{{ $editing ? $editing['name'] : 'Add a product' }}" data-job-note="{{ $editing ? ($editing['status'] === 'published' ? 'Published: changes show in your shop at once' : 'Draft: only your team sees it') : 'Nothing shows in your shop until you publish it' }}" @if ($editing) data-job-edit @else data-then="It joins your products|Published products show in your shop at once, drafts stay private" @endif
           action="{{ $editing ? route('sites.products.update', [$site->id, $editing['id']]) : route('sites.products.store', $site->id) }}">
         @csrf
         @if ($editing) @method('PUT') @endif
         <input type="hidden" name="gallery_sent" value="1"><input type="hidden" name="options_sent" value="1"><input type="hidden" name="details_sent" value="1"><input type="hidden" name="organisation_sent" value="1"><input type="hidden" name="featured_sent" value="1">
         <div class="form-split">
             <div class="form-split__main">
-                <section class="panel" aria-labelledby="p-basics">
-                    <div class="panel__head"><h2 id="p-basics">Basics</h2></div>
+                <section class="panel" aria-labelledby="p-basics" data-step="Name and description">
+                    <div class="panel__head" data-job-hide><h2 id="p-basics">Basics</h2></div>
                     <div class="panel__body">
                         <div class="field">
                             <label class="label" for="name">Name</label>
                             @if ($err('name'))<p class="error" id="name-error">{{ $err('name') }}</p>@endif
-                            <input class="input" type="text" id="name" name="name" maxlength="160" required autocomplete="off" value="{{ $state['name'] }}"
+                            <input class="input" type="text" id="name" name="name" maxlength="160" required data-miss="What is the product called?" autocomplete="off" value="{{ $state['name'] }}"
                                    aria-describedby="{{ $described('name') }}" @if($err('name')) aria-invalid="true" @endif
                                    @unless($editing) data-address-input="product" data-fallback="product-name" @endunless>
                             <p class="hint" id="name-hint">Every product needs its own name. Up to 160 characters.</p>
@@ -111,14 +112,14 @@
                         <div class="field">
                             <label class="label" for="description">Description</label>
                             @if ($err('description'))<p class="error" id="description-error">{{ $err('description') }}</p>@endif
-                            <textarea class="textarea" id="description" name="description" rows="6" maxlength="4000" required aria-describedby="{{ $described('description') }}" @if($err('description')) aria-invalid="true" @endif>{{ $state['description'] }}</textarea>
+                            <textarea class="textarea" id="description" name="description" rows="6" maxlength="4000" required data-miss="Say in a few words what it is" aria-describedby="{{ $described('description') }}" @if($err('description')) aria-invalid="true" @endif>{{ $state['description'] }}</textarea>
                             <p class="hint" id="description-hint">The full story: how it is made, size, feel. Line breaks are kept. Up to 4,000 characters.</p>
                         </div>
                     </div>
                 </section>
 
-                <section class="panel" aria-labelledby="p-pics" id="p-pics-panel">
-                    <div class="panel__head"><h2 id="p-pics">Pictures</h2><span class="cat-note">{{ count($state['images']) }} of {{ \App\Http\Requests\SiteProductRequest::MAX_IMAGES }}</span></div>
+                <section class="panel" aria-labelledby="p-pics" id="p-pics-panel" data-step="Pictures">
+                    <div class="panel__head" data-job-hide><h2 id="p-pics">Pictures</h2><span class="cat-note">{{ count($state['images']) }} of {{ \App\Http\Requests\SiteProductRequest::MAX_IMAGES }}</span></div>
                     <div class="panel__body">
                         <p class="hint">The first picture is the main one in your shop and in cart. Use the arrows to change the order. A short description of each helps people using screen readers.</p>
                         @foreach (['images', 'new_images'] as $field)
@@ -148,20 +149,20 @@
                     </div>
                 </section>
 
-                <section class="panel" aria-labelledby="p-price">
-                    <div class="panel__head"><h2 id="p-price">Pricing</h2></div>
+                <section class="panel" aria-labelledby="p-price" data-step="Price">
+                    <div class="panel__head" data-job-hide><h2 id="p-price">Pricing</h2></div>
                     <div class="panel__body">
                         <div class="field-row">
                             <div class="field">
                                 <label class="label" for="price">Price</label>
                                 @if ($err('price'))<p class="error" id="price-error">{{ $err('price') }}</p>@endif
-                                <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" type="text" id="price" name="price" inputmode="decimal" autocomplete="off" placeholder="1450" required value="{{ $state['price'] }}" aria-describedby="{{ $described('price') }}" @if($err('price')) aria-invalid="true" @endif></div>
+                                <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" type="text" id="price" name="price" inputmode="decimal" autocomplete="off" placeholder="1450" required pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:0|[1-9][0-9]{0,6}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-miss="What does it cost?" data-wrong="Write rupees, like 1450 or 1,450.50" value="{{ $state['price'] }}" aria-describedby="{{ $described('price') }}" @if($err('price')) aria-invalid="true" @endif></div>
                                 <p class="hint" id="price-hint">What shoppers pay, in rupees. GST included.</p>
                             </div>
                             <div class="field">
                                 <label class="label" for="compare_at">MRP <span class="opt">(optional)</span></label>
                                 @if ($err('compare_at'))<p class="error" id="compare_at-error">{{ $err('compare_at') }}</p>@endif
-                                <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" type="text" id="compare_at" name="compare_at" inputmode="decimal" autocomplete="off" value="{{ $state['compare_at'] }}" aria-describedby="{{ $described('compare_at') }}" @if($err('compare_at')) aria-invalid="true" @endif></div>
+                                <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" type="text" id="compare_at" name="compare_at" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:0|[1-9][0-9]{0,6}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-after="price" data-wrong="The MRP has to be more than the price. Leave it empty if there is none" inputmode="decimal" autocomplete="off" value="{{ $state['compare_at'] }}" aria-describedby="{{ $described('compare_at') }}" @if($err('compare_at')) aria-invalid="true" @endif></div>
                                 <p class="hint" id="compare_at-hint">Shown struck through beside the price, with the discount.</p>
                             </div>
                         </div>
@@ -169,8 +170,8 @@
                     </div>
                 </section>
 
-                <section class="panel" aria-labelledby="p-options">
-                    <div class="panel__head"><h2 id="p-options">Options and variants</h2></div>
+                <section class="panel" aria-labelledby="p-options" data-step="Stock and variants">
+                    <div class="panel__head" data-job-hide><h2 id="p-options">Options and variants</h2></div>
                     <div class="panel__body">
                         <p class="hint">Add options like Colour or Size, up to 3. Every combination of their values is a variant with its own SKU, stock, price and picture. Clear a value to remove it.</p>
                         @if ($err('options'))<p class="error">{{ $err('options') }}</p>@endif
@@ -190,14 +191,14 @@
                             <div class="field">
                                 <label class="label" for="stock_quantity">Stock</label>
                                 @if ($err('stock_quantity'))<p class="error" id="stock_quantity-error">{{ $err('stock_quantity') }}</p>@endif
-                                <input class="input" type="number" id="stock_quantity" name="stock_quantity" min="0" max="1000000" step="1" inputmode="numeric" value="{{ $state['stock'] }}" data-single-stock aria-describedby="{{ $described('stock_quantity') }}" @if($err('stock_quantity')) aria-invalid="true" @endif>
+                                <input class="input" type="number" id="stock_quantity" name="stock_quantity" min="0" max="1000000" step="1" required data-miss="Write 0 if none are ready" data-warn-under="1" data-warn="With 0 pieces it shows as sold out." inputmode="numeric" value="{{ $state['stock'] }}" data-single-stock aria-describedby="{{ $described('stock_quantity') }}" @if($err('stock_quantity')) aria-invalid="true" @endif>
                                 <input type="hidden" name="stock_was" value="{{ $state['stock_was'] }}">
                                 <p class="hint" id="stock_quantity-hint">Pieces ready to send. 0 shows as sold out.</p>
                             </div>
                             <div class="field">
                                 <label class="label" for="sku">SKU <span class="opt">(optional)</span></label>
                                 @if ($err('sku'))<p class="error" id="sku-error">{{ $err('sku') }}</p>@endif
-                                <input class="input" type="text" id="sku" name="sku" maxlength="64" autocomplete="off" spellcheck="false" value="{{ $state['sku'] }}" data-single-sku aria-describedby="{{ $described('sku') }}" @if($err('sku')) aria-invalid="true" @endif>
+                                <input class="input" type="text" id="sku" name="sku" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\/\-]*" data-wrong="Letters, numbers, hyphens, dots or slashes, like VAR-CHN-01" autocomplete="off" spellcheck="false" value="{{ $state['sku'] }}" data-single-sku aria-describedby="{{ $described('sku') }}" @if($err('sku')) aria-invalid="true" @endif>
                                 <p class="hint" id="sku-hint">Your own code for it, unique in your shop. Saved in capitals.</p>
                             </div>
                         </div>
@@ -222,6 +223,7 @@
                     </div>
                 </section>
 
+                <div class="stack" data-step="Details and search engines (optional)">
                 <section class="panel" aria-labelledby="p-details">
                     <div class="panel__head"><h2 id="p-details">Product details</h2><span class="cat-note">Up to {{ \App\Http\Requests\SiteProductRequest::MAX_DETAILS }} rows</span></div>
                     <div class="panel__body">
@@ -258,9 +260,10 @@
                         </div>
                     </div>
                 </section>
+                </div>
             </div>
 
-            <div class="form-split__side">
+            <div class="form-split__side stack" data-step="Where it shows">
                 <section class="panel" aria-labelledby="p-status">
                     <div class="panel__head"><h2 id="p-status">Visibility</h2></div>
                     <div class="panel__body">

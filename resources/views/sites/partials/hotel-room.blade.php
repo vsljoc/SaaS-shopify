@@ -1,0 +1,8 @@
+{{-- Fields of a room type. Needs $prefix for ids and $value (the room type, or null for a new one). --}}
+<div class="field"><label class="label" for="{{ $prefix }}-name">Name</label><input class="input" id="{{ $prefix }}-name" name="name" value="{{ $value?->name }}" minlength="2" maxlength="100" required placeholder="Courtyard room" data-miss="What do you call this room?"></div>
+<div class="field"><label class="label" for="{{ $prefix }}-description">Description <span class="opt">(optional)</span></label><textarea class="textarea" id="{{ $prefix }}-description" name="description" maxlength="2000" rows="3">{{ $value?->description }}</textarea></div>
+<div class="field-row">
+    <div class="field"><label class="label" for="{{ $prefix }}-capacity">Guests in one room</label><input class="input" id="{{ $prefix }}-capacity" name="capacity" type="number" inputmode="numeric" min="1" max="20" value="{{ $value?->capacity ?? 2 }}" required></div>
+    <div class="field"><label class="label" for="{{ $prefix }}-units">Rooms of this type</label><input class="input" id="{{ $prefix }}-units" name="units" type="number" inputmode="numeric" min="1" max="1000" value="{{ $value?->units ?? 1 }}" required></div>
+</div>
+<div class="field"><label class="label" for="{{ $prefix }}-rate">Price a night</label><div class="input-affix"><span class="affix">₹</span><input class="input" id="{{ $prefix }}-rate" name="nightly_rate" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" value="{{ \App\Support\Rupees::forInput($value?->nightly_rate_minor) }}" required placeholder="4500" data-miss="What does one night cost?" data-warn-under="200" data-warn="That is very little for a night. Is it in rupees?"></div></div>

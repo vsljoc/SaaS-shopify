@@ -1,0 +1,96 @@
+{{-- Home: what needs this person in any tool (App\Services\Attention), a few numbers, and the way into each site. --}}
+@extends('layouts.admin', ['nav' => 'home'])
+
+@section('title', 'Home')
+
+@php
+    use App\Platform\Screens;
+
+    $tools = app(\App\Services\ToolSwitches::class);
+    $names = $sites->pluck('store_name', 'id');
+    $first = explode(' ', trim((string) auth()->user()->name))[0];
+    $show = 6;
+    $kind = fn ($s) => $s->site_type === 'ecommerce' ? 'Online store' : 'Website';
+@endphp
+
+@section('content')
+    <div class="page-head">
+        <div>
+            <h1>{{ $needs === [] ? 'Nothing needs you now' : count($needs).' '.\Illuminate\Support\Str::plural('thing', count($needs)).' '.(count($needs) === 1 ? 'needs' : 'need').' you' }}</h1>
+            <p>{{ $needs === [] ? 'All your tools are in order, '.$first.'.' : 'From all your tools, the most urgent first.' }}</p>
+        </div>
+    </div>
+
+    <div class="stack">
+        @if ($needs !== [])
+            <section class="panel" aria-label="What needs you">
+                <ul role="list" class="todo" data-more="{{ $show }}">
+                    @foreach ($needs as $a)
+                        <li class="is-{{ $a['level'] }}">
+                            <x-icon name="alert" />
+                            <span class="todo__text"><b>{{ $a['text'] }}</b><small>{{ Screens::label($a['screen']) }}@if ($a['detail']) · {{ $a['detail'] }}@endif</small></span>
+                            <a class="btn btn--secondary btn--sm" href="{{ route($a['route'], $a['params']) }}">{{ $a['fix'] }}<span class="sr-only">: {{ $a['text'] }}</span></a>
+                        </li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+
+        @php
+            $figures = array_filter([
+                $tools->on('orders') && $sites->contains('site_type', 'ecommerce') ? ['Orders to send', $toSend, null] : null,
+                $tools->on('calendar') ? ['Bookings today', $today, route('calendar.bookings.index')] : null,
+                $tools->on('inbox') ? ['Chats waiting', $chats, route('ai.inbox.index', ['filter' => 'waiting'])] : null,
+                $spendable !== null ? ['In your wallet', \App\Support\Money::format($spendable), route('wallet.index')] : null,
+            ]);
+        @endphp
+        @if ($figures !== [] && $sites->isNotEmpty())
+            <dl class="figs">
+                @foreach ($figures as [$label, $value, $url])
+                    <div><dt>{{ $label }}</dt><dd class="num">@if ($url)<a href="{{ $url }}">{{ $value }}</a>@else{{ $value }}@endif</dd></div>
+                @endforeach
+            </dl>
+        @endif
+
+        <section class="panel" aria-labelledby="home-sites">
+            <div class="panel__head"><h2 id="home-sites">Your sites</h2>@if ($sites->isNotEmpty())<a class="btn btn--ghost btn--sm" href="{{ route('sites.index') }}">All sites</a>@endif</div>
+            @if ($sites->isEmpty())
+                <div class="empty">
+                    @cannot('provision-tenant')
+                        <h3>No site of your own</h3>
+                        <p>A site you are invited to appears here.</p>
+                    @else
+                        <h3>Your first site starts here</h3>
+                        <p>Pick an online store to sell products, or a business website for services and projects. You choose a template next and change everything before you publish.</p>
+                        <div class="form-actions">@tool('new.store') <a class="btn" href="{{ route('makecommerce') }}">Start a store</a> @endtool @tool('new.website') <a class="btn btn--secondary" href="{{ route('makewebsite') }}">Start a website</a> @endtool</div>
+                    @endcannot
+                </div>
+            @else
+                <ul role="list" class="todo todo--sites">
+                    @foreach ($sites->take(12) as $site)
+                        @php($f = $facts[$site->id] ?? null)
+                        <li>
+                            <span class="todo__text"><b>{{ $site->store_name }}</b><small>{{ $kind($site) }} · {{ $site->platform_host }}</small></span>
+                            @if ($site->status === 'provisioning_failed') <span class="badge badge--bad">Setup failed</span>
+                            @elseif ($site->status !== 'active') <span class="badge badge--info">Setting up</span>
+                            @elseif ($f) <span class="badge {{ $f['published'] ? 'badge--ok' : 'badge--warn' }}">{{ $f['published'] ? 'Live' : 'Not published' }}</span>
+                            @endif
+                            <a class="btn btn--secondary btn--sm" href="{{ $tools->siteHome($site) }}">Open<span class="sr-only"> {{ $site->store_name }}</span></a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+
+        @if ($notes !== [])
+            <section class="panel" aria-labelledby="home-notes">
+                <div class="panel__head"><h2 id="home-notes">Good to know</h2></div>
+                <ul role="list" class="todo">
+                    @foreach ($notes as $a)
+                        <li class="is-info"><x-icon name="info" /><span class="todo__text"><b>{{ $a['text'] }}</b><small>{{ Screens::label($a['screen']) }}</small></span><a class="btn btn--secondary btn--sm" href="{{ route($a['route'], $a['params']) }}">{{ $a['fix'] }}<span class="sr-only">: {{ $a['text'] }}</span></a></li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+    </div>
+@endsection

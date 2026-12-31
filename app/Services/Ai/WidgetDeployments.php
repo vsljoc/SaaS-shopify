@@ -42,7 +42,7 @@ class WidgetDeployments
             $limit = $this->plans->limit($a->workspace_id, 'ai.deployments');
             $old = $id ? $this->db()->table('ai_deployments')->where(['id' => $id, 'assistant_id' => $a->id])->firstOrFail() : null;
             $count = $this->db()->table('ai_deployments')->where('workspace_id', $a->workspace_id)->count();
-            abort_unless(($old && empty($data['enabled'])) || ($limit > 0 && ($old || $count < $limit)), 422, 'Your plan has no deployment slots left. Remove an unused deployment or upgrade.');
+            $this->need(($old && empty($data['enabled'])) || ($limit > 0 && ($old || $count < $limit)), 'name', 'Your plan has no room for another chatbot. Remove one you do not use, or change the plan.');
             $site = $this->site($user, $data, $old);
             $origin = $site ? self::siteOrigin($site) : $this->origin((string) ($data['origin'] ?? ''));
             // Moving from an own site to any other address always needs a new proof of ownership.
@@ -50,10 +50,12 @@ class WidgetDeployments
             // An own site needs no DNS record: managing it is the proof.
             $verified = $sameOrigin ? $old->verified_at : ($site ? now() : null);
             $enabled = (bool) ($data['enabled'] ?? false);
-            abort_unless(! $enabled || $verified, 422, 'Save and verify the website origin before enabling visitor chat.');
+            $this->need(! $enabled || $verified, 'enabled', 'This address has not been checked yet. Save without switching it on, add the DNS record, then switch it on.');
             $daily = AiCredits::units($data['daily_limit']);
             $monthly = AiCredits::units($data['monthly_limit']);
-            abort_unless($daily >= AiCredits::units(1) && $daily <= AiCredits::units(config('ai_widget.workspace_daily_credits')) && $monthly >= $daily && $monthly <= AiCredits::units(config('ai_widget.workspace_monthly_credits')), 422, 'Choose valid daily and monthly credit caps within the platform ceilings.');
+            [$mostDaily, $mostMonthly] = [config('ai_widget.workspace_daily_credits'), config('ai_widget.workspace_monthly_credits')];
+            $this->need($daily >= AiCredits::units(1) && $daily <= AiCredits::units($mostDaily), 'daily_limit', 'Choose from 1 to '.$mostDaily.' credits a day.');
+            $this->need($monthly >= $daily && $monthly <= AiCredits::units($mostMonthly), 'monthly_limit', 'Choose at least the daily cap and at most '.$mostMonthly.' credits a month.');
             $id ??= (string) Str::uuid();
             if (! empty($data['hours_enabled']) && ! empty($data['hours_schedule'])) {
                 if (! Schedule::query()->where(['id' => (int) $data['hours_schedule'], 'workspace_id' => $a->workspace_id])->exists()) {
@@ -102,6 +104,38 @@ class WidgetDeployments
 
             return $id;
         });
+    }
+
+    private function need(bool $fine, string $field, string $message): void
+    {
+        if (! $fine) {
+            throw ValidationException::withMessages([$field => $message]);
+        }
+    }
+
+    /**
+     * What a save with these answers would refuse: field => messages. It is found by trying the save and taking it
+     * back, so a form that only asks hears exactly what the save would say.
+     *
+     * @return array<string, list<string>>
+     */
+    public function refusals(User $user, string $assistant, array $data, ?string $id = null): array
+    {
+        $undo = new \RuntimeException('Only asked');
+        try {
+            $this->db()->transaction(function () use ($user, $assistant, $data, $id, $undo): void {
+                $this->save($user, $assistant, $data, $id);
+                throw $undo;
+            });
+        } catch (ValidationException $e) {
+            return $e->errors();
+        } catch (\RuntimeException $e) {
+            if ($e !== $undo) {
+                throw $e;
+            }
+        }
+
+        return [];
     }
 
     /**
@@ -206,7 +240,7 @@ class WidgetDeployments
         $local = app()->environment('local', 'testing') && in_array($host, ['localhost', '127.0.0.1'], true);
         $expected = 'studio-chat='.$d->id.'.'.$d->verification_token;
         $verified = $local || collect($this->records($host))->contains(fn ($r) => ($r['txt'] ?? implode('', $r['entries'] ?? [])) === $expected);
-        abort_unless($verified, 422, 'DNS verification was not found. Add the TXT record shown and allow time for DNS propagation.');
+        $this->need($verified, 'origin', 'The DNS record is not there yet. A new record can take up to an hour to show, so try again later.');
         $this->db()->table('ai_deployments')->where('id', $id)->where('origin', $d->origin)->where('verification_token', $d->verification_token)->update(['verified_at' => now(), 'updated_at' => now()]);
     }
 

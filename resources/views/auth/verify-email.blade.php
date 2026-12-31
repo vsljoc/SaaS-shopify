@@ -34,7 +34,7 @@
     @if ($verified)
         <h1>Your email is confirmed</h1>
         <p>You can create and publish sites now.</p>
-        <div class="form-actions"><a class="btn btn--action btn--lg" href="{{ route('dashboard') }}">Go to your sites</a></div>
+        <div class="form-actions"><a class="btn btn--action btn--lg" href="{{ route('sites.index') }}">Go to your sites</a></div>
     @else
         <h1>Check your inbox</h1>
         <p>Open the link we sent to confirm your email. Then you can create your first site.</p>

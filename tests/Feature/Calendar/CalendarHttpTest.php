@@ -276,6 +276,13 @@ final class CalendarHttpTest extends CalendarTestCase
         $this->actingAs($this->owner)->post(route('calendar.pages.store', ['workspace' => $this->workspace->id]), [
             'title' => 'Again', 'slug' => 'asha', 'event_types' => [$type->id], 'is_active' => 1,
         ])->assertSessionHasErrors('slug');
+
+        // The same is said while the form is still open, and a free address saves nothing yet.
+        $ask = fn (string $slug) => $this->postJson(route('calendar.pages.store'), ['workspace' => $this->workspace->id, 'title' => 'Again', 'slug' => $slug, 'event_types' => [$type->id]],
+            ['Precognition' => 'true', 'Precognition-Validate-Only' => 'title,slug']);
+        $ask('asha')->assertUnprocessable()->assertJsonPath('errors.slug.0', 'This page address is taken. Try another.');
+        $ask('asha-again')->assertNoContent();
+        $this->assertSame(1, \App\Models\Calendar\BookingPage::query()->count());
     }
 
     public function test_the_emails_render_for_guest_and_host(): void

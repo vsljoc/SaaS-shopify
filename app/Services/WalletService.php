@@ -28,13 +28,24 @@ final class WalletService
         return $db->table('wallet_accounts')->where('user_id', $user->id)->first();
     }
 
+    /** After a request to close the account no money comes in or goes out. */
+    public function closing(int $userId): bool
+    {
+        return $this->db()->table('wallet_withdrawals')->where('user_id', $userId)->where('kind', 'closure')->where('status', '!=', 'rejected')->exists();
+    }
+
+    /** Whether the platform has a payment account for deposits. */
+    public function takesDeposits(): bool
+    {
+        return (string) config('platform_billing.razorpay.key_id') !== '' && (string) config('platform_billing.razorpay.key_secret') !== '';
+    }
+
     public function startDeposit(User $user, int $amountMinor): array
     {
         if ($amountMinor < 10000 || $amountMinor > 10000000) {
             throw ValidationException::withMessages(['amount' => 'Enter an amount between ₹100 and ₹1,00,000.']);
         }
-        if ($this->db()->table('wallet_withdrawals')->where('user_id', $user->id)
-            ->where('kind', 'closure')->where('status', '!=', 'rejected')->exists()) {
+        if ($this->closing($user->id)) {
             throw ValidationException::withMessages(['amount' => 'Deposits are closed after an account closure request.']);
         }
         $key = (string) config('platform_billing.razorpay.key_id');
@@ -87,7 +98,7 @@ final class WalletService
     /** Money above the security hold, or 0 while an account closure is pending. Read inside a locked transaction. */
     public function spendable(object $lockedAccount): int
     {
-        if ($this->db()->table('wallet_withdrawals')->where('user_id', $lockedAccount->user_id)->where('kind', 'closure')->where('status', '!=', 'rejected')->exists()) {
+        if ($this->closing((int) $lockedAccount->user_id)) {
             return 0;
         }
 

@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'calendar'])
 @section('title', 'My availability')
 @section('content')
-<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you in this workspace. Meetings you host in other workspaces still block these hours.</p></div></div>
+<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you in this workspace. Meetings you host in other workspaces still block these hours.</p></div><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
 @include('calendar.partials.nav', ['tab' => 'availability'])
 
 <section class="sheet cal-sheet" id="hours">
@@ -19,7 +19,7 @@
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">
         @if ($schedule->exists)<input type="hidden" name="schedule" value="{{ $schedule->id }}">@endif
         <div class="field-row">
-            <div class="field"><label class="label" for="av-name">Name</label><input class="input" id="av-name" name="name" value="{{ old('days') !== null ? old('name', $schedule->name) : $schedule->name }}" minlength="2" maxlength="80" required></div>
+            <div class="field"><label class="label" for="av-name">Name</label><input class="input" id="av-name" name="name" value="{{ old('days') !== null ? old('name', $schedule->name) : $schedule->name }}" minlength="2" maxlength="80" required data-taken="{{ $schedules->where('id', '!=', $schedule->id)->pluck('name')->values()->toJson() }}"></div>
             <div class="field"><label class="label" for="av-tz">Time zone</label>
                 <select class="select" id="av-tz" name="timezone">@foreach ($zones as $z)<option @selected(old('timezone', $schedule->timezone) === $z)>{{ $z }}</option>@endforeach</select></div>
         </div>
@@ -30,7 +30,7 @@
             <div class="cal-day">
                 <label class="check cal-day__name"><input type="checkbox" name="days[{{ $day }}][open]" value="1" @checked($open)> {{ $dayName }}</label>
                 <div class="cal-day__ranges">
-                    @include('calendar.partials.ranges', ['name' => 'days['.$day.'][ranges]', 'ranges' => $ranges, 'label' => $dayName])
+                    @include('calendar.partials.ranges', ['name' => 'days['.$day.'][ranges]', 'ranges' => $ranges, 'label' => $dayName, 'empty' => 'Open, but without hours. Add them, or untick '.$dayName])
                     <span class="hint cal-day__closed">Closed</span>
                 </div>
             </div>
@@ -46,23 +46,28 @@
             </p>
             @unless ($schedule->is_default)
                 <div class="cal-feed-apps">
-                    <form method="POST" action="{{ route('calendar.schedules.default', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}">@csrf<button class="btn btn--ghost">Make default</button></form>
+                    <form method="POST" action="{{ route('calendar.schedules.default', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" data-confirm="&quot;{{ $schedule->name }}&quot; then applies everywhere no other hours are chosen, straight away." data-confirm-title="Make these your default hours?" data-confirm-ok-label="Make default">@csrf<button class="btn btn--ghost">Make default</button></form>
+                    @if ($uses)
+                        <span class="hint">Choose other hours there before you can delete these.</span>
+                    @else
                     <form method="POST" action="{{ route('calendar.schedules.destroy', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" data-confirm="Delete &quot;{{ $schedule->name }}&quot;? This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete hours">@csrf @method('DELETE')<button class="btn btn--ghost">Delete</button></form>
+                    @endif
                 </div>
             @endunless
         </div>
-        <details class="cal-more" @if ($errors->has('name') && old('_new')) open @endif>
-            <summary>Add another set of hours</summary>
+        <div class="cal-hook__actions"><a class="btn btn--secondary" href="#new-hours">Add another set of hours</a></div>
+        <div id="new-hours" data-job="Another set of hours" data-job-note="Such as evenings or a Saturday clinic" @if ($errors->has('name') && old('_new')) data-job-open @endif>
+            @if ($schedules->count() >= \App\Services\Calendar\Schedules::MAX)<x-needs :items="[['ok' => false, 'text' => 'You have '.$schedules->count().' sets of hours, the most there can be. Delete one you no longer use.']]" />@endif
             <form method="POST" action="{{ route('calendar.schedules.store') }}" class="cal-inline">@csrf
                 <input type="hidden" name="workspace" value="{{ $workspace->id }}"><input type="hidden" name="_new" value="1">
-                <div class="field"><label class="label" for="set-name">Name</label><input class="input" id="set-name" name="name" value="{{ old('_new') ? old('name') : '' }}" required minlength="2" maxlength="80" placeholder="Evenings"></div>
+                <div class="field"><label class="label" for="set-name">Name</label><input class="input" id="set-name" name="name" value="{{ old('_new') ? old('name') : '' }}" required minlength="2" maxlength="80" placeholder="Evenings" data-miss="Give these hours a name" data-taken="{{ $schedules->pluck('name')->values()->toJson() }}"></div>
                 <div class="field"><label class="label" for="set-copy">Start with</label>
                     <select class="select" id="set-copy" name="copy"><option value="">Monday to Friday, 09:00–17:00</option>
                         @foreach ($schedules as $s)<option value="{{ $s->id }}">A copy of {{ $s->name }}</option>@endforeach
                     </select></div>
-                <button class="btn btn--secondary">Create</button>
+                <button class="btn btn--secondary">Create hours</button>
             </form>
-        </details>
+        </div>
     @endif
 </section>
 
@@ -74,36 +79,43 @@
         <ul class="cal-list">
         @foreach ($dates as $date => $value)
             <li class="cal-row"><div class="cal-row__what"><strong>{{ \Illuminate\Support\Carbon::parse($date)->format('l j F Y') }}</strong><span class="hint">@if (! empty($value['closed']))Closed @else{{ collect($value['ranges'] ?? [])->map(fn ($r) => $r['start'].'–'.$r['end'])->implode(', ') }}@endif</span></div>
-                <form method="POST" action="{{ route('calendar.schedules.dates.destroy', ['schedule' => $schedule->id, 'date' => $date, 'workspace' => $workspace->id]) }}">@csrf @method('DELETE')<button class="btn btn--ghost">Remove<span class="sr-only"> {{ $date }}</span></button></form></li>
+                <form method="POST" action="{{ route('calendar.schedules.dates.destroy', ['schedule' => $schedule->id, 'date' => $date, 'workspace' => $workspace->id]) }}" data-confirm="{{ \Illuminate\Support\Carbon::parse($date)->format('l j F') }} follows your weekly hours again, and people can book it like any other day." data-confirm-title="Remove this special date?" data-confirm-ok-label="Remove date">@csrf @method('DELETE')<button class="btn btn--ghost">Remove<span class="sr-only"> {{ $date }}</span></button></form></li>
         @endforeach
         </ul>
     @endif
+    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#new-date">Add a special date</a></div>
+    <div id="new-date" data-job="Special date" data-job-note="Its own hours, or closed, for {{ $schedule->name }}" @if ($errors->any() && old('date')) data-job-open @endif>
+    @if ($dates->count() >= \App\Services\Calendar\Schedules::MAX_DATES)<x-needs :items="[['ok' => false, 'text' => 'There are '.$dates->count().' special dates, the most there can be. Remove one first.']]" />@endif
     <form method="POST" action="{{ route('calendar.schedules.dates.store', ['schedule' => $schedule->id, 'workspace' => $workspace->id]) }}" class="cal-date-form">@csrf
-        <div class="field"><label class="label" for="sd-date">Date</label><input class="input" type="date" id="sd-date" name="date" value="{{ old('date') }}" min="{{ now($schedule->timezone)->format('Y-m-d') }}" required></div>
+        <div class="field"><label class="label" for="sd-date">Date</label><input class="input" type="date" id="sd-date" name="date" value="{{ old('date') }}" min="{{ now($schedule->timezone)->format('Y-m-d') }}" max="{{ now($schedule->timezone)->addYears(3)->subDays(2)->format('Y-m-d') }}" required data-miss="Which date?" data-warn-if="{{ $dates->keys()->toJson() }}" data-warn="This date has its own hours already. Saving replaces them."></div>
         <fieldset class="cal-date-kind"><legend class="label">On this date</legend>
             <label class="check"><input type="radio" name="kind" value="hours" @checked(old('kind', 'hours') === 'hours')> Open at these hours</label>
-            @include('calendar.partials.ranges', ['name' => 'ranges', 'ranges' => old('date') ? old('ranges', []) : [], 'label' => 'special date'])
+            @include('calendar.partials.ranges', ['name' => 'ranges', 'ranges' => old('date') ? old('ranges', []) : [], 'label' => 'special date', 'empty' => 'Add the hours, or choose Closed'])
             <label class="check"><input type="radio" name="kind" value="closed" @checked(old('kind') === 'closed')> Closed</label>
         </fieldset>
         <button class="btn btn--secondary">Save date</button>
     </form>
+    </div>
 </section>
 @endif
 
 <section class="sheet cal-sheet">
     <h2>Days off</h2>
     <p class="hint">Nobody can book you on these dates, whichever hours a page uses.</p>
+    <div id="new-day-off" data-job="Day off" data-job-note="Nobody can book you on this date" @if ($errors->has('day')) data-job-open @endif>
     <form method="POST" action="{{ route('calendar.holidays.store') }}" class="cal-inline">@csrf
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">
-        <div class="field"><label class="label" for="h-day">Date</label><input class="input" type="date" id="h-day" name="day" min="{{ now($schedule->timezone)->format('Y-m-d') }}" required></div>
-        <div class="field"><label class="label" for="h-name">Name</label><input class="input" id="h-name" name="name" maxlength="80" required placeholder="Diwali"></div>
+        <div class="field"><label class="label" for="h-day">Date</label><input class="input" type="date" id="h-day" name="day" value="{{ old('day') }}" min="{{ now($schedule->timezone)->format('Y-m-d') }}" required data-miss="Which date?" data-warn-if="{{ json_encode($bookedDays) }}" data-warn="You have meetings on this day. They stay booked: move or cancel them yourself."></div>
+        <div class="field"><label class="label" for="h-name">Name</label><input class="input" id="h-name" name="name" value="{{ old('day') ? old('name') : '' }}" maxlength="80" required placeholder="Diwali" data-miss="Give it a name, such as Diwali"></div>
         <button class="btn btn--secondary">Add day off</button>
     </form>
+    </div>
+    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
     @if ($holidays->isNotEmpty())
         <ul class="cal-list">
         @foreach ($holidays as $h)
             <li class="cal-row"><div class="cal-row__what"><strong>{{ \Illuminate\Support\Carbon::parse($h->day)->format('l j F Y') }}</strong><span class="hint">{{ $h->name }}</span></div>
-                <form method="POST" action="{{ route('calendar.holidays.destroy', ['holiday' => $h->id, 'workspace' => $workspace->id]) }}">@csrf @method('DELETE')<button class="btn btn--ghost">Remove</button></form></li>
+                <form method="POST" action="{{ route('calendar.holidays.destroy', ['holiday' => $h->id, 'workspace' => $workspace->id]) }}" data-confirm="People can book you again on {{ \Illuminate\Support\Carbon::parse($h->day)->format('l j F') }}." data-confirm-title="Remove this day off?" data-confirm-ok-label="Remove day off">@csrf @method('DELETE')<button class="btn btn--ghost">Remove</button></form></li>
         @endforeach
         </ul>
     @else
@@ -173,7 +185,7 @@
         <p class="hint">{{ $feed['used'] ? 'Last fetched by a calendar app '.\Illuminate\Support\Carbon::parse($feed['used'])->diffForHumans().'.' : 'Not fetched by a calendar app yet.' }}</p>
         <div class="cal-feed-apps">
             <form method="POST" action="{{ route('calendar.feed.store') }}" data-confirm="Make a new link? The current one stops working in every calendar app that uses it." data-confirm-ok-label="Make a new link">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Make a new link</button></form>
-            <form method="POST" action="{{ route('calendar.feed.destroy') }}">@csrf @method('DELETE')<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Turn off</button></form>
+            <form method="POST" action="{{ route('calendar.feed.destroy') }}" data-confirm="Your bookings stop showing in every calendar app that uses the link." data-confirm-title="Turn this link off?" data-confirm-ok-label="Turn off">@csrf @method('DELETE')<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--ghost">Turn off</button></form>
         </div>
     @else
         <form method="POST" action="{{ route('calendar.feed.store') }}">@csrf<input type="hidden" name="workspace" value="{{ $workspace->id }}"><button class="btn btn--primary">Get my calendar link</button></form>

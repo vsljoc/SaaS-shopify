@@ -23,7 +23,8 @@ class UpdatePasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'current_password' => ['required', 'current_password'],
+            // A check before saving never says whether the current password is right: that could be used to guess it.
+            'current_password' => ['required', ...($this->isPrecognitive() ? [] : ['current_password'])],
             'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->letters()->numbers()->symbols()],
         ];
     }

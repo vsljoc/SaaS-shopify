@@ -94,6 +94,28 @@ class SiteCollectionRepository
         });
     }
 
+    private const NO_ADDRESS = 'Type a web address with letters or numbers, like "new-arrivals".';
+
+    /** What the shop would refuse about a collection's address, before anything is written. Runs inside the site. */
+    public function refusals(?int $collectionId, string $name, string $slug): array
+    {
+        if ($slug === '') {
+            return $name !== '' && Str::slug($name) === '' ? ['slug' => self::NO_ADDRESS] : [];
+        }
+
+        return $this->taken($slug, $collectionId) ? ['slug' => $this->takenWords($slug)] : [];
+    }
+
+    private function taken(string $slug, ?int $collectionId): bool
+    {
+        return SiteCollection::query()->where('slug', $slug)->when($collectionId !== null, fn ($q) => $q->whereKeyNot($collectionId))->exists();
+    }
+
+    private function takenWords(string $slug): string
+    {
+        return 'Another collection already uses "'.$slug.'". Choose another address.';
+    }
+
     private function write(?int $collectionId, array $data): SiteCollection
     {
         $db = DB::connection('tenant');
@@ -112,13 +134,12 @@ class SiteCollectionRepository
                 $typed = (string) ($data['slug'] ?? '');
                 $slug = $typed !== '' ? $typed : trim(substr(Str::slug((string) $data['name']), 0, 80), '-');
                 if ($slug === '') {
-                    throw ValidationException::withMessages(['slug' => 'Type a web address with letters or numbers, like "new-arrivals".']);
+                    throw ValidationException::withMessages(['slug' => self::NO_ADDRESS]);
                 }
-                $taken = fn (string $s): bool => SiteCollection::query()->where('slug', $s)
-                    ->when($collectionId !== null, fn ($q) => $q->whereKeyNot($collectionId))->exists();
+                $taken = fn (string $s): bool => $this->taken($s, $collectionId);
                 if ($taken($slug)) {
                     if ($typed !== '') {
-                        throw ValidationException::withMessages(['slug' => 'Another collection already uses "'.$slug.'". Choose another address.']);
+                        throw ValidationException::withMessages(['slug' => $this->takenWords($slug)]);
                     }
                     for ($n = 2; $taken($candidate = trim(substr($slug, 0, 76), '-').'-'.$n); $n++);
                     $slug = $candidate;

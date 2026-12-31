@@ -265,6 +265,25 @@ class PaymentsShippingTest extends TestCase
         $this->assertSame([Order::STATUS_CANCELLED, 3], [$this->inTenant(fn () => $third->fresh()->status), $this->stock($product)]);
     }
 
+    public function test_payment_and_email_settings_say_what_is_missing_before_they_are_sent(): void
+    {
+        $this->actingAs($this->owner);
+        $admin = 'http://127.0.0.1/sites/'.$this->store->id;
+        $ask = fn (string $path, array $form, string $fields) => $this->putJson($admin.$path, $form, ['Precognition' => 'true', 'Precognition-Validate-Only' => $fields]);
+
+        $ask('/payment-settings', ['provider' => 'phonepe', 'client_version' => 'one'], 'provider,client_version')->assertUnprocessable()
+            ->assertJsonPath('errors.client_version.0', 'Enter the client version number from the PhonePe dashboard, like 1.');
+        $ask('/payment-settings', ['provider' => 'razorpay', 'api_key' => 'key', 'is_active' => 1], 'provider,api_key')->assertNoContent();
+        $this->assertSame(0, $this->inTenant(fn () => \App\Models\Tenant\PaymentGatewaySetting::query()->count()));
+
+        // Own mail server: every missing part is named, and one inside our own network is refused.
+        $refused = $ask('/email', ['mailer' => 'custom', 'smtp_host' => 'localhost'], 'mailer,from_address,smtp_host,smtp_port,smtp_username,smtp_password')->assertUnprocessable()->json('errors');
+        $this->assertEqualsCanonicalizing(['from_address', 'smtp_host', 'smtp_port', 'smtp_username', 'smtp_password'], array_keys($refused));
+        $this->from($admin.'/email')->put($admin.'/email', ['mailer' => 'custom', 'from_address' => 'shop@example.com', 'smtp_host' => 'no-such-host.invalid', 'smtp_port' => '465', 'smtp_username' => 'shop', 'smtp_password' => 'a-test-value'])
+            ->assertSessionHasErrors(['smtp_host' => 'No public mail server answers to this name. Check it at your email provider.'])->assertSessionDoesntHaveErrors('smtp_scheme');
+        $this->assertSame(0, \App\Models\SiteEmailSetting::query()->where('tenant_id', $this->store->id)->where('mailer', 'custom')->count());
+    }
+
     public function test_owner_sets_shipping_and_cod_and_ships_with_tracking(): void
     {
         $this->actingAs($this->owner);

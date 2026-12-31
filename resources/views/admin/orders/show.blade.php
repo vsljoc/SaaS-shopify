@@ -70,11 +70,11 @@
         </div>
         @if ($primary === Order::STATUS_SHIPPED && $canShip)
             <div class="page-head__actions">
-                <a class="btn" href="#courier">Mark as shipped</a>
+                <a class="btn" href="#ship">Mark as shipped</a>
             </div>
         @elseif ($primary)
             <div class="page-head__actions">
-                <form method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
+                <form method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="{{ $firstName }} sees this on their order page. An order can't go back a step." data-confirm-title="Mark {{ $order->order_number }} as {{ mb_strtolower(OrderLabels::status($primary)) }}?" data-confirm-ok-label="Mark as {{ mb_strtolower(OrderLabels::status($primary)) }}">
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="{{ $primary }}">
                     <button class="btn" type="submit">Mark as {{ mb_strtolower(OrderLabels::status($primary)) }}</button>
@@ -82,7 +82,7 @@
             </div>
         @elseif ($order->canBeMarkedPaid())
             <div class="page-head__actions">
-                <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="Record that you have received {{ $money($order->total_minor) }} in cash for {{ $order->order_number }}?">
+                <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="{{ $order->order_number }} counts as paid from now on. This can't be taken back." data-confirm-title="Did you receive {{ $money($order->total_minor) }} in cash?" data-confirm-ok-label="Yes, mark as paid">
                     @csrf @method('PATCH')
                     <button class="btn" type="submit">Mark as paid</button>
                 </form>
@@ -165,7 +165,8 @@
                         @error('status')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
                     @else
                         @if ($statusOptions !== [])
-                            <form class="status-form" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
+                            <a class="btn btn--secondary btn--block" href="#set-status">Change the status</a>
+                            <form class="status-form" id="set-status" data-job="Change the status" data-job-note="{{ $order->order_number }} is {{ mb_strtolower(OrderLabels::status($order->status)) }} now" data-then="{{ $firstName }} sees the new status and your note on their order page|An order can't go back to an earlier status" @if ($errors->hasAny(['status', 'note'])) data-job-open @endif method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
                                 @csrf @method('PATCH')
                                 <div class="field">
                                     <label class="label" for="status">New status</label>
@@ -188,14 +189,14 @@
                         @endif
 
                         @if ($canCancel)
-                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="{{ $cancelText }}" data-confirm-danger data-confirm-title="Cancel this order?" data-confirm-ok-label="Cancel order" data-confirm-cancel-label="Keep order">
+                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="{{ $cancelText }}" data-confirm-danger data-confirm-title="Cancel {{ $order->order_number }}?" data-confirm-ok-label="Cancel order" data-confirm-cancel-label="Keep order">
                                 @csrf @method('PATCH')
                                 <input type="hidden" name="status" value="{{ Order::STATUS_CANCELLED }}">
                                 <p>Cancelling puts the items back in stock. It does not refund a payment.</p>
                                 <button class="btn btn--danger btn--sm" type="submit">Cancel order</button>
                             </form>
                         @elseif ($canReturn)
-                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="Mark {{ $order->order_number }} as returned? This does not refund the payment or put the items back in stock. Update stock in Products if they can be sold again." data-confirm-danger data-confirm-title="Mark as returned?" data-confirm-ok-label="Mark as returned" data-confirm-cancel-label="Keep as is">
+                            <form class="status-stop" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="This does not refund the payment or put the items back in stock. Update stock in Products if they can be sold again." data-confirm-danger data-confirm-title="Mark {{ $order->order_number }} as returned?" data-confirm-ok-label="Mark as returned" data-confirm-cancel-label="Keep as is">
                                 @csrf @method('PATCH')
                                 <input type="hidden" name="status" value="{{ Order::STATUS_RETURNED }}">
                                 <p>For an order that came back. It does not refund the payment or restock the items.</p>
@@ -247,7 +248,7 @@
                     @elseif ($order->canBeMarkedPaid())
                         <p class="test-note">Collect {{ $money($order->total_minor) }} in cash on delivery, then record it here.</p>
                         @if ($primary)
-                            <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="Record that you have received {{ $money($order->total_minor) }} in cash for {{ $order->order_number }}?" style="margin-top:12px">
+                            <form method="POST" action="{{ route('admin.orders.mark-paid', [$tenant->id, $order->id]) }}" data-confirm="{{ $order->order_number }} counts as paid from now on. This can't be taken back." data-confirm-title="Did you receive {{ $money($order->total_minor) }} in cash?" data-confirm-ok-label="Yes, mark as paid" style="margin-top:12px">
                                 @csrf @method('PATCH')
                                 <button class="btn btn--secondary btn--sm" type="submit">Mark as paid</button>
                             </form>

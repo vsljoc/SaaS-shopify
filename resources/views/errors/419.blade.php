@@ -20,7 +20,7 @@
 @section('actions')
     <a class="btn" href="{{ $back }}">Go back and reload</a>
     @if ($onPlatform)
-        <a class="btn btn--secondary" href="{{ route('dashboard') }}">Your sites</a>
+        <a class="btn btn--secondary" href="{{ route('sites.index') }}">Your sites</a>
     @else
         <a class="btn btn--secondary" href="{{ url('/') }}">Home page</a>
     @endif

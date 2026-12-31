@@ -25,24 +25,25 @@
             <tr><th scope="row">{{ $k->name }}</th><td><code>{{ $k->prefix }}_…</code></td>
                 <td>{{ collect(json_decode($k->scopes, true))->map(fn ($s) => $scopes[$s] ?? $s)->implode(', ') }}</td>
                 <td>{{ $k->last_used_at ? \Illuminate\Support\Carbon::parse($k->last_used_at)->diffForHumans() : 'Never' }}</td>
-                <td><form method="POST" action="{{ route('calendar.developers.keys.destroy', ['id' => $k->id, 'workspace' => $workspace->id]) }}" data-confirm="Revoke this key? Apps using it stop working at once.">@csrf @method('DELETE')<button class="btn btn--ghost">Revoke</button></form></td></tr>
+                <td><form method="POST" action="{{ route('calendar.developers.keys.destroy', ['id' => $k->id, 'workspace' => $workspace->id]) }}" data-confirm="Apps that use &quot;{{ $k->name }}&quot; stop working at once. A revoked key can't be switched on again." data-confirm-title="Revoke this key?" data-confirm-danger data-confirm-ok-label="Revoke key">@csrf @method('DELETE')<button class="btn btn--ghost">Revoke</button></form></td></tr>
         @endforeach
         </tbody>
     </table></div>
     @endif
     @if ($enabled)
-    <details class="cal-more" @if($keys->isEmpty() || $errors->has('scopes') || $errors->has('name')) open @endif>
-        <summary>New API key</summary>
+    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#add-key">New API key</a></div>
+    <div id="add-key" data-job="New API key" data-job-note="For your own app or website" data-then="You see the key once. Copy it and keep it secret|Your app can use it straight away" @if ($errors->has('scopes') || $errors->has('name')) data-job-open @endif>
+        @if ($keys->count() >= \App\Services\Calendar\ApiKeys::MAX_KEYS)<x-needs :items="[['ok' => false, 'text' => 'There are '.$keys->count().' keys in use, the most there can be. Revoke one you no longer use.', 'fix' => ['See your keys', '#api-keys']]]" />@endif
         <form method="POST" action="{{ route('calendar.developers.keys.store', ['workspace' => $workspace->id]) }}" class="cal-form">@csrf
-            <div class="field"><label class="label" for="key-name">Name</label><input class="input" id="key-name" name="name" maxlength="80" required value="{{ old('name') }}" placeholder="For example: Website booking form"></div>
-            <fieldset class="cal-fieldset"><legend class="label">Rights</legend>
+            <div class="field"><label class="label" for="key-name">Name</label><input class="input" id="key-name" name="name" maxlength="80" required value="{{ old('name') }}" placeholder="For example: Website booking form" data-miss="Name the app that will use it"></div>
+            <fieldset class="cal-fieldset" data-need-one="Choose at least one right for this key"><legend class="label">Rights</legend>
                 @foreach ($scopes as $s => $label)
-                    <label class="check"><input type="checkbox" name="scopes[]" value="{{ $s }}" @checked(in_array($s, old('scopes', ['event_types:read', 'bookings:read']), true))> {{ $label }} <code>{{ $s }}</code></label>
+                    <label class="check"><input type="checkbox" data-say="{{ $label }}" name="scopes[]" value="{{ $s }}" @checked(in_array($s, old('scopes', ['event_types:read', 'bookings:read']), true))> {{ $label }} <code>{{ $s }}</code></label>
                 @endforeach
             </fieldset>
             <div class="form-actions"><button class="btn">Create key</button></div>
         </form>
-    </details>
+    </div>
     @endif
 </section>
 
@@ -64,25 +65,26 @@
             <div class="cal-hook__actions">
                 <form method="POST" action="{{ route('calendar.developers.webhooks.toggle', ['id' => $e->id, 'workspace' => $workspace->id]) }}">@csrf @method('PATCH')<input type="hidden" name="active" value="{{ $e->active ? 0 : 1 }}"><button class="btn btn--secondary" @disabled(! $e->active && ! $enabled)>{{ $e->active ? 'Switch off' : 'Switch on' }}</button></form>
                 @if ($enabled)<form method="POST" action="{{ route('calendar.developers.webhooks.ping', ['id' => $e->id, 'workspace' => $workspace->id]) }}">@csrf<button class="btn btn--secondary">Send test event</button></form>@endif
-                <form method="POST" action="{{ route('calendar.developers.webhooks.secret', ['id' => $e->id, 'workspace' => $workspace->id]) }}" data-confirm="Make a new signing secret? The old one stops working now.">@csrf<button class="btn btn--ghost">New secret</button></form>
-                <form method="POST" action="{{ route('calendar.developers.webhooks.destroy', ['id' => $e->id, 'workspace' => $workspace->id]) }}" data-confirm="Remove this webhook?">@csrf @method('DELETE')<button class="btn btn--ghost">Remove</button></form>
+                <form method="POST" action="{{ route('calendar.developers.webhooks.secret', ['id' => $e->id, 'workspace' => $workspace->id]) }}" data-confirm="The old secret stops working now. Your app refuses our messages until you give it the new one." data-confirm-title="Make a new signing secret?" data-confirm-danger data-confirm-ok-label="Make a new secret">@csrf<button class="btn btn--ghost">New secret</button></form>
+                <form method="POST" action="{{ route('calendar.developers.webhooks.destroy', ['id' => $e->id, 'workspace' => $workspace->id]) }}" data-confirm="{{ $e->url }} is not told about bookings any more. Messages still waiting are dropped." data-confirm-title="Remove this webhook?" data-confirm-danger data-confirm-ok-label="Remove webhook">@csrf @method('DELETE')<button class="btn btn--ghost">Remove</button></form>
             </div>
         </div>
     @endforeach
     @if ($enabled)
-    <details class="cal-more" @if($endpoints->isEmpty() || $errors->has('url') || $errors->has('events')) open @endif>
-        <summary>Add a webhook</summary>
+    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#add-webhook">Add a webhook</a></div>
+    <div id="add-webhook" data-job="Add a webhook" data-job-note="We tell your app when a booking changes" data-then="You see the signing secret once. Copy it|Then send a test event to see that it arrives" @if ($errors->has('url') || $errors->has('events')) data-job-open @endif>
+        @if ($endpoints->count() >= \App\Services\Calendar\Webhooks::MAX_ENDPOINTS)<x-needs :items="[['ok' => false, 'text' => 'There are '.$endpoints->count().' webhooks, the most there can be. Remove one you no longer use.', 'fix' => ['See your webhooks', '#webhooks']]]" />@endif
         <form method="POST" action="{{ route('calendar.developers.webhooks.store', ['workspace' => $workspace->id]) }}" class="cal-form">@csrf
-            <div class="field"><label class="label" for="hook-url">Address</label><input class="input" id="hook-url" name="url" type="url" maxlength="500" required value="{{ old('url') }}" placeholder="https://example.com/hooks/bookings">
+            <div class="field"><label class="label" for="hook-url">Address</label><input class="input" id="hook-url" name="url" type="url" maxlength="500" required value="{{ old('url') }}" placeholder="https://example.com/hooks/bookings" pattern="https://.+\..+" data-miss="Where should we send them?" data-wrong="A full public address that starts with https://">
                 <p class="hint">Must start with https:// and be reachable on the public internet. Redirects are not followed.</p></div>
-            <fieldset class="cal-fieldset"><legend class="label">Events</legend>
+            <fieldset class="cal-fieldset" data-need-one="Choose at least one event"><legend class="label">Events</legend>
                 @foreach ($events as $ev => $label)
-                    <label class="check"><input type="checkbox" name="events[]" value="{{ $ev }}" @checked(in_array($ev, old('events', array_keys($events)), true))> <code>{{ $ev }}</code> {{ $label }}</label>
+                    <label class="check"><input type="checkbox" data-say="{{ $label }}" name="events[]" value="{{ $ev }}" @checked(in_array($ev, old('events', array_keys($events)), true))> <code>{{ $ev }}</code> {{ $label }}</label>
                 @endforeach
             </fieldset>
             <div class="form-actions"><button class="btn">Add webhook</button></div>
         </form>
-    </details>
+    </div>
     @endif
 </section>
 

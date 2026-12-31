@@ -1,0 +1,5 @@
+{{-- Fields of a hotel location. Needs $prefix for ids and $value (the location, or null for a new one). --}}
+<div class="field"><label class="label" for="{{ $prefix }}-name">Name</label><input class="input" id="{{ $prefix }}-name" name="name" value="{{ $value?->name }}" minlength="2" maxlength="100" required placeholder="Fort House" data-miss="What is this place called?"></div>
+<div class="field"><label class="label" for="{{ $prefix }}-city">City</label><input class="input" id="{{ $prefix }}-city" name="city" value="{{ $value?->city }}" minlength="2" maxlength="100" required placeholder="Jaipur" data-miss="Which city is it in?"></div>
+<div class="field"><label class="label" for="{{ $prefix }}-address">Address <span class="opt">(optional)</span></label><input class="input" id="{{ $prefix }}-address" name="address" value="{{ $value?->address }}" maxlength="250"></div>
+<div class="field"><label class="label" for="{{ $prefix }}-description">Description <span class="opt">(optional)</span></label><textarea class="textarea" id="{{ $prefix }}-description" name="description" maxlength="2000" rows="4">{{ $value?->description }}</textarea></div>

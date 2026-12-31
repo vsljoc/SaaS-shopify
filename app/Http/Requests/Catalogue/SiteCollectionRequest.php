@@ -7,6 +7,14 @@ namespace App\Http\Requests\Catalogue;
 /** Create or edit a collection and its ordered products. */
 class SiteCollectionRequest extends CatalogueRequest
 {
+    use \App\Http\Requests\Concerns\AsksTheSite;
+
+    public function withValidator(\Illuminate\Validation\Validator $validator): void
+    {
+        $this->askSite($validator, fn (): array => $validator->errors()->hasAny(['name', 'slug']) ? [] : app(\App\Repositories\SiteCollectionRepository::class)->refusals(
+            $this->route('collectionId') === null ? null : (int) $this->route('collectionId'), (string) $this->input('name'), (string) $this->input('slug')));
+    }
+
     public const MAX_PRODUCTS = 200;
 
     protected function prepareForValidation(): void

@@ -29,7 +29,7 @@ final class WalletController extends Controller
         $account = $this->wallet->account($request->user());
         $db = \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'));
         return view('common.wallet', [
-            'account' => $account,
+            'account' => $account, 'closing' => $this->wallet->closing($request->user()->id), 'takesDeposits' => $this->wallet->takesDeposits(),
             'deposits' => $db->table('wallet_deposits')->where('user_id', $request->user()->id)->latest()->limit(20)->get(),
             'withdrawals' => $db->table('wallet_withdrawals')->where('user_id', $request->user()->id)->latest()->limit(20)->get(),
         ]);

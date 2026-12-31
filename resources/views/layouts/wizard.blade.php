@@ -19,7 +19,7 @@
     <header class="wizard__top">
         @include('partials.ai-balance')
         <a class="wordmark" href="{{ route('dashboard') }}" aria-label="{{ config('platform.name') }}, your sites">{{ config('platform.name') }}<i>.</i></a>
-        <a class="btn btn--ghost" href="{{ route('dashboard') }}"><x-icon name="arrow-left" />Your sites</a>
+        <a class="btn btn--ghost" href="{{ route('sites.index') }}"><x-icon name="arrow-left" />Your sites</a>
     </header>
     <ol class="wizard__steps" aria-label="Getting started">
         @foreach ($steps as $i => $name)

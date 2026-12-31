@@ -28,7 +28,6 @@
 .ai-hours__days { display: grid; gap: 8px; margin: 12px 0; }
 .ai-hours__day { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 8px; align-items: center; }
 .ai-hours .cal-range .input { width: 138px; padding-inline: 10px; }
-.ai-settings [data-chat-origin][hidden], .ai-settings [data-chat-own-hours][hidden] { display: none; }
 @media (max-width: 480px) { .ai-hours__day { grid-template-columns: minmax(0, 1fr); } .ai-hours .cal-range input::-webkit-calendar-picker-indicator { display: none; } .ai-hours .cal-range { display: flex; width: 100%; gap: 5px; } .ai-hours .cal-range .input { flex: 1 1 0; width: auto; min-width: 0; padding-inline: 6px; font-size: 14px; } }
 .ai-budget { display: grid; gap: 6px; margin: 4px 0 12px; max-width: 420px; }
 .ai-budget p { margin: 0; }

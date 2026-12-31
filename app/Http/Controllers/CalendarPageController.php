@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -73,7 +74,7 @@ final class CalendarPageController extends Controller
     /** The page and the sites it shows on are saved together, or not at all. */
     private function save(Request $r, object $workspace, ?BookingPage $page = null): BookingPage
     {
-        $data = $this->validated($r);
+        $data = $this->validated($r, $page);
         $data['accent'] = $r->boolean('own_colour') ? strtolower((string) $data['accent']) : null;
         $old = $page?->logo_path;
         $new = $r->hasFile('logo') ? $this->images->store($r->file('logo'), 'calendar/'.$workspace->id.'/logos', 480, 240, true) : null;
@@ -108,13 +109,13 @@ final class CalendarPageController extends Controller
         });
     }
 
-    private function validated(Request $r): array
+    private function validated(Request $r, ?BookingPage $page): array
     {
         $r->merge(['slug' => strtolower(trim((string) $r->input('slug')))]);
 
         return $r->validate([
             'title' => ['required', 'string', 'min:2', 'max:120'],
-            'slug' => ['required', 'string', 'min:3', 'max:60', 'regex:/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/'],
+            'slug' => ['required', 'string', 'min:3', 'max:60', 'regex:/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', Rule::unique(BookingPage::class, 'slug')->ignore($page)],
             'description' => ['nullable', 'string', 'max:2000'],
             'is_active' => ['nullable', 'boolean'],
             'event_types' => ['nullable', 'array', 'max:50'],
@@ -128,6 +129,6 @@ final class CalendarPageController extends Controller
             'accent' => ['nullable', 'required_if_accepted:own_colour', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=6000,max_height=6000'],
             'remove_logo' => ['nullable', 'boolean'],
-        ], ['logo.max' => 'The logo can be up to 2 MB.', 'accent.regex' => 'Choose the colour again.', 'slug.regex' => 'Use lower-case letters, numbers and dashes for the page address.']);
+        ], ['logo.max' => 'The logo can be up to 2 MB.', 'accent.regex' => 'Choose the colour again.', 'slug.regex' => 'Use lower-case letters, numbers and dashes for the page address.', 'slug.unique' => 'This page address is taken. Try another.']);
     }
 }

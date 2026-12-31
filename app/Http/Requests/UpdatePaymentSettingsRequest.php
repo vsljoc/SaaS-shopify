@@ -65,6 +65,9 @@ class UpdatePaymentSettingsRequest extends FormRequest
 
     protected function failedValidation(Validator $validator): void
     {
+        if ($this->isPrecognitive()) {
+            parent::failedValidation($validator);
+        }
         throw new HttpResponseException(redirect()->to($this->getRedirectUrl())
             ->withErrors($validator, $this->errorBag)
             ->withInput($this->except(PaymentSettingsService::SECRETS)));

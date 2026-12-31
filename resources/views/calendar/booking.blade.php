@@ -48,7 +48,7 @@
     <h2>Actions</h2>
     @if ($booking->status === 'pending' && ! $started)
         <form method="POST" action="{{ route('calendar.bookings.approve', $booking->id) }}">@csrf<button class="btn btn--block">Approve</button></form>
-        <form method="POST" action="{{ route('calendar.bookings.decline', $booking->id) }}" class="cal-form">@csrf
+        <form method="POST" action="{{ route('calendar.bookings.decline', $booking->id) }}" class="cal-form" data-confirm="The guest gets an email with your reason, and the time is free again. A payment is refunded in full." data-confirm-title="Decline this request?" data-confirm-danger data-confirm-ok-label="Decline">@csrf
             <label class="label" for="decline-reason">Reason <span class="opt">(sent to the guest)</span></label>
             <input class="input" id="decline-reason" name="reason" maxlength="500">
             <button class="btn btn--danger btn--block">Decline</button>
@@ -56,8 +56,8 @@
     @elseif ($booking->status === 'pending')
         <p class="hint">This time has passed without an answer. The request ends by itself in a few minutes, and a payment is refunded.</p>
     @elseif ($booking->status === 'confirmed' && ! $started)
-        @unless ($booking->eventType->isGroup())<a class="btn btn--secondary btn--block" href="{{ route('calendar.bookings.move', ['booking' => $booking->id]) }}">Move to another time</a>@endunless
-        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" class="cal-form" data-confirm="Cancel this meeting and email everyone booked?">@csrf
+        @unless ($booking->eventType->isGroup())<a class="btn btn--secondary btn--block" href="{{ route('calendar.bookings.move', ['booking' => $booking->id]) }}" data-job-link>Move to another time</a>@endunless
+        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" class="cal-form" data-confirm="Everyone booked gets an email, and a payment is refunded in full. This can't be taken back." data-confirm-title="Cancel this meeting?" data-confirm-danger data-confirm-ok-label="Cancel meeting">@csrf
             <label class="label" for="cancel-reason">Reason <span class="opt">(sent to the guest)</span></label>
             <input class="input" id="cancel-reason" name="reason" maxlength="500">
             <button class="btn btn--danger btn--block">Cancel meeting</button>
@@ -68,15 +68,15 @@
         @if ($booking->status !== 'no_show')<form method="POST" action="{{ route('calendar.bookings.outcome', $booking->id) }}">@csrf<input type="hidden" name="status" value="no_show"><button class="btn btn--secondary btn--block">Guest did not show up</button></form>@endif
     @elseif ($booking->status === 'awaiting_payment')
         <p class="hint">The guest is paying. The time is held until the payment arrives or the hold runs out.</p>
-        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" data-confirm="Release this time? The guest will not be able to finish paying.">@csrf<button class="btn btn--secondary btn--block">Release the time</button></form>
+        <form method="POST" action="{{ route('calendar.bookings.cancel', $booking->id) }}" data-confirm="The guest will not be able to finish paying, and others can book this time." data-confirm-title="Release this time?" data-confirm-danger data-confirm-ok-label="Release the time">@csrf<button class="btn btn--secondary btn--block">Release the time</button></form>
     @else
         <p class="hint">Nothing left to do for this meeting.</p>
     @endif
 
     @if ($otherHosts->isNotEmpty())
-        <form method="POST" action="{{ route('calendar.bookings.reassign', $booking->id) }}" class="cal-form cal-handover">@csrf
+        <form method="POST" action="{{ route('calendar.bookings.reassign', $booking->id) }}" class="cal-form cal-handover" data-confirm="The time stays the same. The guest and both hosts get an email." data-confirm-title="Give this meeting to another host?" data-confirm-ok-label="Change host">@csrf
             <label class="label" for="re-host">Give to another host</label>
-            <select class="select" id="re-host" name="host" required><option value="">Choose…</option>@foreach ($otherHosts as $h)<option value="{{ $h->id }}">{{ $h->name }}</option>@endforeach</select>
+            <select class="select" id="re-host" name="host" required data-miss="Who takes it over?"><option value="">Choose…</option>@foreach ($otherHosts as $h)<option value="{{ $h->id }}">{{ $h->name }}</option>@endforeach</select>
             <button class="btn btn--secondary btn--block">Change host</button>
             <span class="hint">Same time. The guest and both hosts get an email.</span>
         </form>

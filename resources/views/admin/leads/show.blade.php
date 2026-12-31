@@ -78,7 +78,7 @@
                         @csrf @method('PATCH')
                         <input type="hidden" name="status" value="new"><button class="btn btn--ghost btn--sm" type="submit">Mark as new</button>
                     </form>
-                    <form method="POST" action="{{ route('sites.leads.destroy', [$tenant->id, $lead->id]) }}" data-confirm="Delete this message for good? This cannot be undone.">
+                    <form method="POST" action="{{ route('sites.leads.destroy', [$tenant->id, $lead->id]) }}" data-confirm="The message and what came with it are gone for good. Archive it instead to keep it out of the way." data-confirm-title="Delete this message?" data-confirm-danger data-confirm-ok-label="Delete message">
                         @csrf @method('DELETE')
                         <button class="btn btn--danger btn--sm" type="submit"><x-icon name="trash" />Delete</button>
                     </form>

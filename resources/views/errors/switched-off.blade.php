@@ -14,9 +14,9 @@
 @section('actions')
     @if ($canManage)
         <a class="btn" href="{{ route('platform.tools') }}">Open Sidebar &amp; tools</a>
-        <a class="btn btn--secondary" href="{{ route('dashboard') }}">Go to your sites</a>
+        <a class="btn btn--secondary" href="{{ route('sites.index') }}">Go to your sites</a>
     @elseif (! $public)
-        <a class="btn" href="{{ route('dashboard') }}">Go to your sites</a>
+        <a class="btn" href="{{ route('sites.index') }}">Go to your sites</a>
     @elseif (! $onPlatform)
         <a class="btn" href="{{ url('/') }}">Go to the home page</a>
     @endif

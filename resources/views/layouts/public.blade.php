@@ -13,7 +13,7 @@
         </nav>
         <div class="pub-header__actions">
             @auth
-                <a class="btn btn--action" href="{{ route('dashboard') }}">Your sites</a>
+                <a class="btn btn--action" href="{{ route('sites.index') }}">Your sites</a>
             @else
                 <a class="login" href="{{ route('login') }}">Log in</a>
                 <a class="btn btn--action" href="{{ route('auth.register.show') }}">Create your site</a>
@@ -31,7 +31,7 @@
             @guest<a href="{{ route('login') }}">Log in</a>@endguest
         </nav>
         @auth
-            <a class="btn btn--action btn--block" href="{{ route('dashboard') }}" style="margin-top:16px">Your sites</a>
+            <a class="btn btn--action btn--block" href="{{ route('sites.index') }}" style="margin-top:16px">Your sites</a>
         @else
             <a class="btn btn--action btn--block" href="{{ route('auth.register.show') }}" style="margin-top:16px">Create your site</a>
         @endauth
@@ -47,7 +47,7 @@
         <div class="pub-footer__top">
             <div><h2>Build</h2><a href="{{ route('auth.register.show') }}">Online store</a><a href="{{ route('auth.register.show') }}">Business website</a><a href="{{ url('/') }}#templates">Templates</a></div>
             <div><h2>Learn</h2><a href="{{ url('/') }}#pricing">Pricing</a><a href="{{ url('/') }}#questions">Questions</a></div>
-            <div><h2>Account</h2>@auth<a href="{{ route('dashboard') }}">Your sites</a>@else<a href="{{ route('login') }}">Log in</a><a href="{{ route('auth.register.show') }}">Create an account</a>@endauth</div>
+            <div><h2>Account</h2>@auth<a href="{{ route('sites.index') }}">Your sites</a>@else<a href="{{ route('login') }}">Log in</a><a href="{{ route('auth.register.show') }}">Create an account</a>@endauth</div>
             <div><h2>Legal</h2><span style="display:block;padding:4px 0">Terms and privacy pages are being prepared.</span></div>
         </div>
         <p class="pub-footer__name" aria-hidden="true">{{ config('platform.name') }}<i>.</i></p>

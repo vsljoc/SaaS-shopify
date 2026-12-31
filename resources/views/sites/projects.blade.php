@@ -23,7 +23,7 @@
             <p>The newest published projects appear on your homepage. Every published project gets its own page.</p>
         </div>
         @if ($total > 0)
-            <div class="page-head__actions"><a class="btn" href="{{ route('sites.projects.create', $site->id) }}"><x-icon name="plus" />Add project</a></div>
+            <div class="page-head__actions"><a class="btn" href="{{ route('sites.projects.create', $site->id) }}" data-job-link="Add a project"><x-icon name="plus" />Add project</a></div>
         @endif
     </div>
 
@@ -31,7 +31,7 @@
     @if ($projects->where('sample', true)->count() > 0)
         <div class="alert alert--info sample-note" role="status">
             <p><strong>{{ $projects->where('sample', true)->count() }} sample {{ \Illuminate\Support\Str::plural('project', $projects->where('sample', true)->count()) }} from your template</strong> make the site look ready. Edit them into your own, or remove them all when you have added yours.</p>
-            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="Remove all {{ $projects->where('sample', true)->count() }} sample {{ \Illuminate\Support\Str::plural('project', $projects->where('sample', true)->count()) }}? Your own projects stay.">
+            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="They came with your template. Your own projects stay." data-confirm-title="Remove {{ $projects->where('sample', true)->count() }} sample {{ \Illuminate\Support\Str::plural('project', $projects->where('sample', true)->count()) }}?" data-confirm-danger data-confirm-ok-label="Remove samples">
                 @csrf @method('DELETE')
                 <button class="btn btn--secondary btn--sm" type="submit">Remove samples</button>
             </form>
@@ -61,7 +61,7 @@
                             @else
                                 <span class="thumb thumb--wide thumb--empty" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-9 8.5"/></svg></span>
                             @endif
-                            <div><a class="row-link" href="{{ route('sites.projects.edit', [$site->id, $project->id]) }}">{{ $project->title }}</a><span class="clamp">{{ $project->summary }}</span><span>/work/{{ $project->slug }}</span></div>
+                            <div><a class="row-link" href="{{ route('sites.projects.edit', [$site->id, $project->id]) }}" data-job-link>{{ $project->title }}</a><span class="clamp">{{ $project->summary }}</span><span>/work/{{ $project->slug }}</span></div>
                         </div></td>
                         <td class="c-status" data-label="Status">
                             @if ($project->status === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif
@@ -74,7 +74,7 @@
                         <div class="empty empty--row">
                             <h2>Add your first project</h2>
                             <p>A title, a two-line summary and the story of the work. Until one is published, visitors do not see a projects section on your homepage.</p>
-                            <a class="btn" href="{{ route('sites.projects.create', $site->id) }}"><x-icon name="plus" />Add project</a>
+                            <a class="btn" href="{{ route('sites.projects.create', $site->id) }}" data-job-link="Add a project"><x-icon name="plus" />Add project</a>
                         </div>
                     </td></tr>
                 @endforelse

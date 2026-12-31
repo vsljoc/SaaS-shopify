@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CalendarEventTypeRequest;
+use App\Models\Calendar\Booking;
 use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\EventType;
 use App\Models\Calendar\Schedule;
@@ -36,7 +37,6 @@ final class CalendarEventTypeController extends Controller
 
         return view('calendar.event-types', [
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()), 'types' => $types,
-            'limit' => $this->access->eventTypeLimit($workspace), 'active' => $types->where('is_active', true)->count(),
             'firstPage' => $firstPage,
             'warnings' => $types->where('is_active', true)->mapWithKeys(fn ($t) => [$t->id => $this->availability->hostsOf($t)['missing']])->filter(),
         ] + $this->formData($workspace, new EventType));
@@ -47,7 +47,8 @@ final class CalendarEventTypeController extends Controller
         $workspace = $this->managed($r, $type->workspace_id);
         abort_if($type->archived_at !== null, 404);
 
-        return view('calendar.event-type-edit', ['workspace' => $workspace, 'type' => $type->load('hosts:id,name')] + $this->formData($workspace, $type));
+        return view('calendar.event-type-edit', ['workspace' => $workspace, 'type' => $type->load('hosts:id,name'),
+            'upcoming' => $type->bookings()->whereIn('status', Booking::BLOCKING)->where('ends_at', '>=', now())->count()] + $this->formData($workspace, $type));
     }
 
     public function store(CalendarEventTypeRequest $r): RedirectResponse
@@ -79,7 +80,11 @@ final class CalendarEventTypeController extends Controller
 
     private function formData(object $workspace, EventType $type): array
     {
+        $all = EventType::query()->where('workspace_id', $workspace->id)->get(['id', 'slug', 'is_active']);
+
         return [
+            'limit' => $this->access->eventTypeLimit($workspace), 'active' => $all->where('is_active', true)->count(),
+            'takenSlugs' => $all->where('id', '!=', $type->id)->pluck('slug')->values()->all(),
             'members' => $this->access->members($workspace),
             'videoAvailable' => app(\App\Services\Calendar\Video\VideoMeetings::class)->availableFor($workspace->id),
             'paymentsReady' => app(\App\Services\Calendar\Payments\PaidBookings::class)->ready($workspace->id),

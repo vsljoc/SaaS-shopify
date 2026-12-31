@@ -5,29 +5,73 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Billing\FeatureCatalog;
+use App\Models\BillingPlan;
+use App\Repositories\BillingPlanRepository;
+use App\Support\Rupees;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * A new version of a plan. The form asks for prices as people write them ("amounts", in rupees and dollars);
+ * "prices" in paise and cents is accepted as well.
+ */
 class BillingPlanRequest extends FormRequest
 {
+    private const CURRENCIES = ['INR' => 'rupee', 'USD' => 'dollar'];
+
     public function authorize(): bool
     {
         return $this->user()?->can('manage-billing-catalog') ?? false;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $amounts = $this->input('amounts');
+        if (! is_array($amounts)) {
+            return;
+        }
+        foreach (array_keys(self::CURRENCIES) as $currency) {
+            foreach (['monthly', 'annual'] as $interval) {
+                $typed = $amounts[$currency][$interval] ?? null;
+                $amounts[$currency][$interval] = Rupees::normalize(is_string($typed) && $currency === 'USD' ? ltrim(trim($typed), '$ ') : $typed);
+            }
+        }
+        $this->merge(['amounts' => $amounts]);
+    }
+
+    /** What the plan is saved with: the checked answers, with every price in paise or cents. */
+    public function plan(): array
+    {
+        $data = $this->validated();
+        foreach ($data['amounts'] ?? [] as $currency => $set) {
+            foreach ($set as $interval => $amount) {
+                $data['prices'][$currency][$interval] = Rupees::toMinor((string) $amount);
+            }
+        }
+        unset($data['amounts']);
+
+        return $data;
+    }
+
     public function rules(): array
     {
-        return [
+        $typed = is_array($this->input('amounts'));
+        $prices = [];
+        foreach (array_keys(self::CURRENCIES) as $currency) {
+            foreach (['monthly', 'annual'] as $interval) {
+                $prices += $typed
+                    ? ["amounts.$currency.$interval" => ['required', 'string', 'regex:'.Rupees::PATTERN]]
+                    : ["prices.$currency.$interval" => ['required', 'integer', 'min:0']];
+            }
+        }
+
+        return $prices + [
             'code' => ['required', 'string', 'max:80', 'regex:/\A[a-z0-9][a-z0-9-]*\z/'],
             'name' => ['required', 'string', 'max:120'],
             'category' => ['required', Rule::in(['ecommerce', 'dynamic_website'])],
             'version' => ['required', 'integer', 'min:1'],
             'active' => ['sometimes', 'boolean'],
-            'prices' => ['required', 'array'],
-            'prices.INR.monthly' => ['required', 'integer', 'min:0'],
-            'prices.INR.annual' => ['required', 'integer', 'min:0'],
-            'prices.USD.monthly' => ['required', 'integer', 'min:0'],
-            'prices.USD.annual' => ['required', 'integer', 'min:0'],
+            'prices' => $typed ? ['prohibited'] : ['required', 'array'],
             'features' => ['required', 'array', 'size:'.count(FeatureCatalog::KEYS)],
             'features.*.key' => ['required', Rule::in(FeatureCatalog::KEYS), 'distinct'],
             'features.*.enabled' => ['required', 'boolean'],
@@ -43,7 +87,15 @@ class BillingPlanRequest extends FormRequest
             "prices.$currency.$interval.min" => "Prices can't be negative. Use 0 for free.",
         ];
 
-        return [
+        $amounts = [];
+        foreach (self::CURRENCIES as $currency => $word) {
+            foreach (['monthly' => 'month', 'annual' => 'year'] as $interval => $time) {
+                $amounts["amounts.$currency.$interval.required"] = "Write the price for a $time in {$word}s, or 0 for free.";
+                $amounts["amounts.$currency.$interval.regex"] = $currency === 'INR' ? 'Write an amount like 499 or 499.50.' : 'Write an amount like 9 or 9.50.';
+            }
+        }
+
+        return $amounts + [
             'code.required' => 'Enter a code, for example store-starter.',
             'code.max' => 'Keep the code to 80 characters.',
             'code.regex' => 'Use lowercase letters, numbers and hyphens, for example store-starter.',
@@ -78,6 +130,13 @@ class BillingPlanRequest extends FormRequest
     public function after(): array
     {
         return [function ($validator): void {
+            $code = $this->input('code');
+            $category = $this->input('category');
+            $version = $this->input('version');
+            if (is_string($code) && in_array($category, ['ecommerce', 'dynamic_website'], true) && is_numeric($version)
+                && BillingPlan::query()->where(['code' => $code, 'category' => $category, 'version' => (int) $version])->exists()) {
+                $validator->errors()->add('version', BillingPlanRepository::taken((int) $version, $code, $category));
+            }
             foreach ((array) $this->input('features', []) as $index => $feature) {
                 if (($feature['key'] ?? '') === 'ai.monthly_credits' && ! empty($feature['enabled'])
                     && (! isset($feature['limit']) || $feature['limit'] === '' || (int) $feature['limit'] > 9999999)) {

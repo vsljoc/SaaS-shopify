@@ -9,6 +9,8 @@ export default defineConfig({
                 // Platform: public site, sign-in, onboarding, site admin and platform console.
                 'resources/css/platform.css',
                 'resources/js/platform.js',
+                // The tool: alerts, search, strict forms and jobs that slide in (layouts/admin.blade.php).
+                'resources/js/tool.js',
                 'resources/js/ai-playground.js',
                 // Built-in video meeting page (LiveKit client); only on /meet/{key}.
                 'resources/js/meet.js',

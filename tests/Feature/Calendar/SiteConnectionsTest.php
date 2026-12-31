@@ -243,7 +243,7 @@ final class SiteConnectionsTest extends CalendarTestCase
     {
         $this->chat();
         $url = '/ai/assistants/'.$this->assistant.'/deployments';
-        $this->get($url)->assertOk()->assertSee('On your site Kora')->assertSee('Nothing to copy')->assertSee('Calendar: Working hours')
+        $this->get($url)->assertOk()->assertSeeText('On your site Kora')->assertSee('Nothing to copy')->assertSee('Calendar: Working hours')
             ->assertSee('hours[mon][ranges][0][from]', false);
     }
 

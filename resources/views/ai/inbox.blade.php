@@ -35,7 +35,7 @@
         <p class="inbox__typing" data-inbox-typing @if (! $typing) hidden @endif>The AI is writing a reply…</p>
         <p class="inbox__presence" data-inbox-presence role="status" @if (! $presence) hidden @endif>{{ $presence }}</p>
         @if ($canBook)<form method="POST" action="{{ route('ai.inbox.booking', $chat->id) }}" id="inbox-booking" hidden>@csrf</form>@endif
-        <form method="POST" action="{{ route('ai.inbox.reply', $chat->id) }}" class="inbox__reply" data-inbox-reply>@csrf
+        <form method="POST" action="{{ route('ai.inbox.reply', $chat->id) }}" class="inbox__reply" data-inbox-reply data-unchecked>@csrf
             <label class="sr-only" for="inbox-reply">Your reply</label>
             <textarea class="input" id="inbox-reply" name="text" rows="3" maxlength="5000" required placeholder="Write a reply…"></textarea>
             <div><button class="btn">Send</button>@if ($canBook)<button class="btn btn--secondary" type="submit" form="inbox-booking">Send booking link</button>@endif<span class="hint" data-inbox-error role="status">@if ($chat->mode === 'ai') Replying takes the chat over from the AI. @endif</span></div>
@@ -58,7 +58,7 @@
             <dt>Team</dt><dd>{{ $teams->firstWhere('id', $chat->team_id)?->name ?? '—' }}</dd>
             <dt>AI cost</dt><dd>{{ $aiCost['replies'] }} {{ \Illuminate\Support\Str::plural('reply', $aiCost['replies']) }} · {{ $aiCost['credits'] }} credits</dd>
         </dl>
-        <form method="POST" action="{{ route('ai.inbox.destroy', $chat->id) }}" data-confirm="Delete this chat and all its messages? This cannot be undone.">@csrf @method('DELETE')<button class="btn btn--secondary">Delete chat</button></form>
+        <form method="POST" action="{{ route('ai.inbox.destroy', $chat->id) }}" data-confirm="All its messages, and what the visitor filled in, are erased and can’t be brought back." data-confirm-title="Delete this chat?" data-confirm-ok-label="Delete chat" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--secondary">Delete chat</button></form>
         <p class="hint">Chats are deleted automatically {{ config('ai_widget.chat_retention_days') }} days after the last message.</p>
     </aside>
     @endif

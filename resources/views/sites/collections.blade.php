@@ -20,7 +20,7 @@
             <p>Hand-picked sets in your own order, like New arrivals or a Wedding edit. Each published collection has its own page in your shop.</p>
         </div>
         @if ($total > 0)
-            <div class="page-head__actions"><a class="btn" href="{{ route('sites.collections.create', $site->id) }}"><x-icon name="plus" />Add collection</a></div>
+            <div class="page-head__actions"><a class="btn" href="{{ route('sites.collections.create', $site->id) }}" data-job-link="Add a collection"><x-icon name="plus" />Add collection</a></div>
         @endif
     </div>
 
@@ -28,7 +28,7 @@
         <div class="empty empty--row">
             <h2>Make your first collection</h2>
             <p>Pick products for an occasion or a season, put them in the order you want, and link the collection from your menu or home page.</p>
-            <a class="btn" href="{{ route('sites.collections.create', $site->id) }}"><x-icon name="plus" />Add collection</a>
+            <a class="btn" href="{{ route('sites.collections.create', $site->id) }}" data-job-link="Add a collection"><x-icon name="plus" />Add collection</a>
         </div>
     @else
         <div class="toolbar"><p class="count-line"><span class="num">{{ $total }}</span> {{ \Illuminate\Support\Str::plural('collection', $total) }} · <span class="num">{{ $published }}</span> published, <span class="num">{{ $total - $published }}</span> {{ \Illuminate\Support\Str::plural('draft', $total - $published) }}</p></div>
@@ -45,7 +45,7 @@
                                 @else
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
-                                <div><a class="row-link" href="{{ route('sites.collections.edit', [$site->id, $collection['id']]) }}">{{ $collection['name'] }}</a><span>/collections/{{ $collection['slug'] }}</span></div>
+                                <div><a class="row-link" href="{{ route('sites.collections.edit', [$site->id, $collection['id']]) }}" data-job-link>{{ $collection['name'] }}</a><span>/collections/{{ $collection['slug'] }}</span></div>
                             </div></td>
                             <td class="c-status" data-label="Status">@if ($collection['status'] === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif</td>
                             <td class="c-count r" data-label="Products">@if ($collection['products'] === 0)<span class="cat-dash">0 products</span>@else{{ $collection['products'] }} {{ \Illuminate\Support\Str::plural('product', $collection['products']) }}@endif</td>

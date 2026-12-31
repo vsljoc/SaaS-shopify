@@ -77,7 +77,7 @@
                             @foreach ($pair as $field)
                                 <div class="field">
                                     <label class="label" for="{{ $field }}">{{ $labels[$field] }}@if ($money[$field]['optional']) <span class="opt">(optional)</span>@endif</label>
-                                    <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="{{ $field }}" name="{{ $field }}" type="text" inputmode="decimal" autocomplete="off" value="{{ $value($field) }}" aria-describedby="{{ $describe($field, $field.'-hint') }}" @error($field) aria-invalid="true" @enderror></div>
+                                    <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="{{ $field }}" name="{{ $field }}" type="text" inputmode="decimal" autocomplete="off" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write an amount in rupees, like 60 or 1,499.50" @if (in_array($field, ['within_state', 'rest_of_india'], true)) required data-miss="Write the rate, or 0 to send it free" @endif @if ($field === 'free_over') data-warn-under="1" data-warn="With 0 every order ships free" @endif value="{{ $value($field) }}" aria-describedby="{{ $describe($field, $field.'-hint') }}" @error($field) aria-invalid="true" @enderror></div>
                                     @error($field)<p class="error" id="{{ $field }}-err">{{ $message }}</p>@enderror
                                     <p class="hint" id="{{ $field }}-hint">{{ $money[$field]['hint'] }}</p>
                                 </div>
@@ -95,7 +95,7 @@
                 <div class="settings__panel">
                     <div class="field">
                         <label class="label" for="cod_fee">Cash on delivery fee</label>
-                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod_fee" name="cod_fee" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('cod_fee') }}" aria-describedby="{{ $describe('cod_fee', 'cod_fee-hint') }}" @error('cod_fee') aria-invalid="true" @enderror></div>
+                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod_fee" name="cod_fee" type="text" inputmode="decimal" autocomplete="off" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write an amount in rupees, like 60 or 1,499.50" value="{{ $value('cod_fee') }}" aria-describedby="{{ $describe('cod_fee', 'cod_fee-hint') }}" @error('cod_fee') aria-invalid="true" @enderror></div>
                         @error('cod_fee')<p class="error" id="cod_fee-err">{{ $message }}</p>@enderror
                         <p class="hint" id="cod_fee-hint">0 for no fee.</p>
                     </div>

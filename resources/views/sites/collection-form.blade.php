@@ -50,6 +50,7 @@
         </div>
     @endif
 
+    <div data-job-page="{{ $editing ? $collection['name'] : 'Add a collection' }}" data-job-note="{{ $editing ? '/collections/'.$collection['slug'] : 'Products you pick by hand, in the order you like' }}" @if ($editing) data-job-edit @else data-then="It joins your collections|Published collections open at their address at once, drafts stay private" @endif>
     <form class="cat-form" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
           action="{{ $editing ? route('sites.collections.update', [$site->id, $collection['id']]) : route('sites.collections.store', $site->id) }}">
         @csrf
@@ -57,19 +58,19 @@
         <input type="hidden" name="products_sent" value="1">
         <div class="form-split">
             <div class="form-split__main">
-                <section class="panel" aria-labelledby="k-basics">
-                    <div class="panel__head"><h2 id="k-basics">Details</h2></div>
+                <section class="panel" aria-labelledby="k-basics" data-step="Name and address">
+                    <div class="panel__head" data-job-hide><h2 id="k-basics">Details</h2></div>
                     <div class="panel__body">
                         <div class="field">
                             <label class="label" for="name">Name</label>
                             @if ($err('name'))<p class="error" id="name-error">{{ $err('name') }}</p>@endif
-                            <input class="input" type="text" id="name" name="name" maxlength="120" required autocomplete="off" value="{{ $value('name') }}" aria-describedby="{{ $described('name') }}" @if($err('name')) aria-invalid="true" @endif>
+                            <input class="input" type="text" id="name" name="name" maxlength="120" required data-miss="What is the collection called?" autocomplete="off" value="{{ $value('name') }}" aria-describedby="{{ $described('name') }}" @if($err('name')) aria-invalid="true" @endif>
                             <p class="hint" id="name-hint">The heading of the collection's page. Up to 120 characters.</p>
                         </div>
                         <div class="field">
                             <label class="label" for="slug">Web address <span class="opt">(optional)</span></label>
                             @if ($err('slug'))<p class="error" id="slug-error">{{ $err('slug') }}</p>@endif
-                            <div class="input-affix"><span class="affix" aria-hidden="true">/collections/</span><input class="input" type="text" id="slug" name="slug" maxlength="80" autocomplete="off" spellcheck="false" value="{{ $value('slug') }}" aria-describedby="{{ $described('slug') }}" @if($err('slug')) aria-invalid="true" @endif></div>
+                            <div class="input-affix"><span class="affix" aria-hidden="true">/collections/</span><input class="input" type="text" id="slug" name="slug" maxlength="80" pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" data-wrong="Small letters, numbers and single hyphens, like wedding-edit" autocomplete="off" spellcheck="false" value="{{ $value('slug') }}" aria-describedby="{{ $described('slug') }}" @if($err('slug')) aria-invalid="true" @endif></div>
                             <p class="hint" id="slug-hint">Lowercase letters, numbers and hyphens. Leave empty to make it from the name.</p>
                         </div>
                         <div class="field">
@@ -80,8 +81,8 @@
                         </div>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="k-products" id="k-products-panel">
-                    <div class="panel__head"><h2 id="k-products">Products</h2><span class="cat-note" data-picker-count>{{ count($products) }} {{ \Illuminate\Support\Str::plural('product', count($products)) }}</span></div>
+                <section class="panel" aria-labelledby="k-products" id="k-products-panel" data-step="Products">
+                    <div class="panel__head"><h2 id="k-products" data-job-hide>Products</h2><span class="cat-note" data-picker-count>{{ count($products) }} {{ \Illuminate\Support\Str::plural('product', count($products)) }}</span></div>
                     <div class="panel__body" data-product-picker data-search-url="{{ route('sites.editor.products', $site->id) }}" data-max="{{ \App\Http\Requests\Catalogue\SiteCollectionRequest::MAX_PRODUCTS }}">
                         @if ($productErrors)<p class="error">{{ $productErrors[0] }}</p>@endif
                         <div class="cat-finder">
@@ -119,8 +120,8 @@
                         </template>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="k-seo">
-                    <div class="panel__head"><h2 id="k-seo">Search engines</h2></div>
+                <section class="panel" aria-labelledby="k-seo" data-step="Search engines (optional)">
+                    <div class="panel__head" data-job-hide><h2 id="k-seo">Search engines</h2></div>
                     <div class="panel__body">
                         <p class="hint">How the page shows in Google. Leave empty to use the name and description.</p>
                         <div class="field">
@@ -138,9 +139,9 @@
                     </div>
                 </section>
             </div>
-            <div class="form-split__side">
+            <div class="form-split__side stack" data-step="Visibility and picture">
                 <section class="panel" aria-labelledby="k-status">
-                    <div class="panel__head"><h2 id="k-status">Visibility</h2></div>
+                    <div class="panel__head" data-job-hide><h2 id="k-status">Visibility</h2></div>
                     <div class="panel__body">
                         <fieldset class="field fieldset" id="status">
                             <legend class="sr-only">Visibility</legend>
@@ -173,14 +174,15 @@
 
     @if ($editing)
         <form class="cat-danger" method="POST" action="{{ route('sites.collections.destroy', [$site->id, $collection['id']]) }}"
-              data-confirm="Delete {{ $collection['name'] }}? Its page stops working. Its products stay in your shop." data-confirm-danger data-confirm-title="Delete this collection?" data-confirm-ok-label="Delete collection">
+              data-confirm="Its page stops working. Its products stay in your shop." data-confirm-danger data-confirm-title="Delete {{ $collection['name'] }}?" data-confirm-ok-label="Delete collection">
             @csrf
             @method('DELETE')
             <h2>Delete this collection</h2>
             <p>Its page and its place in menus stop working. The {{ count($found['products']) }} {{ \Illuminate\Support\Str::plural('product', count($found['products'])) }} stay in your shop.</p>
-            <div class="form-actions"><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete collection</button></div>
+            <div class="form-actions" data-job-keep><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete collection</button></div>
         </form>
     @endif
+    </div>
     @include('sites.products-parts.library')
     @include('sites.products-parts.script')
 @endsection

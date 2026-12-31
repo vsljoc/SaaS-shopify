@@ -9,9 +9,9 @@
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 @if ($startGone)<div class="alert alert--warn" role="alert">That time is no longer free. Please pick another one.</div>@endif
-<section class="sheet cal-sheet">
+<section class="sheet cal-sheet" data-job-page="Book for a guest" data-job-note="It is confirmed at once, and the guest gets the usual email">
 @if (! $type)
-    <p class="cal-empty">No meeting type is taking bookings. <a class="link" href="{{ route('calendar.event-types.index', ['workspace' => $workspace->id]) }}">Set up a meeting type</a> first.</p>
+    <x-needs :items="[['ok' => false, 'text' => 'No meeting type is taking bookings.', 'fix' => ['Set up a meeting type', route('calendar.event-types.index', ['workspace' => $workspace->id])]]]" />
 @else
     <form method="GET" class="bk-options">
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">
@@ -29,8 +29,8 @@
         <input type="hidden" name="duration" value="{{ $minutes }}"><input type="hidden" name="start" value="{{ $start }}">
         <input type="hidden" name="request_id" value="{{ \Illuminate\Support\Str::uuid() }}">
         <div class="field-row">
-            <div class="field"><label class="label" for="nb-name">Guest name</label><input class="input" id="nb-name" name="name" value="{{ old('name', $contact?->name) }}" required maxlength="120"></div>
-            <div class="field"><label class="label" for="nb-email">Email</label><input class="input" type="email" id="nb-email" name="email" value="{{ old('email', $contact?->email) }}" required maxlength="255"></div>
+            <div class="field"><label class="label" for="nb-name">Guest name</label><input class="input" id="nb-name" name="name" value="{{ old('name', $contact?->name) }}" required maxlength="120" data-miss="Who is coming?"></div>
+            <div class="field"><label class="label" for="nb-email">Email</label><input class="input" type="email" id="nb-email" name="email" value="{{ old('email', $contact?->email) }}" required maxlength="255" data-miss="Where should the confirmation go?"></div>
         </div>
         <div class="field-row">
             <div class="field"><label class="label" for="nb-phone">Phone <span class="opt">(optional)</span></label><input class="input" type="tel" id="nb-phone" name="phone" value="{{ old('phone', $contact?->phone) }}" maxlength="32"></div>

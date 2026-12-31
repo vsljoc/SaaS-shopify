@@ -269,7 +269,7 @@ class TemplateFormsTest extends TestCase
 
         // The owner finds them in the inbox.
         $this->actingAs($this->owner)->get('http://127.0.0.1/sites/'.$site->id.'/leads')->assertOk()
-            ->assertSee('aria-label="'.$expectedForms.' new '.($expectedForms === 1 ? 'message' : 'messages').'"', false);
+            ->assertSee($expectedForms.'<span class="sr-only"> new '.($expectedForms === 1 ? 'message' : 'messages').'</span>', false);
     }
 
     /** A visitor presses a card's button, sends the form, and the owner reads which home or class it was. */

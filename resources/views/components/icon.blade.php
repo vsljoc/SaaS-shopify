@@ -34,6 +34,13 @@
         'shipping' => '<path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
         'switches' => '<rect x="3.5" y="5" width="17" height="6" rx="3"/><rect x="3.5" y="13" width="17" height="6" rx="3"/><circle cx="17.5" cy="8" r="1"/><circle cx="6.5" cy="16" r="1"/>',
         'chat' => '<path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+        'home' => '<path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/>',
+        'bell' => '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+        'lock' => '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+        'clock' => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.200l3.5 2"/>',
+        'spark' => '<path d="M12 3.5l1.900 5.600 5.600 1.900-5.600 1.900L12 18.5l-1.900-5.600L4.5 11l5.600-1.900z"/><path d="M19 16.5v4M17 18.5h4"/>',
+        'next' => '<path d="M9 6l6 6-6 6"/>',
+        'undo' => '<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-3"/>',
         'calendar' => '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     ];
 @endphp

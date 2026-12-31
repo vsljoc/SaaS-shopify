@@ -24,6 +24,7 @@
             <h1>Team</h1>
             <p>People who can work on {{ $site->store_name }}.@unless($locked) Only you, as the owner, can invite or remove people.@endunless</p>
         </div>
+        @unless ($locked)<a class="btn" href="#invite">Invite someone</a>@endunless
     </div>
 
     @if ($locked)
@@ -41,9 +42,9 @@
                 </p>
                 <div class="form-actions">
                     @if ($role === 'admin')
-                        @if (app(\App\Services\ToolSwitches::class)->on($isStore ? 'orders' : 'projects'))<a class="btn btn--secondary" href="{{ $isStore ? route('admin.orders.index', $site->id) : route('sites.projects', $site->id) }}">{{ $isStore ? 'Go to orders' : 'Go to projects' }}</a>@else<a class="btn btn--secondary" href="{{ route('dashboard') }}">Back to your sites</a>@endif
+                        @if (app(\App\Services\ToolSwitches::class)->on($isStore ? 'orders' : 'projects'))<a class="btn btn--secondary" href="{{ $isStore ? route('admin.orders.index', $site->id) : route('sites.projects', $site->id) }}">{{ $isStore ? 'Go to orders' : 'Go to projects' }}</a>@else<a class="btn btn--secondary" href="{{ route('sites.index') }}">Back to your sites</a>@endif
                     @else
-                        <a class="btn btn--secondary" href="{{ route('dashboard') }}">Back to your sites</a>
+                        <a class="btn btn--secondary" href="{{ route('sites.index') }}">Back to your sites</a>
                     @endif
                     @if ($owner?->email)
                         <a class="btn btn--ghost" href="mailto:{{ $owner->email }}">Email {{ \Illuminate\Support\Str::before($owner->name ?? 'the owner', ' ') }}</a>
@@ -53,8 +54,7 @@
         </section>
         @include('common.partials.team-roles', ['abilities' => $abilities, 'class' => ' roles--narrow'])
     @else
-        <div class="grid-rail">
-            <div class="stack">
+        <div class="stack">
                 <section class="panel" aria-labelledby="members-title">
                     <div class="panel__head"><h2 id="members-title">Members</h2><span class="count-line"><span class="num">{{ $members->count() }}</span> {{ \Illuminate\Support\Str::plural('person', $members->count()) }}</span></div>
                     <div class="panel__body">
@@ -111,20 +111,23 @@
                 </section>
 
                 @include('common.partials.team-roles', ['abilities' => $abilities, 'class' => ''])
-            </div>
 
-            <div class="stack">
-                <form class="panel" method="POST" action="{{ route('sites.invitations.store', $site->id) }}" novalidate>
+                <form class="panel" id="invite" data-job="Invite someone" data-job-note="To work on {{ $site->store_name }}" data-then="They get an email with a link that works for 7 days|They sign in with this address and confirm it before they can join" method="POST" action="{{ route('sites.invitations.store', $site->id) }}" novalidate>
                     @csrf
-                    <div class="panel__head"><h2>Invite someone</h2></div>
+                    <div class="panel__head" data-job-hide><h2>Invite someone</h2></div>
                     <div class="panel__body">
+                        <div data-step="Who">
                         <div class="field">
                             <label class="label" for="invite-email">Email address</label>
                             @if ($err('email'))<p class="error" id="invite-email-error">{{ $err('email') }}</p>@endif
-                            <input class="input" type="email" id="invite-email" name="email" maxlength="255" required autocomplete="off" spellcheck="false" value="{{ old('email') }}"
+                            <input class="input" type="email" id="invite-email" name="email" maxlength="255" required autocomplete="off" spellcheck="false" value="{{ old('email') }}" data-miss="Which address should the invitation go to?"
+                                   data-taken="{{ $members->pluck('email')->values()->toJson() }}" data-taken-say="This person is on the team already"
+                                   data-warn-if="{{ $pending->pluck('email')->map(fn ($e) => strtolower($e))->values()->toJson() }}" data-warn="An invitation to this address is waiting already. This sends a second one."
                                    aria-describedby="invite-email-hint{{ $err('email') ? ' invite-email-error' : '' }}" @if($err('email')) aria-invalid="true" @endif>
                             <p class="hint" id="invite-email-hint">They need to sign in with this address and confirm it before they can join.</p>
                         </div>
+                        </div>
+                        <div data-step="What they may do">
                         @php($role = old('role', 'staff'))
                         <fieldset class="field fieldset">
                             <legend class="label">Role</legend>
@@ -134,11 +137,11 @@
                                 <label class="choice choice--radio"><input type="radio" name="role" value="staff" @checked($role === 'staff')><span class="choice__title">Staff</span><span class="choice__text">Sees {{ $site->store_name }} in their list of sites. Can't open or change it yet.</span></label>
                             </div>
                         </fieldset>
+                        </div>
                         <div class="form-actions form-actions--end"><button class="btn" type="submit">Send invitation</button></div>
-                        <p class="hint invite-note">The link in the email works for 7 days.</p>
+                        <p class="hint invite-note" data-job-hide>The link in the email works for 7 days.</p>
                     </div>
                 </form>
-            </div>
         </div>
     @endif
 @endsection

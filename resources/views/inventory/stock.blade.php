@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'inventory'])
 @section('title', 'Inventory')
 @section('content')
-<div class="page-head"><div><h1>Inventory</h1><p>One stock for all your stores and marketplaces. Change a number here and it changes everywhere.</p></div></div>
+<div class="page-head"><div><h1>Inventory</h1><p>One stock for all your stores and marketplaces. Change a number here and it changes everywhere.</p></div><a class="btn" href="#new-item">Add a product</a></div>
 @include('inventory.partials.nav', ['tab' => 'stock'])
 @php($url = fn (string $show) => route('inventory.stock', array_filter(['workspace' => $workspace->id, 'show' => $show, 'q' => $filters['q']])))
 
@@ -46,7 +46,7 @@
                     <form class="inv-count" method="POST" action="{{ route('inventory.items.move', $item->id) }}">@csrf
                         <input type="hidden" name="reason" value="count"><input type="hidden" name="was" value="{{ $item->on_hand }}">
                         <button class="btn btn--secondary btn--sm">Save</button>
-                        <input class="input" name="pieces" type="number" min="0" inputmode="numeric" value="{{ $item->on_hand }}" aria-label="Pieces of {{ $item->name }} you have" required>
+                        <input class="input" name="pieces" type="number" min="0" inputmode="numeric" value="{{ $item->on_hand }}" aria-label="Pieces of {{ $item->name }} you have" required max="{{ \App\Http\Controllers\InventoryController::MAX }}" data-miss="Write a number">
                     </form>
                     @endif
                 </td>
@@ -59,12 +59,11 @@
     @endif
 @endif
 
-<details class="cal-more" @if ($errors->hasAny(['name', 'sku', 'on_hand'])) open @endif>
-    <summary>Add a product by hand</summary>
+<section class="sheet cal-sheet" id="new-item" data-job="Add a product" data-job-note="By hand, to the stock of {{ $workspace->name }}" data-then="It joins your stock|Listings with the same SKU link themselves" @if ($errors->hasAny(['name', 'sku', 'on_hand'])) data-job-open @endif>
+    <h2 data-job-hide>Add a product by hand</h2>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.items.store', ['workspace' => $workspace->id]) }}">@csrf
         @include('inventory.partials.product-fields', ['item' => null, 'prefix' => 'new'])
-        <div class="field"><label class="label" for="new-on-hand">Pieces you have</label><input class="input" id="new-on-hand" name="on_hand" type="number" min="0" inputmode="numeric" value="{{ old('on_hand', 0) }}" required></div>
         <div class="form-actions"><button class="btn">Add product</button></div>
     </form>
-</details>
+</section>
 @endsection

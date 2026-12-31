@@ -183,12 +183,12 @@
                     <div class="field-row">
                         <div class="field">
                             <label class="label" for="origin_state">State</label>
-                            <select class="select" id="origin_state" name="origin_state" autocomplete="address-level1" @error('origin_state') aria-invalid="true" aria-describedby="origin_state-err" @enderror>{!! $stateOptions($originState, 'Choose a state') !!}</select>
+                            <select class="select" id="origin_state" name="origin_state" data-need-if="mode=platform" data-miss="Studio shipping needs the state you ship from" autocomplete="address-level1" @error('origin_state') aria-invalid="true" aria-describedby="origin_state-err" @enderror>{!! $stateOptions($originState, 'Choose a state') !!}</select>
                             @error('origin_state')<p class="error" id="origin_state-err">{{ $message }}</p>@enderror
                         </div>
                         <div class="field">
                             <label class="label" for="origin_pincode">PIN code</label>
-                            <input class="input" id="origin_pincode" name="origin_pincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="{{ $value('origin_pincode', $shipping['origin_pincode'] ?? '') }}" aria-describedby="{{ $describe('origin_pincode', 'origin_pincode', 'origin_pincode-hint') }}" @error('origin_pincode') aria-invalid="true" @enderror>
+                            <input class="input" id="origin_pincode" name="origin_pincode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" data-wrong="A PIN code has six digits" autocomplete="postal-code" value="{{ $value('origin_pincode', $shipping['origin_pincode'] ?? '') }}" aria-describedby="{{ $describe('origin_pincode', 'origin_pincode', 'origin_pincode-hint') }}" @error('origin_pincode') aria-invalid="true" @enderror>
                             @error('origin_pincode')<p class="error" id="origin_pincode-err">{{ $message }}</p>@enderror
                             <p class="hint" id="origin_pincode-hint">Six digits.</p>
                         </div>
@@ -211,14 +211,14 @@
                         @error('rates.type')<p class="error" id="rates-type-err">{{ $message }}</p>@enderror
                     </fieldset>
 
-                    <div class="field ship-flat" style="margin-top:18px">
+                    <div class="field ship-flat" data-when="rates[type]=flat" style="margin-top:18px">
                         <label class="label" for="rates-flat">Flat rate per order</label>
-                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-flat" name="rates[flat]" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.flat', $rupees($rates['flat_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-flat', 'rates.flat', 'rates-flat-hint') }}" @error('rates.flat') aria-invalid="true" @enderror></div>
+                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-flat" name="rates[flat]" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write rupees, like 99" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.flat', $rupees($rates['flat_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-flat', 'rates.flat', 'rates-flat-hint') }}" @error('rates.flat') aria-invalid="true" @enderror></div>
                         @error('rates.flat')<p class="error" id="rates-flat-err">{{ $message }}</p>@enderror
                         <p class="hint" id="rates-flat-hint">Charged once per order, whatever it weighs.</p>
                     </div>
 
-                    <div class="ship-sub ship-weight">
+                    <div class="ship-sub ship-weight" data-when="rates[type]=weight">
                         <span class="label" id="slabs-label">Weight slabs</span>
                         <p class="hint" id="slabs-hint">Each slab covers parcels up to its weight. Clear a row to remove it.</p>
                         @error('rates.slabs')<p class="error" role="alert" style="margin-bottom:10px">{{ $message }}</p>@enderror
@@ -232,12 +232,12 @@
                                 <div class="rep__row" data-rep-row>
                                     <div class="rep__cell">
                                         <label class="sr-only" for="slab-{{ $i }}-up">Weight slab <span data-rep-n>{{ $loop->iteration }}</span>: up to, in grams</label>
-                                        <div class="input-affix"><input class="input" id="slab-{{ $i }}-up" name="rates[slabs][{{ $i }}][up_to_grams]" type="text" inputmode="numeric" autocomplete="off" value="{{ $slab['up_to_grams'] ?? '' }}" @if ($errors->has($gKey)) aria-invalid="true" aria-describedby="slab-{{ $i }}-up-err" @endif><span class="affix">g</span></div>
+                                        <div class="input-affix"><input class="input" id="slab-{{ $i }}-up" name="rates[slabs][{{ $i }}][up_to_grams]" data-row-full data-no-twice pattern="[1-9][0-9]{0,4}|100000" data-miss="Up to which weight?" data-wrong="Grams, from 1 to 100000" type="text" inputmode="numeric" autocomplete="off" value="{{ $slab['up_to_grams'] ?? '' }}" @if ($errors->has($gKey)) aria-invalid="true" aria-describedby="slab-{{ $i }}-up-err" @endif><span class="affix">g</span></div>
                                         @if ($errors->has($gKey))<p class="error" id="slab-{{ $i }}-up-err">{{ $errors->first($gKey) }}</p>@endif
                                     </div>
                                     <div class="rep__cell">
                                         <label class="sr-only" for="slab-{{ $i }}-price">Weight slab <span data-rep-n>{{ $loop->iteration }}</span>: price in rupees</label>
-                                        <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" id="slab-{{ $i }}-price" name="rates[slabs][{{ $i }}][price]" type="text" inputmode="decimal" autocomplete="off" value="{{ $slab['price'] ?? '' }}" @if ($errors->has($pKey)) aria-invalid="true" aria-describedby="slab-{{ $i }}-price-err" @endif></div>
+                                        <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" id="slab-{{ $i }}-price" name="rates[slabs][{{ $i }}][price]" data-row-full pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-miss="Which price?" data-wrong="Write rupees, like 99" type="text" inputmode="decimal" autocomplete="off" value="{{ $slab['price'] ?? '' }}" @if ($errors->has($pKey)) aria-invalid="true" aria-describedby="slab-{{ $i }}-price-err" @endif></div>
                                         @if ($errors->has($pKey))<p class="error" id="slab-{{ $i }}-price-err">{{ $errors->first($pKey) }}</p>@endif
                                     </div>
                                     <button class="rep__del" type="button" data-rep-del hidden aria-label="Remove weight slab {{ $loop->iteration }}">{!! $trash !!}</button>
@@ -247,7 +247,7 @@
                         </div>
                         <div class="field" style="margin-top:18px">
                             <label class="label" for="rates-extra">Each extra 500 g above the last slab</label>
-                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-extra" name="rates[extra_per_500g]" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.extra_per_500g', $rupees($rates['extra_per_500g_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-extra', 'rates.extra_per_500g', 'rates-extra-hint') }}" @error('rates.extra_per_500g') aria-invalid="true" @enderror></div>
+                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-extra" name="rates[extra_per_500g]" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write rupees, like 40" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.extra_per_500g', $rupees($rates['extra_per_500g_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-extra', 'rates.extra_per_500g', 'rates-extra-hint') }}" @error('rates.extra_per_500g') aria-invalid="true" @enderror></div>
                             @error('rates.extra_per_500g')<p class="error" id="rates-extra-err">{{ $message }}</p>@enderror
                             <p class="hint" id="rates-extra-hint">Per started 500 g over the heaviest slab.</p>
                         </div>
@@ -255,7 +255,7 @@
 
                     <div class="field ship-sub">
                         <label class="label" for="rates-free">Free shipping on orders over <span class="opt">(optional)</span></label>
-                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-free" name="rates[free_over]" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.free_over', $rupees($rates['free_over_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-free', 'rates.free_over', 'rates-free-hint') }}" @error('rates.free_over') aria-invalid="true" @enderror></div>
+                        <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="rates-free" name="rates[free_over]" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write rupees, like 1,499" type="text" inputmode="decimal" autocomplete="off" value="{{ $value('rates.free_over', $rupees($rates['free_over_minor'] ?? null)) }}" aria-describedby="{{ $describe('rates-free', 'rates.free_over', 'rates-free-hint') }}" @error('rates.free_over') aria-invalid="true" @enderror></div>
                         @error('rates.free_over')<p class="error" id="rates-free-err">{{ $message }}</p>@enderror
                         <p class="hint" id="rates-free-hint">Compared with the order before shipping. Leave empty to always charge shipping.</p>
                     </div>
@@ -279,12 +279,12 @@
                             <div class="rep__row" data-rep-row>
                                 <div class="rep__cell">
                                     <label class="sr-only" for="sx-{{ $i }}-state">State extra <span data-rep-n>{{ $loop->iteration }}</span>: state</label>
-                                    <select class="select" id="sx-{{ $i }}-state" name="rates[state_extra][{{ $i }}][state]" @if ($errors->has($sKey)) aria-invalid="true" aria-describedby="sx-{{ $i }}-state-err" @endif>{!! $stateOptions((string) ($extra['state'] ?? ''), 'Choose a state') !!}</select>
+                                    <select class="select" id="sx-{{ $i }}-state" name="rates[state_extra][{{ $i }}][state]" data-row-full data-no-twice data-miss="Which state?" @if ($errors->has($sKey)) aria-invalid="true" aria-describedby="sx-{{ $i }}-state-err" @endif>{!! $stateOptions((string) ($extra['state'] ?? ''), 'Choose a state') !!}</select>
                                     @if ($errors->has($sKey))<p class="error" id="sx-{{ $i }}-state-err">{{ $errors->first($sKey) }}</p>@endif
                                 </div>
                                 <div class="rep__cell">
                                     <label class="sr-only" for="sx-{{ $i }}-price">State extra <span data-rep-n>{{ $loop->iteration }}</span>: extra charge in rupees</label>
-                                    <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" id="sx-{{ $i }}-price" name="rates[state_extra][{{ $i }}][price]" type="text" inputmode="decimal" autocomplete="off" value="{{ $extra['price'] ?? '' }}" @if ($errors->has($pKey)) aria-invalid="true" aria-describedby="sx-{{ $i }}-price-err" @endif></div>
+                                    <div class="input-affix"><span class="affix" aria-hidden="true">₹</span><input class="input" id="sx-{{ $i }}-price" name="rates[state_extra][{{ $i }}][price]" data-row-full pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-miss="How much extra?" data-wrong="Write rupees, like 60" type="text" inputmode="decimal" autocomplete="off" value="{{ $extra['price'] ?? '' }}" @if ($errors->has($pKey)) aria-invalid="true" aria-describedby="sx-{{ $i }}-price-err" @endif></div>
                                     @if ($errors->has($pKey))<p class="error" id="sx-{{ $i }}-price-err">{{ $errors->first($pKey) }}</p>@endif
                                 </div>
                                 <button class="rep__del" type="button" data-rep-del hidden aria-label="Remove state extra {{ $loop->iteration }}">{!! $trash !!}</button>
@@ -320,14 +320,14 @@
                         <legend class="label">Deliver to</legend>
                         <div class="choice-grid">
                             <label class="choice choice--radio"><input type="radio" id="pincodes-mode-all" name="pincodes[mode]" value="all" @checked(! in_array($pinMode, ['only', 'except'], true))><span class="choice__title">All of India</span></label>
-                            <label class="choice choice--radio"><input type="radio" id="pincodes-mode-only" name="pincodes[mode]" value="only" @checked($pinMode === 'only')><span class="choice__title">Only the PIN codes below</span></label>
+                            <label class="choice choice--radio"><input type="radio" id="pincodes-mode-only" name="pincodes[mode]" value="only" data-warn-if='["only"]' data-warn="Shoppers with any other PIN code can't place an order." @checked($pinMode === 'only')><span class="choice__title">Only the PIN codes below</span></label>
                             <label class="choice choice--radio"><input type="radio" id="pincodes-mode-except" name="pincodes[mode]" value="except" @checked($pinMode === 'except')><span class="choice__title">All of India except the PIN codes below</span></label>
                         </div>
                         @error('pincodes.mode')<p class="error" id="pincodes-mode-err">{{ $message }}</p>@enderror
                     </fieldset>
-                    <div class="field">
+                    <div class="field" data-when="pincodes[mode]=only,except">
                         <label class="label" for="pincodes-list">PIN codes</label>
-                        <textarea class="textarea" id="pincodes-list" name="pincodes[list]" rows="4" spellcheck="false" aria-describedby="{{ $describe('pincodes-list', 'pincodes.list', 'pincodes-list-hint') }}" @error('pincodes.list') aria-invalid="true" @enderror>{{ $pinList }}</textarea>
+                        <textarea class="textarea" id="pincodes-list" name="pincodes[list]" rows="4" maxlength="20000" data-need-if="pincodes[mode]=only,except" data-miss="Add at least one PIN code, like 302001 or 3020*" spellcheck="false" aria-describedby="{{ $describe('pincodes-list', 'pincodes.list', 'pincodes-list-hint') }}" @error('pincodes.list') aria-invalid="true" @enderror>{{ $pinList }}</textarea>
                         @error('pincodes.list')<p class="error" id="pincodes-list-err">{{ $message }}</p>@enderror
                         <p class="hint" id="pincodes-list-hint">One per line or separated by commas. End with * to cover a range: 744* is every PIN code starting with 744. Ignored for All of India.</p>
                     </div>

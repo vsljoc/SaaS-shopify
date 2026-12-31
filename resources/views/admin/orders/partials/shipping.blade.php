@@ -52,10 +52,11 @@
         @if ($awaitsPayment)
             <p class="ship-wait">Ship once {{ $firstName }} has paid {{ $money($order->total_minor) }} with {{ $payLabel }}.</p>
         @elseif ($canShip)
+            <a class="btn btn--secondary" href="#ship">Mark as shipped</a>
             @include('admin.orders.partials.ship-form', ['heading' => 'Mark as shipped', 'button' => 'Mark as shipped'])
         @elseif ($onTheWay)
             @if ($canDeliver)
-                <form class="ship-done" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}">
+                <form class="ship-done" method="POST" action="{{ route('admin.orders.update-status', [$tenant->id, $order->id]) }}" data-confirm="{{ $firstName }} sees it on their order page and can review the pieces. An order can't go back a step." data-confirm-title="Has {{ $order->order_number }} arrived?" data-confirm-ok-label="Mark as delivered">
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="{{ Order::STATUS_DELIVERED }}">
                     <button class="btn" type="submit">Mark as delivered</button>
@@ -63,10 +64,8 @@
                 </form>
             @endif
             @if ($shipRoute)
-                <details class="ship-edit" @if ($errors->hasAny(['courier', 'courier_other', 'tracking_number', 'tracking_url'])) open @endif>
-                    <summary>Change tracking details</summary>
-                    @include('admin.orders.partials.ship-form', ['heading' => '', 'button' => 'Save tracking details'])
-                </details>
+                <p style="margin-top:16px"><a class="btn btn--secondary" href="#ship">Change tracking details</a></p>
+                @include('admin.orders.partials.ship-form', ['heading' => '', 'button' => 'Save tracking details'])
             @endif
         @endif
     </div>

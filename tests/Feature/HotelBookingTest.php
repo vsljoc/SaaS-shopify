@@ -146,6 +146,37 @@ class HotelBookingTest extends TestCase
         Queue::assertPushed(\App\Jobs\SendHotelBookingDecision::class, 2);
     }
 
+    public function test_rooms_are_priced_in_rupees_and_requests_that_cannot_be_approved_say_why(): void
+    {
+        Queue::fake();
+        $site = $this->site('hotel-refusal-test', 'hotel-grand-atlas');
+        $roomId = $this->locationAndRoom($site);
+        $service = app(HotelBookingService::class);
+        $this->actingAs($this->owner)->postJson('/sites/'.$site->id.'/editor/publish')->assertOk();
+        $data = ['hotel_room_type_id' => $roomId, 'check_in' => now()->addDays(5)->toDateString(), 'check_out' => now()->addDays(7)->toDateString(),
+            'guests' => 2, 'guest_name' => 'Guest One', 'guest_email' => 'guest@example.test'];
+        $first = $service->request($site, $data);
+        $second = $service->request($site, array_replace($data, ['guest_email' => 'second@example.test']));
+        $this->assertSame([], $service->refusals($this->owner, $site, $service->bookings($this->owner, $site)));
+
+        $service->decide($this->owner, $site, $first->id, true);
+        $refusals = $service->refusals($this->owner, $site, $service->bookings($this->owner, $site));
+        $this->assertSame([$second->id], array_keys($refusals));
+        $this->get('/sites/'.$site->id.'/hotels')->assertOk()->assertSee($refusals[$second->id]);
+
+        // Prices are typed in rupees; asking first saves nothing.
+        $location = $service->locations($this->owner, $site)->firstOrFail();
+        $rooms = 'http://127.0.0.1/sites/'.$site->id.'/hotels/rooms';
+        $room = ['hotel_location_id' => $location->id, 'name' => 'Garden room', 'capacity' => 2, 'units' => 3, 'nightly_rate' => '4500.50', 'active' => 1];
+        $this->postJson($rooms, $room, ['Precognition' => 'true', 'Precognition-Validate-Only' => 'name,nightly_rate'])->assertNoContent();
+        $this->assertCount(1, $service->locations($this->owner, $site)->firstOrFail()->rooms);
+        $this->post($rooms, $room)->assertSessionHasNoErrors();
+        $this->assertSame(450050, (int) $service->locations($this->owner, $site)->firstOrFail()->rooms->firstWhere('name', 'Garden room')->nightly_rate_minor);
+
+        $this->travel(6)->days();
+        $this->assertSame('The first night has already passed.', $service->refusals($this->owner, $site, $service->bookings($this->owner, $site))[$second->id]);
+    }
+
     public function test_custom_html_css_and_js_publish_only_to_the_right_tenant_and_page(): void
     {
         $first = $this->site('custom-hotel-first', 'hotel-grand-atlas');

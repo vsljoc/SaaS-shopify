@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'calendar'])
 @section('title', 'Bookings')
 @section('content')
-<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>Meetings people booked with {{ $manage ? 'your team' : 'you' }}. Times are shown in {{ $timezone }}.</p></div>@if ($manage)<a class="btn" href="{{ route('calendar.bookings.create', ['workspace' => $workspace->id]) }}">Book for a guest</a>@endif</div>
+<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>Meetings people booked with {{ $manage ? 'your team' : 'you' }}. Times are shown in {{ $timezone }}.</p></div>@if ($manage)<a class="btn" href="{{ route('calendar.bookings.create', ['workspace' => $workspace->id]) }}" data-job-link>Book for a guest</a>@endif</div>
 @include('calendar.partials.nav', ['tab' => 'bookings'])
 <section class="sheet cal-sheet">
     @include('calendar.partials.booking-tabs')

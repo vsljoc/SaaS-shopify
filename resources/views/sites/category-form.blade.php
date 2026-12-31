@@ -59,25 +59,27 @@
         </div>
     @endif
 
+    <div data-job-page="{{ $editing ? $category['name'] : 'Add a category' }}" data-job-note="{{ $editing ? 'Its page, its place and its pictures' : 'A page of its own in your shop' }}" @if ($editing) data-job-edit @else data-then="Its page opens in your shop|You tick it on the products that belong in it" @endif>
     <form class="cat-form" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
           action="{{ $editing ? route('sites.categories.update', [$site->id, $category['id']]) : route('sites.categories.store', $site->id) }}">
         @csrf
         @if ($editing) @method('PUT') @endif
         <div class="form-split">
             <div class="form-split__main">
+                <div class="stack" data-step="Name and place">
                 <section class="panel" aria-labelledby="c-basics">
-                    <div class="panel__head"><h2 id="c-basics">Details</h2></div>
+                    <div class="panel__head" data-job-hide><h2 id="c-basics">Details</h2></div>
                     <div class="panel__body">
                         <div class="field">
                             <label class="label" for="name">Name</label>
                             @if ($err('name'))<p class="error" id="name-error">{{ $err('name') }}</p>@endif
-                            <input class="input" type="text" id="name" name="name" maxlength="120" required autocomplete="off" value="{{ $value('name') }}" aria-describedby="{{ $described('name') }}" @if($err('name')) aria-invalid="true" @endif>
+                            <input class="input" type="text" id="name" name="name" maxlength="120" required data-miss="What is the category called?" autocomplete="off" value="{{ $value('name') }}" aria-describedby="{{ $described('name') }}" @if($err('name')) aria-invalid="true" @endif>
                             <p class="hint" id="name-hint">Shown in your menu and as the page heading. Up to 120 characters.</p>
                         </div>
                         <div class="field">
                             <label class="label" for="slug">Web address <span class="opt">(optional)</span></label>
                             @if ($err('slug'))<p class="error" id="slug-error">{{ $err('slug') }}</p>@endif
-                            <input class="input" type="text" id="slug" name="slug" maxlength="80" autocomplete="off" spellcheck="false" value="{{ $value('slug') }}" placeholder="made from the name" aria-describedby="{{ $described('slug') }}" @if($err('slug')) aria-invalid="true" @endif>
+                            <input class="input" type="text" id="slug" name="slug" maxlength="80" pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" data-wrong="Small letters, numbers and single hyphens, like silk-sarees" autocomplete="off" spellcheck="false" value="{{ $value('slug') }}" placeholder="made from the name" aria-describedby="{{ $described('slug') }}" @if($err('slug')) aria-invalid="true" @endif>
                             <p class="cat-address" data-cat-address data-parent="parent_id" data-slug="slug" data-name="name" aria-live="polite"><span class="muted">{{ $site->platform_host }}/shop/</span><strong>{{ $currentPath ?? 'category-name' }}</strong></p>
                             <p class="hint" id="slug-hint">Lowercase letters, numbers and hyphens. Leave empty to make it from the name.@if ($editing) Changing it changes the page's address.@endif</p>
                         </div>
@@ -95,8 +97,25 @@
                         </div>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="c-pics">
-                    <div class="panel__head"><h2 id="c-pics">Pictures</h2></div>
+                <section class="panel" aria-labelledby="c-place">
+                    <div class="panel__head"><h2 id="c-place">Placement</h2></div>
+                    <div class="panel__body">
+                        <div class="field">
+                            <label class="label" for="parent_id">Sits under</label>
+                            @if ($err('parent_id'))<p class="error" id="parent_id-error">{{ $err('parent_id') }}</p>@endif
+                            <select class="select" id="parent_id" name="parent_id" aria-describedby="{{ trim('parent-hint '.($err('parent_id') ? 'parent_id-error' : '')) }}" @if($err('parent_id')) aria-invalid="true" @endif>
+                                <option value="" data-path="" @selected($parentId === '')>Top level (no parent)</option>
+                                @foreach ($parents as $parent)
+                                    <option value="{{ $parent['id'] }}" data-path="{{ $parent['path'] }}" @selected($parentId === (string) $parent['id'])>{{ implode(' › ', $parent['trail']) }}</option>
+                                @endforeach
+                            </select>
+                            <p class="hint" id="parent-hint">Up to four levels, like Vastra › Sarees › Chanderi › Silk.@if ($height > 0) Its {{ $height === 1 ? 'sub-categories move' : 'sub-categories and theirs move' }} with it.@else A moved category goes last among its new neighbours.@endif</p>
+                        </div>
+                    </div>
+                </section>
+                </div>
+                <section class="panel" aria-labelledby="c-pics" data-step="Pictures (optional)">
+                    <div class="panel__head" data-job-hide><h2 id="c-pics">Pictures</h2></div>
                     <div class="panel__body">
                         <div class="field">
                             <p class="label" id="image-label">Tile picture <span class="opt">(optional)</span></p>
@@ -112,8 +131,8 @@
                         </div>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="c-seo">
-                    <div class="panel__head"><h2 id="c-seo">Search engines</h2></div>
+                <section class="panel" aria-labelledby="c-seo" data-step="Search engines (optional)">
+                    <div class="panel__head" data-job-hide><h2 id="c-seo">Search engines</h2></div>
                     <div class="panel__body">
                         <p class="hint">How the page shows in Google. Leave empty to use the name and tagline.</p>
                         <div class="field">
@@ -132,24 +151,8 @@
                 </section>
             </div>
             <div class="form-split__side">
-                <section class="panel" aria-labelledby="c-place">
-                    <div class="panel__head"><h2 id="c-place">Placement</h2></div>
-                    <div class="panel__body">
-                        <div class="field">
-                            <label class="label" for="parent_id">Sits under</label>
-                            @if ($err('parent_id'))<p class="error" id="parent_id-error">{{ $err('parent_id') }}</p>@endif
-                            <select class="select" id="parent_id" name="parent_id" aria-describedby="{{ trim('parent-hint '.($err('parent_id') ? 'parent_id-error' : '')) }}" @if($err('parent_id')) aria-invalid="true" @endif>
-                                <option value="" data-path="" @selected($parentId === '')>Top level (no parent)</option>
-                                @foreach ($parents as $parent)
-                                    <option value="{{ $parent['id'] }}" data-path="{{ $parent['path'] }}" @selected($parentId === (string) $parent['id'])>{{ implode(' › ', $parent['trail']) }}</option>
-                                @endforeach
-                            </select>
-                            <p class="hint" id="parent-hint">Up to four levels, like Vastra › Sarees › Chanderi › Silk.@if ($height > 0) Its {{ $height === 1 ? 'sub-categories move' : 'sub-categories and theirs move' }} with it.@else A moved category goes last among its new neighbours.@endif</p>
-                        </div>
-                    </div>
-                </section>
-                <section class="panel" aria-labelledby="c-show">
-                    <div class="panel__head"><h2 id="c-show">Visibility</h2></div>
+                <section class="panel" aria-labelledby="c-show" data-step="Where it shows">
+                    <div class="panel__head" data-job-hide><h2 id="c-show">Visibility</h2></div>
                     <div class="panel__body">
                         <div class="switch-row">
                             <div><label class="label" for="visible">Show in shop</label><p class="hint" id="visible-hint">Off hides its page and keeps it out of menus and filters.</p></div>
@@ -181,11 +184,11 @@
             <div class="cat-danger" id="delete-zone">
                 <h2>Delete this category</h2>
                 <p>{{ $category['name'] }} has {{ $found['children'] }} {{ \Illuminate\Support\Str::plural('sub-category', $found['children']) }}. Move {{ $found['children'] === 1 ? 'it' : 'them' }} under another parent or delete {{ $found['children'] === 1 ? 'it' : 'them' }} first.</p>
-                <div class="form-actions"><button class="btn btn--danger" type="button" disabled><x-icon name="trash" />Delete category</button></div>
+                <div class="form-actions" data-job-keep><button class="btn btn--danger" type="button" disabled><x-icon name="trash" />Delete category</button></div>
             </div>
         @else
             <form class="cat-danger" id="delete-zone" method="POST" action="{{ route('sites.categories.destroy', [$site->id, $category['id']]) }}"
-                  data-confirm="Delete {{ $category['name'] }}? Its page stops working.{{ $found['products'] > 0 ? ' Its '.$found['products'].' '.\Illuminate\Support\Str::plural('product', $found['products']).' stay in your shop.' : '' }}" data-confirm-danger data-confirm-title="Delete this category?" data-confirm-ok-label="Delete category">
+                  data-confirm="Its page stops working.{{ $found['products'] > 0 ? ' Its '.$found['products'].' '.\Illuminate\Support\Str::plural('product', $found['products']).' stay in your shop.' : '' }}" data-confirm-danger data-confirm-title="Delete {{ $category['name'] }}?" data-confirm-ok-label="Delete category">
                 @csrf
                 @method('DELETE')
                 <h2>Delete this category</h2>
@@ -204,10 +207,11 @@
                 @else
                     <p>No products are in it. Its page and its place in your menu go away.</p>
                 @endif
-                <div class="form-actions"><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete category</button></div>
+                <div class="form-actions" data-job-keep><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete category</button></div>
             </form>
         @endif
     @endif
+    </div>
     @include('sites.products-parts.library')
     @include('sites.products-parts.script')
 @endsection

@@ -10,6 +10,17 @@ use Illuminate\Validation\Rule;
 
 class SiteProjectRequest extends FormRequest
 {
+    use Concerns\AsksTheSite;
+
+    public function withValidator(\Illuminate\Validation\Validator $validator): void
+    {
+        $this->askSite($validator, function () use ($validator): array {
+            $title = $this->route('projectId') === null && ! $validator->errors()->has('title') ? trim((string) $this->input('title')) : '';
+
+            return $title === '' ? [] : array_filter(['title' => app(\App\Repositories\SiteProjectRepository::class)->titleRefusal($title)]);
+        });
+    }
+
     public function authorize(): bool
     {
         $site = Tenant::query()->find($this->route('tenantId'));

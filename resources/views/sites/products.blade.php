@@ -31,7 +31,7 @@
             <p>Published products show in your shop. Drafts stay private until you publish them.</p>
         </div>
         @if ($all > 0)
-            <div class="page-head__actions"><a class="btn" href="{{ route('sites.products.create', $site->id) }}"><x-icon name="plus" />Add product</a></div>
+            <div class="page-head__actions"><a class="btn" href="{{ route('sites.products.create', $site->id) }}" data-job-link="Add a product"><x-icon name="plus" />Add product</a></div>
         @endif
     </div>
 
@@ -39,7 +39,7 @@
     @if (($list['counts']['samples'] ?? 0) > 0)
         <div class="alert alert--info sample-note" role="status">
             <p><strong>{{ ($list['counts']['samples'] ?? 0) }} sample {{ \Illuminate\Support\Str::plural('product', ($list['counts']['samples'] ?? 0)) }} from your template</strong> make the site look ready. Edit them into your own, or remove them all when you have added yours.</p>
-            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="Remove all {{ ($list['counts']['samples'] ?? 0) }} sample {{ \Illuminate\Support\Str::plural('product', ($list['counts']['samples'] ?? 0)) }}? Your own products stay.">
+            <form method="POST" action="{{ route('sites.samples.destroy', $site->id) }}" data-confirm="They came with your template. Your own products stay." data-confirm-title="Remove {{ ($list['counts']['samples'] ?? 0) }} sample {{ \Illuminate\Support\Str::plural('product', ($list['counts']['samples'] ?? 0)) }}?" data-confirm-danger data-confirm-ok-label="Remove samples">
                 @csrf @method('DELETE')
                 <button class="btn btn--secondary btn--sm" type="submit">Remove samples</button>
             </form>
@@ -114,7 +114,7 @@
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
                                 <div>
-                                    <a class="row-link" href="{{ route('sites.products.edit', [$site->id, $product['id']]) }}">{{ $product['name'] }}</a>
+                                    <a class="row-link" href="{{ route('sites.products.edit', [$site->id, $product['id']]) }}" data-job-link>{{ $product['name'] }}</a>
                                     <span>/products/{{ $product['slug'] }}@unless($product['thumb']) · no picture @endunless</span>
                                     @if ($product['category'])<span class="cat-path">{{ $product['category'] }}</span>@endif
                                 </div>
@@ -181,7 +181,7 @@
         <div class="empty empty--row">
             <h2>Add your first product</h2>
             <p>Give it a name, a price in rupees and a few pictures. Add colours or sizes as options, each with its own stock. Keep it as a draft until it's ready.</p>
-            <a class="btn" href="{{ route('sites.products.create', $site->id) }}"><x-icon name="plus" />Add product</a>
+            <a class="btn" href="{{ route('sites.products.create', $site->id) }}" data-job-link="Add a product"><x-icon name="plus" />Add product</a>
         </div>
     @endif
 

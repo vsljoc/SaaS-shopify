@@ -16,7 +16,7 @@
 
     @if ($errors->any())<div class="alert alert--bad" role="alert" style="margin-bottom:24px">{{ $errors->first() }}</div>@endif
 
-    <form method="POST" action="{{ route('platform.tools') }}" data-dirty-guard class="tools-form">
+    <form method="POST" action="{{ route('platform.tools') }}" data-dirty-guard class="tools-form" data-confirm-off="It disappears for every customer and its pages stop opening. Nothing is deleted: switch it on again and all of it is back." data-confirm-title="Switch this off for everybody?" data-confirm-ok-label="Switch off">
         @csrf @method('PUT')
         <div class="settings">
             @foreach (\App\Platform\ToolCatalog::GROUPS as $group => $info)

@@ -2,21 +2,32 @@
 @section('title', 'AI credits & usage')
 @section('content')
 @php($credit = fn ($value) => \App\Services\Ai\AiCredits::display((int) $value))
-<div class="page-head"><div><h1>AI credits &amp; usage</h1><p>Track shared workspace credits and the requests that use them.</p></div></div>
+<div class="page-head"><div><h1>AI credits &amp; usage</h1><p>What {{ $workspace->name }} has left, and what used it.</p></div><a class="btn" href="#buy">Buy AI credits</a></div>
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <section class="sheet ai-settings">
     <form method="GET" class="ai-form-grid"><label>Workspace<select class="input" name="workspace">@foreach($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></label><button class="btn btn--secondary">Switch workspace</button></form>
     <div class="ai-stats"><div><span>Available credits</span><strong>{{ $credit($account->balance - $account->reserved) }}</strong></div><div><span>Reserved for requests</span><strong>{{ $credit($account->reserved) }}</strong></div><div><span>Total balance</span><strong>{{ $credit($account->balance) }}</strong></div></div>
     <p class="hint">Credits are shared by this workspace. {{ $manager ? 'You can see all workspace usage.' : 'You can see your own requests.' }} Times below use {{ config('app.timezone') }}. Credits are not a fixed number of messages.</p>
     <details><summary>Included, purchased and granted credits</summary><ul>@forelse($grants as $grant)<li>{{ ucfirst($grant->kind) }}: {{ $credit($grant->remaining) }} credits ({{ $credit($grant->reserved) }} reserved) · {{ $grant->expires_at ? 'Expires '.$grant->expires_at : 'No expiry' }}</li>@empty<li>No remaining grants or purchases.</li>@endforelse</ul></details>
-    @if((int) $workspace->owner_id === (int) auth()->id() && ($purchase['enabled'] ?? false))
-    <details><summary>Add credits from wallet</summary><p>₹1 buys {{ $purchase['credits_per_rupee'] }} credits. Your security hold cannot be spent.</p>
-    <form method="POST" action="{{ route('ai.purchase') }}" class="ai-form-grid">@csrf
+</section>
+@php($owns = (int) $workspace->owner_id === (int) auth()->id())
+@php($rupees = intdiv($spendable, 100))
+<section class="sheet" id="buy" data-job="Buy AI credits" data-job-note="For {{ $workspace->name }}, paid from your wallet" data-then="The amount leaves your wallet now|The credits are there straight away and do not run out" data-final @if ($errors->has('purchase')) data-job-open @endif>
+    <h2 data-job-hide>Buy AI credits</h2>
+    @if ($owns && ($purchase['enabled'] ?? false))
+    @if ($rupees < 1)<x-needs :items="[['ok' => false, 'text' => 'Your wallet has nothing to spend above the security hold.', 'fix' => ['Add money', route('wallet.index').'#add-money']]]" />@endif
+    <form method="POST" action="{{ route('ai.purchase') }}">@csrf
         <input type="hidden" name="workspace" value="{{ $workspace->id }}"><input type="hidden" name="reference" value="{{ \Illuminate\Support\Str::uuid() }}"><input type="hidden" name="expected_rate" value="{{ $purchase['credits_per_rupee'] }}">
-        <label>Amount in INR<input class="input" type="number" name="rupees" min="1" max="100000" value="100" required></label>
-        <label><input type="checkbox" name="confirm" value="1" required> I confirm this wallet purchase. AI credits are for services and cannot be withdrawn as cash.</label><button class="btn">Purchase credits</button>
-    </form></details>
-    @else<p class="hint">Your platform administrator can grant credits. Wallet purchases appear here once enabled for workspace owners.</p>@endif
+        <div data-step="Amount">
+        <div class="field"><label class="label" for="buy-rupees">How much?</label><div class="input-affix"><span class="affix">₹</span><input class="input" id="buy-rupees" type="number" inputmode="numeric" name="rupees" min="1" max="{{ max(1, min(100000, $rupees)) }}" value="{{ max(1, min(100, $rupees)) }}" required data-miss="How much would you like to spend?" data-high="{{ $rupees > 100000 ? '₹1,00,000 at most at once' : 'Your wallet has ₹'.number_format($rupees).' to spend' }}"></div>
+            <p class="hint">₹1 buys {{ number_format($purchase['credits_per_rupee']) }} credits. Your wallet has ₹{{ number_format($rupees) }} to spend.</p></div>
+        <label class="check"><input type="checkbox" name="confirm" value="1" required data-hush data-miss="Tick this to buy"> <span>I know that credits can't be turned back into money.</span></label>
+        </div>
+        <div class="form-actions"><button class="btn">Buy credits</button></div>
+    </form>
+    @else
+    <x-needs :items="[['ok' => false, 'text' => $owns ? 'Buying credits is not switched on. The platform administrator can give you credits.' : 'Only the owner of this workspace can buy credits.']]" />
+    @endif
 </section>
 <section class="sheet ai-settings"><h2>Request history</h2>
 <p><a href="{{ route('ai.usage', array_merge(request()->only(['workspace','status','from','to']), ['workspace' => $workspace->id, 'export' => 1])) }}">Export filtered CSV (up to 5,000 requests)</a></p>

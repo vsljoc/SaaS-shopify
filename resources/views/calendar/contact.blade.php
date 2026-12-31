@@ -30,7 +30,7 @@
 <aside class="sheet cal-sheet cal-actions">
     <h2>Details</h2>
     <form method="POST" action="{{ route('calendar.contacts.update', $contact->id) }}" class="cal-form">@csrf @method('PUT')
-        <label class="label" for="ct-name">Name</label><input class="input" id="ct-name" name="name" value="{{ old('name', $contact->name) }}" required maxlength="120">
+        <label class="label" for="ct-name">Name</label><input class="input" id="ct-name" name="name" value="{{ old('name', $contact->name) }}" required maxlength="120" data-miss="A contact needs a name">
         <label class="label" for="ct-phone">Phone</label><input class="input" type="tel" id="ct-phone" name="phone" value="{{ old('phone', $contact->phone) }}" maxlength="32">
         <label class="label" for="ct-notes">Private notes</label><textarea class="textarea" id="ct-notes" name="notes" rows="5" maxlength="5000">{{ old('notes', $contact->notes) }}</textarea>
         <span class="hint">Only owners and admins of this workspace see notes.</span>

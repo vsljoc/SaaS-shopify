@@ -40,6 +40,7 @@ final class CalendarPaymentsController extends Controller
         return response()->view('calendar.payments', [
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()), 'manage' => true,
             'enabled' => $this->payments->enabled($workspace->id), 'account' => $account,
+            'open' => $account && $this->payments->busy($account->id), 'needed' => $account && $this->payments->needed($account->id),
             'providers' => collect(PaidBookings::PROVIDERS)->map(fn ($label, $key) => ['label' => $label, 'fields' => PaidBookings::provider($key)->fields(), 'events' => PaidBookings::provider($key)->webhookEvents()])->all(),
             'webhookUrl' => route('calendar.payments.webhook', $workspace->id),
             'recent' => $recent,

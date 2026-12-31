@@ -158,7 +158,10 @@ Route::middleware('central')->group(function () {
         Route::post('/login', [AuthController::class, 'normalUserLogin'])->middleware('throttle:central-login')->name('auth.login');
     });
 
-    Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard');
+    // Home sends people who did not confirm their email yet to that step, so it has no 'verified' here.
+    Route::get('/dashboard', [\App\Http\Controllers\HomeController::class, 'home'])->middleware('auth')->name('dashboard');
+    Route::get('/sites', [\App\Http\Controllers\HomeController::class, 'sites'])->middleware(['auth', 'verified'])->name('sites.index');
+    Route::get('/find', \App\Http\Controllers\FindController::class)->middleware(['auth', 'verified', 'throttle:120,1', 'session.readonly'])->name('find');
     Route::get('/templates/{key}/preview', TemplatePreviewController::class)
         ->middleware(['auth', 'verified'])->where('key', '[a-z0-9-]+')->name('templates.preview');
     Route::middleware('auth')->group(function () {

@@ -244,7 +244,7 @@ class LeadsTest extends TestCase
 
         $this->actingAs($this->owner);
         $this->get($base)->assertOk()->assertSee('Asha Rao')->assertSee('Second note')
-            ->assertSee('aria-label="2 new messages"', false);
+            ->assertSee('2<span class="sr-only"> new messages</span>', false);
         $this->get($base.'?q=second')->assertOk()->assertSee('Second note')->assertDontSee('Asha Rao');
         $this->get($base.'/'.$first->id)->assertOk()->assertSee('Two lines')
             ->assertSee('mailto:asha@client.test?subject=', false);

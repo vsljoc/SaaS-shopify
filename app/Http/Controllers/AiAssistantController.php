@@ -35,6 +35,9 @@ class AiAssistantController extends Controller
         $this->plans->sync($w->id);
 
         return view('ai.assistants', ['workspace' => $w, 'workspaces' => $this->credits->workspaces($r->user()), 'canManage' => $this->canManage($r, $w),
+            'used' => $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->where('active', true)->count(),
+            // Websites each assistant answers on now.
+            'live' => $this->db()->table('ai_deployments')->where('workspace_id', $w->id)->where('enabled', true)->whereNotNull('verified_at')->selectRaw('assistant_id, count(*) as n')->groupBy('assistant_id')->pluck('n', 'assistant_id'),
             'limit' => $this->plans->limit($w->id, 'ai.assistants'), 'assistants' => $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->orderBy('created_at')->paginate(20)->withQueryString()]);
     }
 
@@ -69,6 +72,6 @@ class AiAssistantController extends Controller
         });
         $this->plans->sync($w->id);
 
-        return back()->with('status', 'Assistant settings saved. Open Manage knowledge to add, review and publish your sources.');
+        return back()->with('status', $id ? 'Assistant saved.' : 'Assistant added. Next, add what it should know.');
     }
 }

@@ -65,6 +65,45 @@ class HotelBookingService
         return $this->hotels->bookings($site);
     }
 
+    /**
+     * Why a waiting request can't be approved any more, said before anybody tries.
+     *
+     * @param iterable<HotelBooking> $bookings
+     * @return array<int, string> by booking
+     */
+    public function refusals(User $actor, Tenant $site, iterable $bookings): array
+    {
+        $this->ensureManager($actor, $site);
+
+        return TenantScope::run($site, function () use ($bookings): array {
+            $out = [];
+            foreach ($bookings as $booking) {
+                if ($booking->status !== 'pending') {
+                    continue;
+                }
+                try {
+                    $booking->check_in->isBefore(CarbonImmutable::today())
+                        ? $out[$booking->id] = 'The first night has already passed.'
+                        : $this->total(HotelRoomType::query()->with('location')->findOrFail($booking->hotel_room_type_id), $booking);
+                } catch (ValidationException $failure) {
+                    $out[$booking->id] = (string) collect($failure->errors())->flatten()->first();
+                }
+            }
+
+            return $out;
+        });
+    }
+
+    /** What the stay costs now; refuses a room that is gone or full. */
+    private function total(HotelRoomType $room, HotelBooking $booking): int
+    {
+        if (! $room->active || ! $room->location->active) {
+            throw ValidationException::withMessages(['booking' => 'This room is no longer available.']);
+        }
+
+        return $this->priceAndAvailability($room, $this->dates($booking->check_in->toDateString(), $booking->check_out->toDateString()));
+    }
+
     public function saveLocation(User $actor, Tenant $site, array $data, ?int $id = null): void
     {
         $this->ensureManager($actor, $site);
@@ -158,11 +197,7 @@ class HotelBookingService
                 }
                 $room = HotelRoomType::query()->with('location')->lockForUpdate()->findOrFail($booking->hotel_room_type_id);
                 if ($approve) {
-                    if (! $room->active || ! $room->location->active) {
-                        throw ValidationException::withMessages(['booking' => 'This room is no longer available.']);
-                    }
-                    $dates = $this->dates($booking->check_in->toDateString(), $booking->check_out->toDateString());
-                    $booking->total_minor = $this->priceAndAvailability($room, $dates);
+                    $booking->total_minor = $this->total($room, $booking);
                 }
                 $booking->status = $approve ? 'approved' : 'rejected';
                 $booking->decided_at = now();

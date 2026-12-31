@@ -23,7 +23,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** The shared stock: products, their numbers, orders of every channel and the history. */
 final class InventoryController extends Controller
 {
-    private const MAX = 1000000;
+    public const MAX = 1000000;
 
     public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly ChannelSync $sync) {}
 

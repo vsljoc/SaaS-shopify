@@ -8,6 +8,6 @@
         <label class="label" for="{{ $id }}">{{ $tool['label'] }}</label>
         @if ($tool['about'] !== '')<span class="hint" id="{{ $id }}-about">{{ $tool['about'] }}</span>@endif
     </div>
-    <span class="switch"><input type="checkbox" role="switch" id="{{ $id }}" name="on[]" value="{{ $key }}" @checked($tools->switchedOn($key)) @if ($tool['about'] !== '') aria-describedby="{{ $id }}-about" @endif><span></span></span>
+    <span class="switch"><input type="checkbox" role="switch" id="{{ $id }}" name="on[]" value="{{ $key }}" @checked($tools->switchedOn($key)) data-warn-off="{{ isset($tool['parent']) ? 'This disappears for every customer once you save' : 'It leaves every menu and its pages stop opening once you save' }}" @if ($tool['about'] !== '') aria-describedby="{{ $id }}-about" @endif><span></span></span>
     <input type="hidden" name="shown[]" value="{{ $key }}">
 </div>

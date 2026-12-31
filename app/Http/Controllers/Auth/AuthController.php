@@ -14,13 +14,11 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Auth\Events\Verified;
-use Modules\Tanent\Services\TenantServiceInterface;
-use App\Services\SiteOverviewService;
 
 class AuthController extends Controller
 {
     protected AuthService $authService;
-    public function __construct(AuthService $authService, private TenantServiceInterface $tenants)
+    public function __construct(AuthService $authService)
     {
         $this->authService = $authService;
     }
@@ -84,16 +82,4 @@ class AuthController extends Controller
         return redirect('auth/login');
     }
 
-    public function dashboard(): View|RedirectResponse
-    {
-        if (! request()->user()->hasVerifiedEmail()) {
-            return redirect()->route('verification.notice');
-        }
-        $sites = $this->tenants->listOwned(request()->user());
-
-        return view('common.dashboard', [
-            'sites' => $sites,
-            'overview' => app(SiteOverviewService::class)->forSites($sites),
-        ]);
-    }
 }

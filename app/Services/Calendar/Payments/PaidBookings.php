@@ -110,9 +110,17 @@ final class PaidBookings
     }
 
     /** Payments that still need this account's keys: open checkouts and refunds in progress. */
-    private function busy(string $accountId): bool
+    public function busy(string $accountId): bool
     {
         return $this->db()->table('cal_booking_payments')->where('account_id', $accountId)->whereIn('status', [BookingPayment::OPEN, BookingPayment::REFUNDING])->exists();
+    }
+
+    /** Upcoming paid meetings are refunded through this account when they are cancelled. */
+    public function needed(string $accountId): bool
+    {
+        return $this->busy($accountId) || $this->db()->table('cal_booking_payments')->join('cal_bookings', 'cal_bookings.id', '=', 'cal_booking_payments.booking_id')
+            ->where('cal_booking_payments.account_id', $accountId)->where('cal_booking_payments.status', BookingPayment::PAID)
+            ->whereIn('cal_bookings.status', Booking::BLOCKING)->where('cal_bookings.ends_at', '>', now())->exists();
     }
 
     public function remove(object $workspace): void
@@ -121,9 +129,7 @@ final class PaidBookings
         if (! $a) {
             return;
         }
-        if ($this->busy($a->id) || $this->db()->table('cal_booking_payments')->join('cal_bookings', 'cal_bookings.id', '=', 'cal_booking_payments.booking_id')
-            ->where('cal_booking_payments.account_id', $a->id)->where('cal_booking_payments.status', BookingPayment::PAID)
-            ->whereIn('cal_bookings.status', Booking::BLOCKING)->where('cal_bookings.ends_at', '>', now())->exists()) {
+        if ($this->needed($a->id)) {
             throw ValidationException::withMessages(['provider' => 'Upcoming paid meetings still need this account for refunds if they are cancelled. Switch payments off instead.']);
         }
         $this->db()->table('cal_payment_accounts')->where('id', $a->id)->delete();

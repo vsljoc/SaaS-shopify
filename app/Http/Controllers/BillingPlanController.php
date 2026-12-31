@@ -28,12 +28,15 @@ class BillingPlanController extends Controller
             ->unique(fn (BillingPlan $plan): string => $plan->category.'/'.$plan->code)
             ->values();
 
-        return view('billing.plans.create', ['groups' => FeatureCatalog::groups(), 'latest' => $latest]);
+        // "New version" of a plan starts from what its newest version has.
+        $from = $latest->firstWhere('id', (string) $request->query('from', ''));
+
+        return view('billing.plans.create', ['groups' => FeatureCatalog::groups(), 'latest' => $latest, 'from' => $from]);
     }
 
     public function store(BillingPlanRequest $request): RedirectResponse
     {
-        $plan = $this->plans->create($request->user(), $request->validated());
+        $plan = $this->plans->create($request->user(), $request->plan());
 
         return redirect()->route('platform.plans.index')->with('status', sprintf(
             'Plan version created. %s version %d is %s.',

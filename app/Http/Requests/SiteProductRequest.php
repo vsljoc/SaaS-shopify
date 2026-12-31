@@ -23,6 +23,8 @@ use Illuminate\Validation\Validator;
  */
 class SiteProductRequest extends CatalogueRequest
 {
+    use Concerns\AsksTheSite;
+
     public const MAX_IMAGES = 20;
     public const MAX_UPLOADS = 10;
     public const MAX_DETAILS = 30;
@@ -182,6 +184,16 @@ class SiteProductRequest extends CatalogueRequest
 
     public function withValidator(Validator $validator): void
     {
+        $this->askSite($validator, function (): array {
+            $skus = $this->hasOptions()
+                ? collect((array) $this->input('variants'))->mapWithKeys(static fn ($row, $k): array => ["variants.$k.sku" => is_array($row) ? ($row['sku'] ?? null) : null])->all()
+                : ['sku' => $this->input('sku')];
+            $name = $this->input('name');
+
+            return app(\App\Repositories\SiteProductRepository::class)->refusals(
+                $this->route('productId') === null ? null : (int) $this->route('productId'), is_string($name) ? $name : '',
+                array_filter($skus, static fn ($sku): bool => is_string($sku) && $sku !== ''));
+        });
         $validator->after(function (Validator $v): void {
             $errors = $v->errors();
             $price = $this->input('price');

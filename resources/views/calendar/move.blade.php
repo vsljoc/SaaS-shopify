@@ -9,7 +9,7 @@
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 @if ($startGone)<div class="alert alert--warn" role="alert">That time is no longer free. Please pick another one.</div>@endif
-<section class="sheet cal-sheet">
+<section class="sheet cal-sheet" data-job-page="Move {{ $booking->title }}" data-job-note="Now {{ $now->format('l j F, H:i') }}. The guest gets an email with the new time.">
     @include('book.partials.week', ['selected' => $start])
     @if ($start)
         <form method="POST" action="{{ route('calendar.bookings.move.store', ['booking' => $booking->id]) }}" class="bk-form" id="bk-form">@csrf

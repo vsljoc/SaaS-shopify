@@ -6,7 +6,7 @@
 <form method="GET"><label class="sr-only" for="set-ws">Workspace</label><select class="input" id="set-ws" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></form>
 @endif
 </div>
-@if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
+@if ($errors->any() && ! $errors->hasAny(['name', 'members', 'members.*']))<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
 <section class="sheet cal-sheet" aria-labelledby="alerts-title">
     <h2 id="alerts-title">Your alerts</h2>
@@ -26,35 +26,54 @@
 </section>
 
 <section class="sheet cal-sheet" aria-labelledby="teams-title">
-    <h2 id="teams-title">Teams</h2>
-    <p class="hint">Visitors can pick a public team when they ask for a person. Alerts then go to that team's people; if a team has nobody in it, everyone is told, so no chat is missed. You can also move a chat to a team from the inbox.</p>
-    @forelse ($teams as $t)
-        <details class="ai-setting-card" @if ($errors->any() && old('team_id') === $t->id) open @endif>
-            <summary><strong>{{ $t->name }}</strong> · {{ count($t->member_ids) }} {{ \Illuminate\Support\Str::plural('person', count($t->member_ids)) }} · {{ $t->public ? 'Visitors can choose it' : 'Inbox only' }}</summary>
-            @if ($manage)
-                <form method="POST" action="{{ route('ai.inbox.teams.update', ['team' => $t->id, 'workspace' => $workspace->id]) }}">@csrf @method('PUT')
-                    <input type="hidden" name="team_id" value="{{ $t->id }}">
-                    @include('ai.inbox._team-fields', ['team' => $t])
-                    <button class="btn btn--secondary">Save team</button>
-                </form>
-                <form method="POST" action="{{ route('ai.inbox.teams.destroy', ['team' => $t->id, 'workspace' => $workspace->id]) }}" data-confirm="Delete the {{ $t->name }} team? Its chats will go to everyone.">@csrf @method('DELETE')<button class="btn btn--secondary">Delete team</button></form>
-            @else
-                <p>{{ $members->whereIn('id', $t->member_ids)->pluck('name')->implode(', ') ?: 'Nobody yet' }}</p>
-            @endif
-        </details>
-    @empty
-        <p class="hint">No teams yet. Without teams, every chat goes to everyone in the workspace.</p>
-    @endforelse
-    @if ($manage)
-        <details class="ai-setting-card" @if ($teams->isEmpty()) open @endif>
-            <summary>Add a team</summary>
-            <form method="POST" action="{{ route('ai.inbox.teams.store', ['workspace' => $workspace->id]) }}">@csrf
-                @include('ai.inbox._team-fields', ['team' => null])
-                <button class="btn">Add team</button>
-            </form>
-        </details>
+    <div class="cal-head"><h2 id="teams-title">Teams</h2>@if ($manage)<a class="btn btn--secondary btn--sm" href="#new-team">Add a team</a>@endif</div>
+    <p class="hint">Visitors can pick a public team when they ask for a person. Alerts then go to that team's people. You can also move a chat to a team from the inbox.</p>
+    @if ($teams->isEmpty())
+        <p class="cal-empty">No teams yet. Without teams, every chat goes to everyone in the workspace.</p>
     @else
-        <p class="hint">The workspace owner or an admin can change teams.</p>
+        <ul class="cal-list">
+        @foreach ($teams as $t)
+            @php($people = $members->whereIn('id', $t->member_ids)->pluck('name'))
+            <li class="cal-row" id="team-row-{{ $t->id }}">
+                <div class="cal-row__what">
+                    @if ($manage)<a class="cal-row__title" href="#team-{{ $t->id }}">{{ $t->name }}</a>@else<span class="cal-row__title">{{ $t->name }}</span>@endif
+                    <span class="hint">{{ $people->implode(', ') ?: '' }}</span>
+                    @if ($people->isEmpty())<span class="error">Nobody is in it, so its chats go to everyone.</span>@endif
+                </div>
+                <span class="cal-tags"><span class="badge badge--plain">{{ $t->public ? 'Visitors can choose it' : 'Inbox only' }}</span></span>
+                @if ($manage)
+                    <div class="cal-row__do">
+                        <a class="btn btn--secondary btn--sm" href="#team-{{ $t->id }}">Change<span class="sr-only"> {{ $t->name }}</span></a>
+                        <form method="POST" action="{{ route('ai.inbox.teams.destroy', ['team' => $t->id, 'workspace' => $workspace->id]) }}" data-confirm="Its chats stay, and go to everyone from now on." data-confirm-title="Delete the {{ $t->name }} team?" data-confirm-ok-label="Delete team" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--ghost btn--sm">Delete<span class="sr-only"> {{ $t->name }}</span></button></form>
+                    </div>
+                @endif
+            </li>
+        @endforeach
+        </ul>
     @endif
+    @if (! $manage)<p class="hint">The workspace owner or an admin can change teams.</p>@endif
 </section>
+@if ($manage)
+@php($wrong = $errors->hasAny(['name', 'members', 'members.*']) ? (string) old('team_id', 'new') : null)
+<section class="sheet cal-sheet" id="new-team" data-job="Add a team" data-job-note="Such as Sales or Support" @if ($wrong === 'new') data-job-open @endif>
+    <h2 data-job-hide>Add a team</h2>
+    <x-needs :items="$teams->count() >= \App\Services\Ai\ChatTeams::MAX_TEAMS ? [['ok' => false, 'text' => 'There are '.$teams->count().' teams, the most there can be. Delete one first.']] : []" />
+    @if ($wrong === 'new')<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
+    <form method="POST" action="{{ route('ai.inbox.teams.store', ['workspace' => $workspace->id]) }}">@csrf
+        @include('ai.inbox._team-fields', ['team' => null])
+        <div class="form-actions"><button class="btn">Add team</button></div>
+    </form>
+</section>
+@foreach ($teams as $t)
+<section class="sheet cal-sheet" id="team-{{ $t->id }}" data-job="{{ $t->name }}" data-job-note="Who is in this team" data-job-edit @if ($wrong === (string) $t->id) data-job-open @endif>
+    <h2 data-job-hide>{{ $t->name }}</h2>
+    @if ($wrong === (string) $t->id)<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
+    <form method="POST" action="{{ route('ai.inbox.teams.update', ['team' => $t->id, 'workspace' => $workspace->id]) }}">@csrf @method('PUT')
+        <input type="hidden" name="team_id" value="{{ $t->id }}">
+        @include('ai.inbox._team-fields', ['team' => $t])
+        <div class="form-actions"><button class="btn">Save team</button></div>
+    </form>
+</section>
+@endforeach
+@endif
 @endsection

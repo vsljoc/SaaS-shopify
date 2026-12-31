@@ -297,6 +297,21 @@ class SiteTemplateTest extends TestCase
         $this->from($console.'dynamic-creative-portfolio')->post($console.'dynamic-creative-portfolio/visibility', ['visible' => 0])
             ->assertSessionHasErrors('visible');
         $this->assertSame('published', SiteTemplate::query()->where('key', 'dynamic-creative-portfolio')->value('status'));
+        // The page says so before anybody tries.
+        $this->get($console.'dynamic-creative-portfolio')->assertOk()->assertSee('It is the only template for new websites')->assertDontSee('Hide from gallery');
+        $this->get($console.'ecommerce-modern-store')->assertOk()->assertSee('Hide from gallery');
+    }
+
+    public function test_a_category_name_in_use_is_said_before_it_is_sent(): void
+    {
+        $this->actingAs($this->admin);
+        $url = 'http://127.0.0.1'.route('platform.templates.categories.store', [], false);
+        $this->post($url, ['name' => 'Cafés & bars'])->assertSessionHasNoErrors();
+        $ask = ['Precognition' => 'true', 'Precognition-Validate-Only' => 'name'];
+        $this->postJson($url, ['name' => 'cafes bars'], $ask)->assertUnprocessable()->assertJsonPath('errors.name.0', 'This category already exists.');
+        $this->postJson($url, ['name' => 'Bakeries'], $ask)->assertNoContent();
+        $this->assertSame(0, \App\Models\TemplateCategory::query()->where('name', 'Bakeries')->count());
+        $this->post($url, ['name' => '!!'])->assertSessionHasErrors(['name' => 'Use letters or numbers in the category name.']);
     }
 
     private function provision(User $owner, string $slug, string $template): Tenant

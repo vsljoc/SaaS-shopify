@@ -1,120 +1,156 @@
 @extends('layouts.admin', ['shellSite' => $site, 'nav' => 'hotels'])
 @section('title', 'Hotels and bookings')
 
+@php
+    $rupees = fn (?int $minor) => \App\Support\Rupees::forInput($minor);
+    $waiting = $bookings->where('status', 'pending');
+    $decided = $bookings->where('status', '!=', 'pending');
+    $palettes = $site->template_key === 'hotel-house-of-noor'
+        ? ['amber' => 'Amber & Ink', 'forest' => 'Forest & Clay', 'coast' => 'Coast & Copper', 'plum' => 'Plum & Rose']
+        : ['gold' => 'Classic Gold', 'teal' => 'Coastal Teal', 'olive' => 'Olive Terracotta', 'orange' => 'Urban Orange'];
+@endphp
+
 @section('content')
     <div class="page-head">
-        <div><h1>Hotels and bookings</h1><p>Manage locations and room types for {{ $site->store_name }}. A booking stays pending until you approve it.</p></div>
-        <div class="page-head__actions"><a class="btn btn--secondary" href="{{ $site->publicUrl() }}" target="_blank" rel="noopener">View site</a></div>
+        <div><h1>Hotels and bookings</h1><p>Locations, room types and booking requests of {{ $site->store_name }}.</p></div>
+        <div class="page-head__actions">
+            <a class="btn btn--secondary" href="#new-location">Add a location</a>
+            <a class="btn" href="#new-room">Add a room type</a>
+        </div>
     </div>
     @if ($errors->any())
-        <div class="errors-summary" role="alert"><p>Check the form details:</p><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+        <div class="alert alert--bad" role="alert"><x-icon name="alert" /><span><strong>Not saved.</strong> {{ implode(' ', $errors->all()) }}</span></div>
     @endif
-    <section class="wizard__card" aria-labelledby="palette-title">
-        <h2 id="palette-title">Hotel colours</h2>
-        <form method="POST" action="{{ route('sites.hotels.palette', $site->id) }}">
-            @csrf @method('PUT')
-            <label class="label" for="hotel-palette">Colour preset</label>
-            <select class="select" id="hotel-palette" name="palette">
-                @foreach ($site->template_key === 'hotel-house-of-noor' ? ['amber' => 'Amber & Ink', 'forest' => 'Forest & Clay', 'coast' => 'Coast & Copper', 'plum' => 'Plum & Rose'] : ['gold' => 'Classic Gold', 'teal' => 'Coastal Teal', 'olive' => 'Olive Terracotta', 'orange' => 'Urban Orange'] as $key => $label)
-                    <option value="{{ $key }}" @selected($palette === $key)>{{ $label }}</option>
-                @endforeach
-            </select>
-            <button class="btn" type="submit">Save colours</button>
-        </form>
-    </section>
 
-    <section class="wizard__card" aria-labelledby="new-location-title">
-        <h2 id="new-location-title">Add a location</h2>
-        <form method="POST" action="{{ route('sites.hotels.locations.store', $site->id) }}" class="create-form">
-            @csrf
-            <div class="create-fields">
-                <div class="field"><label class="label" for="new-location-name">Location name</label><input class="input" id="new-location-name" name="name" maxlength="100" required placeholder="e.g. Jaipur"></div>
-                <div class="field"><label class="label" for="new-location-city">City</label><input class="input" id="new-location-city" name="city" maxlength="100" required></div>
-                <div class="field"><label class="label" for="new-location-address">Address</label><input class="input" id="new-location-address" name="address" maxlength="250"></div>
-                <div class="field"><label class="label" for="new-location-description">Description</label><textarea class="textarea" id="new-location-description" name="description" maxlength="2000"></textarea></div>
-            </div>
-            <input type="hidden" name="active" value="1">
-            <button class="btn" type="submit">Add location</button>
-        </form>
+    <section class="sheet cal-sheet" aria-labelledby="booking-title">
+        <div class="cal-head"><h2 id="booking-title">Booking requests</h2><span class="hint">{{ $waiting->count() }} waiting for you</span></div>
+        @if ($bookings->isEmpty())
+            <p class="cal-empty">No booking requests yet. A guest's request waits here until you approve it.</p>
+        @else
+        <ul class="cal-list">
+            @foreach ($waiting->concat($decided) as $booking)
+                @php($refusal = $refusals[$booking->id] ?? null)
+                <li class="cal-row" id="booking-{{ $booking->id }}">
+                    <div class="cal-row__what">
+                        <strong>{{ $booking->guest_name }}</strong>
+                        <span class="hint">{{ $booking->check_in->format('D j M Y') }} – {{ $booking->check_out->format('D j M Y') }} · {{ $booking->guests }} {{ \Illuminate\Support\Str::plural('guest', $booking->guests) }} · {{ $booking->room->location->name }}, {{ $booking->room->name }}</span>
+                        <span class="hint cal-wrap">{{ $booking->guest_email }} · {{ $booking->code }}</span>
+                        @if ($refusal)<span class="error">Can't be approved: {{ $refusal }}</span>@endif
+                    </div>
+                    @if ($booking->status === 'pending')
+                        <div class="cal-hook__actions">
+                            @unless ($refusal)
+                            <form method="POST" action="{{ route('sites.hotels.bookings.decision', [$site->id, $booking->id]) }}" data-confirm="{{ $booking->guest_name }} gets an email, and the room is taken for these nights." data-confirm-title="Approve this booking?" data-confirm-ok-label="Approve">@csrf<input type="hidden" name="decision" value="approve"><button class="btn btn--sm" type="submit">Approve</button></form>
+                            @endunless
+                            <form method="POST" action="{{ route('sites.hotels.bookings.decision', [$site->id, $booking->id]) }}" data-confirm="{{ $booking->guest_name }} gets an email that the room is not available. This can't be taken back." data-confirm-title="Reject this booking?" data-confirm-danger data-confirm-ok-label="Reject">@csrf<input type="hidden" name="decision" value="reject"><button class="btn btn--secondary btn--sm" type="submit">Reject</button></form>
+                        </div>
+                    @else
+                        <span class="hint">{{ $booking->decision_notified_at ? 'Guest email sent' : 'Guest email on its way' }}</span>
+                        <span @class(['badge', 'badge--ok' => $booking->status === 'approved'])>{{ ucfirst($booking->status) }}</span>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+        @endif
     </section>
 
     @foreach ($locations as $location)
-        <section class="wizard__card" aria-labelledby="location-{{ $location->id }}">
-            <h2 id="location-{{ $location->id }}">{{ $location->name }} · {{ $location->city }}</h2>
-            <form method="POST" action="{{ route('sites.hotels.locations.update', [$site->id, $location->id]) }}" class="create-form">
+        <section class="sheet cal-sheet" aria-labelledby="location-title-{{ $location->id }}">
+            <div class="cal-head">
+                <h2 id="location-title-{{ $location->id }}">{{ $location->name }} · {{ $location->city }}</h2>
+                <span class="cal-tags">@unless ($location->active)<span class="badge badge--plain">Hidden</span>@endunless<a class="btn btn--secondary btn--sm" href="#location-{{ $location->id }}">Edit location</a></span>
+            </div>
+            @if ($location->rooms->isEmpty())
+                <p class="cal-empty">No room types yet, so guests can't book here. <a class="link" href="#new-room">Add a room type</a>.</p>
+            @else
+            <ul class="cal-list">
+                @foreach ($location->rooms as $room)
+                    <li class="cal-row" id="room-row-{{ $room->id }}">
+                        <div class="cal-row__what">
+                            <a class="cal-row__title" href="#room-{{ $room->id }}">{{ $room->name }}</a>
+                            <span class="hint">{{ \Illuminate\Support\Str::beforeLast(\App\Services\Billing\WalletBilling::money((int) $room->nightly_rate_minor), '.00') }} a night · {{ $room->units }} {{ \Illuminate\Support\Str::plural('room', $room->units) }} · up to {{ $room->capacity }} {{ \Illuminate\Support\Str::plural('guest', $room->capacity) }}</span>
+                        </div>
+                        @unless ($room->active)<span class="badge badge--plain">Hidden</span>@endunless
+                        <a class="btn btn--secondary btn--sm" href="#dates-{{ $room->id }}">Set a date<span class="sr-only"> for {{ $room->name }}</span></a>
+                    </li>
+                @endforeach
+            </ul>
+            @endif
+        </section>
+
+        <section id="location-{{ $location->id }}" data-job="{{ $location->name }}" data-job-note="Guests see your changes at once" data-job-edit>
+            <form method="POST" action="{{ route('sites.hotels.locations.update', [$site->id, $location->id]) }}">
                 @csrf @method('PUT')
-                <div class="create-fields">
-                    <div class="field"><label class="label" for="location-name-{{ $location->id }}">Name</label><input class="input" id="location-name-{{ $location->id }}" name="name" value="{{ $location->name }}" maxlength="100" required></div>
-                    <div class="field"><label class="label" for="location-city-{{ $location->id }}">City</label><input class="input" id="location-city-{{ $location->id }}" name="city" value="{{ $location->city }}" maxlength="100" required></div>
-                    <div class="field"><label class="label" for="location-address-{{ $location->id }}">Address</label><input class="input" id="location-address-{{ $location->id }}" name="address" value="{{ $location->address }}" maxlength="250"></div>
-                    <div class="field"><label class="label" for="location-description-{{ $location->id }}">Description</label><textarea class="textarea" id="location-description-{{ $location->id }}" name="description" maxlength="2000">{{ $location->description }}</textarea></div>
-                </div>
-                <input type="hidden" name="active" value="0"><label class="choice"><input type="checkbox" name="active" value="1" @checked($location->active)> Show this location to guests</label>
-                <button class="btn btn--secondary" type="submit">Save location</button>
-            </form>
-            <h3>Rooms</h3>
-            @forelse ($location->rooms as $room)
-                <div class="wizard__card">
-                    <form method="POST" action="{{ route('sites.hotels.rooms.update', [$site->id, $room->id]) }}" class="create-form">
-                        @csrf @method('PUT')
-                        <input type="hidden" name="hotel_location_id" value="{{ $location->id }}">
-                        <div class="create-fields">
-                            <div class="field"><label class="label" for="room-name-{{ $room->id }}">Room type</label><input class="input" id="room-name-{{ $room->id }}" name="name" value="{{ $room->name }}" required maxlength="100"></div>
-                            <div class="field"><label class="label" for="room-description-{{ $room->id }}">Description</label><input class="input" id="room-description-{{ $room->id }}" name="description" value="{{ $room->description }}" maxlength="2000"></div>
-                            <div class="field"><label class="label" for="room-capacity-{{ $room->id }}">Guests per unit</label><input class="input" id="room-capacity-{{ $room->id }}" name="capacity" type="number" min="1" max="20" value="{{ $room->capacity }}" required></div>
-                            <div class="field"><label class="label" for="room-units-{{ $room->id }}">Total units</label><input class="input" id="room-units-{{ $room->id }}" name="units" type="number" min="1" max="1000" value="{{ $room->units }}" required></div>
-                            <div class="field"><label class="label" for="room-rate-{{ $room->id }}">Nightly price in paise</label><input class="input" id="room-rate-{{ $room->id }}" name="nightly_rate_minor" type="number" min="100" value="{{ $room->nightly_rate_minor }}" required></div>
-                        </div>
-                        <input type="hidden" name="active" value="0"><label class="choice"><input type="checkbox" name="active" value="1" @checked($room->active)> Show this room to guests</label>
-                        <button class="btn btn--secondary" type="submit">Save room</button>
-                    </form>
-                    <form method="POST" action="{{ route('sites.hotels.rooms.inventory', [$site->id, $room->id]) }}" class="create-form" style="margin-top:14px">
-                        @csrf
-                        <h4>Date availability for {{ $room->name }}</h4>
-                        <div class="create-fields">
-                            <div class="field"><label class="label" for="inventory-date-{{ $room->id }}">Stay date</label><input class="input" id="inventory-date-{{ $room->id }}" name="stay_date" type="date" required></div>
-                            <div class="field"><label class="label" for="inventory-units-{{ $room->id }}">Units for this date</label><input class="input" id="inventory-units-{{ $room->id }}" name="available_units" type="number" min="0" max="{{ $room->units }}" required></div>
-                            <div class="field"><label class="label" for="inventory-rate-{{ $room->id }}">Price in paise (optional)</label><input class="input" id="inventory-rate-{{ $room->id }}" name="nightly_rate_minor" type="number" min="100"></div>
-                        </div>
-                        <button class="btn btn--secondary" type="submit">Save date</button>
-                    </form>
-                </div>
-            @empty
-                <p>No room types yet.</p>
-            @endforelse
-            <h3>Add a room type</h3>
-            <form method="POST" action="{{ route('sites.hotels.rooms.store', $site->id) }}" class="create-form">
-                @csrf
-                <input type="hidden" name="hotel_location_id" value="{{ $location->id }}">
-                <div class="create-fields">
-                    <div class="field"><label class="label" for="new-room-name-{{ $location->id }}">Room name</label><input class="input" id="new-room-name-{{ $location->id }}" name="name" maxlength="100" required></div>
-                    <div class="field"><label class="label" for="new-room-description-{{ $location->id }}">Description</label><input class="input" id="new-room-description-{{ $location->id }}" name="description" maxlength="2000"></div>
-                    <div class="field"><label class="label" for="new-room-capacity-{{ $location->id }}">Guests per unit</label><input class="input" id="new-room-capacity-{{ $location->id }}" name="capacity" type="number" min="1" max="20" value="2" required></div>
-                    <div class="field"><label class="label" for="new-room-units-{{ $location->id }}">Total units</label><input class="input" id="new-room-units-{{ $location->id }}" name="units" type="number" min="1" max="1000" value="1" required></div>
-                    <div class="field"><label class="label" for="new-room-rate-{{ $location->id }}">Nightly price in paise</label><input class="input" id="new-room-rate-{{ $location->id }}" name="nightly_rate_minor" type="number" min="100" required></div>
-                </div>
-                <input type="hidden" name="active" value="1">
-                <button class="btn" type="submit">Add room</button>
+                @include('sites.partials.hotel-location', ['prefix' => 'l'.$location->id, 'value' => $location])
+                <input type="hidden" name="active" value="0">
+                <label class="check"><input type="checkbox" name="active" value="1" @checked($location->active)> <span>Show this location to guests</span></label>
+                <div class="form-actions"><button class="btn" type="submit">Save location</button></div>
             </form>
         </section>
+        @foreach ($location->rooms as $room)
+            <section id="room-{{ $room->id }}" data-job="{{ $room->name }}" data-job-note="{{ $location->name }}, {{ $location->city }}" data-job-edit>
+                <form method="POST" action="{{ route('sites.hotels.rooms.update', [$site->id, $room->id]) }}">
+                    @csrf @method('PUT')
+                    <input type="hidden" name="hotel_location_id" value="{{ $location->id }}">
+                    @include('sites.partials.hotel-room', ['prefix' => 'r'.$room->id, 'value' => $room])
+                    <input type="hidden" name="active" value="0">
+                    <label class="check"><input type="checkbox" name="active" value="1" @checked($room->active)> <span>Show this room to guests</span></label>
+                    <div class="form-actions"><button class="btn" type="submit">Save room</button></div>
+                </form>
+            </section>
+            <section id="dates-{{ $room->id }}" data-job="One date for {{ $room->name }}" data-job-note="Fewer rooms, or another price, on that night only">
+                <form method="POST" action="{{ route('sites.hotels.rooms.inventory', [$site->id, $room->id]) }}">
+                    @csrf
+                    <div class="field"><label class="label" for="d{{ $room->id }}-date">Night of</label><input class="input" id="d{{ $room->id }}-date" name="stay_date" type="date" min="{{ now()->toDateString() }}" required data-miss="Which night?"></div>
+                    <div class="field"><label class="label" for="d{{ $room->id }}-units">Rooms you can give that night</label><input class="input" id="d{{ $room->id }}-units" name="available_units" type="number" inputmode="numeric" min="0" max="{{ $room->units }}" required data-miss="How many rooms?" data-high="You have {{ $room->units }} of these rooms in all" data-warn-under="1" data-warn="Nobody can book this room for that night."></div>
+                    <div class="field"><label class="label" for="d{{ $room->id }}-rate">Price that night <span class="opt">(optional)</span></label><div class="input-affix"><span class="affix">₹</span><input class="input" id="d{{ $room->id }}-rate" name="nightly_rate" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" placeholder="{{ $rupees($room->nightly_rate_minor) }}"></div><p class="hint">Empty keeps ₹{{ $rupees($room->nightly_rate_minor) }}.</p></div>
+                    <div class="form-actions"><button class="btn" type="submit">Save date</button></div>
+                </form>
+            </section>
+        @endforeach
     @endforeach
+    @if ($locations->isEmpty())
+        <section class="sheet cal-sheet"><p class="cal-empty">No location yet. <a class="link" href="#new-location">Add your first one</a>, then its room types.</p></section>
+    @endif
 
-    <section class="wizard__card" aria-labelledby="booking-title">
-        <h2 id="booking-title">Booking requests</h2>
-        @forelse ($bookings as $booking)
-            <article class="wizard__card">
-                <h3>{{ $booking->room->location->name }} · {{ $booking->room->name }}</h3>
-                <p><strong>{{ $booking->guest_name }}</strong> · {{ $booking->guest_email }} · {{ $booking->guests }} guests</p>
-                <p>{{ $booking->check_in->format('d M Y') }} – {{ $booking->check_out->format('d M Y') }} · {{ ucfirst($booking->status) }} · {{ $booking->code }}</p>
-                @if ($booking->status === 'pending')
-                    <form method="POST" action="{{ route('sites.hotels.bookings.decision', [$site->id, $booking->id]) }}" style="display:inline">@csrf<input type="hidden" name="decision" value="approve"><button class="btn" type="submit">Approve</button></form>
-                    <form method="POST" action="{{ route('sites.hotels.bookings.decision', [$site->id, $booking->id]) }}" style="display:inline">@csrf<input type="hidden" name="decision" value="reject"><button class="btn btn--secondary" type="submit">Reject</button></form>
-                @else
-                    <p>{{ $booking->decision_notified_at ? 'Guest email sent' : 'Guest email pending' }}</p>
-                @endif
-            </article>
-        @empty
-            <p>No booking requests yet.</p>
-        @endforelse
+    <section class="sheet cal-sheet" aria-labelledby="palette-title">
+        <h2 id="palette-title">Hotel colours</h2>
+        <form class="cal-inline" method="POST" action="{{ route('sites.hotels.palette', $site->id) }}">
+            @csrf @method('PUT')
+            <div class="field"><label class="label" for="hotel-palette">Colour preset</label>
+                <select class="select" id="hotel-palette" name="palette">
+                    @foreach ($palettes as $key => $label)<option value="{{ $key }}" @selected($palette === $key)>{{ $label }}</option>@endforeach
+                </select></div>
+            <button class="btn btn--secondary" type="submit">Save colours</button>
+        </form>
+    </section>
+
+    <section id="new-location" data-job="Add a location" data-job-note="One building or property" data-then="Guests see it at once|Add its room types next, so it can be booked">
+        <form method="POST" action="{{ route('sites.hotels.locations.store', $site->id) }}">
+            @csrf
+            <div data-step="Where it is">
+                @include('sites.partials.hotel-location', ['prefix' => 'new-location', 'value' => null])
+            </div>
+            <input type="hidden" name="active" value="1">
+            <div class="form-actions"><button class="btn" type="submit">Add location</button></div>
+        </form>
+    </section>
+
+    <section id="new-room" data-job="Add a room type" data-job-note="Guests book a type, not one certain room" data-then="Guests can ask for it at once|Every request waits here until you approve it">
+        @if ($locations->isEmpty())
+            <x-needs :items="[['ok' => false, 'text' => 'A room belongs to a location, and there is none yet.', 'fix' => ['Add a location', '#new-location']]]" />
+        @endif
+        <form method="POST" action="{{ route('sites.hotels.rooms.store', $site->id) }}">
+            @csrf
+            <div data-step="Location">
+                <div class="field"><label class="label" for="new-room-location">Where is it?</label>
+                    <select class="select" id="new-room-location" name="hotel_location_id" required>@foreach ($locations as $location)<option value="{{ $location->id }}">{{ $location->name }}, {{ $location->city }}</option>@endforeach</select></div>
+            </div>
+            <div data-step="The room and its price">
+                @include('sites.partials.hotel-room', ['prefix' => 'new-room', 'value' => null])
+            </div>
+            <input type="hidden" name="active" value="1">
+            <div class="form-actions"><button class="btn" type="submit">Add room type</button></div>
+        </form>
     </section>
 @endsection

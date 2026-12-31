@@ -64,6 +64,7 @@
         if (described.length) el.setAttribute('aria-describedby', described.join(' ')); else el.removeAttribute('aria-describedby');
       });
       $$('.error', row).forEach((el) => el.remove());
+      $$('.msg', row).forEach((el) => { el.hidden = true; });
     }
 
     function dirty() { const form = rep.closest('form'); if (form) form.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -95,6 +96,7 @@
         if (!source) return;
         const row = source.cloneNode(true);
         clear(row);
+        $$('.msg', row).forEach((el) => el.remove());   // the words under a field belong to the row above (tool.js)
         row.classList.add('is-new');
         source.after(row);
         renumber();

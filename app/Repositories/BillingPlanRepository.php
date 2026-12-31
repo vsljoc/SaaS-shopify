@@ -19,6 +19,12 @@ class BillingPlanRepository
             ->orderByDesc('version')->get();
     }
 
+    public static function taken(int $version, string $code, string $category): string
+    {
+        return sprintf('Version %d of %s already exists for %s. Use the next version number.', $version, $code,
+            $category === 'ecommerce' ? 'online stores' : 'business websites');
+    }
+
     public function create(array $data): BillingPlan
     {
         try {
@@ -57,10 +63,7 @@ class BillingPlanRepository
                     return $plan;
                 });
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['version' => sprintf(
-                'Version %d of %s already exists for %s. Use the next version number.',
-                $data['version'], $data['code'], $data['category'] === 'ecommerce' ? 'online stores' : 'business websites',
-            )]);
+            throw ValidationException::withMessages(['version' => self::taken((int) $data['version'], $data['code'], $data['category'])]);
         }
     }
 }

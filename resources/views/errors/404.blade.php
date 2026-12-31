@@ -17,7 +17,7 @@
 
 @section('actions')
     @if ($onPlatform)
-        <a class="btn" href="{{ route('dashboard') }}">Go to your sites</a>
+        <a class="btn" href="{{ route('sites.index') }}">Go to your sites</a>
         <a class="btn btn--secondary" href="{{ url('/') }}">{{ config('platform.name') }} home</a>
     @else
         <a class="btn" href="{{ url('/') }}">Go to the home page</a>

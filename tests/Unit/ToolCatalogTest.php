@@ -15,7 +15,9 @@ final class ToolCatalogTest extends TestCase
 {
     /** Signed-in screens that are never switched off. A new screen belongs in ToolCatalog, or here. */
     private const ALWAYS_ON = [
-        'dashboard', 'settings.*', 'logout', 'verification.*', 'invitations.*', 'platform.*', 'templates.preview',
+        'dashboard', 'sites.index', 'settings.*', 'logout', 'verification.*', 'invitations.*', 'platform.*', 'templates.preview',
+        // "Find anything" leaves out what is switched off by itself (ToolShellTest).
+        'find',
         // Refunds, disconnecting a calendar and calendar links of bookings already made keep working.
         'calendar.payments.webhook', 'calendar.payments.retry-refund', 'calendar.feed', 'calendar.connections.destroy',
         // Parts used by several screens of a site.

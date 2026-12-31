@@ -2,7 +2,8 @@
 @section('title', $item->name)
 @php([$colour, $words] = $item->level())
 @section('content')
-<div class="page-head"><div><p class="crumbs"><a href="{{ route('inventory.stock', ['workspace' => $workspace->id]) }}">Stock</a></p><h1 class="cal-wrap">{{ $item->name }}</h1><p>{{ $item->sku }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></p></div></div>
+<div class="page-head"><div><p class="crumbs"><a href="{{ route('inventory.stock', ['workspace' => $workspace->id]) }}">Stock</a></p><h1 class="cal-wrap">{{ $item->name }}</h1><p>{{ $item->sku }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></p></div>
+    <div class="page-head__actions"><a class="btn btn--secondary" href="#details">Edit details</a>@unless ($item->archived_at)<a class="btn" href="#change-stock">Change the stock</a>@endunless</div></div>
 @include('inventory.partials.nav', ['tab' => 'stock'])
 
 <dl class="inv-numbers">
@@ -14,9 +15,8 @@
     <div class="alert alert--warn" role="note"><x-icon name="alert" /><span><strong>Sold {{ abs($item->on_hand) }} more than you had.</strong> Two channels sold the last pieces at nearly the same moment. Cancel an order, or add the pieces when they arrive.</span></div>
 @endif
 
-<div class="inv-two">
-    <section class="sheet cal-sheet">
-        <h2>Change the stock</h2>
+    <section class="sheet cal-sheet" id="change-stock" data-job="Change the stock" data-job-note="{{ $item->name }}: you have {{ number_format($item->on_hand) }}" @if ($errors->hasAny(['reason', 'pieces', 'note'])) data-job-open @endif>
+        <h2 data-job-hide>Change the stock</h2>
         @if ($item->archived_at)
             <p class="hint">This product is archived and offered nowhere.</p>
         @else
@@ -28,14 +28,14 @@
                         <option value="{{ $key }}" @selected(old('reason') === $key)>{{ $label }}</option>
                     @endforeach
                 </select></div>
-            <div class="field"><label class="label" for="mv-pieces">Pieces</label><input class="input" id="mv-pieces" name="pieces" type="number" min="0" inputmode="numeric" value="{{ old('pieces') }}" required></div>
+            <div class="field"><label class="label" for="mv-pieces">Pieces</label><input class="input" id="mv-pieces" name="pieces" type="number" min="0" max="{{ \App\Http\Controllers\InventoryController::MAX }}" inputmode="numeric" value="{{ old('pieces') }}" required data-miss="How many pieces?" data-limits="{{ json_encode([['reason', 'received', 1, \App\Http\Controllers\InventoryController::MAX, 'At least 1 piece'], ['reason', 'returned', 1, \App\Http\Controllers\InventoryController::MAX, 'At least 1 piece'], ['reason', 'damaged', 1, max(0, $item->on_hand), $item->on_hand > 0 ? 'You have '.number_format($item->on_hand).'. If that is wrong, choose “I counted” instead' : 'You have none to take away. If that is wrong, choose “I counted” instead']]) }}"></div>
             <div class="field"><label class="label" for="mv-note">Note <span class="opt">(optional)</span></label><input class="input" id="mv-note" name="note" value="{{ old('note') }}" maxlength="300"></div>
-            <div class="form-actions"><button class="btn">Save</button></div>
+            <div class="form-actions"><button class="btn">Save the change</button></div>
         </form>
         @endif
     </section>
 
-    <section class="sheet cal-sheet">
+    <section class="sheet cal-sheet" style="margin-top:20px">
         <h2>Where it is sold</h2>
         @if ($listings->isEmpty())
             <p class="hint">Nowhere yet. A listing with the SKU {{ $item->sku }} links itself. You can also link one by hand under <a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a>.</p>
@@ -59,20 +59,19 @@
         </ul>
         @endif
     </section>
-</div>
 
 <section class="sheet cal-sheet" style="margin-top:20px">
     <h2>History</h2>
     @include('inventory.partials.movements', ['movements' => $movements])
 </section>
 
-<section class="sheet cal-sheet">
-    <h2>Details</h2>
+<section class="sheet cal-sheet" id="details" data-job="{{ $item->name }}" data-job-note="Name, SKU and rules" data-job-edit @if ($errors->hasAny(['name', 'sku', 'buffer', 'low_at', 'cost', 'price'])) data-job-open @endif>
+    <h2 data-job-hide>Details</h2>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.items.update', $item->id) }}">@csrf @method('PUT')
         @include('inventory.partials.product-fields', ['item' => $item, 'prefix' => 'ed'])
         <div class="form-actions"><button class="btn">Save details</button></div>
     </form>
-    <form class="cal-delete" method="POST" action="{{ route('inventory.items.archive', $item->id) }}" @unless ($item->archived_at) data-confirm="Archive {{ $item->name }}? Every connected store and marketplace will show it as sold out. Its history stays." @endunless>@csrf
+    <form class="cal-delete" method="POST" action="{{ route('inventory.items.archive', $item->id) }}" @unless ($item->archived_at) data-confirm="Every connected store and marketplace shows it as sold out from now on. Its history stays, and you can bring it back." data-confirm-title="Archive {{ $item->name }}?" data-confirm-danger data-confirm-ok-label="Archive product" @endunless>@csrf
         <button class="btn btn--ghost">{{ $item->archived_at ? 'Bring it back' : 'Archive this product' }}</button>
     </form>
 </section>

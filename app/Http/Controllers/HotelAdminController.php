@@ -25,7 +25,8 @@ class HotelAdminController extends Controller
         return view('sites.hotels-admin', [
             'site' => $site,
             'locations' => $this->hotels->locations($request->user(), $site),
-            'bookings' => $this->hotels->bookings($request->user(), $site),
+            'bookings' => $bookings = $this->hotels->bookings($request->user(), $site),
+            'refusals' => $this->hotels->refusals($request->user(), $site, $bookings),
             'palette' => $this->hotels->palette($site),
         ]);
     }

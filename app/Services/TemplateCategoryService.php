@@ -27,14 +27,22 @@ class TemplateCategoryService
     public function create(User $actor, string $name): void
     {
         Gate::forUser($actor)->authorize('manage-templates');
+        if ($refusal = $this->refusal($name)) {
+            throw ValidationException::withMessages(['name' => $refusal]);
+        }
+        $this->categories->create(['name' => $name, 'slug' => Str::slug($name)]);
+    }
+
+    /** Why a category can't have this name, or null when it can. */
+    public function refusal(string $name): ?string
+    {
         $slug = Str::slug($name);
-        if ($slug === '') {
-            throw ValidationException::withMessages(['name' => 'Use letters or numbers in the category name.']);
-        }
-        if ($this->categories->all()->contains(fn ($category): bool => $category->slug === $slug)) {
-            throw ValidationException::withMessages(['name' => 'This category already exists.']);
-        }
-        $this->categories->create(['name' => $name, 'slug' => $slug]);
+
+        return match (true) {
+            $slug === '' => 'Use letters or numbers in the category name.',
+            $this->categories->all()->contains(fn ($category): bool => $category->slug === $slug) => 'This category already exists.',
+            default => null,
+        };
     }
 
     public function delete(User $actor, int $id): void

@@ -22,19 +22,19 @@
             @if ($plans->isNotEmpty())
                 <p>{{ $plural($codeCount, 'plan', 'plans') }} in {{ $plural($plans->count(), 'version', 'versions') }}. A site keeps the version it subscribed to, so a price changes only through a new version.</p>
             @else
-                <p>Versioned plans for online stores and business websites, priced in INR and USD.</p>
+                <p>What your customers can subscribe to, with prices in rupees and dollars.</p>
             @endif
         </div>
         @if ($plans->isNotEmpty())
-            <div class="page-head__actions"><a class="btn" href="{{ route('platform.plans.create') }}">New plan version</a></div>
+            <div class="page-head__actions"><a class="btn" href="{{ route('platform.plans.create') }}" data-job-link="New plan">New plan</a></div>
         @endif
     </div>
 
     @if ($plans->isEmpty())
         <div class="empty">
             <h2>No plans yet</h2>
-            <p>A plan version fixes four prices (INR and USD, monthly and annual) and the 20 feature grants and limits it includes. Start with version 1 of a plan for online stores or business websites.</p>
-            <a class="btn" href="{{ route('platform.plans.create') }}">Create the first plan version</a>
+            <p>A plan has a price for a month and for a year, in rupees and in dollars, and says what is included.</p>
+            <a class="btn" href="{{ route('platform.plans.create') }}" data-job-link="New plan">Create the first plan</a>
         </div>
     @endif
 
@@ -55,7 +55,7 @@
                         <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col" class="r">INR</th><th scope="col" class="r">USD</th><th scope="col">Includes</th></tr></thead>
                         @foreach ($codes as $code => $planVersions)
                             <tbody>
-                                <tr class="plan-row"><th colspan="5" scope="rowgroup">{{ $planVersions->first()->name }}<span>{{ $code }}</span></th></tr>
+                                <tr class="plan-row"><th colspan="5" scope="rowgroup">{{ $planVersions->first()->name }}<span>{{ $code }}</span><a class="btn btn--secondary btn--sm" href="{{ route('platform.plans.create', ['from' => $planVersions->first()->id]) }}" data-job-link="New version of {{ $planVersions->first()->name }}">New version<span class="sr-only"> of {{ $planVersions->first()->name }}</span></a></th></tr>
                                 @foreach ($planVersions as $plan)
                                     @php
                                         $features = $plan->features->keyBy('feature_key');

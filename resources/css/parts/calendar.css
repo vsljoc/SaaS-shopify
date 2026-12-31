@@ -12,7 +12,8 @@
 .cal-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
 .cal-head h2 { margin: 0; }
 .cal-subtabs { margin: -8px 0 8px; }
-.cal-empty { padding: 28px 0 12px; display: grid; gap: 10px; justify-items: start; }
+.cal-empty { padding: 20px 0 12px; }
+div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .cal-list { list-style: none; margin: 0; padding: 0; }
 .cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .cal-row:last-child { border-bottom: 0; }
@@ -279,3 +280,7 @@
 .bk[style] .bk-type:hover, .bk[style] .bk-type:focus-visible { border-color: var(--bk-text); background: var(--bk-soft); }
 .cal-sheet > .bk-options + .hint { margin: 10px 0 20px; }
 .cal-hours-pick ~ .check, .cal-fieldset + .check { margin-top: 18px; }
+/* Questions show one at a time: the next empty one appears once this one has words, and choices only where they count. */
+.js .cal-question:has(> input:first-child:placeholder-shown) ~ .cal-question:has(> input:first-child:placeholder-shown),
+.js .cal-question:not(:has(option[value="choice"]:checked)) > input[aria-label$="choices"] { display: none; }
+.is-in-job .cal-question { grid-template-columns: minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--rule); }

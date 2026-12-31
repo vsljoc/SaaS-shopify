@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Calendar\Booking;
 use App\Models\Calendar\Holiday;
 use App\Models\Calendar\Schedule;
 use App\Services\Calendar\CalendarAccess;
@@ -42,6 +43,9 @@ final class CalendarAvailabilityController extends Controller
             'dates' => collect($schedule->overrides ?: [])->filter(fn ($v, $d) => $d >= now($schedule->timezone)->format('Y-m-d'))->sortKeys(),
             'holidays' => Holiday::query()->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])
                 ->where('day', '>=', now()->subDay()->format('Y-m-d'))->orderBy('day')->get(),
+            // Days with meetings: closing one does not cancel them, so the form says it.
+            'bookedDays' => Booking::query()->where('host_id', $r->user()->id)->whereIn('status', Booking::BLOCKING)->where('starts_at', '>=', now())
+                ->orderBy('starts_at')->limit(500)->pluck('starts_at')->map(fn ($at) => $at->setTimezone($schedule->timezone)->format('Y-m-d'))->unique()->values()->all(),
             'zones' => DateTimeZone::listIdentifiers(),
             'connections' => \App\Models\Calendar\Connection::query()->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])->orderBy('provider')->get(),
             'syncProviders' => ($sync = app(\App\Services\Calendar\Sync\CalendarSync::class))->configured(),

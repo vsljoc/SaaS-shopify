@@ -23,34 +23,13 @@
 @endphp
 
 @section('content')
-    <section class="wizard__card" aria-labelledby="template-categories-title">
-        <h2 id="template-categories-title">Template categories</h2>
-        <p>Categories organize the user gallery. Deleting a category keeps its templates and moves them to Uncategorized.</p>
-        <form method="POST" action="{{ route('platform.templates.categories.store') }}" style="display:flex;gap:10px;flex-wrap:wrap">
-            @csrf
-            <label for="category-name" class="sr-only">New category name</label>
-            <input class="input" id="category-name" name="name" maxlength="60" required placeholder="New category name">
-            <button class="btn" type="submit">Add category</button>
-        </form>
-        @error('name')<p class="error">{{ $message }}</p>@enderror
-        <ul role="list" style="display:flex;gap:10px;flex-wrap:wrap;padding:0;margin-top:16px">
-            @foreach ($categories as $category)
-                <li style="display:flex;align-items:center;gap:5px">
-                    <span class="badge">{{ $category->name }}</span>
-                    <form method="POST" action="{{ route('platform.templates.categories.destroy', $category->id) }}" onsubmit="return confirm('Delete this category? Templates in it will become Uncategorized.')">
-                        @csrf @method('DELETE')
-                        <button class="btn btn--secondary" type="submit" aria-label="Delete {{ $category->name }}">Delete</button>
-                    </form>
-                </li>
-            @endforeach
-        </ul>
-    </section>
+    @include('partials.old-input')
     <div class="page-head">
         <div>
             <h1>Templates</h1>
             <p>{{ $plural($cards->count(), 'template', 'templates') }}, {{ $inGallery($cards) === 0 ? 'none' : $inGallery($cards) }} of them in the gallery. Build a template in its workspace with the editor, then release it here; every new site starts from the released version.</p>
         </div>
-        <div class="page-head__actions"><a class="btn" href="{{ route('platform.templates.create') }}"><x-icon name="plus" />New template</a></div>
+        <div class="page-head__actions"><a class="btn btn--secondary" href="#categories">Categories</a><a class="btn" href="{{ route('platform.templates.create') }}" data-job-link="New template"><x-icon name="plus" />New template</a></div>
     </div>
 
     @foreach ($groups as $group)
@@ -117,4 +96,22 @@
             @endif
         </section>
     @endforeach
+
+    <section class="sheet cal-sheet" id="categories" data-job="Categories" data-job-note="They sort the templates your customers choose from" @if ($errors->has('name')) data-job-open @endif>
+        <h2 data-job-hide>Categories</h2>
+        <form method="POST" action="{{ route('platform.templates.categories.store') }}">
+            @csrf
+            <div class="field"><label class="label" for="category-name">New category</label>
+            <input class="input" id="category-name" name="name" minlength="2" maxlength="60" required data-miss="Give the category a name" data-taken="{{ $categories->pluck('name')->toJson() }}" data-taken-say="This category already exists" placeholder="Restaurants" @error('name') aria-invalid="true" @enderror>
+            @error('name')<p class="error">{{ $message }}</p>@enderror</div>
+            <div class="form-actions"><button class="btn" type="submit">Add category</button></div>
+        </form>
+        @if ($categories->isEmpty())<p class="cal-empty">No categories yet, so all templates are in one list.</p>@else
+        <ul class="cal-list">
+            @foreach ($categories as $category)
+                <li class="cal-row"><div class="cal-row__what"><span class="cal-row__title">{{ $category->name }}</span></div>
+                <div class="cal-row__do"><form method="POST" action="{{ route('platform.templates.categories.destroy', $category->id) }}" data-confirm="Templates in it stay, without a category, until you give them another one." data-confirm-title="Delete “{{ $category->name }}”?" data-confirm-ok-label="Delete category" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--secondary btn--sm" type="submit">Delete<span class="sr-only"> {{ $category->name }}</span></button></form></div></li>
+            @endforeach
+        </ul>@endif
+    </section>
 @endsection

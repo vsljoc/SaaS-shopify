@@ -80,6 +80,19 @@ class AiPlatformTest extends TestCase
         Http::preventStrayRequests();
     }
 
+    /** The menu reads sites, which these tables don't hold. */
+    private function plainMenu(): void
+    {
+        View::share('errors', new ViewErrorBag);
+        $this->app->bind(AdminShellComposer::class, fn () => new class
+        {
+            public function compose($view): void
+            {
+                $view->with(['shellUser' => auth()->user(), 'shellSites' => collect()]);
+            }
+        });
+    }
+
     private function model(string $provider = 'openai', int $priority = 1): int
     {
         $id = DB::table('ai_credentials')->insertGetId(['label' => 'Test', 'provider' => $provider, 'secret' => Crypt::encryptString('test-secret-never-print'), 'enabled' => true, 'consent' => true, 'created_at' => now(), 'updated_at' => now()]);
@@ -221,6 +234,55 @@ class AiPlatformTest extends TestCase
         $this->getJson('/wallet/balance')->assertJsonPath('available_minor', 0);
     }
 
+    public function test_the_owner_of_the_platform_is_told_what_is_wrong_next_to_the_field(): void
+    {
+        $this->plainMenu();
+        $this->actingAs($this->owner);
+        $key = ['label' => 'Primary', 'provider' => 'openai', 'api_key' => 'private-test-api-key-value', 'timeout_seconds' => 15];
+        $this->post('/platform/ai/credentials', $key + ['enabled' => 1])->assertSessionHasErrors('consent');
+        $this->assertSame(0, DB::table('ai_credentials')->count());
+        $this->post('/platform/ai/credentials', $key + ['enabled' => 1, 'consent' => 1])->assertSessionHasNoErrors();
+        $id = DB::table('ai_credentials')->value('id');
+        $this->put('/platform/ai/credentials/'.$id, ['provider' => 'anthropic', 'api_key' => ''] + $key)->assertSessionHasErrors('provider');
+
+        $rates = ['input_rate' => '2', 'cached_rate' => '0.5', 'output_rate' => '8'];
+        $model = $rates + ['credential_id' => $id, 'label' => 'Everyday', 'model' => 'example-small', 'priority' => 10, 'max_output_tokens' => 800];
+        $this->post('/platform/ai/models', ['credential_id' => 999] + $model)->assertSessionHasErrors('credential_id');
+        $this->post('/platform/ai/models', $model)->assertSessionHasNoErrors();
+        $price = $rates + ['model_id' => DB::table('ai_models')->value('id')];
+        $this->post('/platform/ai/overrides', $price + ['email' => 'nobody@example.test'])->assertSessionHasErrors(['email' => 'Nobody has an account with this email address.']);
+        $this->post('/platform/ai/overrides', $price + ['email' => strtoupper($this->owner->email)])->assertSessionHasNoErrors();
+        $this->assertSame(1, DB::table('ai_price_overrides')->where('user_id', $this->owner->id)->count());
+
+        $grant = ['workspace_id' => $this->workspace->id, 'reference' => (string) Str::uuid(), 'reason' => 'Welcome'];
+        $this->post('/platform/ai/grants', $grant + ['credits' => '0'])->assertSessionHasErrors('credits');
+        $this->post('/platform/ai/grants', ['workspace_id' => (string) Str::uuid(), 'credits' => '5'] + $grant)->assertSessionHasErrors('workspace_id');
+        $this->get('/platform/ai')->assertOk()->assertSee('Everyday')->assertSee('Not tested yet')->assertDontSee('private-test-api-key-value');
+    }
+
+    public function test_holds_are_typed_in_rupees_and_a_payout_is_decided_once(): void
+    {
+        $this->plainMenu();
+        $this->actingAs($this->owner);
+        app(WalletService::class)->account($this->owner);
+        $hold = '/platform/wallet/users/'.$this->owner->id.'/fee';
+        $this->put($hold, ['fee' => '₹1,499.50'])->assertSessionHasNoErrors();
+        $this->assertEquals(149950, DB::table('wallet_accounts')->value('security_fee_minor'));
+        foreach (['', '-5', '100000.01', '1,49', 'lots'] as $wrong) {
+            $this->put($hold, ['fee' => $wrong])->assertSessionHasErrors('fee');
+        }
+        $this->assertEquals(149950, DB::table('wallet_accounts')->value('security_fee_minor'));
+
+        DB::table('wallet_accounts')->update(['balance_minor' => 500000, 'security_fee_minor' => 0]);
+        app(WalletService::class)->requestWithdrawal($this->owner, 125000, 'ordinary', 'UPI owner@example');
+        $review = '/platform/wallet/withdrawals/'.DB::table('wallet_withdrawals')->value('id');
+        $this->get('/platform/wallet')->assertOk()->assertSee('₹1,250.00 to '.$this->owner->email)->assertSee('UPI owner@example');
+        $this->post($review, ['action' => 'paid'])->assertSessionHasErrors('action');
+        $this->post($review, ['action' => 'reject'])->assertSessionHasNoErrors();
+        $this->post($review, ['action' => 'reject'])->assertSessionHasErrors('action');
+        $this->assertEquals(500000, DB::table('wallet_accounts')->value('balance_minor'), 'given back once');
+    }
+
     private function plan(int $slots = 1, int $monthly = 10): string
     {
         $id = (string) Str::uuid();
@@ -276,14 +338,7 @@ class AiPlatformTest extends TestCase
 
     public function test_all_new_screens_render_and_balance_is_in_the_shell(): void
     {
-        View::share('errors', new ViewErrorBag);
-        $this->app->bind(AdminShellComposer::class, fn () => new class
-        {
-            public function compose($view): void
-            {
-                $view->with(['shellUser' => auth()->user(), 'shellSites' => collect()]);
-            }
-        });
+        $this->plainMenu();
         $this->withoutMiddleware()->actingAs($this->owner);
         $this->model();
         $this->get('/platform/ai')->assertOk()->assertSee('AI providers')->assertDontSee('test-secret-never-print')->assertSee('data-wallet-available', false);

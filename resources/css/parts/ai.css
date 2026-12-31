@@ -40,7 +40,11 @@
 
 .ai-embed-code { overflow-wrap: anywhere; white-space: pre-wrap; font-family: ui-monospace, monospace; width: 100%; }
 .ai-quick { display:grid; gap:8px; margin:10px 0; }
-.ai-quick__row { display:grid; grid-template-columns:minmax(140px,180px) minmax(120px,1fr) minmax(160px,2fr); gap:8px; }
+.ai-quick__row { display:grid; grid-template-columns:minmax(120px,1fr) minmax(140px,180px) minmax(160px,2fr); gap:8px; }
+/* Buttons show one at a time: the next empty one appears once this one has words, and a text only where it counts. */
+.js .ai-quick__row:has(> input:first-child:placeholder-shown) ~ .ai-quick__row:has(> input:first-child:placeholder-shown),
+.js .ai-faq:has(> input:placeholder-shown):has(> textarea:placeholder-shown) ~ .ai-faq:has(> input:placeholder-shown):has(> textarea:placeholder-shown),
+.js .ai-quick__row:has(option[value="person"]:checked, option[value="booking"]:checked) > input:last-child { display:none; }
 @media (max-width:700px) { .ai-quick__row { grid-template-columns:1fr; padding-bottom:8px; border-bottom:1px solid #e3eaef; } }
 /* Chat inbox: list, conversation, visitor details. On a phone, one column at a time. */
 .inbox { display:grid; grid-template-columns:minmax(260px,320px) minmax(0,1fr) minmax(200px,250px); gap:16px; align-items:start; }
@@ -100,10 +104,8 @@
 }
 
 .ai-form-grid__wide { grid-column:1/-1; }
-.ai-quick__row--field { grid-template-columns:minmax(140px,1.4fr) minmax(140px,170px) minmax(140px,1.4fr) auto; align-items:center; }
-.ai-quick__row--field label { display:flex; align-items:center; gap:7px; font-size:14px; }
 .ai-faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:8px; margin:0 0 8px; align-items:start; }
-@media (max-width:700px) { .ai-quick__row--field, .ai-faq { grid-template-columns:1fr; } .ai-faq { padding-bottom:10px; border-bottom:1px solid #e3eaef; } }
+@media (max-width:700px) { .ai-faq { grid-template-columns:1fr; } .ai-faq { padding-bottom:10px; border-bottom:1px solid #e3eaef; } }
 .ai-look { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:24px; align-items:start; }
 .ai-look__own { align-self:end; }
 .ai-look__own > span { display:flex; align-items:center; gap:7px; }

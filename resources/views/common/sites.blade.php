@@ -116,11 +116,14 @@
                 </article>
             @empty
                 <div class="empty">
-                    <h2>Your first site starts here</h2>
-                    <p>Pick an online store to sell products, or a business website for services and projects. You choose a template next and change everything before you publish.</p>
-                    @can('provision-tenant')
+                    @cannot('provision-tenant')
+                        <h2>No site of your own</h2>
+                        <p>A site you are invited to appears here.</p>
+                    @else
+                        <h2>Your first site starts here</h2>
+                        <p>Pick an online store to sell products, or a business website for services and projects. You choose a template next and change everything before you publish.</p>
                         <div class="form-actions" style="margin-top:6px">@tool('new.store') <a class="btn" href="{{ route('makecommerce') }}">Start a store</a> @endtool @tool('new.website') <a class="btn btn--secondary" href="{{ route('makewebsite') }}">Start a website</a> @endtool</div>
-                    @endcan
+                    @endcannot
                 </div>
             @endforelse
         </div>

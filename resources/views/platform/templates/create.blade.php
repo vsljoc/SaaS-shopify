@@ -61,10 +61,11 @@
         </div>
     @endif
 
+    <div data-job-page="New template" data-job-note="You build it like a site, then offer it to your customers" data-then="Its workspace is set up, which takes about a minute|You build it in the editor|Nobody sees it until you release it">
     <form class="tc-new" method="POST" action="{{ route('platform.templates.store') }}" data-dirty-guard novalidate>
         @csrf
         <div class="settings tc-settings">
-            <section class="settings__row" aria-labelledby="about-h">
+            <section class="settings__row" aria-labelledby="about-h" data-step="Name and key">
                 <div class="settings__label">
                     <h2 id="about-h">Name and key</h2>
                     <p>The name is what site owners see in the template picker. The key names the template in addresses and can't be changed later.</p>
@@ -72,13 +73,13 @@
                 <div class="settings__panel">
                     <div class="field">
                         <label class="label" for="name">Name</label>
-                        <input class="input" id="name" name="name" maxlength="60" required autocomplete="off" value="{{ old('name') }}" aria-describedby="{{ $describedBy('name', 'name-hint') }}" @error('name') aria-invalid="true" @enderror>
+                        <input class="input" id="name" name="name" minlength="3" maxlength="60" required data-miss="Give the template a name" autocomplete="off" value="{{ old('name') }}" aria-describedby="{{ $describedBy('name', 'name-hint') }}" @error('name') aria-invalid="true" @enderror>
                         @error('name')<p class="error" id="name-err">{{ $message }}</p>@enderror
                         <p class="hint" id="name-hint">3 to 60 characters.</p>
                     </div>
                     <div class="field">
                         <label class="label" for="key">Key</label>
-                        <input class="input" id="key" name="key" maxlength="40" required autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ $key }}" aria-describedby="{{ $describedBy('key', 'key-hint key-address') }}" @error('key') aria-invalid="true" @enderror>
+                        <input class="input" id="key" name="key" minlength="3" maxlength="40" required data-miss="Give the template a key" pattern="[a-z][a-z0-9\-]*[a-z0-9]" data-wrong="Lowercase letters, numbers and hyphens. Start with a letter and end with a letter or number" data-taken='["create"]' data-taken-say="This key is reserved. Choose another" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ $key }}" aria-describedby="{{ $describedBy('key', 'key-hint key-address') }}" @error('key') aria-invalid="true" @enderror>
                         @error('key')<p class="error" id="key-err">{{ $message }}</p>@enderror
                         <p class="hint" id="key-hint"><span data-key-suggested hidden>Suggested from the name. </span>3 to 40 lowercase letters, numbers and hyphens, starting with a letter and ending with a letter or number.</p>
                         <p class="address-preview" id="key-address">Workspace address <code>tpl-<span data-key-out>{{ $key !== '' ? $key : 'your-key' }}</span>.{{ $domain }}</code></p>
@@ -105,7 +106,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="kind-h">
+            <section class="settings__row" aria-labelledby="kind-h" data-step="Kind of site">
                 <div class="settings__label">
                     <h2 id="kind-h">Kind of site</h2>
                     <p>Only sites of this kind can start from the template. It can't be changed later.</p>
@@ -123,7 +124,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="style-h">
+            <section class="settings__row" aria-labelledby="style-h" data-step="Style">
                 <div class="settings__label">
                     <h2 id="style-h">Style</h2>
                     <p>A style fixes the fonts, shapes and default colours. Any style works for both kinds of site, and you can set your own colours after creating the template.</p>
@@ -135,7 +136,7 @@
                         <div class="tpl-pick tpl-pick--compact">
                             @foreach ($styles as $option)
                                 <label class="tpl-card">
-                                    <input type="radio" id="style-{{ $option['key'] }}" name="style" value="{{ $option['key'] }}" @checked($style === $option['key']) required>
+                                    <input type="radio" id="style-{{ $option['key'] }}" name="style" value="{{ $option['key'] }}" @checked($style === $option['key']) required data-miss="Choose a style to go on">
                                     <span class="tpl-card__shot"><img src="{{ $option['thumbnail_url'] }}" alt="" width="720" height="900" loading="lazy"></span>
                                     <span class="tpl-card__body">
                                         <strong>{{ $option['name'] }}<span class="tpl-card__tick">Selected</span></strong>
@@ -149,7 +150,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="start-h">
+            <section class="settings__row" aria-labelledby="start-h" data-step="Starting point">
                 <div class="settings__label">
                     <h2 id="start-h">Starting point</h2>
                     <p>The workspace starts as a copy of another template's latest version: its pages, header, footer, menus and pictures. Or start from one blank page.</p>
@@ -187,6 +188,7 @@
             </div>
         </div>
     </form>
+    </div>
 @endsection
 
 @push('scripts')

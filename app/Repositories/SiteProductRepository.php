@@ -229,6 +229,47 @@ class SiteProductRepository
         });
     }
 
+    /**
+     * What this shop would refuse about a product, before anything is written. Runs inside the site.
+     *
+     * @param array<string, string> $skus by form field
+     * @return array<string, string> by form field
+     */
+    public function refusals(?int $productId, string $name, array $skus): array
+    {
+        $out = [];
+        if ($productId === null && $name !== '' && ($refusal = $this->nameRefusal($name)) !== null) {
+            $out['name'] = $refusal;
+        }
+        if (($taken = $this->takenSku($skus, $productId)) !== null) {
+            $out[$taken[0]] = $taken[1];
+        }
+
+        return $out;
+    }
+
+    /** A new product's web address comes from its name, so two can't have the same. */
+    private function nameRefusal(string $name): ?string
+    {
+        $slug = Str::slug($name);
+        if ($slug !== '' && \Illuminate\Support\Facades\Schema::connection('tenant')->hasColumn('site_products', 'sample')
+            && SiteProduct::query()->where('slug', $slug)->where('sample', true)->exists()) {
+            return 'A sample product from your template has this name. Edit that sample into your product, or remove the samples first.';
+        }
+
+        return $slug === '' || strlen($slug) > 100 || SiteProduct::query()->where('slug', $slug)->exists()
+            ? 'You already have a product with this name, or the name has no letters or numbers. Choose a different name.' : null;
+    }
+
+    /** The first SKU another product has: its key in $skus and the words for it. */
+    private function takenSku(array $skus, ?int $productId): ?array
+    {
+        $clash = $skus === [] ? null : SiteProductVariant::query()->whereIn('sku', array_values($skus))
+            ->when($productId !== null, fn ($q) => $q->where('product_id', '<>', $productId))->with('product:id,name')->first();
+
+        return $clash === null ? null : [array_search($clash->sku, $skus, true), 'SKU '.$clash->sku.' is already used by '.($clash->product?->name ?? 'another product').'. Choose another.'];
+    }
+
     /** One write, inside the tenant transaction. */
     private function write(?int $productId, array $d): array
     {
@@ -242,12 +283,8 @@ class SiteProductRepository
         $existing = $creating ? collect() : SiteProductVariant::query()->where('product_id', $productId)->orderBy('id')->lockForUpdate()->get();
         if ($creating) {
             $slug = Str::slug((string) $d['name']);
-            if ($slug !== '' && \Illuminate\Support\Facades\Schema::connection('tenant')->hasColumn('site_products', 'sample')
-                && SiteProduct::query()->where('slug', $slug)->where('sample', true)->exists()) {
-                throw ValidationException::withMessages(['name' => 'A sample product from your template has this name. Edit that sample into your product, or remove the samples first.']);
-            }
-            if ($slug === '' || strlen($slug) > 100 || SiteProduct::query()->where('slug', $slug)->exists()) {
-                throw ValidationException::withMessages(['name' => 'You already have a product with this name, or the name has no letters or numbers. Choose a different name.']);
+            if (($refusal = $this->nameRefusal((string) $d['name'])) !== null) {
+                throw ValidationException::withMessages(['name' => $refusal]);
             }
             $product = new SiteProduct(['slug' => $slug, 'currency' => 'INR', 'stock_quantity' => 0, 'image_path' => $d['image_path'] ?? null]);
         } else {
@@ -425,14 +462,8 @@ class SiteProductRepository
             $first = array_key_first($dupes);
             throw ValidationException::withMessages([$final[$first]['field'] => 'Each variant needs its own SKU. '.$skus[$first].' is used twice.']);
         }
-        if ($skus !== []) {
-            $taken = SiteProductVariant::query()->whereIn('sku', array_values($skus))->where('product_id', '<>', $productId)
-                ->with('product:id,name')->get();
-            if ($taken->isNotEmpty()) {
-                $clash = $taken->first();
-                $index = array_search($clash->sku, $skus, true);
-                throw ValidationException::withMessages([$final[$index]['field'] => 'SKU '.$clash->sku.' is already used by '.($clash->product?->name ?? 'another product').'. Choose another.']);
-            }
+        if (($taken = $this->takenSku($skus, $productId)) !== null) {
+            throw ValidationException::withMessages([$final[$taken[0]]['field'] => $taken[1]]);
         }
 
         // Options: replaced as a whole (nothing else points at them).

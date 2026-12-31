@@ -1,14 +1,14 @@
 @extends('layouts.admin', ['console' => true, 'nav' => 'plans'])
 @use('App\Billing\FeatureCatalog')
-@use('App\Support\Money')
 @section('title', 'New plan version')
 
 @php
     $prices = [
-        'INR' => ['legend' => 'Indian rupees (INR), in paise', 'unit' => 'paise', 'example' => ['monthly' => [49900, '₹499'], 'annual' => [499000, '₹4,990']]],
-        'USD' => ['legend' => 'US dollars (USD), in cents', 'unit' => 'cents', 'example' => ['monthly' => [900, '$9'], 'annual' => [9000, '$90']]],
+        'INR' => ['legend' => 'In India, in rupees', 'sign' => '₹'],
+        'USD' => ['legend' => 'Everywhere else, in US dollars', 'sign' => '$'],
     ];
-    $intervalWord = ['monthly' => 'a month', 'annual' => 'a year'];
+    $had = $from?->features->keyBy('feature_key');
+    $next = $latest->mapWithKeys(fn ($p) => [$p->category.'/'.$p->code => $p->version + 1]);
     $unitHint = [
         'assistants' => 'Number of active AI assistants in the workspace.',
         'sources' => 'Number of documents, pages and texts the assistants can learn from.',
@@ -23,7 +23,7 @@
 
     // Error summary: each message with a link to its field.
     $fieldFor = function (string $key): array {
-        if (preg_match('/^prices\.(INR|USD)\.(monthly|annual)$/', $key, $m)) {
+        if (preg_match('/^(?:prices|amounts)\.(INR|USD)\.(monthly|annual)$/', $key, $m)) {
             return ['p-'.strtolower($m[1]).'-'.$m[2], $m[1].' '.$m[2].' price'];
         }
         if (preg_match('/^features\.(\d+)\.limit$/', $key, $m)) {
@@ -36,7 +36,7 @@
             default => [null, null],
         };
     };
-    $category = old('category', 'ecommerce');
+    $category = old('category', $from->category ?? 'ecommerce');
 @endphp
 
 @section('content')
@@ -44,7 +44,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('platform.plans.index') }}">Plans</a><span aria-hidden="true">/</span><span aria-current="page">New plan version</span></nav>
         <div>
             <h1>New plan version</h1>
-            <p>Prices are whole numbers in minor units: paise for INR, cents for USD. Sites on older versions keep them.</p>
+            <p>{{ $from ? 'It starts as a copy of '.$from->name.' version '.$from->version.'. Sites on older versions keep them.' : 'Sites on older versions keep them.' }}</p>
         </div>
     </div>
 
@@ -62,25 +62,26 @@
         </div>
     @endif
 
+    <div data-job-page="{{ $from ? 'New version of '.$from->name : 'New plan' }}" data-job-note="{{ $from ? 'Version '.$from->version.' stays as it is for the sites that have it' : 'What it costs and what is included' }}" data-final data-then="The version is saved with these prices, and they can’t be changed in it|A wrong price means one more version">
     <form class="plan-form" method="POST" action="{{ route('platform.plans.store') }}" data-dirty-guard novalidate>
         @csrf
         <div class="settings">
-            <section class="settings__row" aria-labelledby="plan-h">
+            <section class="settings__row" aria-labelledby="plan-h" data-step="Name and version">
                 <div class="settings__label">
                     <h2 id="plan-h">Plan</h2>
-                    <p>Code, category and version together must be new. To change prices for an existing plan, use its code with the next version number.</p>
+                    <p>A plan keeps its code. To change a price, make its next version: sites that have the old one keep it.</p>
                 </div>
                 <div class="settings__panel">
                     <div class="field-row">
                         <div class="field">
                             <label class="label" for="code">Code</label>
-                            <input class="input" id="code" name="code" maxlength="80" required autocomplete="off" spellcheck="false" value="{{ old('code') }}" placeholder="store-starter" aria-describedby="{{ $errors->has('code') ? 'code-err ' : '' }}code-hint" @error('code') aria-invalid="true" @enderror>
+                            <input class="input" id="code" name="code" maxlength="80" required data-miss="Write a code, for example store-starter" pattern="[a-z0-9][a-z0-9\-]*" data-wrong="Lowercase letters, numbers and hyphens, for example store-starter" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ old('code', $from->code ?? '') }}" data-next="{{ $next->toJson() }}" placeholder="store-starter" aria-describedby="{{ $errors->has('code') ? 'code-err ' : '' }}code-hint" @error('code') aria-invalid="true" @enderror>
                             @error('code')<p class="error" id="code-err">{{ $message }}</p>@enderror
                             <p class="hint" id="code-hint">Lowercase letters, numbers and hyphens; starts with a letter or number. Up to 80 characters.</p>
                         </div>
                         <div class="field">
                             <label class="label" for="name">Name</label>
-                            <input class="input" id="name" name="name" maxlength="120" required value="{{ old('name') }}" placeholder="Store Starter" aria-describedby="{{ $errors->has('name') ? 'name-err ' : '' }}name-hint" @error('name') aria-invalid="true" @enderror>
+                            <input class="input" id="name" name="name" maxlength="120" required data-miss="Write the name site owners will see" value="{{ old('name', $from->name ?? '') }}" placeholder="Store Starter" aria-describedby="{{ $errors->has('name') ? 'name-err ' : '' }}name-hint" @error('name') aria-invalid="true" @enderror>
                             @error('name')<p class="error" id="name-err">{{ $message }}</p>@enderror
                             <p class="hint" id="name-hint">Shown to site owners. Up to 120 characters.</p>
                         </div>
@@ -88,18 +89,18 @@
                     <fieldset class="field" style="margin-top:18px" @error('category') aria-describedby="category-err" @enderror>
                         <legend class="label">Category</legend>
                         <div class="choice-grid choice-grid--2">
-                            <label class="choice"><input type="radio" id="category-ecommerce" name="category" value="ecommerce" @checked($category === 'ecommerce')><span class="choice__title">Online store</span><span class="choice__text">For ecommerce sites</span></label>
-                            <label class="choice"><input type="radio" id="category-dynamic" name="category" value="dynamic_website" @checked($category === 'dynamic_website')><span class="choice__title">Business website</span><span class="choice__text">For dynamic_website sites</span></label>
+                            <label class="choice"><input type="radio" id="category-ecommerce" name="category" value="ecommerce" @checked($category === 'ecommerce')><span class="choice__title">Online store</span><span class="choice__text">For sites that sell products</span></label>
+                            <label class="choice"><input type="radio" id="category-dynamic" name="category" value="dynamic_website" @checked($category === 'dynamic_website')><span class="choice__title">Business website</span><span class="choice__text">For sites without a shop</span></label>
                         </div>
                         @error('category')<p class="error" id="category-err">{{ $message }}</p>@enderror
                     </fieldset>
                     <div class="field" style="margin-top:18px;max-width:200px">
                         <label class="label" for="version">Version</label>
-                        <input class="input num-input" id="version" name="version" type="number" min="1" step="1" inputmode="numeric" required value="{{ old('version', 1) }}" aria-describedby="{{ $errors->has('version') ? 'version-err ' : '' }}version-hint" @error('version') aria-invalid="true" @enderror>
+                        <input class="input num-input" id="version" name="version" type="number" min="1" step="1" inputmode="numeric" required data-miss="Write the version number" value="{{ old('version', $from ? $from->version + 1 : 1) }}" aria-describedby="{{ $errors->has('version') ? 'version-err ' : '' }}version-hint" @error('version') aria-invalid="true" @enderror>
                     </div>
                     @error('version')<p class="error" id="version-err" style="margin-top:8px">{{ $message }}</p>@enderror
                     <p class="hint" id="version-hint" style="margin-top:8px">
-                        A whole number from 1.
+                        Filled in for you from the code.
                         @if ($latest->isNotEmpty())
                             Latest: {{ $latest->map(fn ($p) => $p->code.' '.$p->version)->implode(', ') }}.
                         @endif
@@ -107,10 +108,10 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="prices-h">
+            <section class="settings__row" aria-labelledby="prices-h" data-step="Prices">
                 <div class="settings__label">
                     <h2 id="prices-h">Prices</h2>
-                    <p>Four separate prices. Rupees and dollars are never converted or added together.</p>
+                    <p>Four separate prices. Rupees and dollars are never converted. 0 means free.</p>
                 </div>
                 <div class="settings__panel">
                     @foreach ($prices as $currency => $set)
@@ -120,16 +121,13 @@
                                 @foreach (['monthly', 'annual'] as $interval)
                                     @php
                                         $fid = 'p-'.strtolower($currency).'-'.$interval;
-                                        $value = old("prices.$currency.$interval");
-                                        $err = $errors->first("prices.$currency.$interval");
-                                        $valid = is_string($value) && ctype_digit($value);
-                                        [$exMinor, $exMajor] = $set['example'][$interval];
+                                        $value = old("amounts.$currency.$interval", $from ? \App\Support\Rupees::forInput($from->priceFor($currency, $interval)) : '');
+                                        $err = $errors->first("amounts.$currency.$interval") ?: $errors->first("prices.$currency.$interval");
                                     @endphp
                                     <div class="field">
                                         <label class="label" for="{{ $fid }}">{{ ucfirst($interval) }} price</label>
-                                        <div class="input-affix"><input class="input num-input" id="{{ $fid }}" name="prices[{{ $currency }}][{{ $interval }}]" type="number" min="0" step="1" inputmode="numeric" required value="{{ $value }}" data-minor="{{ $currency }}" aria-describedby="{{ $err ? $fid.'-err ' : '' }}{{ $fid }}-hint" @if ($err) aria-invalid="true" @endif><span class="affix">{{ $set['unit'] }}</span></div>
+                                        <div class="input-affix money"><span class="affix" aria-hidden="true">{{ $set['sign'] }}</span><input class="input" id="{{ $fid }}" name="amounts[{{ $currency }}][{{ $interval }}]" type="text" inputmode="decimal" autocomplete="off" required data-miss="Write the price, or 0 for free" pattern="(?:0|[1-9][0-9]{0,6}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write an amount like {{ $currency === 'INR' ? '499 or 499.50' : '9 or 9.50' }}" value="{{ $value }}" data-warn-under="0.01" data-warn="0 means free" @if ($err) aria-invalid="true" aria-describedby="{{ $fid }}-err" @endif></div>
                                         @if ($err)<p class="error" id="{{ $fid }}-err">{{ $err }}</p>@endif
-                                        <p class="hint" id="{{ $fid }}-hint"><span class="readout" data-readout-for="{{ $fid }}" @if (! $valid) hidden @endif>Reads as <b>{{ $valid ? Money::format((int) $value, $currency) : '' }}</b> <span>{{ $intervalWord[$interval] }}</span>. </span>In {{ $set['unit'] }}: {{ $exMinor }} = {{ $exMajor }}.</p>
                                     </div>
                                 @endforeach
                             </div>
@@ -138,7 +136,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="features-h">
+            <section class="settings__row" aria-labelledby="features-h" data-step="What is included">
                 <div class="settings__label">
                     <h2 id="features-h">Features</h2>
                     <p>Every version carries all {{ count(FeatureCatalog::KEYS) }} catalogue features. Tick the ones this plan grants. An empty limit means unlimited; a feature that is off ignores its limit.</p>
@@ -154,20 +152,21 @@
                                     @php
                                         $i = FeatureCatalog::index($key);
                                         $unit = FeatureCatalog::unit($key);
-                                        $limit = old("features.$i.limit");
+                                        $limit = old("features.$i.limit", (string) ($had?->get($key)?->limit_quantity ?? ''));
+                                        $on = old("features.$i.enabled", $had?->get($key)?->enabled ? '1' : '0') === '1';
                                         $err = $errors->first("features.$i.limit");
                                         $validBytes = $unit === FeatureCatalog::UNIT_BYTES && is_string($limit) && ctype_digit($limit);
                                     @endphp
                                     <tr @class(['has-error' => $err])>
-                                        <td><input type="hidden" name="features[{{ $i }}][key]" value="{{ $key }}"><input type="hidden" name="features[{{ $i }}][enabled]" value="0"><label class="check" for="f{{ $i }}"><input type="checkbox" id="f{{ $i }}" name="features[{{ $i }}][enabled]" value="1" @checked(old("features.$i.enabled") === '1')><span>{{ FeatureCatalog::label($key) }}<small>{{ $key }}</small></span></label></td>
+                                        <td><input type="hidden" name="features[{{ $i }}][key]" value="{{ $key }}"><input type="hidden" name="features[{{ $i }}][enabled]" value="0"><label class="check" for="f{{ $i }}"><input type="checkbox" id="f{{ $i }}" name="features[{{ $i }}][enabled]" value="1" @checked($on)><span>{{ FeatureCatalog::label($key) }}</span></label></td>
                                         <td class="limit-cell">
                                             @if ($unit)
                                                 <label class="sr-only" for="f{{ $i }}-limit">{{ FeatureCatalog::label($key) }} limit</label>
-                                                <div class="input-affix"><input class="input num-input" id="f{{ $i }}-limit" name="features[{{ $i }}][limit]" type="number" min="0" step="1" inputmode="numeric" placeholder="Unlimited" value="{{ $limit }}" @if ($unit === FeatureCatalog::UNIT_BYTES) data-bytes @endif aria-describedby="{{ $err ? 'f'.$i.'-err ' : '' }}f{{ $i }}-hint" @if ($err) aria-invalid="true" @endif><span class="affix">{{ $unit }}</span></div>
+                                                <div class="input-affix"><input class="input num-input" id="f{{ $i }}-limit" name="features[{{ $i }}][limit]" type="number" min="0" step="1" inputmode="numeric" placeholder="{{ $key === 'ai.monthly_credits' ? 'How many' : 'Unlimited' }}" value="{{ $limit }}" @if ($key === 'ai.monthly_credits') max="9999999" data-need-if="features[{{ $i }}][enabled]=1" data-miss="Write how many credits a month" @endif @if ($unit === FeatureCatalog::UNIT_BYTES) data-bytes data-warn-under="1048576" data-warn="That is less than 1 MB. 1 GB is 1073741824" @endif aria-describedby="{{ $err ? 'f'.$i.'-err ' : '' }}f{{ $i }}-hint" @if ($err) aria-invalid="true" @endif><span class="affix">{{ $unit }}</span></div>
                                                 @if ($err)<p class="error" id="f{{ $i }}-err">{{ $err }}</p>@endif
                                                 <p class="hint" id="f{{ $i }}-hint">
                                                     @if ($unit === FeatureCatalog::UNIT_BYTES)
-                                                        In bytes: 1073741824 = 1 GB.<span class="readout" data-readout-for="f{{ $i }}-limit" @if (! $validBytes) hidden @endif> Reads as <b>{{ $validBytes ? FeatureCatalog::bytes((int) $limit) : '' }}</b>.</span>
+                                                        In bytes. 1073741824 is 1 GB.<span class="readout" data-readout-for="f{{ $i }}-limit" @if (! $validBytes) hidden @endif> Reads as <b>{{ $validBytes ? FeatureCatalog::bytes((int) $limit) : '' }}</b>.</span>
                                                     @else
                                                         {{ $unitHint[$unit] ?? '' }}
                                                     @endif
@@ -184,15 +183,15 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="avail-h">
+            <section class="settings__row" aria-labelledby="avail-h" data-step="On or off">
                 <div class="settings__label">
                     <h2 id="avail-h">Availability</h2>
-                    <p>Only active versions are meant for new sites.</p>
+                    <p>New sites can only get versions that are on.</p>
                 </div>
                 <div class="settings__panel">
                     <input type="hidden" name="active" value="0">
-                    <label class="check" for="active"><input type="checkbox" id="active" name="active" value="1" aria-describedby="active-hint" @checked(old('active') === '1')><span><strong>Make this version active</strong></span></label>
-                    <p class="hint" id="active-hint" style="margin:6px 0 0 28px">Versions can't be edited or switched on after they are created, so check the prices first.</p>
+                    <label class="check" for="active"><input type="checkbox" id="active" name="active" value="1" aria-describedby="active-hint" @checked(old('active', $from?->active ? '1' : '0') === '1')><span><strong>New sites can get this version</strong></span></label>
+                    <p class="hint" id="active-hint" style="margin:6px 0 0 28px">A version can’t be changed or switched on later. Leave this off only for a version you do not want to offer.</p>
                 </div>
             </section>
         </div>
@@ -205,17 +204,13 @@
             </div>
         </div>
     </form>
+    </div>
 @endsection
 
 @push('scripts')
 <script>
-/* Live "Reads as" readouts for minor-unit prices and byte limits. */
+/* Reads byte limits out loud, and fills in the next version number of a plan that exists. */
 (function () {
-  var symbols = { INR: '₹', USD: '$' };
-  function money(minor, currency) {
-    var whole = Math.floor(minor / 100), cents = minor % 100;
-    return symbols[currency] + whole.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US') + (cents ? '.' + String(cents).padStart(2, '0') : '');
-  }
   function bytes(n) {
     var units = [['TB', Math.pow(1024, 4)], ['GB', Math.pow(1024, 3)], ['MB', Math.pow(1024, 2)], ['KB', 1024]];
     for (var i = 0; i < units.length; i++) {
@@ -223,17 +218,25 @@
     }
     return n + ' bytes';
   }
-  document.querySelectorAll('[data-minor], [data-bytes]').forEach(function (input) {
+  document.querySelectorAll('[data-bytes]').forEach(function (input) {
     var out = document.querySelector('[data-readout-for="' + input.id + '"]');
     if (!out) return;
     var sync = function () {
       var v = input.value.trim();
       if (!/^\d+$/.test(v)) { out.hidden = true; return; }
-      out.querySelector('b').textContent = input.dataset.minor ? money(Number(v), input.dataset.minor) : bytes(Number(v));
+      out.querySelector('b').textContent = bytes(Number(v));
       out.hidden = false;
     };
     input.addEventListener('input', sync);
   });
+  var code = document.getElementById('code'), version = document.getElementById('version'), next = JSON.parse(code.dataset.next || '{}'), own = false;
+  version.addEventListener('input', function () { own = version.value !== ''; });
+  var fill = function () {
+    var kind = document.querySelector('input[name="category"]:checked');
+    if (!own) version.value = (kind && next[kind.value + '/' + code.value.trim()]) || 1;
+  };
+  code.addEventListener('input', fill);
+  document.querySelectorAll('input[name="category"]').forEach(function (r) { r.addEventListener('change', fill); });
 })();
 </script>
 @endpush

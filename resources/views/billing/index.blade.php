@@ -9,7 +9,6 @@
         <noscript><button class="btn btn--secondary">Switch</button></noscript></form>
 @endif
 </div>
-@if (session('status'))<div class="alert alert--ok" role="status">{{ session('status') }}</div>@endif
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
 <div class="bill-top">
@@ -27,7 +26,7 @@
         </p>
         @if ($sub->renewal_failed_at)<div class="alert alert--bad" role="alert">The renewal could not be paid: the wallet does not have enough above the security hold. We try again every hour until the plan ends.</div>@endif
         @if ($owner && $sub->price_minor !== null)
-            <form method="POST" action="{{ route('billing.renewal', ['workspace' => $workspace->id]) }}">@csrf @method('PATCH')
+            <form method="POST" action="{{ route('billing.renewal', ['workspace' => $workspace->id]) }}" @if ($sub->auto_renew && ! $sub->cancelled_at) data-confirm="{{ $plan->name }} works until {{ \Illuminate\Support\Carbon::parse($sub->period_ends_at)->toFormattedDateString() }}. After that, everything that needs a plan stops. You can switch renewal on again before then." data-confirm-title="Stop renewing this plan?" data-confirm-danger data-confirm-ok-label="Stop renewing" @endif>@csrf @method('PATCH')
                 <input type="hidden" name="auto_renew" value="{{ $sub->auto_renew && ! $sub->cancelled_at ? 0 : 1 }}">
                 <button class="btn btn--secondary">{{ $sub->auto_renew && ! $sub->cancelled_at ? 'Stop renewing' : 'Renew from my wallet' }}</button>
             </form>
@@ -46,7 +45,7 @@
     <p class="bill-big">{{ $money($spendable) }}</p>
     <p class="hint">Available to spend. Balance {{ $money((int) $account->balance_minor) }}, of which {{ $money((int) $account->security_fee_minor) }} is the security hold.</p>
     @tool('wallet.deposit')
-    <a class="btn btn--secondary" href="{{ route('wallet.index') }}">Add money</a>
+    <a class="btn btn--secondary" href="{{ route('wallet.index') }}#add-money">Add money</a>
     @endtool
 </section>
 @endif
@@ -100,11 +99,11 @@
             </ul>
             @foreach ($p->quotes as $interval => $q)
                 <form method="POST" action="{{ route('billing.subscribe', ['workspace' => $workspace->id]) }}" class="bill-plan__buy"
-                      data-confirm="{{ $q['price'] > 0 ? 'Pay '.$money($q['price']).' from your wallet for '.$p->name.' ('.strtolower(\App\Services\Billing\WalletBilling::INTERVALS[$interval]).')?' : 'Switch to '.$p->name.'?' }}{{ $q['credit'] > 0 ? ' '.$money($q['credit']).' of unused time comes back first.' : '' }} The new period starts now.">@csrf
+                      data-confirm="{{ $q['price'] > 0 ? 'Pay '.$money($q['price']).' from your wallet for '.$p->name.' ('.strtolower(\App\Services\Billing\WalletBilling::INTERVALS[$interval]).')?' : 'Switch to '.$p->name.'?' }}{{ $q['credit'] > 0 ? ' '.$money($q['credit']).' of unused time comes back first.' : '' }} The new period starts now." data-confirm-title="{{ $sub ? 'Change' : 'Start' }} your plan?" data-confirm-ok-label="{{ $q['price'] > 0 ? 'Pay '.$money($q['price']) : 'Switch' }}">@csrf
                     <input type="hidden" name="plan" value="{{ $p->id }}"><input type="hidden" name="interval" value="{{ $interval }}"><input type="hidden" name="reference" value="{{ \Ramsey\Uuid\Uuid::uuid5($reference, $p->id.$interval)->toString() }}">
                     <span><strong>{{ $q['price'] > 0 ? $money($q['price']) : 'Free' }}</strong> {{ $interval === 'annual' ? 'a year' : 'a month' }}</span>
                     @if ($q['current'])<span class="badge badge--ok">Current</span>
-                    @elseif ($q['short'] > 0)<span class="hint">Add {{ $money($q['short']) }} to your wallet</span>
+                    @elseif ($q['short'] > 0)<a class="link" href="{{ route('wallet.index') }}#add-money">Add {{ $money($q['short']) }} first</a>
                     @else<button class="btn btn--secondary">{{ $q['price'] > 0 ? 'Pay from wallet' : 'Switch' }}</button>@endif
                 </form>
             @endforeach

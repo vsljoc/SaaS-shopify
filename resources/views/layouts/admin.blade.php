@@ -1,28 +1,36 @@
 {{--
-    Framed-sheet shell for the site admin and the platform console.
+    The shell of the tool ("Calm"): one grouped menu on the left, the page on a white sheet, a bar with
+    "Find anything" and the alerts, and jobs that slide in from the side (resources/js/tool.js).
 
     @extends('layouts.admin', [
-        'shellSite' => $tenant,         // optional App\Models\Tenant: switches the sidebar to site context
-        'nav' => 'orders',              // key of the current sidebar item
+        'shellSite' => $tenant,         // optional App\Models\Tenant: the site this page belongs to
+        'nav' => 'orders',              // key of the menu item, used when the route does not tell it
         'navCounts' => ['orders' => 3], // optional counts for queues that need action
         'console' => true,              // optional: platform console (super admin) identity
         'shellState' => [...],          // optional: ['published' => bool, 'has_draft' => bool]; filled by the composer
     ])
     Sections: title, top (top-bar title override), content, main_class.
-    $shellSites, $shellUser and (in site context) $shellState come from App\View\Composers\AdminShellComposer.
-    Site context follows design/pages/site-design.html: site switcher, the site's own navigation,
-    "All sites" and "Account settings" at the foot, and Live / Not published with View site in the top bar.
+    The menu, its order and its words come from App\Platform\Screens; the alerts from App\Services\Attention; both are
+    handed over by App\View\Composers\AdminShellComposer. A page without them still gets its menu.
 --}}
 @php
+    use App\Platform\Screens;
+
     $shellSite = $shellSite ?? null;
-    $nav = $nav ?? null;
-    $navCounts = $navCounts ?? [];
+    $shellHere = $shellHere ?? $shellSite;                 // whose own screens stand in the menu
     $console = $console ?? false;
     $shellState = $shellState ?? null;
-    $isStore = $shellSite && $shellSite->site_type === 'ecommerce';
-    $isHotel = $shellSite && \App\Services\HotelBookingService::isHotelSite($shellSite);
+    $shellMenu = $shellMenu ?? app(Screens::class)->menu(auth()->user(), $shellHere);
+    $shellAlerts = $shellAlerts ?? [];
+    $navCounts = array_merge($shellCounts ?? [], $navCounts ?? []);
     $isLive = $shellState['published'] ?? null;            // null: state unknown, show no badge
     $hasDraft = (bool) ($shellState['has_draft'] ?? false);
+    $routeName = \Illuminate\Support\Facades\Route::currentRouteName();
+    $screen = Screens::current($routeName, $nav ?? null, $console);
+    $isFront = $screen !== null && Screens::route($screen) === $routeName;
+    $tools = app(\App\Services\ToolSwitches::class);
+    $siteHome = fn ($s) => $tools->siteHome($s);
+    $newSite = route($tools->on('new.store') ? 'makecommerce' : 'makewebsite');
     $initials = collect(explode(' ', trim($shellUser?->name ?? '')))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('') ?: '?';
     $siteMark = fn ($s) => mb_strtoupper(mb_substr($s->store_name ?? '?', 0, 1));
     // One quiet colour pair per site, stable across pages: tint ground, ink initial.
@@ -31,16 +39,32 @@
         [$bg, $ink] = $markPairs[abs(crc32((string) $s->id)) % count($markPairs)];
         return 'background:'.$bg.';color:'.$ink;
     };
-    // Items the platform owner switched off are left out below with @tool (Platform → Sidebar & tools).
-    $siteHome = fn ($s) => app(\App\Services\ToolSwitches::class)->siteHome($s);
-    $newSite = route(app(\App\Services\ToolSwitches::class)->on('new.store') ? 'makecommerce' : 'makewebsite');
+
+    // The alerts of the page: the menu marks a screen with its worst one, and the page says its own on top.
+    $needs = array_values(array_filter($shellAlerts, fn ($a) => $a['level'] !== 'info'));
+    $notes = array_values(array_filter($shellAlerts, fn ($a) => $a['level'] === 'info'));
+    $marks = [];
+    foreach ($shellAlerts as $a) {
+        if ($a['site'] === null || $a['site'] === $shellHere?->id) {
+            $marks[$a['screen']] ??= $a['level'];          // the list is worst first
+        }
+    }
+    $alertUrl = fn ($a) => route($a['route'], $a['params']);
+    $own = $isFront ? array_values(array_filter($shellAlerts, fn ($a) => $a['screen'] === $screen && $a['level'] !== 'info' && ($a['site'] === null || $a['site'] === $shellHere?->id))) : [];
+    $say = $own[0] ?? null;
+    $countOf = ['leads' => ['new message', 'new messages'], 'orders' => ['open order', 'open orders'], 'hotels' => ['booking request', 'booking requests']];
+    $rule = $isFront ? Screens::rule($screen) : null;
+    $jobs = app(Screens::class)->jobs($shellMenu, $shellHere);
 @endphp
 <!doctype html>
 <html lang="en">
 <head>
 @include('partials.head')
+{{-- Before the page is drawn: scripts are on (jobs wait closed) and this page may be the inside of a job. --}}
+<script>(function(d){d.classList.add('js');try{if(window.frameElement&&window.frameElement.hasAttribute('data-job-frame'))d.classList.add('in-job')}catch(e){}})(document.documentElement)</script>
+@vite('resources/js/tool.js')
 </head>
-<body>
+<body class="tool">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="app {{ $console ? 'app--ops' : '' }}">
     @if ($console)
@@ -53,16 +77,16 @@
             <button class="menu-toggle" type="button" data-side-toggle aria-label="Close navigation"><x-icon name="close" /></button>
         </div>
 
-        @if ($shellSite)
+        @if ($shellHere)
             <details class="menu site-switch">
-                <summary><span class="site-mark" style="{{ $markStyle($shellSite) }}" aria-hidden="true">{{ $siteMark($shellSite) }}</span><span class="site-switch__text"><span class="sr-only">Current site: </span><span class="site-name">{{ $shellSite->store_name }}</span><span class="site-host">{{ $shellSite->platform_host }}</span></span><x-icon name="chevron-down" class="icon site-switch__chev" /><span class="sr-only">Switch site</span></summary>
+                <summary><span class="site-mark" style="{{ $markStyle($shellHere) }}" aria-hidden="true">{{ $siteMark($shellHere) }}</span><span class="site-switch__text"><span class="sr-only">Current site: </span><span class="site-name">{{ $shellHere->store_name }}</span><span class="site-host">{{ $shellHere->platform_host }}</span></span><x-icon name="chevron-down" class="icon site-switch__chev" /><span class="sr-only">Switch site</span></summary>
                 <div class="menu__list" role="menu">
                     @foreach ($shellSites as $other)
-                        @continue($other->id === $shellSite->id)
-                        <a role="menuitem" href="{{ $siteHome($other) }}"><span class="site-mark" style="{{ $markStyle($other) }}" aria-hidden="true">{{ $siteMark($other) }}</span><span class="site-switch__text"><span class="site-name">{{ $other->store_name }}</span><span class="site-host">{{ $other->status === 'active' ? $other->platform_host : 'Setting up' }}</span></span></a>
+                        @continue($other->id === $shellHere->id)
+                        <a role="menuitem" href="{{ $siteHome($other) }}"><span class="site-mark" style="{{ $markStyle($other) }}" aria-hidden="true">{{ $siteMark($other) }}</span><span class="site-switch__text"><span class="site-name">{{ $other->store_name }}</span><span class="site-host">{{ match ($other->status) { 'active' => $other->platform_host, 'provisioning_failed' => 'Setup failed', default => 'Setting up' } }}</span></span></a>
                     @endforeach
                     @if ($shellSites->count() > 1)<hr>@endif
-                    <a role="menuitem" href="{{ route('dashboard') }}"><x-icon name="sites" />All sites</a>
+                    <a role="menuitem" href="{{ route('sites.index') }}"><x-icon name="sites" />All sites</a>
                     @can('provision-tenant')
                         @tool('new')
                             <a role="menuitem" href="{{ $newSite }}"><x-icon name="plus" />New site</a>
@@ -70,135 +94,51 @@
                     @endcan
                 </div>
             </details>
-
-            <nav class="nav-group" aria-label="{{ $shellSite->store_name }}">
-                @if ($isStore)
-                    @tool('orders')
-                    <a class="nav-item" href="{{ route('admin.orders.index', $shellSite->id) }}" @if($nav === 'orders') aria-current="page" @endif><x-icon name="orders" />Orders @if(($navCounts['orders'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['orders'] }} {{ \Illuminate\Support\Str::plural('order', $navCounts['orders']) }} need action">{{ $navCounts['orders'] }}</span>@endif</a>
-                    @endtool
-                    @tool('products')
-                    <a class="nav-item" href="{{ route('sites.products', $shellSite->id) }}" @if($nav === 'products') aria-current="page" @endif><x-icon name="products" />Products</a>
-                    @endtool
-                    @tool('categories')
-                    <a class="nav-item" href="{{ route('sites.categories', $shellSite->id) }}" @if($nav === 'categories') aria-current="page" @endif><x-catalogue-icon name="categories" />Categories</a>
-                    @endtool
-                    @tool('collections')
-                    <a class="nav-item" href="{{ route('sites.collections', $shellSite->id) }}" @if($nav === 'collections') aria-current="page" @endif><x-catalogue-icon name="collections" />Collections</a>
-                    @endtool
-                    @tool('payments')
-                    <a class="nav-item" href="{{ route('admin.payment-settings', $shellSite->id) }}" @if($nav === 'payments') aria-current="page" @endif><x-icon name="payments" />Payments</a>
-                    @endtool
-                    @tool('shipping')
-                        <a class="nav-item" href="{{ route('admin.shipping-settings', $shellSite->id) }}" @if($nav === 'shipping') aria-current="page" @endif><x-icon name="shipping" />Shipping</a>
-                    @endtool
-                @elseif ($isHotel)
-                    @tool('hotels')
-                    <a class="nav-item" href="{{ route('sites.hotels.index', $shellSite->id) }}" @if($nav === 'hotels') aria-current="page" @endif><x-icon name="sites" />Hotels &amp; bookings</a>
-                    @endtool
-                @else
-                    @tool('projects')
-                    <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
-                    @endtool
-                @endif
-                @tool('leads')
-                <a class="nav-item" href="{{ route('sites.leads', $shellSite->id) }}" @if($nav === 'leads') aria-current="page" @endif><x-icon name="mail" />Leads @if(($navCounts['leads'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['leads'] }} new {{ \Illuminate\Support\Str::plural('message', $navCounts['leads']) }}">{{ $navCounts['leads'] }}</span>@endif</a>
-                @endtool
-                @tool('email')
-                <a class="nav-item" href="{{ route('sites.email.edit', $shellSite->id) }}" @if($nav === 'email') aria-current="page" @endif><x-icon name="mail" />Email settings</a>
-                @endtool
-                @tool('connections')
-                <a class="nav-item" href="{{ route('sites.connections.edit', $shellSite->id) }}" @if($nav === 'connections') aria-current="page" @endif><x-icon name="calendar" />Booking &amp; chat</a>
-                @endtool
-                @tool('design')
-                <a class="nav-item" href="{{ route('sites.design', $shellSite->id) }}" @if($nav === 'design') aria-current="page" @endif><x-icon name="design" />Design</a>
-                @endtool
-                @tool('team')
-                <a class="nav-item" href="{{ route('sites.team', $shellSite->id) }}" @if($nav === 'team') aria-current="page" @endif><x-icon name="team" />Team @cannot('invite', $shellSite)<span class="nav-note">Owner only</span>@endcannot</a>
-                @endtool
-                @if (! app(\App\Services\ToolSwitches::class)->on('live_link'))
-                @elseif ($isLive === false)
-                    <span class="nav-item nav-item--off" aria-disabled="true"><x-icon name="external" />View live site<span class="nav-note">Not live</span></span>
-                @else
-                    <a class="nav-item" href="{{ $shellSite->publicUrl() }}" target="_blank" rel="noopener"><x-icon name="external" />View live site<span class="sr-only"> (opens in a new tab)</span></a>
-                @endif
-            </nav>
-        @else
-            <nav class="nav-group" aria-label="Account">
-                @tool('inventory')
-                <a class="nav-item" href="{{ route('inventory.stock') }}" @if($nav === 'inventory') aria-current="page" @endif><x-icon name="products" />Inventory</a>
-                @endtool
-                @tool('calendar')
-                <a class="nav-item" href="{{ route('calendar.bookings.index') }}" @if(str_starts_with((string) $nav, 'calendar')) aria-current="page" @endif><x-icon name="calendar" />Calendar &amp; bookings</a>
-                @endtool
-                @tool('ai')
-                <a class="nav-item" href="{{ route('ai.assistants.index') }}" @if($nav === 'ai-assistants') aria-current="page" @endif><x-icon name="design" />AI assistants</a>
-                @endtool
-                @tool('inbox')
-                <a class="nav-item" href="{{ route('ai.inbox.index') }}" @if($nav === 'ai-inbox') aria-current="page" @endif><x-icon name="chat" />Chat inbox<span class="nav-badge" data-inbox-count="{{ route('ai.inbox.count') }}" hidden></span></a>
-                @endtool
-                @tool('credits')
-                <a class="nav-item" href="{{ route('ai.usage') }}" @if($nav === 'ai-usage') aria-current="page" @endif><x-icon name="design" />AI credits &amp; usage</a>
-                @endtool
-                <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
-                <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
-                @tool('billing')
-                <a class="nav-item" href="{{ route('billing.index') }}" @if($nav === 'billing') aria-current="page" @endif><x-icon name="plans" />Billing &amp; plan</a>
-                @endtool
-                @tool('wallet')
-                <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span></a>
-                @endtool
-                @tool('mcp')
-                <a class="nav-item" href="{{ route('mcp.index') }}" @if($nav === 'mcp') aria-current="page" @endif><x-icon name="globe" />Connect AI</a>
-                @endtool
-            </nav>
-            @if ($shellSites->isNotEmpty())
-                <div class="nav-group">
-                    <p class="nav-group__label">Your sites</p>
-                    @foreach ($shellSites->take(8) as $s)
-                        <a class="nav-item" href="{{ $siteHome($s) }}"><span class="avatar" style="width:22px;height:22px;font-size:11px;border-radius:6px;{{ $markStyle($s) }}" aria-hidden="true">{{ $siteMark($s) }}</span><span class="nav-item__text">{{ $s->store_name }}</span></a>
-                    @endforeach
-                </div>
-            @endif
         @endif
 
-        @if (auth()->user()?->can('manage-billing-catalog') || auth()->user()?->can('manage-templates'))
-            <nav class="nav-group" aria-label="Platform">
-                <p class="nav-group__label">Platform</p>
-                @can('manage-billing-catalog')
-                <a class="nav-item" href="{{ route('platform.tools') }}" @if($nav === 'tools') aria-current="page" @endif><x-icon name="switches" />Sidebar &amp; tools</a>
-                <a class="nav-item" href="{{ route('platform.plans.index') }}" @if($nav === 'plans') aria-current="page" @endif><x-icon name="plans" />Plans</a>
-                <a class="nav-item" href="{{ route('platform.wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet review</a>
-                @endcan
-                @can('manage-templates')
-                <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
-                @if (auth()->user()?->isSuperAdmin())<a class="nav-item" href="{{ route('platform.ai.index') }}" @if($nav === 'editor-ai') aria-current="page" @endif><x-icon name="design" />AI providers &amp; credits</a>@endif
-                <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif><x-icon name="shipping" />Shipping</a>
-                @endcan
+        @foreach ($shellMenu as $area => $group)
+            <nav class="nav-group" aria-label="{{ $group['label'] }}">
+                @if ($area !== 'home')<p class="nav-group__label">{{ $group['label'] }}</p>@endif
+                @foreach ($group['items'] as $item)
+                    @php($n = (int) ($navCounts[$item['key']] ?? 0))
+                    <a class="nav-item" href="{{ $item['url'] }}" @if ($item['key'] === $screen) aria-current="page" @endif><x-shell-icon :name="$item['icon']" /><span class="nav-item__text">{{ $item['label'] }}</span>
+                        @if ($item['key'] === 'inbox')
+                            <span class="count {{ isset($marks['inbox']) ? 'count--'.$marks['inbox'] : '' }}" data-inbox-count="{{ route('ai.inbox.count') }}" @if ($n === 0) hidden @endif>{{ $n > 99 ? '99+' : $n }}</span>
+                        @elseif ($item['key'] === 'wallet')
+                            <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span>
+                        @elseif ($item['key'] === 'team' && $shellHere && auth()->user()?->cannot('invite', $shellHere))
+                            <span class="nav-note">Owner only</span>
+                        @elseif ($n > 0)
+                            <span class="count {{ isset($marks[$item['key']]) ? 'count--'.$marks[$item['key']] : '' }}">{{ $n > 99 ? '99+' : $n }}<span class="sr-only"> {{ $countOf[$item['key']][$n === 1 ? 0 : 1] ?? 'waiting' }}</span></span>
+                        @elseif (isset($marks[$item['key']]))
+                            <i class="nav-mark nav-mark--{{ $marks[$item['key']] }}"><span class="sr-only">needs a look</span></i>
+                        @endif
+                    </a>
+                @endforeach
+                @if ($area === 'sites' && $shellSite && $tools->on('live_link'))
+                    @if ($isLive === false)
+                        <span class="nav-item nav-item--off" aria-disabled="true"><x-icon name="external" /><span class="nav-item__text">View live site</span><span class="nav-note">Not live</span></span>
+                    @else
+                        <a class="nav-item" href="{{ $shellSite->publicUrl() }}" target="_blank" rel="noopener"><x-icon name="external" /><span class="nav-item__text">View live site<span class="sr-only"> (opens in a new tab)</span></span></a>
+                    @endif
+                @endif
             </nav>
-        @endif
+        @endforeach
 
-        @if ($shellSite)
+        @can('provision-tenant')
+            @tool('new')
             <div class="app-side__foot">
-                <nav aria-label="Account">
-                    <a class="nav-item" href="{{ route('dashboard') }}"><x-icon name="sites" />All sites</a>
-                    <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
-                </nav>
+                <a class="btn btn--secondary btn--block" href="{{ $newSite }}"><x-icon name="plus" />New site</a>
             </div>
-        @else
-            @can('provision-tenant')
-                @tool('new')
-                <div class="app-side__foot">
-                    <a class="btn btn--secondary btn--block" href="{{ $newSite }}"><x-icon name="plus" />New site</a>
-                </div>
-                @endtool
-            @endcan
-        @endif
+            @endtool
+        @endcan
     </aside>
 
     <header class="app-top">
         <button class="menu-toggle" type="button" data-side-toggle aria-controls="app-side" aria-expanded="false" aria-label="Open navigation"><x-icon name="menu" /></button>
         <span class="app-top__title">@hasSection('top')@yield('top')@elseif ($shellSite){{ $shellSite->store_name }}@else @yield('title') @endif</span>
         <div class="app-top__right">
+            <button class="find-btn" type="button" data-panel="panel-find" aria-haspopup="dialog"><x-icon name="search" /><span>Find anything</span></button>
             @include('partials.ai-balance')
             @if ($shellSite)
                 @if ($isLive === true)
@@ -215,10 +155,12 @@
                     <a class="top-link" href="{{ $shellSite->publicUrl() }}" target="_blank" rel="noopener"><x-icon name="external" /><span class="top-link__text">View site</span><span class="sr-only"> (opens in a new tab)</span></a>
                 @endif
             @endif
+            {{-- Without scripts the bell leads to Home, which lists the same. --}}
+            <a class="bell" href="{{ route('dashboard') }}" data-panel="panel-bell" aria-label="Alerts, {{ count($needs) }} {{ count($needs) === 1 ? 'needs' : 'need' }} you"><x-icon name="bell" />@if ($needs)<span class="count count--{{ $needs[0]['level'] }}" aria-hidden="true">{{ count($needs) > 99 ? '99+' : count($needs) }}</span>@endif</a>
             <details class="menu">
                 <summary class="account-btn" aria-label="Account menu"><span class="avatar">{{ $initials }}</span><span class="who">{{ $shellUser?->name }}</span></summary>
                 <div class="menu__list" role="menu">
-                    <a role="menuitem" href="{{ route('dashboard') }}">Your sites</a>
+                    <a role="menuitem" href="{{ route('sites.index') }}">Your sites</a>
                     <a role="menuitem" href="{{ route('settings.edit') }}">Account settings</a>
                     <hr>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" role="menuitem">Log out</button></form>
@@ -229,11 +171,47 @@
 
     <div class="app-sheet">
         <main class="app-main @yield('main_class')" id="main">
-            @include('partials.flash')
+            @include('partials.flash', ['toast' => true])
+            @if ($say)
+                <div class="say say--{{ $say['level'] }}" role="{{ $say['level'] === 'bad' ? 'alert' : 'note' }}"><x-icon name="alert" />
+                    <p>{{ $say['text'] }}@if ($say['detail'])<span>{{ $say['detail'] }}</span>@endif</p>
+                    @if ($alertUrl($say) !== request()->fullUrl())<a class="btn btn--secondary btn--sm" href="{{ $alertUrl($say) }}">{{ $say['fix'] }}</a>@endif
+                    @if (count($own) > 1)<button class="btn btn--ghost btn--sm" type="button" data-panel="panel-bell">{{ count($own) - 1 }} more</button>@endif
+                </div>
+            @endif
             @yield('content')
+            @if ($rule)<p class="rule-line"><x-icon name="lock" />{{ $rule }}.</p>@endif
         </main>
     </div>
 </div>
+
+<dialog class="panel-pop panel-pop--bell" id="panel-bell" aria-labelledby="bell-title">
+    <header><h2 id="bell-title" tabindex="-1">Alerts</h2><button class="icon-btn" type="button" data-panel-close aria-label="Close"><x-icon name="close" /></button></header>
+    <div class="panel-pop__body">
+        <h3>Needs you ({{ count($needs) }})</h3>
+        <ul role="list" class="alert-list">
+            @forelse ($needs as $a)
+                <li class="is-{{ $a['level'] }}"><a href="{{ $alertUrl($a) }}"><x-icon name="alert" /><span><b>{{ $a['text'] }}</b>@if ($a['detail'])<small>{{ $a['detail'] }}</small>@endif<small>{{ Screens::label($a['screen']) }} · {{ $a['fix'] }}</small></span></a></li>
+            @empty
+                <li class="alert-list__none">Nothing. Well done.</li>
+            @endforelse
+        </ul>
+        @if ($notes)
+            <h3>Good to know</h3>
+            <ul role="list" class="alert-list">
+                @foreach ($notes as $a)
+                    <li class="is-info"><a href="{{ $alertUrl($a) }}"><x-icon name="info" /><span><b>{{ $a['text'] }}</b><small>{{ Screens::label($a['screen']) }} · {{ $a['fix'] }}</small></span></a></li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
+</dialog>
+
+<dialog class="panel-pop panel-pop--find" id="panel-find" aria-label="Find anything" data-find="{{ route('find') }}" data-find-site="{{ $shellHere?->id }}">
+    <form class="find-form" method="dialog" role="search"><x-icon name="search" /><label class="sr-only" for="find-words">Find a screen, a job or one of your records</label><input id="find-words" type="text" placeholder="Order number, customer, hours…" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"><button class="icon-btn" type="button" data-panel-close aria-label="Close"><x-icon name="close" /></button></form>
+    <div class="panel-pop__body"><ul role="list" class="find-list" data-find-list aria-live="polite"></ul></div>
+    <script type="application/json" data-find-index>@json($jobs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE)</script>
+</dialog>
 @include('partials.confirm-dialog')
 @stack('scripts')
 </body>

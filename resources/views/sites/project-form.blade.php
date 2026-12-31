@@ -42,17 +42,18 @@
     @endif
 
     <form class="form-split" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
+          data-job-page="{{ $editing ? $editing->title : 'Add a project' }}" data-job-note="{{ $editing ? ($editing->status === 'published' ? 'Published' : 'Draft') : 'A piece of work to show on your site' }}" @if ($editing) data-job-edit @else data-then="It joins your projects|Published projects show on your site, drafts stay private" @endif
           action="{{ $editing ? route('sites.projects.update', [$site->id, $editing->id]) : route('sites.projects.store', $site->id) }}">
         @csrf
         @if ($editing) @method('PUT') @endif
         <div class="form-split__main">
-            <section class="panel" aria-labelledby="p-basics">
-                <div class="panel__head"><h2 id="p-basics">Details</h2></div>
+            <section class="panel" aria-labelledby="p-basics" data-step="The project">
+                <div class="panel__head" data-job-hide><h2 id="p-basics">Details</h2></div>
                 <div class="panel__body">
                     <div class="field">
                         <label class="label" for="title">Title</label>
                         @if ($err('title'))<p class="error" id="title-error">{{ $err('title') }}</p>@endif
-                        <input class="input" type="text" id="title" name="title" maxlength="160" required autocomplete="off" value="{{ old('title', $editing?->title) }}"
+                        <input class="input" type="text" id="title" name="title" maxlength="160" required data-miss="What is the project called?" autocomplete="off" value="{{ old('title', $editing?->title) }}"
                                aria-describedby="{{ $described('title') }}" @if($err('title')) aria-invalid="true" @endif
                                @unless($editing) data-address-input="project" data-fallback="project-title" @endunless>
                         <p class="hint" id="title-hint">Every project needs its own title. Up to 160 characters.</p>
@@ -65,21 +66,21 @@
                     <div class="field">
                         <label class="label" for="summary">Summary</label>
                         @if ($err('summary'))<p class="error" id="summary-error">{{ $err('summary') }}</p>@endif
-                        <textarea class="textarea" id="summary" name="summary" maxlength="360" rows="3" required aria-describedby="{{ $described('summary') }}" @if($err('summary')) aria-invalid="true" @endif>{{ old('summary', $editing?->summary) }}</textarea>
+                        <textarea class="textarea" id="summary" name="summary" maxlength="360" rows="3" required data-miss="One or two sentences for its card" aria-describedby="{{ $described('summary') }}" @if($err('summary')) aria-invalid="true" @endif>{{ old('summary', $editing?->summary) }}</textarea>
                         <p class="hint" id="summary-hint">Shown on the project card and at the top of its page. Up to 360 characters.</p>
                     </div>
                     <div class="field">
                         <label class="label" for="body">Project story</label>
                         @if ($err('body'))<p class="error" id="body-error">{{ $err('body') }}</p>@endif
-                        <textarea class="textarea" id="body" name="body" maxlength="10000" rows="12" required aria-describedby="{{ $described('body') }}" @if($err('body')) aria-invalid="true" @endif>{{ old('body', $editing?->body) }}</textarea>
+                        <textarea class="textarea" id="body" name="body" maxlength="10000" rows="12" required data-miss="Tell what was done, for whom, and how it went" aria-describedby="{{ $described('body') }}" @if($err('body')) aria-invalid="true" @endif>{{ old('body', $editing?->body) }}</textarea>
                         <p class="hint" id="body-hint">The brief, what you did and how it turned out. Plain text; line breaks are kept. Up to 10,000 characters.</p>
                     </div>
                 </div>
             </section>
         </div>
-        <div class="form-split__side">
+        <div class="form-split__side stack" data-step="Visibility and picture">
             <section class="panel" aria-labelledby="p-vis">
-                <div class="panel__head"><h2 id="p-vis">Visibility</h2></div>
+                <div class="panel__head" data-job-hide><h2 id="p-vis">Visibility</h2></div>
                 <div class="panel__body">
                     <fieldset class="field fieldset" id="status">
                         <legend class="sr-only">Visibility</legend>
@@ -106,7 +107,7 @@
                             @endunless
                             <div class="upload__body">
                                 <p class="upload__now">{{ $editing?->image_path ? 'Replace the picture' : ($errors->any() ? 'Choose the picture again' : 'No picture yet') }}</p>
-                                <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="{{ $described('image') }}" @if($err('image')) aria-invalid="true" @endif>
+                                <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" data-max-kb="5120" data-wrong="Choose a JPG, PNG or WebP picture" aria-describedby="{{ $described('image') }}" @if($err('image')) aria-invalid="true" @endif>
                             </div>
                         </div>
                         <p class="hint" id="image-hint">Optional. JPG, PNG or WebP, up to 5 MB. Resized to fit 2,000 × 1,400 px. Landscape pictures suit the cards best.{{ $editing?->image_path ? ' Leave empty to keep the current picture.' : '' }}</p>

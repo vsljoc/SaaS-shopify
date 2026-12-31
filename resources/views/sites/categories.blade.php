@@ -14,7 +14,7 @@
             <p>Shoppers browse your shop by these. Categories in the menu appear in your header, with their sub-categories opening beneath them.</p>
         </div>
         @if ($tree !== [])
-            <div class="page-head__actions"><a class="btn" href="{{ route('sites.categories.create', $site->id) }}"><x-icon name="plus" />Add category</a></div>
+            <div class="page-head__actions"><a class="btn" href="{{ route('sites.categories.create', $site->id) }}" data-job-link="Add a category"><x-icon name="plus" />Add category</a></div>
         @endif
     </div>
     @error('category')
@@ -25,7 +25,7 @@
         <div class="empty empty--row">
             <h2>Group your products into categories</h2>
             <p>Start with a few broad ones, like Sarees and Home, then add sub-categories under them. Shoppers find them in your menu and on category pages with filters.</p>
-            <a class="btn" href="{{ route('sites.categories.create', $site->id) }}"><x-icon name="plus" />Add category</a>
+            <a class="btn" href="{{ route('sites.categories.create', $site->id) }}" data-job-link="Add a category"><x-icon name="plus" />Add category</a>
         </div>
     @else
         <div class="toolbar">
@@ -45,7 +45,7 @@
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
                                 <div>
-                                    <a class="row-link" href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}">{{ $category['name'] }}</a>
+                                    <a class="row-link" href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}" data-job-link="{{ $category['name'] }}">{{ $category['name'] }}</a>
                                     <span class="cat-sub">/shop/{{ $category['path'] }}@if ($category['tagline'] !== '') · {{ $category['tagline'] }}@endif</span>
                                 </div>
                             </div></td>
@@ -69,7 +69,7 @@
                                 @else
                                     <span class="cat-ib" aria-hidden="true"></span>
                                 @endif
-                                <a class="cat-ib" href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}" aria-label="Edit {{ $category['name'] }}" title="Edit"><x-catalogue-icon name="edit" /></a>
+                                <a class="cat-ib" href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}" data-job-link="{{ $category['name'] }}" aria-label="Edit {{ $category['name'] }}" title="Edit"><x-catalogue-icon name="edit" /></a>
                             </div></td>
                         </tr>
                     @endforeach

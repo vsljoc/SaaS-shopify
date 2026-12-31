@@ -148,7 +148,7 @@ class AiKnowledgeTest extends TestCase
         $this->assertCount(1, $this->knowledge->published($this->owner, $this->assistantId));
         $this->assertCount(0, $this->knowledge->published($this->owner, $this->assistantId, true));
         $this->get($this->url())->assertOk()->assertSee('Check-in starts at 2 pm.');
-        $this->get($this->url('/sources/'.$source->id))->assertOk()->assertSee('Review this exact version');
+        $this->get($this->url('/sources/'.$source->id))->assertOk()->assertSee('It is published, so it is in use now.')->assertDontSee('Review this exact version');
         $response = $this->get($this->url('/export'))->assertOk();
         $path = $response->baseResponse->getFile()->getPathname();
         $zip = new \ZipArchive;

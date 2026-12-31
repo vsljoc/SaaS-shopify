@@ -157,13 +157,13 @@
                     <div class="field-row">
                         <div class="field">
                             <label class="label" for="cod-fee">Fee</label>
-                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-fee" name="fee" type="text" inputmode="decimal" autocomplete="off" value="{{ $codFee }}" aria-describedby="{{ $codBag->first('fee') ? 'cod-fee-err ' : '' }}cod-fee-hint" @if ($codBag->first('fee')) aria-invalid="true" @endif></div>
+                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-fee" name="fee" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write rupees, like 49" type="text" inputmode="decimal" autocomplete="off" value="{{ $codFee }}" aria-describedby="{{ $codBag->first('fee') ? 'cod-fee-err ' : '' }}cod-fee-hint" @if ($codBag->first('fee')) aria-invalid="true" @endif></div>
                             @if ($codBag->first('fee'))<p class="error" id="cod-fee-err">{{ $codBag->first('fee') }}</p>@endif
                             <p class="hint" id="cod-fee-hint">Added to the order when the shopper picks cash on delivery. 0 for no fee.</p>
                         </div>
                         <div class="field">
                             <label class="label" for="cod-max">Largest order <span class="opt">(optional)</span></label>
-                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-max" name="max_order" type="text" inputmode="decimal" autocomplete="off" value="{{ $codMax }}" aria-describedby="{{ $codBag->first('max_order') ? 'cod-max-err ' : '' }}cod-max-hint" @if ($codBag->first('max_order')) aria-invalid="true" @endif></div>
+                            <div class="input-affix money"><span class="affix" aria-hidden="true">₹</span><input class="input" id="cod-max" name="max_order" pattern="(?:(?:₹|[Rr][Ss]\.?|[Ii][Nn][Rr])\s*)?(?:[0-9]{1,7}|[1-9][0-9]{0,2}(?:,[0-9]{2,3})+)(?:\.[0-9]{1,2})?" data-wrong="Write rupees, like 10,000, or leave it empty" type="text" inputmode="decimal" autocomplete="off" value="{{ $codMax }}" aria-describedby="{{ $codBag->first('max_order') ? 'cod-max-err ' : '' }}cod-max-hint" @if ($codBag->first('max_order')) aria-invalid="true" @endif></div>
                             @if ($codBag->first('max_order'))<p class="error" id="cod-max-err">{{ $codBag->first('max_order') }}</p>@endif
                             <p class="hint" id="cod-max-hint">Orders above this, before the fee, must be paid online. Leave empty for no limit.</p>
                         </div>
@@ -244,7 +244,7 @@
                         <fieldset class="field" aria-describedby="{{ $provider }}-mode-hint">
                             <legend class="label">Mode</legend>
                             <div class="seg-radio">
-                                <label><input type="radio" name="is_test_mode" value="1" @checked($testMode)><span>Test</span></label>
+                                <label><input type="radio" name="is_test_mode" value="1" @if ($p['is_active'] && ! $p['is_test_mode']) data-warn-if='["1"]' data-warn="{{ $p['label'] }} takes real payments now. In test mode no money moves and shoppers can't really pay." @endif @checked($testMode)><span>Test</span></label>
                                 <label><input type="radio" name="is_test_mode" value="0" @checked(! $testMode)><span>Live</span></label>
                             </div>
                             <p class="hint" id="{{ $provider }}-mode-hint">{{ $c['mode'] }} Live mode and checkout need the {{ $keysNeeded }}.</p>
@@ -277,7 +277,7 @@
                                 @endphp
                                 <div class="field">
                                     <label class="label" for="{{ $fid }}">{{ $extra['label'] }}</label>
-                                    <input class="input" id="{{ $fid }}" name="{{ $row['name'] }}" type="text" @if ($extra['inputmode']) inputmode="{{ $extra['inputmode'] }}" @endif maxlength="{{ $extra['maxlength'] }}" autocomplete="off" spellcheck="false" value="{{ $mine ? (string) old($field, '') : (string) ($p['extra'][$row['key']] ?? '') }}" aria-describedby="{{ $err ? $fid.'-err ' : '' }}{{ $fid }}-hint" @if ($err) aria-invalid="true" @endif @if ($extra['style']) style="{{ $extra['style'] }}" @endif>
+                                    <input class="input" id="{{ $fid }}" name="{{ $row['name'] }}" type="text" @if ($field === 'client_version') pattern="[0-9]{1,3}" data-wrong="Only the version number, like 1" @endif @if ($extra['inputmode']) inputmode="{{ $extra['inputmode'] }}" @endif maxlength="{{ $extra['maxlength'] }}" autocomplete="off" spellcheck="false" value="{{ $mine ? (string) old($field, '') : (string) ($p['extra'][$row['key']] ?? '') }}" aria-describedby="{{ $err ? $fid.'-err ' : '' }}{{ $fid }}-hint" @if ($err) aria-invalid="true" @endif @if ($extra['style']) style="{{ $extra['style'] }}" @endif>
                                     @if ($err)<p class="error" id="{{ $fid }}-err">{{ $err }}</p>@endif
                                     <p class="hint" id="{{ $fid }}-hint">{{ $extra['hint'] }}</p>
                                 </div>
@@ -298,7 +298,7 @@
                                             </div>
                                         </details>
                                     @else
-                                        <input class="input" id="{{ $fid }}" name="{{ $field }}" type="{{ $type }}" autocomplete="off" spellcheck="false" maxlength="500" @if (isset($c['placeholders'][$field])) placeholder="{{ $c['placeholders'][$field] }}" @endif aria-describedby="{{ $err ? $fid.'-err ' : '' }}{{ $fid }}-hint" @if ($err) aria-invalid="true" @endif>
+                                        <input class="input" id="{{ $fid }}" name="{{ $field }}" type="{{ $type }}" autocomplete="off" spellcheck="false" maxlength="500" @if (in_array($field, ['api_key', 'api_secret'], true)) data-need-if="is_active=1|is_test_mode=0" data-miss="{{ $p['label'] }} needs this before it is switched on or goes live" @endif @if (isset($c['placeholders'][$field])) placeholder="{{ $c['placeholders'][$field] }}" @endif aria-describedby="{{ $err ? $fid.'-err ' : '' }}{{ $fid }}-hint" @if ($err) aria-invalid="true" @endif>
                                         @if ($err)<p class="error" id="{{ $fid }}-err">{{ $err }}</p>@endif
                                         <p class="hint" id="{{ $fid }}-hint">{{ $field === 'webhook_secret' ? 'Not saved yet. '.$c['webhook'] : 'Not saved yet. Once saved, it is never shown again.' }}</p>
                                     @endif

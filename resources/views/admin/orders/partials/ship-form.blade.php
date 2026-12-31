@@ -20,9 +20,9 @@
     $url = $posted ? (string) old('tracking_url', '') : (string) ($order->tracking_url ?? '');
     $describe = fn (string $id, string $key, ?string $hint = null): string => trim(($errors->has($key) ? $id.'-err ' : '').($hint ?? ''));
 @endphp
-<form class="ship-form-order" id="ship" method="POST" action="{{ route('admin.orders.ship', [$tenant->id, $order->id]) }}" data-ship-form data-couriers="{{ json_encode($couriers, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}" novalidate>
+<form class="ship-form-order" id="ship" data-job="{{ $button ?? 'Mark as shipped' }}" data-job-note="{{ $order->order_number }}, for {{ $firstName }}" data-then="{{ ($heading ?? 'x') !== '' ? 'The order changes to Shipped, and it can’t go back a step|' : '' }}{{ $firstName }} sees the courier and the tracking link on their order page" @if ($errors->hasAny(['courier', 'courier_other', 'tracking_number', 'tracking_url'])) data-job-open @endif method="POST" action="{{ route('admin.orders.ship', [$tenant->id, $order->id]) }}" data-ship-form data-couriers="{{ json_encode($couriers, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}" novalidate>
     @csrf
-    @if (filled($heading ?? 'Mark as shipped'))<h3>{{ $heading ?? 'Mark as shipped' }}</h3>@endif
+    @if (filled($heading ?? 'Mark as shipped'))<h3 data-job-hide>{{ $heading ?? 'Mark as shipped' }}</h3>@endif
     <div class="field-row">
         <div class="field">
             <label class="label" for="courier">Courier</label>
@@ -35,19 +35,19 @@
         </div>
         <div class="field courier-other">
             <label class="label" for="courier-other">Courier name</label>
-            <input class="input" id="courier-other" name="courier_other" type="text" maxlength="60" value="{{ $courierOther }}" @error('courier_other') aria-invalid="true" aria-describedby="courier-other-err" @enderror>
+            <input class="input" id="courier-other" name="courier_other" type="text" maxlength="60" data-need-if="courier=other" data-miss="Which courier takes it?" value="{{ $courierOther }}" @error('courier_other') aria-invalid="true" aria-describedby="courier-other-err" @enderror>
             @error('courier_other')<p class="error" id="courier-other-err">{{ $message }}</p>@enderror
         </div>
     </div>
     <div class="field">
         <label class="label" for="tracking-number">Tracking number</label>
-        <input class="input" id="tracking-number" name="tracking_number" type="text" maxlength="60" autocomplete="off" spellcheck="false" value="{{ $number }}" aria-describedby="{{ $describe('tracking-number', 'tracking_number', 'tracking-number-hint') }}" @error('tracking_number') aria-invalid="true" @enderror>
+        <input class="input" id="tracking-number" name="tracking_number" type="text" maxlength="60" pattern="[A-Za-z0-9 \-\/]+" data-wrong="Only letters, numbers, spaces and hyphens, as on the receipt" autocomplete="off" spellcheck="false" value="{{ $number }}" aria-describedby="{{ $describe('tracking-number', 'tracking_number', 'tracking-number-hint') }}" @error('tracking_number') aria-invalid="true" @enderror>
         @error('tracking_number')<p class="error" id="tracking-number-err">{{ $message }}</p>@enderror
-        <p class="hint" id="tracking-number-hint">The AWB or consignment number on the courier's receipt.</p>
+        <p class="hint" id="tracking-number-hint">The AWB or consignment number on the courier's receipt. Without it {{ $firstName }} can't follow the parcel.</p>
     </div>
     <div class="field">
         <label class="label" for="tracking-url">Tracking link <span class="opt">(optional)</span></label>
-        <input class="input" id="tracking-url" name="tracking_url" type="url" maxlength="500" autocomplete="off" spellcheck="false" value="{{ $url }}" aria-describedby="{{ $describe('tracking-url', 'tracking_url', 'tracking-url-hint') }}" @error('tracking_url') aria-invalid="true" @enderror>
+        <input class="input" id="tracking-url" name="tracking_url" type="url" maxlength="500" pattern="[Hh][Tt][Tt][Pp][Ss]:\/\/.+" data-wrong="Paste the full link, starting with https://" autocomplete="off" spellcheck="false" value="{{ $url }}" aria-describedby="{{ $describe('tracking-url', 'tracking_url', 'tracking-url-hint') }}" @error('tracking_url') aria-invalid="true" @enderror>
         @error('tracking_url')<p class="error" id="tracking-url-err">{{ $message }}</p>@enderror
         <p class="hint" id="tracking-url-hint">Filled in from the courier and number. Paste your own link to replace it.</p>
     </div>

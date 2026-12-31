@@ -123,6 +123,18 @@ class AiWebChatTest extends TestCase
         $service->save($this->owner, $this->assistantId, $this->deploymentData() + ['enabled' => true], $this->deploymentId);
     }
 
+    public function test_what_stops_a_chatbot_is_said_before_the_form_is_sent(): void
+    {
+        $this->withMiddleware()->actingAs($this->owner);
+        $url = '/ai/assistants/'.$this->assistantId.'/deployments';
+        $ask = fn (array $over, string $fields) => $this->postJson($url, $over + $this->deploymentData(), ['Precognition' => 'true', 'Precognition-Validate-Only' => $fields]);
+        $before = DB::table('ai_deployments')->get();
+
+        $ask(['name' => 'Second', 'origin' => 'http://not-safe.example'], 'name,origin')->assertUnprocessable()->assertJsonValidationErrors('origin');
+        $ask(['name' => 'Second', 'origin' => 'https://second.example'], 'name,origin')->assertNoContent();
+        $this->assertEquals($before, DB::table('ai_deployments')->get());
+    }
+
     private function deploymentData(array $extra = []): array
     {
         return $extra + ['name' => 'Hotel website', 'origin' => self::ORIGIN, 'greeting' => 'Ask about our hotel.', 'theme' => 'teal', 'position' => 'right', 'daily_limit' => '10', 'monthly_limit' => '100', 'consent' => 1];

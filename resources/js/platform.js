@@ -142,27 +142,40 @@
 
   /* ---------- Forms: confirm, pending state, dirty guard ---------- */
   const dialog = document.getElementById('confirm-dialog');
-  function askConfirm(message, danger, title, okLabel, cancelLabel) {
+  // `type`: a word the person writes before something big is removed, so it can't happen by one wrong click.
+  function askConfirm(message, danger, title, okLabel, cancelLabel, type) {
     if (!dialog || typeof dialog.showModal !== 'function') return Promise.resolve(window.confirm(message));
     $('[data-confirm-text]', dialog).textContent = message;
     const heading = $('#confirm-title', dialog);
     if (heading) heading.textContent = title || 'Please confirm';
     const ok = $('[data-confirm-ok]', dialog);
     ok.textContent = okLabel || 'Confirm';
-    ok.className = danger ? 'btn btn--danger' : 'btn';
+    ok.className = danger ? 'btn btn--danger btn--sure' : 'btn';
+    dialog.classList.toggle('is-danger', Boolean(danger));
+    const typeBox = $('[data-confirm-type]', dialog);
+    if (typeBox) {
+      typeBox.hidden = !type;
+      $('b', typeBox).textContent = type || '';
+      const word = $('input', typeBox);
+      word.value = '';
+      ok.disabled = Boolean(type);
+      word.oninput = () => { ok.disabled = word.value.trim().toLowerCase() !== type.trim().toLowerCase(); };
+    }
     const cancel = $('[data-confirm-cancel]', dialog);
     cancel.textContent = cancelLabel || 'Cancel';
+    dialog.returnValue = '';
     dialog.showModal();
-    $('[data-confirm-cancel]', dialog).focus();
+    (type && typeBox ? $('input', typeBox) : cancel).focus();
     return new Promise((resolve) => {
       dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
     });
   }
+  window.askConfirm = askConfirm;
   $$('form:not([method="dialog"])').forEach((form) => {
     form.addEventListener('submit', (e) => {
       if (form.dataset.confirm && !form.dataset.confirmed) {
         e.preventDefault();
-        askConfirm(form.dataset.confirm, form.dataset.confirmDanger !== undefined, form.dataset.confirmTitle, form.dataset.confirmOkLabel, form.dataset.confirmCancelLabel).then((yes) => {
+        askConfirm(form.dataset.confirm, form.dataset.confirmDanger !== undefined, form.dataset.confirmTitle, form.dataset.confirmOkLabel, form.dataset.confirmCancelLabel, form.dataset.confirmType).then((yes) => {
           if (yes) { form.dataset.confirmed = '1'; form.requestSubmit(e.submitter || undefined); }
         });
         return;
@@ -338,13 +351,6 @@
     sync();
   });
 
-  // Chatbot form: an own site needs no address, and calendar hours replace the hours typed here.
-  $$('[data-chat-site], [data-chat-hours]').forEach((select) => {
-    const target = $(select.matches('[data-chat-site]') ? '[data-chat-origin]' : '[data-chat-own-hours]', select.form);
-    const sync = () => { target.hidden = select.value !== ''; };
-    select.addEventListener('change', sync);
-    sync();
-  });
 
   // Chatbot look: the small preview follows the fields as you type.
   $$('[data-chat-look]').forEach((box) => {
@@ -410,7 +416,11 @@
   $$('form[data-cal-type-form]').forEach((form) => {
     const sync = () => {
       const kind = ($('input[name="kind"]:checked', form) || {}).value || 'one_on_one';
-      $$('[data-cal-show]', form).forEach((el) => { el.hidden = !el.dataset.calShow.split(' ').includes(kind); });
+      $$('[data-cal-show]', form).forEach((el) => {
+        el.hidden = !el.dataset.calShow.split(' ').includes(kind);
+        // An answer that does not belong to this kind is not sent along.
+        if (el.hasAttribute('data-cal-only')) $$('input, select', el).forEach((i) => { i.disabled = el.hidden; });
+      });
     };
     $$('input[name="kind"]', form).forEach((r) => r.addEventListener('change', sync));
     sync();
@@ -464,6 +474,7 @@
       return reg ? reg.pushManager.getSubscription() : null;
     }
     (async () => {
+      if (!pushBox.dataset.key) { show('Notifications cannot be sent at the moment. Emails still work.', null); return; }
       if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { show('This browser cannot show notifications from this address. Open the site over HTTPS to use them.', null); return; }
       if (Notification.permission === 'denied') { show('Notifications are blocked for this site in your browser settings.', null); return; }
       const sub = await current().catch(() => null);

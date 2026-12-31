@@ -189,7 +189,7 @@
                             <button class="btn" type="submit">Create the workspace again</button>
                         </form>
                     @else
-                    <form method="POST" action="{{ route('platform.templates.release', ['template' => $template['key']]) }}" novalidate>
+                    <form method="POST" action="{{ route('platform.templates.release', ['template' => $template['key']]) }}" novalidate data-confirm="New {{ $kindPlural }} start from what is published in the workspace now{{ $status === 'published' ? '' : ', once you show the template in the gallery' }}. Sites already made keep their pages.{{ $version >= 1 ? ' You can go back to version '.$version.' later.' : '' }}" data-confirm-title="Release version {{ $nextVersion }}?" data-confirm-ok-label="Release">
                         @csrf
                         @error('release')<p class="error" id="release-err" style="margin-bottom:12px">{{ $message }}</p>@enderror
                         @unless ($canRelease)
@@ -238,8 +238,10 @@
                             @endif
                         </p>
                     </div>
-                    @if ($version >= 1)
-                        <form method="POST" action="{{ route('platform.templates.visibility', ['template' => $template['key']]) }}">
+                    @if ($template['only_in_gallery'] ?? false)
+                        <p class="hint">It is the only template for new {{ $kindPlural }}, so it can’t be hidden. Show another one first.</p>
+                    @elseif ($version >= 1)
+                        <form method="POST" action="{{ route('platform.templates.visibility', ['template' => $template['key']]) }}" @if ($status === 'published') data-confirm="New {{ $kindPlural }} can’t choose it any more.{{ $sites > 0 ? ' '.ucfirst($sitesMade).' '.($sites === 1 ? 'keeps' : 'keep').' working.' : '' }} You can show it again at any time." data-confirm-title="Hide {{ $template['name'] }}?" data-confirm-ok-label="Hide" @endif>
                             @csrf
                             <input type="hidden" name="visible" value="{{ $status === 'published' ? 0 : 1 }}">
                             <button class="btn btn--secondary" type="submit">{{ $status === 'published' ? 'Hide from gallery' : 'Show in gallery' }}</button>
@@ -298,11 +300,14 @@
         </section>
     </div>
 
+    <section class="sheet cal-sheet"><ul class="cal-list"><li class="cal-row"><div class="cal-row__what"><a class="cal-row__title" href="#details">Name, look and picture</a><span class="hint">How it appears in the gallery: {{ $styleName }} style, place {{ $template['sort_order'] }}</span></div><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="#details">Change<span class="sr-only"> name, look and picture</span></a></div></li></ul></section>
+
     {{-- Details: name, description, order, style, palette, picture --}}
+    <div id="details" data-job="Name, look and picture" data-job-note="{{ $template['name'] }}" data-job-edit @if ($detailErrors) data-job-open @endif>
     <form class="settings tc-settings tc-details" method="POST" action="{{ route('platform.templates.update', ['template' => $template['key']]) }}" enctype="multipart/form-data" data-dirty-guard data-palette novalidate>
         @csrf
         @method('PUT')
-        <section class="settings__row" aria-labelledby="details-h">
+        <section class="settings__row" aria-labelledby="details-h" data-step="Name and place">
             <div class="settings__label">
                 <h2 id="details-h">Details</h2>
                 <p>The name and description site owners see in the template picker, and its place in the gallery.</p>
@@ -310,7 +315,7 @@
             <div class="settings__panel">
                 <div class="field">
                     <label class="label" for="name">Name</label>
-                    <input class="input" id="name" name="name" maxlength="60" required value="{{ old('name', $template['name']) }}" aria-describedby="{{ $describedBy('name', 'name-hint') }}" @error('name') aria-invalid="true" @enderror>
+                    <input class="input" id="name" name="name" minlength="3" maxlength="60" required data-miss="Give the template a name" value="{{ old('name', $template['name']) }}" aria-describedby="{{ $describedBy('name', 'name-hint') }}" @error('name') aria-invalid="true" @enderror>
                     @error('name')<p class="error" id="name-err">{{ $message }}</p>@enderror
                     <p class="hint" id="name-hint">3 to 60 characters.</p>
                 </div>
@@ -342,7 +347,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="look-h">
+        <section class="settings__row" aria-labelledby="look-h" data-step="Style and colours">
             <div class="settings__label">
                 <h2 id="look-h">Style and colours</h2>
                 <p>The style sets fonts, shapes and default colours. A custom palette replaces the colours only; owners can still pick their own accent later.</p>
@@ -398,7 +403,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="pic-h">
+        <section class="settings__row" aria-labelledby="pic-h" data-step="Picture">
             <div class="settings__label">
                 <h2 id="pic-h">Picture</h2>
                 <p>Shown on the template's card in the setup picker and the editor's template switcher.</p>
@@ -408,7 +413,7 @@
                     <img class="upload__thumb" src="{{ $template['thumbnail_url'] }}" alt="Current picture of {{ $template['name'] }}" width="72" height="90">
                     <div class="upload__body">
                         <label class="label" for="thumbnail">{{ $hasUpload ? 'Replace the picture' : 'Upload a picture' }}</label>
-                        <input type="file" id="thumbnail" name="thumbnail" accept="image/png,image/jpeg,image/webp" aria-describedby="{{ $describedBy('thumbnail', 'thumbnail-hint') }}" @error('thumbnail') aria-invalid="true" @enderror>
+                        <input type="file" id="thumbnail" name="thumbnail" accept="image/png,image/jpeg,image/webp" data-max-kb="4096" data-wrong="Upload a JPG, PNG or WebP picture" aria-describedby="{{ $describedBy('thumbnail', 'thumbnail-hint') }}" @error('thumbnail') aria-invalid="true" @enderror>
                         @error('thumbnail')<p class="error" id="thumbnail-err">{{ $message }}</p>@enderror
                         <p class="hint" id="thumbnail-hint">PNG, JPG or WebP up to 4 MB. A 4:5 picture of the home page, 720 × 900 px or larger, works best.@unless ($hasUpload) Until then the style's picture is shown.@endunless</p>
                     </div>
@@ -425,6 +430,7 @@
             <button class="btn" type="submit">Save details</button>
         </div>
     </form>
+    </div>
 @endsection
 
 @push('scripts')
@@ -458,6 +464,11 @@
       var out = form.querySelector('output[for="' + i.id + '"]');
       if (out) out.textContent = i.value;
       if (sample) sample.style.setProperty('--s-' + i.dataset.paletteInput, i.value);
+    });
+    // The same limits as the server: a colour that can't be read is refused here already.
+    [['accent', '#ffffff', 'White button text can’t be read on this colour. Pick a darker one'], ['ink', value('canvas'), 'The text can’t be read on this background'], ['surface', value('ink'), 'The text can’t be read on this card colour']].forEach(function (rule) {
+      var input = inputs.filter(function (i) { return i.dataset.paletteInput === rule[0]; })[0];
+      if (input) input.setCustomValidity(!input.disabled && ratio(input.value, rule[1]) < 4.5 ? rule[2] : '');
     });
     if (!report) return;
     var list = document.createElement('ul');

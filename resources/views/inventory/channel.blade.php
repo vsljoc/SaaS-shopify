@@ -12,7 +12,7 @@
         <p>{{ $channel->kindLabel() }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span>@if ($channel->setting('location_name')) · stock at {{ $channel->setting('location_name') }}@endif @if ($channel->synced_at && ! $byFile) · checked {{ $channel->synced_at->diffForHumans() }}@endif</p></div>
     <div class="page-head__actions">
         @if (! $byFile && ! $reading)<form method="POST" action="{{ route('inventory.channels.read', $channel->id) }}">@csrf<button class="btn btn--secondary">Read again</button></form>@endif
-        @if ($channel->status === \App\Models\Inventory\Channel::ACTIVE)<form method="POST" action="{{ route('inventory.channels.pause', $channel->id) }}">@csrf<button class="btn btn--secondary">Pause</button></form>@endif
+        @if ($channel->status === \App\Models\Inventory\Channel::ACTIVE)<form method="POST" action="{{ route('inventory.channels.pause', $channel->id) }}" data-confirm="{{ $channel->name }} keeps the numbers it shows now, and its sales are taken off your stock only after you go on." data-confirm-title="Pause {{ $channel->name }}?" data-confirm-ok-label="Pause">@csrf<button class="btn btn--secondary">Pause</button></form>@endif
         @if ($channel->status === \App\Models\Inventory\Channel::PAUSED)<form method="POST" action="{{ route('inventory.channels.resume', $channel->id) }}">@csrf<button class="btn">Go on</button></form>@endif
     </div>
 </div>
@@ -25,7 +25,7 @@
 <section class="sheet cal-sheet">
     <h2>Compare, then start</h2>
     <p>{{ number_format($counts['all'] - $counts['unlinked']) }} of {{ number_format($counts['all']) }} listings belong to a product of yours. @if ($counts['differ']) In {{ number_format($counts['differ']) }} of them the numbers differ (listed below). @else All their numbers agree. @endif Nothing is sent before you start.</p>
-    <form class="inv-form" method="POST" action="{{ route('inventory.channels.start', $channel->id) }}" style="margin-top:16px">@csrf
+    <form class="inv-form" method="POST" action="{{ route('inventory.channels.start', $channel->id) }}" style="margin-top:16px" data-confirm="From now on every sale and every change is carried over between your stock and {{ $channel->name }}. You can pause it at any time." data-confirm-title="Start {{ $channel->name }}?" data-confirm-ok-label="Start">@csrf
         @if ($counts['differ'])
         <fieldset class="inv-choice"><legend class="label" style="margin-bottom:10px">Where they differ, whose numbers are right?</legend>
             <label class="check"><input type="radio" name="side" value="ours" @checked(old('side', 'ours') === 'ours')><span>My stock here<span class="hint">{{ $channel->name }} gets these numbers.</span></span></label>
@@ -44,7 +44,7 @@
     <section class="sheet cal-sheet">
         <h2>Send your stock</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.stock-sheet', $channel->id) }}" enctype="multipart/form-data">@csrf
-            <div class="field"><label class="label" for="f-sheet">Their stock sheet (CSV)</label><input class="input" type="file" id="f-sheet" name="file" accept=".csv,.txt,.tsv,text/csv" required><p class="hint">You get the same sheet back with your numbers in its stock column. Everything else stays as it was.</p></div>
+            <div class="field"><label class="label" for="f-sheet">Their stock sheet (CSV)</label><input class="input" type="file" id="f-sheet" name="file" accept=".csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the sheet you downloaded" data-wrong="Open this file, save it as CSV, and choose that one"><p class="hint">You get the same sheet back with your numbers in its stock column. Everything else stays as it was.</p></div>
             <details><summary class="hint" style="cursor:pointer">Its columns have unusual names?</summary>
                 <div class="field-row" style="margin-top:12px"><div class="field"><label class="label" for="f-sku">SKU column</label><input class="input" id="f-sku" name="sku_column" maxlength="100"></div><div class="field"><label class="label" for="f-stock">Stock column</label><input class="input" id="f-stock" name="stock_column" maxlength="100"></div></div>
             </details>
@@ -54,7 +54,7 @@
     <section class="sheet cal-sheet">
         <h2>Take in their orders</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.order-file', $channel->id) }}" enctype="multipart/form-data">@csrf
-            <div class="field"><label class="label" for="f-orders">Their order file (CSV)</label><input class="input" type="file" id="f-orders" name="file" accept=".csv,.txt,.tsv,text/csv" required><p class="hint">Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
+            <div class="field"><label class="label" for="f-orders">Their order file (CSV)</label><input class="input" type="file" id="f-orders" name="file" accept=".csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the order file you downloaded" data-wrong="Open this file, save it as CSV, and choose that one"><p class="hint">Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
             <div class="form-actions"><button class="btn">Read orders</button>@if ($channel->orders_checked_at)<span class="hint">Last file {{ $channel->orders_checked_at->diffForHumans() }}</span>@endif</div>
         </form>
     </section>
@@ -64,7 +64,7 @@
 @if ($counts['all'] > 0)
 <section class="sheet cal-sheet">
     <div class="cal-head"><h2>Listings</h2>
-        @if ($counts['unlinked'] && ! $reading)<form method="POST" action="{{ route('inventory.channels.listings.add', $channel->id) }}" data-confirm="Add {{ $counts['unlinked'] }} {{ \Illuminate\Support\Str::plural('listing', $counts['unlinked']) }} to your stock as new products, with the stock {{ $channel->name }} shows? Link the ones you already have first.">@csrf<button class="btn btn--secondary btn--sm">Add all {{ number_format($counts['unlinked']) }} unlinked as products</button></form>@endif
+        @if ($counts['unlinked'] && ! $reading)<form method="POST" action="{{ route('inventory.channels.listings.add', $channel->id) }}" data-confirm="They join your stock with the number {{ $channel->name }} shows. Link the ones you already have first, or you get them twice." data-confirm-title="Add {{ number_format($counts['unlinked']) }} {{ \Illuminate\Support\Str::plural('listing', $counts['unlinked']) }} as new products?" data-confirm-ok-label="Add them">@csrf<button class="btn btn--secondary btn--sm">Add all {{ number_format($counts['unlinked']) }} unlinked as products</button></form>@endif
     </div>
     <nav class="inv-pills" aria-label="Show">
         @foreach (['all' => 'All', 'differ' => $review ? 'Numbers differ' : 'Being updated', 'unlinked' => 'Not linked', 'errors' => 'With a problem'] as $key => $label)
@@ -93,10 +93,10 @@
                         <span class="hint">Shipped by {{ $channel->kindLabel() }}: we leave its stock alone</span>
                     @elseif ($l->item)
                         <div class="inv-link"><a class="row-link" href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</a>
-                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}" data-confirm="Unlink this listing? {{ $channel->name }} keeps the number it shows, and its sales no longer change your stock.">@csrf<input type="hidden" name="do" value="unlink"><button class="btn btn--ghost btn--sm">Unlink<span class="sr-only"> {{ $l->title }}</span></button></form></div>
+                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}" data-confirm="{{ $channel->name }} keeps the number it shows, and its sales no longer change your stock." data-confirm-title="Unlink this listing?" data-confirm-danger data-confirm-ok-label="Unlink">@csrf<input type="hidden" name="do" value="unlink"><button class="btn btn--ghost btn--sm">Unlink<span class="sr-only"> {{ $l->title }}</span></button></form></div>
                     @else
                         <div class="inv-link">
-                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}">@csrf<input type="hidden" name="do" value="link"><input class="input" name="sku" list="inv-skus" maxlength="100" placeholder="SKU of your product" aria-label="SKU of your product for {{ $l->title ?: $l->sku }}" required autocomplete="off"><button class="btn btn--secondary btn--sm">Link</button></form>
+                            <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}">@csrf<input type="hidden" name="do" value="link"><input class="input" name="sku" list="inv-skus" maxlength="100" placeholder="SKU of your product" aria-label="SKU of your product for {{ $l->title ?: $l->sku }}" required data-miss="Which product is it?" autocomplete="off"><button class="btn btn--secondary btn--sm">Link</button></form>
                             <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}">@csrf<input type="hidden" name="do" value="new"><button class="btn btn--ghost btn--sm">Add as new<span class="sr-only"> {{ $l->title }}</span></button></form>
                         </div>
                     @endif
@@ -113,16 +113,16 @@
 @endif
 
 @if (! $channel->isSite() && ! $byFile)
-<details class="cal-more" @if ($channel->status === 'problem' || $errors->hasAny(array_keys($market['fields']))) open @endif>
-    <summary>Change the keys</summary>
+<div class="cal-hook__actions"><a class="btn btn--secondary" href="#keys">Change the keys</a></div>
+<section id="keys" data-job="Change the keys" data-job-note="Of the same {{ $channel->kindLabel() }} account" @if ($errors->hasAny(array_keys($market['fields']))) data-job-open @endif>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.channels.keys', $channel->id) }}" autocomplete="off">@csrf @method('PUT')
         @include('inventory.partials.keys', ['saved' => array_intersect_key($channel->credentials ?? [], array_filter($market['fields'], fn ($f) => $f['type'] !== 'password'))])
         <div class="form-actions"><button class="btn">Save keys</button></div>
     </form>
-</details>
+</section>
 @endif
 
-<form class="cal-delete" method="POST" action="{{ route('inventory.channels.destroy', $channel->id) }}" data-confirm="Disconnect {{ $channel->name }}? It keeps the stock it shows now. Your products, its past sales and the history stay.">@csrf @method('DELETE')
+<form class="cal-delete" method="POST" action="{{ route('inventory.channels.destroy', $channel->id) }}" data-confirm="It keeps the stock it shows now, and its sales no longer change yours. Your products, its past sales and the history stay. To use it again you connect it anew." data-confirm-title="Disconnect {{ $channel->name }}?" data-confirm-danger data-confirm-ok-label="Disconnect">@csrf @method('DELETE')
     <button class="btn btn--danger">Disconnect {{ $channel->name }}</button>
 </form>
 @endsection

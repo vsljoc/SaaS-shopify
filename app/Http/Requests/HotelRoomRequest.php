@@ -17,6 +17,14 @@ class HotelRoomRequest extends FormRequest
         return $site && HotelBookingService::isHotelSite($site) && $this->user()?->can('manage', $site) === true;
     }
 
+    /** The form asks for rupees; the price is kept in paise. */
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('nightly_rate') && preg_match('/^\d{1,7}(\.\d{1,2})?$/', (string) $this->input('nightly_rate'))) {
+            $this->merge(['nightly_rate_minor' => \App\Support\Rupees::toMinor((string) $this->input('nightly_rate'))]);
+        }
+    }
+
     public function rules(): array
     {
         return [

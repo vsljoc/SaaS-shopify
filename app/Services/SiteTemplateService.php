@@ -103,6 +103,7 @@ class SiteTemplateService
                 'sort_order' => (int) $template->sort_order,
                 'template_category_id' => $template->template_category_id,
                 'color_tags' => (string) $template->color_tags,
+                'only_in_gallery' => $template->status === 'published' && $this->othersShown($template)->isEmpty(),
             ],
             'workspace' => $workspaceData,
             'release' => [
@@ -216,6 +217,12 @@ class SiteTemplateService
         $this->registry->refresh();
     }
 
+    /** Other templates of its kind that new sites can choose. */
+    private function othersShown(SiteTemplate $template): \Illuminate\Support\Collection
+    {
+        return $this->templates->all()->where('kind', $template->kind)->where('status', 'published')->where('id', '!=', $template->id);
+    }
+
     /** Shows the template in the gallery (published) or takes it out (hidden). */
     public function setVisible(User $actor, SiteTemplate $template, bool $visible): void
     {
@@ -224,8 +231,7 @@ class SiteTemplateService
             throw ValidationException::withMessages(['visible' => 'Release a version before showing the template in the gallery.']);
         }
         if (! $visible && $template->status === 'published') {
-            $others = $this->templates->all()->where('kind', $template->kind)->where('status', 'published')->where('id', '!=', $template->id);
-            if ($others->isEmpty()) {
+            if ($this->othersShown($template)->isEmpty()) {
                 throw ValidationException::withMessages(['visible' => 'Keep at least one template in the gallery for this kind of site.']);
             }
         }

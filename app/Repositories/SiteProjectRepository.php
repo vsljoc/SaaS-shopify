@@ -25,12 +25,21 @@ class SiteProjectRepository
             ->all();
     }
 
+    /** A project's web address comes from its title, so two can't have the same. Runs inside the site. */
+    public function titleRefusal(string $title): ?string
+    {
+        $slug = Str::slug($title);
+
+        return $slug === '' || strlen($slug) > 100 || SiteProject::query()->where('slug', $slug)->exists()
+            ? 'You already have a project with this title, or the title has no letters or numbers. Choose a different title.' : null;
+    }
+
     public function create(Tenant $site, array $data): SiteProject
     {
         return $this->within($site, function () use ($data): SiteProject {
             $slug = Str::slug($data['title']);
-            if ($slug === '' || strlen($slug) > 100 || SiteProject::query()->where('slug', $slug)->exists()) {
-                throw ValidationException::withMessages(['title' => 'You already have a project with this title, or the title has no letters or numbers. Choose a different title.']);
+            if (($refusal = $this->titleRefusal($data['title'])) !== null) {
+                throw ValidationException::withMessages(['title' => $refusal]);
             }
             return SiteProject::create([
                 'slug' => $slug, 'title' => $data['title'], 'summary' => $data['summary'],

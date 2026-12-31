@@ -42,7 +42,7 @@
             <summary class="account-btn" aria-label="Account menu"><span class="avatar">{{ $initials }}</span></summary>
             <div class="menu__list" role="menu">
                 <p class="hint" style="padding:6px 10px 4px">{{ $user?->name }}</p>
-                <a role="menuitem" href="{{ route('dashboard') }}">Your sites</a>
+                <a role="menuitem" href="{{ route('sites.index') }}">Your sites</a>
                 <a role="menuitem" href="{{ route('settings.edit') }}">Account settings</a>
                 <hr>
                 <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" role="menuitem">Log out</button></form>

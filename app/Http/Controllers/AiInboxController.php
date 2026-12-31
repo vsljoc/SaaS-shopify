@@ -196,7 +196,7 @@ class AiInboxController extends Controller
 
         return response()->view('ai.inbox-settings', [
             'workspaces' => $workspaces, 'workspace' => $workspace, 'teams' => $teams->list($workspace->id), 'members' => $chats->members($workspace),
-            'manage' => $teams->manages($r->user(), $workspace), 'alerts' => $teams->settings($r->user()->id), 'vapid' => $push->publicKey(),
+            'manage' => $teams->manages($r->user(), $workspace), 'alerts' => $teams->settings($r->user()->id), 'vapid' => rescue(fn () => $push->publicKey(), ''), // teams and emails work without it
             'devices' => $this->db()->table('web_push_subscriptions')->where('user_id', $r->user()->id)->count(),
         ])->header('Cache-Control', 'private, no-store');
     }

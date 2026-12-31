@@ -17,13 +17,13 @@ class TemplateCategoryController extends Controller
     {
         $this->categories->create($request->user(), trim($request->validated('name')));
 
-        return back()->with('status', 'Template category added.');
+        return back()->with('status', 'Category added.');
     }
 
     public function destroy(Request $request, int $category): RedirectResponse
     {
         $this->categories->delete($request->user(), $category);
 
-        return back()->with('status', 'Template category deleted. Its templates are now uncategorized.');
+        return back()->with('status', 'Category deleted. Its templates stay, without a category.');
     }
 }

@@ -14,7 +14,7 @@
     <h2>Booking pages</h2>
     @if ($pages->isEmpty())
         <p class="hint">You have no booking page yet. Set your hours, create a meeting type and a booking page, then come back here.</p>
-        <p><a class="btn btn--secondary" href="{{ route('calendar.pages.index') }}">Go to booking pages</a></p>
+        <p><a class="btn btn--secondary" href="{{ route('calendar.pages.index') }}#new-page">Create a booking page</a></p>
     @else
     <form method="POST" action="{{ route('sites.connections.update', $site->id) }}" data-dirty-guard>@csrf @method('PUT')
         <input type="hidden" name="_sent" value="1">
@@ -28,7 +28,7 @@
         </fieldset>
         <div class="field-row cal-hours-pick">
             <div class="field"><label class="label" for="cn-button">Floating button opens</label>
-                <select class="select" id="cn-button" name="button_page"><option value="">No floating button</option>
+                <select class="select" id="cn-button" name="button_page" data-among="pages[]" data-wrong="Tick this booking page above as well, or the button would open nothing"><option value="">No floating button</option>
                     @foreach ($pages as $p)<option value="{{ $p->id }}" @selected((int) $p->id === $buttonPage)>{{ $p->title }}</option>@endforeach
                 </select></div>
             <div class="field"><label class="label" for="cn-label">Button text</label><input class="input" id="cn-label" name="button_label" maxlength="24" value="{{ old('button_label', $button->button_label ?? $any->button_label ?? \App\Services\SiteConnections::DEFAULT_LABEL) }}" placeholder="{{ \App\Services\SiteConnections::DEFAULT_LABEL }}"></div>
@@ -53,7 +53,7 @@
         </div><span @class(['badge', 'badge--ok' => $chat->live])>{{ $chat->live ? 'On the site' : 'Not showing' }}</span></div>
         <div class="cal-feed-apps">
             @if ($editable)<a class="btn btn--secondary" href="{{ route('ai.deployments.index', $chat->assistant_id) }}">Chatbot settings and hours</a>@endif
-            <form method="POST" action="{{ route('sites.connections.chat.destroy', $site->id) }}" data-confirm="Take the chatbot off {{ $site->store_name }}? It is paused, and its settings and chats are kept." data-confirm-ok-label="Take off">@csrf @method('DELETE')<button class="btn btn--ghost">Take off this site</button></form>
+            <form method="POST" action="{{ route('sites.connections.chat.destroy', $site->id) }}" data-confirm="Visitors of {{ $site->store_name }} no longer see it. It is paused, and its settings and chats are kept." data-confirm-title="Take the chatbot off this site?" data-confirm-ok-label="Take off">@csrf @method('DELETE')<button class="btn btn--ghost">Take off this site</button></form>
         </div>
     @elseif ($assistants->isEmpty())
         <p class="hint">You have no AI assistant yet. Create one, teach it about your business, then choose this site in its deployment settings.</p>

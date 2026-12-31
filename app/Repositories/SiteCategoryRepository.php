@@ -196,6 +196,30 @@ class SiteCategoryRepository
         }));
     }
 
+    /** What the shop would refuse about a category's address, before anything is written. Runs inside the site. */
+    public function refusals(?int $categoryId, ?int $parentId, string $name, string $slug): array
+    {
+        if ($slug === '') {
+            return $name !== '' && $this->slugFrom($name) === '' ? ['slug' => self::NO_ADDRESS] : [];
+        }
+
+        return $this->taken($slug, $parentId, $categoryId) ? ['slug' => $this->takenWords($slug, SiteCategory::query()->find($parentId))] : [];
+    }
+
+    private const NO_ADDRESS = 'Type a web address with letters or numbers, like "sarees".';
+
+    private function taken(string $slug, ?int $parentId, ?int $categoryId): bool
+    {
+        return SiteCategory::query()
+            ->when($parentId === null, fn ($q) => $q->whereNull('parent_id'), fn ($q) => $q->where('parent_id', $parentId))
+            ->where('slug', $slug)->when($categoryId !== null, fn ($q) => $q->whereKeyNot($categoryId))->exists();
+    }
+
+    private function takenWords(string $slug, ?SiteCategory $parent): string
+    {
+        return 'Another category '.($parent ? 'under '.$parent->name : 'at the top level').' already uses "'.$slug.'". Choose another address.';
+    }
+
     private function write(?int $categoryId, array $data): SiteCategory
     {
         $db = DB::connection('tenant');
@@ -229,14 +253,12 @@ class SiteCategoryRepository
                 $typed = (string) ($data['slug'] ?? '');
                 $slug = $typed !== '' ? $typed : $this->slugFrom((string) $data['name']);
                 if ($slug === '') {
-                    throw ValidationException::withMessages(['slug' => 'Type a web address with letters or numbers, like "sarees".']);
+                    throw ValidationException::withMessages(['slug' => self::NO_ADDRESS]);
                 }
-                $taken = fn (string $s): bool => SiteCategory::query()
-                    ->when($parentId === null, fn ($q) => $q->whereNull('parent_id'), fn ($q) => $q->where('parent_id', $parentId))
-                    ->where('slug', $s)->when($categoryId !== null, fn ($q) => $q->whereKeyNot($categoryId))->exists();
+                $taken = fn (string $s): bool => $this->taken($s, $parentId, $categoryId);
                 if ($taken($slug)) {
                     if ($typed !== '') {
-                        throw ValidationException::withMessages(['slug' => 'Another category '.($parent ? 'under '.$parent->name : 'at the top level').' already uses "'.$slug.'". Choose another address.']);
+                        throw ValidationException::withMessages(['slug' => $this->takenWords($slug, $parent)]);
                     }
                     $slug = $this->freeSlug($slug, $taken);
                 }

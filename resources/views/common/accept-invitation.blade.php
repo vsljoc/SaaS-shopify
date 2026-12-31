@@ -75,7 +75,7 @@
             </dl>
         </div>
         <div class="form-actions">
-            <a class="btn btn--lg" href="{{ route('dashboard') }}">Go to your sites</a>
+            <a class="btn btn--lg" href="{{ route('sites.index') }}">Go to your sites</a>
         </div>
         <form class="auth-wrong" method="POST" action="{{ route('logout') }}">
             @csrf

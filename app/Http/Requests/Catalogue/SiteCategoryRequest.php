@@ -7,6 +7,15 @@ namespace App\Http\Requests\Catalogue;
 /** Create or edit a category. Tree rules (depth, cycles, sibling slugs) are checked by the repository. */
 class SiteCategoryRequest extends CatalogueRequest
 {
+    use \App\Http\Requests\Concerns\AsksTheSite;
+
+    public function withValidator(\Illuminate\Validation\Validator $validator): void
+    {
+        $this->askSite($validator, fn (): array => $validator->errors()->hasAny(['name', 'slug', 'parent_id']) ? [] : app(\App\Repositories\SiteCategoryRepository::class)->refusals(
+            $this->route('categoryId') === null ? null : (int) $this->route('categoryId'),
+            $this->input('parent_id') === null ? null : (int) $this->input('parent_id'), (string) $this->input('name'), (string) $this->input('slug')));
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([

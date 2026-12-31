@@ -249,5 +249,10 @@ final class BillingWalletTest extends TestCase
         DB::table('wallet_withdrawals')->insert(['id' => (string) Str::uuid(), 'user_id' => $this->owner->id, 'amount_minor' => 900000, 'kind' => 'closure', 'status' => 'pending', 'payout_details_encrypted' => 'x', 'created_at' => now(), 'updated_at' => now()]);
         $this->buy($this->basic)->assertSessionHasErrors('plan');
         $this->assertSame(0, DB::table('billing_subscriptions')->count());
+
+        // The wallet says so at the top instead of letting anybody fill in a form that can't work.
+        $this->get('/wallet')->assertOk()->assertSee('You asked to close this wallet. Nothing can be added, spent or withdrawn');
+        DB::table('wallet_withdrawals')->update(['status' => 'rejected']);
+        $this->get('/wallet')->assertOk()->assertDontSee('You asked to close this wallet');
     }
 }

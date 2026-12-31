@@ -34,7 +34,7 @@ final class ToolCatalog
     /** Never switched off: without these nobody could sign in, find their sites or change their password. */
     public const ALWAYS_ON = [
         'account' => ['Your sites', 'Account settings'],
-        'site' => ['All sites', 'Account settings'],
+        'site' => ['Your sites', 'Account settings'],
     ];
 
     /** @var array<string, array<string, mixed>> in the order of the menus */

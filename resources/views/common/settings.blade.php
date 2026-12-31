@@ -60,7 +60,8 @@
                 @if ($pw->any())
                     <div class="alert alert--bad" role="alert"><x-icon name="alert" /><span><strong>Password not changed.</strong> Fix the {{ $pw->count() === 1 ? 'field' : $pw->count().' fields' }} below.</span></div>
                 @endif
-                <form class="settings__panel" method="POST" action="{{ route('settings.password') }}" novalidate>
+                <div class="settings__panel settings__closed" data-job-hide><p>Use one that you use nowhere else.</p><a class="btn btn--secondary" href="#password-job">Change password</a></div>
+                <form class="settings__panel" id="password-job" data-job="Change your password" data-job-note="It applies to every site you work on" @if ($pw->any()) data-job-open @endif method="POST" action="{{ route('settings.password') }}" novalidate>
                     @csrf
                     @method('PUT')
                     @foreach ($passwordFields as $f)
@@ -69,7 +70,8 @@
                             <label class="label" for="{{ $f['name'] }}">{{ $f['label'] }}</label>
                             @if ($f['error'])<p class="error" id="{{ $f['name'] }}-error">{{ $f['error'] }}</p>@endif
                             <div class="password-wrap">
-                                <input class="input" type="password" id="{{ $f['name'] }}" name="{{ $f['name'] }}" autocomplete="{{ $f['autocomplete'] }}" required @if($describedBy) aria-describedby="{{ $describedBy }}" @endif @if($f['error']) aria-invalid="true" @endif>
+                                <input class="input" type="password" id="{{ $f['name'] }}" name="{{ $f['name'] }}" autocomplete="{{ $f['autocomplete'] }}" required data-miss="{{ ['current_password' => 'Enter your current password', 'password' => 'Choose a new password', 'password_confirmation' => 'Write the new password once more'][$f['name']] }}"
+                                    @if ($f['name'] === 'password') minlength="8" pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\p{N})(?=.*[\p{Z}\p{S}\p{P}]).*" data-wrong="It needs an upper and a lower case letter, a number and a symbol" @elseif ($f['name'] === 'password_confirmation') data-same="password" data-wrong="The two new passwords are not the same" @endif @if($describedBy) aria-describedby="{{ $describedBy }}" @endif @if($f['error']) aria-invalid="true" @endif>
                                 <button class="reveal" type="button" data-reveal="{{ $f['name'] }}" aria-pressed="false" aria-label="Show {{ strtolower($f['label']) }}">Show</button>
                             </div>
                             @if ($f['hint'])<p class="hint" id="{{ $f['name'] }}-hint">{{ $f['hint'] }}</p>@endif

@@ -106,7 +106,7 @@
 
     <section class="ed-group ed-account" data-part="account" aria-label="Account">
         <ul class="ed-links" role="list">
-            <li><a class="ed-link-row" href="{{ route('dashboard') }}"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Your sites</a></li>
+            <li><a class="ed-link-row" href="{{ route('sites.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Your sites</a></li>
             <li><a class="ed-link-row" href="{{ route('settings.edit') }}"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Account settings<small>{{ $user?->name }}</small></a></li>
             <li><form method="POST" action="{{ route('logout') }}">@csrf<button class="ed-link-row" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Log out</button></form></li>
         </ul>

@@ -271,6 +271,20 @@ class CatalogueAdminTest extends TestCase
         $this->assertSame(1, $this->inStore(fn () => SiteProductVariant::count()));
     }
 
+    public function test_names_and_skus_in_use_are_said_before_the_form_is_sent(): void
+    {
+        $this->actingAs($this->owner);
+        $this->product(['name' => 'Indigo saree', 'sku' => 'VAR-001']);
+        $this->category(['name' => 'Sarees']);
+        $ask = fn (string $path, array $form, string $fields) => $this->postJson($this->url($path), $form, ['Precognition' => 'true', 'Precognition-Validate-Only' => $fields]);
+
+        $ask('products', $this->productForm(['name' => 'Rust saree', 'sku' => 'var-001']), 'name,sku')->assertUnprocessable()
+            ->assertJsonPath('errors.sku.0', 'SKU VAR-001 is already used by Indigo saree. Choose another.');
+        $ask('products', $this->productForm(['name' => 'Rust saree', 'sku' => 'VAR-002']), 'name,sku')->assertNoContent();
+        $this->assertArrayHasKey('slug', $ask('categories', $this->categoryForm(['name' => 'Again', 'slug' => 'sarees']), 'name,slug')->assertUnprocessable()->json('errors'));
+        $this->assertSame(1, $this->inStore(fn () => SiteProduct::count()));
+    }
+
     public function test_gallery_takes_only_pictures_from_this_sites_library(): void
     {
         $this->actingAs($this->owner);

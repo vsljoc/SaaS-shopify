@@ -15,9 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['central' => EnsureCentralDomain::class, 'session.readonly' => \App\Http\Middleware\ReadOnlySession::class]);
+        $middleware->alias(['central' => EnsureCentralDomain::class, 'session.readonly' => \App\Http\Middleware\ReadOnlySession::class,
+            'throttle' => \App\Http\Middleware\ThrottlePerRoute::class]);
         // Tools the platform owner switched off stop answering (App\Platform\ToolCatalog).
         $middleware->appendToGroup('web', \App\Http\Middleware\BlockSwitchedOffTools::class);
+        // "Would you accept these answers?": forms ask before they save, and nothing is saved by asking.
+        $middleware->appendToGroup('web', \App\Http\Middleware\CheckBeforeSaving::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\ForgetAttention::class);
         $middleware->append(\App\Http\Middleware\ReportSuspiciousResponses::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
