@@ -389,7 +389,7 @@ final class InventoryScreensTest extends InventoryTestCase
         $this->get('/inventory/channels/connect/amazon')->assertOk();
         // The choice stays as it is when something else is changed later.
         $saved = json_decode((string) DB::table('platform_settings')->where('key', 'tools')->value('value'), true);
-        $this->assertSame([['inventory.flipkart', 'inventory.meesho'], ['inventory']], [$saved['off'], $saved['on']]);
+        $this->assertSame([['inventory.flipkart', 'inventory.meesho'], ['inventory', 'mcp']], [$saved['off'], $saved['on']]);
     }
 
     /** @return array{0: Channel, 1: Item, 2: Item} an Amazon account that was read: A differs, B agrees, C has no product */

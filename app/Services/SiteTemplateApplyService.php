@@ -48,6 +48,7 @@ final class SiteTemplateApplyService
         private readonly TemplateAssets $assets,
         private readonly PresetInstaller $installer,
         private readonly SiteThemeRepository $themes,
+        private readonly UserTemplateService $own,
     ) {}
 
     /**
@@ -68,11 +69,42 @@ final class SiteTemplateApplyService
             return $this->look($site, $template['key']);
         }
 
+        return $this->install($actor, $site, $template, $this->presets->buildOrFallback($template['key'], $kind, $this->options($site)), $mode);
+    }
+
+    /**
+     * The same with a template the actor made (UserTemplateService); nobody else's can be named here. Its look is
+     * its gallery template with the colours and fonts the actor gave it.
+     */
+    public function applyOwn(User $actor, Tenant $site, string $templateId, string $mode): array
+    {
+        SiteAccess::authorizeManage($actor, $site);
+        $own = $this->own->find($actor, $templateId);
+        if ($own->kind !== (string) $site->site_type) {
+            throw ValidationException::withMessages(['template_key' => 'Choose a template for this kind of site.']);
+        }
+        if (! in_array($mode, self::MODES, true)) {
+            throw ValidationException::withMessages(['mode' => 'Choose how to use the template.']);
+        }
+        $template = ['key' => $this->own->manifest($own)['key'], 'name' => $own->name];
+        $preset = $this->own->build($own, $this->options($site));
+        if ($mode === 'look') {
+            return $this->look($site, $template['key'], array_intersect_key($preset['theme'], ['accent_token' => 1, 'style' => 1]) + ['style' => []], $own->name);
+        }
+
+        return $this->install($actor, $site, $template, $preset, $mode);
+    }
+
+    /** The site's name and its owner's address, in place of the sample ones. */
+    private function options(Tenant $site): array
+    {
         $owner = $site->owner_id ? User::on(config('tenancy.database.central_connection'))->find($site->owner_id) : null;
-        $preset = $this->presets->buildOrFallback($template['key'], $kind, [
-            'brand' => (string) $site->store_name,
-            'email' => SectionView::email(is_string($owner?->email) ? $owner->email : null),
-        ]);
+
+        return ['brand' => (string) $site->store_name, 'email' => SectionView::email(is_string($owner?->email) ? $owner->email : null)];
+    }
+
+    private function install(User $actor, Tenant $site, array $template, array $preset, string $mode): array
+    {
         // Pictures are copied first, outside the tenant context; a failure below removes them again.
         $copied = $this->assets->copyToSite($site, $preset['assets'] ?? []);
         try {
@@ -246,18 +278,19 @@ final class SiteTemplateApplyService
         return ['mode' => $mode, 'template' => $template['name'], 'created' => $created, 'replaced' => $replaced, 'home' => $home?->id];
     }
 
-    private function look(Tenant $site, string $key): array
+    /** @param array $extra other parts of the theme draft that belong to the look */
+    private function look(Tenant $site, string $key, array $extra = [], ?string $name = null): array
     {
-        return TenantScope::run($site, fn (): array => DB::connection('tenant')->transaction(function () use ($key): array {
+        return TenantScope::run($site, fn (): array => DB::connection('tenant')->transaction(function () use ($key, $extra, $name): array {
             $db = DB::connection('tenant');
             $theme = $this->themes->lockedCurrent($db);
             $draft = is_array($theme['draft'] ?? null) ? $theme['draft'] : [];
-            $draft['template_key'] = $key;
+            $draft = ['template_key' => $key] + $extra + $draft;
             $theme['draft'] = $draft;
             $theme['draft_saved_at'] = now()->toIso8601String();
             $this->themes->write($db, $theme);
 
-            return ['mode' => 'look', 'template' => $this->templates->find($key)['name'] ?? $key, 'created' => [], 'replaced' => [], 'home' => null];
+            return ['mode' => 'look', 'template' => $name ?? $this->templates->find($key)['name'] ?? $key, 'created' => [], 'replaced' => [], 'home' => null];
         }));
     }
 }

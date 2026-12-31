@@ -1,0 +1,19 @@
+/* Connect AI (resources/views/mcp): on top of the sheets, forms and tables of the calendar and AI screens. */
+.mcp-table { margin: 12px 0; position: relative; } /* Holds the hidden column heading, which otherwise widens the page on phones. */
+.mcp-sites { display: grid; gap: 10px; margin-left: 26px; max-height: 260px; overflow-y: auto; }
+.mcp-code { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; resize: vertical; margin-bottom: 10px; }
+.mcp-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.cal-more + .cal-more { margin-top: 10px; }
+.cal-more p + p { margin-top: 8px; }
+.mcp-new { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.mcp-table .hint { font-weight: 400; }
+.mcp-table th code { white-space: nowrap; font-weight: 400; }
+#connect > .cal-more + .hint { margin-top: 16px; }
+#connect > .field + .cal-more, #connect > p + .field { margin-top: 16px; }
+.auth__body .cal-fieldset + .field, .cal-form .cal-fieldset + .field { margin-top: 22px; }
+.mcp-rules { max-width: 70ch; margin: 0 0 20px; color: var(--muted); }
+/* The page on which an app is let in: plain facts beside the form. */
+.mcp-never { padding: 24px; border-radius: var(--r-sheet); background: #fff; font-size: 16px; line-height: 1.5; }
+.mcp-never ul { display: grid; gap: 8px; margin: 10px 0 16px; padding-left: 20px; list-style: disc; }
+.auth__body .mcp-sites { max-height: 200px; }
+.auth__body .auth-facts dd { overflow-wrap: anywhere; }

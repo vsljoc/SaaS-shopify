@@ -81,6 +81,32 @@ Route::middleware('central')->group(function () {
         Route::get('/analytics/calendar', [$api, 'analytics'])->middleware($key.':analytics:read')->name('analytics');
     });
 
+    // A customer's own AI app builds their sites here (design/notes/MCP.md): their key or sign-in, no cookies or session.
+    Route::withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ])->group(function () {
+        // Wide limits for an address: hosted AI apps send the requests of all their users from a few of them.
+        Route::middleware(['throttle:1200,1,mcp-ip', \App\Http\Middleware\McpKey::class])->group(function () {
+            // McpKey says itself where to sign in; the package would replace that with an answer of its own.
+            \Laravel\Mcp\Facades\Mcp::web('/mcp', \App\Mcp\SiteBuilderServer::class)->withoutMiddleware(\Laravel\Mcp\Server\Middleware\AddWwwAuthenticateHeader::class)->name('api.mcp');
+        });
+        // How an app finds out where to sign in, and trades the approval (mcp.authorize) for tokens.
+        $signIn = \App\Http\Controllers\McpTokenController::class;
+        Route::middleware('throttle:600,1,mcp-sign-in')->group(function () use ($signIn) {
+            Route::get('/.well-known/oauth-protected-resource/mcp', [$signIn, 'resource'])->name('api.mcp.resource');
+            Route::get('/.well-known/oauth-protected-resource', [$signIn, 'resource'])->name('api.mcp.resource.root');
+            Route::get('/.well-known/oauth-authorization-server', [$signIn, 'server'])->name('api.mcp.server');
+            Route::post('/oauth/token', [$signIn, 'token'])->name('api.mcp.token');
+            Route::post('/oauth/revoke', [$signIn, 'revoke'])->name('api.mcp.revoke');
+        });
+        Route::post('/oauth/register', [$signIn, 'register'])->middleware('throttle:20,1,mcp-register')->name('api.mcp.register');
+    });
+
     // Payment providers confirm paid bookings here. The signature (the workspace's own webhook secret) is the credential.
     Route::post('/webhooks/calendar-payments/{workspace}', \App\Http\Controllers\CalendarPaymentWebhookController::class)->whereUuid('workspace')
         ->withoutMiddleware([
@@ -331,6 +357,17 @@ Route::middleware('central')->group(function () {
             Route::put('/rooms/{roomId}', [HotelAdminController::class, 'room'])->whereNumber('roomId')->name('rooms.update');
             Route::post('/rooms/{roomId}/inventory', [HotelAdminController::class, 'inventory'])->whereNumber('roomId')->name('rooms.inventory');
             Route::post('/bookings/{bookingId}/decision', [HotelAdminController::class, 'decision'])->whereNumber('bookingId')->name('bookings.decision');
+        });
+        // An AI app asks to be connected by sign-in: the person approves here.
+        Route::get('/oauth/authorize', [\App\Http\Controllers\McpSignInController::class, 'show'])->middleware('throttle:30,1,mcp-approve-page')->name('mcp.authorize');
+        Route::post('/oauth/authorize', [\App\Http\Controllers\McpSignInController::class, 'decide'])->middleware('throttle:10,1,mcp-approve')->name('mcp.authorize.decide');
+        // Connect AI: a person's connected apps, own keys for POST /mcp above, and own templates.
+        Route::prefix('/connect-ai')->name('mcp.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\McpController::class, 'index'])->name('index');
+            Route::post('/keys', [\App\Http\Controllers\McpController::class, 'store'])->middleware('throttle:10,1,mcp-keys')->name('keys.store');
+            Route::delete('/keys/{id}', [\App\Http\Controllers\McpController::class, 'destroy'])->whereNumber('id')->name('keys.destroy');
+            Route::get('/templates/{id}', [\App\Http\Controllers\McpController::class, 'preview'])->whereUuid('id')->name('templates.preview');
+            Route::delete('/templates/{id}', [\App\Http\Controllers\McpController::class, 'destroyTemplate'])->whereUuid('id')->name('templates.destroy');
         });
         Route::get('/settings', [AccountSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings/profile', [AccountSettingsController::class, 'update'])->name('settings.profile');

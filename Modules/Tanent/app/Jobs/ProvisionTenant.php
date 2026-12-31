@@ -6,6 +6,8 @@ namespace Modules\Tanent\Jobs;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\UserTemplate;
+use App\Services\UserTemplateService;
 use App\Site\PresetInstaller;
 use App\Site\SitePresets;
 use App\Site\StarterContent;
@@ -17,6 +19,8 @@ use Illuminate\Database\Connection;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
 
@@ -88,8 +92,20 @@ class ProvisionTenant implements ShouldQueue
         if (! $templates->get($key, (string) $tenant->site_type)) {
             $key = (string) array_key_first($templates->allFor((string) $tenant->site_type));
         }
+        $options = ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail];
+        if (is_string($tenant->user_template_id ?? null)) {
+            // The owner's own template, still theirs. Gone or no longer usable: the gallery template of its look.
+            $own = UserTemplate::query()->where(['owner_id' => $tenant->owner_id, 'kind' => $tenant->site_type])->find($tenant->user_template_id);
+            try {
+                if ($own) {
+                    return app(UserTemplateService::class)->build($own, $options);
+                }
+            } catch (ValidationException|InvalidArgumentException $failure) {
+                Log::warning('A template a customer made is invalid; using the gallery template of its look', ['template' => $own->id, 'exception_type' => $failure::class]);
+            }
+        }
 
-        return app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, ['brand' => (string) $tenant->store_name, 'email' => $ownerEmail]);
+        return app(SitePresets::class)->buildOrFallback($key, (string) $tenant->site_type, $options);
     }
 
     /** Installs the preset, copies the template's pictures into the media library and adds the sample products or projects. */

@@ -165,3 +165,8 @@ Artisan::command('inventory:sync', function (\App\Services\Inventory\ChannelSync
     $this->info('Queued '.$sync->queueDue().' stores and marketplaces.');
 })->purpose('Look for marketplace orders and bring every connected store and marketplace in step with the shared stock');
 Schedule::command('inventory:sync')->everyFiveMinutes()->withoutOverlapping();
+
+Artisan::command('mcp:prune', function (\App\Services\Mcp\McpKeys $keys, \App\Services\Mcp\McpSignIn $signIn): void {
+    $this->info('Deleted '.$keys->prune().' lines of what connected AI apps did and '.$signIn->prune().' ended sign-in records.');
+})->purpose('Delete the activity of connected AI apps past its retention period, and ended sign-in codes and tokens');
+Schedule::command('mcp:prune')->dailyAt('03:50')->withoutOverlapping();

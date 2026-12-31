@@ -28,9 +28,9 @@ class StoreOrderRepository
      *
      * @return array{orders: \Illuminate\Contracts\Pagination\LengthAwarePaginator, counts: array<string, int>, oldestToPack: ?string}
      */
-    public function overview(Tenant $site, ?string $status, int $perPage = 20): array
+    public function overview(Tenant $site, ?string $status, int $perPage = 20, ?int $page = null): array
     {
-        return $this->within($site, function () use ($status, $perPage): array {
+        return $this->within($site, function () use ($status, $perPage, $page): array {
             $query = Order::query()
                 ->with(['customer:id,name,email', 'firstItem'])
                 ->withSum('items as units', 'quantity')
@@ -41,7 +41,7 @@ class StoreOrderRepository
             }
 
             return [
-                'orders' => $query->paginate($perPage)->withQueryString(),
+                'orders' => $query->paginate($perPage, page: $page)->withQueryString(),
                 'counts' => Order::query()->selectRaw('status, count(*) as total')->groupBy('status')
                     ->pluck('total', 'status')->map(static fn ($total): int => (int) $total)->all(),
                 'oldestToPack' => Order::query()->where('status', Order::STATUS_CONFIRMED)->min('created_at'),

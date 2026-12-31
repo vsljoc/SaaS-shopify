@@ -113,7 +113,7 @@
     @php($ribbon = $ribbon ?? ['back' => route('dashboard'), 'backLabel' => 'Back', 'use' => route($ctx->isStore() ? 'makecommerce' : 'makewebsite', ['template' => $manifest['key']]), 'useLabel' => 'Use this template'])
     <div class="sf-preview tpl-ribbon" role="region" aria-label="Template preview">
         <a class="tpl-ribbon__back" href="{{ $ribbon['back'] }}"><x-icon name="arrow-left" class="tpl-ribbon__icon" /><span class="tpl-ribbon__long">{{ $ribbon['backLabel'] }}</span><span class="tpl-ribbon__short">Back</span></a>
-        <p class="tpl-ribbon__text"><strong>{{ $manifest['name'] }}</strong><span class="tpl-ribbon__long"> · Preview with sample content</span><span class="tpl-ribbon__short"> · Sample</span></p>
+        <p class="tpl-ribbon__text"><strong>{{ $ribbon['name'] ?? $manifest['name'] }}</strong><span class="tpl-ribbon__long"> · Preview with sample content</span><span class="tpl-ribbon__short"> · Sample</span></p>
         @if ($ribbon['use'])<a class="tpl-ribbon__use" href="{{ $ribbon['use'] }}">{{ $ribbon['useLabel'] }}</a>@endif
     </div>
 @elseif ($ctx->preview && ! $ctx->editing)

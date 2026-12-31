@@ -282,6 +282,18 @@ systemctl enable --now studio-worker@database studio-worker@provisioning studio-
 sudo -u studio -H bash -c 'cd /srv/studio/app && php8.3 artisan up'
 ```
 
+### Sign-in for AI apps
+
+AI apps read under `/.well-known/` where to sign in. A server set up before this was added blocks that address, and a
+deploy does not change nginx. Add this line to `/etc/nginx/sites-available/studio`, above `location ~ /\. { deny all; }`:
+
+```nginx
+location ^~ /.well-known/ { try_files $uri /index.php?$query_string; }
+```
+
+Then run `nginx -t` and `systemctl reload nginx`. To check, `curl https://YOUR_HOST/.well-known/oauth-authorization-server`
+answers with JSON while *Connect AI* is switched on, and never with 403.
+
 Nginx serves only `public/` and only executes `index.php`; uploaded PHP files are
 not executable. Keep the dedicated FPM pool user `studio`; do not add other app
 users to the `studio` or `www-data` groups. The existing default Nginx site can

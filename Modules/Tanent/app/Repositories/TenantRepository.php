@@ -31,10 +31,10 @@ class TenantRepository implements TenantInterface
             ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'created_at']);
     }
 
-    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false): Tenant
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null): Tenant
     {
         try {
-            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey, $templateWorkspace) {
+            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey, $templateWorkspace, $userTemplateId) {
                 $id = (string) Str::uuid();
                 $domain = $slug.'.'.config('tenancy.platform_domain');
                 $workspace = Workspace::create([
@@ -66,6 +66,9 @@ class TenantRepository implements TenantInterface
                 $tenant->template_key = $templateKey;
                 if ($templateWorkspace) {
                     $tenant->template_workspace = true;
+                }
+                if ($userTemplateId !== null) {
+                    $tenant->user_template_id = $userTemplateId;
                 }
                 $tenant->save();
                 if ($tenant->domains()->getRelated()->newQuery()->whereRaw('lower(domain) = ?', [$domain])->exists()) {

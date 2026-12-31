@@ -147,6 +147,9 @@
                 @tool('wallet')
                 <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span></a>
                 @endtool
+                @tool('mcp')
+                <a class="nav-item" href="{{ route('mcp.index') }}" @if($nav === 'mcp') aria-current="page" @endif><x-icon name="globe" />Connect AI</a>
+                @endtool
             </nav>
             @if ($shellSites->isNotEmpty())
                 <div class="nav-group">

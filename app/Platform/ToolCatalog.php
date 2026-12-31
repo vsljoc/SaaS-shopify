@@ -138,6 +138,10 @@ final class ToolCatalog
             'parent' => 'wallet', 'label' => 'Withdrawals', 'routes' => ['wallet.withdraw'],
             'about' => 'New withdrawal requests. Requests already made stay in Wallet review.',
         ],
+        'mcp' => [
+            'group' => 'account', 'icon' => 'globe', 'label' => 'Connect AI', 'routes' => ['mcp.*', 'api.mcp', 'api.mcp.*'], 'starts_off' => true,
+            'about' => 'Customers connect their own AI app, such as Claude, to build their own sites and templates. Orders, inventory and wallet can only be read. Connected apps and keys stop answering while this is off and work again afterwards.',
+        ],
         'new' => [
             'group' => 'account', 'icon' => 'plus', 'label' => 'New site', 'about' => 'Starting another store or website. Sites that exist are not affected.',
             'routes' => ['makecommerce', 'makewebsite', 'buildecommerce', 'buildwebsite'], 'needs' => ['new.store', 'new.website'],

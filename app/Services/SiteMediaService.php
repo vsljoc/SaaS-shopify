@@ -49,15 +49,20 @@ class SiteMediaService
 
     public function upload(User $actor, Tenant $site, UploadedFile $file): array
     {
+        return $this->store($actor, $site, (string) @file_get_contents($file->getRealPath()), $file->getClientOriginalName());
+    }
+
+    /** Adds a picture from its bytes; anything that is not a picture is refused. */
+    public function store(User $actor, Tenant $site, string $raw, string $name, string $alt = ''): array
+    {
         SiteAccess::authorizeManage($actor, $site);
         $this->assertCentral();
-        $raw = @file_get_contents($file->getRealPath());
-        $stored = is_string($raw) ? $this->images->storeResponsive($raw, self::directory($site)) : null;
+        $stored = $this->images->storeResponsive($raw, self::directory($site));
         if ($stored === null) {
             throw ValidationException::withMessages(['file' => 'We could not read this picture. Choose a JPG, PNG or WebP file.']);
         }
         try {
-            $media = $this->media->create($site, $stored + ['alt' => '', 'name' => SiteMedia::cleanName($file->getClientOriginalName()), 'uploaded_by' => (int) $actor->getKey()]);
+            $media = $this->media->create($site, $stored + ['alt' => mb_substr($alt, 0, 200), 'name' => SiteMedia::cleanName($name), 'uploaded_by' => (int) $actor->getKey()]);
         } catch (Throwable $failure) {
             Storage::disk('public')->delete(array_values($stored['widths']));
             throw $failure;
