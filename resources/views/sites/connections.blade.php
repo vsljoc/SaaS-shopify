@@ -9,6 +9,7 @@
 <div class="page-head"><div><h1>Booking &amp; chat</h1><p>Let visitors of {{ $site->store_name }} book a time and chat with you. Changes show on the live site straight away; there is nothing to publish.</p></div></div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
+@tool('calendar')
 <section class="sheet cal-sheet">
     <h2>Booking pages</h2>
     @if ($pages->isEmpty())
@@ -38,7 +39,9 @@
     </form>
     @endif
 </section>
+@endtool
 
+@tool('ai.chatbot')
 <section class="sheet cal-sheet">
     <h2>Chatbot</h2>
     @if ($chat)
@@ -60,4 +63,5 @@
         <div class="cal-feed-apps">@foreach ($assistants as $a)<a class="btn btn--secondary" href="{{ route('ai.deployments.index', $a->id) }}">{{ $a->name }}</a>@endforeach</div>
     @endif
 </section>
+@endtool
 @endsection

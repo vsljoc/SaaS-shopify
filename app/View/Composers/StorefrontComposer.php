@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\View\Composers;
 
 use App\Services\CartService;
+use App\Services\ToolSwitches;
 use App\Site\Sections\RenderContext;
 use Illuminate\View\View;
 use Throwable;
@@ -26,7 +27,7 @@ final class StorefrontComposer
         $isStore = ($site->site_type ?? null) === 'ecommerce';
         $private = ! empty($data['preview']) || ($ctx instanceof RenderContext && ($ctx->preview || $ctx->demo || $ctx->editing));
         $count = 0;
-        if ($isStore && tenancy()->initialized && ! $private) {
+        if ($isStore && tenancy()->initialized && ! $private && app(ToolSwitches::class)->on('orders.checkout')) {
             try {
                 $count = $this->carts->itemCount(request());
             } catch (Throwable) {

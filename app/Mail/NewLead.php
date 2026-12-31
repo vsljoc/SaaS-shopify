@@ -30,7 +30,7 @@ class NewLead extends Mailable
         public readonly string $message,
         public readonly array $fields,
         public readonly string $sourceUrl,
-        public readonly string $inboxUrl,
+        public readonly ?string $inboxUrl,
         public readonly bool $hasPhoto = false,
     ) {}
 

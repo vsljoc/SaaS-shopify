@@ -647,7 +647,7 @@ class AiKnowledgeTest extends TestCase
         $service = app(\App\Services\Ai\WidgetDeployments::class);
         $service->save($this->owner, $this->assistantId, array_replace($this->deploymentData(), ['origin' => 'https://hotel.example']), $id);
         $d = DB::table('ai_deployments')->where('id', $id)->first();
-        $mock = \Mockery::mock(\App\Services\Ai\WidgetDeployments::class, [$this->knowledge, app(\App\Services\Ai\AiPlans::class)])->makePartial();
+        $mock = \Mockery::mock(\App\Services\Ai\WidgetDeployments::class, [$this->knowledge, app(\App\Services\Ai\AiPlans::class), app(\App\Services\ToolSwitches::class)])->makePartial();
         $mock->shouldReceive('records')->with('hotel.example')->once()->andReturn([['txt' => 'wrong-challenge']]);
         $this->app->instance(\App\Services\Ai\WidgetDeployments::class, $mock);
         $url = '/ai/assistants/'.$this->assistantId.'/deployments/'.$id.'/verify';

@@ -10,6 +10,7 @@
     <h2>Balance: ₹{{ number_format($account->balance_minor / 100, 2) }}</h2>
     <p>Security hold: ₹{{ number_format($account->security_fee_minor / 100, 2) }}. Available for ordinary withdrawal: ₹{{ number_format(max(0, $account->balance_minor - $account->security_fee_minor) / 100, 2) }}.</p>
 </section>
+@tool('wallet.deposit')
 <section class="sheet" aria-labelledby="add-money-title">
     <h2 id="add-money-title">Add money</h2>
     <form method="POST" action="{{ route('wallet.deposit') }}">@csrf
@@ -19,6 +20,8 @@
     </form>
     <p>Your balance updates after payment confirmation.</p>
 </section>
+@endtool
+@tool('wallet.withdraw')
 <section class="sheet" aria-labelledby="withdraw-title">
     <h2 id="withdraw-title">Request withdrawal</h2>
     <form method="POST" action="{{ route('wallet.withdraw') }}">@csrf
@@ -31,6 +34,7 @@
         <button class="btn" type="submit">Request withdrawal</button>
     </form>
 </section>
+@endtool
 <section class="sheet"><h2>Recent activity</h2>
     <h3>Deposits</h3><ul>@forelse ($deposits as $deposit)<li>₹{{ number_format($deposit->amount_minor / 100, 2) }} · {{ $deposit->status }} · {{ $deposit->created_at }}</li>@empty<li>No deposits yet.</li>@endforelse</ul>
     <h3>Withdrawals</h3><ul>@forelse ($withdrawals as $withdrawal)<li>₹{{ number_format($withdrawal->amount_minor / 100, 2) }} · {{ $withdrawal->kind }} · {{ $withdrawal->status }} · {{ $withdrawal->created_at }}</li>@empty<li>No withdrawals yet.</li>@endforelse</ul>

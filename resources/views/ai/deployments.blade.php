@@ -1,8 +1,8 @@
 @extends('layouts.admin', ['nav' => 'ai-assistants'])
 @section('title', 'Deployments · '.$assistant->name)
 @section('content')
-<div class="page-head"><div><a href="{{ route('ai.playground.index', $assistant->id) }}">← Playground</a><h1>{{ $assistant->name }} deployments</h1><p>Add a chatbot to your website. Visitors can use only published public knowledge. Chats are answered in the <a href="{{ route('ai.inbox.index', ['workspace' => $assistant->workspace_id]) }}">chat inbox</a>.</p></div></div>
-<section class="sheet ai-settings"><h2>Connect your website</h2><p><strong>A site you built here:</strong> choose it below, enable chat and save. The chatbot appears on the site by itself.</p><p><strong>Any other website:</strong> register its exact HTTPS address, verify the DNS record, then enable chat and copy the script. Subdomains such as www are separate addresses.</p><p>Chat uses the latest published public release.</p><p>Visitor requests use workspace credits at platform model rates; individual user discounts do not apply. Failed provider attempts release credits but still consume their estimated spending allowance to limit abuse.</p><p class="hint">Platform ceilings: {{ config('ai_widget.workspace_daily_credits') }} credits/workspace/day, {{ config('ai_widget.workspace_monthly_credits') }}/month, {{ config('ai_widget.request_credits') }}/request. Up to {{ config('ai_widget.concurrent_requests') }} simultaneous requests. Budget periods use {{ config('app.timezone') }}. Domain restrictions do not authenticate visitors.</p></section>
+<div class="page-head"><div>@tool('ai.playground') <a href="{{ route('ai.playground.index', $assistant->id) }}">← Playground</a> @else <a href="{{ route('ai.assistants.index', ['workspace' => $assistant->workspace_id]) }}">← AI assistants</a> @endtool <h1>{{ $assistant->name }} deployments</h1><p>Add a chatbot to your website. Visitors can use only published public knowledge. @tool('inbox') Chats are answered in the <a href="{{ route('ai.inbox.index', ['workspace' => $assistant->workspace_id]) }}">chat inbox</a>. @endtool </p></div></div>
+<section class="sheet ai-settings"><h2>Connect your website</h2>@tool('connections') <p><strong>A site you built here:</strong> choose it below, enable chat and save. The chatbot appears on the site by itself.</p> @endtool<p><strong>Any other website:</strong> register its exact HTTPS address, verify the DNS record, then enable chat and copy the script. Subdomains such as www are separate addresses.</p><p>Chat uses the latest published public release.</p><p>Visitor requests use workspace credits at platform model rates; individual user discounts do not apply. Failed provider attempts release credits but still consume their estimated spending allowance to limit abuse.</p><p class="hint">Platform ceilings: {{ config('ai_widget.workspace_daily_credits') }} credits/workspace/day, {{ config('ai_widget.workspace_monthly_credits') }}/month, {{ config('ai_widget.request_credits') }}/request. Up to {{ config('ai_widget.concurrent_requests') }} simultaneous requests. Budget periods use {{ config('app.timezone') }}. Domain restrictions do not authenticate visitors.</p></section>
 @include('partials.old-input') @include('partials.form-errors', ['form' => null])
 @foreach($deployments->concat([null]) as $d)
 <section class="sheet ai-settings"><h2>{{ $d?->name ?? 'New deployment' }}</h2>
@@ -49,7 +49,7 @@
 </fieldset>
 @php($quick = $d ? \App\Services\Ai\WebChats::quickReplies($d) : \App\Services\Ai\WebChats::defaultQuickReplies())
 <fieldset class="ai-setting-card"><legend>Chat</legend>
-<p><input type="hidden" name="ai_replies" value="0"><label><input type="checkbox" name="ai_replies" value="1" @checked($d?->ai_replies ?? true)> The AI answers first. Visitors can always ask for a person, and the chat goes to your team when the AI has no answer.</label></p>
+<p><input type="hidden" name="ai_replies" value="0"><label><input type="checkbox" name="ai_replies" value="1" @checked($d?->ai_replies ?? true)> The AI answers first. @tool('inbox') Visitors can always ask for a person, and the chat goes to your team when the AI has no answer. @else Chats cannot go to your team right now, because the chat inbox is switched off. @endtool </label></p>
 <div class="ai-form-grid">
 @foreach (['ask_name' => 'Ask for the visitor\'s name', 'ask_email' => 'Ask for the visitor\'s email', 'ask_phone' => 'Ask for the visitor\'s phone number'] as $field => $label)
 <label>{{ $label }}<select class="input" name="{{ $field }}">@foreach (\App\Services\Ai\WebChats::ASK as $value => $text)<option value="{{ $value }}" @selected(($d?->{$field} ?? ($field === 'ask_phone' ? 'off' : 'optional')) === $value)>{{ $text }}</option>@endforeach</select></label>
@@ -82,8 +82,11 @@
 @endfor
 </div>
 </fieldset>
-<fieldset class="ai-setting-card"><legend>Booking</legend>
 @php($bookingValue = $d?->booking_event_type_id ? 'type:'.$d->booking_page_id.':'.$d->booking_event_type_id : ($d?->booking_page_id ? 'page:'.$d->booking_page_id : ''))
+@if (! app(\App\Services\ToolSwitches::class)->on('calendar'))
+<input type="hidden" name="booking" value="{{ $bookingValue }}">
+@else
+<fieldset class="ai-setting-card"><legend>Booking</legend>
 <label>“Book a time” opens<select class="input" name="booking">
 <option value="">No booking button</option>
 @foreach ($bookingPages as $bp)
@@ -95,13 +98,14 @@
 </select></label>
 <p class="hint">Visitors get a “Book a time” button, and asking to book (“can I book a call?”) shows it straight away without using AI credits. Their name and email are filled in for them. Bookings made from the chat appear in it. You can also add a quick reply that opens the booking page.@if ($bookingPages->isEmpty()) Create a booking page in Calendar first.@endif</p>
 </fieldset>
+@endif
 @php($hrs = is_string($d?->hours) ? json_decode($d->hours, true) : null)
 <fieldset class="ai-setting-card ai-hours"><legend>Business hours</legend>
 <p><input type="hidden" name="hours_enabled" value="0"><label><input type="checkbox" name="hours_enabled" value="1" @checked($hrs !== null || $d?->schedule_id)> Set the hours your team answers chats</label></p>
 <p class="hint">Outside these hours the AI still replies. When a visitor asks for a person, they see your offline message with the hours instead, at most once every {{ \App\Services\Ai\BusinessHours::OFFLINE_GAP_HOURS }} hours.</p>
 @if ($schedules->isNotEmpty())
 <label>Which hours<select class="input" name="hours_schedule" data-chat-hours><option value="">Hours set here, only for this chatbot</option>@foreach ($schedules as $s)<option value="{{ $s->id }}" @selected((int) $d?->schedule_id === $s->id)>Calendar: {{ $s->name }}{{ $schedules->pluck('user_id')->unique()->count() > 1 ? ' · '.$s->user?->name : '' }} ({{ $s->timezone }})</option>@endforeach</select></label>
-<p class="hint">Calendar hours come from <a href="{{ route('calendar.availability', ['workspace' => $assistant->workspace_id]) }}">your availability</a>. Change them once and the chatbot follows, special dates included. Personal days off do not close the chat.</p>
+<p class="hint">Calendar hours come from @tool('calendar') <a href="{{ route('calendar.availability', ['workspace' => $assistant->workspace_id]) }}">your availability</a>. @else your availability. @endtool  Change them once and the chatbot follows, special dates included. Personal days off do not close the chat.</p>
 @endif
 <div data-chat-own-hours>
 <label>Time zone<select class="input" name="timezone">@foreach (\DateTimeZone::listIdentifiers() as $tz)<option value="{{ $tz }}" @selected(($d?->timezone ?? 'Asia/Kolkata') === $tz)>{{ $tz }}</option>@endforeach</select></label>

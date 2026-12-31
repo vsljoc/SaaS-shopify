@@ -51,10 +51,10 @@
                             <div class="grow"><strong>Products</strong><span class="sub">Shoppers need something to add to their cart.</span></div>
                             @if ($setup['publishedProducts'] > 0)
                                 <span class="badge badge--ok">{{ $setup['publishedProducts'] }} published</span>
-                                <a class="btn btn--secondary btn--sm" href="{{ route('sites.products', $tenant->id) }}">Products</a>
+                                @tool('products') <a class="btn btn--secondary btn--sm" href="{{ route('sites.products', $tenant->id) }}">Products</a> @endtool
                             @else
                                 <span class="badge">None published</span>
-                                <a class="btn btn--sm" href="{{ route('sites.products', $tenant->id) }}">Add products</a>
+                                @tool('products') <a class="btn btn--sm" href="{{ route('sites.products', $tenant->id) }}">Add products</a> @endtool
                             @endif
                         </li>
                         <li>
@@ -64,12 +64,12 @@
                             @else
                                 <span class="badge badge--warn">Not published</span>
                             @endif
-                            <a class="btn btn--secondary btn--sm" href="{{ route('sites.design', $tenant->id) }}">Open design</a>
+                            @tool('design') <a class="btn btn--secondary btn--sm" href="{{ route('sites.design', $tenant->id) }}">Open design</a> @endtool
                         </li>
                         <li>
                             <div class="grow"><strong>Payments</strong><span class="sub">Cash on delivery and the test gateway work without any setup.</span></div>
                             <span class="badge badge--ok">Ready</span>
-                            <a class="btn btn--secondary btn--sm" href="{{ route('admin.payment-settings', $tenant->id) }}">Review</a>
+                            @tool('payments') <a class="btn btn--secondary btn--sm" href="{{ route('admin.payment-settings', $tenant->id) }}">Review</a> @endtool
                         </li>
                     </ul>
                 </div>

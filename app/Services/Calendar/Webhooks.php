@@ -9,6 +9,7 @@ use App\Mail\CalendarWebhookDisabledMail;
 use App\Models\Calendar\Booking;
 use App\Models\User;
 use App\Services\Ai\AiPlans;
+use App\Services\ToolSwitches;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -60,7 +61,7 @@ final class Webhooks
 
     public function enabled(string $workspace): bool
     {
-        return $this->plans->limit($workspace, self::FEATURE) > 0;
+        return app(ToolSwitches::class)->on('calendar.api') && $this->plans->limit($workspace, self::FEATURE) > 0;
     }
 
     // ---- Recording ----------------------------------------------------------------------------

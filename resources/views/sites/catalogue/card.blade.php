@@ -24,7 +24,7 @@
     }
     // A product the owner marked featured carries the site style's own label ("Top seller").
     $featuredLabel = is_string($siteStyle['featured_label'] ?? null) && $siteStyle['featured_label'] !== '' && ! empty($card['featured']) ? $siteStyle['featured_label'] : null;
-    $quick = ($siteStyle['quick_add'] ?? false) === true && $ctx->isStore() && $card['stock'] !== 'out';
+    $quick = ($siteStyle['quick_add'] ?? false) === true && $ctx->isStore() && $card['stock'] !== 'out' && app(\App\Services\ToolSwitches::class)->on('orders.checkout');
     $inertCard = $ctx->demo || $ctx->editing || $ctx->preview;
 @endphp
 <li><article class="sf-card{{ $quick ? ' sf-card--quick' : '' }}">

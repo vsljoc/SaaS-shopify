@@ -177,7 +177,7 @@ final class LeadService
             fields: $lead->fields,
             sourceUrl: $lead->source_url,
             // The inbox lives on the central host, not on the site's own address.
-            inboxUrl: rtrim((string) config('app.url'), '/').route('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id], false),
+            inboxUrl: app(ToolSwitches::class)->on('leads') ? rtrim((string) config('app.url'), '/').route('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id], false) : null,
             hasPhoto: $lead->attachment !== null,
         );
         defer(fn () => rescue(fn () => app(SiteMailService::class)->send($site, $to, $mail)));

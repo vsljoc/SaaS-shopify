@@ -31,11 +31,9 @@
         [$bg, $ink] = $markPairs[abs(crc32((string) $s->id)) % count($markPairs)];
         return 'background:'.$bg.';color:'.$ink;
     };
-    // Drawn like <x-icon> (24px grid, 1.7 stroke); the shared icon set has no van.
-    $shippingIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h10v9.5h-10z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>';
-    $siteHome = fn ($s) => $s->status === 'active'
-        ? ($s->site_type === 'ecommerce' ? route('admin.orders.index', $s->id) : (\App\Services\HotelBookingService::isHotelSite($s) ? route('sites.hotels.index', $s->id) : route('sites.projects', $s->id)))
-        : route('sites.provisioning', $s->id);
+    // Items the platform owner switched off are left out below with @tool (Platform → Sidebar & tools).
+    $siteHome = fn ($s) => app(\App\Services\ToolSwitches::class)->siteHome($s);
+    $newSite = route(app(\App\Services\ToolSwitches::class)->on('new.store') ? 'makecommerce' : 'makewebsite');
 @endphp
 <!doctype html>
 <html lang="en">
@@ -66,32 +64,59 @@
                     @if ($shellSites->count() > 1)<hr>@endif
                     <a role="menuitem" href="{{ route('dashboard') }}"><x-icon name="sites" />All sites</a>
                     @can('provision-tenant')
-                        <a role="menuitem" href="{{ route('makecommerce') }}"><x-icon name="plus" />New site</a>
+                        @tool('new')
+                            <a role="menuitem" href="{{ $newSite }}"><x-icon name="plus" />New site</a>
+                        @endtool
                     @endcan
                 </div>
             </details>
 
             <nav class="nav-group" aria-label="{{ $shellSite->store_name }}">
                 @if ($isStore)
+                    @tool('orders')
                     <a class="nav-item" href="{{ route('admin.orders.index', $shellSite->id) }}" @if($nav === 'orders') aria-current="page" @endif><x-icon name="orders" />Orders @if(($navCounts['orders'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['orders'] }} {{ \Illuminate\Support\Str::plural('order', $navCounts['orders']) }} need action">{{ $navCounts['orders'] }}</span>@endif</a>
+                    @endtool
+                    @tool('products')
                     <a class="nav-item" href="{{ route('sites.products', $shellSite->id) }}" @if($nav === 'products') aria-current="page" @endif><x-icon name="products" />Products</a>
+                    @endtool
+                    @tool('categories')
                     <a class="nav-item" href="{{ route('sites.categories', $shellSite->id) }}" @if($nav === 'categories') aria-current="page" @endif><x-catalogue-icon name="categories" />Categories</a>
+                    @endtool
+                    @tool('collections')
                     <a class="nav-item" href="{{ route('sites.collections', $shellSite->id) }}" @if($nav === 'collections') aria-current="page" @endif><x-catalogue-icon name="collections" />Collections</a>
+                    @endtool
+                    @tool('payments')
                     <a class="nav-item" href="{{ route('admin.payment-settings', $shellSite->id) }}" @if($nav === 'payments') aria-current="page" @endif><x-icon name="payments" />Payments</a>
-                    @if (app('router')->has('admin.shipping-settings'))
-                        <a class="nav-item" href="{{ route('admin.shipping-settings', $shellSite->id) }}" @if($nav === 'shipping') aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
-                    @endif
+                    @endtool
+                    @tool('shipping')
+                        <a class="nav-item" href="{{ route('admin.shipping-settings', $shellSite->id) }}" @if($nav === 'shipping') aria-current="page" @endif><x-icon name="shipping" />Shipping</a>
+                    @endtool
                 @elseif ($isHotel)
+                    @tool('hotels')
                     <a class="nav-item" href="{{ route('sites.hotels.index', $shellSite->id) }}" @if($nav === 'hotels') aria-current="page" @endif><x-icon name="sites" />Hotels &amp; bookings</a>
+                    @endtool
                 @else
+                    @tool('projects')
                     <a class="nav-item" href="{{ route('sites.projects', $shellSite->id) }}" @if($nav === 'projects') aria-current="page" @endif><x-icon name="projects" />Projects</a>
+                    @endtool
                 @endif
+                @tool('leads')
                 <a class="nav-item" href="{{ route('sites.leads', $shellSite->id) }}" @if($nav === 'leads') aria-current="page" @endif><x-icon name="mail" />Leads @if(($navCounts['leads'] ?? 0) > 0)<span class="count" aria-label="{{ $navCounts['leads'] }} new {{ \Illuminate\Support\Str::plural('message', $navCounts['leads']) }}">{{ $navCounts['leads'] }}</span>@endif</a>
+                @endtool
+                @tool('email')
                 <a class="nav-item" href="{{ route('sites.email.edit', $shellSite->id) }}" @if($nav === 'email') aria-current="page" @endif><x-icon name="mail" />Email settings</a>
+                @endtool
+                @tool('connections')
                 <a class="nav-item" href="{{ route('sites.connections.edit', $shellSite->id) }}" @if($nav === 'connections') aria-current="page" @endif><x-icon name="calendar" />Booking &amp; chat</a>
+                @endtool
+                @tool('design')
                 <a class="nav-item" href="{{ route('sites.design', $shellSite->id) }}" @if($nav === 'design') aria-current="page" @endif><x-icon name="design" />Design</a>
+                @endtool
+                @tool('team')
                 <a class="nav-item" href="{{ route('sites.team', $shellSite->id) }}" @if($nav === 'team') aria-current="page" @endif><x-icon name="team" />Team @cannot('invite', $shellSite)<span class="nav-note">Owner only</span>@endcannot</a>
-                @if ($isLive === false)
+                @endtool
+                @if (! app(\App\Services\ToolSwitches::class)->on('live_link'))
+                @elseif ($isLive === false)
                     <span class="nav-item nav-item--off" aria-disabled="true"><x-icon name="external" />View live site<span class="nav-note">Not live</span></span>
                 @else
                     <a class="nav-item" href="{{ $shellSite->publicUrl() }}" target="_blank" rel="noopener"><x-icon name="external" />View live site<span class="sr-only"> (opens in a new tab)</span></a>
@@ -99,14 +124,26 @@
             </nav>
         @else
             <nav class="nav-group" aria-label="Account">
+                @tool('calendar')
                 <a class="nav-item" href="{{ route('calendar.bookings.index') }}" @if(str_starts_with((string) $nav, 'calendar')) aria-current="page" @endif><x-icon name="calendar" />Calendar &amp; bookings</a>
+                @endtool
+                @tool('ai')
                 <a class="nav-item" href="{{ route('ai.assistants.index') }}" @if($nav === 'ai-assistants') aria-current="page" @endif><x-icon name="design" />AI assistants</a>
+                @endtool
+                @tool('inbox')
                 <a class="nav-item" href="{{ route('ai.inbox.index') }}" @if($nav === 'ai-inbox') aria-current="page" @endif><x-icon name="chat" />Chat inbox<span class="nav-badge" data-inbox-count="{{ route('ai.inbox.count') }}" hidden></span></a>
+                @endtool
+                @tool('credits')
                 <a class="nav-item" href="{{ route('ai.usage') }}" @if($nav === 'ai-usage') aria-current="page" @endif><x-icon name="design" />AI credits &amp; usage</a>
+                @endtool
                 <a class="nav-item" href="{{ route('dashboard') }}" @if($nav === 'sites') aria-current="page" @endif><x-icon name="sites" />Your sites</a>
                 <a class="nav-item" href="{{ route('settings.edit') }}" @if($nav === 'settings') aria-current="page" @endif><x-icon name="user" />Account settings</a>
+                @tool('billing')
                 <a class="nav-item" href="{{ route('billing.index') }}" @if($nav === 'billing') aria-current="page" @endif><x-icon name="plans" />Billing &amp; plan</a>
+                @endtool
+                @tool('wallet')
                 <a class="nav-item" href="{{ route('wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span></a>
+                @endtool
             </nav>
             @if ($shellSites->isNotEmpty())
                 <div class="nav-group">
@@ -122,15 +159,14 @@
             <nav class="nav-group" aria-label="Platform">
                 <p class="nav-group__label">Platform</p>
                 @can('manage-billing-catalog')
+                <a class="nav-item" href="{{ route('platform.tools') }}" @if($nav === 'tools') aria-current="page" @endif><x-icon name="switches" />Sidebar &amp; tools</a>
                 <a class="nav-item" href="{{ route('platform.plans.index') }}" @if($nav === 'plans') aria-current="page" @endif><x-icon name="plans" />Plans</a>
                 <a class="nav-item" href="{{ route('platform.wallet.index') }}" @if($nav === 'wallet') aria-current="page" @endif><x-icon name="payments" />Wallet review</a>
                 @endcan
                 @can('manage-templates')
                 <a class="nav-item" href="{{ route('platform.templates.index') }}" @if($nav === 'templates') aria-current="page" @endif><x-icon name="templates" />Templates</a>
                 @if (auth()->user()?->isSuperAdmin())<a class="nav-item" href="{{ route('platform.ai.index') }}" @if($nav === 'editor-ai') aria-current="page" @endif><x-icon name="design" />AI providers &amp; credits</a>@endif
-                @if (app('router')->has('platform.shipping'))
-                <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif>{!! $shippingIcon !!}Shipping</a>
-                @endif
+                <a class="nav-item" href="{{ route('platform.shipping') }}" @if($nav === 'shipping' && ! $shellSite) aria-current="page" @endif><x-icon name="shipping" />Shipping</a>
                 @endcan
             </nav>
         @endif
@@ -144,9 +180,11 @@
             </div>
         @else
             @can('provision-tenant')
+                @tool('new')
                 <div class="app-side__foot">
-                    <a class="btn btn--secondary btn--block" href="{{ route('makecommerce') }}"><x-icon name="plus" />New site</a>
+                    <a class="btn btn--secondary btn--block" href="{{ $newSite }}"><x-icon name="plus" />New site</a>
                 </div>
+                @endtool
             @endcan
         @endif
     </aside>

@@ -7,6 +7,7 @@ namespace App\Services\Ai;
 use App\Models\Calendar\BookingAttendee;
 use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\EventType;
+use App\Services\ToolSwitches;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -67,7 +68,7 @@ final class ChatBooking
     /** @return array{0: BookingPage, 1: ?EventType}|null the live booking target of a chatbot */
     public function target(object $deployment): ?array
     {
-        if (empty($deployment->booking_page_id)) {
+        if (empty($deployment->booking_page_id) || ! app(ToolSwitches::class)->on('calendar')) {
             return null;
         }
         $page = BookingPage::query()->where(['id' => $deployment->booking_page_id, 'workspace_id' => $deployment->workspace_id, 'is_active' => true])->first();

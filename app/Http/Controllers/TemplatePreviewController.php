@@ -47,14 +47,15 @@ class TemplatePreviewController extends Controller
             $site->site_type = 'dynamic_website';
             $site->template_key = $key;
             $site->store_name = $key === 'hotel-house-of-noor' ? 'House of Noor' : 'Grand Atlas';
+            $new = app(\App\Services\ToolSwitches::class)->on('new.website');
             $backUrl = $request->query('from') === 'console' && $request->user()?->can('manage-templates')
-                ? route('platform.templates.show', ['template' => $key]) : route('makewebsite');
+                ? route('platform.templates.show', ['template' => $key]) : route($new ? 'makewebsite' : 'dashboard');
 
             return view('sites.hotel-public', HotelDemo::data() + [
                 'site' => $site, 'filters' => [], 'preview' => true,
                 'palette' => $key === 'hotel-house-of-noor' ? 'amber' : 'gold',
                 'backUrl' => $backUrl,
-                'useUrl' => route('makewebsite', ['template' => $key]),
+                'useUrl' => $new ? route('makewebsite', ['template' => $key]) : null,
             ]);
         }
         $category = $template['category'];
@@ -135,7 +136,7 @@ class TemplatePreviewController extends Controller
     private function managedSite(Request $request, string $category): ?Tenant
     {
         $siteId = $request->query('site');
-        if ($request->query('from') !== 'editor' || ! is_string($siteId) || ! Str::isUuid($siteId)) {
+        if ($request->query('from') !== 'editor' || ! is_string($siteId) || ! Str::isUuid($siteId) || ! app(\App\Services\ToolSwitches::class)->on('design')) {
             return null;
         }
         $site = Tenant::query()->find($siteId);
@@ -143,7 +144,7 @@ class TemplatePreviewController extends Controller
         return $site && $site->site_type === $category && $request->user()?->can('manage', $site) ? $site : null;
     }
 
-    /** @return array{back: string, backLabel: string, use: string, useLabel: string} */
+    /** @return array{back: string, backLabel: string, use: ?string, useLabel: ?string} */
     private function ribbon(Request $request, string $key, string $category, array $template): array
     {
         if ($request->query('from') === 'console' && $request->user()?->can('manage-templates')) {
@@ -164,6 +165,9 @@ class TemplatePreviewController extends Controller
             ];
         }
         $create = $category === 'ecommerce' ? 'makecommerce' : 'makewebsite';
+        if (app(\App\Services\ToolSwitches::class)->blocking($create) !== null) {
+            return ['back' => route('dashboard'), 'backLabel' => 'Back to your sites', 'use' => null, 'useLabel' => null];
+        }
 
         return [
             'back' => route($create), 'backLabel' => 'Back to templates',

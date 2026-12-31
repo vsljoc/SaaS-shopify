@@ -30,7 +30,7 @@ final class SiteConnections
     /** Remembers which site a visitor came from, so the booking page can lead back to it. */
     public const SESSION_KEY = 'booking_from_site';
 
-    public function __construct(private readonly CalendarAccess $access) {}
+    public function __construct(private readonly CalendarAccess $access, private readonly ToolSwitches $tools) {}
 
     private function db(): Connection
     {
@@ -181,6 +181,9 @@ final class SiteConnections
     /** Live booking pages of a site with the meeting types visitors may see. */
     public function publicPages(Tenant $site): Collection
     {
+        if (! $this->tools->on('connections') || ! $this->tools->on('calendar')) {
+            return collect();
+        }
         $ids = $this->linksOf($site)->pluck('booking_page_id');
         if ($ids->isEmpty()) {
             return collect();
@@ -200,12 +203,16 @@ final class SiteConnections
      */
     public function widgets(Tenant $site): array
     {
+        if (! $this->tools->on('connections')) {
+            return ['button' => null, 'chat' => null];
+        }
         try {
-            $link = $this->db()->table('cal_booking_page_sites as l')->join('cal_booking_pages as p', 'p.id', '=', 'l.booking_page_id')
+            $link = ! $this->tools->on('calendar') ? null : $this->db()->table('cal_booking_page_sites as l')->join('cal_booking_pages as p', 'p.id', '=', 'l.booking_page_id')
                 ->where('l.tenant_id', $site->getKey())->where('l.show_button', true)->where('p.is_active', true)->first(['p.slug', 'l.button_label', 'l.button_side']);
-            $chat = $this->db()->table('ai_deployments as d')->join('ai_assistants as a', 'a.id', '=', 'd.assistant_id')
+            $chat = ! $this->tools->on('ai.chatbot') ? null : $this->db()->table('ai_deployments as d')->join('ai_assistants as a', 'a.id', '=', 'd.assistant_id')
                 ->where('d.tenant_id', $site->getKey())->where('d.enabled', true)->whereNotNull('d.verified_at')
-                ->where('a.active', true)->where('a.suspended', false)->whereNotNull('a.active_release_id')->first(['d.id', 'd.position']);
+                ->where('a.active', true)->where('a.suspended', false)->whereNotNull('a.active_release_id')
+                ->when(! $this->tools->on('inbox'), fn ($q) => $q->where('d.ai_replies', true))->first(['d.id', 'd.position']);
         } catch (Throwable $e) {
             report($e);
 

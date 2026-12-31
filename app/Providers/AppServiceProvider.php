@@ -28,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
         // current site's media library.
         $this->app->singleton(\App\Site\Sections\Registry::class);
         $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
+        // Which tools are on is read once per request or queued job.
+        $this->app->scoped(\App\Services\ToolSwitches::class);
         // Templates are read from the central table once per request or queued job.
         $this->app->scoped(\App\Site\TemplateRegistry::class);
     }
@@ -39,6 +41,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Tenancy rewrites asset() to per-tenant storage on site hosts; built CSS/JS are global.
         \Illuminate\Support\Facades\Vite::createAssetPathsUsing(static fn (string $path, ?bool $secure = null): string => global_asset($path));
+        // @tool('calendar') … @endtool: only while the tool is on (Platform → Sidebar & tools).
+        \Illuminate\Support\Facades\Blade::if('tool', static fn (string $key): bool => app(\App\Services\ToolSwitches::class)->on($key));
         View::composer('layouts.admin', AdminShellComposer::class);
         View::composer('layouts.storefront', StorefrontComposer::class);
 

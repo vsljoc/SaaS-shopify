@@ -32,7 +32,7 @@
     <ul class="cal-people">
     @foreach ($booking->attendees as $a)
         <li @class(['is-off' => $a->status === 'cancelled'])>
-            <span class="cal-wrap"><strong>@if ($a->contact_id && $canSeeContacts)<a class="link" href="{{ route('calendar.contacts.show', $a->contact_id) }}">{{ $a->name }}</a>@else{{ $a->name }}@endif</strong> <a href="mailto:{{ $a->email }}">{{ $a->email }}</a>@if($a->phone) · <a href="tel:{{ preg_replace('/[^0-9+]/', '', $a->phone) }}">{{ $a->phone }}</a>@endif</span>
+            <span class="cal-wrap"><strong>@if ($a->contact_id && $canSeeContacts && app(\App\Services\ToolSwitches::class)->on('calendar.contacts'))<a class="link" href="{{ route('calendar.contacts.show', $a->contact_id) }}">{{ $a->name }}</a>@else{{ $a->name }}@endif</strong> <a href="mailto:{{ $a->email }}">{{ $a->email }}</a>@if($a->phone) · <a href="tel:{{ preg_replace('/[^0-9+]/', '', $a->phone) }}">{{ $a->phone }}</a>@endif</span>
             @if ($a->status === 'cancelled')<span class="badge">Cancelled</span>@endif
             <span class="hint">Their time zone: {{ $a->timezone }}</span>
             @if ($booking->room_name)

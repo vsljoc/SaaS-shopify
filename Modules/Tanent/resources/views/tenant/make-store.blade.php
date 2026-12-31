@@ -17,6 +17,7 @@
     $labels = ['template_key' => 'Template', 'store_name' => $nameLabel, 'domain' => 'Address'];
     $failed = array_values(array_filter(array_keys($labels), fn ($field) => $errors->has($field)));
     $nameError = $errors->first('store_name');
+    $tools = app(\App\Services\ToolSwitches::class);
     $domainError = $errors->first('domain');
     $typedDomain = is_string(old('domain')) ? old('domain') : '';
     $typedName = is_string(old('store_name')) ? old('store_name') : '';
@@ -28,10 +29,12 @@
     <h1>Create a new {{ $noun }}</h1>
     <p class="lead">Pick a template and an address. Setup takes about a minute, then you make it yours in the editor.</p>
 
+    @if ($tools->on('new.store') && $tools->on('new.website'))
     <nav class="kind-switch" aria-label="Kind of site">
         <a href="{{ route('makecommerce') }}" @if ($commerce) aria-current="page" @endif><strong>Online store</strong><span>Products, cart and orders</span></a>
         <a href="{{ route('makewebsite') }}" @unless ($commerce) aria-current="page" @endunless><strong>Business website</strong><span>Services, projects and contact</span></a>
     </nav>
+    @endif
 
     <section class="wizard__card" aria-label="Find templates">
         <nav class="template-categories" aria-label="Template categories">

@@ -12,6 +12,7 @@ use App\Services\Ai\WebChats;
 use App\Services\Ai\WidgetDeployments;
 use App\Services\Ai\WidgetLook;
 use App\Services\SiteConnections;
+use App\Services\ToolSwitches;
 use Illuminate\Http\Request;
 
 class AiDeploymentController extends Controller
@@ -23,7 +24,7 @@ class AiDeploymentController extends Controller
         $a = $knowledge->assistant($r->user(), $assistant);
         $deployments = $this->db()->table('ai_deployments')->where('assistant_id', $assistant)->orderBy('created_at')->get();
         // A colleague may have chosen a site this person does not manage; it stays selectable for that chatbot.
-        $sites = $connections->sites($r->user())->concat(Tenant::query()->whereIn('id', $deployments->pluck('tenant_id')->filter())->get())->unique('id')->values();
+        $sites = (app(ToolSwitches::class)->on('connections') ? $connections->sites($r->user()) : collect())->concat(Tenant::query()->whereIn('id', $deployments->pluck('tenant_id')->filter())->get())->unique('id')->values();
 
         return response()->view('ai.deployments', ['assistant' => $a, 'deployments' => $deployments, 'sites' => $sites,
             'schedules' => Schedule::query()->where('workspace_id', $a->workspace_id)->with('user:id,name')->orderByDesc('is_default')->orderBy('name')->get(),

@@ -45,7 +45,9 @@
     <h2 id="bill-wallet">Wallet</h2>
     <p class="bill-big">{{ $money($spendable) }}</p>
     <p class="hint">Available to spend. Balance {{ $money((int) $account->balance_minor) }}, of which {{ $money((int) $account->security_fee_minor) }} is the security hold.</p>
+    @tool('wallet.deposit')
     <a class="btn btn--secondary" href="{{ route('wallet.index') }}">Add money</a>
+    @endtool
 </section>
 @endif
 
@@ -53,7 +55,9 @@
     <h2 id="bill-ai">AI credits</h2>
     <p class="bill-big">{{ $ai['available'] }}</p>
     <p class="hint">Available now{{ $ai['reserved'] !== '0' ? ', '.$ai['reserved'].' held for replies in progress' : '' }}.</p>
+    @tool('credits')
     <a class="btn btn--secondary" href="{{ route('ai.usage', ['workspace' => $workspace->id]) }}">See usage</a>
+    @endtool
 </section>
 </div>
 
@@ -89,9 +93,10 @@
     @foreach ($catalog as $p)
         <article class="bill-plan" aria-labelledby="plan-{{ $p->id }}">
             <h3 id="plan-{{ $p->id }}">{{ $p->name }}</h3>
+            @php($included = $p->features->reject(fn ($f) => app(\App\Services\ToolSwitches::class)->hidesFeature($f->feature_key))->values())
             <ul class="bill-plan__features">
-                @foreach ($p->features->take(8) as $f)<li>{{ \App\Billing\FeatureCatalog::label($f->feature_key) }}@if ($f->limit_quantity !== null && \App\Billing\FeatureCatalog::unit($f->feature_key)): {{ \App\Services\Billing\UsageMeter::amount((int) $f->limit_quantity, \App\Billing\FeatureCatalog::unit($f->feature_key)) }}@endif</li>@endforeach
-                @if ($p->features->count() > 8)<li class="hint">and {{ $p->features->count() - 8 }} more</li>@endif
+                @foreach ($included->take(8) as $f)<li>{{ \App\Billing\FeatureCatalog::label($f->feature_key) }}@if ($f->limit_quantity !== null && \App\Billing\FeatureCatalog::unit($f->feature_key)): {{ \App\Services\Billing\UsageMeter::amount((int) $f->limit_quantity, \App\Billing\FeatureCatalog::unit($f->feature_key)) }}@endif</li>@endforeach
+                @if ($included->count() > 8)<li class="hint">and {{ $included->count() - 8 }} more</li>@endif
             </ul>
             @foreach ($p->quotes as $interval => $q)
                 <form method="POST" action="{{ route('billing.subscribe', ['workspace' => $workspace->id]) }}" class="bill-plan__buy"

@@ -9,6 +9,7 @@ use App\Models\Calendar\BookingAttendee;
 use App\Models\Calendar\BookingHistory;
 use App\Models\Calendar\EventType;
 use App\Services\Ai\AiPlans;
+use App\Services\ToolSwitches;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -27,7 +28,7 @@ class VideoMeetings
     /** Video is offered when the server is configured and the workspace's plan includes it. */
     public function availableFor(string $workspaceId): bool
     {
-        return $this->livekit->enabled() && $this->plans->limit($workspaceId, self::FEATURE) > 0;
+        return $this->livekit->enabled() && app(ToolSwitches::class)->on('calendar.video') && $this->plans->limit($workspaceId, self::FEATURE) > 0;
     }
 
     public function isVideo(Booking|EventType $item): bool

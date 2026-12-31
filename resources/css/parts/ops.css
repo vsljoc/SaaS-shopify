@@ -404,3 +404,18 @@ fieldset.field legend { padding: 0; margin-bottom: 8px; }
 .attempts__sub { grid-column: 1 / -1; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .attempts__err { grid-column: 1 / -1; font-size: 13px; color: var(--bad); overflow-wrap: anywhere; }
 .attempts .badge { min-height: 20px; padding: 1px 7px; font-size: 12px; }
+
+/* ---------- Platform: Sidebar & tools ---------- */
+.tools { padding-block: 6px; }
+.tool + .tool, .tools__always { border-top: 1px solid var(--rule); }
+.tool__row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; }
+.tool__row > .icon { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--muted); }
+.tool__what { flex: 1 1 auto; min-width: 0; }
+.tool__what .label { display: block; margin: 0; cursor: pointer; }
+.tool__what .hint { display: block; margin-top: 2px; max-width: 62ch; }
+.tool__options { margin: -4px 0 12px 9px; padding-left: 22px; border-left: 2px solid var(--rule); }
+.tool__options .tool__row { padding: 9px 0; }
+.tool__options .label { font-weight: 500; }
+/* An option means nothing while its tool is off; it keeps its switch in the form. */
+.tool:has(> .tool__row input[role="switch"]:not(:checked)) > .tool__options { display: none; }
+.tools__always { margin: 0; padding: 12px 0 10px; }

@@ -270,7 +270,7 @@ final class WalletBilling
     {
         $name = (string) $this->db()->table('workspaces')->where('id', $sub->workspace_id)->value('name');
         Mail::to($owner->email)->queue(new BillingRenewalMail($kind, $name, (string) $planName, self::money($price),
-            ($until ?? CarbonImmutable::parse($sub->period_ends_at))->toFormattedDateString(), route('billing.index', ['workspace' => $sub->workspace_id])));
+            ($until ?? CarbonImmutable::parse($sub->period_ends_at))->toFormattedDateString(), app(\App\Services\ToolSwitches::class)->on('billing') ? route('billing.index', ['workspace' => $sub->workspace_id]) : null));
     }
 
     // ---- Records ------------------------------------------------------------------------------

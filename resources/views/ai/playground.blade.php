@@ -1,8 +1,8 @@
 @extends('layouts.admin', ['nav' => 'ai-assistants'])
 @section('title', 'Playground · '.$assistant->name)
 @section('content')
-<div class="page-head"><div><a href="{{ route('ai.knowledge.index', $assistant->id) }}">← Manage published knowledge</a><h1>{{ $assistant->name }} playground</h1><p>Test answers and check their sources before putting this chatbot on your website.</p></div></div>
-<p><a class="btn btn--secondary" href="{{ route('ai.deployments.index', $assistant->id) }}">Embed on a website</a></p>
+<div class="page-head"><div>@tool('ai.knowledge') <a href="{{ route('ai.knowledge.index', $assistant->id) }}">← Manage published knowledge</a> @else <a href="{{ route('ai.assistants.index', ['workspace' => $assistant->workspace_id]) }}">← AI assistants</a> @endtool <h1>{{ $assistant->name }} playground</h1><p>Test answers and check their sources before putting this chatbot on your website.</p></div></div>
+@tool('ai.chatbot') <p><a class="btn btn--secondary" href="{{ route('ai.deployments.index', $assistant->id) }}">Embed on a website</a></p> @endtool
 <div class="ai-playground" data-ai-playground data-quote-url="{{ route('ai.playground.quote', $assistant->id) }}" data-answer-url="{{ route('ai.playground.answer', $assistant->id) }}">
 <section class="sheet ai-settings"><h2>Ask a test question</h2>
 <form data-chat-form>@csrf

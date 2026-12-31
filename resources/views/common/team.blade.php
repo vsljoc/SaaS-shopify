@@ -41,7 +41,7 @@
                 </p>
                 <div class="form-actions">
                     @if ($role === 'admin')
-                        <a class="btn btn--secondary" href="{{ $isStore ? route('admin.orders.index', $site->id) : route('sites.projects', $site->id) }}">{{ $isStore ? 'Go to orders' : 'Go to projects' }}</a>
+                        @if (app(\App\Services\ToolSwitches::class)->on($isStore ? 'orders' : 'projects'))<a class="btn btn--secondary" href="{{ $isStore ? route('admin.orders.index', $site->id) : route('sites.projects', $site->id) }}">{{ $isStore ? 'Go to orders' : 'Go to projects' }}</a>@else<a class="btn btn--secondary" href="{{ route('dashboard') }}">Back to your sites</a>@endif
                     @else
                         <a class="btn btn--secondary" href="{{ route('dashboard') }}">Back to your sites</a>
                     @endif

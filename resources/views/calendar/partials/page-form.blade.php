@@ -30,6 +30,7 @@
         @if ($page->logoUrl())<div class="cal-logo"><img src="{{ $page->logoUrl() }}" alt="Current logo"><label class="check"><input type="checkbox" name="remove_logo" value="1"> <span>Remove it</span></label></div>@endif
         <input class="input" type="file" id="{{ $prefix }}-logo" name="logo" accept="image/png,image/jpeg,image/webp"></div>
 </fieldset>
+@tool('connections')
 @php($connected = array_map('strval', $mine ? (array) old('sites', []) : ($page->exists ? ($shownOn[$page->id] ?? collect())->pluck('id')->all() : [])))
 <fieldset class="cal-fieldset">
     <legend class="label">Show on my websites</legend>
@@ -41,4 +42,5 @@
     @endforelse
     @if ($sites->isNotEmpty())<span class="hint">Visitors get a "Book a time" button on the site. Change its text and place under Booking &amp; chat in the site's menu. You can also add the Booking section to any page in the editor.</span>@endif
 </fieldset>
+@endtool
 <label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked($v('is_active', true))> <span>Page is live</span></label>

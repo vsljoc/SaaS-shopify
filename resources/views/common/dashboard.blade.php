@@ -6,6 +6,7 @@
     $user = auth()->user();
     $openOrders = collect($overview)->filter()->sum(fn ($o) => $o['open_orders'] ?? 0);
     $templates = app(\App\Site\TemplateRegistry::class);
+    $tools = app(\App\Services\ToolSwitches::class); // What the platform owner switched off is left out.
     $kindLabel = fn ($s) => $s->site_type === 'ecommerce' ? 'Online store' : (\App\Services\HotelBookingService::isHotelSite($s) ? 'Hotel website' : 'Business website');
 @endphp
 
@@ -18,14 +19,14 @@
                     Nothing here yet. Start with a store or a website.
                 @else
                     {{ $sites->count() }} {{ \Illuminate\Support\Str::plural('site', $sites->count()) }} you can manage.
-                    @if ($openOrders > 0) {{ $openOrders }} {{ \Illuminate\Support\Str::plural('order', $openOrders) }} waiting to be shipped. @endif
+                    @if ($openOrders > 0 && $tools->on('orders')) {{ $openOrders }} {{ \Illuminate\Support\Str::plural('order', $openOrders) }} waiting to be shipped. @endif
                 @endif
             </p>
         </div>
         @can('provision-tenant')
             <div class="page-head__actions">
-                <a class="btn btn--secondary" href="{{ route('makewebsite') }}">New website</a>
-                <a class="btn" href="{{ route('makecommerce') }}">New store</a>
+                @tool('new.website') <a class="btn btn--secondary" href="{{ route('makewebsite') }}">New website</a> @endtool
+                @tool('new.store') <a class="btn" href="{{ route('makecommerce') }}">New store</a> @endtool
             </div>
         @endcan
     </div>
@@ -77,7 +78,7 @@
                             <div class="meta num">
                                 @if ($isStore)
                                     <span>{{ $o['products'] }} {{ \Illuminate\Support\Str::plural('product', $o['products']) }}</span>
-                                    <span>{{ $o['open_orders'] }} {{ \Illuminate\Support\Str::plural('order', $o['open_orders']) }} to ship</span>
+                                    @tool('orders') <span>{{ $o['open_orders'] }} {{ \Illuminate\Support\Str::plural('order', $o['open_orders']) }} to ship</span> @endtool
                                 @else
                                     <span>{{ $o['projects'] }} {{ \Illuminate\Support\Str::plural('project', $o['projects']) }}@if ($o['draft_projects'] > 0), {{ $o['draft_projects'] }} in draft @endif</span>
                                 @endif
@@ -91,21 +92,21 @@
                     </div>
                     <div class="site-row__actions">
                         @if ($site->status === 'active')
-                            @if ($o && ! $o['published'])
+                            @if ($o && ! $o['published'] && $tools->on('design'))
                                 <a class="btn btn--sm" href="{{ route('sites.design', $site->id) }}">Finish design</a>
-                            @elseif ($isStore)
+                            @elseif ($isStore && $tools->on('orders'))
                                 <a class="btn btn--sm" href="{{ route('admin.orders.index', $site->id) }}">Orders</a>
                             @endif
                             @if ($isStore)
-                                <a class="btn btn--secondary btn--sm" href="{{ route('sites.products', $site->id) }}">Products</a>
+                                @tool('products') <a class="btn btn--secondary btn--sm" href="{{ route('sites.products', $site->id) }}">Products</a> @endtool
                             @elseif (\App\Services\HotelBookingService::isHotelSite($site))
-                                <a class="btn btn--secondary btn--sm" href="{{ route('sites.hotels.index', $site->id) }}">Hotels &amp; bookings</a>
+                                @tool('hotels') <a class="btn btn--secondary btn--sm" href="{{ route('sites.hotels.index', $site->id) }}">Hotels &amp; bookings</a> @endtool
                             @else
-                                <a class="btn btn--secondary btn--sm" href="{{ route('sites.projects', $site->id) }}">Projects</a>
+                                @tool('projects') <a class="btn btn--secondary btn--sm" href="{{ route('sites.projects', $site->id) }}">Projects</a> @endtool
                             @endif
-                            @if ($o && $o['published'])
+                            @if ($o && $o['published'] && $tools->on('design'))
                                 <a class="btn btn--secondary btn--sm" href="{{ route('sites.design', $site->id) }}">Design</a>
-                            @else
+                            @elseif ($tools->on('team'))
                                 <a class="btn btn--secondary btn--sm" href="{{ route('sites.team', $site->id) }}">Team</a>
                             @endif
                         @else
@@ -118,20 +119,24 @@
                     <h2>Your first site starts here</h2>
                     <p>Pick an online store to sell products, or a business website for services and projects. You choose a template next and change everything before you publish.</p>
                     @can('provision-tenant')
-                        <div class="form-actions" style="margin-top:6px"><a class="btn" href="{{ route('makecommerce') }}">Start a store</a><a class="btn btn--secondary" href="{{ route('makewebsite') }}">Start a website</a></div>
+                        <div class="form-actions" style="margin-top:6px">@tool('new.store') <a class="btn" href="{{ route('makecommerce') }}">Start a store</a> @endtool @tool('new.website') <a class="btn btn--secondary" href="{{ route('makewebsite') }}">Start a website</a> @endtool</div>
                     @endcan
                 </div>
             @endforelse
         </div>
 
         <aside class="rail stack" aria-label="Start something new and account">
-            @if ($sites->isNotEmpty())
+            @if ($sites->isNotEmpty() && $tools->on('new'))
             @can('provision-tenant')
                 <div>
                     <h2>Start something new</h2>
                     <div class="panel"><div class="panel__body" style="display:grid;gap:12px">
+                        @tool('new.store')
                         <a class="choice" href="{{ route('makecommerce') }}"><span class="choice__title">Online store</span><span class="choice__text">Products, cart, checkout and orders.</span></a>
+                        @endtool
+                        @tool('new.website')
                         <a class="choice" href="{{ route('makewebsite') }}"><span class="choice__title">Business website</span><span class="choice__text">Services or portfolio, projects and contact.</span></a>
+                        @endtool
                     </div></div>
                 </div>
             @endcan

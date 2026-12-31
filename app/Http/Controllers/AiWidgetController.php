@@ -24,9 +24,10 @@ class AiWidgetController extends Controller
 
             // A booking button only shows while its booking page is live.
             $canBook = app(\App\Services\Ai\ChatBooking::class)->target($d) !== null;
-            $quick = array_values(array_filter(WebChats::quickReplies($d), fn ($q) => $q['type'] !== 'booking' || $canBook));
+            $people = app(WebChats::class)->hasPeople();
+            $quick = array_values(array_filter(WebChats::quickReplies($d), fn ($q) => match ($q['type']) { 'booking' => $canBook, 'person' => $people, default => true }));
 
-            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => $quick, 'look' => WidgetLook::colours($d), 'fields' => WebChats::fields($d)])
+            return response()->view('ai.widget', ['deployment' => $d, 'quickReplies' => $quick, 'people' => $people, 'look' => WidgetLook::colours($d), 'fields' => WebChats::fields($d)])
                 ->header('Cache-Control', 'no-store')
                 ->header('Referrer-Policy', 'no-referrer')
                 ->header('X-Content-Type-Options', 'nosniff')

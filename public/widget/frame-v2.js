@@ -68,7 +68,7 @@
         }
         typing.hidden = !next.typing;
         quick.hidden = wrote;
-        person.hidden = next.mode !== 'ai';
+        person.hidden = next.mode !== 'ai' || next.person === false;
         book.hidden = !next.booking;
         if (next.mode !== 'ai') teams.hidden = true;
         away.hidden = !next.away;

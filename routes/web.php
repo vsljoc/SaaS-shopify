@@ -314,6 +314,11 @@ Route::middleware('central')->group(function () {
         Route::put('/users/{userId}/fee', [PlatformWalletController::class, 'fee'])->whereNumber('userId')->name('fee');
         Route::post('/withdrawals/{withdrawalId}', [PlatformWalletController::class, 'review'])->whereUuid('withdrawalId')->name('review');
     });
+    // Every menu item and its options, on or off for everybody (App\Platform\ToolCatalog).
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {
+        Route::get('/platform/tools', [\App\Http\Controllers\PlatformToolsController::class, 'edit'])->name('platform.tools');
+        Route::put('/platform/tools', [\App\Http\Controllers\PlatformToolsController::class, 'update'])->middleware('throttle:30,1')->name('platform.tools.update');
+    });
     // Studio shipping rate card (stores that choose Studio shipping charge these rates).
     Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {
         Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');

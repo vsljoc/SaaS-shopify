@@ -243,7 +243,7 @@
                         </div>
                     @endif
                     @if ($order->payment_method === 'mock_gateway')
-                        <p class="test-note">Paid through Studio's test gateway. No money moved; see <a href="{{ route('admin.payment-settings', $tenant->id) }}">Payments</a>.</p>
+                        <p class="test-note">Paid through Studio's test gateway. No money moved{!! app(\App\Services\ToolSwitches::class)->on('payments') ? '; see <a href="'.e(route('admin.payment-settings', $tenant->id)).'">Payments</a>' : '' !!}.</p>
                     @elseif ($order->canBeMarkedPaid())
                         <p class="test-note">Collect {{ $money($order->total_minor) }} in cash on delivery, then record it here.</p>
                         @if ($primary)

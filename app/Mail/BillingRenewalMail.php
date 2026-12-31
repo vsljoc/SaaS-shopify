@@ -15,7 +15,7 @@ class BillingRenewalMail extends Mailable implements ShouldQueue
 
     public function __construct(
         public readonly string $kind, public readonly string $workspace, public readonly string $plan,
-        public readonly string $amount, public readonly string $date, public readonly string $link,
+        public readonly string $amount, public readonly string $date, public readonly ?string $link,
     ) {}
 
     public function build(): self

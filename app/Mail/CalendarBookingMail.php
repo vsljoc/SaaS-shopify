@@ -46,15 +46,17 @@ class CalendarBookingMail extends Mailable
                 ['mime' => 'text/calendar; charset=UTF-8; method='.$method]);
         }
 
+        $calendar = app(\App\Services\ToolSwitches::class)->on('calendar');
+
         return $this->subject($subject)->view('emails.calendar-booking', [
             'start' => $this->booking->starts_at->setTimezone($this->timezone),
             'end' => $this->booking->ends_at->setTimezone($this->timezone),
             'manageUrl' => $this->recipient === 'attendee' && $this->attendee ? route('booking.manage', $this->attendee->manage_key) : null,
-            'adminUrl' => $this->recipient === 'host' && $this->kind !== 'unassigned' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
+            'adminUrl' => $calendar && $this->recipient === 'host' && $this->kind !== 'unassigned' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
             // Built-in video: each person gets their own join link; shown only while the meeting can happen.
             'joinUrl' => $this->booking->room_name && $this->booking->status === Booking::CONFIRMED && in_array($this->kind, ['created', 'approved', 'rescheduled', 'reassigned'], true)
                 ? route('meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
-            'bookAgainUrl' => $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
+            'bookAgainUrl' => $calendar && $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
         ]);
     }
 

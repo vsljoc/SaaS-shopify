@@ -39,7 +39,7 @@
 <div class="field-row">
     <div class="field"><label class="label" for="et-location">Where</label>
         <select class="select" id="et-location" name="location" data-cal-location>@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)@continue($key === \App\Models\Calendar\EventType::LOCATION_VIDEO && ! $videoAvailable && $v('location') !== $key)<option value="{{ $key }}" @selected($v('location', $videoAvailable ? \App\Models\Calendar\EventType::LOCATION_VIDEO : 'custom_url') === $key)>{{ $label }}</option>@endforeach</select>
-        @unless ($videoAvailable)<span class="hint">Built-in video appears here once your plan includes it.</span>@endunless</div>
+        @if (! $videoAvailable && app(\App\Services\ToolSwitches::class)->on('calendar.video'))<span class="hint">Built-in video appears here once your plan includes it.</span>@endif</div>
     <div class="field" data-cal-locdet><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
 </div>
 
@@ -94,6 +94,7 @@
 <fieldset class="cal-fieldset" id="et-price">
     <legend class="label">Price</legend>
     @php($priced = $type->exists && $type->price_minor !== null)
+    @php($canCharge = app(\App\Services\ToolSwitches::class)->on('calendar.payments'))
     @if (($paymentsReady ?? false) || $priced)
         <div class="field-row">
             <div class="field"><label class="label" for="et-amount">Price <span class="opt">(empty = free)</span></label><input class="input" id="et-amount" name="price" inputmode="decimal" maxlength="12" value="{{ old('price', \App\Services\Calendar\Payments\Money::toInput($type->price_minor)) }}" placeholder="500.00"><span class="hint">Guests pay when they book. One price for every meeting length. Not for group sessions.</span></div>
@@ -101,7 +102,9 @@
                 <select class="select" id="et-currency" name="currency">@foreach (\App\Services\Calendar\Payments\Money::CURRENCIES as $code => $sym)<option value="{{ $code }}" @selected(old('currency', $type->currency ?? 'INR') === $code)>{{ $code }}</option>@endforeach</select></div>
         </div>
         <label class="check"><input type="hidden" name="refund_on_cancel" value="0"><input type="checkbox" name="refund_on_cancel" value="1" @checked($v('refund_on_cancel', true))> <span>Refund guests who cancel <span class="hint">(cancelling or declining yourself always refunds in full)</span></span></label>
-        @if (! ($paymentsReady ?? false))<p class="hint">Payments are switched off, so this priced meeting type takes no bookings. <a class="link" href="{{ route('calendar.payments', ['workspace' => $workspace->id]) }}">Payment settings</a></p>@endif
+        @if (! ($paymentsReady ?? false))<p class="hint">Payments are switched off, so this priced meeting type takes no bookings.@if ($canCharge) <a class="link" href="{{ route('calendar.payments', ['workspace' => $workspace->id]) }}">Payment settings</a>@else Empty the price to make it free.@endif</p>@endif
+    @elseif (! $canCharge)
+        <p class="hint">Free.</p>
     @else
         <p class="hint">Free. To charge for meetings, <a class="link" href="{{ route('calendar.payments', ['workspace' => $workspace->id]) }}">connect a payment account</a>.</p>
     @endif

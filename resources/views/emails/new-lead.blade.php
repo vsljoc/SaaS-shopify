@@ -24,14 +24,16 @@ Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on
 @endif
 
 @if ($hasPhoto)
-They attached a photo: open the message in your inbox to see and download it.
+They attached a photo{{ $inboxUrl ? ': open the message in your inbox to see and download it.' : '. It is saved with the message.' }}
 
 @endif
 @if ($email !== '')
 Reply to this email to answer {{ $name !== '' ? $md($name) : 'them' }}.
 @endif
 
+@if ($inboxUrl)
 <x-mail::button :url="$inboxUrl">
 Open in your inbox
 </x-mail::button>
+@endif
 </x-mail::message>

@@ -30,6 +30,7 @@
     $count = (int) ($cart['count'] ?? 0);
     $signedIn = ! empty($cart['shopper']);
     $inert = $ctx->demo || $ctx->editing || $ctx->preview;
+    $canBuy = app(\App\Services\ToolSwitches::class)->on('orders.checkout'); // Platform → Sidebar & tools
     $cartUrl = $inert ? '#' : $ctx->pageUrl('cart');
     $accountUrl = $inert ? '#' : $ctx->pageUrl('account');
     $search = $isStore ? $ctx->href($settings['search_link']) : null;
@@ -81,7 +82,9 @@
                 @if ($isStore)
                     @if ($search && ! $storebar)<a class="sf-icon" href="{{ $search }}" aria-label="Search products"><x-icon name="search" class="" /></a>@endif
                     <a class="sf-icon" href="{{ $accountUrl }}" aria-label="{{ $signedIn ? 'Your account' : 'Sign in' }}"><x-icon name="user" class="" /></a>
+                    @if ($canBuy)
                     <a class="sf-icon" href="{{ $cartUrl }}" aria-label="Cart, {{ $count }} {{ Str::plural('item', $count) }}"><x-icon name="bag" class="" />@if ($count > 0)<span class="badge">{{ $count }}</span>@endif</a>
+                    @endif
                 @endif
                 @if ($ctaHref)
                     <a class="sf-btn tpl-cta{{ $ctaShort ? '' : ' sf-cta--wide' }}" href="{{ $ctaHref }}"><span{!! $ctx->edit('cta_label') !!}>{{ $settings['cta_label'] }}</span></a>
@@ -163,7 +166,7 @@
                 @endif
                 @if ($isStore && ! $inert)
                     <a href="{{ $accountUrl }}">{{ $signedIn ? 'Your account' : 'Sign in' }}</a>
-                    <a href="{{ $cartUrl }}">Cart ({{ $count }})</a>
+                    @if ($canBuy)<a href="{{ $cartUrl }}">Cart ({{ $count }})</a>@endif
                 @endif
             </nav>
             @if ($ctaHref)<a class="sf-btn sf-btn--block sf-drawer__cta" href="{{ $ctaHref }}">{{ $settings['cta_label'] }}</a>@endif

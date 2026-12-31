@@ -376,6 +376,42 @@ class AiWebChatTest extends TestCase
         Mail::assertQueued(WebChatAlertMail::class, 1);
     }
 
+    public function test_with_the_inbox_switched_off_nobody_is_promised_a_person(): void
+    {
+        Mail::fake();
+        Http::fake(['*' => Http::sequence()->push($this->aiKind('unknown'))->push($this->aiReply())]);
+        DB::table('ai_assistants')->update(['contact' => 'desk@example.test', 'share_contact' => true]);
+        $tools = app(\App\Services\ToolSwitches::class);
+        $keys = \App\Platform\ToolCatalog::keys();
+        $token = $this->startChat();
+        $this->assertTrue($this->poll($token)['person']);
+        $this->withToken($token)->postJson($this->url('person'))->assertOk();
+        $this->assertSame('human', $this->chat()->mode);
+
+        $tools->save($keys, array_values(array_diff($keys, ['inbox'])), $this->owner->id);
+        $this->get('/ai/inbox')->assertOk(); // This suite runs without middleware; blocking is tested in ToolSwitchesTest.
+        $this->get('/widget/'.$this->deploymentId.'?origin='.urlencode(self::ORIGIN))->assertOk()->assertDontSee('You can ask for a person')->assertDontSee('data-quick-type="person"', false);
+        $this->withToken($token)->postJson($this->url('person'))->assertNotFound();
+
+        // The AI takes the waiting chat back. What it cannot answer gets the contact details instead of a promise.
+        $this->say($token, 'Do you have a pool?')->assertOk();
+        $state = $this->poll($token);
+        $this->assertSame(['ai', false, []], [$state['mode'], $state['person'], $state['teams']]);
+        $this->assertSame(WebChats::NO_PERSON.' desk@example.test', end($state['messages'])['text']);
+        $this->assertNull($this->chat()->needs_person_at);
+        $this->say($token, 'When is check-in?')->assertOk();
+        $this->assertSame('ai', collect($this->poll($token)['messages'])->last()['role']);
+        $this->say($token, 'I want to talk to a person')->assertOk();
+        $this->assertStringStartsWith(WebChats::NO_PERSON, collect($this->poll($token)['messages'])->last()['text']);
+
+        // Without AI replies there is nobody left to answer.
+        DB::table('ai_deployments')->update(['ai_replies' => false]);
+        $this->get('/widget/'.$this->deploymentId.'?origin='.urlencode(self::ORIGIN))->assertNotFound();
+        $this->get('/widget/'.$this->deploymentId.'/launcher?origin='.urlencode(self::ORIGIN))->assertNotFound();
+        $tools->save($keys, $keys, $this->owner->id);
+        $this->get('/widget/'.$this->deploymentId.'?origin='.urlencode(self::ORIGIN))->assertOk();
+    }
+
     public function test_the_inbox_is_for_the_workspace_team_only_and_its_actions_work(): void
     {
         Mail::fake();

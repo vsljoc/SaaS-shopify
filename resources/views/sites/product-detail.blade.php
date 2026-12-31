@@ -39,6 +39,7 @@
     }
     $addDisabled = $soldOut || ($variant && $variant['stock'] <= 0);
     $addLabel = $addDisabled ? 'Sold out' : 'Add to cart';
+    $canBuy = app(\App\Services\ToolSwitches::class)->on('orders.checkout'); // Platform → Sidebar & tools
     $reviewCount = $reviews['count'];
     $reviewAverage = $reviews['average'];
     $backUrl = count($crumbs) > 1 ? end($crumbs)['url'] : $ctx->pageUrl('shop');
@@ -114,6 +115,9 @@
 
             <p class="cat-stock {{ $stockClass }}" data-cat-stock role="status">{{ $stockText }}</p>
 
+            @if (! $canBuy)
+                <p class="sfc-buy-note">This store is not taking orders online right now.@if (filled($content['contact_email'] ?? null)) To order, write to <a href="mailto:{{ $content['contact_email'] }}">{{ $content['contact_email'] }}</a>.@endif</p>
+            @else
             <form class="cat-buyform{{ $soldOut && ! $hasOptions ? ' cat-buyform--single' : '' }}" id="buy" method="POST" action="{{ route('storefront.cart.add') }}">
                 @csrf
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
@@ -141,7 +145,8 @@
                 <button class="sf-btn" type="submit" data-cat-add @disabled($addDisabled)>{{ $addLabel }}</button>
             </form>
             <p class="sf-error cat-buyerr" id="buy-error" data-cat-error role="alert" @if (! $buyError) hidden @endif>{{ $buyError }}</p>
-            @if ($soldOut && filled($content['contact_email'] ?? null))
+            @endif
+            @if ($canBuy && $soldOut && filled($content['contact_email'] ?? null))
                 <p class="sfc-buy-note">This piece has sold out. To ask when it's back, write to <a href="mailto:{{ $content['contact_email'] }}">{{ $content['contact_email'] }}</a>.</p>
             @endif
             <p class="cat-sku" @if (! ($variant['sku'] ?? null)) hidden @endif>Product code <span data-cat-sku>{{ $variant['sku'] ?? '' }}</span></p>
@@ -196,8 +201,10 @@
     </section>
 @endif
 
+@if ($canBuy)
 <div class="sf-sticky-buy cat-sticky" data-cat-sticky>
     <div class="cat-sticky__text"><span>{{ $product->name }}</span><strong data-cat-price>{{ $price }}</strong></div>
     <button class="sf-btn" type="submit" form="buy" data-cat-sticky-add @disabled($addDisabled)>{{ $addLabel }}</button>
 </div>
+@endif
 @endsection

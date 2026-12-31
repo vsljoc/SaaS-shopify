@@ -34,7 +34,7 @@
         <div class="empty">
             <h2>No messages yet</h2>
             <p>When a visitor sends a Contact form, signs up or asks about a stay, it lands here and in your email. Add a Contact or Sign-up section in Design, and switch on “Show a form visitors can send”.</p>
-            <a class="btn btn--secondary" href="{{ route('sites.design', $tenant->id) }}">Open design</a>
+            @tool('design') <a class="btn btn--secondary" href="{{ route('sites.design', $tenant->id) }}">Open design</a> @endtool
         </div>
     @else
         <nav class="tabs" aria-label="Filter messages" style="margin-bottom:8px">

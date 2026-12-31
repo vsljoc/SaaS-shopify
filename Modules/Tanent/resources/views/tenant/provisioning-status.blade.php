@@ -50,10 +50,12 @@
 @section('content')
     @if ($status === 'active')
         <h1>{{ $tenant->store_name }} is ready</h1>
-        <p class="lead">Your {{ $noun }} has its own database and address. It stays private until you publish, so take your time in the editor.</p>
-        <div class="alert alert--ok setup__alert" role="status"><x-icon name="check" /><span><strong>Your site setup is complete.</strong> Next, choose colours, add your logo and write the words for your home page.</span></div>
+        <p class="lead">Your {{ $noun }} has its own database and address. It stays private until you publish, so take your time.</p>
+        <div class="alert alert--ok setup__alert" role="status"><x-icon name="check" /><span><strong>Your site setup is complete.</strong> @tool('design') Next, choose colours, add your logo and write the words for your home page. @endtool </span></div>
         <div class="form-actions">
-            <a class="btn btn--action btn--lg" href="{{ route('sites.design', ['tenantId' => $tenant->id, 'template' => $template]) }}">{{ $templateName ? 'Customise '.$templateName : 'Open the editor' }}</a>
+            @tool('design')
+                <a class="btn btn--action btn--lg" href="{{ route('sites.design', ['tenantId' => $tenant->id, 'template' => $template]) }}">{{ $templateName ? 'Customise '.$templateName : 'Open the editor' }}</a>
+            @endtool
             <a class="btn btn--ghost btn--lg" href="{{ route('dashboard') }}">Back to your sites</a>
         </div>
     @elseif ($status === 'provisioning')
@@ -105,7 +107,9 @@
     @elseif ($status !== 'active')
         <div class="form-actions">
             <a class="btn btn--lg" href="{{ route('dashboard') }}">Back to your sites</a>
-            <a class="btn btn--secondary btn--lg" href="{{ route($isStore ? 'makecommerce' : 'makewebsite') }}">Create another site</a>
+            @if (app(\App\Services\ToolSwitches::class)->on($isStore ? 'new.store' : 'new.website'))
+                <a class="btn btn--secondary btn--lg" href="{{ route($isStore ? 'makecommerce' : 'makewebsite') }}">Create another site</a>
+            @endif
         </div>
     @endif
 @endsection

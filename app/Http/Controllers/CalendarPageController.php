@@ -10,6 +10,7 @@ use App\Models\Calendar\Schedule;
 use App\Services\Calendar\CalendarAccess;
 use App\Services\Calendar\CalendarSetup;
 use App\Services\SiteConnections;
+use App\Services\ToolSwitches;
 use App\Support\ImageProcessor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,7 +39,7 @@ final class CalendarPageController extends Controller
 
         return view('calendar.pages', [
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()),
-            'pages' => $pages, 'sites' => $this->sites->sites($r->user()), 'shownOn' => $this->sites->sitesOfPages($pages->pluck('id')),
+            'pages' => $pages, 'sites' => $this->sites->sites($r->user()), 'shownOn' => app(ToolSwitches::class)->on('connections') ? $this->sites->sitesOfPages($pages->pluck('id')) : collect(),
             'schedules' => Schedule::query()->where('workspace_id', $workspace->id)->with('user:id,name')->orderByDesc('is_default')->orderBy('name')->get(),
             'types' => EventType::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->orderByDesc('is_active')->orderBy('title')->get(),
         ]);

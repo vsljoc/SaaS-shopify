@@ -9,7 +9,7 @@
 </section>
 @foreach($assistants->getCollection()->concat($canManage ? [null] : []) as $assistant)
 <section class="sheet ai-settings"><h2>{{ $assistant->name ?? 'Create assistant' }}</h2>
-@if($assistant)<p>{{ ! $assistant->active ? 'Archived' : ($assistant->suspended ? 'Suspended by plan limit' : 'Active') }}</p>@if($canManage)<a class="btn btn--secondary" href="{{ route('ai.knowledge.index', $assistant->id) }}">Manage knowledge</a> <a class="btn btn--secondary" href="{{ route('ai.playground.index', $assistant->id) }}">Playground</a> <a class="btn btn--secondary" href="{{ route('ai.deployments.index', $assistant->id) }}">Embed on a website</a>@endif @endif
+@if($assistant)<p>{{ ! $assistant->active ? 'Archived' : ($assistant->suspended ? 'Suspended by plan limit' : 'Active') }}</p>@if($canManage) @tool('ai.knowledge') <a class="btn btn--secondary" href="{{ route('ai.knowledge.index', $assistant->id) }}">Manage knowledge</a> @endtool @tool('ai.playground') <a class="btn btn--secondary" href="{{ route('ai.playground.index', $assistant->id) }}">Playground</a> @endtool @tool('ai.chatbot') <a class="btn btn--secondary" href="{{ route('ai.deployments.index', $assistant->id) }}">Embed on a website</a> @endtool @endif @endif
 @if($canManage)
 @include('partials.form-errors', ['form' => $assistant->id ?? 'new'])
 <form method="POST" action="{{ $assistant ? route('ai.assistants.update', $assistant->id) : route('ai.assistants.store') }}" class="ai-form-grid">@csrf @if($assistant) @method('PUT') @endif<input type="hidden" name="workspace" value="{{ $workspace->id }}"><input type="hidden" name="_form" value="{{ $assistant->id ?? 'new' }}">

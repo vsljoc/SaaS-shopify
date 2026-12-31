@@ -11,6 +11,7 @@ use App\Models\Calendar\Connection;
 use App\Models\Calendar\Schedule;
 use App\Services\Ai\AiPlans;
 use App\Services\Calendar\Ics;
+use App\Services\ToolSwitches;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -51,7 +52,7 @@ class CalendarSync
 
     public function availableFor(string $workspaceId): bool
     {
-        return $this->configured() !== [] && $this->plans->limit($workspaceId, self::FEATURE) > 0;
+        return $this->configured() !== [] && app(ToolSwitches::class)->on('calendar.sync') && $this->plans->limit($workspaceId, self::FEATURE) > 0;
     }
 
     private function db()

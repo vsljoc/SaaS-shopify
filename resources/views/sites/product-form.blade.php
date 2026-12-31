@@ -289,7 +289,7 @@
                     <div class="panel__head"><h2 id="p-cats">Categories</h2><span class="cat-note" data-cat-count>{{ count($state['categories']) === 0 ? 'None chosen' : count($state['categories']).' chosen' }}</span></div>
                     <div class="panel__body">
                         @if ($form['tree'] === [])
-                            <p class="cat-empty-note">No categories yet. <a href="{{ route('sites.categories.create', $site->id) }}">Add categories</a> to group products in your menu.</p>
+                            <p class="cat-empty-note">No categories yet. @tool('categories') <a href="{{ route('sites.categories.create', $site->id) }}">Add categories</a> to group products in your menu. @endtool </p>
                         @else
                             <p class="hint">Tick each category it belongs in. The primary one gives its breadcrumb in your shop.</p>
                             @foreach (['categories', 'primary_category'] as $field)
@@ -316,7 +316,7 @@
                     <div class="panel__head"><h2 id="p-cols">Collections</h2></div>
                     <div class="panel__body">
                         @if ($form['collections'] === [])
-                            <p class="cat-empty-note">No collections yet. <a href="{{ route('sites.collections.create', $site->id) }}">Make one</a> for sets like New arrivals.</p>
+                            <p class="cat-empty-note">No collections yet. @tool('collections') <a href="{{ route('sites.collections.create', $site->id) }}">Make one</a> for sets like New arrivals. @endtool </p>
                         @else
                             @if ($err('collections'))<p class="error">{{ $err('collections') }}</p>@endif
                             <ul class="cat-pick">

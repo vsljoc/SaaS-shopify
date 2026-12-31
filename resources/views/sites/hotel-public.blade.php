@@ -24,7 +24,7 @@
 <body class="{{ $isNoor ? 'hotel-noor' : 'hotel-atlas' }} palette-{{ $palette }}">
     <a class="hotel-skip" href="#rooms">Skip to rooms</a>
     @if ($preview)
-        <div class="hotel-ribbon"><span>Design preview · sample content</span><a href="{{ $backUrl }}">Back to templates</a><a href="{{ $useUrl }}">Use this template</a></div>
+        <div class="hotel-ribbon"><span>Design preview · sample content</span><a href="{{ $backUrl }}">Back to templates</a>@if ($useUrl)<a href="{{ $useUrl }}">Use this template</a>@endif</div>
     @endif
     <header class="hotel-header">
         <a class="hotel-logo" href="{{ $preview ? '#' : route('public.home') }}">{{ $brand }}<span>.</span></a>
@@ -83,7 +83,8 @@
                     <article class="hotel-room-card">
                         <div class="hotel-room-art" role="img" aria-label="{{ $room->name }} room"></div>
                         <div class="hotel-room-info"><span class="hotel-kicker">{{ $location->name }} · {{ $location->city }}</span><h3>{{ $room->name }}</h3><p>{{ $room->description }}</p><small>Up to {{ $room->capacity }} guests · {{ $room->units }} {{ $room->units === 1 ? 'unit' : 'units' }}</small></div>
-                        <div class="hotel-room-action"><small>{{ $entry['nights'] ? 'TOTAL FOR '.$entry['nights'].' NIGHTS' : 'FROM / NIGHT' }}</small><strong>₹{{ number_format($entry['total'] / 100) }}</strong><a href="#request-{{ $room->id }}">Request stay ↗</a></div>
+                        <div class="hotel-room-action"><small>{{ $entry['nights'] ? 'TOTAL FOR '.$entry['nights'].' NIGHTS' : 'FROM / NIGHT' }}</small><strong>₹{{ number_format($entry['total'] / 100) }}</strong>@tool('hotels.requests') <a href="#request-{{ $room->id }}">Request stay ↗</a> @endtool </div>
+                        @tool('hotels.requests')
                         <form class="hotel-request" id="request-{{ $room->id }}" method="POST" action="{{ $bookUrl ?? '#' }}">
                             @csrf
                             <input type="hidden" name="hotel_room_type_id" value="{{ $room->id }}">
@@ -92,6 +93,7 @@
                             <div><label>Check in<input type="date" name="check_in" value="{{ $checkIn }}" required></label><label>Check out<input type="date" name="check_out" value="{{ $checkOut }}" required></label><label>Guests<input type="number" name="guests" min="1" max="{{ $room->capacity }}" value="{{ min($guests, $room->capacity) }}" required></label><label>Your name<input type="text" name="guest_name" maxlength="120" required></label><label>Email<input type="email" name="guest_email" maxlength="255" required></label></div>
                             @if ($preview)<span class="hotel-preview-note">Sample preview: booking requests are disabled.</span>@else<button type="submit">Send booking request</button>@endif
                         </form>
+                        @endtool
                     </article>
                 @empty
                     <p class="hotel-empty">No rooms match these filters. Try another location, date or guest count.</p>

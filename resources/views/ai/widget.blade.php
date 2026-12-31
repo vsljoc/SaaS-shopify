@@ -18,8 +18,8 @@
 @endforeach
 </div>
 <section class="consent" data-consent-panel>
-@if ($deployment->ai_replies)<p>You are chatting with an AI assistant that uses this business's published information. Answers may be inaccurate; confirm important details with the business. You can ask for a person at any time.</p>@endif
-<p>Your messages are saved for up to {{ config('ai_widget.chat_retention_days') }} days so the team can read and answer them{{ $deployment->ai_replies ? ', and they are processed by this website\'s AI providers' : '' }}. Avoid sharing sensitive information. You can delete this chat at any time.</p>
+@if ($deployment->ai_replies)<p>You are chatting with an AI assistant that uses this business's published information. Answers may be inaccurate; confirm important details with the business.{{ $people ? ' You can ask for a person at any time.' : '' }}</p>@endif
+<p>Your messages are saved for up to {{ config('ai_widget.chat_retention_days') }} days{{ $people ? ' so the team can read and answer them' : '' }}{{ $deployment->ai_replies ? ', and they are processed by this website\'s AI providers' : '' }}. Avoid sharing sensitive information. You can delete this chat at any time.</p>
 <label><input type="checkbox" data-consent> I agree.</label><button type="button" data-start disabled>Start chat</button></section>
 <div class="teams" data-teams hidden role="group" aria-labelledby="teams-label"><p id="teams-label">Who would you like to talk to?</p><div data-team-list></div><button type="button" class="plain" data-team-any>Anyone</button></div>
 <form class="details" data-details hidden novalidate>

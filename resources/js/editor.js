@@ -578,7 +578,7 @@ Alpine.data('editor', () => {
     get libGroups() {
       const q = this.lib.q.trim().toLowerCase();
       const groups = {};
-      this.defsList.filter((d) => !d.global && !GLOBALS.includes(d.key)).forEach((d) => {
+      this.defsList.filter((d) => !d.global && !d.off && !GLOBALS.includes(d.key)).forEach((d) => {
         if (q && !(d.name + ' ' + (d.description || '')).toLowerCase().includes(q)) return;
         const g = d.group || 'text';
         (groups[g] ||= { key: g, name: GROUPS[g] || g.charAt(0).toUpperCase() + g.slice(1), items: [] }).items.push(d);

@@ -111,6 +111,8 @@
     @endif
 </section>
 
+@php($syncOn = app(\App\Services\ToolSwitches::class)->on('calendar.sync'))
+@if ($syncOn || $connections->isNotEmpty())
 <section class="sheet cal-sheet cal-feed" id="connected-calendars">
     <h2>Connected calendars</h2>
     <p class="hint">Connect your Google or Outlook calendar. Other appointments there block those times on your booking pages (we only read when you are busy, never the titles), and new bookings are added to it. Moves and cancellations update it too.</p>
@@ -121,18 +123,22 @@
                 <strong>{{ $c->label() }}</strong>@if ($c->account_email)<span class="hint">{{ $c->account_email }}</span>@endif
                 @if ($c->isActive())<span class="badge badge--ok">Connected</span>@else<span class="badge badge--bad">Needs reconnecting</span>@endif
             </div>
-            @if (! $c->isActive())
+            @if (! $syncOn)
+                <p class="hint">Calendar sync is switched off, so this calendar is not checked any more. The busy times we already know still block your booking pages until you disconnect it.</p>
+            @elseif (! $c->isActive())
                 <p class="hint">We can no longer reach this calendar. The busy times we already know still block your booking pages. @if ($syncAvailable && in_array($c->provider, $syncProviders, true))<a class="link" href="{{ route('calendar.connect', ['provider' => $c->provider, 'workspace' => $workspace->id]) }}">Connect it again</a>@endif</p>
             @else
                 <p class="hint">{{ $c->last_synced_at ? 'Checked '.$c->last_synced_at->diffForHumans().'.' : 'Reading your busy times…' }}@if ($c->last_error) <span class="cal-warn">Last try failed: {{ $c->last_error }} We will try again.</span>@endif</p>
             @endif
+            @if ($syncOn)
             <form method="POST" action="{{ route('calendar.connections.update', $c->id) }}" class="cal-checks cal-checks-inline">@csrf @method('PATCH')
                 <label class="check"><input type="hidden" name="check_busy" value="0"><input type="checkbox" name="check_busy" value="1" @checked($c->check_busy) data-autosubmit> <span>Block times when I am busy there</span></label>
                 <label class="check"><input type="hidden" name="add_bookings" value="0"><input type="checkbox" name="add_bookings" value="1" @checked($c->add_bookings) data-autosubmit> <span>Add new bookings to it</span></label>
                 <noscript><button class="btn btn--secondary">Save</button></noscript>
             </form>
+            @endif
             <div class="cal-feed-apps">
-                @if ($c->isActive())<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
+                @if ($syncOn && $c->isActive())<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
                 <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay." data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
             </div>
         </div>
@@ -148,6 +154,7 @@
         <p class="hint">{{ $syncProviders ? 'Calendar sync appears here once your plan includes it.' : 'Calendar sync is not set up on this platform yet. You can still use the calendar link below.' }}</p>
     @endif
 </section>
+@endif
 
 <section class="sheet cal-sheet cal-feed" id="calendar-feed">
     <h2>See your bookings in your own calendar</h2>

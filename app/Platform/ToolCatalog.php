@@ -1,0 +1,240 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Platform;
+
+/**
+ * Everything the platform owner can switch on or off under Platform → Sidebar & tools: each item of the account
+ * and site menus, and the options that belong to it. This is the whole tool for everybody; what one customer may
+ * use is decided by their plan (App\Billing\FeatureCatalog).
+ *
+ * To add a tool: list it here, hide its links with @tool('key') and its routes are blocked by themselves.
+ *
+ * Keys of an entry:
+ *  group     which menu it is in (GROUPS); options have the group of their parent
+ *  parent    the tool this option belongs to; an option is off while its parent is off
+ *  label     what the screen and the message call it
+ *  about     what the owner should know before switching it off
+ *  routes    route names that stop answering (patterns); except: names that keep answering
+ *  visitors  the message for people without an account, on the routes in public
+ *  needs     works only while at least one of these tools is on
+ *  features  plan features not shown to customers while the tool is off
+ */
+final class ToolCatalog
+{
+    public const GROUPS = [
+        'account' => ['label' => 'Account menu', 'about' => 'What every customer sees after signing in.'],
+        'store' => ['label' => 'Online stores', 'about' => 'The menu of a store.'],
+        'website' => ['label' => 'Websites and hotels', 'about' => 'The menu of a business website or a hotel website.'],
+        'site' => ['label' => 'Every site', 'about' => 'In the menu of stores, websites and hotels.'],
+    ];
+
+    /** Never switched off: without these nobody could sign in, find their sites or change their password. */
+    public const ALWAYS_ON = [
+        'account' => ['Your sites', 'Account settings'],
+        'site' => ['All sites', 'Account settings'],
+    ];
+
+    /** @var array<string, array<string, mixed>> in the order of the menus */
+    private const TOOLS = [
+        // ---- Account menu -------------------------------------------------------------------
+        'calendar' => [
+            'group' => 'account', 'icon' => 'calendar', 'label' => 'Calendar & bookings',
+            'about' => 'Booking pages, meeting types, hours and bookings. While off, nobody can make a new booking. Guests can still open, move or cancel a booking they already made, and get its reminders.',
+            'routes' => ['calendar.*', 'api.calendar.*', 'book.*', 'sites.connections.update'],
+            'except' => ['calendar.payments.webhook', 'calendar.feed'],
+            'public' => ['book.*'], 'visitors' => 'Online booking is not available right now. Please contact the business directly.',
+            'features' => ['calendar.event_types'],
+        ],
+        'calendar.video' => [
+            'parent' => 'calendar', 'label' => 'Video meetings', 'features' => ['calendar.video'],
+            'about' => 'Meetings in the built-in video room. Rooms of bookings already made keep working.',
+        ],
+        'calendar.payments' => [
+            'parent' => 'calendar', 'label' => 'Paid bookings', 'features' => ['calendar.payments'],
+            'about' => 'Charging for meetings. While off, meeting types with a price take no new bookings. Refunds still go out.',
+            'routes' => ['calendar.payments', 'calendar.payments.*'], 'except' => ['calendar.payments.webhook', 'calendar.payments.retry-refund'],
+        ],
+        'calendar.sync' => [
+            'parent' => 'calendar', 'label' => 'Google and Outlook sync', 'features' => ['calendar.sync'],
+            'about' => 'Connecting an outside calendar. Calendars already connected can still be disconnected.',
+            'routes' => ['calendar.connect', 'calendar.connect.*', 'calendar.connections.*'], 'except' => ['calendar.connections.destroy'],
+        ],
+        'calendar.contacts' => [
+            'parent' => 'calendar', 'label' => 'Contacts', 'routes' => ['calendar.contacts.*'],
+            'about' => 'The list of people who booked, with notes and export.',
+        ],
+        'calendar.insights' => [
+            'parent' => 'calendar', 'label' => 'Insights', 'routes' => ['calendar.insights'],
+            'about' => 'Booking numbers and charts.',
+        ],
+        'calendar.api' => [
+            'parent' => 'calendar', 'label' => 'API and webhooks', 'features' => ['calendar.api'],
+            'about' => 'API keys and webhooks. While off, keys stop answering and no webhooks are sent.',
+            'routes' => ['calendar.developers', 'calendar.developers.*', 'api.calendar.*'],
+        ],
+        'ai' => [
+            'group' => 'account', 'icon' => 'design', 'label' => 'AI assistants',
+            'about' => 'Creating assistants and everything below. While off, website chatbots disappear from sites.',
+            'routes' => ['ai.assistants.*', 'ai.knowledge.*', 'ai.playground.*', 'ai.deployments.*'],
+            'features' => ['ai.assistants', 'ai.models.advanced'],
+        ],
+        'ai.knowledge' => [
+            'parent' => 'ai', 'label' => 'Knowledge', 'routes' => ['ai.knowledge.*'], 'features' => ['ai.knowledge_bytes', 'ai.sources'],
+            'about' => 'Adding and publishing what an assistant knows. Assistants keep using what is already published.',
+        ],
+        'ai.playground' => [
+            'parent' => 'ai', 'label' => 'Playground', 'routes' => ['ai.playground.*'],
+            'about' => 'Trying an assistant before putting it on a website.',
+        ],
+        'ai.chatbot' => [
+            'parent' => 'ai', 'label' => 'Website chatbot', 'routes' => ['ai.deployments.*'], 'features' => ['ai.deployments', 'ai.storefront_chatbot'],
+            'about' => 'Putting an assistant on a website. While off, the chat button disappears for visitors within a minute.',
+        ],
+        'inbox' => [
+            'group' => 'account', 'icon' => 'chat', 'label' => 'Chat inbox', 'routes' => ['ai.inbox.*'],
+            'about' => 'Where teams answer website chats. While off, chatbots do not offer a person, and chatbots without AI replies stop.',
+        ],
+        'credits' => [
+            'group' => 'account', 'icon' => 'design', 'label' => 'AI credits & usage', 'routes' => ['ai.usage', 'ai.balance', 'ai.purchase'],
+            'about' => 'The credit balance in the top bar, usage history and buying credits. AI keeps running on the credits a customer has.',
+            'features' => ['ai.monthly_credits'],
+        ],
+        'billing' => [
+            'group' => 'account', 'icon' => 'plans', 'label' => 'Billing & plan', 'routes' => ['billing.*'],
+            'about' => 'Seeing and changing the plan, and invoices. Current plans stay as they are and still renew.',
+        ],
+        'wallet' => [
+            'group' => 'account', 'icon' => 'payments', 'label' => 'Wallet', 'routes' => ['wallet.*'],
+            'about' => 'The wallet balance and its history. Money already in a wallet stays there and still pays for renewals.',
+        ],
+        'wallet.deposit' => [
+            'parent' => 'wallet', 'label' => 'Adding money', 'routes' => ['wallet.deposit'],
+            'about' => 'Payments already started are still added to the wallet.',
+        ],
+        'wallet.withdraw' => [
+            'parent' => 'wallet', 'label' => 'Withdrawals', 'routes' => ['wallet.withdraw'],
+            'about' => 'New withdrawal requests. Requests already made stay in Wallet review.',
+        ],
+        'new' => [
+            'group' => 'account', 'icon' => 'plus', 'label' => 'New site', 'about' => 'Starting another store or website. Sites that exist are not affected.',
+            'routes' => ['makecommerce', 'makewebsite', 'buildecommerce', 'buildwebsite'], 'needs' => ['new.store', 'new.website'],
+        ],
+        'new.store' => [
+            'parent' => 'new', 'label' => 'New online store', 'routes' => ['makecommerce', 'buildecommerce'], 'about' => '',
+        ],
+        'new.website' => [
+            'parent' => 'new', 'label' => 'New website', 'routes' => ['makewebsite', 'buildwebsite'], 'about' => '',
+        ],
+
+        // ---- Online stores ------------------------------------------------------------------
+        'orders' => [
+            'group' => 'store', 'icon' => 'orders', 'label' => 'Orders', 'routes' => ['admin.orders.*'],
+            'about' => 'The order list of a store. While off, stores also stop taking new orders. Shoppers can still see and pay for orders they placed.',
+        ],
+        'orders.checkout' => [
+            'parent' => 'orders', 'label' => 'Cart and checkout', 'routes' => ['storefront.cart', 'storefront.cart.*', 'storefront.checkout', 'storefront.checkout.*'],
+            'about' => 'While off, stores show their products and prices without a cart.',
+            'public' => ['storefront.*'], 'visitors' => 'This store is not taking orders online right now. Please contact the store directly.',
+        ],
+        'products' => [
+            'group' => 'store', 'icon' => 'products', 'label' => 'Products', 'routes' => ['sites.products', 'sites.products.*'],
+            'about' => 'Adding and changing products. Products already published stay in the store.',
+        ],
+        'categories' => [
+            'group' => 'store', 'icon' => 'categories', 'label' => 'Categories', 'routes' => ['sites.categories', 'sites.categories.*'],
+            'about' => 'Adding and changing categories. Existing ones stay in the store.',
+        ],
+        'collections' => [
+            'group' => 'store', 'icon' => 'collections', 'label' => 'Collections', 'routes' => ['sites.collections', 'sites.collections.*'],
+            'about' => 'Adding and changing collections. Existing ones stay in the store.',
+        ],
+        'payments' => [
+            'group' => 'store', 'icon' => 'payments', 'label' => 'Payments', 'routes' => ['admin.payment-settings', 'admin.payment-settings.*'],
+            'about' => 'The payment settings of a store. Checkout keeps the payment methods already set up.',
+        ],
+        'shipping' => [
+            'group' => 'store', 'icon' => 'shipping', 'label' => 'Shipping', 'routes' => ['admin.shipping-settings', 'admin.shipping-settings.*'],
+            'about' => 'The shipping settings of a store. Checkout keeps the rates already set up.',
+        ],
+
+        // ---- Websites and hotels ------------------------------------------------------------
+        'projects' => [
+            'group' => 'website', 'icon' => 'projects', 'label' => 'Projects', 'routes' => ['sites.projects', 'sites.projects.*'],
+            'about' => 'Adding and changing projects. Published ones stay on the site.',
+        ],
+        'hotels' => [
+            'group' => 'website', 'icon' => 'sites', 'label' => 'Hotels & bookings', 'routes' => ['sites.hotels.*'],
+            'about' => 'Locations, rooms and booking requests of a hotel. The hotel pages stay online.',
+        ],
+        'hotels.requests' => [
+            'parent' => 'hotels', 'label' => 'Booking requests from visitors', 'routes' => ['hotel.bookings.store'],
+            'about' => 'While off, hotel pages show rooms and prices without the request form.',
+            'public' => ['hotel.*'], 'visitors' => 'This hotel is not taking booking requests online right now. Please contact the hotel directly.',
+        ],
+
+        // ---- Every site ---------------------------------------------------------------------
+        'leads' => [
+            'group' => 'site', 'icon' => 'mail', 'label' => 'Leads', 'routes' => ['sites.leads', 'sites.leads.*'],
+            'about' => 'Messages sent through the forms of a site. Forms keep working and still go out by email.',
+        ],
+        'email' => [
+            'group' => 'site', 'icon' => 'mail', 'label' => 'Email settings', 'routes' => ['sites.email.*'],
+            'about' => 'Sending from the owner\'s own email address. Sites keep the address already set up.',
+        ],
+        'connections' => [
+            'group' => 'site', 'icon' => 'calendar', 'label' => 'Booking & chat', 'routes' => ['sites.connections.*'], 'needs' => ['calendar', 'ai.chatbot'],
+            'about' => 'While off, the booking button, the Booking section and the chatbot disappear from sites built here. Booking pages keep their own address.',
+        ],
+        'design' => [
+            'group' => 'site', 'icon' => 'design', 'label' => 'Design', 'routes' => ['sites.design', 'sites.editor', 'sites.editor.*'],
+            'except' => ['sites.editor.products'],
+            'about' => 'The page editor and publishing. Live sites stay as they are. You can still edit templates.',
+        ],
+        'design.code' => [
+            'parent' => 'design', 'label' => 'Custom HTML, CSS and JS', 'routes' => ['sites.editor.custom-code', 'sites.editor.custom-code.*'],
+            'about' => 'Code already published stays on the site.',
+        ],
+        'design.ai' => [
+            'parent' => 'design', 'label' => 'AI helper in the editor', 'routes' => ['sites.editor.ai.*'], 'about' => 'Suggestions from AI while editing.',
+            'features' => ['ai.admin_assistant'],
+        ],
+        'team' => [
+            'group' => 'site', 'icon' => 'team', 'label' => 'Team', 'routes' => ['sites.team', 'sites.team.*', 'sites.invitations.*'],
+            'about' => 'Inviting and removing people. The people on a team keep their access.',
+        ],
+        'live_link' => [
+            'group' => 'site', 'icon' => 'external', 'label' => 'View live site', 'about' => 'Only the link. The site itself stays online.',
+        ],
+    ];
+
+    /** @return array<string, array<string, mixed>> */
+    public static function all(): array
+    {
+        return self::TOOLS;
+    }
+
+    /** @return list<string> */
+    public static function keys(): array
+    {
+        return array_keys(self::TOOLS);
+    }
+
+    public static function find(string $key): ?array
+    {
+        return self::TOOLS[$key] ?? null;
+    }
+
+    /** @return array<string, array<string, mixed>> the menu items of a group */
+    public static function inGroup(string $group): array
+    {
+        return array_filter(self::TOOLS, static fn (array $tool): bool => ($tool['group'] ?? null) === $group);
+    }
+
+    /** @return array<string, array<string, mixed>> */
+    public static function optionsOf(string $key): array
+    {
+        return array_filter(self::TOOLS, static fn (array $tool): bool => ($tool['parent'] ?? null) === $key);
+    }
+}

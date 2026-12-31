@@ -35,6 +35,7 @@ class SiteEditorService
         private readonly TemplateRegistry $templates,
         private readonly SiteProjectRepository $projects,
         private readonly SiteProductRepository $products,
+        private readonly ToolSwitches $tools,
     ) {}
 
     public function state(User $actor, Tenant $site): array
@@ -76,7 +77,9 @@ class SiteEditorService
             'theme_status' => $themeStatus,
             'theme_saved_at' => $document['draft_saved_at'] ?? null,
             'published_at' => $document['published_at'] ?? null,
-            'definitions' => $this->registry->definitions($kind),
+            // A Booking section that is already on a page can still be edited while booking is switched off, but not added.
+            'definitions' => array_map(fn (array $d): array => $d['key'] === 'booking' && ! ($this->tools->on('calendar') && $this->tools->on('connections'))
+                ? $d + ['off' => true] : $d, $this->registry->definitions($kind)),
             // A new section of each type, with its defaults, ready to insert.
             'presets' => (object) $presets,
             // The current template's colours with the chosen accent applied.
@@ -190,8 +193,8 @@ class SiteEditorService
             'dashboard' => route('dashboard'),
             // Products picker (JSON: ?q= or ?ids=1,2); the admin lists are manage_*.
             'products' => $site->site_type === 'ecommerce' ? route('sites.editor.products', $id) : null,
-            'manage_products' => $site->site_type === 'ecommerce' ? route('sites.products', $id) : null,
-            'manage_projects' => $site->site_type === 'dynamic_website' ? route('sites.projects', $id) : null,
+            'manage_products' => $site->site_type === 'ecommerce' && $this->tools->on('products') ? route('sites.products', $id) : null,
+            'manage_projects' => $site->site_type === 'dynamic_website' && $this->tools->on('projects') ? route('sites.projects', $id) : null,
         ];
     }
 }

@@ -8,6 +8,7 @@ use App\Jobs\AnswerWebChat;
 use App\Jobs\SendWebPush;
 use App\Mail\WebChatAlertMail;
 use App\Models\User;
+use App\Services\ToolSwitches;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -31,6 +32,9 @@ class WebChats
 
     public const DEFAULT_HANDOVER = 'Thanks! A member of our team will reply here as soon as they can.';
 
+    /** Instead of a handover while the platform owner has the chat inbox switched off. */
+    public const NO_PERSON = 'Sorry, I cannot help with that in this chat. Please contact us directly.';
+
     /** While other visitors are being answered, a reply waits this long, this many times. */
     public const BUSY_SECONDS = 6;
 
@@ -46,7 +50,7 @@ class WebChats
 
     public const QUICK_TYPES = ['message' => 'Sends a message', 'link' => 'Opens a page', 'person' => 'Asks for a person', 'booking' => 'Opens the booking page'];
 
-    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams, private ChatBooking $booking, private ChatCostGuard $costs) {}
+    public function __construct(private WidgetDeployments $deployments, private ChatTeams $teams, private ChatBooking $booking, private ChatCostGuard $costs, private ToolSwitches $tools) {}
 
     public static function defaultQuickReplies(): array
     {
@@ -127,10 +131,17 @@ class WebChats
             'status' => $chat->status,
             'details' => $this->details($d, $chat),
             // Teams to choose from when asking for a person, and the hours while the team is away.
-            'teams' => $chat->mode === 'ai' ? $this->teams->public($chat->workspace_id) : [],
-            'away' => ($h = BusinessHours::for($d))->open() ? null : $h->summary(),
+            'teams' => $chat->mode === 'ai' && $this->hasPeople() ? $this->teams->public($chat->workspace_id) : [],
+            'person' => $chat->mode === 'ai' && $this->hasPeople(),
+            'away' => ($h = BusinessHours::for($d))->open() || ! $this->hasPeople() ? null : $h->summary(),
             'booking' => $this->booking->target($d) !== null,
         ];
+    }
+
+    /** People can only answer while the chat inbox is on (Platform → Sidebar & tools). */
+    public function hasPeople(): bool
+    {
+        return $this->tools->on('inbox');
     }
 
     public function typing(object $chat): bool
@@ -173,6 +184,11 @@ class WebChats
             // A long chat keeps its visitor session alive; the AI's own per-session limits still apply.
             $this->db()->table('ai_widget_sessions')->where('id', $chat->widget_session_id)->update(['expires_at' => now()->addMinutes(config('ai_widget.session_minutes'))]);
             $after = [];
+            if ($chat->mode !== 'ai' && ! $this->hasPeople()) {
+                // Handed over before the inbox was switched off: the AI takes the chat back, or nobody would answer.
+                $chat->mode = $values['mode'] = 'ai';
+                $values += ['needs_person_at' => null, 'handover_sent_at' => null];
+            }
             if ($chat->mode === 'ai') {
                 if (! $d->ai_replies || self::wantsPerson($text) || $this->costs->blocked($d, $chat)) {
                     // A chat or visitor over its AI reply cap goes to the team like any other handover.
@@ -206,6 +222,7 @@ class WebChats
 
     public function askForPerson(object $d, object $chat, ?string $team = null): void
     {
+        abort_unless($this->hasPeople(), 404);
         if ($team !== null && ! in_array($team, array_column($this->teams->public($chat->workspace_id), 'id'), true)) {
             abort(422);
         }
@@ -383,6 +400,13 @@ class WebChats
     /** Call inside a transaction holding the chat. Adds to $values and returns what to run after commit. */
     private function handover(?object $d, object $chat, array &$values): array
     {
+        if (! $this->hasPeople()) {
+            $contact = $d ? $this->db()->table('ai_assistants')->where(['id' => $d->assistant_id, 'share_contact' => true])->value('contact') : null;
+            $this->db()->table('ai_chat_messages')->insert(['chat_id' => $chat->id, 'role' => 'system', 'body' => self::NO_PERSON.($contact ? ' '.$contact : ''), 'created_at' => now()]);
+            $values = array_replace($values, ['ai_typing_at' => null, 'last_message_at' => now()]);
+
+            return [];
+        }
         $values['mode'] = 'human';
         $values['ai_typing_at'] = null;
         if (! $chat->handover_sent_at) {

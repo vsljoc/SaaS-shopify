@@ -10,4 +10,6 @@
 @else
 <p>The <strong>{{ $plan }}</strong> plan for {{ $workspace }} renewed until {{ $date }}. We took <strong>{{ $amount }}</strong> from your wallet.</p>
 @endif
+@if ($link)
 <p><a href="{{ $link }}"><strong>Open billing</strong></a></p>
+@endif

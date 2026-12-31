@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\Ai\AiPlans;
 use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarException;
+use App\Services\ToolSwitches;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ final class PaidBookings
 
     public function enabled(string $workspace): bool
     {
-        return $this->plans->limit($workspace, self::FEATURE) > 0;
+        return app(ToolSwitches::class)->on('calendar.payments') && $this->plans->limit($workspace, self::FEATURE) > 0;
     }
 
     public function account(string $workspace): ?object

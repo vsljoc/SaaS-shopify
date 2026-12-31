@@ -45,7 +45,7 @@ class SitePreviewService
                 'content' => StorefrontContext::contentFromTheme($theme, (string) $site->store_name),
                 'template' => $ctx->template,
                 'preview' => true,
-                'editUrl' => route('sites.editor', ['tenantId' => $site->getKey()]),
+                'editUrl' => app(\App\Services\ToolSwitches::class)->on('design') ? route('sites.editor', ['tenantId' => $site->getKey()]) : null,
             ])->render();
         });
     }

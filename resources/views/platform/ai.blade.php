@@ -2,7 +2,7 @@
 @section('title', 'AI providers & credits')
 @section('content')
 @php($credit = fn ($value) => \App\Services\Ai\AiCredits::display((int) $value))
-<div class="page-head"><div><h1>AI providers &amp; credits</h1><p>Manage provider keys, model routing, token prices and customer credits.</p></div><a class="btn btn--secondary" href="{{ route('ai.usage') }}">Usage history</a></div>
+<div class="page-head"><div><h1>AI providers &amp; credits</h1><p>Manage provider keys, model routing, token prices and customer credits.</p></div>@tool('credits') <a class="btn btn--secondary" href="{{ route('ai.usage') }}">Usage history</a> @endtool </div>
 @if(session('status'))<div class="alert" role="status">{{ session('status') }}</div>@endif
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <nav class="ai-section-nav" aria-label="AI settings"><a href="#providers">Provider keys</a><a href="#models">Models &amp; routing</a><a href="#pricing">Individual pricing</a><a href="#credits">Credits</a><a href="#audit">Audit</a></nav>

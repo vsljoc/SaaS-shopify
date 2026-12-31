@@ -39,7 +39,7 @@
     @endif
 
     @unless ($sitePublished)
-        <div class="alert page-flash" role="note"><x-icon name="info" /><span>{{ $site->store_name }} is not published yet, so nobody can see these projects. <a class="link" href="{{ route('sites.design', $site->id) }}">Publish from Design</a> when the homepage is ready.</span></div>
+        <div class="alert page-flash" role="note"><x-icon name="info" /><span>{{ $site->store_name }} is not published yet, so nobody can see these projects. @tool('design') <a class="link" href="{{ route('sites.design', $site->id) }}">Publish from Design</a> when the homepage is ready. @endtool </span></div>
     @endunless
 
     @if ($total > 0)

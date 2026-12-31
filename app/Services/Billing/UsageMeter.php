@@ -6,13 +6,14 @@ namespace App\Services\Billing;
 
 use App\Billing\FeatureCatalog;
 use App\Services\Ai\AiPlans;
+use App\Services\ToolSwitches;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
 
 /** What a workspace's plan includes, the limit in force (overrides included) and how much is used now. */
 final class UsageMeter
 {
-    public function __construct(private readonly AiPlans $plans) {}
+    public function __construct(private readonly AiPlans $plans, private readonly ToolSwitches $tools) {}
 
     private function db(): Connection
     {
@@ -55,7 +56,7 @@ final class UsageMeter
         $overrides = $this->db()->table('billing_admin_overrides')->where('workspace_id', $workspace)->where('expires_at', '>', now())->pluck('feature_key')->all();
         $out = [];
         foreach (FeatureCatalog::DEFINITIONS as $key => $def) {
-            if (! in_array($key, $features, true) && ! in_array($key, $overrides, true)) {
+            if ((! in_array($key, $features, true) && ! in_array($key, $overrides, true)) || $this->tools->hidesFeature($key)) {
                 continue;
             }
             $limit = $this->plans->limit($workspace, $key);

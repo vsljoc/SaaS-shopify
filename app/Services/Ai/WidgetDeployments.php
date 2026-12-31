@@ -7,6 +7,7 @@ namespace App\Services\Ai;
 use App\Models\Calendar\Schedule;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\ToolSwitches;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -16,7 +17,7 @@ class WidgetDeployments
 {
     use AiDatabase;
 
-    public function __construct(private KnowledgeService $knowledge, private AiPlans $plans) {}
+    public function __construct(private KnowledgeService $knowledge, private AiPlans $plans, private ToolSwitches $tools) {}
 
     public function origin(string $value): string
     {
@@ -212,8 +213,12 @@ class WidgetDeployments
     public function available(string $id, string $origin): object
     {
         abort_unless(config('ai_widget.enabled'), 503);
+        abort_unless($this->tools->on('ai.chatbot'), 404);
         $d = $this->db()->table('ai_deployments')->where('id', $id)->where('enabled', true)->whereNotNull('verified_at')->firstOrFail();
+        // Without the inbox nobody can answer, so a chatbot that only passes chats on has nothing to offer.
+        abort_unless($d->ai_replies || $this->tools->on('inbox'), 404);
         if ($d->tenant_id ?? null) {
+            abort_unless($this->tools->on('connections'), 404);
             // Follow the site itself, so the chatbot stops with the site and survives a change of its address.
             $site = Tenant::query()->where('status', 'active')->find($d->tenant_id);
             // https on the site's own host is always the site, also behind a proxy that hands us plain http.

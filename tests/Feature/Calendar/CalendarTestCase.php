@@ -61,6 +61,7 @@ abstract class CalendarTestCase extends TestCase
             $t->timestamps();
             $t->unique(['workspace_id', 'user_id']);
         });
+        (require database_path('migrations/2026_12_07_000001_create_platform_settings_table.php'))->up();
         (require database_path('migrations/2026_11_30_000005_create_billing_foundation.php'))->up();
         (require database_path('migrations/2026_12_24_000001_create_calendar_tables.php'))->up();
         (require database_path('migrations/2026_12_25_000001_add_calendar_video.php'))->up();

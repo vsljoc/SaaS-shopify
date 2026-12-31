@@ -18,8 +18,7 @@
     $markPairs = [['#d9ece6', '#075b50'], ['#e3eaf2', '#194c71'], ['#f1e6d6', '#7a4f00'], ['#efe3e8', '#623044'], ['#dff0ef', '#0f6b6b'], ['#ebe8f3', '#493e77']];
     [$markBg, $markInk] = $markPairs[abs(crc32((string) $site->id)) % count($markPairs)];
     $isStore = $site->site_type === 'ecommerce';
-    $adminUrl = $isStore && Route::has('admin.orders.index') ? route('admin.orders.index', $site->id)
-        : (Route::has('sites.projects') && ! $isStore ? route('sites.projects', $site->id) : route('dashboard'));
+    $adminUrl = app(\App\Services\ToolSwitches::class)->siteHome($site);
     $bootJson = json_encode($bootData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: '{}';
     // A template's workspace site (design/notes/TEMPLATES.md §3): null | {name, url, version_label}.
     $workspaceTemplate = $workspaceTemplate ?? null;
@@ -66,6 +65,7 @@
         @include('editor.partials.panel')
     </div>
 
+    @tool('design.ai')
     <aside class="ed-helper" aria-label="Editor helper">
         <button class="ed-helper__toggle" type="button" x-on:click="helper.open = !helper.open" :aria-expanded="helper.open" aria-controls="ed-helper-panel">Help me design</button>
         <div class="ed-helper__panel" id="ed-helper-panel" x-show="helper.open" x-cloak>
@@ -88,6 +88,7 @@
             <p class="hint">Changes affect this site only. Publish separately to make them live.</p>
         </div>
     </aside>
+    @endtool
 
     <div class="ed-scrim" x-show="sheet" x-cloak x-on:click="closeSheet()" aria-hidden="true"></div>
 
