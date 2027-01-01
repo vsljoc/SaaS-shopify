@@ -84,6 +84,7 @@ class TenantRuntimeAccessTest extends TestCase
             'status' => $status,
         ]);
         $tenant->saveQuietly();
+        \App\Support\SiteMembers::put($tenant, $this->owner->id, 'owner');
         $tenant->domains()->create(['domain' => $host]);
 
         return $tenant;
@@ -113,7 +114,8 @@ class TenantRuntimeAccessTest extends TestCase
         $tenant = $this->mappedTenant('store.example.test', $status);
         Event::fake([InitializingTenancy::class]);
 
-        $this->get('http://store.example.test/tenancy/assets/logo.txt')->assertNotFound();
+        // A site that is taken offline says so; the others do not exist for a visitor.
+        $this->get('http://store.example.test/tenancy/assets/logo.txt')->assertStatus($status === 'suspended' ? 503 : 404);
 
         Event::assertNotDispatched(InitializingTenancy::class);
         $this->assertNull(DomainTenantResolver::$currentDomain);
@@ -139,7 +141,7 @@ class TenantRuntimeAccessTest extends TestCase
             $this->assertSame($root, storage_path());
 
             DB::table('tenants')->where('id', $tenant->id)->update(['status' => 'suspended']);
-            $this->get($url)->assertNotFound();
+            $this->get($url)->assertStatus(503);
         } finally {
             File::deleteDirectory($root);
         }

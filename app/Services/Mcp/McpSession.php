@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services\Mcp;
 
+use App\Models\Inventory\Item;
 use App\Models\SiteTemplate;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\OwnSite;
+use App\Support\SiteMembers;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -99,7 +102,7 @@ final class McpSession
     /** @return list<Tenant> newest first, also sites still being set up */
     public function sites(): array
     {
-        return Tenant::query()->whereIn('workspace_id', $this->managedWorkspaces())
+        return Tenant::query()->whereIn('id', SiteMembers::siteIds((int) $this->user->getKey(), SiteMembers::MANAGERS))
             ->when($this->siteIds !== null, fn ($q) => $q->whereIn('id', $this->siteIds))
             ->whereNotIn('id', SiteTemplate::query()->whereNotNull('workspace_tenant_id')->select('workspace_tenant_id'))
             ->when(app(OwnSite::class)->site(), fn ($q, Tenant $own) => $q->whereKeyNot($own->getKey()))
@@ -112,12 +115,12 @@ final class McpSession
         return array_values(array_filter((new self($user, 0, [], null))->sites(), static fn (Tenant $site): bool => self::reaches($user, $site)));
     }
 
-    /** Workspaces whose stock this key may read. A limited key sees only those of its sites. @return list<string> */
-    public function workspaceIds(): array
+    /** Products in stock this key may read: of the accounts this person manages, and for a limited key only what its sites sell. */
+    public function stock(): Builder
     {
-        return $this->siteIds === null
-            ? $this->managedWorkspaces()->pluck('workspace_id')->map('strval')->all()
-            : array_values(array_unique(array_map(static fn (Tenant $site): string => (string) $site->workspace_id, $this->sites())));
+        return Item::query()->whereIn('inv_items.workspace_id', $this->managedWorkspaces())
+            ->when($this->siteIds !== null, fn (Builder $q) => $q->whereHas('listings', fn (Builder $l) => $l->whereHas('channel',
+                fn (Builder $c) => $c->whereNull('removed_at')->whereIn('tenant_id', array_map(static fn (Tenant $site): string => (string) $site->getKey(), $this->sites())))));
     }
 
     /** Active, managed by this person as its owner or admin, and neither the platform's own website nor a template workspace. */

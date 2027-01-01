@@ -10,7 +10,7 @@
         <span class="hint">{{ $limit === 0 ? 'Not included in your plan' : $active.' of '.$limit.' active' }}</span>
     </div>
     @if ($limit === 0)
-        <div class="alert alert--warn" role="note">Bookable meeting types are not part of this workspace's plan yet. Ask the platform administrator to enable "Bookable meeting types". You can still prepare types and keep them switched off.</div>
+        <div class="alert alert--warn" role="note">Bookable meeting types are not part of your plan yet. Ask the platform administrator to enable "Bookable meeting types". You can still prepare types and keep them switched off.</div>
     @endif
     @if ($types->isEmpty())
         <p class="cal-empty">No meeting types yet. <a class="link" href="#new-type">Create your first one</a>.</p>

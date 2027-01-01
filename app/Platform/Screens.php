@@ -36,8 +36,9 @@ final class Screens
 
     /** @var array<string, array<string, mixed>> in the order of the menu */
     private const SCREENS = [
-        'home' => ['area' => 'home', 'label' => 'Home', 'icon' => 'home', 'route' => 'dashboard', 'on' => ['dashboard'],
-            'rule' => 'Nothing urgent can hide inside a tool: it is listed here until it is solved', 'words' => 'dashboard overview start alerts'],
+        'home' => ['area' => 'home', 'label' => 'Home', 'icon' => 'home', 'route' => 'dashboard', 'on' => ['dashboard', 'start', 'start.*'],
+            'rule' => 'Nothing urgent can hide inside a tool: it is listed here until it is solved', 'words' => 'dashboard overview start alerts',
+            'jobs' => ['Make something new' => 'start']],
 
         'inventory' => ['area' => 'sell', 'icon' => 'products', 'route' => 'inventory.stock', 'tool' => 'inventory', 'on' => ['inventory.*'],
             'rule' => 'Every change of stock is kept with its reason and who made it', 'words' => 'stock sku count warehouse',
@@ -91,6 +92,8 @@ final class Screens
         'activity' => ['area' => 'sites', 'label' => 'Activity', 'icon' => 'clock', 'route' => 'sites.activity', 'of' => 'site', 'on' => ['sites.activity'],
             'rule' => 'Nobody can change or delete a line', 'words' => 'audit log history who changed'],
 
+        'connect' => ['area' => 'talk', 'label' => 'Connect', 'icon' => 'globe', 'route' => 'connect.index', 'tool' => 'connections', 'on' => ['connect.*'],
+            'rule' => 'A site or booking page shows one chatbot, so two never talk to the same visitor', 'words' => 'link join together chatbot site booking page combine'],
         'calendar' => ['area' => 'talk', 'icon' => 'calendar', 'route' => 'calendar.bookings.index', 'tool' => 'calendar', 'on' => ['calendar.*'], 'nav' => 'calendar*',
             'rule' => 'Taken times, closed days and past times can’t be booked', 'words' => 'meetings appointments booking pages meeting types',
             'jobs' => ['Add a booking' => 'calendar.bookings.create', 'Add a meeting type' => 'calendar.event-types.index#new-type', 'Add a booking page' => 'calendar.pages.index#new-page', 'See your contacts' => 'calendar.contacts.index',

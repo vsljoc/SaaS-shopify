@@ -21,8 +21,7 @@ class PublicBookingRequest extends FormRequest
     /** The meeting type in the address; the controller answers 404 when there is none. */
     private function type(): ?EventType
     {
-        return $this->type === false ? $this->type = EventType::query()->where(['slug' => (string) $this->route('type'), 'is_active' => true])
-            ->whereIn('workspace_id', \App\Models\Calendar\BookingPage::query()->where('slug', (string) $this->route('page'))->select('workspace_id'))->first() : $this->type;
+        return $this->type === false ? $this->type = \App\Models\Calendar\BookingPage::query()->where('slug', (string) $this->route('page'))->first()?->typeAt((string) $this->route('type')) : $this->type;
     }
 
     public function attributes(): array

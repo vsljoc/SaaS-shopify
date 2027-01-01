@@ -9,6 +9,7 @@ use App\Models\Calendar\EventType;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\Calendar\CalendarAccess;
+use App\Support\SiteMembers;
 use Illuminate\Database\Connection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -39,13 +40,10 @@ final class SiteConnections
 
     // ---- Who may connect what -----------------------------------------------------------------
 
-    /** Live sites this person manages (owner or admin of the site's workspace). */
+    /** Live sites this person manages (as its owner or admin). */
     public function sites(User $user): Collection
     {
-        $workspaces = $this->db()->table('workspace_memberships')->where('user_id', $user->getKey())
-            ->whereIn('role', ['owner', 'admin'])->select('workspace_id');
-
-        return Tenant::query()->whereIn('workspace_id', $workspaces)->where('status', 'active')->orderBy('store_name')->get()
+        return Tenant::query()->whereIn('id', SiteMembers::siteIds((int) $user->getKey(), SiteMembers::MANAGERS))->where('status', 'active')->orderBy('store_name')->get()
             ->filter(fn (Tenant $site) => $user->can('manage', $site))->values();
     }
 
@@ -130,6 +128,18 @@ final class SiteConnections
                 ]);
             }
         });
+    }
+
+    /** For a site that is still being set up: it shows these as soon as it opens. */
+    public function prepare(User $user, Tenant $site, ?BookingPage $page, ?string $chatbot): void
+    {
+        if ($page) {
+            $this->put($user, $site, (int) $page->id, ['position' => 0, 'show_button' => true, 'button_label' => self::DEFAULT_LABEL, 'button_side' => 'left']);
+        }
+        if ($chatbot !== null) {
+            $this->db()->table('ai_deployments')->where(['id' => $chatbot, 'workspace_id' => $site->workspace_id])->whereNull('tenant_id')
+                ->update(['tenant_id' => $site->getKey(), 'origin' => Ai\WidgetDeployments::siteOrigin($site), 'verified_at' => now(), 'updated_at' => now()]);
+        }
     }
 
     private function put(User $user, Tenant $site, int $pageId, array $values): void

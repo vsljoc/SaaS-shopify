@@ -159,14 +159,14 @@ final class PlanShelfTest extends TestCase
 
     public function test_the_suggested_ones_come_switched_off_and_only_once(): void
     {
-        $this->actingAs($this->admin)->post(route('platform.plans.suggested'))->assertSessionHas('status', '13 added, all switched off. Look at the prices, then switch on what you want to sell.');
+        $this->actingAs($this->admin)->post(route('platform.plans.suggested'))->assertSessionHas('status', '20 added, all switched off. Look at the prices, then switch on what you want to sell.');
         $this->assertSame(['Basic', 'Pro'], $this->onSale());
         $growth = BillingPlan::query()->with(['prices', 'features'])->where('code', 'store-growth')->sole();
         $this->assertSame([99900, 999000, true, count(FeatureCatalog::KEYS)], [$growth->priceFor('INR', 'monthly'), $growth->priceFor('INR', 'annual'), $growth->highlighted, $growth->features->count()]);
-        $this->assertSame(7, BillingAddon::query()->where('active', false)->count());
+        $this->assertSame(8, BillingAddon::query()->where('active', false)->count());
         $this->assertSame(1000, BillingAddon::query()->where('feature_key', 'calendar.video')->value('amount'));
         $this->post(route('platform.plans.suggested'))->assertSessionHas('status', 'They are all there already.');
-        $this->assertSame(8, BillingPlan::query()->count());
+        $this->assertSame(14, BillingPlan::query()->count());
         $this->get(route('platform.plans.index'))->assertOk()->assertDontSee('suggested')->assertSee('Website Growth');
     }
 }

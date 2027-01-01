@@ -158,7 +158,7 @@ final class CalendarBookingController extends Controller
         $id = (int) $r->validate(['host' => ['required', 'integer']], ['host.required' => 'Choose who takes the meeting.'])['host'];
         $to = $this->access->members($workspace)->firstWhere('id', $id);
         if (! $to) {
-            return back()->withErrors(['host' => 'Choose someone from this workspace.']);
+            return back()->withErrors(['host' => 'Choose someone of your team.']);
         }
 
         return $this->act(fn () => $this->bookings->reassign($booking, $to, $r->user()), $to->name.' now hosts this meeting. Everyone has been emailed.');

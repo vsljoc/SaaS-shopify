@@ -6,7 +6,7 @@ namespace App\Policies;
 
 use App\Models\Tenant;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
+use App\Support\SiteMembers;
 
 class TenantPolicy
 {
@@ -15,10 +15,7 @@ class TenantPolicy
         return in_array($user->role, ['admin', 'customer_owner'], true)
             && $tenant->status === 'active'
             && $user->hasVerifiedEmail()
-            && DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')
-                ->where('workspace_id', $tenant->workspace_id)
-                ->where('user_id', $user->getKey())
-                ->where('role', 'owner')->exists();
+            && SiteMembers::role((int) $user->getKey(), $tenant) === 'owner';
     }
 
     public function manage(User $user, Tenant $tenant): bool
@@ -27,10 +24,6 @@ class TenantPolicy
         return in_array($user->role, ['admin', 'customer_owner', 'customer_admin', 'super_admin'], true)
             && $tenant->status === 'active'
             && $user->hasVerifiedEmail()
-            && DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')
-                ->where('workspace_id', $tenant->workspace_id)
-                ->where('user_id', $user->getKey())
-                ->whereIn('role', ['owner', 'admin'])
-                ->exists();
+            && SiteMembers::manages((int) $user->getKey(), $tenant);
     }
 }

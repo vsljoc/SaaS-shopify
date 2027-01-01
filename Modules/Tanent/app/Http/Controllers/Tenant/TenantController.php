@@ -7,6 +7,7 @@ namespace Modules\Tanent\Http\Controllers\Tenant;
 use App\Http\Controllers\Controller;
 use App\Services\Billing\PlanLimits;
 use App\Site\TemplateRegistry;
+use App\Services\StartSetups;
 use App\Services\TemplateGalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -77,6 +78,7 @@ class TenantController extends Controller
 
         try {
             $tenant = $this->tenantService->createTenant($owner, $request->validated(), $type);
+            rescue(fn () => app(StartSetups::class)->siteMade($request, $owner, $tenant));
 
             if (! $request->expectsJson()) {
                 return redirect()->route('sites.provisioning', ['tenantId' => $tenant->id, 'template' => $request->validated('template_key')], 303);

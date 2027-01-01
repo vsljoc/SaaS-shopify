@@ -41,7 +41,7 @@ final class PublicBookingController extends Controller
     /** Hidden types still open from a direct link; inactive ones never do. */
     private function findType(BookingPage $page, string $slug): EventType
     {
-        return EventType::query()->where(['workspace_id' => $page->workspace_id, 'slug' => $slug, 'is_active' => true])->firstOrFail();
+        return $page->typeAt($slug) ?? abort(404);
     }
 
     /**

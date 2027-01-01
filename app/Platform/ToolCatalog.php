@@ -256,7 +256,7 @@ final class ToolCatalog
             'about' => 'Sending from the owner\'s own email address. Sites keep the address already set up.',
         ],
         'connections' => [
-            'group' => 'site', 'icon' => 'calendar', 'label' => 'Booking & chat', 'routes' => ['sites.connections.*'], 'needs' => ['calendar', 'ai.chatbot'],
+            'group' => 'site', 'icon' => 'calendar', 'label' => 'Booking & chat', 'routes' => ['sites.connections.*', 'connect.*'], 'needs' => ['calendar', 'ai.chatbot'],
             'about' => 'While off, the booking button, the Booking section and the chatbot disappear from sites built here. Booking pages keep their own address.',
         ],
         'coupons' => [

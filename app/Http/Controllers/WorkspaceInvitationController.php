@@ -12,6 +12,7 @@ use App\Services\WorkspaceInvitationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class WorkspaceInvitationController extends Controller
@@ -68,6 +69,15 @@ class WorkspaceInvitationController extends Controller
             'token' => $token,
             'review' => $this->invitations->review($request->user(), $token),
         ]);
+    }
+
+    /** Calendar, chats and stock belong to the owner's account, not to the site. */
+    public function account(Request $request, string $tenantId, int $memberId): RedirectResponse
+    {
+        $access = $request->validate(['access' => ['required', Rule::in(['none', 'staff', 'admin'])]], ['access.*' => 'Choose what this person may do.'])['access'];
+        $this->invitations->setAccount(Tenant::query()->findOrFail($tenantId), $request->user(), $memberId, $access === 'none' ? null : $access);
+
+        return back()->with('status', 'Access saved.');
     }
 
     public function remove(RemoveWorkspaceMemberRequest $request, string $tenantId, int $memberId): RedirectResponse

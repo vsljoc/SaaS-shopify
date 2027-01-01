@@ -33,7 +33,7 @@ class ChatPlayground
         $this->plans->sync($a->workspace_id);
         $a = $this->knowledge->assistant($user, $id);
         abort_unless($a->active && ! $a->suspended, 422, 'This assistant is inactive or exceeds its plan allowance.');
-        abort_unless((! $visitor && $user->isSuperAdmin()) || $this->plans->limit($a->workspace_id, 'ai.storefront_chatbot') > 0, 422, 'Chatbot testing is unavailable on this workspace plan.');
+        abort_unless((! $visitor && $user->isSuperAdmin()) || $this->plans->limit($a->workspace_id, 'ai.storefront_chatbot') > 0, 422, 'Chatbot testing is not part of your plan.');
         // A follow-up such as "and for two people?" is searched together with the visitor's previous message.
         $previous = collect($history)->where('role', 'visitor')->last()['text'] ?? '';
         $sources = KnowledgeMatch::pick($this->knowledge->publishedQuery($user, $id, $audience === 'public'), $question, (string) $previous, $this->meaning);

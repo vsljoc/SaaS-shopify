@@ -31,7 +31,7 @@ class CalendarApiKey
             return $this->fail(403, 'This API key does not have the "'.$scope.'" right.');
         }
         if (! $this->webhooks->enabled($key->workspace_id)) {
-            return $this->fail(403, 'The booking API is not part of this workspace\'s plan.');
+            return $this->fail(403, 'The booking API is not part of your plan.');
         }
         $limiter = 'cal-api:'.$key->id;
         if (RateLimiter::tooManyAttempts($limiter, ApiKeys::PER_MINUTE)) {
@@ -44,7 +44,7 @@ class CalendarApiKey
         $actor = User::on(config('tenancy.database.central_connection'))->find($key->created_by);
         $member = $actor && $workspace && ((int) $workspace->owner_id === (int) $actor->id || $db->table('workspace_memberships')->where(['workspace_id' => $workspace->id, 'user_id' => $actor->id])->whereIn('role', ['owner', 'admin'])->exists());
         if (! $member) {
-            return $this->fail(401, 'This API key is no longer valid. Its creator no longer manages this workspace.');
+            return $this->fail(401, 'This API key is no longer valid. Its creator no longer manages this account.');
         }
         if (! $key->last_used_at || now()->subMinutes(5)->gt($key->last_used_at)) {
             $db->table('cal_api_keys')->where('id', $key->id)->update(['last_used_at' => now()]);

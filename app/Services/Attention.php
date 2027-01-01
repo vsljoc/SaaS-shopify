@@ -391,7 +391,7 @@ final class Attention
     {
         $roles = $this->db()->table('workspace_memberships')->where('user_id', $user->id)->pluck('role', 'workspace_id');
 
-        return $this->db()->table('workspaces')->where(fn ($q) => $q->where('owner_id', $user->id)->orWhereIn('id', $roles->keys()))->orderBy('name')->get(['id', 'name', 'owner_id'])
+        return $this->db()->table('workspaces')->whereNull('merged_into')->where(fn ($q) => $q->where('owner_id', $user->id)->orWhereIn('id', $roles->keys()))->orderBy('name')->get(['id', 'name', 'owner_id'])
             ->each(function (object $w) use ($user, $roles): void {
                 $w->owns = (int) $w->owner_id === (int) $user->id;
                 $w->manages = $w->owns || ($roles[$w->id] ?? null) === 'admin';

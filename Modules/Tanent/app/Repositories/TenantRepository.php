@@ -6,7 +6,9 @@ namespace Modules\Tanent\Repositories;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Support\SiteMembers;
 use App\Models\Workspace;
+use App\Services\Accounts;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -31,28 +33,17 @@ class TenantRepository implements TenantInterface
             ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'suspended_reason', 'closed_at', 'created_at']);
     }
 
-    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null): Tenant
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null, bool $apart = false): Tenant
     {
         try {
-            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey, $templateWorkspace, $userTemplateId) {
+            return (new Tenant)->getConnection()->transaction(function () use ($owner, $name, $slug, $type, $templateKey, $templateWorkspace, $userTemplateId, $apart) {
                 $id = (string) Str::uuid();
                 $domain = $slug.'.'.config('tenancy.platform_domain');
-                $workspace = Workspace::create([
-                    'id' => (string) Str::uuid(),
-                    'owner_id' => $owner->getKey(),
-                    'name' => $name,
-                ]);
-                DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')->insert([
-                    'workspace_id' => $workspace->id,
-                    'user_id' => $owner->getKey(),
-                    'role' => 'owner',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+                $workspace = $templateWorkspace || $apart ? $this->workspaceApart($owner, $name) : app(Accounts::class)->of($owner)->id;
                 $tenant = new Tenant([
                     'id' => $id,
                     'owner_id' => $owner->getKey(),
-                    'workspace_id' => $workspace->id,
+                    'workspace_id' => $workspace,
                     'store_name' => $name,
                     'slug' => $slug,
                     'platform_host' => $domain,
@@ -83,10 +74,19 @@ class TenantRepository implements TenantInterface
         }
     }
 
+    /** For templates and the platform's own website, which are not in anybody's account. */
+    private function workspaceApart(User $owner, string $name): string
+    {
+        $workspace = Workspace::create(['id' => (string) Str::uuid(), 'owner_id' => $owner->getKey(), 'name' => $name]);
+        DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')->insert([
+            'workspace_id' => $workspace->id, 'user_id' => $owner->getKey(), 'role' => 'owner', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return $workspace->id;
+    }
+
     private function accessibleTo(User $user): \Illuminate\Database\Eloquent\Builder
     {
-        return Tenant::query()->whereIn('workspace_id', DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships')
-            ->select('workspace_id')->where('user_id', $user->getKey()));
+        return Tenant::query()->whereIn('id', SiteMembers::siteIds((int) $user->getKey()));
     }
 }

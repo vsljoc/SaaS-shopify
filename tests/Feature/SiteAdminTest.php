@@ -104,10 +104,7 @@ class SiteAdminTest extends TestCase
         $staff = User::factory()->create(['role' => 'customer_staff']);
         $outsider = User::factory()->create(['role' => 'customer_owner']);
         foreach ([[$admin, 'admin'], [$staff, 'staff']] as [$user, $role]) {
-            DB::table('workspace_memberships')->insert([
-                'workspace_id' => $tenant->workspace_id, 'user_id' => $user->id, 'role' => $role,
-                'created_at' => now(), 'updated_at' => now(),
-            ]);
+            \App\Support\SiteMembers::put($tenant, $user->id, $role);
         }
         $team = route('sites.team', ['tenantId' => $tenant->id]);
 
@@ -142,7 +139,7 @@ class SiteAdminTest extends TestCase
         // A withdrawn link no longer joins the workspace.
         $recipient = User::factory()->create(['email' => 'new.person@example.test', 'role' => 'customer_owner']);
         $this->actingAs($recipient)->post(route('invitations.accept', ['token' => $token]))->assertNotFound();
-        $this->assertSame(0, DB::table('workspace_memberships')->where('user_id', $recipient->id)->count());
+        $this->assertSame(0, DB::table('site_members')->where('user_id', $recipient->id)->count());
     }
 
     public function test_account_settings_show_plain_messages_and_keep_password_errors_apart(): void

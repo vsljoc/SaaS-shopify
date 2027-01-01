@@ -4,7 +4,7 @@
 @use('Illuminate\Support\Carbon')
 @section('title', 'Plans & add-ons')
 @php
-    $kinds = ['ecommerce' => 'Online stores', 'dynamic_website' => 'Business websites'];
+    $kinds = \App\Services\Billing\WalletBilling::KINDS;
     $sites = fn (int $n): string => $n === 0 ? 'Nobody has it' : ($n === 1 ? '1 site has it' : $n.' sites have it');
     $nothing = $plans->isEmpty() && $addons->isEmpty();
     $add = route('platform.plans.suggested');

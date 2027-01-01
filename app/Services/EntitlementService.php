@@ -76,12 +76,6 @@ class EntitlementService
             return new EntitlementDecision(false, null, 0, null, $resetAt, 'Subscription is not current.');
         }
 
-        $plan = $subscription->getConnection()->table('billing_plans')
-            ->where('id', $subscription->plan_id)->first(['category']);
-        if (! $plan || $plan->category !== $site->site_type) {
-            return new EntitlementDecision(false, null, 0, null, $resetAt, 'Plan category does not match site.');
-        }
-
         $grant = $this->billing->latestOverride($site->workspace_id, $feature)
             ?? $this->billing->feature($subscription->plan_id, $feature);
         if (! $grant || ! $grant->enabled) {

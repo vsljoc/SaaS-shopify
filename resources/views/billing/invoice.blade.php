@@ -7,7 +7,7 @@
 <section class="sheet cal-sheet bill-receipt">
     <dl class="cal-dl">
         <dt>Date</dt><dd>{{ \Illuminate\Support\Carbon::parse($invoice->created_at)->toDayDateTimeString() }}</dd>
-        <dt>Workspace</dt><dd>{{ $workspace->name }}</dd>
+        <dt>For</dt><dd>{{ $workspace->name }}</dd>
         <dt>Paid by</dt><dd>{{ $payer?->name }} ({{ $payer?->email }})</dd>
         <dt>{{ $invoice->kind === 'addon' ? 'Added to' : 'Plan' }}</dt><dd>{{ $plan?->name }} · {{ \App\Services\Billing\WalletBilling::INTERVALS[$invoice->interval] ?? $invoice->interval }}</dd>
         <dt>Period</dt><dd>{{ \Illuminate\Support\Carbon::parse($invoice->period_starts_at)->toFormattedDateString() }} – {{ \Illuminate\Support\Carbon::parse($invoice->period_ends_at)->toFormattedDateString() }}</dd>

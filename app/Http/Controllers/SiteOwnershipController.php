@@ -61,7 +61,7 @@ final class SiteOwnershipController extends Controller
     {
         $found = $this->life->find($request->user(), $token);
 
-        return view('common.handover', ['token' => $token, 'found' => $found, 'refusal' => $found ? $this->life->refusal($request->user(), $found->site) : null]);
+        return view('common.handover', ['token' => $token, 'found' => $found, 'refusal' => $found ? $this->life->refusal($request->user()) : null]);
     }
 
     public function accept(Request $request, string $token): RedirectResponse

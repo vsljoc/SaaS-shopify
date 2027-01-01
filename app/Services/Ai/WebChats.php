@@ -464,7 +464,7 @@ class WebChats
 
     public function teamWorkspaces(User $user)
     {
-        return $this->db()->table('workspaces')->where(fn ($q) => $q->where('owner_id', $user->id)->orWhereIn('id', $this->db()->table('workspace_memberships')->select('workspace_id')->where('user_id', $user->id)))->orderBy('name')->get();
+        return $this->db()->table('workspaces')->whereNull('merged_into')->where(fn ($q) => $q->where('owner_id', $user->id)->orWhereIn('id', $this->db()->table('workspace_memberships')->select('workspace_id')->where('user_id', $user->id)))->orderBy('name')->get();
     }
 
     public function members(object $workspace)

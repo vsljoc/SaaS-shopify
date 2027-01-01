@@ -552,3 +552,7 @@ Then built, from the list of what was missing (branch `vishal`):
 - **Server:** every test runs on GitHub before a deploy (`.github/workflows/tests.yml`), a nightly backup and a weekly restore test. The timers must be installed once: sections 8 and 11 of `deploy/hosterdaddy/README.md`.
 
 Not tried yet, because it needs accounts, keys or the server: a real payment with any gateway, delivery by the production SMTP, a real domain with its certificate, the backup and domain scripts on the server, the test run on GitHub, and a real AI answer with streaming or search by meaning. The policy texts need a lawyer's eye.
+
+## One account per person, Connect and setups (2027-01-02)
+
+Written on `vishal`, not pushed. To put it live: back up the database, `php artisan migrate`, look at `php artisan accounts:report` and `php artisan accounts:merge` (a trial), then in maintenance mode `php artisan accounts:merge --really`. Undo per person with `--undo`. Until the move has run, people with several old workspaces can still switch between them.

@@ -5,7 +5,7 @@
 @include('calendar.partials.nav', ['tab' => 'developers'])
 
 @if (! $enabled)
-    <div class="alert" role="note">The booking API and webhooks are not part of this workspace's plan. Existing keys and webhooks stay paused until the plan includes them.</div>
+    <div class="alert" role="note">The booking API and webhooks are not part of your plan. Existing keys and webhooks stay paused until the plan includes them.</div>
 @endif
 
 <section class="sheet cal-sheet" id="api-keys">

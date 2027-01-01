@@ -2,15 +2,13 @@
 @section('title', 'Teams & alerts')
 @section('content')
 <div class="page-head"><div><a href="{{ route('ai.inbox.index', ['workspace' => $workspace->id]) }}">← Chat inbox</a><h1>Teams &amp; alerts</h1><p>Group people into teams such as Sales or Support, and choose how you hear about new chats.</p></div>
-@if ($workspaces->count() > 1)
-<form method="GET"><label class="sr-only" for="set-ws">Workspace</label><select class="input" id="set-ws" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></form>
-@endif
+<x-account-switch :accounts="$workspaces" :current="$workspace" />
 </div>
 @if ($errors->any() && ! $errors->hasAny(['name', 'members', 'members.*']))<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
 <section class="sheet cal-sheet" aria-labelledby="alerts-title">
     <h2 id="alerts-title">Your alerts</h2>
-    <p class="hint">You hear about chats assigned to you, chats for your teams, and chats with no team. These choices are yours alone and apply in every workspace.</p>
+    <p class="hint">You hear about chats assigned to you, chats for your teams, and chats with no team. These choices are yours alone and apply everywhere.</p>
     <form method="POST" action="{{ route('ai.inbox.alerts') }}">@csrf @method('PUT')
         <p><input type="hidden" name="email" value="0"><label><input type="checkbox" name="email" value="1" @checked($alerts['email'])> Email me when a visitor asks for a person or writes in a chat I answer</label></p>
         <p><input type="hidden" name="push" value="0"><label><input type="checkbox" name="push" value="1" @checked($alerts['push'])> Send push notifications to browsers I turn them on in</label></p>
@@ -29,7 +27,7 @@
     <div class="cal-head"><h2 id="teams-title">Teams</h2>@if ($manage)<a class="btn btn--secondary btn--sm" href="#new-team">Add a team</a>@endif</div>
     <p class="hint">Visitors can pick a public team when they ask for a person. Alerts then go to that team's people. You can also move a chat to a team from the inbox.</p>
     @if ($teams->isEmpty())
-        <p class="cal-empty">No teams yet. Without teams, every chat goes to everyone in the workspace.</p>
+        <p class="cal-empty">No teams yet. Without teams, every chat goes to everyone in the account.</p>
     @else
         <ul class="cal-list">
         @foreach ($teams as $t)
@@ -51,7 +49,7 @@
         @endforeach
         </ul>
     @endif
-    @if (! $manage)<p class="hint">The workspace owner or an admin can change teams.</p>@endif
+    @if (! $manage)<p class="hint">The owner or an admin can change teams.</p>@endif
 </section>
 @if ($manage)
 @php($wrong = $errors->hasAny(['name', 'members', 'members.*']) ? (string) old('team_id', 'new') : null)

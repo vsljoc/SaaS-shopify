@@ -40,7 +40,7 @@ class PlatformTemplateController extends Controller
         $template = $this->templates->create($request->user(), $request->validated());
 
         return redirect()->route('platform.templates.show', ['template' => $template->key])
-            ->with('status', 'Template created. Its workspace is being set up; open it in the editor when it is ready.');
+            ->with('status', 'Template created. Its draft site is being set up; open it in the editor when it is ready.');
     }
 
     public function show(Request $request, string $template): View
@@ -64,7 +64,7 @@ class PlatformTemplateController extends Controller
         $this->templates->createWorkspace($request->user(), $row);
 
         return redirect()->route('platform.templates.show', ['template' => $row->key])
-            ->with('status', 'The workspace is being set up from the template\'s current version.');
+            ->with('status', 'The draft site is being set up from the template\'s current version.');
     }
 
     public function release(Request $request, string $template): RedirectResponse

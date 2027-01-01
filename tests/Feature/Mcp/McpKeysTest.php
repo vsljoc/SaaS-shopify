@@ -163,10 +163,10 @@ class McpKeysTest extends InventoryTestCase
         $this->assertStringNotContainsString($this->theirs->id, json_encode(DB::table('mcp_activity')->get()));
         $this->refused($key, 'create_my_template', ['name' => 'x', 'from' => 'site', 'source' => $this->theirs->id]);
 
-        // A colleague who may only look at a workspace gets nothing through a key; an admin of it does.
-        $this->member($this->owner, $this->theirs->workspace_id, 'staff');
+        // A colleague who may only look at a site gets nothing through a key; an admin of it does.
+        \App\Support\SiteMembers::put($this->theirs, $this->owner->id, 'staff');
         $this->assertSame($gone, $this->refused($key, 'publish_site', ['site_id' => $this->theirs->id]));
-        DB::table('workspace_memberships')->where(['workspace_id' => $this->theirs->workspace_id, 'user_id' => $this->owner->id])->update(['role' => 'admin']);
+        \App\Support\SiteMembers::put($this->theirs, $this->owner->id, 'admin');
         $this->assertCount(2, $this->tool($key, 'list_sites')['sites']);
     }
 

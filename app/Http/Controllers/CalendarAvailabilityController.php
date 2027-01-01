@@ -47,7 +47,7 @@ final class CalendarAvailabilityController extends Controller
             'bookedDays' => Booking::query()->where('host_id', $r->user()->id)->whereIn('status', Booking::BLOCKING)->where('starts_at', '>=', now())
                 ->orderBy('starts_at')->limit(500)->pluck('starts_at')->map(fn ($at) => $at->setTimezone($schedule->timezone)->format('Y-m-d'))->unique()->values()->all(),
             'zones' => DateTimeZone::listIdentifiers(),
-            'connections' => \App\Models\Calendar\Connection::query()->where(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id])->orderBy('provider')->get(),
+            'connections' => \App\Models\Calendar\Connection::query()->whereIn('workspace_id', app(\App\Services\Accounts::class)->parts($workspace->id))->where('user_id', $r->user()->id)->orderBy('provider')->get(),
             'syncProviders' => ($sync = app(\App\Services\Calendar\Sync\CalendarSync::class))->configured(),
             'syncAvailable' => $sync->availableFor($workspace->id),
             'feed' => ($feed = DB::connection(config('tenancy.database.central_connection'))->table('cal_calendar_feeds')

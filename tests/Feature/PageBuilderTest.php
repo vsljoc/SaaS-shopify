@@ -480,10 +480,7 @@ class PageBuilderTest extends TestCase
         $admin = User::factory()->create(['role' => 'customer_admin']);
         $outsider = User::factory()->create(['role' => 'customer_owner']);
         foreach ([[$staff, 'staff'], [$admin, 'admin']] as [$user, $role]) {
-            DB::table('workspace_memberships')->insert([
-                'workspace_id' => $site->workspace_id, 'user_id' => $user->id, 'role' => $role,
-                'created_at' => now(), 'updated_at' => now(),
-            ]);
+            \App\Support\SiteMembers::put($site, $user->id, $role);
         }
         $base = 'http://127.0.0.1/sites/'.$site->id;
         $pagesBefore = $this->inTenant($site, fn () => SitePage::query()->count());

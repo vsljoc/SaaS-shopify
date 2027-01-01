@@ -18,7 +18,8 @@
         <div class="panel panel--flat auth-facts"><dl class="dl">
             <dt>Site</dt><dd><strong>{{ $found->site->store_name }}</strong><br>{{ $found->site->platform_host }}</dd>
             <dt>From then on</dt><dd>You are responsible for it: its content, its orders and its customers’ data.</dd>
-            <dt>Its plan</dt><dd>Runs until its period ends and does not renew by itself. You decide about the next one.</dd>
+            <dt>Its plan</dt><dd>Stays with {{ $found->from ?: 'the old owner' }}. Your own plan counts for this site from now on.</dd>
+            <dt>Not included</dt><dd>The chatbot, booking pages and stock connected to it. You can connect your own.</dd>
             <dt>Check first</dt><dd>Payment keys and email sending, so that money and mail go where you want.</dd>
             <dt>{{ $found->from ?: 'The old owner' }}</dt><dd>{{ $found->stays ? 'Stays on the team as an admin. You can remove them.' : 'Leaves the team.' }}</dd>
         </dl></div>

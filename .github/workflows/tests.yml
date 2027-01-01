@@ -14,15 +14,17 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - { lane: plain, part: 1/2 }
           - { lane: plain, part: 2/2 }
-          - { lane: postgres, part: 1/2 }
-          - { lane: postgres, part: 2/2 }
+          - { lane: postgres, part: 1/4 }
+          - { lane: postgres, part: 2/4 }
+          - { lane: postgres, part: 3/4 }
+          - { lane: postgres, part: 4/4 }
     name: ${{ matrix.lane }} ${{ matrix.part }}
     services:
       postgres:

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\WorkspaceInvitationNotification;
 use App\Repositories\WorkspaceInvitationRepository;
 use App\Services\Billing\PlanLimits;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Collection;
@@ -21,11 +22,11 @@ class WorkspaceInvitationService
     {
         abort_unless($actor->can('invite', $site), 403);
         if (! in_array($role, ['admin', 'staff'], true)) {
-            throw ValidationException::withMessages(['role' => 'Choose a valid workspace role.']);
+            throw ValidationException::withMessages(['role' => 'Choose Admin or Staff.']);
         }
         $email = strtolower(trim($email));
-        // A second invitation to the same person takes no second place.
-        $token = $this->limits->adding((string) $site->workspace_id, 'staff.seats', 'email', fn (): string => $this->invitations->create($site, $actor, $email, $role), $this->invitations->expects($site, $email) ? 0 : 1);
+        // A second invitation to the same person, or one to another site of the same account, takes no second place.
+        $token = $this->limits->adding((string) $site->workspace_id, 'staff.seats', 'email', fn (): string => $this->invitations->create($site, $actor, $email, $role), $this->limits->hasSeat((string) $site->workspace_id, $email) ? 0 : 1);
         Notification::route('mail', $email)->notify(new WorkspaceInvitationNotification($site->store_name, $token));
     }
 
@@ -40,6 +41,16 @@ class WorkspaceInvitationService
     {
         abort_unless($actor->can('invite', $site), 404);
         abort_unless($this->invitations->removeMember($site, $memberId), 404);
+    }
+
+    /** The owner decides what somebody on the team may do outside the site. They never get it by joining a site. */
+    public function setAccount(Tenant $site, User $actor, int $memberId, ?string $role): void
+    {
+        abort_unless($actor->can('invite', $site), 404);
+        $member = $this->invitations->members($site)->firstWhere('id', $memberId);
+        abort_unless($member && $member->role !== 'owner', 404);
+        abort_unless(DB::connection(config('tenancy.database.central_connection'))->table('workspaces')->where(['id' => $site->workspace_id, 'owner_id' => $actor->getKey()])->exists(), 404);
+        $this->invitations->setAccount($site, $memberId, $role);
     }
 
     /** Open invitations for the owner's team page. */
@@ -105,7 +116,7 @@ class WorkspaceInvitationService
             return ['usable' => false];
         }
 
-        $site = $this->invitations->siteForWorkspace($invitation->workspace_id);
+        $site = $this->invitations->siteOf($invitation);
         if (! $site) {
             return ['usable' => false];
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Ai;
 
 use App\Models\User;
+use App\Services\Accounts;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -42,7 +43,7 @@ class AiCredits
 
     public function workspaces(User $user)
     {
-        $q = $this->db()->table('workspaces');
+        $q = $this->db()->table('workspaces')->whereNull('merged_into');
         if (! $user->isSuperAdmin()) {
             $q->where(function ($q) use ($user) {
                 $q->where('owner_id', $user->id)->orWhereIn('id', $this->db()->table('workspace_memberships')->select('workspace_id')->where('user_id', $user->id));
@@ -55,28 +56,18 @@ class AiCredits
     public function workspace(User $user, ?string $id = null): object
     {
         if ($id !== null) {
-            $workspace = $this->workspaces($user)->firstWhere('id', $id);
+            // An old link may still name a workspace that is part of the account now.
+            $workspace = $this->workspaces($user)->firstWhere('id', app(Accounts::class)->current($id));
             abort_unless($workspace, 404);
 
             return $workspace;
         }
-        $existing = $this->workspaces($user)->firstWhere('owner_id', $user->id) ?? $this->workspaces($user)->first();
-        if ($existing) {
-            return $existing;
-        }
+        $accounts = app(Accounts::class);
+        // Always the person's own account. Somebody who has none of their own, but helps another person, sees that one.
+        $own = $accounts->find((int) $user->id);
+        $helps = $own === null && ! $user->isSuperAdmin() && $accounts->owned((int) $user->id)->isEmpty() ? $this->workspaces($user)->first() : null;
 
-        return $this->db()->transaction(function () use ($user) {
-            $this->db()->table('users')->where('id', $user->id)->lockForUpdate()->firstOrFail();
-            $existing = $this->db()->table('workspaces')->where('owner_id', $user->id)->first();
-            if ($existing) {
-                return $existing;
-            }
-            $id = (string) Str::uuid();
-            $this->db()->table('workspaces')->insert(['id' => $id, 'owner_id' => $user->id, 'name' => mb_substr($user->name.' workspace', 0, 120), 'created_at' => now(), 'updated_at' => now()]);
-            $this->db()->table('workspace_memberships')->insert(['workspace_id' => $id, 'user_id' => $user->id, 'role' => 'owner', 'created_at' => now(), 'updated_at' => now()]);
-
-            return $this->db()->table('workspaces')->where('id', $id)->first();
-        });
+        return $own ?? $helps ?? $accounts->of($user);
     }
 
     public function account(string $workspace): object
@@ -120,7 +111,7 @@ class AiCredits
                 return $old;
             }
             if ((int) $a->balance - (int) $a->reserved < $maximum) {
-                throw ValidationException::withMessages(['message' => 'Not enough AI credits. Ask your workspace owner to add credits.']);
+                throw ValidationException::withMessages(['message' => 'Not enough AI credits. Ask the account owner to add credits.']);
             }
             $id = (string) Str::uuid();
             $this->db()->table('ai_accounts')->where('id', $a->id)->update(['reserved' => (int) $a->reserved + $maximum, 'updated_at' => now()]);

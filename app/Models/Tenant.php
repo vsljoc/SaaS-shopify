@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SiteMembers;
 use Illuminate\Support\Str;
 use LogicException;
 use Stancl\Tenancy\Contracts\TenantWithDatabase;
@@ -16,6 +17,16 @@ class Tenant extends BaseTenant implements TenantWithDatabase
     protected $fillable = ['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'schema_name', 'status', 'timezone', 'suspended_at', 'suspended_reason', 'closed_at', 'publish_at', 'publish_by', 'main_domain'];
 
     protected $casts = ['suspended_at' => 'datetime', 'closed_at' => 'datetime', 'publish_at' => 'datetime'];
+
+    /** Whoever owns a site can open it from the first moment. */
+    protected static function booted(): void
+    {
+        static::created(static function (Tenant $site): void {
+            if ($site->owner_id !== null) {
+                SiteMembers::put($site, (int) $site->owner_id, 'owner');
+            }
+        });
+    }
 
     public static function getCustomColumns(): array
     {

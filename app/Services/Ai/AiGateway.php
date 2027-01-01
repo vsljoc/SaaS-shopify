@@ -17,7 +17,9 @@ class AiGateway
 
     public function plan(User $actor, Tenant $site, string $message, string $key): array
     {
-        $workspace = $this->credits->workspace($actor, (string) $site->workspace_id);
+        // Who works on a site uses the credits of its owner there, without being let into the owner's account.
+        abort_unless($actor->isSuperAdmin() || $actor->can('manage', $site), 404);
+        $workspace = $this->db()->table('workspaces')->where('id', $site->workspace_id)->firstOrFail();
         $account = $this->credits->account($workspace->id);
         $old = $this->db()->table('ai_requests')->where(['account_id' => $account->id, 'user_id' => $actor->id, 'idempotency_key' => $key])->first();
         if ($old) {
@@ -34,7 +36,7 @@ class AiGateway
         if (! $actor->isSuperAdmin()) {
             $decision = app(EntitlementService::class)->decide($actor, $site, 'ai.admin_assistant');
             if (! $decision->allowed) {
-                throw ValidationException::withMessages(['message' => 'Editor AI is unavailable on this workspace plan.']);
+                throw ValidationException::withMessages(['message' => 'Editor AI is not part of your plan.']);
             }
         }
         $routes = $this->db()->table('ai_models as m')->join('ai_credentials as c', 'c.id', '=', 'm.credential_id')

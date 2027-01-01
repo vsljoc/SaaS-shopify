@@ -23,7 +23,7 @@ class WorkspaceInvitationNotification extends Notification
     {
         return (new MailMessage)
             ->subject('Invitation to '.$this->workspaceName)
-            ->line('You have been invited to join a workspace.')
+            ->line('You have been invited to help with a site.')
             ->action('Review invitation', route('invitations.show', ['token' => $this->token]))
             ->line('The invitation expires in seven days. Sign in with this email address and verify it first.');
     }

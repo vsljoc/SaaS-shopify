@@ -83,7 +83,7 @@ class BillingPlanRequest extends FormRequest
         }
         $own = $this->editing() ? [] : [
             'code' => ['required', 'string', 'max:80', 'regex:/\A[a-z0-9][a-z0-9-]*\z/'],
-            'category' => ['required', Rule::in(['ecommerce', 'dynamic_website'])],
+            'category' => ['required', Rule::in(array_keys(\App\Services\Billing\WalletBilling::KINDS))],
             'version' => ['sometimes', 'integer', 'min:1'],
         ];
 
@@ -123,8 +123,8 @@ class BillingPlanRequest extends FormRequest
             'name.required' => 'Enter the name site owners will see.',
             'name.max' => 'Keep the name to 120 characters.',
             'summary.max' => 'Keep the line under the name to 200 characters.',
-            'category.required' => 'Choose online stores or business websites.',
-            'category.in' => 'Choose online stores or business websites.',
+            'category.required' => 'Choose what the plan is for.',
+            'category.in' => 'Choose what the plan is for.',
             'version.integer' => 'Enter the version as a whole number.',
             'version.min' => 'Versions start at 1.',
             'prices.required' => 'Enter all four prices.',
@@ -153,7 +153,7 @@ class BillingPlanRequest extends FormRequest
         return [function ($validator): void {
             $code = $this->input('code');
             $category = $this->input('category');
-            if (! $this->editing() && is_string($code) && in_array($category, ['ecommerce', 'dynamic_website'], true)) {
+            if (! $this->editing() && is_string($code) && isset(\App\Services\Billing\WalletBilling::KINDS[$category])) {
                 $there = BillingPlan::query()->where(['code' => $code, 'category' => $category])->whereNull('deleted_at')->max('version');
                 if ($there !== null) {
                     $validator->errors()->add('code', BillingPlanRepository::taken((int) $there, $code, $category));

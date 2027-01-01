@@ -8,9 +8,12 @@ use App\Billing\FeatureCatalog;
 use App\Models\Inventory\Channel;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Accounts;
 use App\Services\ToolSwitches;
+use App\Support\SiteMembers;
 use App\Support\TenantScope;
 use Illuminate\Database\Connection;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -23,20 +26,19 @@ use Illuminate\Validation\ValidationException;
  * (config/platform_billing.php). Add-ons come on top of a plan. A plan version made before a feature existed does not name it, and does not limit it.
  * Sites of the platform owner have no limits.
  *
- * The stock of all stores of one person is kept in one workspace, while a plan belongs to one site. So for everything
- * about inventory the best plan among the owner's workspaces counts.
+ * A plan belongs to a person: everything they own counts together, across all their sites. Someone who still has several
+ * plans from before gets what all of them include, added up, until they end. Nobody gets less than what is free.
  */
 final class PlanLimits
 {
-    public const KEYS = ['products.count', 'storage.media_bytes', 'staff.seats', 'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect', 'domains.custom'];
+    public const KEYS = ['sites.count', 'products.count', 'storage.media_bytes', 'staff.seats', 'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect', 'domains.custom'];
 
     /** The first one is always there, so nobody can remove it to make room. */
     public const ALWAYS_ONE = ['staff.seats', 'inventory.places'];
 
-    private const BY_OWNER = ['inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases'];
-
     /** What a limit is called, and what makes room again. */
     private const WORDS = [
+        'sites.count' => ['site', 'sites', 'Delete one you do not need'],
         'products.count' => ['product', 'products', 'Delete one you do not need, such as a sample product'],
         'staff.seats' => ['person on the team', 'people on the team', 'Remove someone or withdraw an invitation'],
         'inventory.marketplaces' => ['marketplace', 'marketplaces', 'Disconnect one'],
@@ -47,7 +49,7 @@ final class PlanLimits
         'storage.media_bytes' => ['', 'pictures', 'Delete pictures you do not use'],
     ];
 
-    public function __construct(private readonly ToolSwitches $tools, private readonly Addons $addons) {}
+    public function __construct(private readonly ToolSwitches $tools, private readonly Addons $addons, private readonly Accounts $accounts) {}
 
     private function db(): Connection
     {
@@ -57,27 +59,28 @@ final class PlanLimits
     /** null = no limit, 0 = not included. */
     public function limit(string $workspace, string $key): ?int
     {
-        return $this->best($this->counted($workspace, $key), $key);
+        return $this->total($this->group($workspace), $key);
     }
 
     /** Only when the plan, an add-on or the platform owner says so: a plan version that does not name it does not give it. */
     public function grants(string $workspace, string $key): bool
     {
-        $override = $this->db()->table('billing_admin_overrides')->where(['workspace_id' => $workspace, 'feature_key' => $key])->where('expires_at', '>', now())->orderByDesc('id')->first();
+        $ids = $this->group($workspace);
+        $override = $this->db()->table('billing_admin_overrides')->whereIn('workspace_id', $ids)->where('feature_key', $key)->where('expires_at', '>', now())->orderByDesc('id')->first();
         if ($override !== null) {
             return (bool) $override->enabled;
         }
-        $plan = $this->subscriptions([$workspace])[$workspace] ?? null;
+        $plans = $this->subscriptions($ids);
 
-        return $plan !== null && ($this->addons->extra([$workspace], $key) !== []
-            || $this->db()->table('billing_plan_features')->where(['plan_id' => $plan, 'feature_key' => $key, 'enabled' => true])->exists());
+        return $plans !== [] && ($this->addons->extra(array_keys($plans), $key) !== []
+            || $this->db()->table('billing_plan_features')->whereIn('plan_id', array_values($plans))->where(['feature_key' => $key, 'enabled' => true])->exists());
     }
 
-    /** For what belongs to a person and not to a site: the best plan of the workspaces they look after. Null when it is included. */
+    /** For what belongs to a person and not to a site: the plans of the accounts they look after. Null when it is included. */
     public function personRefusal(User $user, string $key): ?string
     {
         $workspaces = $user->isSuperAdmin() ? [] : $this->managed($user);
-        if ($user->isSuperAdmin() || $this->best($workspaces, $key) !== 0) {
+        if ($user->isSuperAdmin() || $this->total($workspaces, $key) !== 0) {
             return null;
         }
 
@@ -88,19 +91,38 @@ final class PlanLimits
     public function used(string $workspace, string $key): int
     {
         return match ($key) {
+            'sites.count' => $this->sites($this->group($workspace))->count(),
             'products.count' => $this->inSites($workspace, 'site_products', static fn ($rows): int => $rows->count(), 'ecommerce'),
             'storage.media_bytes' => $this->inSites($workspace, 'site_media', static fn ($rows): int => (int) $rows->sum('bytes')),
             // An open invitation already has its place, or the person could not come in any more.
-            'staff.seats' => $this->db()->table('workspace_memberships')->where('workspace_id', $workspace)->count()
-                + $this->db()->table('workspace_invitations')->where('workspace_id', $workspace)->whereNull('accepted_at')->where('expires_at', '>', now())->distinct()->count('email'),
+            'staff.seats' => $this->people($workspace)->count(),
             'inventory.marketplaces' => $this->marketplaces($workspace)->count(),
             'inventory.orders' => $this->db()->table('inv_orders')->whereIn('channel_id', $this->marketplaces($workspace, removed: true)->select('id'))
                 ->where('counted', true)->where('ordered_at', '>=', now()->startOfMonth())->count(),
             // Without any place everything is in one.
-            'inventory.places' => max(1, $this->db()->table('inv_places')->where('workspace_id', $workspace)->whereNull('removed_at')->count()),
-            'domains.custom' => $this->db()->table('site_domains')->whereIn('tenant_id', $this->db()->table('tenants')->where('workspace_id', $workspace)->select('id'))->count(),
+            'inventory.places' => max(1, $this->db()->table('inv_places')->whereIn('workspace_id', $this->group($workspace))->whereNull('removed_at')->count()),
+            'domains.custom' => $this->db()->table('site_domains')->whereIn('tenant_id', $this->db()->table('tenants')->whereIn('workspace_id', $this->group($workspace))->select('id'))->count(),
             default => 0,
         };
+    }
+
+    /** Is this address on a team of this account already, or invited to one? */
+    public function hasSeat(string $workspace, string $email): bool
+    {
+        return $this->people($workspace)->contains(mb_strtolower(trim($email)));
+    }
+
+    /** Everybody who can open the account or one of its sites, and who is invited to one: each person once. @return Collection<int, string> */
+    private function people(string $workspace): Collection
+    {
+        $ids = $this->group($workspace);
+        $sites = $this->db()->table('tenants')->whereIn('workspace_id', $ids)->select('id');
+
+        return $this->db()->table('users')->where(fn ($q) => $q
+            ->whereIn('id', $this->db()->table('workspace_memberships')->whereIn('workspace_id', $ids)->select('user_id'))
+            ->orWhereIn('id', $this->db()->table('site_members')->whereIn('tenant_id', $sites)->select('user_id')))->pluck('email')
+            ->merge($this->db()->table('workspace_invitations')->whereIn('workspace_id', $ids)->whereNull('accepted_at')->where('expires_at', '>', now())->pluck('email'))
+            ->map(static fn ($email): string => mb_strtolower((string) $email))->unique()->values();
     }
 
     /** Why $adding more is not possible, in words for the person who tries it; null when it is. */
@@ -110,7 +132,7 @@ final class PlanLimits
         if ($limit === null) {
             return null;
         }
-        $planned = $this->planned($this->counted($workspace, $key));
+        $planned = $this->planned($this->group($workspace));
         if ($limit === 0) {
             return $this->notIncluded($key, $planned);
         }
@@ -182,27 +204,28 @@ final class PlanLimits
     {
         $why = $this->personRefusal($user, $key);
 
-        return $why === null ? [] : [['ok' => false, 'text' => $why] + $this->plans($user, (string) $this->db()->table('workspaces')->where('owner_id', $user->getKey())->orderBy('created_at')->value('id'))];
+        return $why === null ? [] : [['ok' => false, 'text' => $why] + $this->plans($user, (string) $this->accounts->find((int) $user->getKey())?->id)];
     }
 
     // ---- Sites --------------------------------------------------------------------------------
 
-    /**
-     * Every site has its own plan, so a person could start any number of free ones. They can have a few without a plan;
-     * the next one is possible when one of those gets a plan.
-     */
+    /** Why this person cannot start one more site; null when they can. */
     public function siteRefusal(User $owner): ?string
     {
-        $most = config('platform_billing.free')['sites'] ?? null;
-        if ($most === null || $owner->isSuperAdmin()) {
+        // Nobody has less than what is free, so without a free limit there is none.
+        if ($owner->isSuperAdmin() || (config('platform_billing.free')['sites.count'] ?? null) === null) {
             return null;
         }
-        $free = $this->freeSites($owner);
-        if (count($free) < (int) $most) {
+        $ids = $this->db()->table('workspaces')->where('owner_id', $owner->getKey())->pluck('id')->all();
+        $limit = $this->total($ids, 'sites.count');
+        $have = $this->sites($ids)->count();
+        if ($limit === null || $have < $limit) {
             return null;
         }
+        $many = number_format($limit).' '.($limit === 1 ? 'site' : 'sites');
 
-        return 'You can have '.number_format((int) $most).' '.((int) $most === 1 ? 'site' : 'sites').' without a plan. Choose a plan for '.(count($free) === 1 ? '“'.$free[0]->store_name.'”' : 'one of your sites').', then you can start another one.';
+        return $this->planned($ids) ? 'Your plan includes '.$many.', and you have '.number_format($have).'. Change the plan, then you can start another one.'
+            : 'You can have '.$many.' without a plan. Choose a plan, then you can start another one.';
     }
 
     /** @return list<array{ok: bool, text: string, fix?: array{0: string, 1: string}}> */
@@ -210,16 +233,13 @@ final class PlanLimits
     {
         $why = $this->siteRefusal($owner);
 
-        return $why === null ? [] : [['ok' => false, 'text' => $why] + $this->plans($owner, (string) $this->freeSites($owner)[0]->workspace_id)];
+        return $why === null ? [] : [['ok' => false, 'text' => $why] + $this->plans($owner, (string) $this->accounts->of($owner)->id)];
     }
 
-    /** Sites of this person without a current plan, oldest first. One that could not be set up does not count. @return list<object> */
-    private function freeSites(User $owner): array
+    /** One that could not be set up, or is deleted, does not count. @param list<string> $workspaces */
+    private function sites(array $workspaces): \Illuminate\Database\Query\Builder
     {
-        $sites = $this->db()->table('tenants')->where('owner_id', $owner->getKey())->whereNotIn('status', ['provisioning_failed', 'closed'])->orderBy('created_at')->orderBy('id')->get(['id', 'store_name', 'workspace_id']);
-        $paid = $this->subscriptions($sites->pluck('workspace_id')->filter()->all());
-
-        return $sites->reject(static fn (object $site): bool => isset($paid[$site->workspace_id]))->values()->all();
+        return $this->db()->table('tenants')->whereIn('workspace_id', $workspaces)->whereNotIn('status', ['provisioning_failed', 'closed']);
     }
 
     // -------------------------------------------------------------------------------------------
@@ -243,16 +263,17 @@ final class PlanLimits
         return 'The plan includes '.number_format($limit).' marketplace orders a month, and you have '.number_format($used).'. All of them count and your stock stays right, but another marketplace needs a larger plan.';
     }
 
-    /** The workspaces whose plans count for this one. @return list<string> */
-    private function counted(string $workspace, string $key): array
+    /** Everything the owner of this workspace has: it counts together, for what is used and for the plans. @return list<string> */
+    public function group(string $workspace): array
     {
-        return in_array($key, self::BY_OWNER, true) ? $this->ofOwner($workspace)->pluck('id')->all() : [$workspace];
+        return $this->ofOwner($workspace)->pluck('id')->all();
     }
 
     /** @return list<string> */
     private function managed(User $user): array
     {
-        return $this->db()->table('workspace_memberships')->where('user_id', $user->getKey())->whereIn('role', ['owner', 'admin'])->pluck('workspace_id')->all();
+        return $this->db()->table('workspace_memberships')->where('user_id', $user->getKey())->whereIn('role', ['owner', 'admin'])->pluck('workspace_id')
+            ->merge(Tenant::query()->whereIn('id', SiteMembers::siteIds((int) $user->getKey(), SiteMembers::MANAGERS))->whereNotNull('workspace_id')->pluck('workspace_id'))->unique()->values()->all();
     }
 
     private function ofOwner(string $workspace): \Illuminate\Database\Query\Builder
@@ -279,8 +300,8 @@ final class PlanLimits
             ->where('period_starts_at', '<=', now())->where('period_ends_at', '>', now())->orderBy('period_starts_at')->pluck('plan_id', 'workspace_id')->all();
     }
 
-    /** The highest limit among these workspaces. @param list<string> $workspaces */
-    private function best(array $workspaces, string $key): ?int
+    /** What the plans and overrides of these workspaces allow together. @param list<string> $workspaces */
+    private function total(array $workspaces, string $key): ?int
     {
         $free = config('platform_billing.free')[$key] ?? null;
         if ($workspaces === []) {
@@ -293,28 +314,38 @@ final class PlanLimits
         $plans = $this->subscriptions($workspaces);
         $rules = $plans === [] ? collect() : $this->db()->table('billing_plan_features')->whereIn('plan_id', array_values($plans))->where('feature_key', $key)->get()->keyBy('plan_id');
         $extra = $this->addons->extra(array_keys($plans), $key);
-        $best = 0;
+        if ($plans === [] && $overrides->isEmpty()) {
+            return $free;
+        }
+        $total = 0;
+        $floor = FeatureCatalog::unit($key) === null ? 0 : $free;
         foreach ($workspaces as $workspace) {
             $rule = $overrides[$workspace] ?? (isset($plans[$workspace]) ? ($rules[$plans[$workspace]] ?? null) : false);
+            if (isset($overrides[$workspace]) && count($overrides) >= max(1, count($plans))) {
+                $floor = 0; // The platform owner decided, also when it is less than what is free.
+            }
+            if ($rule === false) {
+                continue;
+            }
             $limit = match (true) {
-                $rule === false => $free,
-                $rule === null => null,
+                // A plan from before sites were counted was for one site, next to the free one.
+                $rule === null => $key === 'sites.count' ? 1 + (int) $free : null,
                 ! $rule->enabled => 0,
                 default => $rule->limit_quantity === null ? null : (int) $rule->limit_quantity,
             };
             if ($limit === null) {
                 return null;
             }
-            $best = max($best, $limit + ($extra[$workspace] ?? 0));
+            $total += $limit + ($extra[$workspace] ?? 0);
         }
 
-        return $best;
+        return $floor === null ? null : max($floor, $total);
     }
 
-    /** Counts rows of a table in the schemas of the workspace's sites. */
+    /** Counts rows of a table in the schemas of all sites of the owner. */
     private function inSites(string $workspace, string $table, callable $count, ?string $type = null): int
     {
-        return (int) Tenant::query()->where('workspace_id', $workspace)->where('status', 'active')->when($type !== null, fn ($q) => $q->where('site_type', $type))->get()
+        return (int) Tenant::query()->whereIn('workspace_id', $this->group($workspace))->where('status', 'active')->when($type !== null, fn ($q) => $q->where('site_type', $type))->get()
             ->sum(static fn (Tenant $site): int => TenantScope::run($site, static fn (): int => $count(DB::connection('tenant')->table($table))));
     }
 }

@@ -7,6 +7,7 @@ namespace App\Repositories;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\WorkspaceInvitation;
+use App\Support\SiteMembers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
 
@@ -15,43 +16,58 @@ class WorkspaceInvitationRepository
     public function members(Tenant $site): Collection
     {
         return DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships as memberships')
+            ->table('site_members as memberships')
             ->join('users', 'users.id', '=', 'memberships.user_id')
-            ->where('memberships.workspace_id', $site->workspace_id)
+            ->leftJoin('workspace_memberships as account', fn ($join) => $join->on('account.user_id', '=', 'memberships.user_id')->where('account.workspace_id', '=', $site->workspace_id))
+            ->where('memberships.tenant_id', $site->getKey())
             ->orderByRaw("case memberships.role when 'owner' then 0 when 'admin' then 1 else 2 end")
             ->orderBy('users.name')
-            ->get(['users.id', 'users.name', 'users.email', 'memberships.role']);
+            ->get(['users.id', 'users.name', 'users.email', 'memberships.role', 'account.role as account']);
     }
 
+    /** Somebody who is on no other site of this account loses what they could do in the account as well. */
     public function removeMember(Tenant $site, int $memberId): bool
     {
-        return DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships')
-            ->where('workspace_id', $site->workspace_id)
-            ->where('user_id', $memberId)
-            ->whereIn('role', ['admin', 'staff'])
-            ->delete() === 1;
+        return $this->db()->transaction(function () use ($site, $memberId): bool {
+            if (SiteMembers::of($site)->where('user_id', $memberId)->whereIn('role', ['admin', 'staff'])->delete() !== 1) {
+                return false;
+            }
+            if (! Tenant::query()->where('workspace_id', $site->workspace_id)->whereIn('id', SiteMembers::siteIds($memberId))->exists()) {
+                $this->setAccount($site, $memberId, null);
+            }
+
+            return true;
+        });
     }
 
-    /** The signed-in user's role in this site's workspace, or null when they are not a member. */
+    /** What somebody on the team may do in the owner's account (calendar, chats and stock); null for nothing. */
+    public function setAccount(Tenant $site, int $memberId, ?string $role): void
+    {
+        $table = $this->db()->table('workspace_memberships');
+        $key = ['workspace_id' => $site->workspace_id, 'user_id' => $memberId];
+        $role === null
+            ? $table->where($key)->where('role', '<>', 'owner')->delete()
+            : $table->updateOrInsert($key, ['role' => $role, 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    private function db(): \Illuminate\Database\Connection
+    {
+        return DB::connection(config('tenancy.database.central_connection'));
+    }
+
+    /** The signed-in user's role on this site, or null when they are not on its team. */
     public function roleOf(Tenant $site, int $userId): ?string
     {
-        $role = DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships')
-            ->where('workspace_id', $site->workspace_id)
-            ->where('user_id', $userId)
-            ->value('role');
-
-        return is_string($role) ? $role : null;
+        return SiteMembers::role($userId, $site);
     }
 
-    /** Name and email of the workspace owner, for the owner-only notice. */
+    /** Name and email of the site's owner, for the owner-only notice. */
     public function owner(Tenant $site): ?object
     {
         return DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships as memberships')
+            ->table('site_members as memberships')
             ->join('users', 'users.id', '=', 'memberships.user_id')
-            ->where('memberships.workspace_id', $site->workspace_id)
+            ->where('memberships.tenant_id', $site->getKey())
             ->where('memberships.role', 'owner')
             ->first(['users.name', 'users.email']);
     }
@@ -61,7 +77,7 @@ class WorkspaceInvitationRepository
     {
         return WorkspaceInvitation::query()
             ->leftJoin('users', 'users.id', '=', 'workspace_invitations.invited_by')
-            ->where('workspace_invitations.workspace_id', $site->workspace_id)
+            ->where('workspace_invitations.tenant_id', $site->getKey())
             ->whereNull('workspace_invitations.accepted_at')
             ->where('workspace_invitations.expires_at', '>', now())
             ->orderByDesc('workspace_invitations.created_at')
@@ -87,7 +103,7 @@ class WorkspaceInvitationRepository
     {
         return WorkspaceInvitation::query()
             ->whereKey($invitationId)
-            ->where('workspace_id', $site->workspace_id)
+            ->where('tenant_id', $site->getKey())
             ->whereNull('accepted_at')
             ->delete() === 1;
     }
@@ -97,6 +113,7 @@ class WorkspaceInvitationRepository
         $token = bin2hex(random_bytes(32));
         WorkspaceInvitation::create([
             'workspace_id' => $site->workspace_id,
+            'tenant_id' => $site->getKey(),
             'invited_by' => $actor->id,
             'email' => strtolower(trim($email)),
             'role' => $role,
@@ -116,10 +133,10 @@ class WorkspaceInvitationRepository
         return WorkspaceInvitation::query()->where('token_hash', hash('sha256', $token))->first();
     }
 
-    /** The site a workspace runs, for the invitation review page. */
-    public function siteForWorkspace(string $workspaceId): ?Tenant
+    /** The site an invitation is for, for the review page. It must still be where it was when the invitation was sent. */
+    public function siteOf(WorkspaceInvitation $invitation): ?Tenant
     {
-        return Tenant::query()->where('workspace_id', $workspaceId)->orderBy('created_at')
+        return Tenant::query()->whereKey($invitation->tenant_id)->where('workspace_id', $invitation->workspace_id)
             ->first(['id', 'workspace_id', 'store_name', 'platform_host', 'site_type']);
     }
 
@@ -138,12 +155,12 @@ class WorkspaceInvitationRepository
             $invitation = WorkspaceInvitation::query()->where('token_hash', hash('sha256', $token))
                 ->lockForUpdate()->first();
             if (! $invitation || $invitation->accepted_at || $invitation->expires_at->isPast()
-                || $invitation->email !== strtolower($user->email) || ! $user->hasVerifiedEmail()) {
+                || $invitation->email !== strtolower($user->email) || ! $user->hasVerifiedEmail() || $this->siteOf($invitation) === null) {
                 return false;
             }
 
-            DB::connection(config('tenancy.database.central_connection'))->table('workspace_memberships')->insertOrIgnore([
-                'workspace_id' => $invitation->workspace_id,
+            $this->db()->table('site_members')->insertOrIgnore([
+                'tenant_id' => $invitation->tenant_id,
                 'user_id' => $user->id,
                 'role' => $invitation->role,
                 'created_at' => now(),

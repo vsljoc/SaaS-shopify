@@ -90,7 +90,7 @@ final class SalesPages
                 'close' => ['Have your site live by the weekend', 'An account, a name and a template first. Then an afternoon for your words and pictures.'],
             ],
             'inventory-management' => [
-                'nav' => 'Inventory', 'title' => 'Inventory', 'tint' => 'sky', 'tool' => 'inventory', 'categories' => ['ecommerce'],
+                'nav' => 'Inventory', 'title' => 'Inventory', 'tint' => 'sky', 'tool' => 'inventory', 'categories' => ['ecommerce', 'all'],
                 'about' => 'One stock for your stores and marketplaces',
                 'card' => ['inventory', 'One stock for your own stores and the marketplaces. A sale in one place lowers the number in all of them.'],
                 'cta' => 'Start with Inventory', 'h1' => 'One stock for every place you sell.',
@@ -122,7 +122,7 @@ final class SalesPages
                 'close' => ['Stop counting twice', 'Connect your first channel and let one number do the work.'],
             ],
             'online-booking' => [
-                'nav' => 'Bookings', 'title' => 'Calendar and bookings', 'tint' => 'mint', 'tool' => 'calendar', 'categories' => ['dynamic_website', 'ecommerce'],
+                'nav' => 'Bookings', 'title' => 'Calendar and bookings', 'tint' => 'mint', 'tool' => 'calendar', 'categories' => ['booking', 'all', 'dynamic_website', 'ecommerce'],
                 'about' => 'Booking pages, reminders and paid bookings',
                 'card' => ['cal-types', 'Booking pages, meeting types and your hours. Guests pick a time, you get the meeting and they get the reminders.'],
                 'cta' => 'Make your booking page', 'h1' => 'A booking page that fills your calendar.',
@@ -154,7 +154,7 @@ final class SalesPages
                 'close' => ['Share one link instead of ten emails', 'Set your hours, add a meeting type and send the link.'],
             ],
             'ai-chatbot' => [
-                'nav' => 'AI chat', 'title' => 'AI assistants and chat inbox', 'tint' => 'butter', 'tool' => 'ai', 'categories' => ['dynamic_website', 'ecommerce'],
+                'nav' => 'AI chat', 'title' => 'AI assistants and chat inbox', 'tint' => 'butter', 'tool' => 'ai', 'categories' => ['chatbot', 'all', 'dynamic_website', 'ecommerce'],
                 'about' => 'Answers from your own knowledge, with a person when needed',
                 'card' => ['inbox-chat', 'A chatbot that answers from what you taught it, and an inbox where your team takes over when a person is needed.'],
                 'cta' => 'Make your assistant', 'h1' => 'An assistant that answers from what you teach it.',

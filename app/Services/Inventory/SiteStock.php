@@ -14,6 +14,7 @@ use App\Models\Tenant\SiteProductVariant;
 use App\Models\User;
 use App\Repositories\StockChangeRepository;
 use App\Repositories\VariantStockRepository;
+use App\Support\SiteMembers;
 use App\Support\TenantScope;
 use Illuminate\Support\Facades\DB;
 
@@ -42,9 +43,9 @@ final class SiteStock
         if (! $site || $site->workspace_id === $channel->workspace_id) {
             return $site;
         }
-        $managers = fn (string $workspace) => $this->book->db()->table('workspace_memberships')->where('workspace_id', $workspace)->whereIn('role', ['owner', 'admin'])->select('user_id');
+        $managers = $this->book->db()->table('workspace_memberships')->where('workspace_id', $channel->workspace_id)->whereIn('role', ['owner', 'admin']);
 
-        return $managers($channel->workspace_id)->whereIn('user_id', $managers((string) $site->workspace_id))->exists() ? $site : null;
+        return $managers->whereIn('user_id', SiteMembers::of($site)->whereIn('role', SiteMembers::MANAGERS)->select('user_id'))->exists() ? $site : null;
     }
 
     /** Everything that is new in the store, then everything the store should show. */

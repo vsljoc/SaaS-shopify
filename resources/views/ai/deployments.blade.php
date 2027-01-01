@@ -7,7 +7,7 @@
 @include('partials.old-input') @include('partials.form-errors', ['form' => null])
 @if (! $ready)<div class="alert alert--warn" role="note">{{ ! $assistant->active ? 'This assistant is switched off, so its chatbots do not answer.' : ($assistant->suspended ? 'Your plan has too few places, so this assistant is stopped and its chatbots do not answer.' : 'Nothing is published yet, so its chatbots cannot answer questions.') }} @tool('ai.knowledge') @if ($assistant->active && ! $assistant->suspended)<a class="link" href="{{ route('ai.knowledge.index', $assistant->id) }}">Add and publish knowledge</a> @endif @endtool </div>@endif
 <section class="sheet cal-sheet">
-<div class="cal-head"><h2>Chatbots</h2><span class="hint">{{ $limit === PHP_INT_MAX ? '' : $used.' of '.$limit.' in use in this workspace' }}</span></div>
+<div class="cal-head"><h2>Chatbots</h2><span class="hint">{{ $limit === PHP_INT_MAX ? '' : $used.' of '.$limit.' in use' }}</span></div>
 @if ($deployments->isEmpty())
 <p class="cal-empty">Not on a website yet. @if (! $full)<a class="link" href="#new-chatbot">Add it to one</a>. @endif On a site or booking page you made here it appears by itself.</p>
 @else
@@ -42,7 +42,7 @@
 @endforeach
 </ul>
 @endif
-<p class="hint">All chatbots of a workspace together use at most {{ config('ai_widget.workspace_daily_credits') }} credits a day and {{ config('ai_widget.workspace_monthly_credits') }} a month, and up to {{ config('ai_widget.request_credits') }} for one question. Days and months follow {{ config('app.timezone') }}. Failed AI attempts give their credits back but still count towards the limit, so nobody can wear it out for free.</p>
+<p class="hint">All your chatbots together use at most {{ config('ai_widget.workspace_daily_credits') }} credits a day and {{ config('ai_widget.workspace_monthly_credits') }} a month, and up to {{ config('ai_widget.request_credits') }} for one question. Days and months follow {{ config('app.timezone') }}. Failed AI attempts give their credits back but still count towards the limit, so nobody can wear it out for free.</p>
 </section>
 <section class="sheet ai-settings" id="new-chatbot" data-job="Add to a website" data-job-note="{{ $assistant->name }} answers the visitors there" data-job-size="wide" data-then="It is saved with your chatbots|On a site or booking page you made here it appears by itself; on another website you add a DNS record and one line first">
 <h2 data-job-hide>Add to a website</h2>

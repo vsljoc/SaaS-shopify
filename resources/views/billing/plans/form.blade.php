@@ -23,9 +23,9 @@
             return ['f'.$m[1].'-limit', FeatureCatalog::label(FeatureCatalog::KEYS[(int) $m[1]] ?? '')];
         }
 
-        return ['code' => ['code', 'Code'], 'name' => ['name', 'Name'], 'summary' => ['summary', 'Line under the name'], 'category' => ['category-ecommerce', 'Kind of site']][$key] ?? [null, null];
+        return ['code' => ['code', 'Code'], 'name' => ['name', 'Name'], 'summary' => ['summary', 'Line under the name'], 'category' => ['category-all', 'Who it is for']][$key] ?? [null, null];
     };
-    $category = old('category', $plan->category ?? 'ecommerce');
+    $category = old('category', $plan->category ?? 'all');
     $groups = collect($groups);
     $checked = $groups->map(fn ($keys) => array_values(array_intersect($keys, FeatureCatalog::WORKS)))->filter();
     $unread = array_values(array_diff(array_keys(FeatureCatalog::DEFINITIONS), FeatureCatalog::WORKS));
@@ -64,8 +64,9 @@
                 <fieldset class="field" @error('category') aria-describedby="category-err" @enderror>
                     <legend class="label">Who is it for?</legend>
                     <div class="choice-grid choice-grid--2">
-                        <label class="choice"><input type="radio" id="category-ecommerce" name="category" value="ecommerce" @checked($category === 'ecommerce')><span class="choice__title">Online store</span><span class="choice__text">Sites that sell products</span></label>
-                        <label class="choice"><input type="radio" id="category-dynamic" name="category" value="dynamic_website" @checked($category === 'dynamic_website')><span class="choice__title">Business website</span><span class="choice__text">Sites without a shop</span></label>
+                        @foreach (['all' => 'Sites, stores, chatbots and bookings', 'ecommerce' => 'People who sell products', 'dynamic_website' => 'People who need a website', 'chatbot' => 'People who only want a chatbot', 'booking' => 'People who only want bookings'] as $kind => $text)
+                        <label class="choice"><input type="radio" id="category-{{ $kind }}" name="category" value="{{ $kind }}" @checked($category === $kind)><span class="choice__title">{{ \App\Services\Billing\WalletBilling::KINDS[$kind] }}</span><span class="choice__text">{{ $text }}</span></label>
+                        @endforeach
                     </div>
                     @error('category')<p class="error" id="category-err">{{ $message }}</p>@enderror
                 </fieldset>

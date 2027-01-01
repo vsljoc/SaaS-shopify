@@ -23,7 +23,7 @@ final class FeatureCatalog
         'calendar.event_types', 'calendar.video', 'calendar.sync', 'calendar.api', 'calendar.payments',
         // New ones go at the end: the plan form counts on the order.
         'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect',
-        'branding.remove',
+        'branding.remove', 'sites.count',
     ];
 
     /**
@@ -31,7 +31,7 @@ final class FeatureCatalog
      * an add-on.
      */
     public const WORKS = [
-        'products.count', 'storage.media_bytes', 'staff.seats',
+        'sites.count', 'products.count', 'storage.media_bytes', 'staff.seats',
         'ai.assistants', 'ai.storefront_chatbot', 'ai.monthly_credits', 'ai.deployments', 'ai.sources', 'ai.knowledge_bytes', 'ai.models.advanced', 'ai.admin_assistant',
         'calendar.event_types', 'calendar.sync', 'calendar.payments', 'calendar.video', 'calendar.api',
         'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect', 'branding.remove',
@@ -41,9 +41,10 @@ final class FeatureCatalog
     private const NOT_ALONE = ['ai.monthly_credits', 'ai.admin_assistant'];
 
     /** Added later: plan versions made before do not name them, and do not limit them. */
-    public const LATER = ['inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect'];
+    public const LATER = ['sites.count', 'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect'];
 
     /** Units a limit can be counted in. */
+    public const UNIT_SITES = 'sites';
     public const UNIT_BYTES = 'bytes';
     public const UNIT_PRODUCTS = 'products';
     public const UNIT_SEATS = 'seats';
@@ -81,6 +82,7 @@ final class FeatureCatalog
         'ai.storefront_chatbot' => ['label' => 'AI shop assistant', 'group' => 'AI', 'unit' => null],
         'mcp.connect' => ['label' => 'Connect AI', 'group' => 'AI', 'unit' => null],
         'branding.remove' => ['label' => 'No “Made with” in the footer', 'group' => 'Other', 'unit' => null],
+        'sites.count' => ['label' => 'Sites', 'group' => 'Limits', 'unit' => self::UNIT_SITES],
         'storage.media_bytes' => ['label' => 'Media storage', 'group' => 'Limits', 'unit' => self::UNIT_BYTES],
         'database.storage_bytes' => ['label' => 'Database storage', 'group' => 'Limits', 'unit' => self::UNIT_BYTES],
         'products.count' => ['label' => 'Products', 'group' => 'Limits', 'unit' => self::UNIT_PRODUCTS],
@@ -138,6 +140,7 @@ final class FeatureCatalog
     public static function line(string $key, ?int $limit): string
     {
         [$one, $many, $any] = match ($key) {
+            'sites.count' => ['site', 'sites', 'As many sites as you like'],
             'products.count' => ['product', 'products', 'As many products as you like'],
             'staff.seats' => ['person on the team', 'people on the team', 'As many people as you like'],
             'storage.media_bytes' => ['', '', 'Pictures without a limit'],
@@ -182,7 +185,7 @@ final class FeatureCatalog
             return self::bytes($limit);
         }
         $nouns = [
-            'assistants' => ['assistant', 'assistants'], 'sources' => ['source', 'sources'],
+            self::UNIT_SITES => ['site', 'sites'], 'assistants' => ['assistant', 'assistants'], 'sources' => ['source', 'sources'],
             'deployments' => ['deployment', 'deployments'], 'credits' => ['credit', 'credits'],
             'event_types' => ['meeting type', 'meeting types'], 'minutes' => ['minute', 'minutes'],
             'marketplaces' => ['marketplace', 'marketplaces'], 'orders' => ['order', 'orders'], 'places' => ['place', 'places'],

@@ -1,6 +1,6 @@
 {{--
     Platform console: one site template. Designs: design/pages/platform-template.html (released custom
-    template), --blocked (workspace not published), --builtin (no workspace). Contract: design/notes/TEMPLATES.md §4.
+    template), --blocked (draft site not published), --builtin (no draft site). Contract: design/notes/TEMPLATES.md §4.
     Needs:
       $template  the list card (id, key, name, description, kind, style, style_name, status, status_label, version,
                  version_label, released_at, thumbnail_url, sites_count, workspace_status, url, preview_url, builtin)
@@ -121,7 +121,7 @@
             <div class="page-head__actions tc-actions">
                 @if ($workspaceActive)
                     <a class="btn btn--secondary" href="{{ $workspace['editor_url'] }}"><x-icon name="design" />Open in editor</a>
-                    <a class="btn btn--secondary" href="{{ $workspace['url'] }}" target="_blank" rel="noopener"><x-icon name="external" />View workspace<span class="sr-only"> (opens in a new tab)</span></a>
+                    <a class="btn btn--secondary" href="{{ $workspace['url'] }}" target="_blank" rel="noopener"><x-icon name="external" />View draft site<span class="sr-only"> (opens in a new tab)</span></a>
                 @endif
                 @if ($template['preview_url'] ?? null)
                     <a class="btn btn--secondary" href="{{ $template['preview_url'] }}" target="_blank" rel="noopener"><x-icon name="eye" />Preview<span class="sr-only"> (opens in a new tab)</span></a>
@@ -157,39 +157,39 @@
                         @csrf
                         <p>
                             @if ($template['builtin'])
-                                <strong>{{ $template['name'] }} ships with {{ config('platform.name') }} and has no workspace yet.</strong>
+                                <strong>{{ $template['name'] }} ships with {{ config('platform.name') }} and has no draft site yet.</strong>
                             @else
-                                <strong>This template has no workspace yet.</strong>
+                                <strong>This template has no draft site yet.</strong>
                             @endif
-                            To change it, create a workspace: a site at tpl-{{ $template['key'] }}.{{ $domain }} that starts as a copy of its current pages, header, footer, menus and pictures. Edit and publish it in the editor, then release version {{ $nextVersion }} here.
+                            To change it, create a draft site: a site at tpl-{{ $template['key'] }}.{{ $domain }} that starts as a copy of its current pages, header, footer, menus and pictures. Edit and publish it in the editor, then release version {{ $nextVersion }} here.
                         </p>
                         @error('workspace')<p class="error">{{ $message }}</p>@enderror
-                        <button class="btn" type="submit">Create workspace</button>
+                        <button class="btn" type="submit">Create draft site</button>
                     </form>
                 @else
                     <p class="tc-source">
                         @if ($workspaceStatus === 'provisioning')
-                            <span class="badge badge--info">Setting up</span><span>The workspace {{ $workspace['host'] }} is being set up. This takes about a minute; reload to check.</span>
+                            <span class="badge badge--info">Setting up</span><span>The draft site {{ $workspace['host'] }} is being set up. This takes about a minute; reload to check.</span>
                         @elseif ($workspaceStatus === 'provisioning_failed')
-                            <span class="badge badge--bad">Setup failed</span><span>The workspace {{ $workspace['host'] }} could not be set up.</span><a href="{{ route('sites.provisioning', $workspace['id']) }}">See what happened</a>
+                            <span class="badge badge--bad">Setup failed</span><span>The draft site {{ $workspace['host'] }} could not be set up.</span><a href="{{ route('sites.provisioning', $workspace['id']) }}">See what happened</a>
                         @elseif ($workspace['has_published'] ?? false)
                             <span class="badge badge--ok">Published</span>
                             <span>@if ($when($workspace['published_at'] ?? null))Workspace last published {{ $when($workspace['published_at']) }}@else Workspace published @endif</span>
                             <a href="{{ $workspace['url'] }}" target="_blank" rel="noopener">{{ $workspace['host'] }}<span class="sr-only"> (opens in a new tab)</span></a>
                         @else
-                            <span class="badge badge--warn">Not published</span><span>Nothing published in the workspace yet</span>
+                            <span class="badge badge--warn">Not published</span><span>Nothing published in the draft site yet</span>
                             <a href="{{ $workspace['url'] }}" target="_blank" rel="noopener">{{ $workspace['host'] }}<span class="sr-only"> (opens in a new tab)</span></a>
                         @endif
                     </p>
                     @if ($workspaceStatus === 'provisioning_failed')
                         <form class="tc-cta" method="POST" action="{{ route('platform.templates.workspace', ['template' => $template['key']]) }}">
                             @csrf
-                            <p>{{ $release['blocked_reason'] ?? 'The workspace could not be set up.' }} Nothing can be released until the template has a workspace; creating it again sets up a new site from the template's current version.</p>
+                            <p>{{ $release['blocked_reason'] ?? 'The draft site could not be set up.' }} Nothing can be released until the template has a draft site; creating it again sets up a new site from the template's current version.</p>
                             @error('workspace')<p class="error">{{ $message }}</p>@enderror
-                            <button class="btn" type="submit">Create the workspace again</button>
+                            <button class="btn" type="submit">Create the draft site again</button>
                         </form>
                     @else
-                    <form method="POST" action="{{ route('platform.templates.release', ['template' => $template['key']]) }}" novalidate data-confirm="New {{ $kindPlural }} start from what is published in the workspace now{{ $status === 'published' ? '' : ', once you show the template in the gallery' }}. Sites already made keep their pages.{{ $version >= 1 ? ' You can go back to version '.$version.' later.' : '' }}" data-confirm-title="Release version {{ $nextVersion }}?" data-confirm-ok-label="Release">
+                    <form method="POST" action="{{ route('platform.templates.release', ['template' => $template['key']]) }}" novalidate data-confirm="New {{ $kindPlural }} start from what is published in the draft site now{{ $status === 'published' ? '' : ', once you show the template in the gallery' }}. Sites already made keep their pages.{{ $version >= 1 ? ' You can go back to version '.$version.' later.' : '' }}" data-confirm-title="Release version {{ $nextVersion }}?" data-confirm-ok-label="Release">
                         @csrf
                         @error('release')<p class="error" id="release-err" style="margin-bottom:12px">{{ $message }}</p>@enderror
                         @unless ($canRelease)
@@ -262,7 +262,7 @@
                 @if ($versions->isEmpty())
                     <p class="tc-empty">
                         @if ($template['builtin'] && $version <= 1)
-                            <strong>No releases from the editor yet</strong>Version 1 is the built-in design. The first release from a workspace becomes version {{ $nextVersion }}.
+                            <strong>No releases from the editor yet</strong>Version 1 is the built-in design. The first release from a draft site becomes version {{ $nextVersion }}.
                         @else
                             <strong>No versions yet</strong>Version {{ $nextVersion }} appears here after the next release.
                         @endif

@@ -19,6 +19,7 @@
             <h1>{{ $needs === [] ? 'Nothing needs you now' : count($needs).' '.\Illuminate\Support\Str::plural('thing', count($needs)).' '.(count($needs) === 1 ? 'needs' : 'need').' you' }}</h1>
             <p>{{ $needs === [] ? 'All your tools are in order, '.$first.'.' : 'From all your tools, the most urgent first.' }}</p>
         </div>
+        @if ($sites->isNotEmpty())<a class="btn btn--secondary" href="{{ route('start') }}">Make something new</a>@endif
     </div>
 
     <div class="stack">
@@ -44,7 +45,13 @@
                 $spendable !== null ? ['In your wallet', \App\Support\Money::format($spendable), route('wallet.index')] : null,
             ]);
         @endphp
-        @if ($figures !== [] && $sites->isNotEmpty())
+        @if ($sites->isEmpty())
+            <section class="stack" aria-labelledby="home-make">
+                <div class="make-head"><h2 id="home-make">What do you want to make?</h2><a class="btn btn--ghost btn--sm" href="{{ route('start') }}">Ready-made setups</a></div>
+                @include('start.choices')
+            </section>
+        @endif
+        @if ($figures !== [] && ($sites->isNotEmpty() || $today || $chats))
             <dl class="figs">
                 @foreach ($figures as [$label, $value, $url])
                     <div><dt>{{ $label }}</dt><dd class="num">@if ($url)<a href="{{ $url }}">{{ $value }}</a>@else{{ $value }}@endif</dd></div>
@@ -60,9 +67,8 @@
                         <h3>No site of your own</h3>
                         <p>A site you are invited to appears here.</p>
                     @else
-                        <h3>Your first site starts here</h3>
-                        <p>Pick an online store to sell products, or a business website for services and projects. You choose a template next and change everything before you publish.</p>
-                        <div class="form-actions">@tool('new.store') <a class="btn" href="{{ route('makecommerce') }}">Start a store</a> @endtool @tool('new.website') <a class="btn btn--secondary" href="{{ route('makewebsite') }}">Start a website</a> @endtool</div>
+                        <h3>No site yet</h3>
+                        <p>You do not need one for a chatbot or a booking page. When you want one, it can show both.</p>
                     @endcannot
                 </div>
             @else

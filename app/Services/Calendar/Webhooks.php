@@ -132,7 +132,7 @@ final class Webhooks
             throw ValidationException::withMessages(['events' => 'Choose at least one event.']);
         }
         if ($this->db()->table('cal_webhook_endpoints')->where('workspace_id', $workspace->id)->count() >= self::MAX_ENDPOINTS) {
-            throw ValidationException::withMessages(['url' => 'A workspace can have up to '.self::MAX_ENDPOINTS.' webhook addresses.']);
+            throw ValidationException::withMessages(['url' => 'You can have up to '.self::MAX_ENDPOINTS.' webhook addresses.']);
         }
         $secret = 'whsec_'.Str::random(40);
         $id = $this->db()->table('cal_webhook_endpoints')->insertGetId([

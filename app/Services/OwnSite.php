@@ -43,6 +43,12 @@ final class OwnSite
         return $id === null ? null : ($this->site ??= Tenant::query()->find($id));
     }
 
+    /** Its id, without reading the site itself. */
+    public function id(): ?string
+    {
+        return $this->saved()['site_id'];
+    }
+
     /** The site once visitors could see it. */
     public function live(): ?Tenant
     {
@@ -88,7 +94,7 @@ final class OwnSite
         for ($n = 2; Tenant::query()->where('slug', $slug)->exists(); $n++) {
             $slug = 'studio-site-'.$n;
         }
-        $site = $this->tenants->reserve($actor, mb_substr(config('platform.name').' website', 0, 60), $slug, 'dynamic_website', $template);
+        $site = $this->tenants->reserve($actor, mb_substr(config('platform.name').' website', 0, 60), $slug, 'dynamic_website', $template, apart: true);
         $this->write(['site_id' => (string) $site->getKey(), 'home' => false], $actor);
         $this->site = $site;
 

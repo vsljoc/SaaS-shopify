@@ -151,7 +151,9 @@ final class PaidBookings
         if ($open?->checkout_url && $open->expires_at->isFuture()) {
             return $open->checkout_url;
         }
-        $account = $this->account($booking->workspace_id);
+        // A meeting type from a workspace that had its own payment account goes on paying into that one.
+        $own = $booking->eventType?->payment_account_id;
+        $account = $own ? $this->db()->table('cal_payment_accounts')->where('id', $own)->first() : $this->account($booking->workspace_id);
         if (! $account || ! $account->active) {
             throw new CalendarException('This meeting cannot take payments right now. Please try again later.', 409);
         }
@@ -181,7 +183,8 @@ final class PaidBookings
     /** A webhook call. Returns the HTTP status to answer with. */
     public function webhook(string $workspace, string $body, array $headers): int
     {
-        $account = $this->account($workspace);
+        // The provider still calls the address it was given before the workspace became part of an account.
+        $account = $this->account($workspace) ?? $this->account(app(\App\Services\Accounts::class)->current($workspace));
         if (! $account) {
             return 404;
         }

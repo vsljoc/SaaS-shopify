@@ -76,7 +76,7 @@ class SiteThemeService
         $workspaceOf = collect($this->templates->everyFor((string) $site->site_type))
             ->first(static fn (array $t): bool => $t['workspace_tenant_id'] === (string) $site->getKey());
         if ($workspaceOf !== null) {
-            throw ValidationException::withMessages(['template_key' => 'A template workspace keeps its own template. Change its style on the template page.']);
+            throw ValidationException::withMessages(['template_key' => 'A template draft site keeps its own template. Change its style on the template page.']);
         }
         if (! $this->templates->selectable($next, (string) $site->site_type)) {
             throw ValidationException::withMessages(['template_key' => 'Choose a template for this kind of site.']);

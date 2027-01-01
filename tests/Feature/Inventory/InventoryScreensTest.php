@@ -132,12 +132,12 @@ final class InventoryScreensTest extends InventoryTestCase
         DB::table('workspaces')->where('id', $this->workspace->id)->update(['name' => 'Zebra']);
         $first = $this->workspaceFor($this->owner, 'Alpha');
         $this->item('MUG', 10);
-        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertDontSee('id="inv-workspace"', false);
+        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertDontSee('id="account-switch"', false);
         // Somebody else's inventory this person helps with can be chosen.
         $friend = $this->user('Fay', 'fay@example.test');
         $other = $this->workspaceFor($friend, 'Fay Shop');
         $this->member($this->owner, $other->id, 'admin');
-        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertSee('id="inv-workspace"', false)->assertSee('Fay Shop')->assertDontSee('>Alpha<', false);
+        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertSee('id="account-switch"', false)->assertSee('Fay Shop')->assertDontSee('>Alpha<', false);
         $this->get('/inventory?workspace='.$other->id)->assertOk()->assertDontSee('Product MUG');
         $this->get('/inventory?workspace='.$first->id)->assertOk();
         $this->get('/inventory?workspace=1%27')->assertSessionHasErrors('workspace');

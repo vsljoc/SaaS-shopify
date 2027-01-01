@@ -3,11 +3,7 @@
 @section('content')
 @php($money = fn (int $m) => \App\Services\Billing\WalletBilling::money($m))
 <div class="page-head"><div><h1>Billing &amp; plan</h1><p>Your plan, what it includes, what you use, and every charge in one place.</p></div>
-@if (count($workspaces) > 1)
-    <form method="GET" class="cal-switch"><label class="sr-only" for="bill-ws">Workspace</label>
-        <select class="select" id="bill-ws" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select>
-        <noscript><button class="btn btn--secondary">Switch</button></noscript></form>
-@endif
+<x-account-switch :accounts="$workspaces" :current="$workspace" />
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
@@ -35,7 +31,7 @@
         @endif
     @else
         <p class="bill-big">No plan</p>
-        <p class="hint">You can use what is free, listed below. Features that need a plan are off.{{ $owner ? '' : ' Ask the workspace owner to choose a plan.' }}</p>
+        <p class="hint">You can use what is free, listed below. Features that need a plan are off.{{ $owner ? '' : ' Ask the account owner to choose a plan.' }}</p>
     @endif
     @if ($owner)<a class="btn{{ $sub ? ' btn--secondary' : '' }}" href="{{ route('billing.checkout', ['workspace' => $workspace->id]) }}">{{ $sub ? 'Change plan or add more' : 'See plans' }}</a>@endif
 </section>

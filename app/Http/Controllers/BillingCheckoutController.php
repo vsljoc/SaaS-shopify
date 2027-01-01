@@ -50,7 +50,11 @@ final class BillingCheckoutController extends Controller
             return redirect()->route('billing.index', ['workspace' => $workspace->id])->with('status', 'Only the owner of '.$workspace->name.' can change its plan.');
         }
         $categories = $this->billing->categories($workspace->id);
-        $plans = $this->billing->catalog($categories);
+        // What they have already comes first: a shop sees the plans for shops on top.
+        $plans = $this->billing->catalog();
+        if (count($categories) === 1) {
+            $plans = $plans->partition('category', $categories[0])->collapse()->values();
+        }
         $sub = $this->billing->current($workspace->id);
         // Who is on a plan that is not sold any more can still add to it.
         $own = $sub && $sub->price_minor !== null && ! $plans->contains('id', $sub->plan_id) ? $this->ownPlan($sub) : null;
@@ -82,7 +86,7 @@ final class BillingCheckoutController extends Controller
             // With fresh numbers the page can go on without being loaded again.
             $categories = $this->billing->categories($workspace->id);
 
-            return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors(), 'state' => $this->state($r, $workspace->id, $this->billing->catalog($categories), $this->billing->current($workspace->id))], 422);
+            return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors(), 'state' => $this->state($r, $workspace->id, $this->billing->catalog(), $this->billing->current($workspace->id))], 422);
         }
         if (isset($result['invoice'])) {
             return response()->json(['done' => route('billing.checkout.done', $result['invoice']->id)]);
@@ -194,7 +198,7 @@ final class BillingCheckoutController extends Controller
     /** What the same features are without a plan. @param array<string, list<string>> $works @return array<string, ?string> */
     private function free(array $works): array
     {
-        $free = config('platform_billing.free');
+        $free = config('platform_billing.free') + array_filter((array) config('platform_billing.free_tools'));
 
         return collect($works)->flatten()->mapWithKeys(static function (string $key) use ($free): array {
             if (! array_key_exists($key, $free)) {

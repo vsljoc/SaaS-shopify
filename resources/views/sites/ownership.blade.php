@@ -6,7 +6,7 @@
 @if ($errors->any())<div class="alert alert--bad" role="alert"><x-icon name="alert" /><span><strong>Not done.</strong> {{ implode(' ', $errors->all()) }}</span></div>@endif
 <div class="settings">
     <section class="settings__row" aria-labelledby="give-title">
-        <div class="settings__label"><h2 id="give-title">Give it to somebody else</h2><p>The site goes over with everything in it: design, products, orders, customers, its plan until the period ends, and the calendars and assistants of its workspace.</p></div>
+        <div class="settings__label"><h2 id="give-title">Give it to somebody else</h2><p>The site goes over with everything in it: design, products, orders, customers and team. Your plan, chatbots, calendar and stock stay with you and are taken off the site.</p></div>
         <div class="stack stack--tight">
         @if ($offer)
             <div class="settings__panel"><p>Offered to <strong>{{ $offer->email }}</strong>. The link works until {{ \Illuminate\Support\Carbon::parse($offer->expires_at)->local()->format('j M Y, H:i') }}.</p>
@@ -25,7 +25,7 @@
     <section class="settings__row" aria-labelledby="delete-title">
         <div class="settings__label"><h2 id="delete-title">Delete the site</h2><p>It goes offline at once. For {{ \App\Services\SiteLifecycle::KEEP_DAYS }} days you can bring it back. After that everything in it is gone for good: pages, pictures, products, orders and customers.</p></div>
         <form class="settings__panel" method="POST" action="{{ route('sites.ownership.destroy', $site->id) }}" data-confirm="{{ $site->store_name }} goes offline now. You can bring it back within {{ \App\Services\SiteLifecycle::KEEP_DAYS }} days." data-confirm-title="Delete this site?" data-confirm-ok-label="Delete" data-confirm-danger>@csrf @method('DELETE')
-            <p class="hint">Save the orders and invoices you need for your books first. Its plan stops renewing.</p>
+            <p class="hint">Save the orders and invoices you need for your books first.</p>
             <div class="field"><label class="label" for="name">Type {{ $site->store_name }} to confirm</label><input class="input" id="name" name="name" maxlength="255" autocomplete="off" required></div>
             <div class="field"><label class="label" for="delete-password">Your password</label><input class="input" id="delete-password" name="password" type="password" autocomplete="current-password" required></div>
             <div class="form-actions form-actions--end"><button class="btn btn--danger">Delete the site</button></div>

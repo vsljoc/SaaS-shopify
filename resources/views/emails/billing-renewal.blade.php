@@ -6,7 +6,7 @@
 <p>We tried to renew the <strong>{{ $plan }}</strong> plan for {{ $workspace }} ({{ $amount }}), but your wallet does not have enough money to spend.</p>
 <p>We will try again every hour until {{ $date }}. After that the plan ends and its features stop.</p>
 @elseif ($kind === 'stopped')
-<p>The <strong>{{ $plan }}</strong> plan for {{ $workspace }} will not renew automatically, because the workspace has a new owner or the plan has no price for this period any more. It ends on {{ $date }}. Choose a plan to continue.</p>
+<p>The <strong>{{ $plan }}</strong> plan for {{ $workspace }} will not renew automatically, because the account has a new owner or the plan has no price for this period any more. It ends on {{ $date }}. Choose a plan to continue.</p>
 @else
 <p>The <strong>{{ $plan }}</strong> plan for {{ $workspace }} renewed until {{ $date }}. We took <strong>{{ $amount }}</strong> from your wallet.</p>
 @endif

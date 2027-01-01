@@ -33,7 +33,7 @@
         <label class="label" for="ct-name">Name</label><input class="input" id="ct-name" name="name" value="{{ old('name', $contact->name) }}" required maxlength="120" data-miss="A contact needs a name">
         <label class="label" for="ct-phone">Phone</label><input class="input" type="tel" id="ct-phone" name="phone" value="{{ old('phone', $contact->phone) }}" maxlength="32">
         <label class="label" for="ct-notes">Private notes</label><textarea class="textarea" id="ct-notes" name="notes" rows="5" maxlength="5000">{{ old('notes', $contact->notes) }}</textarea>
-        <span class="hint">Only owners and admins of this workspace see notes.</span>
+        <span class="hint">Only the owner and admins see notes.</span>
         <button class="btn btn--block">Save</button>
     </form>
     <form method="POST" action="{{ route('calendar.contacts.destroy', $contact->id) }}" class="cal-form" data-confirm-title="Delete this contact?" data-confirm="Delete this contact and its notes? Meetings already booked keep the guest's details. This cannot be undone." data-confirm-danger data-confirm-ok-label="Delete contact">@csrf @method('DELETE')<button class="btn btn--danger btn--block">Delete contact</button></form>

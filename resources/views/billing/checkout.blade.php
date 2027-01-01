@@ -4,7 +4,7 @@
 @section('title', 'Plans')
 @php
     $mine = $sub && $sub->price_minor !== null ? $sub : null;
-    $perk = ['products.count', 'staff.seats', 'storage.media_bytes', 'ai.monthly_credits', 'inventory.marketplaces', 'calendar.event_types', 'calendar.video', 'calendar.payments'];
+    $perk = ['sites.count', 'products.count', 'staff.seats', 'storage.media_bytes', 'ai.monthly_credits', 'inventory.marketplaces', 'calendar.event_types', 'calendar.video', 'calendar.payments'];
     // Months you do not pay when you pay for a year, when that is the same for every plan.
     $gifts = $plans->filter(fn ($p) => ($p->prices['monthly'] ?? 0) > 0 && isset($p->prices['annual']))->map(fn ($p) => intdiv(12 * $p->prices['monthly'] - $p->prices['annual'], $p->prices['monthly']))->unique();
     $gift = $gifts->count() === 1 && $gifts->first() > 0 ? $gifts->first() : null;
@@ -29,7 +29,7 @@
             @if ($workspaces->count() > 1)
                 <label class="co-site"><span>for</span><select class="select" data-site aria-label="Site">@foreach ($workspaces as $w)<option value="{{ route('billing.checkout', ['workspace' => $w->id]) }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></label>
             @else
-                <p>for {{ $workspace->name }}</p>
+                <p>For everything you make here</p>
             @endif
         </div>
 
@@ -39,8 +39,11 @@
             @endforeach
         </fieldset>
 
-        <fieldset class="co-plans" style="--many: {{ min(3, $plans->count()) }}"><legend class="sr-only">Plan</legend>
-            @foreach ($plans as $p)
+        @php($kinds = $plans->groupBy('category'))
+        <fieldset class="co-plans" style="--many: {{ min(3, $kinds->max->count()) }}"><legend class="sr-only">Plan</legend>
+            @foreach ($kinds as $kind => $group)
+            @if ($kinds->count() > 1)<h2 class="co-kind">{{ \App\Services\Billing\WalletBilling::KINDS[$kind] ?? '' }}</h2>@endif
+            @foreach ($group as $p)
                 @php($current = $mine?->plan_id === $p->id)
                 <label class="co-plan">
                     <input type="radio" name="plan" value="{{ $p->id }}" @checked($p->id === $chosen)>
@@ -55,6 +58,7 @@
                         @endforeach
                     </span>
                 </label>
+            @endforeach
             @endforeach
         </fieldset>
 

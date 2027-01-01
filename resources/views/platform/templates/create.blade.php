@@ -43,7 +43,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('platform.templates.index') }}">Templates</a><span aria-hidden="true">/</span><span aria-current="page">New template</span></nav>
         <div>
             <h1>New template</h1>
-            <p>Creating a template sets up its workspace: a site you build with the editor. Nothing reaches the gallery until you release a version.</p>
+            <p>Creating a template sets up its draft site: a site you build with the editor. Nothing reaches the gallery until you release a version.</p>
         </div>
     </div>
 
@@ -61,7 +61,7 @@
         </div>
     @endif
 
-    <div data-job-page="New template" data-job-note="You build it like a site, then offer it to your customers" data-then="Its workspace is set up, which takes about a minute|You build it in the editor|Nobody sees it until you release it">
+    <div data-job-page="New template" data-job-note="You build it like a site, then offer it to your customers" data-then="Its draft site is set up, which takes about a minute|You build it in the editor|Nobody sees it until you release it">
     <form class="tc-new" method="POST" action="{{ route('platform.templates.store') }}" data-dirty-guard novalidate>
         @csrf
         <div class="settings tc-settings">
@@ -82,7 +82,7 @@
                         <input class="input" id="key" name="key" minlength="3" maxlength="40" required data-miss="Give the template a key" pattern="[a-z][a-z0-9\-]*[a-z0-9]" data-wrong="Lowercase letters, numbers and hyphens. Start with a letter and end with a letter or number" data-taken='["create"]' data-taken-say="This key is reserved. Choose another" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ $key }}" aria-describedby="{{ $describedBy('key', 'key-hint key-address') }}" @error('key') aria-invalid="true" @enderror>
                         @error('key')<p class="error" id="key-err">{{ $message }}</p>@enderror
                         <p class="hint" id="key-hint"><span data-key-suggested hidden>Suggested from the name. </span>3 to 40 lowercase letters, numbers and hyphens, starting with a letter and ending with a letter or number.</p>
-                        <p class="address-preview" id="key-address">Workspace address <code>tpl-<span data-key-out>{{ $key !== '' ? $key : 'your-key' }}</span>.{{ $domain }}</code></p>
+                        <p class="address-preview" id="key-address">Draft site address <code>tpl-<span data-key-out>{{ $key !== '' ? $key : 'your-key' }}</span>.{{ $domain }}</code></p>
                     </div>
                     <div class="field">
                         <label class="label" for="description">Description</label>
@@ -153,7 +153,7 @@
             <section class="settings__row" aria-labelledby="start-h" data-step="Starting point">
                 <div class="settings__label">
                     <h2 id="start-h">Starting point</h2>
-                    <p>The workspace starts as a copy of another template's latest version: its pages, header, footer, menus and pictures. Or start from one blank page.</p>
+                    <p>The draft site starts as a copy of another template's latest version: its pages, header, footer, menus and pictures. Or start from one blank page.</p>
                 </div>
                 <div class="settings__panel">
                     <div class="field">
@@ -174,7 +174,7 @@
                             @endforeach
                         </select>
                         @error('based_on')<p class="error" id="based_on-err">{{ $message }}</p>@enderror
-                        <p class="hint" id="based_on-hint">Only templates of the kind chosen above are listed. Setting up the workspace takes about a minute.</p>
+                        <p class="hint" id="based_on-hint">Only templates of the kind chosen above are listed. Setting up the draft site takes about a minute.</p>
                     </div>
                 </div>
             </section>

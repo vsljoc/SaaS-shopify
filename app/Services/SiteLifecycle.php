@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Inventory\Channel;
 use App\Models\SiteTemplate;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Notifications\SiteNews;
 use App\Services\Ai\WidgetDeployments;
 use App\Services\Billing\PlanLimits;
+use App\Services\Inventory\Channels;
+use App\Support\SiteMembers;
 use App\Support\TenantMigrator;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Collection;
@@ -75,7 +78,7 @@ final class SiteLifecycle
         }
         $this->db()->transaction(function () use ($site): void {
             $this->change($site, 'active', ['status' => self::CLOSED, 'closed_at' => now()], 'This site can’t be deleted now.');
-            $this->stopRenewing((string) $site->workspace_id);
+            $this->leave((string) $site->workspace_id);
             $this->db()->table('site_handovers')->where('tenant_id', $site->getKey())->whereNull('accepted_at')->delete();
         });
         $this->tell($site, $site->store_name.' was deleted', [$site->store_name.' is offline. Until '.$this->goneOn($site->refresh())->local()->format('j F Y').' you can bring it back from your list of sites. After that day everything in it is gone for good.'], ['Your sites', route('sites.index')]);
@@ -89,7 +92,7 @@ final class SiteLifecycle
     public function restore(User $owner, Tenant $site): void
     {
         abort_unless($this->owns($owner, $site), 404);
-        if (($why = $this->limits->siteRefusal($owner)) !== null && ! $this->hasPlan($site)) {
+        if (($why = $this->limits->siteRefusal($owner)) !== null) {
             throw ValidationException::withMessages(['site' => $why]);
         }
         $this->change($site, self::CLOSED, ['status' => 'active', 'closed_at' => null], 'This site is gone already.');
@@ -147,9 +150,6 @@ final class SiteLifecycle
         if ($email === mb_strtolower($owner->email)) {
             throw ValidationException::withMessages(['email' => 'This is your own address.']);
         }
-        if (Tenant::query()->where('workspace_id', $site->workspace_id)->whereKeyNot($site->getKey())->exists()) {
-            throw ValidationException::withMessages(['email' => 'This site shares its workspace with another one, so it can’t be handed over by itself. Write to us.']);
-        }
         $token = bin2hex(random_bytes(32));
         $this->db()->transaction(function () use ($owner, $site, $email, $stays, $token): void {
             $this->db()->table('site_handovers')->where('tenant_id', $site->getKey())->whereNull('accepted_at')->delete();
@@ -191,14 +191,14 @@ final class SiteLifecycle
         return $row;
     }
 
-    /** Why this person can't have one more site, or null. */
-    public function refusal(User $user, Tenant $site): ?string
+    /** Why this person can't have one more site, or null. The plan of the old owner does not come along. */
+    public function refusal(User $user): ?string
     {
         if (! $user->can('provision-tenant')) {
             return 'This account can’t own sites.';
         }
 
-        return $this->hasPlan($site) ? null : $this->limits->siteRefusal($user);
+        return $this->limits->siteRefusal($user);
     }
 
     public function accept(User $user, string $token): Tenant
@@ -208,24 +208,47 @@ final class SiteLifecycle
             abort_if($row === null, 404);
             $site = Tenant::query()->whereKey($row->site->getKey())->lockForUpdate()->firstOrFail();
             abort_unless((int) $site->owner_id === (int) $row->from_user_id && $site->status === 'active', 404);
-            if (($why = $this->refusal($user, $site)) !== null) {
+            if (($why = $this->refusal($user)) !== null) {
                 throw ValidationException::withMessages(['site' => $why]);
             }
             // Somebody else may have accepted it in the same moment.
             abort_unless($this->db()->table('site_handovers')->where('id', $row->id)->whereNull('accepted_at')->update(['accepted_at' => now()]) === 1, 404);
-            $members = fn () => $this->db()->table('workspace_memberships')->where('workspace_id', $site->workspace_id);
-            $row->stays ? $members()->where('user_id', $row->from_user_id)->update(['role' => 'admin', 'updated_at' => now()]) : $members()->where('user_id', $row->from_user_id)->delete();
-            $this->db()->table('workspace_memberships')->updateOrInsert(['workspace_id' => $site->workspace_id, 'user_id' => $user->getKey()], ['role' => 'owner', 'created_at' => now(), 'updated_at' => now()]);
-            $this->db()->table('workspaces')->where('id', $site->workspace_id)->update(['owner_id' => $user->getKey(), 'updated_at' => now()]);
-            $site->update(['owner_id' => $user->getKey()]);
-            // The old owner's wallet must not pay for it any longer, and the new owner decides about the plan.
-            $this->stopRenewing((string) $site->workspace_id);
+            $this->move($site, (int) $row->from_user_id, $user, (bool) $row->stays);
             $this->audit->add('site.handover', 'Handed over by '.$row->from.' to '.$user->name, $site, $user);
             $old = User::query()->find($row->from_user_id);
-            rescue(fn () => $old?->notify(new SiteNews($site->store_name.' has a new owner', [$user->name.' took over '.$site->store_name.'. '.($row->stays ? 'You are still on its team.' : 'You can’t open it any more.'), 'Its plan does not renew from your wallet any longer.'])));
+            rescue(fn () => $old?->notify(new SiteNews($site->store_name.' has a new owner', [$user->name.' took over '.$site->store_name.'. '.($row->stays ? 'You are still on its team.' : 'You can’t open it any more.'), 'Your plan, chatbots, booking pages and stock stay with you and are no longer on this site.'])));
 
             return $site;
         });
+    }
+
+    /**
+     * Only the site goes: its pages, products, orders, customers and team. The plan, credits, chatbot, booking pages and
+     * stock of the old owner stay in the old owner's account, so they are taken off the site.
+     */
+    private function move(Tenant $site, int $from, User $to, bool $stays): void
+    {
+        $old = (string) $site->workspace_id;
+        $account = app(Accounts::class)->of($to)->id;
+        app(WidgetDeployments::class)->detach($site);
+        $this->db()->table('cal_booking_page_sites')->where('tenant_id', $site->getKey())->delete();
+        foreach (Channel::query()->where('tenant_id', $site->getKey())->whereNull('removed_at')->get() as $channel) {
+            app(Channels::class)->disconnect($channel);
+        }
+        // Who was invited by the old owner was not invited by the new one.
+        $this->db()->table('workspace_invitations')->where('tenant_id', $site->getKey())->whereNull('accepted_at')->delete();
+        $site->update(['owner_id' => $to->getKey(), 'workspace_id' => $account]);
+        $stays ? SiteMembers::put($site, $from, 'admin') : SiteMembers::of($site)->where('user_id', $from)->delete();
+        SiteMembers::put($site, (int) $to->getKey(), 'owner');
+        $this->leave($old);
+    }
+
+    /** A workspace that was only there for one site has nothing left to pay for. The plan of an account goes on. */
+    private function leave(string $workspace): void
+    {
+        if ($this->db()->table('workspaces')->where('id', $workspace)->whereNull('account_user_id')->exists() && ! Tenant::query()->where('workspace_id', $workspace)->where('status', '<>', self::CLOSED)->exists()) {
+            $this->stopRenewing($workspace);
+        }
     }
 
     // ---- Accounts --------------------------------------------------------------------------------
@@ -267,11 +290,6 @@ final class SiteLifecycle
             throw ValidationException::withMessages(['site' => $otherwise]);
         }
         $site->refresh();
-    }
-
-    private function hasPlan(Tenant $site): bool
-    {
-        return $this->db()->table('billing_subscriptions')->where('workspace_id', $site->workspace_id)->whereIn('status', ['active', 'past_due', 'trialing'])->where('period_ends_at', '>', now())->exists();
     }
 
     private function stopRenewing(string $workspace): void

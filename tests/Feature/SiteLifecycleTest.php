@@ -109,16 +109,34 @@ final class SiteLifecycleTest extends TestCase
         $this->get($page)->assertOk()->assertSee('Withdraw the offer');
         $this->actingAs($other)->get($link)->assertOk()->assertSee('This offer can’t be used')->assertDontSee('Varnam Test');
         $this->post($link)->assertNotFound();
+        // What is connected to it belongs to the old owner.
+        $old = (string) $site->workspace_id;
+        $t = ['created_at' => now(), 'updated_at' => now()];
+        $page = DB::table('cal_booking_pages')->insertGetId(['workspace_id' => $old, 'slug' => 'given-'.$site->slug, 'title' => 'Talk'] + $t);
+        DB::table('cal_booking_page_sites')->insert(['tenant_id' => $site->id, 'booking_page_id' => $page, 'position' => 0, 'show_button' => true, 'button_label' => 'Book', 'button_side' => 'left', 'created_by' => $this->owner->id] + $t);
+        $bot = (string) \Illuminate\Support\Str::uuid();
+        DB::table('ai_assistants')->insert(['id' => $bot, 'workspace_id' => $old, 'name' => 'Desk', 'purpose' => 'Help', 'created_by' => $this->owner->id] + $t);
+        DB::table('ai_deployments')->insert(['id' => $bot, 'assistant_id' => $bot, 'workspace_id' => $old, 'tenant_id' => $site->id, 'name' => 'Chat', 'origin' => 'https://x.example', 'verification_token' => 'x', 'enabled' => true, 'verified_at' => now(), 'greeting' => 'Hi',
+            'daily_limit' => 1, 'monthly_limit' => 1] + $t);
+        $channel = DB::table('inv_channels')->insertGetId(['workspace_id' => $old, 'kind' => 'site', 'name' => 'Shop', 'tenant_id' => $site->id, 'status' => 'active'] + $t);
         $this->actingAs($new)->get($link)->assertOk()->assertSee('Take over Varnam Test');
         $this->post($link)->assertRedirect();
         $site->refresh();
         $this->assertSame($new->id, (int) $site->owner_id);
-        $this->assertSame($new->id, (int) DB::table('workspaces')->where('id', $site->workspace_id)->value('owner_id'));
-        $this->assertSame(['admin', 'owner'], DB::table('workspace_memberships')->where('workspace_id', $site->workspace_id)->orderBy('role')->pluck('role')->all());
+        $this->assertSame(app(\App\Services\Accounts::class)->find($new->id)->id, $site->workspace_id, 'It is in the account of the new owner.');
+        $this->assertSame(['admin', 'owner'], DB::table('site_members')->where('tenant_id', $site->id)->orderBy('role')->pluck('role')->all());
+        // Only the site went: everything else is still the old owner's, and off the site.
+        $this->assertSame($this->owner->id, (int) DB::table('workspaces')->where('id', $old)->value('owner_id'));
+        $this->assertFalse(DB::table('workspace_memberships')->where('workspace_id', $old)->where('user_id', $new->id)->exists());
+        $this->assertFalse(DB::table('cal_booking_page_sites')->where('tenant_id', $site->id)->exists());
+        $this->assertNull(DB::table('ai_deployments')->where('id', $bot)->value('tenant_id'));
+        $this->assertFalse((bool) DB::table('ai_deployments')->where('id', $bot)->value('enabled'));
+        $this->assertNotNull(DB::table('inv_channels')->where('id', $channel)->value('removed_at'));
+        $this->assertSame([], app(\App\Services\SiteConnections::class)->sectionPages($new, $site));
         $this->assertTrue($new->can('invite', $site));
         $this->assertFalse($this->owner->can('invite', $site));
         $this->assertTrue($this->owner->can('manage', $site));
         $this->post($link)->assertNotFound();
-        $this->actingAs($this->owner)->get($page)->assertNotFound();
+        $this->actingAs($this->owner)->get('http://127.0.0.1/sites/'.$site->id.'/ownership')->assertNotFound();
     }
 }

@@ -5,9 +5,9 @@
 <div class="page-head"><div><h1>AI credits &amp; usage</h1><p>What {{ $workspace->name }} has left, and what used it.</p></div><a class="btn" href="#buy">Buy AI credits</a></div>
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <section class="sheet ai-settings">
-    <form method="GET" class="ai-form-grid"><label>Workspace<select class="input" name="workspace">@foreach($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></label><button class="btn btn--secondary">Switch workspace</button></form>
+    <x-account-switch :accounts="$workspaces" :current="$workspace" />
     <div class="ai-stats"><div><span>Available credits</span><strong>{{ $credit($account->balance - $account->reserved) }}</strong></div><div><span>Reserved for requests</span><strong>{{ $credit($account->reserved) }}</strong></div><div><span>Total balance</span><strong>{{ $credit($account->balance) }}</strong></div></div>
-    <p class="hint">Credits are shared by this workspace. {{ $manager ? 'You can see all workspace usage.' : 'You can see your own requests.' }} Times below use {{ config('app.timezone') }}. Credits are not a fixed number of messages.</p>
+    <p class="hint">Everything in the account shares these credits. {{ $manager ? 'You can see everybody’s use.' : 'You can see your own requests.' }} Times below use {{ config('app.timezone') }}. Credits are not a fixed number of messages.</p>
     <details><summary>Included, purchased and granted credits</summary><ul>@forelse($grants as $grant)<li>{{ ucfirst($grant->kind) }}: {{ $credit($grant->remaining) }} credits ({{ $credit($grant->reserved) }} reserved) · {{ $grant->expires_at ? 'Expires '.$grant->expires_at : 'No expiry' }}</li>@empty<li>No remaining grants or purchases.</li>@endforelse</ul></details>
 </section>
 @php($owns = (int) $workspace->owner_id === (int) auth()->id())
@@ -26,7 +26,7 @@
         <div class="form-actions"><button class="btn">Buy credits</button></div>
     </form>
     @else
-    <x-needs :items="[['ok' => false, 'text' => $owns ? 'Buying credits is not switched on. The platform administrator can give you credits.' : 'Only the owner of this workspace can buy credits.']]" />
+    <x-needs :items="[['ok' => false, 'text' => $owns ? 'Buying credits is not switched on. The platform administrator can give you credits.' : 'Only the owner of the account can buy credits.']]" />
     @endif
 </section>
 <section class="sheet ai-settings"><h2>Request history</h2>

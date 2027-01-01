@@ -19,7 +19,7 @@ use Throwable;
  */
 final class SalesSite
 {
-    private const KINDS = ['ecommerce' => 'Online store', 'dynamic_website' => 'Business website'];
+    private const KINDS = WalletBilling::KINDS;
 
     /** Lines on a plan card of the home page, where no single tool is the subject. */
     private const FOCUS = ['products.count', 'staff.seats', 'storage.media_bytes', 'inventory.marketplaces', 'inventory.orders', 'ai.assistants', 'ai.monthly_credits', 'calendar.event_types', 'calendar.payments', 'calendar.video'];

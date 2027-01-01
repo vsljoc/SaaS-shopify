@@ -31,6 +31,7 @@ trait MakesSites
             $t->json('data')->nullable();
             $t->timestamps();
         });
+        (require database_path('migrations/2027_01_24_000001_create_site_members.php'))->up();
         Schema::create('site_domains', function (Blueprint $t) {
             $t->id();
             $t->string('tenant_id');
@@ -53,6 +54,8 @@ trait MakesSites
         $slug = Str::slug($name);
         DB::table('tenants')->insert(array_replace(['id' => $id, 'owner_id' => $owner->id, 'workspace_id' => $workspace, 'store_name' => $name, 'slug' => $slug,
             'platform_host' => $slug.'.localhost', 'site_type' => 'dynamic_website', 'schema_name' => 'tenant_x', 'status' => 'active', 'created_at' => now(), 'updated_at' => now()], $over));
+
+        DB::table('site_members')->insert(['tenant_id' => $id, 'user_id' => $owner->id, 'role' => 'owner', 'created_at' => now(), 'updated_at' => now()]);
 
         return Tenant::query()->findOrFail($id);
     }

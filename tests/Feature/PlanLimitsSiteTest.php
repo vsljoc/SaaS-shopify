@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Accounts;
 use App\Services\Billing\PlanLimits;
 use App\Services\Billing\UsageMeter;
 use Illuminate\Http\UploadedFile;
@@ -81,13 +82,18 @@ final class PlanLimitsSiteTest extends TestCase
 
     private function plan(Tenant $site, array $features): void
     {
+        $this->planFor($site->workspace_id, $features);
+    }
+
+    private function planFor(string $workspace, array $features): void
+    {
         $plan = (string) Str::uuid();
         DB::table('billing_plans')->insert(['id' => $plan, 'code' => 'p-'.Str::lower(Str::random(8)), 'name' => 'Plan', 'category' => 'ecommerce', 'version' => 1, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
         foreach ($features as $key => $limit) {
             DB::table('billing_plan_features')->insert(['plan_id' => $plan, 'feature_key' => $key, 'enabled' => true, 'limit_quantity' => $limit]);
         }
-        DB::table('billing_subscriptions')->where('workspace_id', $site->workspace_id)->delete();
-        DB::table('billing_subscriptions')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $site->workspace_id, 'plan_id' => $plan, 'status' => 'active', 'period_starts_at' => now()->subDay(), 'period_ends_at' => now()->addMonth(), 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('billing_subscriptions')->where('workspace_id', $workspace)->delete();
+        DB::table('billing_subscriptions')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $workspace, 'plan_id' => $plan, 'status' => 'active', 'period_starts_at' => now()->subDay(), 'period_ends_at' => now()->addMonth(), 'created_at' => now(), 'updated_at' => now()]);
     }
 
     public function test_one_site_is_free_and_the_next_needs_a_plan(): void
@@ -98,7 +104,7 @@ final class PlanLimitsSiteTest extends TestCase
         $first = $this->newest();
         $this->assertSame('active', $first->status);
 
-        $this->get(route('makecommerce'))->assertOk()->assertSee('You can have 1 site without a plan. Choose a plan for “Loom One”')->assertDontSee('>Create site<', false);
+        $this->get(route('makecommerce'))->assertOk()->assertSee('You can have 1 site without a plan. Choose a plan, then you can start another one.')->assertDontSee('>Create site<', false);
         $this->start('Loom Two')->assertSessionHasErrors('plan');
         $this->assertSame([1, 1], [Tenant::query()->count(), DB::table('workspaces')->count()]);
 
@@ -107,9 +113,21 @@ final class PlanLimitsSiteTest extends TestCase
         $this->assertSame(2, Tenant::query()->count());
     }
 
-    public function test_products_stop_at_the_limit_and_those_that_are_there_stay(): void
+    public function test_a_plan_can_come_first_and_the_site_joins_it(): void
     {
         $this->free();
+        $account = app(Accounts::class)->of($this->owner)->id;
+        $this->planFor($account, ['sites.count' => 2, 'products.count' => 250, 'ai.assistants' => 1]);
+        $this->start('Loom One')->assertSessionHasNoErrors();
+        $this->start('Loom Two')->assertSessionHasNoErrors();
+        $this->start('Loom Three')->assertSessionHasErrors(['plan' => 'Your plan includes 2 sites, and you have 2. Change the plan, then you can start another one.']);
+        $this->assertSame([2, [$account]], [Tenant::query()->count(), Tenant::query()->pluck('workspace_id')->unique()->values()->all()]);
+        $this->assertSame(250, app(PlanLimits::class)->limit($account, 'products.count'));
+    }
+
+    public function test_products_stop_at_the_limit_and_those_that_are_there_stay(): void
+    {
+        $this->free(['products.count' => 1]); // A plan never allows less than what is free.
         $this->start('Loom Shop')->assertSessionHasNoErrors();
         $site = $this->newest();
         $limits = app(PlanLimits::class);
@@ -137,13 +155,15 @@ final class PlanLimitsSiteTest extends TestCase
 
     public function test_pictures_stop_when_the_storage_is_full_and_leave_no_files_behind(): void
     {
-        $this->free();
+        $this->free(['storage.media_bytes' => 1]);
         $this->start('Loom Shop')->assertSessionHasNoErrors();
         $site = $this->newest();
         $limits = app(PlanLimits::class);
         $upload = fn () => $this->postJson(self::APP.'/sites/'.$site->id.'/media', ['file' => UploadedFile::fake()->image('kurta.jpg', 900, 900)]);
         $before = $limits->used($site->workspace_id, 'storage.media_bytes');
+        config(['platform_billing.free' => ['storage.media_bytes' => null] + config('platform_billing.free')]);
         $upload()->assertSuccessful();
+        config(['platform_billing.free' => ['storage.media_bytes' => 1] + config('platform_billing.free')]);
         $one = $limits->used($site->workspace_id, 'storage.media_bytes') - $before;
         $this->assertGreaterThan(0, $one);
         $files = count(Storage::disk('public')->allFiles());

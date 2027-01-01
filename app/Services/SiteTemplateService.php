@@ -163,7 +163,7 @@ class SiteTemplateService
         $this->authorize($actor);
         $existing = $template->workspace_tenant_id ? Tenant::query()->find($template->workspace_tenant_id) : null;
         if ($existing && $existing->status !== 'provisioning_failed') {
-            throw ValidationException::withMessages(['workspace' => 'This template already has a workspace.']);
+            throw ValidationException::withMessages(['workspace' => 'This template already has a draft site.']);
         }
         $slug = $this->workspaceSlug($template->key);
         $site = $this->tenants->reserve($actor, mb_substr($template->name, 0, 60), $slug, $template->kind, $template->key, templateWorkspace: true);

@@ -14,7 +14,7 @@ interface TenantInterface
      * $templateWorkspace marks the site as a template's workspace (Platform console → Templates). $userTemplateId is
      * a template the owner made (UserTemplateService) to start from; $templateKey is then its look.
      */
-    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null): Tenant;
+    public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null, bool $apart = false): Tenant;
 
     public function findOwned(User $owner, string $tenantId): ?Tenant;
 

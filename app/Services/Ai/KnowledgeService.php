@@ -48,7 +48,7 @@ class KnowledgeService
         }
         $usage = $this->usage($assistant->workspace_id);
         if (($new && $usage['sources'] >= $usage['source_limit']) || $usage['sources'] > $usage['source_limit'] || $usage['byte_limit'] === 0 || $usage['byte_limit'] < $usage['bytes'] + $bytes) {
-            throw ValidationException::withMessages(['knowledge' => 'This workspace has reached its knowledge source or storage allowance. Remove unused sources or upgrade the plan. All retained versions count toward storage.']);
+            throw ValidationException::withMessages(['knowledge' => 'Your account has reached its knowledge source or storage allowance. Remove unused sources or upgrade the plan. All retained versions count toward storage.']);
         }
     }
 
@@ -112,7 +112,7 @@ class KnowledgeService
                 $this->bump($a->id);
             });
         } catch (\Throwable $e) {
-            $message = $e instanceof ValidationException ? $e->getMessage() : 'Extraction could not finish. Check file format, plan allowance and your workspace access, then retry.';
+            $message = $e instanceof ValidationException ? $e->getMessage() : 'Extraction could not finish. Check file format, plan allowance and your access, then retry.';
             $this->db()->table('ai_knowledge_versions')->where('id', $id)->where('status', 'extracting')->update(['status' => 'failed', 'error' => mb_substr($message, 0, 300), 'stored_bytes' => strlen($v->original), 'updated_at' => now()]);
         }
     }

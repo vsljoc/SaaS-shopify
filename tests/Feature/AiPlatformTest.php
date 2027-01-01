@@ -47,6 +47,7 @@ class AiPlatformTest extends TestCase
         Schema::create('workspaces', function (Blueprint $t) {
             $t->uuid('id')->primary();
             $t->foreignId('owner_id');
+            $t->unsignedBigInteger('account_user_id')->nullable()->unique(); $t->uuid('merged_into')->nullable();
             $t->string('name');
             $t->timestamps();
         });

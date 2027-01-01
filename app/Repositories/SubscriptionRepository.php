@@ -20,10 +20,10 @@ class SubscriptionRepository
     {
         return $this->central()->transaction(function () use ($site, $actor, $planId, $currency, $interval) {
             Workspace::query()->whereKey($site->workspace_id)->lockForUpdate()->firstOrFail();
-            $plan = BillingPlan::query()->whereKey($planId)->where('category', $site->site_type)
+            $plan = BillingPlan::query()->whereKey($planId)
                 ->where('active', true)->first();
             if (! $plan || ($plan->effective_at && $plan->effective_at->isFuture())) {
-                throw ValidationException::withMessages(['plan' => 'This plan is unavailable for the site.']);
+                throw ValidationException::withMessages(['plan' => 'This plan is not available.']);
             }
             $freePrice = $this->central()->table('billing_plan_prices')
                 ->where('plan_id', $planId)->where('currency', $currency)

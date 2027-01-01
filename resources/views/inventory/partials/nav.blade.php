@@ -7,14 +7,6 @@
             <a href="{{ route($route, ['workspace' => $workspace->id]) }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
         @endforeach
     </nav>
-    @if (count($workspaces) > 1)
-        <form method="GET" action="{{ route('inventory.stock') }}" class="cal-switch">
-            <label class="sr-only" for="inv-workspace">Whose stock</label>
-            <select class="select" id="inv-workspace" name="workspace" data-autosubmit>
-                @foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach
-            </select>
-            <noscript><button class="btn btn--secondary">Switch</button></noscript>
-        </form>
-    @endif
+    <x-account-switch :accounts="$workspaces" :current="$workspace" :action="route('inventory.stock')" />
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert"><x-icon name="alert" /><span>{{ $errors->first() }}</span></div>@endif

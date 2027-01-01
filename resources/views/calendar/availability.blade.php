@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'calendar'])
 @section('title', 'My availability')
 @section('content')
-<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you in this workspace. Meetings you host in other workspaces still block these hours.</p></div><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
+<div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you. Meetings you host for other people block these hours too.</p></div><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
 @include('calendar.partials.nav', ['tab' => 'availability'])
 
 <section class="sheet cal-sheet" id="hours">

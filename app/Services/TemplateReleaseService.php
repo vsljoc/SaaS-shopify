@@ -44,10 +44,10 @@ class TemplateReleaseService
     public static function blockedReason(?array $workspace): ?string
     {
         return match (true) {
-            $workspace === null => 'Create a workspace and build the template in the editor first.',
-            $workspace['status'] === 'provisioning' => 'The workspace is still being set up.',
-            $workspace['status'] !== 'active' => 'The workspace could not be set up. Create it again.',
-            ! $workspace['has_published'] => 'Publish the workspace in the editor first.',
+            $workspace === null => 'Create a draft site and build the template in the editor first.',
+            $workspace['status'] === 'provisioning' => 'The draft site is still being set up.',
+            $workspace['status'] !== 'active' => 'The draft site could not be set up. Create it again.',
+            ! $workspace['has_published'] => 'Publish the draft site in the editor first.',
             default => null,
         };
     }
@@ -63,7 +63,7 @@ class TemplateReleaseService
 
         $source = $this->portable->read($workspace);
         if ($source['pages'] === [] || $source['theme'] === null) {
-            throw ValidationException::withMessages(['release' => 'Publish the workspace in the editor first.']);
+            throw ValidationException::withMessages(['release' => 'Publish the draft site in the editor first.']);
         }
 
         return $this->store($actor, $template->key, mb_substr(trim($note), 0, 200), function (int $version) use ($template, $source, $workspace): array {
@@ -122,13 +122,13 @@ class TemplateReleaseService
     {
         // Rule: templates never show an app view (see NoAppViews).
         if (($found = NoAppViews::find($preset)) !== null) {
-            throw ValidationException::withMessages(['release' => 'Templates do not show an app banner, app store buttons or words about an app. Remove it in the workspace and publish again ('.$found.').']);
+            throw ValidationException::withMessages(['release' => 'Templates do not show an app banner, app store buttons or words about an app. Remove it in the draft site and publish again ('.$found.').']);
         }
         try {
             $this->presets->fromDocument($template->key, (string) $template->kind, $preset);
         } catch (ValidationException $failure) {
             $first = collect($failure->errors())->map(static fn (array $m, string $path): string => $path.': '.($m[0] ?? ''))->first();
-            throw ValidationException::withMessages(['release' => 'The workspace has a setting a template cannot carry ('.$first.').']);
+            throw ValidationException::withMessages(['release' => 'The draft site has a setting a template cannot carry ('.$first.').']);
         } catch (InvalidArgumentException $failure) {
             throw ValidationException::withMessages(['release' => $failure->getMessage()]);
         }
@@ -137,8 +137,7 @@ class TemplateReleaseService
     /** Addresses of the people who can edit the workspace (never released into a template). @return list<string> */
     private function memberEmails(Tenant $workspace): array
     {
-        return User::query()->whereIn('id', \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'))
-            ->table('workspace_memberships')->where('workspace_id', $workspace->workspace_id)->select('user_id'))
+        return User::query()->whereIn('id', \App\Support\SiteMembers::of($workspace)->select('user_id'))
             ->pluck('email')->filter()->map(static fn ($e): string => (string) $e)->values()->all();
     }
 

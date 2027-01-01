@@ -17,14 +17,6 @@
             <a href="{{ $url }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
         @endforeach
     </nav>
-    @if (count($workspaces) > 1)
-        <form method="GET" class="cal-switch">
-            <label class="sr-only" for="cal-workspace">Workspace</label>
-            <select class="select" id="cal-workspace" name="workspace" data-autosubmit>
-                @foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach
-            </select>
-            <noscript><button class="btn btn--secondary">Switch</button></noscript>
-        </form>
-    @endif
+    <x-account-switch :accounts="$workspaces" :current="$workspace" />
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif

@@ -27,7 +27,7 @@
     <div class="page-head">
         <div>
             <h1>Templates</h1>
-            <p>{{ $plural($cards->count(), 'template', 'templates') }}, {{ $inGallery($cards) === 0 ? 'none' : $inGallery($cards) }} of them in the gallery. Build a template in its workspace with the editor, then release it here; every new site starts from the released version.</p>
+            <p>{{ $plural($cards->count(), 'template', 'templates') }}, {{ $inGallery($cards) === 0 ? 'none' : $inGallery($cards) }} of them in the gallery. Build a template in its draft site with the editor, then release it here; every new site starts from the released version.</p>
         </div>
         <div class="page-head__actions"><a class="btn btn--secondary" href="#categories">Categories</a><a class="btn" href="{{ route('platform.templates.create') }}" data-job-link="New template"><x-icon name="plus" />New template</a></div>
     </div>
@@ -78,7 +78,7 @@
                                         @endif
                                     </div>
                                     <div>
-                                        <dt>Workspace</dt>
+                                        <dt>For</dt>
                                         @if ($workspace)
                                             <dd><span class="tc-ws tc-ws--{{ $workspace }}">{{ $workspaceLabels[$workspace] }}</span></dd>
                                         @else

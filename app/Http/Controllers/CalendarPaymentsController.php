@@ -20,7 +20,7 @@ final class CalendarPaymentsController extends Controller
     {
         $r->validate(['workspace' => ['nullable', 'uuid']]);
         $workspace = $this->access->workspace($r->user(), $r->input('workspace'));
-        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only the workspace owner and admins can manage payments.');
+        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only the owner and admins can manage payments.');
 
         return $workspace;
     }
@@ -51,7 +51,7 @@ final class CalendarPaymentsController extends Controller
     public function connect(Request $r): RedirectResponse
     {
         $workspace = $this->workspace($r);
-        abort_unless($this->payments->enabled($workspace->id), 403, 'Paid bookings are not part of this workspace\'s plan.');
+        abort_unless($this->payments->enabled($workspace->id), 403, 'Paid bookings are not part of your plan.');
         $data = $r->validate([
             'provider' => ['required', Rule::in(array_keys(PaidBookings::PROVIDERS))],
             'secret_key' => ['nullable', 'string', 'max:255'], 'key_id' => ['nullable', 'string', 'max:100'],
@@ -66,7 +66,7 @@ final class CalendarPaymentsController extends Controller
     {
         $workspace = $this->workspace($r);
         $on = $r->boolean('active');
-        abort_if($on && ! $this->payments->enabled($workspace->id), 403, 'Paid bookings are not part of this workspace\'s plan.');
+        abort_if($on && ! $this->payments->enabled($workspace->id), 403, 'Paid bookings are not part of your plan.');
         $this->payments->setActive($workspace, $on);
 
         return $this->back($workspace)->with('status', $on ? 'Payments switched on.' : 'Payments switched off. Priced meeting types take no new bookings until you switch them on.');

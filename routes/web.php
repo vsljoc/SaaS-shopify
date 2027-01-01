@@ -455,6 +455,14 @@ Route::middleware('central')->group(function () {
             Route::put('/', [\App\Http\Controllers\SiteConnectionsController::class, 'update'])->middleware('throttle:30,1')->name('update');
             Route::delete('/chat', [\App\Http\Controllers\SiteConnectionsController::class, 'removeChat'])->middleware('throttle:10,1')->name('chat.destroy');
         });
+        // "What do you want to make?" and the ready-made setups.
+        Route::get('/dashboard/start', [\App\Http\Controllers\StartController::class, 'index'])->name('start');
+        Route::get('/dashboard/start/{setup}', [\App\Http\Controllers\StartController::class, 'show'])->where('setup', '[a-z]+')->name('start.setup');
+        Route::post('/dashboard/start/{setup}', [\App\Http\Controllers\StartController::class, 'store'])->where('setup', '[a-z]+')->middleware('throttle:10,1')->name('start.make');
+        // Which chatbot, booking page and site work together, on one screen.
+        Route::get('/dashboard/connect', [\App\Http\Controllers\ConnectController::class, 'index'])->name('connect.index');
+        Route::put('/dashboard/connect/chatbots/{deployment}', [\App\Http\Controllers\ConnectController::class, 'chatbot'])->whereUuid('deployment')->middleware('throttle:30,1')->name('connect.chatbot');
+        Route::put('/dashboard/connect/pages/{page}', [\App\Http\Controllers\ConnectController::class, 'page'])->whereNumber('page')->middleware('throttle:30,1')->name('connect.page');
         Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
         // Plans, add-ons and paying on one page.
         Route::prefix('/billing/checkout')->name('billing.checkout')->group(function () {
@@ -699,6 +707,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('invitationId')->name('sites.invitations.revoke');
         Route::post('/sites/{tenantId}/team/{memberId}/remove', [WorkspaceInvitationController::class, 'remove'])
             ->whereUuid('tenantId')->whereNumber('memberId')->name('sites.team.remove');
+        Route::post('/sites/{tenantId}/team/{memberId}/account', [WorkspaceInvitationController::class, 'account'])
+            ->whereUuid('tenantId')->whereNumber('memberId')->name('sites.team.account');
         Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->controller(\App\Http\Controllers\StoreCustomerController::class)->group(function () {
             Route::get('/customers', 'index')->name('sites.customers');
             Route::get('/customers/export', 'export')->middleware('throttle:10,1')->name('sites.customers.export');

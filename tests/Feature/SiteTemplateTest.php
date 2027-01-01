@@ -188,7 +188,7 @@ class SiteTemplateTest extends TestCase
             ->assertStatus(422)->assertJsonValidationErrors('template_key');
 
         // Nothing published yet: the release is refused with a reason.
-        $this->get($console.'/varnam-handlooms')->assertOk()->assertSee('Publish the workspace in the editor first.');
+        $this->get($console.'/varnam-handlooms')->assertOk()->assertSee('Publish the draft site in the editor first.');
         $this->from($console.'/varnam-handlooms')->post($console.'/varnam-handlooms/release', ['note' => 'First'])
             ->assertRedirect($console.'/varnam-handlooms')->assertSessionHasErrors('release');
 

@@ -229,7 +229,7 @@ class TenantProvisioningTest extends TestCase
             ->assertSessionHasErrors('email');
     }
 
-    public function test_workspace_membership_controls_site_visibility_and_management(): void
+    public function test_the_team_of_a_site_controls_its_visibility_and_management(): void
     {
         $tenant = $this->reserve('team-site');
         $tenant->update(['status' => 'active']);
@@ -238,13 +238,7 @@ class TenantProvisioningTest extends TestCase
         $outsider = User::factory()->create(['role' => 'customer_admin']);
 
         foreach ([[$admin, 'admin'], [$staff, 'staff']] as [$user, $role]) {
-            DB::table('workspace_memberships')->insert([
-                'workspace_id' => $tenant->workspace_id,
-                'user_id' => $user->id,
-                'role' => $role,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            \App\Support\SiteMembers::put($tenant, $user->id, $role);
         }
 
         $url = route('sites.provisioning', ['tenantId' => $tenant->id]);
@@ -298,14 +292,15 @@ class TenantProvisioningTest extends TestCase
             return true;
         });
         $this->assertNotNull($token);
-        $this->assertSame(0, DB::table('workspace_memberships')->where('user_id', $recipient->id)->count());
+        $this->assertSame(0, DB::table('site_members')->where('user_id', $recipient->id)->count());
         $accept = route('invitations.accept', ['token' => $token]);
         $this->actingAs($outsider)->post($accept)->assertNotFound();
         $this->actingAs($recipient)->get(route('invitations.show', ['token' => $token]))->assertOk();
         $this->post($accept)->assertRedirectToRoute('dashboard');
         $this->post($accept)->assertNotFound();
-        $this->assertSame('admin', DB::table('workspace_memberships')
-            ->where('workspace_id', $tenant->workspace_id)->where('user_id', $recipient->id)->value('role'));
+        $this->assertSame('admin', DB::table('site_members')
+            ->where('tenant_id', $tenant->id)->where('user_id', $recipient->id)->value('role'));
+        $this->assertFalse(DB::table('workspace_memberships')->where('user_id', $recipient->id)->exists(), 'Joining a site opens nothing in the owner’s account.');
         $this->get('/dashboard')->assertSee('invite-site');
     }
 
@@ -313,8 +308,12 @@ class TenantProvisioningTest extends TestCase
     {
         $site = $this->reserve('billing-site');
         $site->update(['status' => 'active']);
-        $other = $this->reserve('other-billing-site');
+        $second = $this->reserve('second-billing-site');
+        $second->update(['status' => 'active']);
+        $stranger = User::factory()->create(['role' => 'admin']);
+        $other = app(TenantServiceInterface::class)->createTenant($stranger, ['store_name' => 'Somebody else', 'domain' => 'other-billing-site'], 'ecommerce');
         $other->update(['status' => 'active']);
+        $this->schemas[] = $other->schema_name;
         $billing = app(EntitlementService::class);
         $this->assertFalse($billing->decide($this->owner, $site, 'products.count')->allowed);
 
@@ -340,7 +339,9 @@ class TenantProvisioningTest extends TestCase
         $allowed = $billing->decide($this->owner, $site, 'products.count');
         $this->assertTrue($allowed->allowed);
         $this->assertSame(2, $allowed->remaining);
-        $this->assertFalse($billing->decide($this->owner, $other, 'products.count')->allowed);
+        // One plan for everything a person owns, and never for somebody else.
+        $this->assertTrue($billing->decide($this->owner, $second, 'products.count')->allowed);
+        $this->assertFalse($billing->decide($stranger, $other, 'products.count')->allowed);
         $this->assertSame(1, $billing->reserve($this->owner, $site, 'products.count', 1, 'product-a')->remaining);
         $this->assertFalse($billing->reserve($this->owner, $site, 'products.count', 1, 'product-a')->allowed);
         $this->assertSame(1, $billing->decide($this->owner, $site, 'products.count')->used);

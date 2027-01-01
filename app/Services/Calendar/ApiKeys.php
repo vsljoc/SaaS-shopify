@@ -40,7 +40,7 @@ final class ApiKeys
             throw ValidationException::withMessages(['scopes' => 'Choose at least one right for this key.']);
         }
         if ($this->db()->table('cal_api_keys')->where('workspace_id', $workspace->id)->whereNull('revoked_at')->count() >= self::MAX_KEYS) {
-            throw ValidationException::withMessages(['name' => 'A workspace can have up to '.self::MAX_KEYS.' active keys. Revoke one you no longer use.']);
+            throw ValidationException::withMessages(['name' => 'You can have up to '.self::MAX_KEYS.' active keys. Revoke one you no longer use.']);
         }
         $prefix = 'cal_'.Str::lower(Str::random(10));
         $key = $prefix.'_'.Str::random(40);

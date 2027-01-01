@@ -175,6 +175,8 @@ final class CalendarHttpTest extends CalendarTestCase
 
     public function test_the_plan_limit_and_a_plan_without_calendar_are_enforced(): void
     {
+        // The plans of one person count together, so this is somebody else.
+        $this->owner = $this->user('Sol', 'sol@example.test');
         $small = $this->workspaceFor($this->owner, 'Small', 1);
         $this->scheduleFor($this->owner, $small);
         $this->actingAs($this->owner)->post(route('calendar.event-types.store'), $this->typeForm(['workspace' => $small->id]))->assertSessionHasNoErrors();

@@ -29,6 +29,7 @@ final class PlanLimitsTest extends InventoryTestCase
         parent::setUp();
         $this->mcpTables();
         (require database_path('migrations/2026_11_30_000003_create_workspace_invitations.php'))->up();
+        (require database_path('migrations/2027_01_24_000002_invite_people_to_one_site.php'))->up();
         config(['platform_billing.free' => $this->freeAllowance()]);
         $this->actingAs($this->owner);
     }
@@ -72,8 +73,10 @@ final class PlanLimitsTest extends InventoryTestCase
         $this->assertSame([20, 1, 250 * 1024 ** 2, 0, 1, 0], array_map(fn (string $key) => $this->limits()->limit($id, $key), ['products.count', 'staff.seats', 'storage.media_bytes', 'inventory.marketplaces', 'inventory.places', 'inventory.purchases']));
 
         $this->plan(['products.count' => 250, 'staff.seats' => null, 'storage.media_bytes' => false]);
-        $this->assertSame([250, null, 0], array_map(fn (string $key) => $this->limits()->limit($id, $key), ['products.count', 'staff.seats', 'storage.media_bytes']));
-        foreach (FeatureCatalog::LATER as $key) {
+        // A plan without pictures still leaves what is free.
+        $this->assertSame([250, null, 250 * 1024 ** 2], array_map(fn (string $key) => $this->limits()->limit($id, $key), ['products.count', 'staff.seats', 'storage.media_bytes']));
+        $this->assertSame(2, $this->limits()->limit($id, 'sites.count'), 'a plan from before sites were counted was for one site, next to the free one');
+        foreach (array_diff(FeatureCatalog::LATER, ['sites.count']) as $key) {
             $this->assertNull($this->limits()->limit($id, $key), 'a plan from before '.$key.' existed does not limit it');
         }
 
@@ -124,12 +127,12 @@ final class PlanLimitsTest extends InventoryTestCase
         $this->assertStringContainsString('ebay.com', (string) $this->get($start)->assertRedirect()->headers->get('Location'));
     }
 
-    public function test_the_best_plan_of_the_owner_counts_for_the_stock_and_marketplaces_of_all_their_sites(): void
+    public function test_a_plan_counts_for_everything_its_owner_has(): void
     {
         $second = $this->workspaceFor($this->owner, 'Asha Two');
-        $this->plan(['inventory.marketplaces' => 2], $second->id);
+        $this->plan(['inventory.marketplaces' => 2, 'products.count' => 250], $second->id);
         $this->assertSame([2, 2], [$this->limits()->limit($this->workspace->id, 'inventory.marketplaces'), $this->limits()->limit($second->id, 'inventory.marketplaces')]);
-        $this->assertSame(20, $this->limits()->limit($this->workspace->id, 'products.count'), 'products belong to one site');
+        $this->assertSame(250, $this->limits()->limit($this->workspace->id, 'products.count'));
         $this->channel('meesho');
         $this->channel('myntra', ['workspace_id' => $second->id]);
         $this->assertNotNull($this->limits()->refusal($this->workspace->id, 'inventory.marketplaces'));
@@ -210,19 +213,26 @@ final class PlanLimitsTest extends InventoryTestCase
         $this->rpc($key, 'tools/list')->assertOk();
     }
 
-    public function test_a_second_site_needs_a_plan_on_the_first(): void
+    public function test_a_second_site_needs_a_plan(): void
     {
         $this->assertNull($this->limits()->siteRefusal($this->owner));
         $this->site($this->owner, 'Broken', ['status' => 'provisioning_failed']);
         $this->assertNull($this->limits()->siteRefusal($this->owner), 'one that could not be set up does not count');
         $first = $this->site($this->owner, 'Asha Studio');
-        $this->assertSame('You can have 1 site without a plan. Choose a plan for “Asha Studio”, then you can start another one.', $this->limits()->siteRefusal($this->owner));
-        $this->assertSame(route('billing.checkout', ['workspace' => $first->workspace_id]), $this->limits()->missingForSite($this->owner)[0]['fix'][1]);
+        $this->assertSame('You can have 1 site without a plan. Choose a plan, then you can start another one.', $this->limits()->siteRefusal($this->owner));
+        $this->assertSame(route('billing.checkout', ['workspace' => app(\App\Services\Accounts::class)->of($this->owner)->id]), $this->limits()->missingForSite($this->owner)[0]['fix'][1]);
 
         $this->plan(['products.count' => 250], $first->workspace_id);
         $this->assertNull($this->limits()->siteRefusal($this->owner));
         $this->site($this->owner, 'Asha Two');
-        $this->assertStringContainsString('“Asha Two”', (string) $this->limits()->siteRefusal($this->owner));
+        $this->assertSame('Your plan includes 2 sites, and you have 2. Change the plan, then you can start another one.', $this->limits()->siteRefusal($this->owner));
+        // A plan that says how many counts as it is written; a second plan of the same person adds to it.
+        $this->plan(['sites.count' => 3, 'products.count' => 100], $first->workspace_id);
+        $this->assertSame(3, $this->limits()->limit($first->workspace_id, 'sites.count'));
+        $this->assertNull($this->limits()->siteRefusal($this->owner));
+        $other = (string) DB::table('tenants')->where('store_name', 'Asha Two')->value('workspace_id');
+        $this->plan(['sites.count' => 1, 'products.count' => 50], $other);
+        $this->assertSame([4, 150], [$this->limits()->limit($other, 'sites.count'), $this->limits()->limit($first->workspace_id, 'products.count')]);
         $this->owner->forceFill(['role' => 'super_admin'])->save();
         $this->assertNull($this->limits()->siteRefusal($this->owner));
     }
@@ -250,10 +260,14 @@ final class PlanLimitsTest extends InventoryTestCase
         $open = route('invitations.show', ['token' => $token]);
         $this->actingAs($mira)->from($open)->post(route('invitations.accept', ['token' => $token]))->assertRedirect($open)->assertSessionHasErrors('invitation');
         $this->get($open)->assertOk()->assertSee('The team of Asha Studio has no room for another person.');
-        $this->assertSame(1, DB::table('workspace_memberships')->where('workspace_id', $site->workspace_id)->count());
+        $this->assertSame(1, DB::table('site_members')->where('tenant_id', $site->id)->count());
 
         $this->plan(['staff.seats' => 2], $site->workspace_id);
         $this->post(route('invitations.accept', ['token' => $token]))->assertSessionHasNoErrors();
-        $this->assertSame(2, DB::table('workspace_memberships')->where('workspace_id', $site->workspace_id)->count());
+        $this->assertSame(2, DB::table('site_members')->where('tenant_id', $site->id)->count());
+        // Somebody on two sites of one account takes one place.
+        $two = $this->site($this->owner, 'Asha Two', ['workspace_id' => $site->workspace_id]);
+        app(WorkspaceInvitationService::class)->invite($two, $this->owner, 'mira@example.test', 'staff');
+        $this->assertSame(2, $this->limits()->used($site->workspace_id, 'staff.seats'));
     }
 }

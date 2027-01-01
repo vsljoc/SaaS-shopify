@@ -60,12 +60,12 @@ final class CalendarFeedController extends Controller
     {
         $feed = $this->db()->table('cal_calendar_feeds')->where('feed_key', $key)->first();
         abort_unless($feed, 404);
-        $workspace = $this->db()->table('workspaces')->where('id', $feed->workspace_id)->first();
+        $workspace = $this->db()->table('workspaces')->where('id', app(\App\Services\Accounts::class)->current((string) $feed->workspace_id))->first();
         // Someone who left the workspace no longer sees its meetings.
         abort_unless($workspace && $this->access->isMember($workspace, (int) $feed->user_id), 404);
 
         $bookings = Booking::query()->with(['attendees' => fn ($q) => $q->where('status', BookingAttendee::CONFIRMED)])
-            ->where(['workspace_id' => $feed->workspace_id, 'host_id' => $feed->user_id])
+            ->where(['workspace_id' => $workspace->id, 'host_id' => $feed->user_id])
             ->whereIn('status', [Booking::PENDING, Booking::CONFIRMED, Booking::COMPLETED])
             ->where('starts_at', '>=', now()->subDays(30))->where('starts_at', '<=', now()->addDays(400))
             ->orderBy('starts_at')->limit(2000)->get();

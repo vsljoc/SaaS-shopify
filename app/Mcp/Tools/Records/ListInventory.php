@@ -44,16 +44,16 @@ final class ListInventory extends AccountTool
 
     protected function run(array $input): array
     {
-        $workspaces = $this->session()->workspaceIds();
-        $names = Workspace::query()->whereIn('id', $workspaces)->pluck('name', 'id');
         $available = Item::AVAILABLE_SQL;
-        $items = Item::query()->whereIn('inv_items.workspace_id', $workspaces)->whereNull('archived_at')
+        $items = $this->session()->stock()->whereNull('archived_at')
             ->when($input['search'] ?? '', static fn (Builder $q, string $text) => $q->search($text))
             ->when($input['show'] ?? '', static fn (Builder $q, string $show) => match ($show) {
                 'low' => $q->whereRaw($available.' > 0 and '.$available.' <= inv_items.low_at'),
                 'out' => $q->whereRaw($available.' = 0'),
                 'oversold' => $q->where('on_hand', '<', 0),
             })->with('parts')->orderBy('name')->orderBy('id')->paginate(self::PER_PAGE, page: (int) ($input['page'] ?? 1));
+
+        $names = Workspace::query()->whereIn('id', collect($items->items())->pluck('workspace_id')->unique())->pluck('name', 'id');
 
         return [
             'items' => array_map(static fn (Item $i): array => [

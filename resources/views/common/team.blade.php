@@ -57,6 +57,7 @@
         <div class="stack">
                 <section class="panel" aria-labelledby="members-title">
                     <div class="panel__head"><h2 id="members-title">Members</h2><span class="count-line"><span class="num">{{ $members->count() }}</span> {{ \Illuminate\Support\Str::plural('person', $members->count()) }}</span></div>
+                    @if ($members->count() > 1)<p class="hint panel__hint">People here can work on {{ $site->store_name }} only. Your calendar, chats and stock are shared by all your sites, so you choose for each person whether they may use those too.</p>@endif
                     <div class="panel__body">
                         <ul class="members" role="list">
                             @foreach ($members as $member)
@@ -65,6 +66,18 @@
                                     <span class="avatar" aria-hidden="true">{{ $initials }}</span>
                                     <div class="member__who"><strong>{{ $member->name }}@if ((int) $member->id === (int) auth()->id()) <span class="muted">(you)</span>@endif</strong><span class="sub">{{ $member->email }}</span></div>
                                     <span class="member__role">{{ $roleLabel[$member->role] ?? ucfirst($member->role) }}</span>
+                                    @if ($member->role !== 'owner')
+                                        <form class="member__account" method="POST" action="{{ route('sites.team.account', [$site->id, $member->id]) }}">
+                                            @csrf
+                                            <label class="sub" for="account-{{ $member->id }}">Calendar, chats and stock<span class="sr-only"> for {{ $member->name }}</span></label>
+                                            <select class="select select--sm" id="account-{{ $member->id }}" name="access" data-autosubmit>
+                                                <option value="none" @selected($member->account === null)>No access</option>
+                                                <option value="staff" @selected($member->account !== null && $member->account !== 'admin')>Own meetings, answers chats</option>
+                                                <option value="admin" @selected($member->account === 'admin')>Everything</option>
+                                            </select>
+                                            <noscript><button class="btn btn--secondary btn--sm">Save</button></noscript>
+                                        </form>
+                                    @endif
                                     <div class="member__act">
                                         @if ($member->role === 'owner')
                                             <span class="member__fixed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Can't be removed</span>

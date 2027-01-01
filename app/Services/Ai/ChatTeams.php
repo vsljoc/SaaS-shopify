@@ -47,7 +47,7 @@ final class ChatTeams
         }
         $ids = array_values(array_unique(array_map('intval', $memberIds)));
         if (array_diff($ids, $workspaceMembers->pluck('id')->map(fn ($i) => (int) $i)->all())) {
-            throw ValidationException::withMessages(['members' => 'Only people in this workspace can join a team.']);
+            throw ValidationException::withMessages(['members' => 'Only people of your account can join a team.']);
         }
         $this->db()->transaction(function () use ($workspace, $id, $name, $public, $ids) {
             $this->db()->table('workspaces')->where('id', $workspace->id)->lockForUpdate()->first();
@@ -60,7 +60,7 @@ final class ChatTeams
                 $this->db()->table('ai_chat_teams')->where('id', $id)->update(['name' => $name, 'public' => $public, 'updated_at' => now()]);
             } else {
                 if ($this->db()->table('ai_chat_teams')->where('workspace_id', $workspace->id)->count() >= self::MAX_TEAMS) {
-                    throw ValidationException::withMessages(['name' => 'A workspace can have up to '.self::MAX_TEAMS.' teams.']);
+                    throw ValidationException::withMessages(['name' => 'You can have up to '.self::MAX_TEAMS.' teams.']);
                 }
                 $id = (string) Str::uuid();
                 $this->db()->table('ai_chat_teams')->insert(['id' => $id, 'workspace_id' => $workspace->id, 'name' => $name, 'public' => $public, 'created_at' => now(), 'updated_at' => now()]);
@@ -120,7 +120,7 @@ final class ChatTeams
      */
     public function needsMe(User $user): int
     {
-        $workspaces = $this->db()->table('workspaces')->where(fn ($q) => $q->where('owner_id', $user->id)
+        $workspaces = $this->db()->table('workspaces')->whereNull('merged_into')->where(fn ($q) => $q->where('owner_id', $user->id)
             ->orWhereIn('id', $this->db()->table('workspace_memberships')->select('workspace_id')->where('user_id', $user->id)))->pluck('id');
         if ($workspaces->isEmpty()) {
             return 0;

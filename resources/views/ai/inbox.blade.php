@@ -3,9 +3,7 @@
 @section('content')
 <div class="page-head"><div><h1>Chat inbox</h1><p>Chats from your website chatbots. The AI answers first; anything it cannot answer, or where the visitor asks for a person, waits here for your team.</p></div>
 <div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('ai.inbox.settings', ['workspace' => $workspace->id]) }}">Teams &amp; alerts</a>
-@if ($workspaces->count() > 1)
-<form method="GET" action="{{ route('ai.inbox.index') }}"><label class="sr-only" for="inbox-workspace">Workspace</label><select class="input" id="inbox-workspace" name="workspace" data-autosubmit>@foreach ($workspaces as $w)<option value="{{ $w->id }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></form>
-@endif
+<x-account-switch :accounts="$workspaces" :current="$workspace" :action="route('ai.inbox.index')" />
 </div></div>
 
 <div class="inbox @if ($chat) inbox--open @endif" data-inbox

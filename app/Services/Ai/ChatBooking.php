@@ -59,7 +59,7 @@ final class ChatBooking
         $typeId = isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null;
         $page = BookingPage::query()->where(['id' => $pageId, 'workspace_id' => $workspace])->first();
         if (! $page || ($typeId !== null && ! $page->eventTypes()->where('cal_event_types.id', $typeId)->exists())) {
-            throw ValidationException::withMessages(['booking' => 'Choose a booking page of this workspace.']);
+            throw ValidationException::withMessages(['booking' => 'Choose one of your booking pages.']);
         }
 
         return ['booking_page_id' => $page->id, 'booking_event_type_id' => $typeId];

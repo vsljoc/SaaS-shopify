@@ -60,7 +60,7 @@ class PlatformAiController extends Controller
             'credentials' => $this->db()->table('ai_credentials')->select('id', 'label', 'provider', 'enabled', 'consent', 'knowledge_consent', 'timeout_seconds', 'health')->orderBy('id')->get(),
             'models' => $this->db()->table('ai_models')->orderBy('priority')->get(),
             'overrides' => $this->db()->table('ai_price_overrides as o')->join('users as u', 'u.id', '=', 'o.user_id')->join('ai_models as m', 'm.id', '=', 'o.model_id')->select('o.*', 'u.email', 'm.label')->get(),
-            'workspaces' => $this->db()->table('workspaces')->orderBy('name')->get(),
+            'workspaces' => $this->db()->table('workspaces')->whereNull('merged_into')->orderBy('name')->get(),
             'audits' => $this->db()->table('ai_audits as a')->leftJoin('users as u', 'u.id', '=', 'a.actor_id')->select('a.*', 'u.name')->orderByDesc('a.id')->limit(20)->get(),
             'purchase' => app(PlatformSettingsRepository::class)->read('ai_purchase'),
             'legacy' => ! empty(app(PlatformSettingsRepository::class)->read('editor_ai')['encrypted_api_key']),

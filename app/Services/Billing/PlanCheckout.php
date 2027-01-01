@@ -49,7 +49,7 @@ final class PlanCheckout
     public function start(User $buyer, object $workspace, string $plan, string $interval, array $wanted, string $reference, int $shown, ?string $provider = null): array
     {
         if ((int) $workspace->owner_id !== (int) $buyer->id) {
-            throw ValidationException::withMessages(['plan' => 'Only the workspace owner can change its plan.']);
+            throw ValidationException::withMessages(['plan' => 'Only the owner of the account can change its plan.']);
         }
         if ($done = $this->db()->table('billing_invoices')->where(['reference' => $reference, 'workspace_id' => $workspace->id])->first()) {
             return ['invoice' => $done];

@@ -28,14 +28,14 @@ final class CalendarDevelopersController extends Controller
     {
         $r->validate(['workspace' => ['nullable', 'uuid']]);
         $workspace = $this->access->workspace($r->user(), $r->input('workspace'));
-        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only the workspace owner and admins can manage API keys and webhooks.');
+        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only the owner and admins can manage API keys and webhooks.');
 
         return $workspace;
     }
 
     private function enabledOrFail(object $workspace): void
     {
-        abort_unless($this->webhooks->enabled($workspace->id), 403, 'The booking API and webhooks are not part of this workspace\'s plan.');
+        abort_unless($this->webhooks->enabled($workspace->id), 403, 'The booking API and webhooks are not part of your plan.');
     }
 
     private function endpoint(object $workspace, int $id): object

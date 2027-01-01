@@ -87,7 +87,7 @@ class PublicPagesTest extends CalendarTestCase
         Mail::fake();
         config(['session.driver' => 'database']);
         $user = User::factory()->create(['email' => 'owner@brand.test', 'role' => 'customer_owner']);
-        DB::table('sessions')->insert(['id' => 'old-device', 'user_id' => $user->id, 'payload' => '', 'last_activity' => time()]);
+        DB::table('sessions')->insert(['id' => 'old-device', 'user_id' => $user->id, 'payload' => '', 'last_activity' => now()->getTimestamp()]);
 
         $this->get(self::HOST.'/auth/login')->assertOk()->assertSee('/auth/forgot-password', false);
         $this->get(self::HOST.'/auth/forgot-password')->assertOk();

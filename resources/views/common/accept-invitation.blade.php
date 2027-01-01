@@ -36,9 +36,9 @@
 @section('aside')
     @include('auth.partials.mail-fragment', [
         'label' => 'The invitation email from '.$fromName.', with a Review invitation button',
-        'subject' => $usable ? 'Invitation to '.$site->store_name : 'Invitation to a workspace',
+        'subject' => $usable ? 'Invitation to '.$site->store_name : 'Invitation',
         'to' => $usable ? $user->email : null,
-        'lines' => ['You have been invited to join a workspace.'],
+        'lines' => ['You have been invited to help with a site.'],
         'button' => 'Review invitation',
         'after' => ['The invitation expires in seven days. Sign in with this email address and verify it first.'],
     ])

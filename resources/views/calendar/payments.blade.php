@@ -5,7 +5,7 @@
 @include('calendar.partials.nav', ['tab' => 'payments'])
 
 @if (! $enabled)
-    <div class="alert" role="note">Paid bookings are not part of this workspace's plan. Ask the platform administrator to enable "Paid bookings".</div>
+    <div class="alert" role="note">Paid bookings are not part of your plan. Ask the platform administrator to enable "Paid bookings".</div>
 @endif
 
 @if ($failed->isNotEmpty())

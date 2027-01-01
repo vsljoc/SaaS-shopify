@@ -359,6 +359,6 @@ final class CalendarApiTest extends CalendarTestCase
 
         $this->enableApi($this->workspace, false);
         $this->post(route('calendar.developers.keys.store', $ws), ['name' => 'X', 'scopes' => ['bookings:read']])->assertForbidden();
-        $this->get(route('calendar.developers', $ws))->assertOk()->assertSee('not part of this workspace');
+        $this->get(route('calendar.developers', $ws))->assertOk()->assertSee('not part of your plan');
     }
 }

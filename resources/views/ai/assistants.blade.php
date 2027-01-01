@@ -4,16 +4,14 @@
 @php($full = $used >= $limit)
 <div class="page-head"><div><h1>AI assistants</h1><p>They answer the visitors of your websites, from what you teach them.</p></div>@if ($canManage)<a class="btn" href="#new-assistant">New assistant</a>@endif</div>
 @include('partials.old-input') @include('partials.form-errors', ['form' => null])
-@if ($workspaces->count() > 1)
-<form method="GET" class="cal-inline"><label class="sr-only" for="as-ws">Workspace</label><select class="input" id="as-ws" name="workspace" data-autosubmit>@foreach($workspaces as $w)<option value="{{ $w->id }}" @selected($workspace->id === $w->id)>{{ $w->name }}</option>@endforeach</select></form>
-@endif
+<x-account-switch :accounts="$workspaces" :current="$workspace" />
 @if ($limit === 0)<div class="alert alert--warn" role="note">Your plan does not include AI assistants yet. Ask the platform administrator to add them.</div>
 @elseif ($used > $limit)<div class="alert alert--bad" role="alert">Your plan has {{ $limit }} {{ \Illuminate\Support\Str::plural('place', $limit) }} and {{ $used }} assistants are on, so the newest ones are stopped. Nothing is lost: switch one off, or change the plan.</div>
 @endif
 <section class="sheet cal-sheet">
 <div class="cal-head"><h2>Your assistants</h2><span class="hint">{{ $limit === PHP_INT_MAX ? $used.' on, no limit on assistant slots' : $used.' of '.$limit.' assistant slots in use' }}</span></div>
 @if ($assistants->isEmpty())
-<p class="cal-empty">No assistants yet. @if ($canManage)<a class="link" href="#new-assistant">Add your first one</a>.@else Ask an admin of this workspace to add one.@endif</p>
+<p class="cal-empty">No assistants yet. @if ($canManage)<a class="link" href="#new-assistant">Add your first one</a>.@else Ask an admin to add one.@endif</p>
 @else
 <ul class="cal-list">
 @foreach ($assistants as $a)

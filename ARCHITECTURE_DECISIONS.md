@@ -87,3 +87,13 @@ The local runtime uses `PLATFORM_DOMAIN=localhost` and `DB_HOST=db`; browser
 requests use `*.localhost` with a configurable host port. The ignored
 `.env.docker` contains machine-specific random secrets and is excluded from image
 build context. Production SMTP/payment settings are outside this local stack.
+
+## One account per person (2027-01-02)
+
+People no longer see workspaces. The `workspaces` row stays as the hidden account record, and `workspaces.account_user_id` names the one account of each person (`App\Services\Accounts`). New sites join it; only templates and the platform's own website get a row of their own.
+
+- **Access to a site is separate from access to the account.** `site_members` decides who opens a site (`App\Support\SiteMembers`). `workspace_memberships` decides who opens the calendar, chats, stock, credits and billing. The owner gives the second one on the team page; an invitation to a site never does.
+- **Plans belong to the person.** `PlanLimits` and `AiPlans` count over everything the owner has. Several running plans add up until they end, and nobody has less than what is free. `sites.count` limits sites. Plan kinds are all, ecommerce, dynamic_website, chatbot and booking; the kind only groups them on the checkout.
+- **Existing data** is joined with `php artisan accounts:merge`: a trial unless `--really` is given, which needs maintenance mode. It works one person at a time in one transaction, compares counts and credit totals, and keeps the old values in `account_merges` and `account_merge_rows` for `--undo`. Plans and invoices that stay behind are still read through `workspaces.merged_into`. Old booking addresses resolve through `cal_old_links`.
+- **What is free** without a plan is in `config/platform_billing.php` (`free`, `free_tools`, `free_credits`).
+- **Connect** (`/dashboard/connect`) joins chatbots, booking pages and sites. **Start** (`/dashboard/start`) makes one of them, or a ready-made setup (`App\Services\StartSetups`). New screens go under an address that is already taken: a new first word would shadow customers’ own pages (`App\Site\PageSlugs`).

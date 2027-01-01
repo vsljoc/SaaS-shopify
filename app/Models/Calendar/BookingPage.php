@@ -34,6 +34,14 @@ class BookingPage extends CalendarModel
         return $this->belongsTo(Schedule::class);
     }
 
+    /** The meeting type behind the last part of an address of this page, also when that part was changed since. */
+    public function typeAt(string $slug): ?EventType
+    {
+        $moved = $this->getConnection()->table('cal_old_links')->where(['booking_page_id' => $this->getKey(), 'slug' => $slug])->value('event_type_id');
+
+        return EventType::query()->where(['workspace_id' => $this->workspace_id, 'is_active' => true] + ($moved ? ['id' => $moved] : ['slug' => $slug]))->first();
+    }
+
     public function eventTypes(): BelongsToMany
     {
         return $this->belongsToMany(EventType::class, 'cal_booking_page_event_types', 'booking_page_id', 'event_type_id')

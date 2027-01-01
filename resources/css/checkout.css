@@ -34,6 +34,8 @@
 
 /* Plans */
 .co-plans { display: grid; gap: 12px; }
+.co-kind { grid-column: 1 / -1; margin: 10px 0 0; font-size: 16px; }
+.co-kind:first-of-type { margin-top: 0; }
 .co-plan { position: relative; display: grid; gap: 8px; align-content: start; padding: 18px 18px 18px 50px; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--white); cursor: pointer; transition: border-color .12s, box-shadow .12s; }
 .co-plan:hover { border-color: var(--control); }
 .co-plan input { position: absolute; left: 18px; top: 20px; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); cursor: pointer; }

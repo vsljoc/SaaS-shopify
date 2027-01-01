@@ -19,8 +19,8 @@
     $nameError = $errors->first('store_name');
     $tools = app(\App\Services\ToolSwitches::class);
     $domainError = $errors->first('domain');
-    $typedDomain = is_string(old('domain')) ? old('domain') : '';
-    $typedName = is_string(old('store_name')) ? old('store_name') : '';
+    $typedDomain = is_string(old('domain')) ? old('domain') : trim(mb_substr(\Illuminate\Support\Str::slug((string) (session(\App\Services\StartSetups::SESSION)['name'] ?? '')), 0, 50), '-');
+    $typedName = is_string(old('store_name')) ? old('store_name') : mb_substr((string) (session(\App\Services\StartSetups::SESSION)['name'] ?? ''), 0, 20);
 @endphp
 
 @section('title', 'Create a new '.$noun)
@@ -56,7 +56,8 @@
 
     <form method="POST" action="{{ route($method) }}" class="create-form">
         @csrf
-        @if (session('error'))
+        @if (session('status'))<div class="alert" role="status">{{ session('status') }}</div>@endif
+    @if (session('error'))
             <div class="alert alert--bad setup__alert" role="alert"><x-icon name="alert" /><span>{{ session('error') }}</span></div>
         @endif
         @if (count($failed))

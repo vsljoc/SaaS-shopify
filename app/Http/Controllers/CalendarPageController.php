@@ -28,7 +28,7 @@ final class CalendarPageController extends Controller
     {
         $r->validate(['workspace' => ['nullable', 'uuid']]);
         $workspace = $this->access->workspace($r->user(), $workspaceId ?? $r->input('workspace'));
-        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only workspace owners and admins can change booking pages.');
+        abort_unless($this->access->canManage($r->user(), $workspace), 403, 'Only the owner and admins can change booking pages.');
 
         return $workspace;
     }

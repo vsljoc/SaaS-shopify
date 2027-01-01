@@ -98,12 +98,12 @@
 <div data-step="Prices">@include('platform.partials.ai-rates', ['of' => null])</div>
 <div class="form-actions"><button class="btn">Save price</button></div></form>
 </section>
-<section class="sheet cal-sheet" id="give-credits" data-job="Give credits" data-job-note="They don’t run out by date" data-final data-then="The workspace has the credits at once|Your name and the reason are kept">
+<section class="sheet cal-sheet" id="give-credits" data-job="Give credits" data-job-note="They don’t run out by date" data-final data-then="The account has the credits at once|Your name and the reason are kept">
 <h2 data-job-hide>Give credits</h2>
 @include('partials.form-errors', ['form' => 'credits'])
 <form method="POST" action="{{ route('platform.ai.grants') }}">@csrf<input type="hidden" name="_form" value="credits"><input type="hidden" name="reference" value="{{ \Illuminate\Support\Str::uuid() }}">
 <div data-step="To whom, and how many"><div class="ai-form-grid">
-<label>Workspace<select class="input" name="workspace_id" required data-miss="Choose who gets the credits"><option value="">Choose a workspace</option>@foreach ($workspaces as $w)<option value="{{ $w->id }}">{{ $w->name }}{{ $twice[$w->name] > 1 ? ' ('.substr((string) $w->id, 0, 8).')' : '' }}</option>@endforeach</select></label>
+<label>Account<select class="input" name="workspace_id" required data-miss="Choose who gets the credits"><option value="">Choose an account</option>@foreach ($workspaces as $w)<option value="{{ $w->id }}">{{ $w->name }}{{ $twice[$w->name] > 1 ? ' ('.substr((string) $w->id, 0, 8).')' : '' }}</option>@endforeach</select></label>
 <label>Credits<input class="input" type="number" name="credits" min="0.000001" max="9999999" step="0.000001" inputmode="decimal" required data-miss="Write how many credits" data-low="More than 0" data-warn-over="100000" data-warn="That is a lot. Check the number"></label></div></div>
 <div data-step="Why"><div class="ai-form-grid"><label class="ai-form-grid__wide">Reason<input class="input" name="reason" maxlength="250" required data-miss="Write why, so you can look it up later" placeholder="Welcome credits"></label></div></div>
 <div class="form-actions"><button class="btn">Give credits</button></div></form>

@@ -57,7 +57,7 @@ final class BillingController extends Controller
             'usage' => $this->usage->rows($workspace->id, $sub?->plan_id),
             'account' => $account, 'spendable' => $spendable,
             'ai' => ['available' => AiCredits::display((int) $ai->balance - (int) $ai->reserved), 'reserved' => AiCredits::display((int) $ai->reserved)],
-            'invoices' => $this->db()->table('billing_invoices as i')->join('billing_plans as p', 'p.id', '=', 'i.plan_id')->where('i.workspace_id', $workspace->id)
+            'invoices' => $this->db()->table('billing_invoices as i')->join('billing_plans as p', 'p.id', '=', 'i.plan_id')->whereIn('i.workspace_id', $this->db()->table('workspaces')->where('id', $workspace->id)->orWhere('merged_into', $workspace->id)->pluck('id'))
                 ->orderByDesc('i.created_at')->limit(24)->get(['i.*', 'p.name as plan_name']),
             'ledger' => $owner ? $this->db()->table('wallet_ledger')->where('user_id', $r->user()->id)->orderByDesc('id')->limit(30)->get() : collect(),
         ])->header('Cache-Control', 'no-store, private');

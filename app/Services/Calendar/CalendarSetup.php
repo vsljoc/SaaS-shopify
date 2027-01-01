@@ -54,7 +54,7 @@ final class CalendarSetup
             $hosts = array_values(array_unique(array_map('intval', $data['hosts'] ?? [])));
             foreach ($hosts as $id) {
                 if (! $this->access->isMember($workspace, $id)) {
-                    throw ValidationException::withMessages(['hosts' => 'Hosts must be members of this workspace.']);
+                    throw ValidationException::withMessages(['hosts' => 'Hosts must be people of your account.']);
                 }
             }
             if ($data['kind'] !== EventType::KIND_ROUND_ROBIN && count($hosts) !== 1) {
@@ -65,16 +65,16 @@ final class CalendarSetup
             }
             $scheduleId = isset($data['schedule_id']) ? (int) $data['schedule_id'] : null;
             if ($scheduleId && ! Schedule::query()->where(['id' => $scheduleId, 'workspace_id' => $workspace->id])->exists()) {
-                throw ValidationException::withMessages(['schedule_id' => 'Choose working hours from this workspace.']);
+                throw ValidationException::withMessages(['schedule_id' => 'Choose your own working hours.']);
             }
             // Keeping an existing video type is fine; choosing video needs the server and the plan.
             if ($data['location'] === EventType::LOCATION_VIDEO && $type?->location !== EventType::LOCATION_VIDEO && ! $this->video->availableFor($workspace->id)) {
-                throw ValidationException::withMessages(['location' => 'Built-in video is not available for this workspace. Ask the platform administrator to enable "Built-in video meetings".']);
+                throw ValidationException::withMessages(['location' => 'Built-in video is not part of your plan. Ask the platform administrator to enable "Built-in video meetings".']);
             }
             [$priceMinor, $currency] = $this->price($workspace, $data, $type);
             $active = (bool) ($data['is_active'] ?? false);
             if ($active && (! $type || ! $type->is_active)) {
-                $count = EventType::query()->where(['workspace_id' => $workspace->id, 'is_active' => true])->count();
+                $count = EventType::query()->whereIn('workspace_id', app(\App\Services\Billing\PlanLimits::class)->group($workspace->id))->where('is_active', true)->count();
                 $limit = $this->access->eventTypeLimit($workspace);
                 if ($limit === 0) {
                     throw ValidationException::withMessages(['title' => 'Bookable meeting types are not included in your current plan. Ask the platform administrator to enable them.']);
@@ -251,12 +251,12 @@ final class CalendarSetup
         }
         $ids = array_values(array_unique(array_map('intval', $data['event_types'] ?? [])));
         if (EventType::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->whereIn('id', $ids)->count() !== count($ids)) {
-            throw ValidationException::withMessages(['event_types' => 'Choose meeting types from this workspace.']);
+            throw ValidationException::withMessages(['event_types' => 'Choose your own meeting types.']);
         }
         // Not sent = keep the page's hours.
         $hours = array_key_exists('schedule_id', $data) ? ['schedule_id' => $data['schedule_id'] ? (int) $data['schedule_id'] : null] : [];
         if (! empty($hours['schedule_id']) && ! Schedule::query()->where(['id' => $hours['schedule_id'], 'workspace_id' => $workspace->id])->exists()) {
-            throw ValidationException::withMessages(['schedule_id' => 'Choose hours from this workspace.']);
+            throw ValidationException::withMessages(['schedule_id' => 'Choose your own hours.']);
         }
 
         $chat = array_key_exists('chat_deployment_id', $data) ? ['chat_deployment_id' => $data['chat_deployment_id'] ?: null] : [];

@@ -41,7 +41,7 @@ final class GetInventoryItem extends AccountTool
     protected function run(array $input): array
     {
         $book = app(StockBook::class);
-        $item = Item::query()->whereIn('workspace_id', $this->session()->workspaceIds())->findOrFail((int) $input['item_id']);
+        $item = $this->session()->stock()->findOrFail((int) $input['item_id']);
         $money = static fn (?int $minor): ?string => $minor === null ? null : Money::format($minor, $item->currency);
 
         $places = app(ToolSwitches::class)->on('inventory.places') && ! $item->is_bundle ? $book->stockAt($item) : [];

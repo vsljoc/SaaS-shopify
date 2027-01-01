@@ -45,7 +45,7 @@ class WidgetDeployments
             $this->db()->table('workspaces')->where('id', $a->workspace_id)->lockForUpdate()->firstOrFail();
             $limit = $this->plans->limit($a->workspace_id, 'ai.deployments');
             $old = $id ? $this->db()->table('ai_deployments')->where(['id' => $id, 'assistant_id' => $a->id])->firstOrFail() : null;
-            $count = $this->db()->table('ai_deployments')->where('workspace_id', $a->workspace_id)->count();
+            $count = $this->db()->table('ai_deployments')->whereIn('workspace_id', app(\App\Services\Billing\PlanLimits::class)->group($a->workspace_id))->count();
             $this->need(($old && empty($data['enabled'])) || ($limit > 0 && ($old || $count < $limit)), 'name', 'Your plan has no room for another chatbot. Remove one you do not use, or change the plan.');
             $site = $this->site($user, $data, $old);
             $pagesOnly = ! $site && (array_key_exists('site', $data) ? $data['site'] === 'pages' : ($old->origin ?? null) === self::PAGES_ONLY);
@@ -64,7 +64,7 @@ class WidgetDeployments
             $id ??= (string) Str::uuid();
             if (! empty($data['hours_enabled']) && ! empty($data['hours_schedule'])) {
                 if (! Schedule::query()->where(['id' => (int) $data['hours_schedule'], 'workspace_id' => $a->workspace_id])->exists()) {
-                    throw ValidationException::withMessages(['hours' => 'Choose hours saved in this workspace.']);
+                    throw ValidationException::withMessages(['hours' => 'Choose hours saved in your account.']);
                 }
                 $hourValues = ['schedule_id' => (int) $data['hours_schedule'], 'offline_message' => trim((string) ($data['offline_message'] ?? '')) ?: null];
             } elseif (array_key_exists('hours_enabled', $data)) {
@@ -111,6 +111,35 @@ class WidgetDeployments
             }
 
             return $id;
+        });
+    }
+
+    /**
+     * Only where a chatbot shows and where it sends people to book (the Connect screen). Everything else about it stays.
+     *
+     * @param  list<int>  $pages
+     */
+    public function connect(User $user, string $id, ?string $site, array $pages, ?string $booking): void
+    {
+        $row = $this->db()->table('ai_deployments')->where('id', $id)->first();
+        abort_if($row === null, 404);
+        $a = $this->knowledge->assistant($user, (string) $row->assistant_id);
+        $this->db()->transaction(function () use ($user, $a, $id, $site, $pages, $booking): void {
+            $this->db()->table('workspaces')->where('id', $a->workspace_id)->lockForUpdate()->firstOrFail();
+            $old = $this->db()->table('ai_deployments')->where('id', $id)->lockForUpdate()->firstOrFail();
+            $to = $this->site($user, ['site' => $site], $old);
+            $values = app(ChatBooking::class)->parse($a->workspace_id, $booking);
+            // On a website somewhere else: that stays as it is until one of the own sites is chosen.
+            $elsewhere = $old->tenant_id === null && $old->origin !== self::PAGES_ONLY && $old->verified_at !== null;
+            if ($to !== null && (string) $to->getKey() !== (string) $old->tenant_id) {
+                $this->need($this->plans->limit($a->workspace_id, 'ai.deployments') > 0, 'site', 'Your plan has no room for a chatbot. Change the plan to use one.');
+                $values += ['tenant_id' => $to->getKey(), 'origin' => self::siteOrigin($to), 'verified_at' => now(), 'enabled' => true];
+            } elseif ($to === null && ! $elsewhere && ($pages !== [] || $old->tenant_id !== null || $old->origin === self::PAGES_ONLY)) {
+                // Without a site it lives on its booking pages; without those it rests until it gets a place again.
+                $values += ['tenant_id' => null, 'origin' => self::PAGES_ONLY, 'verified_at' => now(), 'enabled' => $pages !== []];
+            }
+            $this->db()->table('ai_deployments')->where('id', $id)->update($values + ['version' => $old->version + 1, 'updated_at' => now()]);
+            $this->showOnPages($a->workspace_id, $id, $pages, false);
         });
     }
 

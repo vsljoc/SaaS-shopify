@@ -58,7 +58,7 @@ final class UsageMeter
     public function rows(string $workspace, ?string $planId): array
     {
         $features = $planId ? $this->db()->table('billing_plan_features')->where('plan_id', $planId)->pluck('feature_key')->merge($this->addons->held($workspace)->pluck('feature_key'))->all() : [];
-        $store = $this->db()->table('tenants')->where(['workspace_id' => $workspace, 'site_type' => 'ecommerce'])->exists();
+        $store = $this->db()->table('tenants')->whereIn('workspace_id', $this->limits->group($workspace))->where('site_type', 'ecommerce')->exists();
         $overrides = $this->db()->table('billing_admin_overrides')->where('workspace_id', $workspace)->where('expires_at', '>', now())->pluck('feature_key')->all();
         $out = [];
         foreach (FeatureCatalog::DEFINITIONS as $key => $def) {

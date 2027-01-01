@@ -34,7 +34,11 @@ final class WalletBilling
 
     public const INTERVALS = ['monthly' => 'Monthly', 'annual' => 'Yearly'];
 
+    /** Kinds of sites: an add-on can be for one of them. */
     public const CATEGORIES = ['ecommerce', 'dynamic_website'];
+
+    /** What a plan is made for. Everybody can choose each of them. */
+    public const KINDS = ['all' => 'All in one', 'ecommerce' => 'Online store', 'dynamic_website' => 'Business website', 'chatbot' => 'Chatbot', 'booking' => 'Booking page'];
 
     /** Renewal is tried this long before the period ends, then every hour until it does. */
     public const RENEW_AHEAD_HOURS = 24;
@@ -52,10 +56,10 @@ final class WalletBilling
 
     // ---- Reading ------------------------------------------------------------------------------
 
-    /** Plans someone can choose now, each with its INR prices and features, the cheapest first. @param list<string>|null $categories */
-    public function catalog(?array $categories = null): Collection
+    /** Plans someone can choose now, each with its INR prices and features: by what they are for, then the cheapest first. */
+    public function catalog(): Collection
     {
-        $plans = $this->db()->table('billing_plans')->where('active', true)->when($categories !== null, fn ($q) => $q->whereIn('category', $categories))
+        $plans = $this->db()->table('billing_plans')->where('active', true)
             ->where(fn ($q) => $q->whereNull('effective_at')->orWhere('effective_at', '<=', now()))->get();
         $prices = $this->db()->table('billing_plan_prices')->whereIn('plan_id', $plans->pluck('id'))->where('currency', self::CURRENCY)->get()->groupBy('plan_id');
         $features = $this->db()->table('billing_plan_features')->whereIn('plan_id', $plans->pluck('id'))->where('enabled', true)->get()->groupBy('plan_id');
@@ -65,13 +69,13 @@ final class WalletBilling
             $p->features = collect($features[$p->id] ?? [])->keyBy('feature_key');
 
             return $p;
-        })->filter(fn ($p) => $p->prices !== [])->sortBy(fn ($p) => [$p->category === 'ecommerce' ? 0 : 1, $p->prices['monthly'] ?? $p->prices['annual'], $p->name])->values();
+        })->filter(fn ($p) => $p->prices !== [])->sortBy(fn ($p) => [array_search($p->category, array_keys(self::KINDS), true), $p->prices['monthly'] ?? $p->prices['annual'], $p->name])->values();
     }
 
-    /** The plans and add-ons that fit this workspace: those for its kind of site, or all before it has one. @return list<string> */
+    /** The kinds of sites its owner has, for add-ons; all before there is a site. @return list<string> */
     public function categories(string $workspace): array
     {
-        $own = $this->db()->table('tenants')->where('workspace_id', $workspace)->distinct()->pluck('site_type')->intersect(self::CATEGORIES)->values()->all();
+        $own = $this->db()->table('tenants')->whereIn('workspace_id', $this->db()->table('workspaces')->where('owner_id', $this->db()->table('workspaces')->where('id', $workspace)->value('owner_id'))->select('id'))->distinct()->pluck('site_type')->intersect(self::CATEGORIES)->values()->all();
 
         return $own ?: self::CATEGORIES;
     }
@@ -152,7 +156,7 @@ final class WalletBilling
         // A plan the platform set up has no price yet: choosing it here starts paying for it.
         $change = ! $sub || $sub->price_minor === null || $sub->plan_id !== $planId || $sub->interval !== $interval;
         $categories = $this->categories($workspace);
-        $plan = $change ? $this->catalog($categories)->firstWhere('id', $planId) : $this->db()->table('billing_plans')->where('id', $planId)->first();
+        $plan = $change ? $this->catalog()->firstWhere('id', $planId) : $this->db()->table('billing_plans')->where('id', $planId)->first();
         $price = $change ? ($plan?->prices[$interval] ?? null) : (int) $sub->price_minor;
         if (! $plan || $price === null) {
             throw ValidationException::withMessages(['plan' => 'This plan is not available with that billing period.']);
@@ -208,7 +212,7 @@ final class WalletBilling
     {
         [$invoice, $new] = $this->db()->transaction(function () use ($owner, $workspace, $quote, $reference) {
             $ws = $this->db()->table('workspaces')->where('id', $workspace)->lockForUpdate()->firstOrFail();
-            $this->owned($ws, $owner, 'Only the workspace owner can change its plan.');
+            $this->owned($ws, $owner, 'Only the owner of the account can change its plan.');
             if ($done = $this->db()->table('billing_invoices')->where('reference', $reference)->first()) {
                 if ($done->workspace_id !== $ws->id) {
                     throw ValidationException::withMessages(['plan' => 'Reload the page and try again.']);
@@ -312,7 +316,7 @@ final class WalletBilling
     {
         $this->db()->transaction(function () use ($owner, $workspace, $on) {
             $ws = $this->db()->table('workspaces')->where('id', $workspace->id)->lockForUpdate()->firstOrFail();
-            $this->owned($ws, $owner, 'Only the workspace owner can change renewal.');
+            $this->owned($ws, $owner, 'Only the owner of the account can change renewal.');
             $sub = $this->current($ws->id);
             if (! $sub || $sub->price_minor === null) {
                 throw ValidationException::withMessages(['plan' => 'Choose a plan here first; this one was set up by the platform.']);
@@ -325,7 +329,7 @@ final class WalletBilling
     /** An add-on that is stopped stays until the period ends. Returns it, or null when this workspace does not have it. */
     public function setAddonRenew(User $owner, object $workspace, string $held, bool $on): ?object
     {
-        $this->owned($workspace, $owner, 'Only the workspace owner can change add-ons.');
+        $this->owned($workspace, $owner, 'Only the owner of the account can change add-ons.');
         $row = $this->addons->held($workspace->id)->firstWhere('id', $held);
         if ($row) {
             $this->db()->table('billing_workspace_addons')->where('id', $row->id)->update(['auto_renew' => $on, 'updated_at' => now()]);

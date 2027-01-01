@@ -51,7 +51,7 @@ class AiAssistantController extends Controller
             $old = $id ? $this->db()->table('ai_assistants')->where(['id' => $id, 'workspace_id' => $w->id])->firstOrFail() : null;
             $active = $r->boolean('active');
             if ($active && (! $old || ! $old->active)) {
-                $count = $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->where('active', true)->count();
+                $count = $this->db()->table('ai_assistants')->whereIn('workspace_id', app(\App\Services\Billing\PlanLimits::class)->group($w->id))->where('active', true)->count();
                 if ($count >= $this->plans->limit($w->id, 'ai.assistants')) {
                     throw ValidationException::withMessages(['name' => 'Your plan has no remaining assistant slots. Archive one or upgrade the plan.']);
                 }

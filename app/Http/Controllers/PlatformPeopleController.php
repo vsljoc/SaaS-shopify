@@ -119,8 +119,11 @@ final class PlatformPeopleController extends Controller
     /** @return Collection<string, string> workspace => name of its plan */
     private function plans(Collection $workspaces): Collection
     {
-        return $this->db()->table('billing_subscriptions as s')->join('billing_plans as p', 'p.id', '=', 's.plan_id')->whereIn('s.workspace_id', $workspaces->filter())->whereIn('s.status', ['active', 'past_due', 'trialing'])
-            ->where('s.period_ends_at', '>', now())->orderBy('s.period_starts_at')->pluck('p.name', 's.workspace_id');
+        // A plan from before may still be with what was moved into the account.
+        $account = DB::raw('coalesce(w.merged_into, w.id)');
+
+        return $this->db()->table('billing_subscriptions as s')->join('billing_plans as p', 'p.id', '=', 's.plan_id')->join('workspaces as w', 'w.id', '=', 's.workspace_id')->whereIn($account, $workspaces->filter())->whereIn('s.status', ['active', 'past_due', 'trialing'])
+            ->where('s.period_ends_at', '>', now())->orderBy('s.period_starts_at')->selectRaw('p.name, coalesce(w.merged_into, w.id) as account')->pluck('name', 'account');
     }
 
     private function db(): Connection

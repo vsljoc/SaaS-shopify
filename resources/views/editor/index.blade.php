@@ -41,8 +41,8 @@
 
 @if ($workspaceTemplate)
     {{-- This site is a template's workspace: say so, and point to where it is released. --}}
-    <aside class="ed-tpl" aria-label="Template workspace">
-        <p class="ed-tpl__text"><span class="ed-tpl__what">Template<span class="ed-tpl__wide"> workspace</span></span><span class="ed-tpl__sep" aria-hidden="true">·</span><span class="ed-tpl__name">{{ $workspaceTemplate['name'] ?? '' }}</span>@if (filled($workspaceTemplate['version_label'] ?? null))<span class="ed-tpl__sep ed-tpl__opt" aria-hidden="true">·</span><span class="ed-tpl__opt">{{ $workspaceTemplate['version_label'] }}</span>@endif</p>
+    <aside class="ed-tpl" aria-label="Template">
+        <p class="ed-tpl__text"><span class="ed-tpl__what">Template<span class="ed-tpl__wide"> draft site</span></span><span class="ed-tpl__sep" aria-hidden="true">·</span><span class="ed-tpl__name">{{ $workspaceTemplate['name'] ?? '' }}</span>@if (filled($workspaceTemplate['version_label'] ?? null))<span class="ed-tpl__sep ed-tpl__opt" aria-hidden="true">·</span><span class="ed-tpl__opt">{{ $workspaceTemplate['version_label'] }}</span>@endif</p>
         <a class="ed-tpl__link" href="{{ $workspaceTemplate['url'] }}"><span class="ed-tpl__long">Release from the template page</span><span class="ed-tpl__short" aria-hidden="true">Template page</span><x-icon name="arrow-right" /></a>
     </aside>
 @endif
@@ -74,7 +74,7 @@
             <form x-on:submit.prevent="planHeaderLink()">
                 <label for="helper-message">Describe the change</label>
                 <textarea class="input" id="helper-message" x-model="helper.message" x-on:input="helper.aiSuggested = false; helper.proposed = false" maxlength="500" placeholder="Add Blogs to the header and link it to my Blogs page" required></textarea>
-                <p class="hint">Your request text is sent to the platform's configured AI providers (OpenAI or Anthropic), including fallback. The editor does not send your site's page list or page content. Successful suggestions use workspace AI credits; failed requests release their reservation.</p>
+                <p class="hint">Your request text is sent to the platform's configured AI providers (OpenAI or Anthropic), including fallback. The editor does not send your site's page list or page content. Successful suggestions use your AI credits; failed requests release their reservation.</p>
                 <label for="helper-label">Header link name</label>
                 <input class="input" id="helper-label" x-model="helper.label" x-on:input="helper.proposed = false" maxlength="40" placeholder="Blogs">
                 <label for="helper-page">Page it opens</label>

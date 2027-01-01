@@ -7,6 +7,7 @@ namespace App\Services\Inventory;
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
 use App\Models\User;
+use App\Services\Accounts;
 use App\Services\Calendar\CalendarAccess;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
@@ -18,8 +19,7 @@ final class InventoryAccess
     public function __construct(private readonly CalendarAccess $access) {}
 
     /**
-     * The chosen workspace; without a choice the one that already keeps stock, or the person's own. Every new site
-     * brings a workspace of its own, so without this the stock would seem to be empty in all others.
+     * The chosen workspace; without a choice the person's own account, unless their stock is still kept in another one.
      */
     public function workspace(Request $request): object
     {
@@ -30,9 +30,11 @@ final class InventoryAccess
         }
         $mine = $this->manageable($user);
         $used = $this->used($mine->pluck('id')->all());
-        $workspace = $mine->first(static fn (object $w): bool => $used->has($w->id) && (int) $w->owner_id === (int) $user->id)
+        $own = app(Accounts::class)->find((int) $user->id);
+        $workspace = ($own && $used->has($own->id) ? $own : null)
+            ?? $mine->first(static fn (object $w): bool => $used->has($w->id) && (int) $w->owner_id === (int) $user->id)
             ?? $mine->first(static fn (object $w): bool => $used->has($w->id) && ! $user->isSuperAdmin())
-            ?? $mine->firstWhere('owner_id', $user->id) ?? ($user->isSuperAdmin() ? null : $mine->first()) ?? $this->access->workspace($user, null);
+            ?? $own ?? $mine->firstWhere('owner_id', $user->id) ?? ($user->isSuperAdmin() ? null : $mine->first()) ?? $this->access->workspace($user, null);
         if (! $this->access->canManage($user, $workspace)) {
             throw new HttpResponseException(response()->view('inventory.no-access'));
         }

@@ -296,9 +296,10 @@ final class VideoMeetingTest extends CalendarTestCase
         $this->assertSame(EventType::LOCATION_VIDEO, $type->location);
         $this->assertNull($type->location_details);
 
-        $plain = $this->workspaceFor($this->owner, 'No video', 5);
+        $sol = $this->user('Sol', 'sol@example.test');
+        $plain = $this->workspaceFor($sol, 'No video', 5);
         $this->expectException(ValidationException::class);
-        $setup->saveEventType($this->owner, $plain, $form);
+        $setup->saveEventType($sol, $plain, ['hosts' => [$sol->id]] + $form);
     }
 
     public function test_emails_carry_each_persons_own_link(): void
@@ -424,6 +425,7 @@ final class VideoMeetingTest extends CalendarTestCase
     public function test_the_used_minutes_start_again_every_month_and_stay_when_a_booking_is_deleted(): void
     {
         (require database_path('migrations/2026_11_30_000003_create_workspace_invitations.php'))->up();
+        (require database_path('migrations/2027_01_24_000002_invite_people_to_one_site.php'))->up();
         $this->limitMinutes(10);
         $booking = $this->videoBooking()->fresh()->booking;
         $this->look('2027-01-05T03:30:00Z', [$booking->room_name => 10]);
@@ -443,7 +445,7 @@ final class VideoMeetingTest extends CalendarTestCase
 
     public function test_an_add_on_alone_switches_video_on(): void
     {
-        $plain = $this->workspaceFor($this->owner, 'No video', 5);
+        $plain = $this->workspaceFor($this->user('Sol', 'sol@example.test'), 'No video', 5);
         $video = app(VideoMeetings::class);
         $this->assertFalse($video->availableFor($plain->id));
         DB::table('billing_workspace_addons')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $plain->id, 'name' => 'More minutes', 'feature_key' => VideoMeetings::FEATURE, 'amount' => 1000,
