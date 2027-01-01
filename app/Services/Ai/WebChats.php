@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Ai;
 
+use Illuminate\Support\Facades\Cache;
 use App\Jobs\AnswerWebChat;
 use App\Jobs\SendWebPush;
 use App\Mail\WebChatAlertMail;
@@ -126,7 +127,9 @@ class WebChats
                 'action' => $m->action ?? null,
                 'sources' => array_map(fn ($c) => ['title' => (string) ($c['title'] ?? ''), 'quote' => (string) ($c['quote'] ?? '')], json_decode($m->citations ?? '[]', true) ?: []),
             ])->all(),
-            'typing' => $this->typing($chat),
+            'typing' => $typing = $this->typing($chat),
+            // What the AI wrote so far; the finished message takes its place.
+            'draft' => $typing ? Cache::get(self::draftKey($chat->id)) : null,
             'mode' => $chat->mode,
             'status' => $chat->status,
             'details' => $this->details($d, $chat),
@@ -136,6 +139,11 @@ class WebChats
             'away' => ($h = BusinessHours::for($d))->open() || ! $this->hasPeople() ? null : $h->summary(),
             'booking' => $this->booking->target($d) !== null,
         ];
+    }
+
+    private static function draftKey(string $chat): string
+    {
+        return 'chat.draft.'.$chat;
     }
 
     /** People can only answer while the chat inbox is on (Platform → Sidebar & tools). */
@@ -308,7 +316,7 @@ class WebChats
         try {
             $d = $this->deployments->available($chat->deployment_id, $chat->origin);
             $key = Uuid::uuid5(Uuid::NAMESPACE_URL, 'studio-chat-message:'.$messageId)->toString();
-            $answer = $engine->visitorAnswer($this->visitorContext($d, $chat), $question, $key, $history);
+            $answer = $engine->visitorAnswer($this->visitorContext($d, $chat), $question, $key, $history, static fn (string $text) => Cache::put(self::draftKey($chat->id), $text, 60));
         } catch (ChatBusy) {
             // Other visitors are being answered right now. This one waits a moment and keeps seeing "is writing".
             if ($waits < self::BUSY_TRIES) {
@@ -324,6 +332,7 @@ class WebChats
             }
         }
 
+        Cache::forget(self::draftKey($chat->id));
         $after = $this->db()->transaction(function () use ($chat, $messageId, $answer, $d) {
             $chat = $this->db()->table('ai_chats')->where('id', $chat->id)->lockForUpdate()->first();
             // A person took over, the chat was closed, or a newer message will be answered instead.

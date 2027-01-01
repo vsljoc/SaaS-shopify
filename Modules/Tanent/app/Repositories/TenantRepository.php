@@ -28,7 +28,7 @@ class TenantRepository implements TenantInterface
         return $this->accessibleTo($owner)
             ->whereNotIn('id', \App\Models\SiteTemplate::query()->whereNotNull('workspace_tenant_id')->select('workspace_tenant_id'))
             ->orderByDesc('created_at')
-            ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'created_at']);
+            ->get(['id', 'owner_id', 'workspace_id', 'store_name', 'slug', 'platform_host', 'site_type', 'status', 'suspended_reason', 'closed_at', 'created_at']);
     }
 
     public function reserve(User $owner, string $name, string $slug, string $type, ?string $templateKey = null, bool $templateWorkspace = false, ?string $userTemplateId = null): Tenant

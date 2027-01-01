@@ -26,7 +26,7 @@
 @endif
 
 <dl class="inv-numbers">
-    <div><dt>{{ $purchase->isOpen() ? 'Arrives' : 'Finished' }}</dt><dd>{{ $purchase->isOpen() ? ($purchase->expected_on?->format('j M Y') ?? 'Not known') : $purchase->closed_at?->timezone('Asia/Kolkata')->format('j M Y') }}</dd></div>
+    <div><dt>{{ $purchase->isOpen() ? 'Arrives' : 'Finished' }}</dt><dd>{{ $purchase->isOpen() ? ($purchase->expected_on?->format('j M Y') ?? 'Not known') : $purchase->closed_at?->local()->format('j M Y') }}</dd></div>
     <div><dt>Pieces</dt><dd>{{ number_format($purchase->lines->sum('pieces')) }}</dd></div>
     <div><dt>Arrived</dt><dd>{{ number_format($purchase->lines->sum('received')) }}</dd></div>
     <div><dt>Costs</dt><dd>{{ $total ? Money::format($total, $purchase->currency) : '–' }}</dd></div>
@@ -57,7 +57,7 @@
         @endforeach
         </tbody>
     </table>
-    <p class="hint inv-foot">Written {{ $purchase->created_at->timezone('Asia/Kolkata')->format('j M Y') }}@if ($purchase->author) by {{ $purchase->author->name }}@endif @if ($purchase->ordered_on) · ordered {{ $purchase->ordered_on->format('j M Y') }}@endif @if ($purchase->place) · goes to {{ $purchase->place->name }}@endif @if ($purchase->supplier->phone) · {{ $purchase->supplier->phone }}@endif</p>
+    <p class="hint inv-foot">Written {{ $purchase->created_at->local()->format('j M Y') }}@if ($purchase->author) by {{ $purchase->author->name }}@endif @if ($purchase->ordered_on) · ordered {{ $purchase->ordered_on->format('j M Y') }}@endif @if ($purchase->place) · goes to {{ $purchase->place->name }}@endif @if ($purchase->supplier->phone) · {{ $purchase->supplier->phone }}@endif</p>
     @if ($purchase->note)<p class="cal-wrap">{{ $purchase->note }}</p>@endif
 </section>
 

@@ -27,7 +27,7 @@ class InitializeSiteOrOwn
         abort_unless($site, 404);
         $this->tenancy->initialize($site);
         try {
-            return $next($request);
+            return app(\App\Services\SiteTraffic::class)->after($site, $request, $next($request));
         } finally {
             if ($this->tenancy->initialized) {
                 $this->tenancy->end();

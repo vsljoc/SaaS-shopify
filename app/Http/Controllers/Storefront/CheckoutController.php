@@ -56,7 +56,8 @@ class CheckoutController extends Controller
             $first = collect($this->methods($this->quotes->quote($lines, $state, $pincode, null)))->firstWhere('available', true);
             $method = (string) ($first['key'] ?? '');
         }
-        $quote = $this->quotes->quote($lines, $state, $pincode, $method ?: null);
+        $code = old('coupon');
+        $quote = $this->quotes->quote($lines, $state, $pincode, $method ?: null, is_string($code) ? $code : null, (int) $customer->id);
 
         return response()->view('storefront.checkout.index', $this->storefront->branding() + [
             'lines' => $lines,
@@ -64,6 +65,7 @@ class CheckoutController extends Controller
             'address' => $address,
             'addresses' => $customer->orderedAddresses(),
             'quote' => $quote,
+            'hasCoupons' => \App\Models\Tenant\Coupon::query()->where('active', true)->exists(),
             'methods' => $this->methods($quote),
             'quoteUrl' => route('storefront.checkout.quote'),
             'states' => IndianStates::LIST,
@@ -79,7 +81,8 @@ class CheckoutController extends Controller
         $state = $request->query('state');
         $pincode = $request->query('pincode');
         $method = $request->query('method');
-        $quote = $this->quotes->quote($lines, is_string($state) ? mb_substr($state, 0, 100) : null, is_string($pincode) ? mb_substr($pincode, 0, 20) : null, is_string($method) ? $method : null);
+        $quote = $this->quotes->quote($lines, is_string($state) ? mb_substr($state, 0, 100) : null, is_string($pincode) ? mb_substr($pincode, 0, 20) : null, is_string($method) ? $method : null,
+            is_string($request->query('coupon')) ? mb_substr($request->query('coupon'), 0, 40) : null, (int) $customer->id);
 
         return response()->json($quote->toArray() + ['methods' => $this->methods($quote)]);
     }
@@ -106,6 +109,7 @@ class CheckoutController extends Controller
             'razorpay' => ['Razorpay', 'UPI, cards, net banking and wallets.'],
             'stripe' => ['Card payment', 'Visa, Mastercard and American Express, through Stripe.'],
             'phonepe' => ['PhonePe', 'UPI, cards and net banking with PhonePe.'],
+            'paytm' => ['Paytm', 'UPI, cards, net banking and the Paytm wallet.'],
         ];
         foreach (array_keys($this->payments->activeSettings()) as $provider) {
             $out[] = ['key' => $provider, 'label' => $notes[$provider][0], 'note' => $notes[$provider][1], 'available' => true];
@@ -129,7 +133,7 @@ class CheckoutController extends Controller
             $order = $this->checkout->placeOrder($customer, $cart, $request->validated());
         } catch (ValidationException $e) {
             // The address or the way of paying: fix it on the checkout page.
-            if (array_intersect(array_keys($e->errors()), ['shipping_postal_code', 'payment_method']) !== []) {
+            if (array_intersect(array_keys($e->errors()), ['shipping_postal_code', 'payment_method', 'coupon']) !== []) {
                 return redirect()->route('storefront.checkout')->withErrors($e->errors())->withInput();
             }
 

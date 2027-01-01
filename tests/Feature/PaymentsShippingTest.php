@@ -248,6 +248,39 @@ class PaymentsShippingTest extends TestCase
         $this->call('POST', $this->base.'/webhooks/payments/phonepe', [], [], [], ['HTTP_AUTHORIZATION' => hash('sha256', 'hookuser:hookpass')], $body)->assertOk();
     }
 
+    public function test_paytm_pays_an_order_without_a_session_and_the_owner_can_refund_it_once(): void
+    {
+        $key = 'abcdefgh12345678';
+        $this->gateway('paytm', ['api_key' => 'MID1', 'api_secret' => $key]);
+        $product = $this->product('Table runner', 185000, 4);
+        $this->shopperWithCart($product, 1);
+        Http::fake([
+            'securestage.paytmpayments.com/theia/api/v1/initiateTransaction*' => Http::response(['body' => ['resultInfo' => ['resultStatus' => 'S'], 'txnToken' => 'tok1']]),
+            'securestage.paytmpayments.com/v3/order/status' => fn (HttpRequest $r) => Http::response(['body' => ['resultInfo' => ['resultStatus' => 'TXN_SUCCESS'], 'orderId' => $r['body']['orderId'], 'txnId' => 'PTM1', 'txnAmount' => '1850.00']]),
+            'securestage.paytmpayments.com/refund/apply' => Http::response(['body' => ['resultInfo' => ['resultStatus' => 'PENDING'], 'refundId' => 'RF9']]),
+        ]);
+        $this->post($this->base.'/checkout', $this->address(['payment_method' => 'paytm']))->assertSessionHasNoErrors();
+        $order = $this->inTenant(fn () => Order::query()->sole());
+        $url = $this->base.'/order/'.$order->order_number.'/pay';
+        $this->get($url)->assertOk()->assertSee('with Paytm');
+        $this->post($url.'/start')->assertOk()->assertSee('showPaymentPage')->assertSee('tok1');
+
+        $this->flushSession();
+        app('auth')->forgetGuards();
+        $answer = ['MID' => 'MID1', 'ORDERID' => $this->inTenant(fn () => OrderPayment::query()->value('gateway_order_id')), 'STATUS' => 'TXN_SUCCESS'];
+        $fields = $answer + ['CHECKSUMHASH' => \App\Payments\PaytmChecksum::sign($answer, $key)];
+        $this->call('POST', $url.'/paytm', $fields, [], [], ['CONTENT_TYPE' => 'application/x-www-form-urlencoded'], http_build_query($fields))->assertRedirect($url.'/paytm');
+        $this->assertSame(['paid', 'PTM1', 'confirmed'], $this->inTenant(fn () => [$order->fresh()->payment_status, $order->fresh()->payment_reference, $order->fresh()->status]));
+
+        $refund = 'http://127.0.0.1'.route('admin.orders.refund', [$this->store->id, $order->id], false);
+        $this->actingAs(User::factory()->create(['role' => 'admin']))->post($refund)->assertForbidden();
+        $this->actingAs($this->owner)->get('http://127.0.0.1/sites/'.$this->store->id.'/orders/'.$order->id)->assertOk()->assertSee('Refund ₹1,850');
+        $this->post($refund)->assertSessionHasNoErrors();
+        Http::assertSent(fn (HttpRequest $r) => ! str_ends_with($r->url(), '/refund/apply') || $r['body']['refundAmount'] === '1850.00' && $r['body']['txnId'] === 'PTM1');
+        $this->assertSame('refunded', $this->inTenant(fn () => $order->fresh()->payment_status));
+        $this->post($refund)->assertSessionHasErrors('payment');
+    }
+
     public function test_unpaid_orders_can_switch_to_cash_be_cancelled_and_expire_with_their_stock_back(): void
     {
         $this->gateway('razorpay', ['api_key' => 'rzp_test_key', 'api_secret' => 'rzp_secret']);

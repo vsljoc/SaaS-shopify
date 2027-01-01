@@ -5,7 +5,7 @@
     <tbody>
     @foreach ($movements as $m)
         <tr>
-            <td><time datetime="{{ $m->created_at->toIso8601String() }}">{{ $m->created_at->timezone('Asia/Kolkata')->format('j M Y, H:i') }}</time></td>
+            <td><time datetime="{{ $m->created_at->toIso8601String() }}">{{ $m->created_at->local()->format('j M Y, H:i') }}</time></td>
             @if ($withItem ?? false)<td><a class="row-link" href="{{ route('inventory.items.show', $m->item_id) }}">{{ $m->item->name }}</a><div class="hint">{{ $m->item->sku }}</div></td>@endif
             <td>{{ $m->label() }}@if ($m->user)<span class="hint"> by {{ $m->user->name }}</span>@endif @if ($m->note)<div class="hint cal-wrap">{{ $m->note }}</div>@endif</td>
             <td data-label="Where">@if ($m->toPlace){{ $m->place?->name }} → {{ $m->toPlace->name }}@else{{ $m->channel?->name ?? $m->place?->name ?? 'Here' }}@if ($m->channel && $m->place)<div class="hint">From {{ $m->place->name }}</div>@endif @endif @if ($m->order)<div class="hint">Order {{ $m->order->number }}</div>@endif @if ($m->purchase)<div class="hint"><a href="{{ route('inventory.purchases.show', $m->purchase_id) }}">{{ $m->purchase->number() }}</a></div>@endif</td>

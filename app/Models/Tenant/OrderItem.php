@@ -20,7 +20,7 @@ class OrderItem extends Model
 
     protected $fillable = [
         'order_id', 'product_id', 'variant_id', 'product_name', 'variant_title', 'sku', 'product_image_path',
-        'quantity', 'unit_price_minor', 'line_total_minor',
+        'quantity', 'unit_price_minor', 'line_total_minor', 'tax_rate', 'tax_minor', 'discount_minor', 'hsn_code',
     ];
 
     protected function casts(): array

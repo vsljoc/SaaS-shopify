@@ -112,8 +112,15 @@ class PublicSiteController extends Controller
     {
         $site = tenancy()->tenant;
         $page = $this->hasPageBuilder() ? $this->pages->publishedBySlugForCurrentTenant($slug) : null;
+        if (! $page && isset(\App\Site\Policies::TITLES[$slug])) {
+            $branding = $this->storefront->branding();
+            $policy = app(\App\Services\SiteBusiness::class)->page($slug, $branding['content']['brand_name']);
+            abort_unless($policy !== null && $this->storefront->isPublished(), 404);
+
+            return response()->view('storefront.policy', ['policy' => $policy] + $branding + ['preview' => false]);
+        }
         abort_unless($page, 404);
-        if ($slug === '' && HotelBookingService::isHotelSite($site)) {
+        if ($slug === '' && HotelBookingService::isHotelSite($site) && ! HotelBookingService::ownHome()) {
             return app(HotelPublicController::class)->render($request, $site);
         }
         $ctx = $this->contexts->forPublic($site, $request)->withPage((int) $page->id);
@@ -192,10 +199,18 @@ class PublicSiteController extends Controller
     {
         tenancy()->initialize($site);
         try {
-            return $render();
+            return app(\App\Services\SiteTraffic::class)->after($site, request(), $render());
         } finally {
             tenancy()->end();
         }
+    }
+
+    /** An address nothing answers to. It may have moved (App\Services\SiteTraffic). */
+    public function lost(Request $request, InitializeActiveTenant $initialize): Response
+    {
+        abort_if($this->isCentral($request), 404);
+
+        return $initialize->handle($request, fn (): Response => app(ExceptionHandler::class)->render($request, new NotFoundHttpException));
     }
 
     private function isCentral(Request $request): bool

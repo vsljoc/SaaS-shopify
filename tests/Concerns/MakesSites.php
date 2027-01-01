@@ -20,10 +20,25 @@ trait MakesSites
             $t->string('id')->primary();
             $t->unsignedBigInteger('owner_id')->nullable();
             $t->uuid('workspace_id')->nullable();
-            foreach (['store_name', 'slug', 'platform_host', 'site_type', 'schema_name', 'status', 'incident_id'] as $column) {
+            foreach (['store_name', 'slug', 'platform_host', 'site_type', 'schema_name', 'status', 'incident_id', 'timezone', 'suspended_reason'] as $column) {
                 $t->string($column)->nullable();
             }
+            $t->timestamp('suspended_at')->nullable();
+            $t->timestamp('closed_at')->nullable();
+            $t->timestamp('publish_at')->nullable();
+            $t->unsignedBigInteger('publish_by')->nullable();
+            $t->string('main_domain')->nullable();
             $t->json('data')->nullable();
+            $t->timestamps();
+        });
+        Schema::create('site_domains', function (Blueprint $t) {
+            $t->id();
+            $t->string('tenant_id');
+            $t->string('domain', 253);
+            $t->string('token', 64);
+            foreach (['verified_at', 'points_at', 'secure_at', 'checked_at'] as $column) {
+                $t->timestamp($column)->nullable();
+            }
             $t->timestamps();
         });
     }

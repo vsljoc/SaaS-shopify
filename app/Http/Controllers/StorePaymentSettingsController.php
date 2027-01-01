@@ -6,6 +6,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdatePaymentSettingsRequest;
 use App\Models\Tenant;
+use App\Payments\GatewayException;
+use App\Payments\Gateways;
 use App\Services\PaymentSettingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
- * Razorpay and Stripe keys for one store. The store comes from the route (the admin runs on the
+ * The keys of one store at the payment providers. The store comes from the route (the admin runs on the
  * central host), and the page only ever receives "saved" flags for the secrets.
  */
 class StorePaymentSettingsController extends Controller
@@ -54,6 +56,21 @@ class StorePaymentSettingsController extends Controller
         return redirect()->route('admin.payment-settings', $tenant->id)->with('status', $request->boolean('enabled') ? 'Cash on delivery settings saved.' : 'Cash on delivery is switched off.');
     }
 
+    /** Tries the saved keys at the provider. No money moves. */
+    public function check(Request $request, string $tenantId, string $provider): RedirectResponse
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+        $back = redirect()->to(route('admin.payment-settings', $tenant->id).'#'.$provider.'-h');
+        try {
+            $this->settings->check($request->user(), $tenant, $provider);
+        } catch (GatewayException $refused) {
+            return $back->withErrors(['api_key' => $refused->getMessage()], $provider);
+        }
+
+        return $back->with('status', Gateways::label($provider).' accepts your keys.');
+    }
+
     public function update(UpdatePaymentSettingsRequest $request, string $tenantId): RedirectResponse
     {
         $tenant = Tenant::findOrFail($tenantId);
@@ -70,8 +87,8 @@ class StorePaymentSettingsController extends Controller
         }
 
         return redirect()->route('admin.payment-settings', $tenant->id)->with('status', sprintf(
-            '%s settings saved. %s mode, %d of 3 keys saved.',
-            $summary['label'], $summary['is_test_mode'] ? 'Test' : 'Live', $summary['saved_count'],
+            '%s settings saved. %s mode, %d of %d keys saved.',
+            $summary['label'], $summary['is_test_mode'] ? 'Test' : 'Live', $summary['saved_count'], count($summary['fields']),
         ));
     }
 }

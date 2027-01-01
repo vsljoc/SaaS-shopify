@@ -12,7 +12,7 @@
     $described = fn (string $field, bool $hint = true) => trim(($hint ? $field.'-hint ' : '').($errors->has($field) ? $field.'-error' : ''));
     $labels = ['name' => 'Name', 'slug' => 'Web address', 'description' => 'Description', 'image_media_id' => 'Picture', 'image_file' => 'Picture',
         'status' => 'Visibility', 'products' => 'Products', 'seo_title' => 'Page title', 'seo_description' => 'Search description'];
-    $updated = $editing && ! empty($collection['updated_at']) ? \Illuminate\Support\Carbon::parse($collection['updated_at'])->timezone(config('app.timezone')) : null;
+    $updated = $editing && ! empty($collection['updated_at']) ? \Illuminate\Support\Carbon::parse($collection['updated_at'])->local() : null;
     $title = $editing ? $collection['name'] : 'Add collection';
     $productErrors = collect($errors->getMessages())->filter(fn ($m, $k) => str_starts_with($k, 'products'))->first();
 @endphp

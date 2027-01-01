@@ -131,3 +131,13 @@
 .co-done > .co-total { color: var(--ink); }
 .co-done > .co-alert--info { color: var(--info); }
 .co-done__next { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Which gateway, when there are several (billing/partials/ways) */
+.co [data-ways] { margin: 0 0 14px; }
+.co [data-ways] legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.co .seg-radio { display: flex; flex-wrap: wrap; gap: 8px; }
+.co .seg-radio label { position: relative; flex: 1 1 auto; }
+.co .seg-radio input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.co .seg-radio span { display: grid; place-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 500; }
+.co .seg-radio input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.co .seg-radio input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }

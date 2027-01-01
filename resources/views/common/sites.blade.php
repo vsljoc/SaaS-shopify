@@ -64,6 +64,12 @@
                                 @case('provisioning_failed')
                                     <span class="badge badge--bad">Setup failed</span>
                                     @break
+                                @case('suspended')
+                                    <span class="badge badge--bad">Offline</span>
+                                    @break
+                                @case('closed')
+                                    <span class="badge badge--warn">Deleted</span>
+                                    @break
                                 @default
                                     <span class="badge">Unavailable</span>
                             @endswitch
@@ -86,6 +92,10 @@
                             </div>
                         @elseif ($site->status === 'provisioning')
                             <div class="meta"><span>Started {{ $site->created_at?->diffForHumans() }}. Usually ready within a minute.</span></div>
+                        @elseif ($site->status === 'suspended')
+                            <div class="meta"><span>{{ config('platform.name') }} took it offline: {{ $site->suspended_reason }}</span></div>
+                        @elseif ($site->status === 'closed' && $site->closed_at)
+                            <div class="meta"><span>Everything in it is gone for good on {{ $site->closed_at->copy()->addDays(\App\Services\SiteLifecycle::KEEP_DAYS)->local()->format('j F Y') }}.</span></div>
                         @elseif ($site->status === 'provisioning_failed')
                             <div class="meta"><span>We could not finish setting up this site.</span></div>
                         @endif
@@ -109,7 +119,9 @@
                             @elseif ($tools->on('team'))
                                 <a class="btn btn--secondary btn--sm" href="{{ route('sites.team', $site->id) }}">Team</a>
                             @endif
-                        @else
+                        @elseif ($site->status === 'closed')
+                            @if ((int) $site->owner_id === (int) auth()->id())<form method="POST" action="{{ route('sites.ownership.restore', $site->id) }}">@csrf<button class="btn btn--sm">Bring it back</button></form>@endif
+                        @elseif ($site->status !== 'suspended')
                             <a class="btn btn--secondary btn--sm" href="{{ route('sites.provisioning', $site->id) }}">{{ $site->status === 'provisioning' ? 'See progress' : 'Details' }}</a>
                         @endif
                     </div>

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Payments;
 
-use App\Models\Tenant\Order;
-use App\Models\Tenant\OrderPayment;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Throwable;
@@ -36,23 +34,23 @@ final class PhonePeGateway implements PaymentGateway
     }
 
     /** The merchant order id PhonePe knows this payment by. */
-    public static function merchantOrderId(OrderPayment $payment, Order $order): string
+    public static function merchantOrderId(PaymentRequest $payment): string
     {
-        return mb_substr('SP'.$payment->id.'-'.preg_replace('/[^A-Za-z0-9_-]/', '', $order->order_number), 0, 63);
+        return mb_substr((string) preg_replace('/[^A-Za-z0-9_-]/', '', $payment->reference), 0, 63);
     }
 
-    public function start(OrderPayment $payment, Order $order, array $urls): array
+    public function start(PaymentRequest $payment, array $urls): array
     {
-        $merchantOrderId = self::merchantOrderId($payment, $order);
+        $merchantOrderId = self::merchantOrderId($payment);
         $response = $this->call(fn () => Http::withHeaders(['Authorization' => 'O-Bearer '.$this->token()])->acceptJson()->asJson()->timeout(15)
             ->post($this->host('pg').'/checkout/v2/pay', [
                 'merchantOrderId' => $merchantOrderId,
-                'amount' => $payment->amount_minor,
+                'amount' => $payment->amountMinor,
                 'expireAfter' => 1800,
-                'metaInfo' => ['udf1' => $order->order_number],
+                'metaInfo' => ['udf1' => $payment->label],
                 'paymentFlow' => [
                     'type' => 'PG_CHECKOUT',
-                    'message' => 'Order '.$order->order_number,
+                    'message' => $payment->label,
                     'merchantUrls' => ['redirectUrl' => $urls['return']],
                 ],
             ]));
@@ -68,12 +66,12 @@ final class PhonePeGateway implements PaymentGateway
         ];
     }
 
-    public function confirm(OrderPayment $payment, array $input): GatewayResult
+    public function confirm(PaymentRequest $payment, array $input): GatewayResult
     {
         $status = $this->call(fn () => Http::withHeaders(['Authorization' => 'O-Bearer '.$this->token()])->acceptJson()->timeout(15)
-            ->get($this->host('pg').'/checkout/v2/order/'.rawurlencode((string) $payment->gateway_order_id).'/status'));
+            ->get($this->host('pg').'/checkout/v2/order/'.rawurlencode((string) $payment->gatewayOrderId).'/status'));
 
-        return $this->result((string) $payment->gateway_order_id, $status);
+        return $this->result((string) $payment->gatewayOrderId, $status);
     }
 
     public function webhook(string $body, array $headers): ?GatewayResult
@@ -90,6 +88,25 @@ final class PhonePeGateway implements PaymentGateway
         }
 
         return $this->result((string) $payload['merchantOrderId'], $payload);
+    }
+
+    public function refund(PaymentRequest $payment, string $paymentId, string $reference): string
+    {
+        $refundId = mb_substr((string) preg_replace('/[^A-Za-z0-9_-]/', '', $reference), 0, 63);
+        $answer = $this->call(fn () => Http::withHeaders(['Authorization' => 'O-Bearer '.$this->token()])->acceptJson()->asJson()->timeout(15)
+            ->post($this->host('pg').'/payments/v2/refund', [
+                'merchantRefundId' => $refundId, 'originalMerchantOrderId' => (string) $payment->gatewayOrderId, 'amount' => $payment->amountMinor,
+            ]));
+        if (($answer['state'] ?? null) === 'FAILED') {
+            throw new GatewayException('PhonePe did not accept the refund.');
+        }
+
+        return (string) ($answer['refundId'] ?? $refundId);
+    }
+
+    public function check(): void
+    {
+        $this->token(true);
     }
 
     private function result(string $merchantOrderId, array $status): GatewayResult
@@ -109,10 +126,10 @@ final class PhonePeGateway implements PaymentGateway
         );
     }
 
-    private function token(): string
+    private function token(bool $fresh = false): string
     {
-        $key = 'phonepe-token:'.hash('sha256', $this->clientId.'|'.$this->clientVersion.'|'.($this->test ? 'test' : 'live'));
-        $cached = Cache::get($key);
+        $key = 'phonepe-token:'.hash('sha256', $this->clientId.'|'.$this->clientSecret.'|'.$this->clientVersion.'|'.($this->test ? 'test' : 'live'));
+        $cached = $fresh ? null : Cache::get($key);
         if (is_string($cached) && $cached !== '') {
             return $cached;
         }

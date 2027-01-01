@@ -66,7 +66,15 @@
             render(m); last = m.id; fresh = true;
             if (m.role === 'visitor') wrote = true; else if (!visible) unread++;
         }
-        typing.hidden = !next.typing;
+        // The reply while it is being written. Read aloud only once, when it is finished.
+        let draft = messages.querySelector('[data-draft]');
+        if (next.draft && next.typing && !fresh) {
+            const low = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 60;
+            if (!draft) { draft = document.createElement('article'); draft.className = 'msg msg--ai'; draft.dataset.draft = ''; draft.setAttribute('aria-hidden', 'true'); const p = document.createElement('p'); p.className = 'bubble'; draft.append(p); messages.append(draft); }
+            draft.firstChild.textContent = next.draft;
+            if (low) messages.scrollTop = messages.scrollHeight;
+        } else if (draft) draft.remove();
+        typing.hidden = !next.typing || !!next.draft;
         quick.hidden = wrote;
         person.hidden = next.mode !== 'ai' || next.person === false;
         book.hidden = !next.booking;
@@ -96,7 +104,7 @@
     function schedule(ms) {
         clearTimeout(timer);
         if (!token) return;
-        timer = setTimeout(poll, ms ?? (visible ? (state?.typing ? 1500 : 2500) : 12000));
+        timer = setTimeout(poll, ms ?? (visible ? (state?.typing ? 700 : 2500) : 12000));
     }
 
     async function poll() {

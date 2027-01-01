@@ -18,7 +18,7 @@
             <div class="order-meta">
                 <span class="badge">{{ SiteLead::kindLabel($lead->kind) }}</span>
                 @if ($lead->status === 'archived')<span class="badge">Archived</span>@endif
-                <span>{{ $lead->form_title }} · received {{ $lead->created_at->format('j M Y, H:i') }}</span>
+                <span>{{ $lead->form_title }} · received {{ $lead->created_at->local()->format('j M Y, H:i') }}</span>
             </div>
         </div>
         <div class="page-head__actions">

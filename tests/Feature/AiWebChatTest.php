@@ -80,7 +80,7 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2027_01_13_000001_create_billing_addons', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables', '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2027_01_13_000001_create_billing_addons', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables', '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings', '2027_01_22_000001_add_ai_meaning_and_bills'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->createSitesTable();
@@ -205,6 +205,99 @@ class AiWebChatTest extends TestCase
         $this->say($token, 'Thanks!', $id)->assertOk();
         $this->say($token, 'Thanks!', $id)->assertOk();
         $this->assertSame(1, DB::table('ai_chat_messages')->where('body', 'Thanks!')->count());
+    }
+
+    public function test_an_answer_is_written_while_the_visitor_watches(): void
+    {
+        $whole = $this->aiReply();
+        $text = json_encode(['answered' => true, 'kind' => 'answer', 'citations' => [['source_id' => $this->source->id, 'quote' => 'Check-in starts at 2 pm.']], 'answer' => 'Check-in starts at 2 pm.']);
+        $whole['output'][0]['content'][0]['text'] = $text;
+        $stream = '';
+        foreach (str_split($text, 12) as $piece) {
+            $stream .= 'data: '.json_encode(['type' => 'response.output_text.delta', 'delta' => $piece])."\n\n";
+        }
+        Http::fake(['api.openai.com/*' => Http::response($stream.'data: '.json_encode(['type' => 'response.completed', 'response' => $whole])."\n\n", 200, ['Content-Type' => 'text/event-stream'])]);
+        Queue::fake([AnswerWebChat::class]);
+        $token = $this->startChat();
+        $this->say($token, 'When does check-in start?')->assertOk();
+        $drafts = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Cache\Events\KeyWritten::class, function ($e) use (&$drafts, $token): void {
+            if (str_starts_with($e->key, 'chat.draft.')) {
+                $drafts[] = $this->poll($token)['draft'];
+            }
+        });
+        Queue::pushed(AnswerWebChat::class)->first()->handle(app(WebChats::class), app(ChatPlayground::class));
+
+        $this->assertTrue(Http::recorded()[0][0]['stream']);
+        $this->assertNotSame([], $drafts);
+        $this->assertStringStartsWith($drafts[0], 'Check-in starts at 2 pm.');
+        $state = $this->poll($token);
+        $this->assertNull($state['draft']);
+        $this->assertSame('Check-in starts at 2 pm.', $state['messages'][1]['text']);
+        $this->assertSame('99.6', AiCredits::display($this->credits->account($this->workspace->id)->balance));
+    }
+
+    public function test_search_by_meaning_finds_text_without_a_shared_word_and_words_still_work_when_it_fails(): void
+    {
+        // The question and the text about dogs point the same way; everything else points elsewhere.
+        $vector = fn (string $t): array => array_replace(array_fill(0, 512, 0.0), [preg_match('/hund|dogs/i', $t) ? 0 : 1 => 2.0]);
+        Http::fake(['api.openai.com/v1/embeddings' => fn ($r) => Http::response(['data' => array_map(fn ($t, $i) => ['index' => $i, 'embedding' => $vector($t)], $r['input'], array_keys($r['input'])), 'usage' => ['total_tokens' => 7]])]);
+        $meaning = app(\App\Services\Ai\KnowledgeMeaning::class);
+        $this->assertSame(0, $meaning->index());
+        $published = app(KnowledgeService::class)->publishedQuery($this->owner, $this->assistantId, true);
+        $this->assertSame([], $meaning->near($published, 'Darf mein Hund mit?'));
+        Http::assertNothingSent();
+
+        app(\App\Repositories\PlatformSettingsRepository::class)->write('ai_meaning', ['on' => true, 'model' => 'text-embedding-3-small', 'credential_id' => DB::table('ai_credentials')->value('id')], $this->owner->id);
+        DB::table('ai_knowledge_versions')->update(['body' => str_repeat("The garden has old trees and a pond.\n", 60).str_repeat("Small dogs are welcome.\n", 2)]);
+        $this->assertSame(1, $meaning->index());
+        $this->assertSame(0, $meaning->index());
+        $found = $meaning->near($published, 'Darf mein Hund mit?');
+        $this->assertCount(1, $found);
+        $this->assertStringContainsString('Small dogs are welcome.', $found[0]['text']);
+        $sent = Http::recorded()->count();
+        $meaning->near($published, 'Darf mein Hund mit?');
+        $this->assertSame($sent, Http::recorded()->count(), 'The same question is not paid for twice.');
+        $this->assertSame(7 * $sent, (int) DB::table('ai_embedding_use')->sum('tokens'));
+
+        // Text that is taken down is not found any more, and the provider being away stops nothing.
+        DB::table('ai_knowledge_sources')->update(['revoked_at' => now()]);
+        $this->assertSame([], $meaning->near($published, 'Darf mein Hund mit?'));
+        DB::table('ai_knowledge_sources')->update(['revoked_at' => null]);
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(['*' => Http::response([], 500)]);
+        $this->assertSame([], $meaning->near($published, 'Something new'));
+        $this->assertNotSame([], \App\Services\Ai\KnowledgeMatch::pick($published, 'garden pond', '', $meaning));
+    }
+
+    public function test_our_count_is_compared_with_the_bill_and_the_books_agree(): void
+    {
+        Http::fake(['api.openai.com/*' => Http::response($this->aiReply())]);
+        $this->say($this->startChat(), 'When does check-in start?')->assertOk();
+        $books = app(\App\Services\Ai\AiBooks::class);
+        $month = now('UTC')->format('Y-m');
+        [$line] = $books->month($month);
+        $this->assertSame(['openai', 'test-model', 1, 2000, 500], [$line['provider'], $line['model'], $line['asked'], $line['input'], $line['output']]);
+        $this->assertSame(400000, $books->charged($month));
+        $this->assertTrue($books->wrong()->isEmpty());
+        $this->assertSame(0, $books->wrongAnswers());
+
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin@example.test', 'password' => 'password', 'role' => 'super_admin']);
+        $admin->forceFill(['email_verified_at' => now()])->save();
+        $this->actingAs($admin);
+        $this->get('/platform/ai/books')->assertOk()->assertSee('test-model')->assertSee('Not compared yet')->assertSee('Agree');
+        $bill = ['month' => $month, 'provider' => 'openai', 'model' => 'test-model', 'input_tokens' => 2010, 'output_tokens' => 500];
+        $this->post('/platform/ai/books', $bill)->assertSessionHasNoErrors();
+        $this->get('/platform/ai/books')->assertSee('Agrees');
+        $this->post('/platform/ai/books', ['input_tokens' => 4000] + $bill)->assertSessionHasNoErrors();
+        $this->assertSame(1, DB::table('ai_bills')->count());
+        $this->get('/platform/ai/books')->assertSee('50% apart');
+        DB::table('ai_accounts')->increment('balance', 5);
+        $this->assertSame(1, $books->wrong()->count());
+        $this->put('/platform/ai/meaning', ['on' => 1, 'model' => 'text-embedding-3-small', 'credential_id' => 999])->assertSessionHasErrors('credential_id');
+        session()->forget('errors');
+        $this->put('/platform/ai/meaning', ['on' => 1, 'model' => 'text-embedding-3-small', 'credential_id' => DB::table('ai_credentials')->value('id')])->assertSessionHasNoErrors();
+        $this->get('/platform/ai/books')->assertSee('0 of 1 published texts are ready');
     }
 
     public function test_a_follow_up_question_is_sent_with_the_earlier_messages(): void

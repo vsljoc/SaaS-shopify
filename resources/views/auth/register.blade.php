@@ -95,6 +95,8 @@
             </div>
         </fieldset>
 
+        @php($legal = app(\App\Services\Company::class)->pages())
+        @if (isset($legal['terms'], $legal['privacy-policy']))<p class="hint">By creating an account you accept the <a class="link" href="{{ url('/terms') }}" target="_blank" rel="noopener">terms</a> and the <a class="link" href="{{ url('/privacy-policy') }}" target="_blank" rel="noopener">privacy policy</a>.</p>@endif
         <div class="form-actions"><button class="btn btn--action btn--lg btn--block" type="submit">Create account</button></div>
     </form>
 @endsection

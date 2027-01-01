@@ -29,7 +29,7 @@ final class SalesSite
 
     private ?Collection $catalog = null;
 
-    public function __construct(private readonly ToolSwitches $switches, private readonly WalletBilling $billing) {}
+    public function __construct(private readonly ToolSwitches $switches, private readonly WalletBilling $billing, private readonly Company $company) {}
 
     /** The sales pages people can open now. @return array<string, array<string, mixed>> address => page */
     public function tools(): array
@@ -40,7 +40,7 @@ final class SalesSite
     /** @return list<string> the addresses of all pages but the home page, for the sitemap */
     public function addresses(): array
     {
-        return [...array_keys($this->tools()), SalesPages::ABOUT];
+        return [...array_keys($this->tools()), SalesPages::ABOUT, ...array_keys($this->company->pages())];
     }
 
     /** @return ?array{0: string, 1: array<string, mixed>} view and its data, or null when there is no such page */
@@ -48,6 +48,9 @@ final class SalesSite
     {
         if ($slug === SalesPages::ABOUT) {
             return ['sales.about', ['company' => $this->company()]];
+        }
+        if ($legal = $this->company->page($slug)) {
+            return ['sales.legal', ['page' => $legal]];
         }
         $page = $this->tools()[$slug] ?? null;
         if ($page === null) {
@@ -160,11 +163,11 @@ final class SalesSite
         return $names === [] ? (string) $last : implode(', ', $names).' and '.$last;
     }
 
-    /** Who is behind the platform, or null until the owner filled it in (config/platform.php). @return ?array<string, ?string> */
+    /** Who is behind the platform, or null until the owner filled it in (App\Services\Company). @return ?array<string, ?string> */
     private function company(): ?array
     {
-        $company = array_map(static fn (mixed $v): ?string => is_string($v) && trim($v) !== '' ? trim($v) : null, (array) config('platform.company'));
+        $d = $this->company->details();
 
-        return ($company['name'] ?? null) !== null && ($company['email'] ?? null) !== null ? $company : null;
+        return filled($d['legal_name'] ?? null) && filled($d['email'] ?? null) ? ['name' => $d['legal_name'], 'city' => $d['city'] ?? null, 'story' => $d['story'] ?? null, 'email' => $d['email']] : null;
     }
 }

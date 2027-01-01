@@ -8,7 +8,7 @@
     $state = \App\Support\ProductFormState::build($editing, $form['media'], session()->hasOldInput() ? session()->getOldInput() : null);
     $err = fn (string $field) => $errors->first($field);
     $described = fn (string $field, bool $hint = true) => trim(($hint ? $field.'-hint ' : '').($errors->has($field) ? $field.'-error' : ''));
-    $updatedAt = $editing && $editing['updated_at'] ? \Illuminate\Support\Carbon::parse($editing['updated_at'])->timezone(config('app.timezone')) : null;
+    $updatedAt = $editing && $editing['updated_at'] ? \Illuminate\Support\Carbon::parse($editing['updated_at'])->local() : null;
     $labels = ['name' => 'Name', 'short_description' => 'Short description', 'description' => 'Description', 'price' => 'Price', 'compare_at' => 'MRP',
         'stock_quantity' => 'Stock', 'sku' => 'SKU', 'status' => 'Visibility', 'options' => 'Options', 'variants' => 'Variants', 'images' => 'Pictures',
         'new_images' => 'Pictures', 'file' => 'Pictures', 'details' => 'Product details', 'tag_list' => 'Tags', 'categories' => 'Categories', 'primary_category' => 'Categories',
@@ -286,6 +286,11 @@
                             <input class="input" id="weight_grams" name="weight_grams" type="number" inputmode="numeric" min="1" max="100000" value="{{ $state['weight_grams'] }}" aria-describedby="weight-hint"@error('weight_grams') aria-invalid="true"@enderror>
                             @error('weight_grams')<p class="error">{{ $message }}</p>@enderror
                         </div>
+                        <div class="field-row">
+                            <div class="field"><label class="label" for="tax_rate">GST rate</label><select class="select" id="tax_rate" name="tax_rate"><option value="">The store’s usual rate</option>@foreach (\App\Support\Gst::RATES as $rate)<option value="{{ $rate }}" @selected($state['tax_rate'] === (string) $rate)>{{ \App\Support\Gst::percent($rate) }}</option>@endforeach</select>@error('tax_rate')<p class="error">{{ $message }}</p>@enderror</div>
+                            <div class="field"><label class="label" for="hsn_code">HSN code <span class="label__opt">(optional)</span></label><input class="input" id="hsn_code" name="hsn_code" inputmode="numeric" maxlength="8" value="{{ $state['hsn_code'] }}">@error('hsn_code')<p class="error">{{ $message }}</p>@enderror</div>
+                        </div>
+                        <p class="hint">Counts once GST is on under Business details.</p>
                     </div>
                 </section>
 

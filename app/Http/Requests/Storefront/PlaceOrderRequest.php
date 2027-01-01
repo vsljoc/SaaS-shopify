@@ -34,9 +34,10 @@ class PlaceOrderRequest extends FormRequest
             'shipping_city' => ['required', 'string', 'max:100'],
             'shipping_state' => ['required', 'string', 'max:100'],
             'shipping_postal_code' => ['required', 'string', 'max:20'],
-            'payment_method' => ['required', \Illuminate\Validation\Rule::in(['cod', 'razorpay', 'stripe', 'phonepe', ...(app()->environment(['local', 'testing']) ? ['mock_gateway'] : [])])],
+            'payment_method' => ['required', \Illuminate\Validation\Rule::in(['cod', ...\App\Models\Tenant\Order::ONLINE_METHODS, ...(app()->environment(['local', 'testing']) ? ['mock_gateway'] : [])])],
             'save_address' => ['nullable', 'boolean'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'coupon' => ['nullable', 'string', 'max:40'],
         ];
     }
 
@@ -51,6 +52,7 @@ class PlaceOrderRequest extends FormRequest
             'shipping_postal_code' => 'PIN code',
             'payment_method' => 'payment method',
             'notes' => 'order notes',
+            'coupon' => 'code',
         ];
     }
 

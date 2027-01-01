@@ -43,6 +43,7 @@ class UpdatePaymentSettingsRequest extends FormRequest
             'webhook_secret' => ['nullable', 'string', 'max:500'],
             'client_version' => ['nullable', 'string', 'max:10', 'regex:/^\d{1,3}$/'],
             'webhook_username' => ['nullable', 'string', 'max:100'],
+            'website_name' => ['nullable', 'string', 'max:30', 'regex:/^[A-Za-z0-9_]+$/'],
         ];
     }
 
@@ -51,9 +52,10 @@ class UpdatePaymentSettingsRequest extends FormRequest
         $tooLong = 'Keep it under 500 characters. It looks like more than the key was pasted.';
 
         return [
-            'provider.required' => 'Choose Razorpay, Stripe or PhonePe.',
-            'provider.in' => 'Choose Razorpay, Stripe or PhonePe.',
+            'provider.required' => 'Choose one of the gateways shown.',
+            'provider.in' => 'Choose one of the gateways shown.',
             'client_version.regex' => 'Enter the client version number from the PhonePe dashboard, like 1.',
+            'website_name.regex' => 'Copy the website name from the Paytm dashboard, like DEFAULT.',
             'is_active.boolean' => 'Choose whether to offer this provider at checkout.',
             'is_test_mode.boolean' => 'Choose test or live mode.',
             'api_key.max' => $tooLong,

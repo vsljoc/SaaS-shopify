@@ -43,6 +43,7 @@ class StoreOrderService
                 'gateway_payment_id' => $p->gateway_payment_id, 'error' => $p->error, 'created_at' => $p->created_at,
             ])->all(),
             'couriers' => \App\Shipping\Couriers::forViews(),
+            'canInvoice' => \App\Support\TenantScope::run($site, fn (): bool => app(InvoiceService::class)->possible($found['order'])),
         ];
     }
 
@@ -114,6 +115,20 @@ class StoreOrderService
 
             return $order;
         });
+    }
+
+    /** Sends the whole amount back through the gateway it was paid with. @throws ValidationException when the gateway refuses */
+    public function refund(User $actor, Tenant $site, int $orderId): void
+    {
+        $this->authorize($actor, $site);
+        tenancy()->initialize($site);
+        try {
+            app(\App\Payments\PaymentService::class)->refund(Order::query()->with('customer')->findOrFail($orderId), $actor->name);
+        } catch (\App\Payments\GatewayException $refused) {
+            throw ValidationException::withMessages(['payment' => $refused->getMessage()]);
+        } finally {
+            tenancy()->end();
+        }
     }
 
     private function refusal(Order $order, string $status): string

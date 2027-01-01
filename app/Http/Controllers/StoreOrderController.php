@@ -65,6 +65,23 @@ class StoreOrderController extends Controller
             ->with('status', $order->order_number.' is now '.OrderLabels::status($order->status).'.');
     }
 
+    public function refund(Request $request, string $tenantId, int $orderId): RedirectResponse
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        $this->orders->refund($request->user(), $tenant, $orderId);
+
+        return redirect()->route('admin.orders.show', [$tenant->id, $orderId])->with('status', 'The refund is on its way. Banks usually need 5 to 7 working days.');
+    }
+
+    public function invoice(Request $request, string $tenantId, int $orderId, \App\Services\InvoiceService $invoices): View
+    {
+        $tenant = Tenant::findOrFail($tenantId);
+        Gate::authorize('manage', $tenant);
+
+        return view('storefront.orders.invoice', \App\Support\TenantScope::run($tenant, fn (): array => $invoices->of(\App\Models\Tenant\Order::query()->findOrFail($orderId)))
+            + ['back' => route('admin.orders.show', [$tenant->id, $orderId])]);
+    }
+
     public function markPaid(Request $request, string $tenantId, int $orderId): RedirectResponse
     {
         $tenant = Tenant::findOrFail($tenantId);

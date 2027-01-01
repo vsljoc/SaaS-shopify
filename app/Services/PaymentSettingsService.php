@@ -7,36 +7,21 @@ namespace App\Services;
 use App\Models\Tenant;
 use App\Models\Tenant\PaymentGatewaySetting;
 use App\Models\User;
+use App\Payments\Gateways;
+use App\Payments\PaymentService;
 use App\Repositories\PaymentSettingsRepository;
 use Illuminate\Validation\ValidationException;
 
 /**
- * A store's Razorpay and Stripe keys. Secrets go in encrypted and never come back out: the page
- * only learns whether each one is saved. An empty field keeps the saved value, and a provider
- * cannot be switched on or put in live mode without its key and secret.
- *
- * Checkout does not use these settings yet (it runs the mock gateway), and the page says so.
+ * A store's keys at the payment providers. Secrets go in encrypted and never come back out: the page only learns
+ * whether each one is saved. An empty field keeps the saved value, and a provider cannot be switched on or put in live
+ * mode without its key and secret, nor with keys of the other mode.
  */
 class PaymentSettingsService
 {
-    public const SECRETS = ['api_key', 'api_secret', 'webhook_secret'];
+    public const SECRETS = Gateways::SECRETS;
 
-    public const PROVIDERS = [
-        'razorpay' => [
-            'label' => 'Razorpay',
-            'fields' => ['api_key' => 'Key ID', 'api_secret' => 'Key secret', 'webhook_secret' => 'Webhook secret'],
-        ],
-        'stripe' => [
-            'label' => 'Stripe',
-            'fields' => ['api_key' => 'Publishable key', 'api_secret' => 'Secret key', 'webhook_secret' => 'Webhook signing secret'],
-        ],
-        'phonepe' => [
-            'label' => 'PhonePe',
-            'fields' => ['api_key' => 'Client ID', 'api_secret' => 'Client secret', 'webhook_secret' => 'Webhook password'],
-            // Not secret: shown back on the page.
-            'extra' => ['client_version' => 'Client version', 'webhook_username' => 'Webhook username'],
-        ],
-    ];
+    public const PROVIDERS = Gateways::PROVIDERS;
 
     private ?Tenant $site = null;
 
@@ -123,16 +108,29 @@ class PaymentSettingsService
                 }
             }
 
+            if ($wrong = Gateways::wrongMode($provider, $setting->api_key, $setting->api_secret, $setting->is_test_mode)) {
+                throw ValidationException::withMessages([$provider === 'stripe' ? 'api_secret' : 'api_key' => $wrong])->errorBag($provider);
+            }
+
             $this->settings->save($setting);
 
             return $this->summary($provider, $setting);
         });
     }
 
+    /** Asks the provider whether it knows the saved keys. @throws \App\Payments\GatewayException */
+    public function check(User $actor, Tenant $site, string $provider): void
+    {
+        $this->authorize($actor, $site);
+        $setting = $this->settings->all($site)[$provider] ?? null;
+        abort_unless($setting !== null && $this->isSaved($setting, 'api_key') && $this->isSaved($setting, 'api_secret'), 404);
+        PaymentService::make($setting)->check();
+    }
+
     private function summary(string $provider, ?PaymentGatewaySetting $setting): array
     {
         $saved = [];
-        foreach (self::SECRETS as $field) {
+        foreach (array_keys(self::PROVIDERS[$provider]['fields']) as $field) {
             $saved[$field] = $setting !== null && $this->isSaved($setting, $field);
         }
 

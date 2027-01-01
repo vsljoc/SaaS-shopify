@@ -16,7 +16,7 @@
     $stopped = in_array($order->status, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED], true);
     $canDeliver = $onTheWay && in_array(Order::STATUS_DELIVERED, $next, true);
     $shipRoute = app('router')->has('admin.orders.ship');
-    $when = fn ($v): ?string => $v ? Carbon::parse($v)->format('j M Y, H:i') : null;
+    $when = fn ($v): ?string => $v ? Carbon::parse($v)->local()->format('j M Y, H:i') : null;
 @endphp
 <section class="panel ship-panel" aria-labelledby="shipping-h">
     <div class="panel__head">

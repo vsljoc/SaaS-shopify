@@ -7,14 +7,14 @@
     $statusTone = OrderLabels::statusTone($order->status);
     $paymentTone = OrderLabels::paymentTone($order->payment_status);
     $isCod = $order->payment_method === 'cod';
-    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe'];
+    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe', 'paytm' => 'Paytm'];
     $isOnline = isset($methodNames[$order->payment_method]);
     $methodLabel = $methodNames[$order->payment_method] ?? OrderLabels::method($order->payment_method);
     $isPaid = $order->payment_status === Order::PAYMENT_PAID;
     $stopped = in_array($order->status, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED], true);
     $awaitsPayment = $isOnline && ! $isPaid && ! $stopped;
     $payUrl = app('router')->has('storefront.order.pay') ? route('storefront.order.pay', $order->order_number) : url('/order/'.$order->order_number.'/pay');
-    $paidOn = $order->paid_at ? \Illuminate\Support\Carbon::parse($order->paid_at)->format('j M Y') : null;
+    $paidOn = $order->paid_at ? \Illuminate\Support\Carbon::parse($order->paid_at)->local()->format('j M Y') : null;
     $codFee = (int) ($order->cod_fee_minor ?? 0);
     $eta = filled($eta ?? null) ? (string) $eta : null;
     $trackUrl = preg_match('#^https?://#i', (string) $order->tracking_url) ? (string) $order->tracking_url : null;
@@ -43,7 +43,7 @@
 
         <div class="sfc-od-head">
             <h1 class="display">Order {{ $order->order_number }}</h1>
-            <div class="sfc-actions"><span class="sf-status {{ $statusTone ? 'sf-status--'.$statusTone : '' }}">{{ OrderLabels::status($order->status) }}</span><span class="muted">Placed {{ $order->created_at->format('j M Y, g:i A') }}</span></div>
+            <div class="sfc-actions"><span class="sf-status {{ $statusTone ? 'sf-status--'.$statusTone : '' }}">{{ OrderLabels::status($order->status) }}</span><span class="muted">Placed {{ $order->created_at->local()->format('j M Y, g:i A') }}</span>@if ($canInvoice ?? false)<a class="sf-link" href="{{ route('storefront.order.invoice', $order->order_number) }}">Invoice</a>@endif</div>
         </div>
 
         <div class="sf-two">
@@ -78,7 +78,7 @@
                                 <div>
                                     <strong>{{ $step['label'] }}</strong>
                                     @if (filled($step['note']))<p>{{ $step['note'] }}</p>@endif
-                                    <span>{{ $step['at'] ? $step['at']->format('j M Y, g:i A') : 'Not yet' }}</span>
+                                    <span>{{ $step['at'] ? $step['at']->local()->format('j M Y, g:i A') : 'Not yet' }}</span>
                                 </div>
                             </li>
                         @endforeach
@@ -153,7 +153,8 @@
                             <div><dt>Shipping</dt><dd class="sfc-free">Free</dd></div>
                         @endif
                         @if ($codFee > 0)<div><dt>Cash on delivery fee</dt><dd>{{ Money::format($codFee) }}</dd></div>@endif
-                        @if ($order->tax_minor > 0)<div><dt>Tax</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
+                        @if ($order->discount_minor > 0)<div><dt>Discount ({{ $order->coupon_code }})</dt><dd>−{{ Money::format($order->discount_minor) }}</dd></div>@endif
+                        @if ($order->tax_minor > 0)<div><dt>GST included</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
                         <div class="total"><dt>Total</dt><dd>{{ Money::format($order->total_minor) }}</dd></div>
                     </dl>
                     @if (! $canReview && ! in_array($order->status, [Order::STATUS_CANCELLED], true))

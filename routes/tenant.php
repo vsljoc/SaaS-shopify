@@ -61,6 +61,9 @@ Route::middleware(['web', 'tenant.runtime'])->prefix('account')->group(function 
     Route::get('/', [StorefrontAuthController::class, 'account'])->name('storefront.account');
     Route::get('/orders', [OrderController::class, 'index'])->name('storefront.orders');
     // Saved addresses, settings, deleting the account (design/notes/ACCOUNT.md).
+    Route::get('/saved', [\App\Http\Controllers\Storefront\WishlistController::class, 'index'])->name('storefront.wishlist');
+    Route::post('/saved', [\App\Http\Controllers\Storefront\WishlistController::class, 'store'])->middleware('throttle:60,1')->name('storefront.wishlist.store');
+    Route::delete('/saved/{productId}', [\App\Http\Controllers\Storefront\WishlistController::class, 'destroy'])->whereNumber('productId')->name('storefront.wishlist.destroy');
     Route::get('/addresses', [AccountController::class, 'addresses'])->name('storefront.addresses');
     Route::get('/addresses/new', [AccountController::class, 'create'])->name('storefront.addresses.create');
     Route::post('/addresses', [AccountController::class, 'store'])->middleware('throttle:30,1')->name('storefront.addresses.store');
@@ -78,12 +81,16 @@ Route::middleware(['web', 'tenant.runtime'])->prefix('account')->group(function 
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->where('token', '[A-Za-z0-9]{20,100}')->name('storefront.password.reset');
     Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:10,1')->name('storefront.password.update');
     Route::get('/orders/{orderNumber}', [OrderController::class, 'show'])->name('storefront.order.show');
+    Route::get('/orders/{orderNumber}/invoice', [OrderController::class, 'invoice'])->name('storefront.order.invoice');
     Route::post('/orders/{orderNumber}/review', [OrderController::class, 'submitReview'])->name('storefront.order.review');
 });
 
 // Payment provider webhooks: no session or CSRF; the store's webhook secret signs them.
 Route::post('/webhooks/payments/{provider}', PaymentWebhookController::class)
-    ->middleware(['tenant.runtime', 'throttle:120,1'])->whereIn('provider', ['razorpay', 'stripe', 'phonepe'])->name('storefront.webhooks.payments');
+    ->middleware(['tenant.runtime', 'throttle:120,1'])->whereIn('provider', \App\Models\Tenant\Order::ONLINE_METHODS)->name('storefront.webhooks.payments');
+// Paytm sends the shopper back with a form: no session or CSRF; Paytm's signature is checked instead.
+Route::post('/order/{orderNumber}/pay/paytm', [PaymentController::class, 'paytm'])
+    ->middleware(['tenant.runtime', 'throttle:60,1'])->name('storefront.order.pay.paytm');
 
 Route::middleware(['web', 'tenant.runtime'])->group(function () {
     Route::get('/cart', [CartController::class, 'index'])->name('storefront.cart');
@@ -100,6 +107,7 @@ Route::middleware(['web', 'tenant.runtime'])->group(function () {
     Route::post('/order/{orderNumber}/pay/razorpay', [PaymentController::class, 'razorpay'])->middleware('throttle:20,1')->name('storefront.order.pay.razorpay');
     Route::get('/order/{orderNumber}/pay/stripe', [PaymentController::class, 'stripe'])->middleware('throttle:20,1')->name('storefront.order.pay.stripe');
     Route::get('/order/{orderNumber}/pay/phonepe', [PaymentController::class, 'phonepe'])->middleware('throttle:20,1')->name('storefront.order.pay.phonepe');
+    Route::get('/order/{orderNumber}/pay/paytm', [PaymentController::class, 'paytmBack'])->middleware('throttle:20,1')->name('storefront.order.pay.paytm.back');
     Route::post('/order/{orderNumber}/pay/switch', [PaymentController::class, 'switch'])->middleware('throttle:20,1')->name('storefront.order.pay.switch');
     Route::post('/order/{orderNumber}/cancel', [PaymentController::class, 'cancel'])->middleware('throttle:10,1')->name('storefront.order.cancel');
 });
@@ -112,6 +120,12 @@ Route::post('/forms/{pageId}/{sectionId}', [LeadController::class, 'store'])
     ->whereNumber('pageId')->where('sectionId', '[A-Za-z0-9_-]{1,40}')
     ->name('tenant.leads.store');
 
+// The blog of a site, and of the platform's own website.
+Route::middleware(['web', \App\Http\Middleware\InitializeSiteOrOwn::class])->controller(\App\Http\Controllers\Storefront\BlogController::class)->group(function () {
+    Route::get('/blog', 'index')->name('tenant.blog');
+    Route::get('/blog/{slug}', 'show')->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('tenant.blog.show');
+});
+
 // Every page visitors can open, for search engines. Answers on every host.
 Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->middleware('throttle:60,1')->name('public.sitemap');
 
@@ -120,3 +134,6 @@ Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->midd
 Route::get('/{slug}', [PublicSiteController::class, 'page'])
     ->where('slug', \App\Site\PageSlugs::PATTERN)
     ->middleware('web')->name('public.page');
+
+// Longer addresses nothing answers to, from a site somebody had before: it may have moved.
+Route::fallback([PublicSiteController::class, 'lost'])->middleware('web')->name('public.lost');

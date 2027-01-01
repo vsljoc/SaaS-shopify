@@ -88,7 +88,7 @@
                 <div>
                     <a href="{{ $statusUrl('confirmed') }}" class="kpi__label">To pack<x-icon name="arrow-right" /></a>
                     <div class="kpi__value {{ $count('confirmed') > 0 ? 'is-due' : '' }}">{{ $count('confirmed') }} <small>{{ $ordersWord($count('confirmed')) }}</small></div>
-                    <div class="kpi__note">{{ $oldest ? 'Confirmed. Oldest placed '.$oldest->format('j M, H:i').'.' : 'Confirmed orders wait here to be packed.' }}</div>
+                    <div class="kpi__note">{{ $oldest ? 'Confirmed. Oldest placed '.$oldest->local()->format('j M, H:i').'.' : 'Confirmed orders wait here to be packed.' }}</div>
                 </div>
                 <div>
                     <a href="{{ $statusUrl('processing') }}" class="kpi__label">To ship<x-icon name="arrow-right" /></a>
@@ -128,7 +128,7 @@
                             @endphp
                             <tr @class(['is-due' => in_array($order->status, ['pending', 'confirmed'], true)])>
                                 <td class="o-num" data-label="Order"><a class="row-link" href="{{ route('admin.orders.show', [$tenant->id, $order->id]) }}">{{ $order->order_number }}</a></td>
-                                <td class="o-date" data-label="Placed">{{ $order->created_at->format('j M, H:i') }}<span>{{ $order->created_at->diffForHumans() }}</span></td>
+                                <td class="o-date" data-label="Placed">{{ $order->created_at->local()->format('j M, H:i') }}<span>{{ $order->created_at->diffForHumans() }}</span></td>
                                 <td class="o-cust" data-label="Customer"><div class="who-cell"><span class="avatar tint-{{ crc32($name) % 6 }}" aria-hidden="true">{{ $initials }}</span><div><strong>{{ $name }}</strong><span>{{ $order->shipping_city ?: '—' }}</span></div></div></td>
                                 <td class="o-items" data-label="Items"><div class="items-cell">@if ($first?->product_image_path)<img src="{{ global_asset('storage/'.$first->product_image_path) }}" alt="" width="32" height="32" loading="lazy">@else<span class="items-ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($first?->product_name ?? '?', 0, 1)) }}</span>@endif<span class="items-cell__text"><span class="num">{{ $units }} {{ $units === 1 ? 'item' : 'items' }}</span>@if ($first)<small>{{ $first->product_name }}{{ $first->variantLabel() !== null ? ', '.$first->variantLabel() : '' }}</small>@endif</span></div></td>
                                 <td class="o-pay" data-label="Payment">@include('admin.orders.partials.payment', ['order' => $order])</td>

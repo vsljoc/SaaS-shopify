@@ -135,6 +135,8 @@ final class ProductFormState
             'status' => (string) $get('status', $product['status'] ?? 'draft'),
             'featured' => (bool) $get('featured', $product['featured'] ?? false),
             'weight_grams' => (string) $get('weight_grams', isset($product['weight_grams']) ? (string) $product['weight_grams'] : ''),
+            'tax_rate' => (string) $get('tax_rate', isset($product['tax_rate']) ? (string) $product['tax_rate'] : ''),
+            'hsn_code' => (string) $get('hsn_code', $product['hsn_code'] ?? ''),
             'options' => $options,
             'has_options' => $usable !== [],
             'variants' => $variants,

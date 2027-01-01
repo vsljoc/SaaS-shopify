@@ -14,7 +14,7 @@
         $isStore ? ['Orders and payment settings', true, true, false] : null,
         ['Invite and remove people', true, false, false],
     ];
-    $day = fn ($at) => $at ? \Illuminate\Support\Carbon::parse($at)->timezone(config('app.timezone'))->format('j M') : '—';
+    $day = fn ($at) => $at ? \Illuminate\Support\Carbon::parse($at)->local()->format('j M') : '—';
     $err = fn (string $field) => $errors->first($field);
 @endphp
 

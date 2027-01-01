@@ -25,6 +25,7 @@ use Illuminate\Support\Str;
  *  on      route names that belong to it, so the menu shows where you are
  *  nav     the 'nav' value of layouts.admin, when it is not the key
  *  can     the gate a person needs
+ *  owner   only for the owner of the site
  *  rule    what this screen keeps right by itself. Write only what the code really does.
  *  words   other words people look for in "Find anything"
  *  jobs    what people do there, for "Find anything": words => route name, with "#part" to open a job of that page
@@ -48,12 +49,18 @@ final class Screens
             'jobs' => ['Connect a marketplace' => 'inventory.channels.index#connect']],
         'orders' => ['area' => 'sell', 'icon' => 'orders', 'route' => 'admin.orders.index', 'tool' => 'orders', 'of' => 'store', 'on' => ['admin.orders.*'],
             'rule' => 'An order that waits for an online payment can’t be shipped before it is paid', 'words' => 'sales ship parcel tracking'],
+        'customers' => ['area' => 'sell', 'icon' => 'user', 'route' => 'sites.customers', 'tool' => 'customers', 'of' => 'store', 'on' => ['sites.customers', 'sites.customers.*'],
+            'words' => 'shoppers buyers people contacts'],
+        'carts' => ['area' => 'sell', 'label' => 'Left carts', 'icon' => 'bag', 'route' => 'sites.carts', 'tool' => 'customers.carts', 'of' => 'store', 'on' => ['sites.carts', 'sites.carts.*'],
+            'rule' => 'Only shoppers who want emails get a reminder, once for each cart', 'words' => 'abandoned cart reminder email recover'],
         'products' => ['area' => 'sell', 'icon' => 'bag', 'route' => 'sites.products', 'tool' => 'products', 'of' => 'store', 'on' => ['sites.products', 'sites.products.*'],
-            'rule' => 'A sale price has to be lower than the price before it, and no two products share a web address', 'words' => 'price variants photos catalogue', 'jobs' => ['Add a product' => 'sites.products.create']],
+            'rule' => 'A sale price has to be lower than the price before it, and no two products share a web address', 'words' => 'price variants photos catalogue', 'jobs' => ['Add a product' => 'sites.products.create', 'Import products from a file' => 'sites.products.import']],
         'categories' => ['area' => 'sell', 'icon' => 'categories', 'route' => 'sites.categories', 'tool' => 'categories', 'of' => 'store', 'on' => ['sites.categories', 'sites.categories.*'], 'jobs' => ['Add a category' => 'sites.categories.create']],
         'collections' => ['area' => 'sell', 'icon' => 'collections', 'route' => 'sites.collections', 'tool' => 'collections', 'of' => 'store', 'on' => ['sites.collections', 'sites.collections.*'], 'jobs' => ['Add a collection' => 'sites.collections.create']],
         'payments' => ['area' => 'sell', 'icon' => 'payments', 'route' => 'admin.payment-settings', 'tool' => 'payments', 'of' => 'store', 'on' => ['admin.payment-settings', 'admin.payment-settings.*'],
-            'rule' => 'Secret keys are stored encrypted and never shown again', 'words' => 'razorpay stripe cash on delivery cod gateway'],
+            'rule' => 'Secret keys are stored encrypted and never shown again', 'words' => 'razorpay stripe phonepe paytm cash on delivery cod gateway refund'],
+        'coupons' => ['area' => 'sell', 'icon' => 'plans', 'route' => 'admin.coupons.index', 'tool' => 'coupons', 'of' => 'store', 'on' => ['admin.coupons.*'],
+            'rule' => 'A code can’t be used more often than you allow', 'words' => 'discount code voucher offer sale free delivery', 'jobs' => ['Add a code' => 'admin.coupons.index#new-coupon']],
         'shipping' => ['area' => 'sell', 'icon' => 'shipping', 'route' => 'admin.shipping-settings', 'tool' => 'shipping', 'of' => 'store', 'on' => ['admin.shipping-settings', 'admin.shipping-settings.*'],
             'words' => 'delivery rates pincode courier'],
 
@@ -61,6 +68,12 @@ final class Screens
             'jobs' => ['Start a store' => 'makecommerce', 'Start a website' => 'makewebsite'], 'jobs_can' => 'provision-tenant'],
         'design' => ['area' => 'sites', 'icon' => 'design', 'route' => 'sites.design', 'tool' => 'design', 'of' => 'site', 'on' => ['sites.design', 'sites.editor', 'sites.editor.*'],
             'rule' => 'Visitors see a change only after you publish it', 'words' => 'editor pages theme template publish colours'],
+        'posts' => ['area' => 'sites', 'icon' => 'templates', 'route' => 'sites.posts', 'tool' => 'posts', 'of' => 'site', 'on' => ['sites.posts', 'sites.posts.*'],
+            'rule' => 'A post with a later day shows itself on that day', 'words' => 'news article write journal', 'jobs' => ['Write a post' => 'sites.posts.create']],
+        'visits' => ['area' => 'sites', 'icon' => 'eye', 'route' => 'sites.visits', 'tool' => 'visits', 'of' => 'site', 'on' => ['sites.visits'],
+            'rule' => 'Nothing about a single visitor is stored', 'words' => 'analytics traffic statistics views'],
+        'live' => ['area' => 'sites', 'icon' => 'globe', 'route' => 'sites.live', 'tool' => 'live', 'of' => 'site', 'on' => ['sites.live', 'sites.live.*'],
+            'rule' => 'An address of your own works only after you proved it is yours', 'words' => 'domain dns www redirect schedule publish later moved'],
         'projects' => ['area' => 'sites', 'icon' => 'projects', 'route' => 'sites.projects', 'tool' => 'projects', 'of' => 'website', 'on' => ['sites.projects', 'sites.projects.*'], 'words' => 'portfolio work', 'jobs' => ['Add a project' => 'sites.projects.create']],
         'hotels' => ['area' => 'sites', 'icon' => 'calendar', 'route' => 'sites.hotels.index', 'tool' => 'hotels', 'of' => 'hotel', 'on' => ['sites.hotels.*'],
             'rule' => 'A room can’t be booked beyond the number you have on any night', 'words' => 'rooms stays guests check-in',
@@ -68,8 +81,15 @@ final class Screens
         'leads' => ['area' => 'sites', 'icon' => 'mail', 'route' => 'sites.leads', 'tool' => 'leads', 'of' => 'site', 'on' => ['sites.leads', 'sites.leads.*'], 'words' => 'messages contact form enquiries'],
         'email' => ['area' => 'sites', 'icon' => 'mail', 'route' => 'sites.email.edit', 'tool' => 'email', 'of' => 'site', 'on' => ['sites.email.*'], 'words' => 'smtp sender'],
         'connections' => ['area' => 'sites', 'icon' => 'chat', 'route' => 'sites.connections.edit', 'tool' => 'connections', 'of' => 'site', 'on' => ['sites.connections.*'], 'words' => 'booking button chatbot'],
+        'business' => ['area' => 'sites', 'label' => 'Business details', 'icon' => 'user', 'route' => 'sites.business', 'of' => 'site', 'on' => ['sites.business', 'sites.business.*'],
+            'rule' => 'An invoice keeps the number and the seller it was made with', 'words' => 'legal terms privacy refund policy gst gstin tax time zone address'],
         'team' => ['area' => 'sites', 'icon' => 'team', 'route' => 'sites.team', 'tool' => 'team', 'of' => 'site', 'on' => ['sites.team', 'sites.team.*', 'sites.invitations.*'],
             'rule' => 'The owner of a site can’t be removed', 'words' => 'people invite members roles access', 'jobs' => ['Invite someone' => 'sites.team#invite']],
+
+        'ownership' => ['area' => 'sites', 'label' => 'Hand over or delete', 'icon' => 'switches', 'route' => 'sites.ownership', 'of' => 'site', 'on' => ['sites.ownership', 'sites.ownership.*'], 'owner' => true,
+            'rule' => 'A deleted site can be brought back for 30 days', 'words' => 'transfer sell remove close owner'],
+        'activity' => ['area' => 'sites', 'label' => 'Activity', 'icon' => 'clock', 'route' => 'sites.activity', 'of' => 'site', 'on' => ['sites.activity'],
+            'rule' => 'Nobody can change or delete a line', 'words' => 'audit log history who changed'],
 
         'calendar' => ['area' => 'talk', 'icon' => 'calendar', 'route' => 'calendar.bookings.index', 'tool' => 'calendar', 'on' => ['calendar.*'], 'nav' => 'calendar*',
             'rule' => 'Taken times, closed days and past times can’t be booked', 'words' => 'meetings appointments booking pages meeting types',
@@ -90,12 +110,18 @@ final class Screens
             'rule' => 'A plan changes only when your wallet can pay for it, so there is never a half-paid plan', 'words' => 'plan subscription invoice renew upgrade'],
         'credits' => ['area' => 'account', 'icon' => 'spark', 'route' => 'ai.usage', 'tool' => 'credits', 'on' => ['ai.usage', 'ai.purchase'], 'nav' => 'ai-usage', 'words' => 'tokens usage buy', 'jobs' => ['Buy AI credits' => 'ai.usage#buy']],
         'mcp' => ['area' => 'account', 'icon' => 'globe', 'route' => 'mcp.index', 'tool' => 'mcp', 'on' => ['mcp.*'], 'words' => 'claude chatgpt keys connect'],
-        'settings' => ['area' => 'account', 'label' => 'Account settings', 'icon' => 'user', 'route' => 'settings.edit', 'on' => ['settings.*'], 'words' => 'password name profile email', 'jobs' => ['Change your password' => 'settings.edit#password-job']],
+        'settings' => ['area' => 'account', 'label' => 'Account settings', 'icon' => 'user', 'route' => 'settings.edit', 'on' => ['settings.*'], 'words' => 'password name profile email two-step 2fa authenticator', 'jobs' => ['Set up two-step sign-in' => 'settings.edit#two-step', 'Change your password' => 'settings.edit#password-job']],
 
         'tools' => ['area' => 'owner', 'label' => 'Sidebar & tools', 'icon' => 'switches', 'route' => 'platform.tools', 'on' => ['platform.tools', 'platform.tools.*'], 'can' => 'manage-billing-catalog',
             'rule' => 'Switching a tool off deletes nothing', 'words' => 'switch on off features'],
         'plans' => ['area' => 'owner', 'icon' => 'plans', 'route' => 'platform.plans.index', 'on' => ['platform.plans.*'], 'can' => 'manage-billing-catalog', 'label' => 'Plans & add-ons', 'words' => 'price limits addons extras', 'jobs' => ['Add a plan' => 'platform.plans.create', 'Add an add-on' => 'platform.plans.addons.create']],
         'payouts' => ['area' => 'owner', 'label' => 'Wallet review', 'icon' => 'payments', 'route' => 'platform.wallet.index', 'on' => ['platform.wallet.*'], 'nav' => 'wallet', 'can' => 'manage-billing-catalog', 'words' => 'withdrawals payouts approve'],
+        'gateways' => ['area' => 'owner', 'label' => 'Payment gateways', 'icon' => 'payments', 'route' => 'platform.gateways', 'on' => ['platform.gateways', 'platform.gateways.*'], 'can' => 'manage-billing-catalog',
+            'rule' => 'Nobody can read saved keys again, and test money can’t reach a customer’s wallet on the live site', 'words' => 'razorpay phonepe paytm stripe keys approval company legal terms privacy refund gstin'],
+        'people' => ['area' => 'owner', 'label' => 'Customers & sites', 'icon' => 'team', 'route' => 'platform.people', 'on' => ['platform.people', 'platform.people.*'], 'can' => 'manage-billing-catalog',
+            'rule' => 'Taking a site offline deletes nothing', 'words' => 'users accounts suspend lock block offline'],
+        'platform-activity' => ['area' => 'owner', 'label' => 'Activity', 'icon' => 'clock', 'route' => 'platform.activity', 'on' => ['platform.activity'], 'can' => 'manage-billing-catalog',
+            'rule' => 'Nobody can change or delete a line', 'words' => 'audit log history who changed signed in'],
         'templates' => ['area' => 'owner', 'label' => 'Templates', 'icon' => 'templates', 'route' => 'platform.templates.index', 'on' => ['platform.templates.*', 'platform.template-categories.*'], 'can' => 'manage-templates', 'words' => 'gallery looks', 'jobs' => ['Add a template' => 'platform.templates.create']],
         'website' => ['area' => 'owner', 'label' => 'Website', 'icon' => 'globe', 'route' => 'platform.website', 'on' => ['platform.website', 'platform.website.*'], 'can' => 'manage-templates', 'words' => 'sales landing pages home seo marketing drafts approve'],
         'providers' => ['area' => 'owner', 'label' => 'AI providers & credits', 'icon' => 'spark', 'route' => 'platform.ai.index', 'on' => ['platform.ai.*', 'platform.editor-ai.*'], 'nav' => 'editor-ai', 'can' => 'super', 'words' => 'models keys openai'],
@@ -208,6 +234,10 @@ final class Screens
             return false;
         }
         if (isset($screen['can']) && ! ($screen['can'] === 'super' ? $user?->isSuperAdmin() : $user?->can($screen['can']))) {
+            return false;
+        }
+
+        if (($screen['owner'] ?? false) && (int) $site?->owner_id !== (int) $user?->getKey()) {
             return false;
         }
 

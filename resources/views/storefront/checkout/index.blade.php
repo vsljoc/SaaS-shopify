@@ -227,6 +227,14 @@
                         </div>
                     </fieldset>
 
+                    @if (($hasCoupons ?? false) || filled(old('coupon')))
+                    <div class="sf-panel" data-coupon>
+                        <label class="sf-label" for="coupon">Discount code <span class="sfc-optional">(optional)</span></label>
+                        <div class="sfc-coupon"><input class="sf-input" id="coupon" name="coupon" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="{{ old('coupon') }}" aria-describedby="coupon-note" @if ($err('coupon')) aria-invalid="true" @endif><button class="sf-btn sf-btn--ghost" type="button" data-coupon-apply hidden>Apply</button></div>
+                        <p class="{{ $err('coupon') || data_get($q, 'coupon_problem') ? 'sf-error' : 'sf-hint' }}" id="coupon-note" data-coupon-note aria-live="polite">{{ $err('coupon') ?: (data_get($q, 'coupon_problem') ?? data_get($q, 'coupon_text') ?? '') }}</p>
+                    </div>
+                    @endif
+
                     <fieldset class="sf-panel sfc-fieldset" id="payment-options" @if ($err('payment_method')) aria-describedby="payment_method-error" @endif>
                         <legend>Payment</legend>
                         @if ($methods->isEmpty())
@@ -268,6 +276,7 @@
                 </ul>
                 <dl class="sf-totals">
                     <div><dt>Subtotal, {{ $units }} {{ Str::plural('item', $units) }}</dt><dd data-quote="subtotal">{{ $subtotalText }}</dd></div>
+                    <div data-quote-row="discount" @if ((int) data_get($q, 'discount', 0) === 0) hidden @endif><dt>Discount</dt><dd data-quote="discount">{{ data_get($q, 'discount_text') }}</dd></div>
                     <div>
                         <dt data-quote="shipping_label">{{ $shippingLabel }}</dt>
                         @if ($q === null)
@@ -282,6 +291,7 @@
                     </div>
                     <div data-quote-row="cod" @if (! ($isCod && $codFee > 0)) hidden @endif><dt>Cash on delivery fee</dt><dd data-quote="cod_fee">{{ data_get($q, 'cod_fee_text') }}</dd></div>
                     <div class="total"><dt>Total</dt><dd data-quote="total">{{ $totalText }}</dd></div>
+                    <div data-quote-row="tax" @if (! data_get($q, 'tax')) hidden @endif><dt>GST included</dt><dd data-quote="tax">{{ data_get($q, 'tax_text') }}</dd></div>
                 </dl>
                 <p class="sfc-eta" data-quote-eta @if (blank($eta)) hidden @endif><span>Delivery</span><strong data-quote="eta">{{ $eta }}</strong></p>
                 <p class="sr-only" aria-live="polite" data-quote-live></p>

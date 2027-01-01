@@ -37,7 +37,7 @@
             <tr>
                 <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.purchases.show', $p->id) }}">{{ $p->number() }}</a><span>{{ $p->supplier->name }}</span></div></div></td>
                 <td data-label="State"><span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></td>
-                <td data-label="{{ $show === 'open' ? 'Arrives' : 'Finished' }}">{{ $show === 'open' ? ($p->expected_on?->format('j M Y') ?? 'Not known') : $p->closed_at?->timezone('Asia/Kolkata')->format('j M Y') }}</td>
+                <td data-label="{{ $show === 'open' ? 'Arrives' : 'Finished' }}">{{ $show === 'open' ? ($p->expected_on?->format('j M Y') ?? 'Not known') : $p->closed_at?->local()->format('j M Y') }}</td>
                 <td class="r" data-label="Pieces">{{ number_format($ordered) }}@if ($here)<div class="hint">{{ number_format($here) }} arrived</div>@endif</td>
                 <td class="r" data-label="Costs">{{ $p->totalMinor() ? Money::format($p->totalMinor(), $p->currency) : '–' }}@if ($p->totalMinor() && $p->lines->whereNull('unit_cost_minor')->isNotEmpty())<div class="hint">Some without a price</div>@endif</td>
             </tr>

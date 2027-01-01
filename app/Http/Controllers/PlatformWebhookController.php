@@ -14,6 +14,9 @@ class PlatformWebhookController extends Controller
 
     public function receive(Request $request, string $provider): JsonResponse
     {
+        if (in_array($provider, ['phonepe', 'paytm'], true)) {
+            return response()->json(['status' => $this->webhooks->notice($provider, $request->getContent(), ['authorization' => (string) $request->header('Authorization', '')])]);
+        }
         $signature = $provider === 'stripe'
             ? (string) $request->header('Stripe-Signature', '')
             : (string) $request->header('X-Razorpay-Signature', '');

@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Studio backup
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/studio-backup
+Nice=10
+TimeoutStartSec=2h

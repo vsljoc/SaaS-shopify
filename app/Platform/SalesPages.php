@@ -34,7 +34,7 @@ final class SalesPages
                 'cta' => 'Start your store', 'h1' => 'An online store at your own address.',
                 'lead' => 'Pick a template, add your products, connect your payment account and take orders. The money goes straight to you.',
                 'hero' => ['store', 'Varnam Handlooms, a store built on the Editorial Boutique template'], 'phone' => ['store-phone', 'The same store on a phone'],
-                'facts' => [['4 ways to pay', 'Razorpay, Stripe, PhonePe and cash on delivery'], ['3 steps', 'to confirm, to pack, to ship: every order has its place'], ['Your account', 'receives the money your buyers pay']],
+                'facts' => [['5 ways to pay', 'Razorpay, Stripe, PhonePe, Paytm and cash on delivery'], ['3 steps', 'to confirm, to pack, to ship: every order has its place'], ['Your account', 'receives the money your buyers pay']],
                 'rows' => [
                     ['Products with variants, stock and drafts', 'Published products show in your shop. Drafts stay private until you publish them.', ['Sizes and colours, each with its own SKU, price and stock', 'Categories, collections and a search your shoppers can use', 'A price and a crossed-out price for offers'], ['products', 'The products list of a store: status, price, variants and stock']],
                     ['Orders, from paid to delivered', 'Every order placed on your store, newest first, sorted into what to confirm, what to pack and what to ship.', ['Mark as shipped with the courier and a tracking link', 'Cash on delivery orders wait for your confirmation', 'An order that waits for an online payment can’t be shipped by mistake'], ['orders', 'The orders desk: to confirm, to pack and to ship']],
@@ -42,7 +42,7 @@ final class SalesPages
                 ],
                 'also_title' => 'Everything a shop needs is included',
                 'also' => [
-                    ['Payments', 'Razorpay, Stripe and PhonePe with your own account, and cash on delivery with a fee and a highest amount.'],
+                    ['Payments', 'Razorpay, Stripe, PhonePe and Paytm with your own account, and cash on delivery with a fee and a highest amount.'],
                     ['Shipping', 'Your own rates by weight, with extras by state and a delivery area by PIN code, or '.$name.'’s rate card.'],
                     ['Shopper accounts', 'Order history, saved addresses and a password reset for your buyers.'],
                     ['Team', 'Invite an admin or staff by email. Remove access in one step.'],

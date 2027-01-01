@@ -8,7 +8,7 @@
     $published = collect($collections)->where('status', 'published')->count();
     $updated = function ($at): string {
         if (! $at) { return '—'; }
-        $t = \Illuminate\Support\Carbon::parse($at)->timezone(config('app.timezone'));
+        $t = \Illuminate\Support\Carbon::parse($at)->local();
         return $t->isToday() ? 'Today, '.$t->format('H:i') : ($t->isYesterday() ? 'Yesterday, '.$t->format('H:i') : $t->format('j M'));
     };
 @endphp

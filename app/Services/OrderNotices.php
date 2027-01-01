@@ -39,7 +39,7 @@ final class OrderNotices
     {
         $currency = (string) ($order->currency ?: 'INR');
         $method = Order::PROVIDER_LABELS[$order->payment_provider ?: $order->payment_method] ?? 'Online payment';
-        $money = ['Products' => $order->subtotal_minor, 'Shipping' => $order->shipping_minor, 'Cash on delivery fee' => $order->cod_fee_minor];
+        $money = ['Products' => $order->subtotal_minor, 'Discount ('.$order->coupon_code.')' => $order->discount_minor, 'Shipping' => $order->shipping_minor, 'Cash on delivery fee' => $order->cod_fee_minor];
         $money = array_map(static fn ($minor): string => Money::format($minor, $currency), array_filter($money, static fn ($minor): bool => (int) $minor > 0))
             + ['Total' => Money::format($order->total_minor, $currency)];
 

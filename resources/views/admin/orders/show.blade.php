@@ -23,7 +23,7 @@
     $isPaid = $order->payment_status === Order::PAYMENT_PAID;
 
     // Payments and shipping (design/notes/PAYMENTS.md §4, §5).
-    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe'];
+    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe', 'paytm' => 'Paytm'];
     $payLabel = $order->payment_method ? ($methodNames[$order->payment_method] ?? OrderLabels::method($order->payment_method)) : '—';
     $awaitsPayment = method_exists($order, 'awaitsPayment') ? $order->awaitsPayment() : false;
     $couriers = $couriers ?? [];
@@ -65,7 +65,8 @@
             <div class="order-meta">
                 @include('admin.orders.partials.status', ['status' => $order->status])
                 <span class="badge {{ $isPaid ? 'badge--ok' : ($order->payment_status === Order::PAYMENT_FAILED ? 'badge--bad' : '') }}">{{ OrderLabels::payment($order->payment_status) }}</span>
-                <span>Placed {{ $order->created_at->format('j M Y, H:i') }} by {{ $name }}</span>
+                <span>Placed {{ $order->created_at->local()->format('j M Y, H:i') }} by {{ $name }}</span>
+                @if ($canInvoice ?? false)<a class="link" href="{{ route('admin.orders.invoice', [$tenant->id, $order->id]) }}">Invoice</a>@endif
             </div>
         </div>
         @if ($primary === Order::STATUS_SHIPPED && $canShip)
@@ -114,7 +115,8 @@
                         <div><dt>Subtotal</dt><dd>{{ $money($order->subtotal_minor) }}</dd></div>
                         <div><dt>Shipping</dt><dd>{{ $money($order->shipping_minor) }}</dd></div>
                         @if ($codFee > 0)<div class="cod-row"><dt>Cash on delivery fee</dt><dd>{{ $money($codFee) }}</dd></div>@endif
-                        <div><dt>Tax</dt><dd>{{ $money($order->tax_minor) }}</dd></div>
+                        @if ($order->discount_minor > 0)<div><dt>Discount ({{ $order->coupon_code }})</dt><dd>−{{ $money($order->discount_minor) }}</dd></div>@endif
+                        @if ($order->tax_minor > 0)<div><dt>GST included</dt><dd>{{ $money($order->tax_minor) }}</dd></div>@endif
                         <div class="grand"><dt>Total</dt><dd>{{ $money($order->total_minor) }}</dd></div>
                     </dl>
                 </div>
@@ -158,7 +160,7 @@
             <section class="panel" aria-labelledby="status-h">
                 <div class="panel__head"><h2 id="status-h">Status</h2></div>
                 <div class="panel__body">
-                    <p class="status-now">@include('admin.orders.partials.status', ['status' => $order->status])since {{ $since->format('j M, H:i') }}</p>
+                    <p class="status-now">@include('admin.orders.partials.status', ['status' => $order->status])since {{ $since->local()->format('j M, H:i') }}</p>
 
                     @if ($next === [])
                         <p class="status-final">{{ OrderLabels::status($order->status) }} orders stay as they are. {{ $firstName }} can see this status on their order page.</p>
@@ -215,7 +217,7 @@
                         <dt>Method</dt><dd>{{ $payLabel }}</dd>
                         <dt>Amount</dt><dd class="num">{{ $money($order->total_minor) }}</dd>
                         @if ($codFee > 0)<dt>Includes</dt><dd><span class="num">{{ $money($codFee) }}</span> cash on delivery fee</dd>@endif
-                        @if ($order->paid_at)<dt>Paid</dt><dd>{{ Carbon::parse($order->paid_at)->format('j M Y, H:i') }}</dd>@endif
+                        @if ($order->paid_at)<dt>Paid</dt><dd>{{ Carbon::parse($order->paid_at)->local()->format('j M Y, H:i') }}</dd>@endif
                         <dt>Reference</dt><dd class="masked">@if ($reference !== '')<span aria-label="Reference ending in {{ substr($reference, -4) }}">{{ $reference }}</span>@else<span class="muted">—</span>@endif</dd>
                     </dl>
                     @if ($awaitsPayment)
@@ -236,7 +238,7 @@
                                     <li>
                                         <div class="attempts__who"><strong>{{ data_get($attempt, 'provider_label') ?: ucfirst((string) data_get($attempt, 'provider', '')) }}</strong><span class="badge {{ $attemptTone[$aStatus] ?? '' }}">{{ $attemptWord[$aStatus] ?? ucfirst($aStatus) }}</span>@if ($aMode === 'test')<span class="badge badge--plain">Test</span>@endif</div>
                                         <span class="attempts__amt">{{ $money(data_get($attempt, 'amount_minor', 0)) }}</span>
-                                        <span class="attempts__sub">{{ collect([$aAt?->format('j M Y, H:i'), $aRef !== '' ? $aRef : null])->filter()->implode(' · ') ?: '—' }}</span>
+                                        <span class="attempts__sub">{{ collect([$aAt?->local()?->format('j M Y, H:i'), $aRef !== '' ? $aRef : null])->filter()->implode(' · ') ?: '—' }}</span>
                                         @if ($aError !== '')<span class="attempts__err">{{ $aError }}</span>@endif
                                     </li>
                                 @endforeach
@@ -254,6 +256,12 @@
                             </form>
                         @endif
                     @endif
+                    @if ($order->canBeRefunded())
+                        <form method="POST" action="{{ route('admin.orders.refund', [$tenant->id, $order->id]) }}" data-confirm="{{ $money($order->total_minor) }} goes back to {{ $firstName }} through {{ $payLabel }}. This can't be taken back. The order and its stock stay as they are." data-confirm-danger data-confirm-title="Refund {{ $order->order_number }}?" data-confirm-ok="Refund {{ $money($order->total_minor) }}" style="margin-top:12px">
+                            @csrf
+                            <button class="btn btn--danger btn--sm" type="submit">Refund {{ $money($order->total_minor) }}</button>
+                        </form>
+                    @endif
                     @error('payment')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
                 </div>
             </section>
@@ -266,7 +274,7 @@
                     @else
                         <ol class="timeline">
                             @foreach ($order->statusHistory as $entry)
-                                <li class="{{ $loop->first ? ($entry->status === Order::STATUS_CANCELLED ? 'is-failed' : 'is-now') : 'is-done' }}"><div><strong>{{ OrderLabels::status($entry->status) }}</strong>@if (filled($entry->note))<span class="note">{{ $entry->note }}</span>@endif<span class="by">{{ $entry->created_at?->format('j M Y, H:i') }} · {{ $entry->changed_by ?: 'Automatic' }}</span></div></li>
+                                <li class="{{ $loop->first ? ($entry->status === Order::STATUS_CANCELLED ? 'is-failed' : 'is-now') : 'is-done' }}"><div><strong>{{ OrderLabels::status($entry->status) }}</strong>@if (filled($entry->note))<span class="note">{{ $entry->note }}</span>@endif<span class="by">{{ $entry->created_at?->local()?->format('j M Y, H:i') }} · {{ $entry->changed_by ?: 'Automatic' }}</span></div></li>
                             @endforeach
                         </ol>
                         <p class="hint">{{ $firstName }} sees these notes on their order page too.</p>

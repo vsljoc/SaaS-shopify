@@ -34,7 +34,9 @@ class AuthController extends Controller
 
     public function normalUserLogin(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserLoginService($request->validated(), $request);
+        if (! $this->authService->normalUserLoginService($request->validated(), $request)) {
+            return redirect()->route('auth.two-step');
+        }
         return redirect()->intended($request->user()->hasVerifiedEmail() ? '/dashboard' : '/email/verify');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse

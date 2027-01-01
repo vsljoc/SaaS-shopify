@@ -6,6 +6,7 @@
     $name = config('platform.name');
     $pages = collect(app(\App\Services\SalesSite::class)->tools())->map(fn ($p) => $p['nav']);
     $links = $pages->put(\App\Platform\SalesPages::ABOUT, 'About');
+    $legal = app(\App\Services\Company::class)->pages();
     $here = trim(request()->path(), '/');
 @endphp
 <!doctype html>
@@ -52,7 +53,7 @@
         <div class="sale-footer__top">
             <div class="sale-footer__name"><a class="wordmark wordmark--light" href="{{ url('/') }}" aria-label="{{ $name }} home">{{ $name }}<i>.</i></a><p>Stores, websites, stock, bookings and chat on your own address.</p></div>
             <div><h2>Tools</h2>@foreach ($pages->except(\App\Platform\SalesPages::ABOUT) as $slug => $label)<a href="{{ url($slug) }}">{{ $label }}</a>@endforeach</div>
-            <div><h2>Company</h2><a href="{{ url(\App\Platform\SalesPages::ABOUT) }}">About</a><a href="{{ url('/') }}#pricing">Plans and prices</a></div>
+            <div><h2>Company</h2><a href="{{ url(\App\Platform\SalesPages::ABOUT) }}">About</a><a href="{{ url('/') }}#pricing">Plans and prices</a>@foreach ($legal as $slug => $label)<a href="{{ url($slug) }}">{{ $label }}</a>@endforeach</div>
             <div><h2>Account</h2>@auth<a href="{{ route('sites.index') }}">Your sites</a>@else<a href="{{ route('login') }}">Log in</a><a href="{{ route('auth.register.show') }}">Create an account</a>@endauth</div>
         </div>
         <p class="sale-footer__meta">© {{ now()->year }} {{ $name }} · Prices in rupees</p>

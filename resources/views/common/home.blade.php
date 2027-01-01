@@ -72,6 +72,7 @@
                         <li>
                             <span class="todo__text"><b>{{ $site->store_name }}</b><small>{{ $kind($site) }} · {{ $site->platform_host }}</small></span>
                             @if ($site->status === 'provisioning_failed') <span class="badge badge--bad">Setup failed</span>
+                            @elseif (in_array($site->status, ['suspended', 'closed'], true)) <span class="badge badge--warn">{{ $site->status === 'closed' ? 'Deleted' : 'Offline' }}</span>
                             @elseif ($site->status !== 'active') <span class="badge badge--info">Setting up</span>
                             @elseif ($f) <span class="badge {{ $f['published'] ? 'badge--ok' : 'badge--warn' }}">{{ $f['published'] ? 'Live' : 'Not published' }}</span>
                             @endif

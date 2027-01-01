@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Paying for an order in one go. What the wallet has is used first; the rest is paid at Razorpay, goes into the wallet
+ * Paying for an order in one go. What the wallet has is used first; the rest is paid at a payment gateway, goes into the wallet
  * like any other deposit, and the order is carried out from there. So a payment is never lost: if the order cannot be
  * carried out any more, the money is in the wallet.
  *
@@ -46,7 +46,7 @@ final class PlanCheckout
      * @param  array<string, int>  $wanted
      * @return array{invoice: object}|array{pay: array<string, mixed>}
      */
-    public function start(User $buyer, object $workspace, string $plan, string $interval, array $wanted, string $reference, int $shown): array
+    public function start(User $buyer, object $workspace, string $plan, string $interval, array $wanted, string $reference, int $shown, ?string $provider = null): array
     {
         if ((int) $workspace->owner_id !== (int) $buyer->id) {
             throw ValidationException::withMessages(['plan' => 'Only the workspace owner can change its plan.']);
@@ -64,7 +64,7 @@ final class PlanCheckout
             throw ValidationException::withMessages(['plan' => 'Your wallet needs '.WalletBilling::money($short).' more, and paying here is not possible right now.']);
         }
 
-        return ['pay' => $this->payment($buyer, $workspace->id, $quote, $reference, max(self::LEAST, $short))];
+        return ['pay' => $this->payment($buyer, $workspace->id, $quote, $reference, max(self::LEAST, $short), $provider)];
     }
 
     /** What is left of a period is counted by the hour: a page that was opened just before the hour still counts. @param array<string, int> $wanted */
@@ -80,18 +80,18 @@ final class PlanCheckout
     }
 
     /** @param array<string, mixed> $quote @return array<string, mixed> */
-    private function payment(User $buyer, string $workspace, array $quote, string $reference, int $amount): array
+    private function payment(User $buyer, string $workspace, array $quote, string $reference, int $amount, ?string $provider): array
     {
         $row = $this->db()->table('billing_checkouts')->where('id', $reference)->first();
         if ($row && ($row->workspace_id !== $workspace || (int) $row->user_id !== (int) $buyer->id || $row->status !== 'open')) {
             throw ValidationException::withMessages(['plan' => 'Reload the page and try again.']);
         }
         // The same order again, after the payment window was closed: go on with the payment that was started.
-        if ($row && json_decode($row->quote, true) == json_decode((string) json_encode($quote), true) && ($pay = json_decode($row->payment, true))['amount'] === $amount) {
+        if ($row && json_decode($row->quote, true) == json_decode((string) json_encode($quote), true) && ($pay = json_decode($row->payment, true))['amount'] === $amount && in_array($provider, [null, $pay['provider'] ?? 'razorpay'], true) && $this->fresh($row->deposit_id)) {
             return $pay;
         }
         try {
-            $pay = $this->wallet->startDeposit($buyer, $amount, self::LEAST, self::MOST);
+            $pay = $this->wallet->startDeposit($buyer, $amount, self::LEAST, self::MOST, $provider);
         } catch (ValidationException $e) {
             throw ValidationException::withMessages(['plan' => $e->getMessage()]);
         }
@@ -101,6 +101,20 @@ final class PlanCheckout
         ]);
 
         return $pay;
+    }
+
+    /** A payment page of Paytm or PhonePe closes after a while; then the order needs a new one. */
+    private function fresh(string $deposit): bool
+    {
+        $row = $this->db()->table('wallet_deposits')->where('id', $deposit)->first(['provider', 'created_at', 'status']);
+
+        return $row !== null && $row->status === 'pending' && ($row->provider === 'razorpay' || \Illuminate\Support\Carbon::parse($row->created_at)->gt(now()->subMinutes(12)));
+    }
+
+    /** The order that waits for a deposit, if there is one. */
+    public function waitingFor(string $deposit): ?object
+    {
+        return $this->db()->table('billing_checkouts')->where('deposit_id', $deposit)->first();
     }
 
     /** The buyer comes back from the payment window. @param array<string, string> $response */

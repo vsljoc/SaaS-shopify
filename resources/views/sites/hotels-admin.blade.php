@@ -54,6 +54,16 @@
         @endif
     </section>
 
+    <section class="sheet cal-sheet" aria-labelledby="home-title">
+        <div class="cal-head"><h2 id="home-title">Home page</h2><span class="hint">{{ $ownHome ? 'Your own page' : 'Ready-made' }}</span></div>
+        <p class="hint">The ready-made page lists your locations and rooms with a booking form. With your own page you decide what is on it, in Design; link to <strong>/stays</strong>, where your rooms and the booking form always are.</p>
+        <form method="POST" action="{{ route('sites.hotels.home', $site->id) }}">@csrf @method('PUT')
+            <input type="hidden" name="home" value="{{ $ownHome ? 'ready' : 'own' }}">
+            <div class="cal-hook__actions"><button class="btn btn--secondary">{{ $ownHome ? 'Use the ready-made page' : 'Use my own page' }}</button>@tool('design')<a class="btn btn--secondary" href="{{ route('sites.design', $site->id) }}">Open Design</a>@endtool</div>
+        </form>
+    </section>
+
+
     @foreach ($locations as $location)
         <section class="sheet cal-sheet" aria-labelledby="location-title-{{ $location->id }}">
             <div class="cal-head">

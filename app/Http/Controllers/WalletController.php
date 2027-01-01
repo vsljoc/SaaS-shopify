@@ -29,7 +29,7 @@ final class WalletController extends Controller
         $account = $this->wallet->account($request->user());
         $db = \Illuminate\Support\Facades\DB::connection(config('tenancy.database.central_connection'));
         return view('common.wallet', [
-            'account' => $account, 'closing' => $this->wallet->closing($request->user()->id), 'takesDeposits' => $this->wallet->takesDeposits(),
+            'account' => $account, 'closing' => $this->wallet->closing($request->user()->id), 'takesDeposits' => $this->wallet->takesDeposits(), 'ways' => $this->wallet->waysToPay($request->user()),
             'deposits' => $db->table('wallet_deposits')->where('user_id', $request->user()->id)->latest()->limit(20)->get(),
             'withdrawals' => $db->table('wallet_withdrawals')->where('user_id', $request->user()->id)->latest()->limit(20)->get(),
         ]);
@@ -37,8 +37,12 @@ final class WalletController extends Controller
 
     public function deposit(Request $request): RedirectResponse
     {
-        $data = $request->validate(['amount' => ['required', 'regex:/^\d{1,6}(\.\d{1,2})?$/']]);
-        $checkout = $this->wallet->startDeposit($request->user(), Rupees::toMinor($data['amount']));
+        $data = $request->validate(['amount' => ['required', 'regex:/^\d{1,6}(\.\d{1,2})?$/'], 'provider' => ['nullable', 'in:'.implode(',', array_keys(\App\Payments\Gateways::PROVIDERS))]]);
+        $checkout = $this->wallet->startDeposit($request->user(), Rupees::toMinor($data['amount']), provider: $data['provider'] ?? null);
+        if (isset($checkout['go'])) {
+            return redirect()->to($checkout['go']);
+        }
+
         return back()->with('wallet_checkout', $checkout);
     }
 

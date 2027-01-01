@@ -137,6 +137,8 @@ class SiteProductRequest extends CatalogueRequest
             'status' => ['required', 'in:draft,published'],
             'featured' => ['nullable', 'boolean'],
             'weight_grams' => ['nullable', 'integer', 'min:1', 'max:100000'],
+            'tax_rate' => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Gst::RATES)],
+            'hsn_code' => ['nullable', 'string', 'regex:/^(?:[0-9]{4}|[0-9]{6}|[0-9]{8})$/'],
             'sku' => ['nullable', 'string', 'max:64', 'regex:'.self::SKU_PATTERN],
             'stock_quantity' => $this->hasOptions() ? ['nullable'] : ['required', 'integer', 'min:0', 'max:1000000'],
             'stock_was' => ['nullable', 'integer', 'min:0'],
@@ -245,6 +247,7 @@ class SiteProductRequest extends CatalogueRequest
     {
         return [
             'name.required' => 'Give the product a name.',
+            'hsn_code.regex' => 'An HSN code has 4, 6 or 8 digits.',
             'name.max' => 'Keep the name to 160 characters.',
             'short_description.max' => 'Keep the short description to 300 characters.',
             'description.required' => 'Write a short description.',
@@ -370,6 +373,8 @@ class SiteProductRequest extends CatalogueRequest
             'compare_at_minor' => isset($d['compare_at']) && $d['compare_at'] !== '' ? Rupees::toMinor((string) $d['compare_at']) : null,
             'status' => $d['status'],
             'featured' => $this->boolean('featured'),
+            'tax_rate' => isset($d['tax_rate']) && $d['tax_rate'] !== '' ? (int) $d['tax_rate'] : null,
+            'hsn_code' => ($d['hsn_code'] ?? null) ?: null,
             'weight_grams' => isset($d['weight_grams']) && $d['weight_grams'] !== '' ? (int) $d['weight_grams'] : null,
             'options' => $options,
             'variants' => $rows,
@@ -394,6 +399,7 @@ class SiteProductRequest extends CatalogueRequest
                 'compare_at' => $this->has('compare_at'),
                 'featured' => $this->has('featured') || $this->has('featured_sent'),
                 'weight' => $this->has('weight_grams'),
+                'tax' => $this->has('tax_rate'),
             ],
         ];
     }

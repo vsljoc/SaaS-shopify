@@ -21,6 +21,7 @@
     @can('manage-billing-catalog')<a class="btn" href="{{ route('platform.plans.index') }}">Make plans</a>@endcan</div>
 @else
 <form class="co" method="POST" action="{{ route('billing.checkout.pay', ['workspace' => $workspace->id]) }}" data-checkout data-interval="{{ $interval }}" data-reference="{{ $reference }}">
+    @if ($errors->any())<p class="co-alert" role="alert">{{ $errors->first() }}</p>@elseif (session('status'))<p class="co-alert co-alert--info" role="status">{{ session('status') }}</p>@endif
     <script type="application/json" data-state>@json($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE)</script>
     <div class="co-main">
         <div class="co-head">
@@ -100,9 +101,10 @@
         <h2 id="co-order">Your order</h2>
         <ul role="list" class="co-lines" data-lines></ul>
         <p class="co-total"><span>To pay now</span><b data-total aria-live="polite">₹0</b></p>
-        <p class="co-alert" data-no-card hidden>@can('manage-billing-catalog')UPI and card payments are not set up yet: the server needs the Razorpay keys (RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET). Until then only the wallet can pay.@else Paying by UPI or card is not possible right now, and your wallet does not have enough. Please try again later.@endcan</p>
+        <p class="co-alert" data-no-card hidden>@can('manage-billing-catalog')UPI and card payments are not set up yet: enter your keys under <a class="link" href="{{ route('platform.gateways') }}">Payment gateways</a>. Until then only the wallet can pay.@else Paying by UPI or card is not possible right now, and your wallet does not have enough. Please try again later.@endcan</p>
         @if ($state['closing'])<p class="co-alert">You asked to close your wallet, so nothing can be bought until that is settled.</p>@endif
         <p class="co-alert" data-error role="alert" hidden></p>
+        @include('billing.partials.ways')
         <button class="btn btn--action btn--lg btn--block" data-pay disabled><span>Pay</span></button>
         <noscript><p class="co-alert">Switch on JavaScript in your browser to pay.</p></noscript>
         <p class="co-say" data-say role="status"></p>

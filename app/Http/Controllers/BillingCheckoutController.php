@@ -63,7 +63,7 @@ final class BillingCheckoutController extends Controller
             'workspace' => $workspace, 'workspaces' => $this->credits->workspaces($r->user())->where('owner_id', $r->user()->id)->values(),
             'plans' => $shown, 'chosen' => $chosen, 'interval' => $interval, 'sub' => $sub,
             'works' => $works = $this->works($shown), 'free' => $this->free($works),
-            'addons' => $this->shelf($workspace->id, $categories, $sub),
+            'addons' => $this->shelf($workspace->id, $categories, $sub), 'ways' => $this->wallet->waysToPay($r->user()),
             'state' => $this->state($r, $workspace->id, $shown, $sub), 'reference' => (string) Str::uuid(),
         ])->header('Cache-Control', 'no-store, private');
     }
@@ -73,11 +73,11 @@ final class BillingCheckoutController extends Controller
         $workspace = $this->workspace($r);
         $d = $r->validate([
             'plan' => ['required', 'uuid'], 'interval' => ['required', Rule::in(array_keys(WalletBilling::INTERVALS))], 'reference' => ['required', 'uuid'],
-            'due' => ['required', 'integer'], 'addons' => ['sometimes', 'array', 'max:60'], 'addons.*' => ['integer', 'min:0', 'max:1000'],
+            'due' => ['required', 'integer'], 'provider' => ['nullable', Rule::in(array_keys(\App\Payments\Gateways::PROVIDERS))], 'addons' => ['sometimes', 'array', 'max:60'], 'addons.*' => ['integer', 'min:0', 'max:1000'],
         ]);
         $wanted = array_filter($d['addons'] ?? [], static fn ($many, $id): bool => Str::isUuid($id), ARRAY_FILTER_USE_BOTH);
         try {
-            $result = $this->checkout->start($r->user(), $workspace, $d['plan'], $d['interval'], $wanted, $d['reference'], (int) $d['due']);
+            $result = $this->checkout->start($r->user(), $workspace, $d['plan'], $d['interval'], $wanted, $d['reference'], (int) $d['due'], $d['provider'] ?? null);
         } catch (ValidationException $e) {
             // With fresh numbers the page can go on without being loaded again.
             $categories = $this->billing->categories($workspace->id);
@@ -86,6 +86,10 @@ final class BillingCheckoutController extends Controller
         }
         if (isset($result['invoice'])) {
             return response()->json(['done' => route('billing.checkout.done', $result['invoice']->id)]);
+        }
+
+        if (isset($result['pay']['go'])) {
+            return response()->json(['go' => $result['pay']['go']]);
         }
 
         return response()->json(['pay' => [

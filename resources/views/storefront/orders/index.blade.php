@@ -29,7 +29,7 @@
                                     @php($units = (int) $order->units)
                                     <tr>
                                         <td><a href="{{ route('storefront.order.show', $order->order_number) }}">{{ $order->order_number }}</a></td>
-                                        <td data-label="Placed">{{ $order->created_at->format('j M Y') }}</td>
+                                        <td data-label="Placed">{{ $order->created_at->local()->format('j M Y') }}</td>
                                         <td data-label="Status"><span class="sf-status {{ $tone ? 'sf-status--'.$tone : '' }}">{{ OrderLabels::status($order->status) }}</span></td>
                                         <td class="r" data-label="Items">{{ $units }} {{ Str::plural('item', $units) }}</td>
                                         <td class="r" data-label="Total">{{ Money::format($order->total_minor) }}</td>

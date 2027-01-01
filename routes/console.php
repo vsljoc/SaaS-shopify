@@ -181,3 +181,18 @@ Artisan::command('mcp:prune', function (\App\Services\Mcp\McpKeys $keys, \App\Se
     $this->info('Deleted '.$keys->prune().' lines of what connected AI apps did and '.$signIn->prune().' ended sign-in records.');
 })->purpose('Delete the activity of connected AI apps past its retention period, and ended sign-in codes and tokens');
 Schedule::command('mcp:prune')->dailyAt('03:50')->withoutOverlapping();
+Schedule::call(fn () => app(\App\Services\AuditLog::class)->prune())->name('audit:prune')->dailyAt('03:55')->withoutOverlapping();
+Schedule::command('sites:remove-deleted')->dailyAt('04:10')->withoutOverlapping();
+Schedule::command('carts:remind')->hourlyAt(25)->withoutOverlapping();
+Artisan::command('sites:publish-planned', fn () => $this->info(app(\App\Services\SitePublishing::class)->due().' sites published.'))->purpose('Publish sites whose chosen time has come');
+Schedule::command('sites:publish-planned')->everyMinute()->withoutOverlapping();
+Artisan::command('domains:check', fn () => $this->info(app(\App\Services\SiteDomains::class)->checkAll().' addresses checked.'))->purpose('Look again at the addresses customers brought');
+Schedule::command('domains:check')->everyTenMinutes()->withoutOverlapping();
+// Read by deploy/hosterdaddy/site-domains.sh, which makes the certificates.
+Artisan::command('domains:leading-here', function (): void {
+    foreach (app(\App\Services\SiteDomains::class)->leadingHere() as $name) {
+        $this->line($name);
+    }
+})->purpose('List the proved addresses that lead to this server');
+Artisan::command('ai:index-meaning', fn () => $this->info(app(\App\Services\Ai\KnowledgeMeaning::class)->index().' texts prepared.'))->purpose('Prepare published knowledge for the search by meaning');
+Schedule::command('ai:index-meaning')->everyMinute()->withoutOverlapping();

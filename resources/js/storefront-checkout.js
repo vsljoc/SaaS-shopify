@@ -41,6 +41,9 @@
     const field = (name) => (summary ? $('[data-quote="' + name + '"]', summary) : null);
     const methodInputs = () => $$('input[name="payment_method"]', form);
     const method = () => { const c = methodInputs().find((i) => i.checked); return c ? c.value : ''; };
+    const coupon = $('[name="coupon"]', form);
+    const couponNote = $('[data-coupon-note]', form);
+    const code = () => (coupon ? coupon.value.replace(/\s+/g, '').toUpperCase() : '');
     let quote = null;
     let controller = null;
     let timer = 0;
@@ -73,6 +76,16 @@
       if (codRow) codRow.hidden = !showCod;
       setText(field('cod_fee'), q.cod_fee_text || '');
       setText(field('total'), q.total_text || '');
+      [['discount', q.discount], ['tax', q.tax]].forEach(([name, amount]) => {
+        const row = $('[data-quote-row="' + name + '"]', summary);
+        if (row) row.hidden = !(Number(amount) > 0);
+        setText(field(name), q[name + '_text'] || '');
+      });
+      if (couponNote && announce) {
+        setText(couponNote, q.coupon_problem || (q.coupon ? q.coupon_text + ' is taken off.' : ''));
+        couponNote.className = q.coupon_problem ? 'sf-error' : 'sf-hint';
+        if (q.coupon_problem) coupon.setAttribute('aria-invalid', 'true'); else coupon.removeAttribute('aria-invalid');
+      }
 
       if (etaBox) {
         const showEta = !!q.deliverable && !!q.eta;
@@ -128,6 +141,7 @@
         state: state ? state.value : '',
         pincode: pin ? pin.value.replace(/\s+/g, '') : '',
         method: method(),
+        coupon: code(),
       });
       const key = params.toString();
       if (key === lastKey) { render(quote, false); return; }
@@ -157,6 +171,15 @@
       timer = window.setTimeout(request, delay);
     }
 
+    const applyCoupon = $('[data-coupon-apply]', form);
+    if (coupon && applyCoupon) {
+      applyCoupon.hidden = false;
+      // Without a whole PIN code yet, the code is checked when the order is placed.
+      const ask = () => { if (pinReady()) schedule(0); else setText(couponNote, 'Enter your PIN code first, then we check the code.'); };
+      applyCoupon.addEventListener('click', ask);
+      coupon.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+      coupon.addEventListener('change', ask);
+    }
     if (state) state.addEventListener('change', () => schedule(0));
     if (pin) {
       pin.addEventListener('input', () => { if (/^\d{6}$/.test(pin.value.replace(/\s+/g, ''))) schedule(350); });
@@ -184,7 +207,7 @@
       // The server's quote was worked out for data-quote-method; ask again when another method is chosen.
       const quotedFor = summary ? (summary.dataset.quoteMethod || '') : '';
       if (quotedFor === method()) {
-        lastKey = new URLSearchParams({ state: state ? state.value : '', pincode: pin ? pin.value.replace(/\s+/g, '') : '', method: method() }).toString();
+        lastKey = new URLSearchParams({ state: state ? state.value : '', pincode: pin ? pin.value.replace(/\s+/g, '') : '', method: method(), coupon: code() }).toString();
       }
       render(quote, false);
       if (quotedFor !== method()) schedule(0);

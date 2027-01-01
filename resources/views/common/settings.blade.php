@@ -87,5 +87,6 @@
                 </form>
             </div>
         </section>
+        @include('common.partials.two-step')
     </div>
 @endsection

@@ -213,6 +213,8 @@ class SiteProductRepository
                     'status' => (string) $p->status,
                     'featured' => (bool) $p->featured,
                     'weight_grams' => $p->weight_grams !== null ? (int) $p->weight_grams : null,
+                    'tax_rate' => $p->tax_rate !== null ? (int) $p->tax_rate : null,
+                    'hsn_code' => $p->hsn_code,
                     'stock_quantity' => (int) $p->stock_quantity,
                     'image_path' => $p->image_path,
                     'tags' => is_array($p->tags) ? $p->tags : [],
@@ -377,6 +379,10 @@ class SiteProductRepository
         }
         if ($sent['weight'] ?? false) {
             $product->weight_grams = $d['weight_grams'] ?? null;
+        }
+        if ($sent['tax'] ?? false) {
+            $product->tax_rate = $d['tax_rate'] ?? null;
+            $product->hsn_code = $d['hsn_code'] ?? null;
         }
         if ($sent['tags']) {
             $product->tags = array_values($d['tags'] ?? []);

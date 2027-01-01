@@ -20,6 +20,14 @@
     if ($ctx->isStore() && ! ($ctx->demo || $ctx->editing || $ctx->preview)) {
         $items[] = ['label' => 'Your account', 'href' => $ctx->pageUrl('account'), 'current' => false, 'children' => []];
     }
+    // Terms, privacy, refunds, delivery and contact, once the owner entered who runs the site.
+    if (! ($ctx->demo || $ctx->editing || $ctx->preview)) {
+        foreach (app(\App\Services\SiteBusiness::class)->pages() as $slug => $label) {
+            if (! in_array($ctx->pageUrl($slug), array_column($items, 'href'), true)) {
+                $items[] = ['label' => $label, 'href' => $ctx->pageUrl($slug), 'current' => false, 'children' => []];
+            }
+        }
+    }
     $email = V::email($settings['email']);
     $tel = V::tel($settings['phone']);
     $networks = ['instagram' => 'Instagram', 'facebook' => 'Facebook', 'x' => 'X', 'youtube' => 'YouTube', 'linkedin' => 'LinkedIn', 'pinterest' => 'Pinterest', 'whatsapp' => 'WhatsApp', 'behance' => 'Behance', 'dribbble' => 'Dribbble'];

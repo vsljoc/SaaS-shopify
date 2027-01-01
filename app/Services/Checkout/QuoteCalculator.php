@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Checkout;
 
+use App\Models\Tenant\Coupon;
 use App\Repositories\PlatformSettingsRepository;
 use App\Repositories\StoreSettingsRepository;
 use App\Shipping\IndianStates;
@@ -29,13 +30,15 @@ class QuoteCalculator
 
     private ?array $platform = null;
 
+    private int|false|null $taxRate = false;
+
     public function __construct(
         private readonly StoreSettingsRepository $settings,
         private readonly PlatformSettingsRepository $platformSettings,
     ) {}
 
     /** @param Collection<int, CartLine>|array<int, CartLine> $lines */
-    public function quote(Collection|array $lines, ?string $state, ?string $pincode, ?string $method): Quote
+    public function quote(Collection|array $lines, ?string $state, ?string $pincode, ?string $method, ?string $code = null, ?int $customerId = null): Quote
     {
         $lines = collect($lines);
         $shipping = $this->shipping();
@@ -76,20 +79,31 @@ class QuoteCalculator
             $cost = 0;
         }
 
+        [$coupon, $couponProblem] = $this->coupon($code, $subtotal, $customerId);
+        $discount = $coupon?->discount($subtotal) ?? 0;
+        if ($coupon?->kind === 'shipping') {
+            $cost = 0;
+        }
+
         $codReason = match (true) {
             ! $cod['enabled'] => 'Cash on delivery is not offered by this store.',
             $problem !== null => $problem,
-            $cod['max_order_minor'] !== null && $subtotal + $cost > $cod['max_order_minor'] => 'Cash on delivery is available on orders up to '.Money::format($cod['max_order_minor']).'.',
+            $cod['max_order_minor'] !== null && $subtotal - $discount + $cost > $cod['max_order_minor'] => 'Cash on delivery is available on orders up to '.Money::format($cod['max_order_minor']).'.',
             default => null,
         };
         $codFee = $method === 'cod' && $codReason === null ? $codFeeRate : 0;
+
+        $rate = $this->taxRate();
+        $tax = $rate === null ? null : OrderTax::share($lines->mapWithKeys(static fn (CartLine $line): array => [$line->item->id ?? spl_object_id($line) => [
+            'minor' => $line->totalMinor(), 'rate' => (int) ($line->product?->tax_rate ?? $rate),
+        ]])->all(), $discount, $cost + $codFee);
 
         return new Quote(
             subtotal: $subtotal,
             shipping: $cost,
             shippingLabel: $label,
             codFee: $codFee,
-            total: $subtotal + $cost + $codFee,
+            total: $subtotal - $discount + $cost + $codFee,
             eta: $eta,
             deliverable: $problem === null,
             problem: $problem,
@@ -97,7 +111,31 @@ class QuoteCalculator
             codReason: $codReason,
             mode: $shipping['mode'],
             weightGrams: $grams,
+            discount: $discount,
+            coupon: $coupon,
+            couponProblem: $couponProblem,
+            tax: $tax['tax'] ?? null,
+            taxLines: $tax['lines'] ?? [],
         );
+    }
+
+    /** @return array{0: ?Coupon, 1: ?string} the coupon when it counts, else why not */
+    private function coupon(?string $code, int $subtotal, ?int $customerId): array
+    {
+        $code = Coupon::plain($code);
+        if ($code === '') {
+            return [null, null];
+        }
+        $coupon = Coupon::query()->where('code', mb_substr($code, 0, 30))->first();
+        $problem = $coupon === null ? 'We don’t know this code. Check the spelling.' : $coupon->problem($subtotal, $customerId);
+
+        return $problem === null ? [$coupon, null] : [null, $problem];
+    }
+
+    /** The store's usual GST rate, or null when it does not charge GST. */
+    public function taxRate(): ?int
+    {
+        return $this->taxRate === false ? $this->taxRate = \App\Services\SiteBusiness::taxRate($this->settings->readCurrentTenant(\App\Services\SiteBusiness::KEY)) : $this->taxRate;
     }
 
     public function shipping(): array
@@ -118,6 +156,7 @@ class QuoteCalculator
     /** For tests and previews: use these documents instead of reading them. */
     public function using(?array $shipping = null, ?array $cod = null, ?array $platform = null): self
     {
+        $this->taxRate = null;
         $this->shipping = $shipping !== null ? ShippingSettings::normalise($shipping) : $this->shipping;
         $this->cod = $cod !== null ? ShippingSettings::normaliseCod($cod) : $this->cod;
         $this->platform = $platform !== null ? PlatformShipping::normalise($platform) : $this->platform;

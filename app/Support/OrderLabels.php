@@ -47,6 +47,7 @@ final class OrderLabels
         'razorpay' => 'Razorpay',
         'stripe' => 'Stripe',
         'phonepe' => 'PhonePe',
+        'paytm' => 'Paytm',
     ];
 
     public static function status(?string $status): string

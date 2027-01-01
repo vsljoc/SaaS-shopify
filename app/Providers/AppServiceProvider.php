@@ -30,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Site\Sections\MediaLookup::class, \App\Repositories\SiteMediaRepository::class);
         // Which tools are on is read once per request or queued job.
         $this->app->scoped(\App\Services\ToolSwitches::class);
+        $this->app->scoped(\App\Services\Company::class);
+        $this->app->scoped(\App\Services\SiteBusiness::class);
+        $this->app->scoped(\App\Support\Clock::class);
         // The platform's own website is looked up once per request or queued job.
         $this->app->scoped(\App\Services\OwnSite::class);
         // Remembers which products changed until their channels are told.
@@ -43,6 +46,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Any date as people read it on their site: $order->created_at->local()->format('j M, H:i').
+        foreach ([\Carbon\Carbon::class, \Carbon\CarbonImmutable::class] as $date) {
+            $date::macro('local', function () {
+                return $this->copy()->setTimezone(app(\App\Support\Clock::class)->zone());
+            });
+        }
+
         // Tenancy rewrites asset() to per-tenant storage on site hosts; built CSS/JS are global.
         \Illuminate\Support\Facades\Vite::createAssetPathsUsing(static fn (string $path, ?bool $secure = null): string => global_asset($path));
         // @tool('calendar') … @endtool: only while the tool is on (Platform → Sidebar & tools).
@@ -55,10 +65,17 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Model::preventLazyLoading();
+        \Illuminate\Pagination\Paginator::defaultView('partials.pager');
+        \Illuminate\Pagination\Paginator::defaultSimpleView('partials.pager');
         // A shopper's session remembers their password fingerprint from sign-in (StorefrontSessionGuard).
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, static function (\Illuminate\Auth\Events\Login $event): void {
             if ($event->guard === 'storefront' && method_exists($event->user, 'sessionFingerprint') && request()->hasSession()) {
                 request()->session()->put(\App\Http\Middleware\StorefrontSessionGuard::KEY, $event->user->sessionFingerprint());
+            }
+        });
+        \Illuminate\Support\Facades\Event::listen([\Illuminate\Auth\Events\Login::class, \Illuminate\Auth\Events\Logout::class], static function (object $event): void {
+            if ($event->guard === 'web' && $event->user instanceof User) {
+                app(\App\Services\AuditLog::class)->add($event instanceof \Illuminate\Auth\Events\Login ? 'account.sign-in' : 'account.sign-out', $event instanceof \Illuminate\Auth\Events\Login ? 'Signed in' : 'Signed out', user: $event->user);
             }
         });
         RateLimiter::for('central-login', static function (Request $request): array {

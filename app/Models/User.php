@@ -37,6 +37,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'two_step_on_at' => 'datetime',
+        'suspended_at' => 'datetime',
         'password' => 'hashed',
         'addons' => 'array', // Cast JSON to array automatically
     ];
@@ -49,6 +51,8 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password',
         'remember_token',
+        'two_step_secret',
+        'two_step_codes',
     ];
 
     /**

@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly test that the Studio backup can be restored
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/studio-restore-check
+Nice=10
+TimeoutStartSec=3h

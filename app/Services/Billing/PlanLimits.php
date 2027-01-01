@@ -28,7 +28,7 @@ use Illuminate\Validation\ValidationException;
  */
 final class PlanLimits
 {
-    public const KEYS = ['products.count', 'storage.media_bytes', 'staff.seats', 'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect'];
+    public const KEYS = ['products.count', 'storage.media_bytes', 'staff.seats', 'inventory.marketplaces', 'inventory.orders', 'inventory.places', 'inventory.purchases', 'mcp.connect', 'domains.custom'];
 
     /** The first one is always there, so nobody can remove it to make room. */
     public const ALWAYS_ONE = ['staff.seats', 'inventory.places'];
@@ -43,6 +43,7 @@ final class PlanLimits
         'inventory.places' => ['place to keep stock', 'places to keep stock', 'Remove one'],
         'inventory.purchases' => ['purchase order', 'purchase orders', ''],
         'mcp.connect' => ['Connect AI', 'Connect AI', ''],
+        'domains.custom' => ['address of your own', 'addresses of your own', 'Remove one'],
         'storage.media_bytes' => ['', 'pictures', 'Delete pictures you do not use'],
     ];
 
@@ -97,6 +98,7 @@ final class PlanLimits
                 ->where('counted', true)->where('ordered_at', '>=', now()->startOfMonth())->count(),
             // Without any place everything is in one.
             'inventory.places' => max(1, $this->db()->table('inv_places')->where('workspace_id', $workspace)->whereNull('removed_at')->count()),
+            'domains.custom' => $this->db()->table('site_domains')->whereIn('tenant_id', $this->db()->table('tenants')->where('workspace_id', $workspace)->select('id'))->count(),
             default => 0,
         };
     }
@@ -214,7 +216,7 @@ final class PlanLimits
     /** Sites of this person without a current plan, oldest first. One that could not be set up does not count. @return list<object> */
     private function freeSites(User $owner): array
     {
-        $sites = $this->db()->table('tenants')->where('owner_id', $owner->getKey())->where('status', '<>', 'provisioning_failed')->orderBy('created_at')->orderBy('id')->get(['id', 'store_name', 'workspace_id']);
+        $sites = $this->db()->table('tenants')->where('owner_id', $owner->getKey())->whereNotIn('status', ['provisioning_failed', 'closed'])->orderBy('created_at')->orderBy('id')->get(['id', 'store_name', 'workspace_id']);
         $paid = $this->subscriptions($sites->pluck('workspace_id')->filter()->all());
 
         return $sites->reject(static fn (object $site): bool => isset($paid[$site->workspace_id]))->values()->all();

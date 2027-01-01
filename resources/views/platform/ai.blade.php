@@ -11,7 +11,7 @@
     $twice = $workspaces->countBy('name');
 @endphp
 @section('content')
-<div class="page-head"><div><h1>AI providers &amp; credits</h1><p>The keys and models behind every assistant and the editor, what they cost your customers, and the credits you give.</p></div>@tool('credits')<a class="btn btn--secondary" href="{{ route('ai.usage') }}">Usage history</a>@endtool</div>
+<div class="page-head"><div><h1>AI providers &amp; credits</h1><p>The keys and models behind every assistant and the editor, what they cost your customers, and the credits you give.</p></div><a class="btn btn--secondary" href="{{ route('platform.ai.books') }}">Check the bill</a>@tool('credits')<a class="btn btn--secondary" href="{{ route('ai.usage') }}">Usage history</a>@endtool</div>
 @include('partials.old-input') @include('partials.form-errors', ['form' => null])
 @if ($legacy)
 <section class="sheet cal-sheet ai-next"><h2>There is a key from the old editor settings</h2><p>Bring it over once. It is not shown, and it stays off until you set its prices and switch it on.</p><form method="POST" action="{{ route('platform.ai.import') }}">@csrf<button class="btn">Bring the key over</button></form></section>

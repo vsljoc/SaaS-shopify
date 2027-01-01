@@ -50,6 +50,7 @@ class OrderController extends Controller
             'customer' => $customer,
             'timeline' => $this->orders->timeline($order),
             'eta' => $this->eta(),
+            'canInvoice' => app(\App\Services\InvoiceService::class)->possible($order),
             'canReview' => $this->reviews->canReview($order),
             'ratings' => $this->reviews->ratingsFor($customer, $order),
         ]);
@@ -67,6 +68,16 @@ class OrderController extends Controller
             'customer' => $customer,
             'eta' => $this->eta(),
         ]);
+    }
+
+    public function invoice(string $orderNumber, \App\Services\InvoiceService $invoices): Response|RedirectResponse
+    {
+        $customer = Auth::guard('storefront')->user();
+        if (! $customer) {
+            return redirect()->route('storefront.login');
+        }
+
+        return response()->view('storefront.orders.invoice', $invoices->of($this->orders->find($customer, $orderNumber)) + ['back' => route('storefront.order.show', $orderNumber)]);
     }
 
     public function submitReview(SubmitReviewRequest $request, string $orderNumber): RedirectResponse

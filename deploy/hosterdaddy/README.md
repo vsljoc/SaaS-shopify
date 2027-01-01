@@ -230,9 +230,7 @@ certbot renew --dry-run
 ```
 
 The restricted token must remain available for renewal. A wildcard covers one
-subdomain level only. Customer-owned domains need their own validated DNS records,
-Nginx host configuration and certificate; this profile does not automate arbitrary
-custom-domain onboarding. Another DNS provider needs its corresponding Certbot
+subdomain level only. Customers' own domains get their certificates from section 11. Another DNS provider needs its corresponding Certbot
 DNS plugin; HTTP challenges cannot issue wildcard certificates.
 
 ## 6. Install services and perform the first release
@@ -351,11 +349,38 @@ bash /srv/studio/app/deploy/hosterdaddy/backup.sh
 The root-only backup contains a PostgreSQL custom dump of **all tenant schemas**,
 the storage directory, and `.env` including APP_KEY. Only directories with a
 `COMPLETE` marker represent successful backups. Copy the backup off-server over
-SSH to protected/encrypted storage. Backups on the same VPS do not protect against
-server loss. Arrange daily off-server backups and periodically rehearse restores;
-database-only live backups do not guarantee consistency with simultaneous uploads.
-Monitor disk space and retain, for example, seven local copies after confirming
-off-server copies; the script does not silently delete backups.
+SSH to protected/encrypted storage, or let the script do it (below). Backups on the same VPS do not protect against
+server loss. Monitor disk space: without `KEEP` (below) no backup is ever deleted.
+
+### Every night, by itself
+
+```bash
+install -m 750 -o root -g root /srv/studio/app/deploy/hosterdaddy/backup.sh /usr/local/sbin/studio-backup
+install -m 750 -o root -g root /srv/studio/app/deploy/hosterdaddy/restore-check.sh /usr/local/sbin/studio-restore-check
+cp /srv/studio/app/deploy/hosterdaddy/studio-{backup,restore-check}.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now studio-backup.timer studio-restore-check.timer
+systemctl start studio-backup && studio-restore-check
+```
+
+The backup runs at 21:30 UTC while the site stays open: the database is one consistent
+moment, uploads are copied a moment later. Every Saturday the newest backup is restored
+into a database of its own, counted and dropped again; it needs free disk space of the
+size of your database. Both results are shown in Studio under *Activity* of the platform.
+
+Settings are in `/etc/studio-backup.conf` (owner root, mode 600), all optional:
+
+```bash
+KEEP=14                                  # older complete backups are deleted for good
+OFFSITE_HOST=backup@other-server         # copy each backup to another server
+OFFSITE_DIR=/backups/studio              # a folder that exists there
+OFFSITE_KEY_FILE=/root/.secrets/studio-backup.key
+```
+
+For the copy, install `gpg`, put a long random password in the key file (mode 600) and
+**keep it somewhere else too**: without it nobody can open the copy. Root's SSH key must be
+allowed on the other server, and its host key accepted once. To open a copy:
+`gpg --decrypt studio-DATE.tar.gpg | tar -x`. Old copies over there are yours to remove.
 
 Update code while maintenance is on and workers are stopped:
 
@@ -459,13 +484,15 @@ PHP/PostgreSQL upgrades need maintenance planning across all projects.
 ## 10. Automatic deploys from `main` (GitHub Actions)
 
 After the first manual release works (sections 1–7), every push or merge to `main`
-runs `.github/workflows/deploy.yml`. It builds the frontend on GitHub, uploads it,
+runs `.github/workflows/deploy.yml`. It first runs every test on PHP 8.3 and PostgreSQL
+(`tests.yml`, which also runs for other branches and pull requests); when one fails,
+nothing is deployed. Then it builds the frontend on GitHub, uploads it,
 and runs `auto-deploy.sh` on the VPS, which: turns maintenance on, stops workers,
 takes a backup, fast-forwards to the pushed commit, runs `release.sh`, restarts
 services and turns maintenance off. If it fails before migrating, the previous
 release comes back up; if it fails during release, the site stays in maintenance
 for you to fix (see section 8). Each deploy adds a backup in `/var/backups/studio`;
-the deploy refuses to run with under 5 GB free, so prune old copies periodically.
+the deploy refuses to run with under 5 GB free, so set `KEEP` (section 8) or prune old copies.
 
 On the VPS, as root:
 
@@ -506,6 +533,32 @@ require your approval), and add these environment secrets:
 Optionally add an environment **variable** `APP_URL` (e.g. `https://studio.yourdomain.com`)
 so the workflow checks `/up` after deploying. Then delete the private key file from
 your computer, and test with Actions → Deploy to VPS → Run workflow.
+
+## 11. Customers' own addresses
+
+Customers can bring a domain (*Address and publishing* of a site). Studio asks for a TXT
+record that proves the domain is theirs and for an A record that leads here. The script
+below then gets a certificate and tells Nginx to answer. Set `SITE_SERVER_IPS` in `.env`
+to the public IPv4 of this server, and rebuild the config cache. As root:
+
+```bash
+install -m 644 -o root -g root /srv/studio/app/deploy/hosterdaddy/studio-app.snippet.conf /etc/nginx/snippets/studio-app.conf
+install -m 750 -o root -g root /srv/studio/app/deploy/hosterdaddy/site-domains.sh /usr/local/sbin/studio-domains
+install -d -m 755 /etc/nginx/studio-domains
+echo 'include /etc/nginx/studio-domains/*.conf;' > /etc/nginx/conf.d/studio-domains.conf
+nginx -t && systemctl reload nginx
+cp /srv/studio/app/deploy/hosterdaddy/studio-domains.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now studio-domains.timer
+journalctl -u studio-domains --since '10 minutes ago'
+```
+
+Certbot needs an account first; section 5 made one. Test with one domain of your own before
+you offer this to customers. An address that another project in `sites-enabled` answers is
+never taken over. When a domain no longer leads here, its file moves to
+`/etc/nginx/studio-domains-off`; remove its certificate with
+`certbot delete --cert-name studio-site-THE.DOMAIN`, or its renewal reports an error.
+Run the two `install` lines again whenever those files change.
 
 ## References
 

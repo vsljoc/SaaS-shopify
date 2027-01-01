@@ -13,7 +13,7 @@ class ChatPlayground
 {
     use AiDatabase;
 
-    public function __construct(private KnowledgeService $knowledge, private AiCredits $credits, private AiPlans $plans, private AiProviderClient $client) {}
+    public function __construct(private KnowledgeService $knowledge, private AiCredits $credits, private AiPlans $plans, private AiProviderClient $client, private KnowledgeMeaning $meaning) {}
 
     /** What a reply is. Only an answer states facts, and only an answer needs quotes from the sources. */
     public const KINDS = ['answer', 'greeting', 'clarify', 'booking', 'person', 'unknown'];
@@ -36,7 +36,7 @@ class ChatPlayground
         abort_unless((! $visitor && $user->isSuperAdmin()) || $this->plans->limit($a->workspace_id, 'ai.storefront_chatbot') > 0, 422, 'Chatbot testing is unavailable on this workspace plan.');
         // A follow-up such as "and for two people?" is searched together with the visitor's previous message.
         $previous = collect($history)->where('role', 'visitor')->last()['text'] ?? '';
-        $sources = KnowledgeMatch::pick($this->knowledge->publishedQuery($user, $id, $audience === 'public'), $question, (string) $previous);
+        $sources = KnowledgeMatch::pick($this->knowledge->publishedQuery($user, $id, $audience === 'public'), $question, (string) $previous, $this->meaning);
         if ($sources && ($a->share_contact ?? false) && mb_strlen(trim((string) $a->contact)) >= 8) {
             // The owner chose to give these out, so they can be quoted like any published source.
             $sources[] = ['source_id' => 'contact', 'version_id' => null, 'title' => 'Contact details', 'text' => trim($a->contact)];
@@ -87,9 +87,10 @@ class ChatPlayground
         return ['quote' => $token, 'maximum_credits' => AiCredits::display($routing['maximum']), 'source_count' => count($ctx['sources']), 'expires_in' => 300];
     }
 
+    /** The quotes come before the answer, so they are checked before a visitor sees its first word (draft()). */
     public static function schema(): array
     {
-        return ['type' => 'object', 'properties' => ['answered' => ['type' => 'boolean'], 'kind' => ['type' => 'string', 'enum' => self::KINDS], 'answer' => ['type' => 'string'], 'citations' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['source_id' => ['type' => 'string'], 'quote' => ['type' => 'string']], 'required' => ['source_id', 'quote'], 'additionalProperties' => false]]], 'required' => ['answered', 'kind', 'answer', 'citations'], 'additionalProperties' => false];
+        return ['type' => 'object', 'properties' => ['answered' => ['type' => 'boolean'], 'kind' => ['type' => 'string', 'enum' => self::KINDS], 'citations' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['source_id' => ['type' => 'string'], 'quote' => ['type' => 'string']], 'required' => ['source_id', 'quote'], 'additionalProperties' => false]], 'answer' => ['type' => 'string']], 'required' => ['answered', 'kind', 'citations', 'answer'], 'additionalProperties' => false];
     }
 
     private function validateAnswer(array $answer, array $sources): ?array
@@ -123,12 +124,34 @@ class ChatPlayground
         return ['answered' => true, 'kind' => 'answer', 'answer' => $answer['answer'], 'citations' => $citations];
     }
 
+    /**
+     * The part of an unfinished answer that may be shown: nothing until the quotes before it are complete and really
+     * are in the sources. Null while there is nothing to show.
+     *
+     * @param list<array<string, mixed>> $sources
+     */
+    public function draft(string $json, array $sources): ?string
+    {
+        if (preg_match('/\A(.*?)"answer"\s*:\s*"((?:[^"\\\\]++|\\\\.)*+)/s', $json, $m) !== 1) {
+            return null;
+        }
+        $before = json_decode(rtrim($m[1], ", \n\r\t").'}', true);
+        // Half a \u1234 pair at the end waits for its other half.
+        $text = json_decode('"'.preg_replace('/\\\\u[dD][89abAB][0-9a-fA-F]{2}\z/', '', $m[2]).'"');
+        if (! is_array($before) || ! array_key_exists('citations', $before) || ! is_string($text) || trim($text) === '') {
+            return null;
+        }
+        $checked = $this->validateAnswer(['answer' => $text] + $before, $sources);
+
+        return ($checked['answered'] ?? false) ? $text : null;
+    }
+
     private function abstain(string $kind = 'unknown'): array
     {
         return ['answered' => false, 'kind' => $kind, 'answer' => 'I do not have enough published information to answer that question.', 'citations' => []];
     }
 
-    public function visitorAnswer(VisitorChatContext $visitor, string $question, string $key, array $history = []): array
+    public function visitorAnswer(VisitorChatContext $visitor, string $question, string $key, array $history = [], ?\Closure $writing = null): array
     {
         $user = $visitor->owner();
         $id = $visitor->deployment->assistant_id;
@@ -136,10 +159,10 @@ class ChatPlayground
         $old = $this->db()->table('ai_requests')->where(['account_id' => $account->id, 'user_id' => $user->id, 'idempotency_key' => $key])->exists();
         $quote = $old ? '' : $this->quote($user, $id, $question, 'public', $visitor, $history)['quote'];
 
-        return $this->answer($user, $id, $question, 'public', $key, $quote, $visitor, $history);
+        return $this->answer($user, $id, $question, 'public', $key, $quote, $visitor, $history, $writing);
     }
 
-    public function answer(User $user, string $id, string $question, string $audience, string $key, string $token, ?VisitorChatContext $visitor = null, array $history = []): array
+    public function answer(User $user, string $id, string $question, string $audience, string $key, string $token, ?VisitorChatContext $visitor = null, array $history = [], ?\Closure $writing = null): array
     {
         $started = microtime(true);
         $ctx = $this->context($user, $id, $question, $audience, $visitor, $history);
@@ -174,7 +197,13 @@ class ChatPlayground
                 $current = $this->context($user, $id, $question, $audience, $visitor, $history);
                 abort_unless($current['state'] === $ctx['state'] && $current['prompt'] === $ctx['prompt'], 409, 'Knowledge changed before provider processing. Estimate again.');
                 abort_unless($this->db()->table('ai_models')->where('id', $route->id)->where('enabled', true)->exists(), 409, 'Model settings changed. Estimate again.');
-                $result = $this->client->structured($route, $ctx['prompt'], self::INSTRUCTIONS, self::schema());
+                $shown = 0.0;
+                $result = $this->client->structured($route, $ctx['prompt'], self::INSTRUCTIONS, self::schema(), true, $writing === null ? null : function (string $json) use ($ctx, $writing, &$shown): void {
+                    if (microtime(true) - $shown >= 0.3 && ($text = $this->draft($json, $ctx['sources'])) !== null) {
+                        $shown = microtime(true);
+                        $writing($text);
+                    }
+                });
                 $answer = isset($result['plan']) ? $this->validateAnswer($result['plan'], $ctx['sources']) : null;
                 $error = $result['error'] ?? ($answer ? null : 'invalid_citations');
                 $this->db()->table('ai_attempts')->insert(['request_id' => $request->id, 'model_id' => $route->id, 'status' => $error ?? 'completed', 'input_tokens' => $result['usage']['input'] ?? null, 'output_tokens' => $result['usage']['output'] ?? null, 'created_at' => now()]);

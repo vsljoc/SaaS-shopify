@@ -11,7 +11,7 @@
     $updated = function ($at): string {
         if (! $at) { return '—'; }
         // Raw column value: the tenant connection is closed by now, so the date cast cannot run.
-        $t = \Illuminate\Support\Carbon::parse($at, 'UTC')->timezone(config('app.timezone'));
+        $t = \Illuminate\Support\Carbon::parse($at, 'UTC')->local();
         return $t->isToday() ? 'Today, '.$t->format('H:i') : ($t->isYesterday() ? 'Yesterday, '.$t->format('H:i') : $t->format('j M'));
     };
 @endphp

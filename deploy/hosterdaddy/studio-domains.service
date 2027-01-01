@@ -1,0 +1,10 @@
+[Unit]
+Description=Certificates for customers' own addresses
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/studio-domains
+Nice=10
+TimeoutStartSec=30min

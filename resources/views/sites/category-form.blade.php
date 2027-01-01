@@ -21,7 +21,7 @@
         'image_media_id' => 'Tile picture', 'image_file' => 'Tile picture', 'banner_media_id' => 'Banner', 'banner_file' => 'Banner',
         'seo_title' => 'Page title', 'seo_description' => 'Search description', 'move_to' => 'Move its products to', 'category' => 'Category'];
     $currentPath = $editing ? ($byId[$category['id']]['path'] ?? $category['slug']) : null;
-    $updated = $editing && ! empty($category['updated_at']) ? \Illuminate\Support\Carbon::parse($category['updated_at'])->timezone(config('app.timezone')) : null;
+    $updated = $editing && ! empty($category['updated_at']) ? \Illuminate\Support\Carbon::parse($category['updated_at'])->local() : null;
     $title = $editing ? $category['name'] : 'Add category';
     $parentTrail = $editing && $category['parent_id'] ? implode(' › ', $byId[$category['parent_id']]['trail'] ?? []) : null;
     $moveTargets = $editing ? $tree->filter(fn ($c) => $c['id'] !== $category['id']) : collect();

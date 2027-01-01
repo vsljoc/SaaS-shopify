@@ -38,7 +38,7 @@
                                     @php($tone = OrderLabels::statusTone($order->status))
                                     <tr>
                                         <td><a href="{{ route('storefront.order.show', $order->order_number) }}">{{ $order->order_number }}</a></td>
-                                        <td data-label="Placed">{{ $order->created_at->format('j M Y') }}</td>
+                                        <td data-label="Placed">{{ $order->created_at->local()->format('j M Y') }}</td>
                                         <td data-label="Status"><span class="sf-status {{ $tone ? 'sf-status--'.$tone : '' }}">{{ OrderLabels::status($order->status) }}</span></td>
                                         <td class="r" data-label="Total">{{ Money::format($order->total_minor) }}</td>
                                     </tr>
@@ -55,7 +55,7 @@
                             <div><dt>Name</dt><dd>{{ $customer->name }}</dd></div>
                             <div><dt>Email</dt><dd class="sfc-wrap-any">{{ $customer->email }}</dd></div>
                             <div><dt>Phone</dt><dd>@if (filled($customer->phone)){{ $customer->phone }}@else<span class="sfc-dash" aria-label="Not given">—</span>@endif</dd></div>
-                            <div><dt>Member since</dt><dd>{{ $customer->created_at?->format('M Y') ?? '—' }}</dd></div>
+                            <div><dt>Member since</dt><dd>{{ $customer->created_at?->local()?->format('M Y') ?? '—' }}</dd></div>
                         </dl>
                     </section>
                     <section class="sf-panel" aria-labelledby="address-title">

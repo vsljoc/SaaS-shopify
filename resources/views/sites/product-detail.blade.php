@@ -144,6 +144,8 @@
                 @endunless
                 <button class="sf-btn" type="submit" data-cat-add @disabled($addDisabled)>{{ $addLabel }}</button>
             </form>
+            <form class="cat-save" method="POST" action="{{ route('storefront.wishlist.store') }}">@csrf<input type="hidden" name="product_id" value="{{ $product->id }}"><button class="sf-link" type="submit">Save for later</button></form>
+            @if (session('success'))<p class="sf-alert sf-alert--ok" role="status">{{ session('success') }}</p>@endif
             <p class="sf-error cat-buyerr" id="buy-error" data-cat-error role="alert" @if (! $buyError) hidden @endif>{{ $buyError }}</p>
             @endif
             @if ($canBuy && $soldOut && filled($content['contact_email'] ?? null))
@@ -177,7 +179,7 @@
                         <span class="sfc-rating" style="--r:{{ (int) $review->rating }}" role="img" aria-label="Rated {{ (int) $review->rating }} out of 5"></span>
                         @if (filled($review->title))<h3>{{ $review->title }}</h3>@endif
                         @if (filled($review->body))<p>{{ $review->body }}</p>@endif
-                        <p class="sfc-fine">{{ $review->customer->name ?? 'Customer' }} · {{ $review->created_at->format('M Y') }}@if ($review->is_verified_purchase) · Verified purchase @endif</p>
+                        <p class="sfc-fine">{{ $review->customer->name ?? 'Customer' }} · {{ $review->created_at->local()->format('M Y') }}@if ($review->is_verified_purchase) · Verified purchase @endif</p>
                     </li>
                 @endforeach
             </ol>

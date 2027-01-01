@@ -22,9 +22,17 @@ class InitializeActiveTenant
     public function handle(Request $request, Closure $next): Response
     {
         try {
-            $this->tenancy->initialize($this->activeTenant($request->getHost()));
+            $site = $this->activeTenant($request->getHost());
+            if ($site->status === \App\Services\SiteLifecycle::SUSPENDED) {
+                return response()->view('errors.site-offline', [], 503, ['Retry-After' => '86400', 'Cache-Control' => 'no-store']);
+            }
+            // A site with an address of its own is at home there; orders on their way back from a payment stay where they began.
+            if ($site->main_domain && $request->getHost() === $site->platform_host && $request->isMethodSafe() && ! $request->is('order/*', 'webhooks/*', '_custom-code/*')) {
+                return new \Illuminate\Http\RedirectResponse('https://'.$site->main_domain.$request->getRequestUri(), 302);
+            }
+            $this->tenancy->initialize($site);
 
-            return $next($request);
+            return app(\App\Services\SiteTraffic::class)->after($site, $request, $next($request));
         } finally {
             if ($this->tenancy->initialized) {
                 $this->tenancy->end();
@@ -41,7 +49,7 @@ class InitializeActiveTenant
             abort(404);
         }
 
-        abort_unless($tenant->status === 'active', 404);
+        abort_unless(in_array($tenant->status, ['active', \App\Services\SiteLifecycle::SUSPENDED], true), 404);
 
         return $tenant;
     }

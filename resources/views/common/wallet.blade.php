@@ -22,7 +22,7 @@
     <div><dt>Balance</dt><dd>{{ $inr((int) $account->balance_minor) }}</dd></div>
 </dl>
 @tool('wallet.deposit')
-<section class="sheet" id="add-money" data-job="Add money" data-job-note="You have {{ $inr((int) $account->balance_minor) }} in your wallet" data-then="Razorpay opens, and you pay there|Your balance changes when Razorpay confirms the payment">
+<section class="sheet" id="add-money" data-job="Add money" data-job-note="You have {{ $inr((int) $account->balance_minor) }} in your wallet" data-then="The payment page opens, and you pay there|Your balance changes when the payment is confirmed">
     <h2 data-job-hide>Add money</h2>
     @if ($closing || ! $takesDeposits)<x-needs :items="array_values(array_filter([$closing ? ['ok' => false, 'text' => 'You asked to close this wallet, so nothing can be added.'] : null, $takesDeposits ? null : ['ok' => false, 'text' => 'Adding money is not possible right now: the platform has no payment account yet. Ask its administrator.']]))" />@endif
     <form method="POST" action="{{ route('wallet.deposit') }}">@csrf
@@ -31,7 +31,8 @@
             <div class="input-affix"><span class="affix">₹</span><input class="input" id="deposit-amount" name="amount" type="number" inputmode="decimal" min="100" max="100000" step="0.01" required data-miss="How much would you like to add?" data-low="At least ₹100" data-high="₹1,00,000 at most in one payment"></div>
             <p class="hint">From ₹100 to ₹1,00,000. @if ($account->balance_minor < $account->security_fee_minor)The first {{ $inr($account->security_fee_minor - $account->balance_minor) }} fill up the security hold and can't be spent.@endif</p></div>
         </div>
-        <div class="form-actions"><button class="btn" type="submit">Pay with Razorpay</button></div>
+        @include('billing.partials.ways')
+        <div class="form-actions"><button class="btn" type="submit">{{ count($ways) === 1 ? 'Pay with '.reset($ways) : 'Go and pay' }}</button></div>
     </form>
 </section>
 @endtool
@@ -74,7 +75,7 @@
         new Razorpay({
             key: @json($checkout['key']), amount: @json($checkout['amount']), currency: 'INR',
             order_id: @json($checkout['order_id']), name: @json(config('platform.name')),
-            description: 'Wallet deposit', handler: function () { location.href = @json(route('wallet.index')); }
+            description: 'Wallet deposit', handler: function (paid) { location.href = @json(route('payments.back', $checkout['deposit'])) + '?' + new URLSearchParams(paid); }
         }).open();
     </script>
 @endif

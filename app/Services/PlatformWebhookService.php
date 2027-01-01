@@ -6,19 +6,23 @@ namespace App\Services;
 
 use App\Billing\PlatformWebhookSignatures;
 use App\Repositories\PlatformWebhookRepository;
+use App\Payments\GatewayException;
+use App\Payments\GatewayResult;
 use App\Services\Billing\PlanCheckout;
+use App\Services\Billing\PlatformGateways;
 use JsonException;
 
 class PlatformWebhookService
 {
-    public function __construct(private readonly PlatformWebhookRepository $events) {}
+    public function __construct(private readonly PlatformWebhookRepository $events, private readonly PlatformGateways $gateways) {}
 
     public function receive(string $provider, string $rawBody, string $signature,
         ?string $razorpayEventId = null): string
     {
         abort_unless(in_array($provider, ['stripe', 'razorpay'], true), 404);
         abort_if(strlen($rawBody) > 262144, 413);
-        $secret = config('platform_billing.'.$provider.'.webhook_secret');
+        $gateway = $this->gateways->all()->get($provider);
+        $secret = $gateway?->webhook_secret ?: config('platform_billing.'.$provider.'.webhook_secret');
         abort_unless(is_string($secret) && $secret !== '', 503);
 
         $verified = $provider === 'stripe'
@@ -45,7 +49,36 @@ class PlatformWebhookService
             // A plan that waited for this payment starts now, even when the buyer closed the page.
             app(PlanCheckout::class)->finishOrder((string) data_get($payload, 'payload.payment.entity.order_id'));
         }
+        if ($provider === 'stripe' && $gateway?->webhook_secret && str_starts_with($type, 'checkout.session.')) {
+            $this->arrived('stripe', rescue(fn () => PlatformGateways::make($gateway)->webhook($rawBody, ['stripe-signature' => $signature])));
+        }
 
         return $result;
+    }
+
+    /** PhonePe and Paytm: the gateway checks who sent it. @param array<string, string> $headers */
+    public function notice(string $provider, string $rawBody, array $headers): string
+    {
+        abort_if(strlen($rawBody) > 262144, 413);
+        $gateway = $this->gateways->all()->get($provider);
+        abort_unless($gateway !== null, 503);
+        try {
+            $arrived = PlatformGateways::make($gateway)->webhook($rawBody, $headers);
+        } catch (GatewayException) {
+            abort(400);
+        }
+        // These two number no events: the same words are the same event.
+        $result = $this->events->record($provider, hash('sha256', $rawBody), 'payment', $rawBody);
+        $this->arrived($provider, $arrived);
+
+        return $result;
+    }
+
+    private function arrived(string $provider, ?GatewayResult $result): void
+    {
+        if ($result?->paid) {
+            app(WalletService::class)->credit($provider, $result);
+            app(PlanCheckout::class)->finishOrder($result->gatewayOrderId);
+        }
     }
 }

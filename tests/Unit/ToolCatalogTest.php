@@ -22,6 +22,12 @@ final class ToolCatalogTest extends TestCase
         'calendar.payments.webhook', 'calendar.payments.retry-refund', 'calendar.feed', 'calendar.connections.destroy',
         // Parts used by several screens of a site.
         'sites.provisioning', 'sites.preview', 'sites.media.*', 'sites.samples.*', 'sites.editor.products',
+        // The law and payment gateways ask for these.
+        'sites.business', 'sites.business.*', 'sites.activity',
+        // A site belongs to its owner, whatever is switched off.
+        'sites.ownership', 'sites.ownership.*', 'handover.*',
+        // A payment somebody has started, for the wallet or a plan, can always be finished.
+        'payments.*',
     ];
 
     public function test_every_entry_is_complete(): void

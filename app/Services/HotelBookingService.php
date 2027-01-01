@@ -28,6 +28,18 @@ class HotelBookingService
             && in_array((string) $site->template_key, self::TEMPLATE_KEYS, true);
     }
 
+    /** Did the owner choose their own home page from the editor? The rooms are at /stays then. Inside the site's tenant context. */
+    public static function ownHome(): bool
+    {
+        return (bool) (app(\App\Repositories\StoreSettingsRepository::class)->readCurrentTenant('hotel_home')['own'] ?? false);
+    }
+
+    public function setHome(User $actor, Tenant $site, bool $own): void
+    {
+        $this->ensureManager($actor, $site);
+        app(\App\Repositories\StoreSettingsRepository::class)->write($site, 'hotel_home', ['own' => $own]);
+    }
+
     public function ensureManager(User $actor, Tenant $site): void
     {
         abort_unless(self::isHotelSite($site) && $actor->can('manage', $site), 404);

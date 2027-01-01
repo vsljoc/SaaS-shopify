@@ -3,7 +3,7 @@
     store-pay--failed.html.
     Needs $order; $payment {provider, provider_label, status (created|paid|failed|cancelled), error};
     $razorpay null | {key, order_id, amount, currency, name, description, prefill {name, email, contact},
-    callback_url}; $redirectUrl (Stripe/PhonePe: POST here to go to the gateway); $otherMethods list of
+    callback_url}; $redirectUrl (Stripe/PhonePe/Paytm: POST here to go to the gateway); $otherMethods list of
     {key, label, note} to switch to (POST storefront.order.pay.switch, payment_method); cancel posts
     storefront.order.cancel. Razorpay Checkout.js loads only here (resources/js/storefront-checkout.js).
 --}}
@@ -131,7 +131,8 @@
                         <div><dt>Subtotal</dt><dd>{{ Money::format($order->subtotal_minor) }}</dd></div>
                         <div><dt>Shipping</dt><dd @if ((int) $order->shipping_minor === 0) class="sfc-free" @endif>{{ (int) $order->shipping_minor === 0 ? 'Free' : Money::format($order->shipping_minor) }}</dd></div>
                         @if ($codFee > 0)<div><dt>Cash on delivery fee</dt><dd>{{ Money::format($codFee) }}</dd></div>@endif
-                        @if ($order->tax_minor > 0)<div><dt>Tax</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
+                        @if ($order->discount_minor > 0)<div><dt>Discount ({{ $order->coupon_code }})</dt><dd>−{{ Money::format($order->discount_minor) }}</dd></div>@endif
+                        @if ($order->tax_minor > 0)<div><dt>GST included</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
                         <div class="total"><dt>Total</dt><dd>{{ $amount }}</dd></div>
                     </dl>
                 </div>

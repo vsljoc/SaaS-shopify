@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class PaymentController extends Controller
 {
-    private const LABELS = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe', 'cod' => 'Cash on delivery'];
+    private const LABELS = Order::PROVIDER_LABELS;
 
     public function __construct(
         private readonly PaymentService $payments,
@@ -74,13 +74,13 @@ class PaymentController extends Controller
                 'error' => $error ?? ($latest?->status === OrderPayment::STATUS_FAILED ? $latest->error : null),
             ],
             'razorpay' => $razorpay,
-            'redirectUrl' => in_array($provider, ['stripe', 'phonepe'], true) ? route('storefront.order.pay.start', $order->order_number) : null,
+            'redirectUrl' => in_array($provider, ['stripe', 'phonepe', 'paytm'], true) ? route('storefront.order.pay.start', $order->order_number) : null,
             'otherMethods' => $this->otherMethods($order),
         ]);
     }
 
-    /** POST: send the shopper to Stripe or PhonePe. */
-    public function start(Request $request, string $orderNumber): RedirectResponse
+    /** POST: send the shopper to Stripe, PhonePe or Paytm. */
+    public function start(Request $request, string $orderNumber): Response
     {
         $order = $this->order($orderNumber);
         if ($order instanceof RedirectResponse) {
@@ -90,6 +90,10 @@ class PaymentController extends Controller
             $started = $this->payments->start($order, (string) $order->payment_method, $this->urls($order, (string) $order->payment_method));
         } catch (GatewayException $failure) {
             return redirect()->route('storefront.order.pay', $order->order_number)->with('payment_error', $failure->getMessage());
+        }
+
+        if ($started['form']) {
+            return response()->view('partials.post-away', ['form' => $started['form'], 'to' => self::LABELS[(string) $order->payment_method]])->header('Cache-Control', 'no-store, private');
         }
 
         return $started['redirect_url'] ? redirect()->away($started['redirect_url']) : redirect()->route('storefront.order.pay', $order->order_number);
@@ -113,8 +117,25 @@ class PaymentController extends Controller
         return $this->confirm($orderNumber, 'phonepe', []);
     }
 
+    /**
+     * POST back from Paytm. It comes from Paytm's page, so the browser sends no session with it: what happened is
+     * read from the signed answer, and the shopper goes on to their order from there.
+     */
+    public function paytm(Request $request, string $orderNumber): RedirectResponse
+    {
+        $this->payments->webhook('paytm', $request->getContent(), []);
+
+        return redirect()->route('storefront.order.pay.paytm.back', $orderNumber);
+    }
+
+    /** GET, after paytm(): now with the shopper's session. */
+    public function paytmBack(Request $request, string $orderNumber): RedirectResponse
+    {
+        return $this->confirm($orderNumber, 'paytm', []);
+    }
+
     /** POST: pay another way (another gateway, or cash on delivery when offered). */
-    public function switch(Request $request, string $orderNumber): RedirectResponse
+    public function switch(Request $request, string $orderNumber): Response
     {
         $order = $this->order($orderNumber);
         if ($order instanceof RedirectResponse) {
@@ -178,7 +199,7 @@ class PaymentController extends Controller
                 default => $pay,
             },
             'cancel' => $pay,
-            'callback' => route('storefront.order.pay.razorpay', $order->order_number),
+            'callback' => route($provider === 'paytm' ? 'storefront.order.pay.paytm' : 'storefront.order.pay.razorpay', $order->order_number),
         ];
     }
 

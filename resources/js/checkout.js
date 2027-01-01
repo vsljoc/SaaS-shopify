@@ -22,7 +22,7 @@ if (form) {
   let order = null;
   let busy = false;
 
-  const picked = (name) => $(`input[name="${name}"]:checked`, form)?.value;
+  const picked = (name) => $(`input[name="${name}"][type="hidden"]`, form)?.value || $(`input[name="${name}"]:checked`, form)?.value;
   const many = (a) => (a.input.type === 'checkbox' ? Number(a.input.checked) : Math.max(0, Math.trunc(Number(a.input.value)) || 0));
   const set = (a, n) => { if (a.input.type === 'checkbox') a.input.checked = n > 0; else a.input.value = String(n); };
   const line = (name, amount, kind) => {
@@ -62,7 +62,7 @@ if (form) {
     out.credit = change ? state.credit : 0;
     out.due = out.total - out.credit;
     out.short = Math.max(0, out.due - state.wallet);
-    // Less than ₹1 cannot be paid at Razorpay; what is over stays in the wallet.
+    // Less than ₹1 cannot be paid online; what is over stays in the wallet.
     if (out.short > 0) out.short = Math.max(100, out.short);
     return out;
   }
@@ -103,7 +103,7 @@ if (form) {
 
     const list = [];
     if (!nothing) {
-      if (order.short > 0) { if (state.card) list.push('UPI, card or netbanking, with Razorpay.'); }
+      if (order.short > 0) { if (state.card) list.push('UPI, card or netbanking.'); }
       else if (pay > 0) list.push(`Paid from your wallet, which has ${money(state.wallet)}.`);
       if (order.due < 0) list.push(`${money(-order.due)} goes back to your wallet.`);
       if (!order.change && !now.renews) list.push(`Your plan and its add-ons end on ${now.ends}.`);
@@ -112,7 +112,7 @@ if (form) {
       if (order.change && now && now.plan !== order.plan && perMonth(order.lines[0][1], order.interval) < perMonth(now.price, now.interval)) list.push('Nothing you made is deleted in a smaller plan. You only can’t add more than it has.');
     }
     notes.replaceChildren(...list.map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
-    if (order.short > 0 && state.card) razorpay().catch(() => {});
+    if (order.short > 0 && state.card && picked('provider') === 'razorpay') razorpay().catch(() => {});
   }
 
   /* ---------- Choosing ---------- */
@@ -186,8 +186,8 @@ if (form) {
     fail('');
     work(true, 'One moment…');
     try {
-      const answer = await send(form.action, { plan: order.plan, interval: order.interval, addons: order.addons, due: order.due, reference: form.dataset.reference });
-      if (answer.done) { window.location.assign(answer.done); return; }
+      const answer = await send(form.action, { plan: order.plan, interval: order.interval, addons: order.addons, due: order.due, provider: picked('provider') || null, reference: form.dataset.reference });
+      if (answer.done || answer.go) { window.location.assign(answer.done || answer.go); return; }
       await razorpay();
       say.textContent = 'Pay in the window that opened.';
       open(answer);

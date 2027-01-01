@@ -1,9 +1,10 @@
-{{-- Account section navigation (design/notes/ACCOUNT.md §3). $current: account | orders | addresses | settings --}}
+{{-- Account section navigation (design/notes/ACCOUNT.md §3). $current: account | orders | wishlist | addresses | settings --}}
 @php
     $current = $current ?? 'account';
     $accountLinks = [
         'account' => ['storefront.account', 'Overview'],
         'orders' => ['storefront.orders', 'Orders'],
+        'wishlist' => ['storefront.wishlist', 'Saved'],
         'addresses' => ['storefront.addresses', 'Addresses'],
         'settings' => ['storefront.settings', 'Settings'],
     ];

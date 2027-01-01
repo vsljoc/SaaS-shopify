@@ -1,4 +1,4 @@
-# Deploys main to the HosterDaddy VPS on every push (and on manual "Run workflow").
+# Runs every test, then deploys main to the HosterDaddy VPS, on every push (and on manual "Run workflow").
 # Requires repository secrets: VPS_HOST, VPS_SSH_KEY, VPS_KNOWN_HOSTS (optional: VPS_PORT).
 # Setup: deploy/hosterdaddy/README.md, section 10.
 name: Deploy to VPS
@@ -16,7 +16,11 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
   deploy:
+    needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production

@@ -35,7 +35,7 @@ final class ToolCatalog
     /** Never switched off: without these nobody could sign in, find their sites or change their password. */
     public const ALWAYS_ON = [
         'account' => ['Your sites', 'Account settings'],
-        'site' => ['Your sites', 'Account settings'],
+        'site' => ['Your sites', 'Business details', 'Activity', 'Hand over or delete', 'Account settings'],
     ];
 
     /** @var array<string, array<string, mixed>> in the order of the menus */
@@ -189,6 +189,14 @@ final class ToolCatalog
             'about' => 'While off, stores show their products and prices without a cart.',
             'public' => ['storefront.*'], 'visitors' => 'This store is not taking orders online right now. Please contact the store directly.',
         ],
+        'customers' => [
+            'group' => 'store', 'icon' => 'user', 'label' => 'Customers', 'routes' => ['sites.customers', 'sites.customers.*'],
+            'about' => 'The people with an account in a store, and what they bought. While off, shoppers keep their accounts.',
+        ],
+        'customers.carts' => [
+            'parent' => 'customers', 'label' => 'Left carts', 'routes' => ['sites.carts', 'sites.carts.*'],
+            'about' => 'Carts that were left without an order, and the one reminder by email. While off, no reminders are sent.',
+        ],
         'products' => [
             'group' => 'store', 'icon' => 'products', 'label' => 'Products', 'routes' => ['sites.products', 'sites.products.*'],
             'about' => 'Adding and changing products. Products already published stay in the store.',
@@ -210,6 +218,19 @@ final class ToolCatalog
             'about' => 'The shipping settings of a store. Checkout keeps the rates already set up.',
         ],
 
+        // ---- Every site ----------------------------------------------------------------------
+        'posts' => [
+            'group' => 'website', 'icon' => 'templates', 'label' => 'Blog', 'routes' => ['sites.posts', 'sites.posts.*'],
+            'about' => 'Writing posts for the blog of a site. Published ones stay on the site.',
+        ],
+        'visits' => [
+            'group' => 'website', 'icon' => 'eye', 'label' => 'Visitors', 'routes' => ['sites.visits'],
+            'about' => 'How many people came to a site, from where and to which pages. Visits are counted all the time.',
+        ],
+        'live' => [
+            'group' => 'website', 'icon' => 'globe', 'label' => 'Address and publishing', 'routes' => ['sites.live', 'sites.live.*'], 'features' => ['domains.custom'],
+            'about' => 'Own domains, publishing at a later time and moved pages. What is set up keeps working while off.',
+        ],
         // ---- Websites and hotels ------------------------------------------------------------
         'projects' => [
             'group' => 'website', 'icon' => 'projects', 'label' => 'Projects', 'routes' => ['sites.projects', 'sites.projects.*'],
@@ -237,6 +258,10 @@ final class ToolCatalog
         'connections' => [
             'group' => 'site', 'icon' => 'calendar', 'label' => 'Booking & chat', 'routes' => ['sites.connections.*'], 'needs' => ['calendar', 'ai.chatbot'],
             'about' => 'While off, the booking button, the Booking section and the chatbot disappear from sites built here. Booking pages keep their own address.',
+        ],
+        'coupons' => [
+            'group' => 'store', 'icon' => 'plans', 'label' => 'Coupons', 'routes' => ['admin.coupons.*'],
+            'about' => 'Discount codes. Codes that exist go on working at the checkout.',
         ],
         'design' => [
             'group' => 'site', 'icon' => 'design', 'label' => 'Design', 'routes' => ['sites.design', 'sites.editor', 'sites.editor.*'],

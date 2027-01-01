@@ -11,7 +11,7 @@
     $status = old('status', $editing?->status ?? 'draft');
     // Raw column value: the tenant connection is closed by now, so the date cast cannot run.
     $updatedRaw = $editing?->getRawOriginal('updated_at');
-    $updatedAt = $updatedRaw ? \Illuminate\Support\Carbon::parse($updatedRaw, 'UTC')->timezone(config('app.timezone')) : null;
+    $updatedAt = $updatedRaw ? \Illuminate\Support\Carbon::parse($updatedRaw, 'UTC')->local() : null;
     $labels = ['title' => 'Title', 'summary' => 'Summary', 'body' => 'Project story', 'status' => 'Visibility', 'image' => 'Picture'];
 @endphp
 

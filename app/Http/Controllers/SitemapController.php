@@ -22,7 +22,7 @@ final class SitemapController extends Controller
     {
         $base = $request->getSchemeAndHttpHost();
         if (! in_array($request->getHost(), config('tenancy.central_domains'), true)) {
-            return $initialize->handle($request, fn (): Response => $this->xml($base, $this->pages()));
+            return $initialize->handle($request, fn (): Response => $this->xml($base, $this->pages() + array_fill_keys(array_keys(app(\App\Services\SiteBusiness::class)->pages()), null)));
         }
         $pages = [];
         if ($site = $own->live()) {
@@ -45,10 +45,13 @@ final class SitemapController extends Controller
     private function pages(): array
     {
         try {
+            $posts = \Illuminate\Support\Facades\Schema::connection('tenant')->hasTable('site_posts')
+                ? \App\Models\Tenant\SitePost::query()->live()->orderByDesc('published_at')->limit(2000)->get(['slug', 'updated_at'])->mapWithKeys(static fn ($post): array => ['blog/'.$post->slug => $post->updated_at?->toDateString()])->all() : [];
+
             return SitePage::query()->whereNotNull('published')
                 ->where(fn ($q) => $q->where('visible', true)->orWhere('kind', SitePage::KIND_HOME))
                 ->orderBy('sort_order')->orderBy('id')->limit(2000)->get(['slug', 'published_at'])
-                ->mapWithKeys(static fn (SitePage $page): array => [(string) $page->slug => $page->published_at?->toDateString()])->all();
+                ->mapWithKeys(static fn (SitePage $page): array => [(string) $page->slug => $page->published_at?->toDateString()])->all() + ($posts === [] ? [] : ['blog' => reset($posts)] + $posts);
         } catch (Throwable) {
             // A site from before the page builder has no pages table.
             return [];

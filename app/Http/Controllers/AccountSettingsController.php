@@ -13,9 +13,11 @@ use Illuminate\View\View;
 
 class AccountSettingsController extends Controller
 {
-    public function edit(Request $request): View
+    public function edit(Request $request, \App\Services\TwoStepSignIn $steps): View
     {
-        return view('common.settings', ['user' => $request->user()]);
+        $user = $request->user();
+
+        return view('common.settings', ['user' => $user, 'twoStepOn' => $steps->on($user), 'twoStepLeft' => $steps->codesLeft($user), 'twoStepSecret' => Auth\TwoStepController::setup($request)]);
     }
 
     public function update(UpdateProfileRequest $request): RedirectResponse

@@ -8,7 +8,7 @@
     $brand = $content['brand_name'] ?? $site->store_name;
     $firstName = Str::before(trim($customer->name), ' ') ?: $customer->name;
     $isCod = $order->payment_method === 'cod';
-    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe'];
+    $methodNames = ['razorpay' => 'Razorpay', 'stripe' => 'Stripe', 'phonepe' => 'PhonePe', 'paytm' => 'Paytm'];
     $isOnline = isset($methodNames[$order->payment_method]);
     $methodLabel = $methodNames[$order->payment_method] ?? OrderLabels::method($order->payment_method);
     $isPaid = $order->payment_status === Order::PAYMENT_PAID;
@@ -84,7 +84,8 @@
                             <div><dt>Shipping</dt><dd class="sfc-free">Free</dd></div>
                         @endif
                         @if ($codFee > 0)<div><dt>Cash on delivery fee</dt><dd>{{ Money::format($codFee) }}</dd></div>@endif
-                        @if ($order->tax_minor > 0)<div><dt>Tax</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
+                        @if ($order->discount_minor > 0)<div><dt>Discount ({{ $order->coupon_code }})</dt><dd>−{{ Money::format($order->discount_minor) }}</dd></div>@endif
+                        @if ($order->tax_minor > 0)<div><dt>GST included</dt><dd>{{ Money::format($order->tax_minor) }}</dd></div>@endif
                         <div class="total"><dt>Total</dt><dd>{{ $total }}</dd></div>
                     </dl>
                 </div>

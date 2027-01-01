@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services\Ai;
 
+use GuzzleHttp\Psr7\FnStream;
+use GuzzleHttp\Psr7\Utils;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Crypt;
@@ -27,7 +29,7 @@ class AiProviderClient
         return $this->structured($route, $message, self::INSTRUCTIONS, self::schema(), false);
     }
 
-    public function structured(object $route, string $message, string $instructions, array $schema, bool $knowledge = true): array
+    public function structured(object $route, string $message, string $instructions, array $schema, bool $knowledge = true, ?\Closure $progress = null): array
     {
         try {
             $key = Crypt::decryptString($route->secret);
@@ -36,6 +38,16 @@ class AiProviderClient
         }
         $name = $knowledge ? 'knowledge_answer' : 'editor_plan';
         $http = Http::acceptJson()->connectTimeout(3)->timeout($route->timeout_seconds)->withoutRedirecting();
+        $reader = null;
+        if ($progress !== null) {
+            $reader = new StreamReader($route->provider, $progress);
+            $whole = Utils::streamFor(fopen('php://temp', 'r+'));
+            $http->withOptions(['sink' => FnStream::decorate($whole, ['write' => static function (string $chunk) use ($reader, $whole): int {
+                $reader->feed($chunk);
+
+                return $whole->write($chunk);
+            }])]);
+        }
         try {
             if ($route->provider === 'openai') {
                 $body = ['model' => $route->model, 'store' => false, 'max_output_tokens' => $route->max_output_tokens,
@@ -44,14 +56,15 @@ class AiProviderClient
                 if ($route->reasoning_effort) {
                     $body['reasoning'] = ['effort' => $route->reasoning_effort];
                 }
+                $reader === null ?: $body['stream'] = true;
                 $response = $http->withToken($key)->post('https://api.openai.com/v1/responses', $body);
             } else {
                 $response = $http->withHeaders(['x-api-key' => $key, 'anthropic-version' => '2023-06-01'])->post('https://api.anthropic.com/v1/messages', [
                     'model' => $route->model, 'max_tokens' => $route->max_output_tokens,
                     'system' => $instructions, 'messages' => [['role' => 'user', 'content' => $message]],
-                    'tools' => [['name' => $name, 'description' => $knowledge ? 'Return an answer supported by the supplied published excerpts.' : 'Return an editor suggestion for owner review.', 'input_schema' => $schema]],
+                    'tools' => [['name' => $name, 'description' => $knowledge ? 'Return an answer supported by the supplied published excerpts.' : 'Return an editor suggestion for owner review.', 'input_schema' => $schema] + ($reader === null ? [] : ['eager_input_streaming' => true])],
                     'tool_choice' => ['type' => 'tool', 'name' => $name],
-                ]);
+                ] + ($reader === null ? [] : ['stream' => true]));
             }
         } catch (ConnectionException) {
             return ['error' => 'connection_error', 'retry' => true];
@@ -62,7 +75,9 @@ class AiProviderClient
             return ['error' => in_array($status, [401, 403]) ? 'credential_error' : 'http_'.$status,
                 'retry' => in_array($status, [401, 403, 408, 429]) || $status >= 500];
         }
-        $data = $response->json();
+        // Handed over in one piece after all, as from a proxy or in a test.
+        $reader === null || $reader->used ?: $reader->feed($response->body()."\n");
+        $data = $reader?->used ? $reader->data() : $response->json();
         if (! is_array($data)) {
             return ['error' => 'invalid_response', 'retry' => false];
         }

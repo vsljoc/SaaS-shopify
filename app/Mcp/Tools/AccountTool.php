@@ -73,6 +73,10 @@ abstract class AccountTool extends Tool
             $answer = Response::error('Something went wrong on our side. Try again in a moment.');
         }
         $site = $request->get('site_id');
+        if ($ok && ($this->annotations()['readOnlyHint'] ?? false) !== true) {
+            $tenant = $this->reached && is_string($site) ? rescue(fn () => \App\Models\Tenant::query()->find($site), null, false) : null;
+            app(\App\Services\AuditLog::class)->add('mcp.'.$this->name(), 'By a connected AI app: '.\Illuminate\Support\Str::headline($this->name()), $tenant, $this->session()->user);
+        }
         rescue(fn () => $keys->record($this->session(), $this->name(), $this->reached && is_string($site) ? $site : null, $ok, request()->ip()));
 
         return $answer;

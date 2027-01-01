@@ -28,6 +28,7 @@ class HotelAdminController extends Controller
             'bookings' => $bookings = $this->hotels->bookings($request->user(), $site),
             'refusals' => $this->hotels->refusals($request->user(), $site, $bookings),
             'palette' => $this->hotels->palette($site),
+            'ownHome' => \App\Support\TenantScope::run($site, HotelBookingService::ownHome(...)),
         ]);
     }
 
@@ -38,6 +39,15 @@ class HotelAdminController extends Controller
         $this->hotels->setPalette($request->user(), $site, $palette);
 
         return back()->with('status', 'Hotel colours saved.');
+    }
+
+    public function home(Request $request, string $tenantId): RedirectResponse
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $own = $request->validate(['home' => ['required', 'in:ready,own']])['home'] === 'own';
+        $this->hotels->setHome($request->user(), $site, $own);
+
+        return back()->with('status', $own ? 'Visitors see your own home page from Design. Your rooms are at /stays.' : 'Visitors see the ready-made home page with your rooms.');
     }
 
     public function location(HotelLocationRequest $request, string $tenantId, ?int $locationId = null): RedirectResponse

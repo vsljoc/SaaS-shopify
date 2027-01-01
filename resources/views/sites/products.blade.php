@@ -12,7 +12,7 @@
     $treeById = collect($list['tree'])->keyBy('id');
     $updated = function ($at): string {
         if (! $at) { return '—'; }
-        $t = \Illuminate\Support\Carbon::parse($at)->timezone(config('app.timezone'));
+        $t = \Illuminate\Support\Carbon::parse($at)->local();
         return $t->isToday() ? 'Today, '.$t->format('H:i') : ($t->isYesterday() ? 'Yesterday, '.$t->format('H:i') : $t->format('j M'));
     };
     $pageUrl = fn (int $page) => request()->fullUrlWithQuery(['page' => $page > 1 ? $page : null]);
@@ -31,7 +31,7 @@
             <p>Published products show in your shop. Drafts stay private until you publish them.</p>
         </div>
         @if ($all > 0)
-            <div class="page-head__actions"><a class="btn" href="{{ route('sites.products.create', $site->id) }}" data-job-link="Add a product"><x-icon name="plus" />Add product</a></div>
+            <div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('sites.products.import', $site->id) }}">Import</a><a class="btn" href="{{ route('sites.products.create', $site->id) }}" data-job-link="Add a product"><x-icon name="plus" />Add product</a></div>
         @endif
     </div>
 

@@ -173,15 +173,22 @@ Route::middleware('central')->group(function () {
         ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])->middleware('throttle:600,1')->name('livekit.webhook');
 
     Route::post('/webhooks/platform/{provider}', [PlatformWebhookController::class, 'receive'])
-        ->whereIn('provider', ['stripe', 'razorpay'])
+        ->whereIn('provider', array_keys(\App\Payments\Gateways::PROVIDERS))->middleware('throttle:600,1,platform-webhooks')
         ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
         ->name('platform.webhooks.receive');
+
+    // Paytm sends buyers back with a form: no session or CSRF; its signature is checked instead.
+    Route::post('/billing/payments/{deposit}/paytm', [\App\Http\Controllers\PlatformPaymentController::class, 'paytm'])->whereUuid('deposit')
+        ->withoutMiddleware([\Illuminate\Session\Middleware\StartSession::class, \Illuminate\View\Middleware\ShareErrorsFromSession::class, ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
+        ->middleware('throttle:60,1,payments-paytm')->name('payments.paytm');
 
     Route::prefix('auth')->middleware('guest')->group(function () {
         Route::get('/register', [AuthController::class, 'normalUserRegisterShow'])->name('auth.register.show');
         Route::post('/register', [AuthController::class, 'normalUserRegister'])->middleware('throttle:5,1')->name('auth.register');
         Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login');
         Route::post('/login', [AuthController::class, 'normalUserLogin'])->middleware('throttle:central-login')->name('auth.login');
+        Route::get('/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'show'])->name('auth.two-step');
+        Route::post('/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'signIn'])->middleware('throttle:10,1')->name('auth.two-step.check');
         Route::get('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'request'])->name('password.request');
         Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
         Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\PasswordResetController::class, 'edit'])->where('token', '[A-Za-z0-9]{20,200}')->name('password.reset');
@@ -434,6 +441,9 @@ Route::middleware('central')->group(function () {
             Route::post('/grants', [\App\Http\Controllers\PlatformAiController::class, 'grant'])->middleware('throttle:10,1')->name('grants');
             Route::put('/purchase-settings', [\App\Http\Controllers\PlatformAiController::class, 'purchaseSettings'])->name('purchase-settings');
             Route::post('/import', [\App\Http\Controllers\PlatformAiController::class, 'importLegacy'])->name('import');
+            Route::get('/books', [\App\Http\Controllers\PlatformAiBooksController::class, 'show'])->name('books');
+            Route::post('/books', [\App\Http\Controllers\PlatformAiBooksController::class, 'bill'])->name('books.bill');
+            Route::put('/meaning', [\App\Http\Controllers\PlatformAiBooksController::class, 'meaning'])->name('meaning');
         });
 
         Route::get('/platform/editor-ai', [PlatformEditorAiController::class, 'edit'])->name('platform.editor-ai.edit');
@@ -457,12 +467,15 @@ Route::middleware('central')->group(function () {
         Route::patch('/billing/add-ons/{id}', [\App\Http\Controllers\BillingController::class, 'addon'])->whereUuid('id')->middleware('throttle:20,1,billing-addon')->name('billing.addon');
         Route::patch('/billing/renewal', [\App\Http\Controllers\BillingController::class, 'renewal'])->middleware('throttle:10,1')->name('billing.renewal');
         Route::get('/billing/invoices/{id}', [\App\Http\Controllers\BillingController::class, 'invoice'])->whereUuid('id')->name('billing.invoice');
+        Route::get('/billing/payments/{deposit}/go', [\App\Http\Controllers\PlatformPaymentController::class, 'go'])->whereUuid('deposit')->middleware('throttle:30,1,payments-go')->name('payments.go');
+        Route::get('/billing/payments/{deposit}/back', [\App\Http\Controllers\PlatformPaymentController::class, 'back'])->whereUuid('deposit')->middleware('throttle:30,1,payments-back')->name('payments.back');
         Route::get('/wallet', [WalletController::class, 'index'])->name('wallet.index');
         Route::post('/wallet/deposits', [WalletController::class, 'deposit'])->middleware('throttle:5,1')->name('wallet.deposit');
         Route::post('/wallet/withdrawals', [WalletController::class, 'withdraw'])->middleware('throttle:5,1')->name('wallet.withdraw');
         Route::prefix('/sites/{tenantId}/hotels')->whereUuid('tenantId')->name('sites.hotels.')->group(function () {
             Route::get('/', [HotelAdminController::class, 'index'])->name('index');
             Route::put('/palette', [HotelAdminController::class, 'palette'])->name('palette');
+            Route::put('/home', [HotelAdminController::class, 'home'])->name('home');
             Route::post('/locations', [HotelAdminController::class, 'location'])->name('locations.store');
             Route::put('/locations/{locationId}', [HotelAdminController::class, 'location'])->whereNumber('locationId')->name('locations.update');
             Route::post('/rooms', [HotelAdminController::class, 'room'])->name('rooms.store');
@@ -484,6 +497,10 @@ Route::middleware('central')->group(function () {
         Route::get('/settings', [AccountSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings/profile', [AccountSettingsController::class, 'update'])->name('settings.profile');
         Route::put('/settings/password', [AccountSettingsController::class, 'password'])->name('settings.password');
+        Route::post('/settings/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'begin'])->middleware('throttle:10,1')->name('settings.two-step');
+        Route::put('/settings/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'confirm'])->middleware('throttle:10,1')->name('settings.two-step.confirm');
+        Route::post('/settings/two-step/codes', [\App\Http\Controllers\Auth\TwoStepController::class, 'codes'])->middleware('throttle:10,1')->name('settings.two-step.codes');
+        Route::delete('/settings/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'destroy'])->middleware('throttle:10,1')->name('settings.two-step.destroy');
     });
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])
         ->prefix('platform/plans')->name('platform.plans.')->group(function () {
@@ -520,6 +537,24 @@ Route::middleware('central')->group(function () {
         Route::put('/platform/tools', [\App\Http\Controllers\PlatformToolsController::class, 'update'])->middleware('throttle:30,1')->name('platform.tools.update');
     });
     // Which marketplaces customers can connect, and our own apps there: their keys, and what to enter there.
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/people')->name('platform.people')->controller(\App\Http\Controllers\PlatformPeopleController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/sites', 'sites')->name('.sites');
+        Route::post('/sites/{tenantId}/offline', 'suspendSite')->whereUuid('tenantId')->name('.sites.suspend');
+        Route::post('/sites/{tenantId}/online', 'resumeSite')->whereUuid('tenantId')->name('.sites.resume');
+        Route::get('/{person}', 'show')->whereNumber('person')->name('.show');
+        Route::post('/{person}/lock', 'suspend')->whereNumber('person')->name('.suspend');
+        Route::post('/{person}/unlock', 'resume')->whereNumber('person')->name('.resume');
+    });
+    Route::get('/platform/activity', [\App\Http\Controllers\ActivityController::class, 'platform'])->middleware(['auth', 'verified', 'can:manage-billing-catalog'])->name('platform.activity');
+    Route::get('/sites/{tenantId}/activity', [\App\Http\Controllers\ActivityController::class, 'site'])->middleware(['auth', 'verified'])->whereUuid('tenantId')->name('sites.activity');
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/gateways')->name('platform.gateways')->group(function () {
+        Route::get('/', [\App\Http\Controllers\PlatformGatewaysController::class, 'index']);
+        Route::put('/company', [\App\Http\Controllers\PlatformGatewaysController::class, 'company'])->middleware('throttle:20,1,platform-company')->name('.company');
+        Route::put('/{provider}', [\App\Http\Controllers\PlatformGatewaysController::class, 'update'])->whereIn('provider', array_keys(\App\Payments\Gateways::PROVIDERS))->middleware('throttle:20,1,platform-gateways')->name('.update');
+        Route::post('/{provider}/check', [\App\Http\Controllers\PlatformGatewaysController::class, 'check'])->whereIn('provider', array_keys(\App\Payments\Gateways::PROVIDERS))->middleware('throttle:10,1,platform-gateways-check')->name('.check');
+    });
+
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {
         Route::get('/platform/marketplaces', [\App\Http\Controllers\PlatformMarketplacesController::class, 'index'])->name('platform.marketplaces');
         Route::put('/platform/marketplaces', [\App\Http\Controllers\PlatformMarketplacesController::class, 'open'])->middleware('throttle:30,1,market-open')->name('platform.marketplaces.open');
@@ -664,6 +699,48 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('invitationId')->name('sites.invitations.revoke');
         Route::post('/sites/{tenantId}/team/{memberId}/remove', [WorkspaceInvitationController::class, 'remove'])
             ->whereUuid('tenantId')->whereNumber('memberId')->name('sites.team.remove');
+        Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->controller(\App\Http\Controllers\StoreCustomerController::class)->group(function () {
+            Route::get('/customers', 'index')->name('sites.customers');
+            Route::get('/customers/export', 'export')->middleware('throttle:10,1')->name('sites.customers.export');
+            Route::get('/customers/{customer}', 'show')->whereNumber('customer')->name('sites.customers.show');
+            Route::get('/carts', 'carts')->name('sites.carts');
+            Route::put('/carts/reminders', 'reminders')->name('sites.carts.reminders');
+            Route::post('/carts/{cart}/remind', 'remind')->whereNumber('cart')->middleware('throttle:30,1')->name('sites.carts.remind');
+        });
+        Route::prefix('/sites/{tenantId}/products-import')->whereUuid('tenantId')->name('sites.products.import')->controller(\App\Http\Controllers\ProductImportController::class)->group(function () {
+            Route::get('/', 'create');
+            Route::get('/sample', 'sample')->name('.sample');
+            Route::post('/', 'run')->middleware('throttle:10,1')->name('.run');
+        });
+        Route::prefix('/sites/{tenantId}/posts')->whereUuid('tenantId')->name('sites.posts')->controller(\App\Http\Controllers\SitePostController::class)->group(function () {
+            Route::get('/', 'index');
+            Route::get('/new', 'create')->name('.create');
+            Route::post('/', 'store')->middleware('throttle:30,1')->name('.store');
+            Route::get('/{post}', 'edit')->whereNumber('post')->name('.edit');
+            Route::put('/{post}', 'update')->whereNumber('post')->middleware('throttle:60,1')->name('.update');
+            Route::delete('/{post}', 'destroy')->whereNumber('post')->name('.destroy');
+        });
+        Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->controller(\App\Http\Controllers\SiteLiveController::class)->group(function () {
+            Route::get('/visitors', 'visits')->name('sites.visits');
+            Route::get('/live', 'show')->name('sites.live');
+            Route::post('/live/plan', 'plan')->name('sites.live.plan');
+            Route::delete('/live/plan', 'unplan')->name('sites.live.unplan');
+            Route::post('/live/redirects', 'addRedirect')->name('sites.live.redirects.store');
+            Route::delete('/live/redirects/{redirect}', 'removeRedirect')->whereNumber('redirect')->name('sites.live.redirects.destroy');
+            Route::post('/live/domains', 'addDomain')->middleware('throttle:20,1')->name('sites.live.domains.store');
+            Route::put('/live/domains/main', 'mainDomain')->name('sites.live.domains.main');
+            Route::post('/live/domains/{domain}/check', 'checkDomain')->whereNumber('domain')->middleware('throttle:20,1')->name('sites.live.domains.check');
+            Route::delete('/live/domains/{domain}', 'removeDomain')->whereNumber('domain')->name('sites.live.domains.destroy');
+        });
+        Route::prefix('/sites/{tenantId}/ownership')->whereUuid('tenantId')->name('sites.ownership')->controller(\App\Http\Controllers\SiteOwnershipController::class)->group(function () {
+            Route::get('/', 'show');
+            Route::post('/offer', 'offer')->middleware('throttle:10,1')->name('.offer');
+            Route::delete('/offer', 'withdraw')->name('.withdraw');
+            Route::delete('/', 'destroy')->middleware('throttle:10,1')->name('.destroy');
+            Route::post('/restore', 'restore')->middleware('throttle:10,1')->name('.restore');
+        });
+        Route::get('/handover/{token}', [\App\Http\Controllers\SiteOwnershipController::class, 'showOffer'])->where('token', '[a-f0-9]{64}')->name('handover.show');
+        Route::post('/handover/{token}', [\App\Http\Controllers\SiteOwnershipController::class, 'accept'])->middleware('throttle:10,1')->where('token', '[a-f0-9]{64}')->name('handover.accept');
         Route::get('/invitations/{token}', [WorkspaceInvitationController::class, 'showAccept'])
             ->where('token', '[a-fA-F0-9]{64}')->name('invitations.show');
         Route::post('/invitations/{token}', [WorkspaceInvitationController::class, 'accept'])
@@ -677,6 +754,19 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.update-status');
         Route::patch('/sites/{tenantId}/orders/{orderId}/paid', [StoreOrderController::class, 'markPaid'])
             ->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.mark-paid');
+        Route::post('/sites/{tenantId}/orders/{orderId}/refund', [StoreOrderController::class, 'refund'])
+            ->whereUuid('tenantId')->whereNumber('orderId')->middleware('throttle:10,1,order-refund')->name('admin.orders.refund');
+        Route::post('/sites/{tenantId}/payment-settings/{provider}/check', [StorePaymentSettingsController::class, 'check'])
+            ->whereUuid('tenantId')->whereIn('provider', array_keys(\App\Payments\Gateways::PROVIDERS))->middleware('throttle:10,1,gateway-check')->name('admin.payment-settings.check');
+        Route::get('/sites/{tenantId}/orders/{orderId}/invoice', [StoreOrderController::class, 'invoice'])->whereUuid('tenantId')->whereNumber('orderId')->name('admin.orders.invoice');
+        Route::get('/sites/{tenantId}/business', [\App\Http\Controllers\SiteBusinessController::class, 'edit'])->whereUuid('tenantId')->name('sites.business');
+        Route::put('/sites/{tenantId}/business', [\App\Http\Controllers\SiteBusinessController::class, 'update'])->whereUuid('tenantId')->name('sites.business.update');
+        Route::prefix('/sites/{tenantId}/coupons')->whereUuid('tenantId')->whereNumber('coupon')->name('admin.coupons.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\StoreCouponController::class, 'index'])->name('index');
+            Route::post('/', [\App\Http\Controllers\StoreCouponController::class, 'store'])->name('store');
+            Route::put('/{coupon}', [\App\Http\Controllers\StoreCouponController::class, 'update'])->name('update');
+            Route::delete('/{coupon}', [\App\Http\Controllers\StoreCouponController::class, 'destroy'])->name('destroy');
+        });
         Route::get('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'edit'])
             ->whereUuid('tenantId')->name('admin.payment-settings');
         Route::put('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'update'])

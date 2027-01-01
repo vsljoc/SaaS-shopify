@@ -181,7 +181,7 @@ final class McpKeys
             return null;
         }
         $user = User::on(config('tenancy.database.central_connection'))->find($row->user_id);
-        if (! $user || ! $user->hasVerifiedEmail() || ! hash_equals($row->password_stamp, self::stamp($user))) {
+        if (! $user || $user->getAttribute('suspended_at') !== null || ! $user->hasVerifiedEmail() || ! hash_equals($row->password_stamp, self::stamp($user))) {
             return null;
         }
 

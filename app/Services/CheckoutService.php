@@ -11,6 +11,7 @@ use App\Models\Tenant\Order;
 use App\Repositories\StorefrontOrderRepository;
 use App\Repositories\VariantStockRepository;
 use App\Payments\PaymentService;
+use App\Services\Checkout\OrderTax;
 use App\Services\Checkout\QuoteCalculator;
 use App\Services\CustomerAccountService;
 use App\Support\CartLine;
@@ -72,9 +73,16 @@ class CheckoutService
             $pictures = $this->carts->picturePaths($items);
             $subtotal = (int) $items->sum(fn (CartItem $item): int => $item->quantity * $item->unit_price_minor);
 
+            // A limited code is used by one order at a time.
+            if (filled($data['coupon'] ?? null)) {
+                \App\Models\Tenant\Coupon::query()->where('code', \App\Models\Tenant\Coupon::plain($data['coupon']))->lockForUpdate()->first();
+            }
             // Shipping, cash-on-delivery fee and total from the store's rules (PAYMENTS.md §2).
             $method = (string) $data['payment_method'];
-            $quote = $this->quotes->quote($items->map(static fn (CartItem $item): CartLine => CartLine::for($item)), $data['shipping_state'] ?? null, $data['shipping_postal_code'] ?? null, $method);
+            $quote = $this->quotes->quote($items->map(static fn (CartItem $item): CartLine => CartLine::for($item)), $data['shipping_state'] ?? null, $data['shipping_postal_code'] ?? null, $method, $data['coupon'] ?? null, (int) $customer->id);
+            if ($quote->couponProblem !== null) {
+                throw ValidationException::withMessages(['coupon' => $quote->couponProblem]);
+            }
             if (! $quote->deliverable) {
                 throw ValidationException::withMessages(['shipping_postal_code' => (string) $quote->problem]);
             }
@@ -95,6 +103,10 @@ class CheckoutService
                 'shipping_minor' => $quote->shipping,
                 'cod_fee_minor' => $quote->codFee,
                 'shipping_mode' => $quote->mode,
+                'discount_minor' => $quote->discount,
+                'coupon_id' => $quote->coupon?->id,
+                'coupon_code' => $quote->coupon?->code,
+                'tax_minor' => (int) $quote->tax,
                 'total_minor' => $quote->total,
                 'shipping_name' => $data['shipping_name'],
                 'shipping_phone' => $data['shipping_phone'],
@@ -105,9 +117,13 @@ class CheckoutService
                 'notes' => $data['notes'] ?? null,
             ]);
 
+            $shares = $quote->taxLines ?: OrderTax::share($items->mapWithKeys(static fn (CartItem $item): array => [$item->id => ['minor' => $item->quantity * $item->unit_price_minor, 'rate' => 0]])->all(), $quote->discount, 0)['lines'];
+            $rate = $this->quotes->taxRate();
             foreach ($items as $item) {
                 $product = $item->product;
                 $variant = $item->variant;
+                $line = $item->quantity * $item->unit_price_minor;
+                $share = $shares[$item->id];
                 $this->orders->addItem($order, [
                     'product_id' => $product->id,
                     'variant_id' => $variant->id,
@@ -117,9 +133,13 @@ class CheckoutService
                     'product_image_path' => $pictures[$item->id] ?? null,
                     'quantity' => $item->quantity,
                     'unit_price_minor' => $item->unit_price_minor,
-                    'line_total_minor' => $item->quantity * $item->unit_price_minor,
+                    'line_total_minor' => $line,
+                    'discount_minor' => $share['discount'],
+                    'tax_rate' => $rate === null ? 0 : (int) ($product->tax_rate ?? $rate),
+                    'tax_minor' => $rate === null ? 0 : $share['tax'],
+                    'hsn_code' => $product->hsn_code,
                 ]);
-                $this->stock->take($variant, $item->quantity, $order, $item->unit_price_minor);
+                $this->stock->take($variant, $item->quantity, $order, (int) round(($line - $share['discount']) / $item->quantity));
             }
             $this->stock->syncProductTotals($products->keys()->all());
 

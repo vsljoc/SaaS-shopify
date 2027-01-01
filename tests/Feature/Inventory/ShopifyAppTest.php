@@ -488,7 +488,8 @@ final class ShopifyAppTest extends InventoryTestCase
         $this->app();
         $this->postNotice('customers/redact', $notice, signature: 'wrong')->assertStatus(401);
         $this->postNotice('customers/redact', $notice, signature: '')->assertStatus(401);
-        $this->get('/webhooks/shopify')->assertStatus(405);
+        // Opened in a browser it is the normal page for an address that doesn't exist.
+        $this->get('/webhooks/shopify')->assertNotFound();
         Queue::assertNothingPushed();
         $this->postNotice('customers/redact', $notice, 'id-1')->assertOk();
         Queue::assertPushed(HandleShopifyNotice::class, function (HandleShopifyNotice $job): bool {

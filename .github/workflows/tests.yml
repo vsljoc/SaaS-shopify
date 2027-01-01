@@ -1,0 +1,74 @@
+# Every test, on PHP 8.3 as on the server. Runs for other branches and pull requests,
+# and deploy.yml calls it first: when a test fails, nothing is deployed.
+name: Tests
+
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lane: plain, part: 1/2 }
+          - { lane: plain, part: 2/2 }
+          - { lane: postgres, part: 1/2 }
+          - { lane: postgres, part: 2/2 }
+    name: ${{ matrix.lane }} ${{ matrix.part }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: studio
+          POSTGRES_PASSWORD: only-for-this-test-run
+          POSTGRES_DB: studio_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U studio -d studio_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Ubuntu 24.04 brings PHP 8.3, the version of the server.
+      - name: PHP
+        run: |
+          sudo update-alternatives --set php /usr/bin/php8.3
+          php -v
+          for e in bcmath curl gd intl mbstring pdo_pgsql pdo_sqlite zip; do php -m | grep -qx "$e" || { echo "PHP lacks $e"; exit 1; }; done
+
+      - name: Install
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          npm ci
+          npm run build
+
+      - name: Tests without a database server
+        if: matrix.lane == 'plain'
+        run: bash deploy/ci/run-tests.sh plain ${{ matrix.part }}
+
+      - name: Tests with PostgreSQL
+        if: matrix.lane == 'postgres'
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: studio_test
+          DB_USERNAME: studio
+          DB_PASSWORD: only-for-this-test-run
+          PROVISIONING_TEST_DATABASE: studio_test
+        run: bash deploy/ci/run-tests.sh postgres ${{ matrix.part }}

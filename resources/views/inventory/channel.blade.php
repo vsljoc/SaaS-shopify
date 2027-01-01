@@ -63,7 +63,7 @@
     <section class="sheet cal-sheet">
         <h2>Take in their orders</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.order-file', $channel->id) }}" enctype="multipart/form-data">@csrf
-            <div class="field"><label class="label" for="f-orders">Their order file</label><input class="input" type="file" id="f-orders" name="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the order file you downloaded" data-wrong="Choose an Excel (.xlsx) or CSV file. An older .xls has to be saved as .xlsx in Excel first"><p class="hint">Excel or CSV. Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->timezone('Asia/Kolkata')->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
+            <div class="field"><label class="label" for="f-orders">Their order file</label><input class="input" type="file" id="f-orders" name="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,text/csv" required data-max-kb="8192" data-miss="Choose the order file you downloaded" data-wrong="Choose an Excel (.xlsx) or CSV file. An older .xls has to be saved as .xlsx in Excel first"><p class="hint">Excel or CSV. Needs an order number, SKU and quantity. The same file twice counts once. Orders from before {{ $channel->counting_from?->local()->format('j M Y, H:i') }} are kept but not taken off your stock.</p></div>
             <div class="form-actions"><button class="btn">Read orders</button>@if ($channel->orders_checked_at)<span class="hint">Last file {{ $channel->orders_checked_at->diffForHumans() }}</span>@endif</div>
         </form>
     </section>

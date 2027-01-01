@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Payments;
 
-use App\Models\Tenant\Order;
-use App\Models\Tenant\OrderPayment;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Throwable;
@@ -22,13 +20,13 @@ final class RazorpayGateway implements PaymentGateway
         return 'razorpay';
     }
 
-    public function start(OrderPayment $payment, Order $order, array $urls): array
+    public function start(PaymentRequest $payment, array $urls): array
     {
         $response = $this->call(fn () => $this->http()->post(self::API.'/orders', [
-            'amount' => $payment->amount_minor,
+            'amount' => $payment->amountMinor,
             'currency' => $payment->currency,
-            'receipt' => mb_substr($order->order_number, 0, 40),
-            'notes' => ['order_number' => $order->order_number, 'payment' => (string) $payment->id],
+            'receipt' => mb_substr($payment->reference, 0, 40),
+            'notes' => ['for' => $payment->label, 'payment' => $payment->reference],
         ]));
         $id = (string) ($response['id'] ?? '');
         if ($id === '') {
@@ -39,25 +37,33 @@ final class RazorpayGateway implements PaymentGateway
             'gateway_order_id' => $id,
             'redirect_url' => null,
             'client' => [
-                'key' => $this->keyId, 'order_id' => $id, 'amount' => $payment->amount_minor, 'currency' => $payment->currency,
+                'key' => $this->keyId, 'order_id' => $id, 'amount' => $payment->amountMinor, 'currency' => $payment->currency,
                 'callback_url' => $urls['callback'],
             ],
             'payload' => ['order' => array_intersect_key($response, array_flip(['id', 'amount', 'currency', 'status', 'receipt']))],
         ];
     }
 
-    public function confirm(OrderPayment $payment, array $input): GatewayResult
+    /** Whether Razorpay signed this answer, for this order. */
+    public function signed(string $orderId, array $input): bool
+    {
+        $paymentId = (string) ($input['razorpay_payment_id'] ?? '');
+
+        return $orderId !== '' && ($input['razorpay_order_id'] ?? null) === $orderId && preg_match('/\Apay_[A-Za-z0-9]{1,60}\z/', $paymentId) === 1
+            && hash_equals(hash_hmac('sha256', $orderId.'|'.$paymentId, $this->keySecret), (string) ($input['razorpay_signature'] ?? ''));
+    }
+
+    public function confirm(PaymentRequest $payment, array $input): GatewayResult
     {
         $orderId = (string) ($input['razorpay_order_id'] ?? '');
         $paymentId = (string) ($input['razorpay_payment_id'] ?? '');
-        $signature = (string) ($input['razorpay_signature'] ?? '');
-        if ($orderId !== $payment->gateway_order_id || $paymentId === '' || ! hash_equals(hash_hmac('sha256', $orderId.'|'.$paymentId, $this->keySecret), $signature)) {
+        if (! $this->signed((string) $payment->gatewayOrderId, $input)) {
             throw new GatewayException('We could not confirm this payment. If money left your account, it will be refunded by Razorpay.');
         }
         $details = $this->call(fn () => $this->http()->get(self::API.'/payments/'.rawurlencode($paymentId)));
         if (($details['status'] ?? null) === 'authorized') {
             $details = $this->call(fn () => $this->http()->post(self::API.'/payments/'.rawurlencode($paymentId).'/capture', [
-                'amount' => (int) ($details['amount'] ?? $payment->amount_minor), 'currency' => $details['currency'] ?? $payment->currency,
+                'amount' => (int) ($details['amount'] ?? $payment->amountMinor), 'currency' => $details['currency'] ?? $payment->currency,
             ]));
         }
         $status = (string) ($details['status'] ?? '');
@@ -97,6 +103,24 @@ final class RazorpayGateway implements PaymentGateway
             error: $failed ? (string) ($entity['error_description'] ?? 'The payment failed.') : null,
             payload: ['webhook' => $event['event'] ?? null],
         );
+    }
+
+    public function refund(PaymentRequest $payment, string $paymentId, string $reference): string
+    {
+        $known = $this->call(fn () => $this->http()->get(self::API.'/payments/'.rawurlencode($paymentId)));
+        // Asked for before, here or at Razorpay.
+        if ((int) ($known['amount_refunded'] ?? 0) >= $payment->amountMinor) {
+            return $paymentId;
+        }
+
+        return (string) ($this->call(fn () => $this->http()->retry(1)->post(self::API.'/payments/'.rawurlencode($paymentId).'/refund', [
+            'amount' => $payment->amountMinor, 'receipt' => mb_substr($reference, 0, 40), 'notes' => ['for' => $payment->label],
+        ]))['id'] ?? $paymentId);
+    }
+
+    public function check(): void
+    {
+        $this->call(fn () => $this->http()->get(self::API.'/payments', ['count' => 1]));
     }
 
     private function http(): PendingRequest

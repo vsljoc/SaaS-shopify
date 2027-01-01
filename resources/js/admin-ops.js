@@ -25,6 +25,17 @@
     window.setTimeout(() => { liveEl.textContent = text; }, 40);
   }
 
+  /* ---------- Coupons: only the fields of the chosen kind ---------- */
+  $$('input[data-kind]').forEach((radio) => {
+    const form = radio.form;
+    const show = () => {
+      const on = $('input[data-kind]:checked', form);
+      $$('[data-for]', form).forEach((part) => { part.hidden = !on || part.dataset.for !== on.value; });
+    };
+    radio.addEventListener('change', show);
+    if (radio.checked) show();
+  });
+
   /* ---------- Repeatable rows ----------
      <div data-rep="rates[slabs]" data-rep-prefix="slab" data-rep-noun="weight slab">
        <div data-rep-row> … inputs named rates[slabs][0][…], ids slab-0-…, <span data-rep-n>1</span> …

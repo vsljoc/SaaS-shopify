@@ -141,6 +141,9 @@
 .pay-notice { margin-bottom: 28px; }
 .pay-notice p + p { margin-top: 4px; }
 .list-rows.method-list li { align-items: flex-start; }
+.method-list { grid-template-columns: minmax(0, 1fr); }
+.list-rows.method-list strong { white-space: normal; }
+.method-list .sub { overflow-wrap: anywhere; }
 .method-list .badge { margin-top: 2px; }
 .provider-state { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--edge); }
 .provider-state .badge--plain { background: var(--white); }
@@ -408,3 +411,16 @@ fieldset.field legend { padding: 0; margin-bottom: 8px; }
 /* An option means nothing while its tool is off; it keeps its switch in the form. */
 .tool:has(> .tool__row input[role="switch"]:not(:checked)) > .tool__options { display: none; }
 .tools__always { margin: 0; padding: 12px 0 10px; }
+
+/* Two-step sign-in and the activity list */
+.two-step-how { margin: 0 0 20px; padding-left: 20px; display: grid; gap: 14px; }
+.two-step-qr { width: 208px; max-width: 100%; margin: 12px 0 8px; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; }
+.two-step-qr svg { display: block; width: 100%; height: auto; }
+.two-step-codes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.two-step-codes code, .two-step-how code { font-size: 15px; overflow-wrap: anywhere; }
+.act-find { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px; }
+.act-find .field { margin: 0; flex: 1 1 150px; }
+.act-find .field:first-child { flex: 3 1 240px; }
+.menu-form > summary { list-style: none; }
+.menu-form > summary::-webkit-details-marker { display: none; }
+.menu-form > form { margin-top: 12px; display: grid; gap: 10px; min-width: min(260px, 100%); }

@@ -139,8 +139,15 @@ class SitePageRepository
                     $page->draft = $sections;
                 }
                 $page->draft_saved_at = now();
+                $was = $page->getOriginal('slug');
                 try {
                     $page->save();
+                    if ($was !== $page->slug && $page->published !== null && DB::connection('tenant')->getSchemaBuilder()->hasTable('site_redirects')) {
+                        // Links people have to the old address keep working.
+                        $moved = DB::connection('tenant')->table('site_redirects');
+                        (clone $moved)->where('from_path', '/'.$page->slug)->delete();
+                        $moved->updateOrInsert(['from_path' => '/'.$was], ['to_url' => '/'.$page->slug, 'created_at' => now(), 'updated_at' => now()]);
+                    }
                 } catch (UniqueConstraintViolationException) {
                     throw ValidationException::withMessages(['slug' => 'Another page already uses this address.']);
                 }

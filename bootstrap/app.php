@@ -22,12 +22,15 @@ return Application::configure(basePath: dirname(__DIR__))
         // "Would you accept these answers?": forms ask before they save, and nothing is saved by asking.
         $middleware->appendToGroup('web', \App\Http\Middleware\CheckBeforeSaving::class);
         $middleware->appendToGroup('web', \App\Http\Middleware\ForgetAttention::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\StopLockedAccounts::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\RequireTwoStep::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\AuditTrail::class);
         $middleware->append(\App\Http\Middleware\ReportSuspiciousResponses::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->prependToPriorityList(\Illuminate\Session\Middleware\StartSession::class, EnsureCentralDomain::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['api_key', 'secret', 'client_secret', 'refresh_token', 'admin_token']);
+        $exceptions->dontFlash(['api_key', 'secret', 'client_secret', 'code', 'refresh_token', 'admin_token']);
         $exceptions->report(function (\Throwable $error): void {
             rescue(fn () => app(\App\Support\AdminSecurityAlerts::class)->report($error));
         });

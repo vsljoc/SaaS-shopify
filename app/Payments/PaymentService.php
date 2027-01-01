@@ -51,24 +51,15 @@ class PaymentService
     /** A gateway for a settings row, active or not (webhooks still arrive after a switch-off). */
     public static function make(PaymentGatewaySetting $setting): PaymentGateway
     {
-        $extra = is_array($setting->extra) ? $setting->extra : [];
-
-        return match ($setting->provider) {
-            'razorpay' => new RazorpayGateway((string) $setting->api_key, (string) $setting->api_secret, $setting->webhook_secret),
-            'stripe' => new StripeGateway((string) $setting->api_secret, $setting->webhook_secret),
-            'phonepe' => new PhonePeGateway(
-                (string) $setting->api_key, (string) $setting->api_secret, (string) ($extra['client_version'] ?? '1'),
-                (bool) $setting->is_test_mode, isset($extra['webhook_username']) ? (string) $extra['webhook_username'] : null, $setting->webhook_secret,
-            ),
-            default => throw new GatewayException('Unknown payment provider.'),
-        };
+        return Gateways::make((string) $setting->provider, (string) $setting->api_key, (string) $setting->api_secret, $setting->webhook_secret,
+            (bool) $setting->is_test_mode, is_array($setting->extra) ? $setting->extra : []);
     }
 
     /**
      * Starts (or restarts) paying an order with a provider.
      *
      * @param  array{return: string, cancel: string, callback: string}  $urls
-     * @return array{payment: OrderPayment, redirect_url: ?string, client: ?array}
+     * @return array{payment: OrderPayment, redirect_url: ?string, client: ?array, form: ?array}
      *
      * @throws GatewayException
      */
@@ -78,13 +69,13 @@ class PaymentService
             throw new GatewayException('This order does not need paying.');
         }
         $setting = $this->activeSettings()[$provider] ?? throw new GatewayException('This way of paying is not available right now.');
-        // Reloading the pay page reuses an attempt from the last 30 minutes instead of opening a new one.
+        // Reloading the pay page reuses an attempt from the last 30 minutes instead of opening a new one. Paytm's last 15.
         $recent = OrderPayment::query()->where('order_id', $order->id)->where('provider', $provider)
             ->where('status', OrderPayment::STATUS_CREATED)->whereNotNull('gateway_order_id')
-            ->where('amount_minor', (int) $order->total_minor)->where('created_at', '>=', now()->subMinutes(30))
+            ->where('amount_minor', (int) $order->total_minor)->where('created_at', '>=', now()->subMinutes($provider === 'paytm' ? 12 : 30))
             ->orderByDesc('id')->first();
-        if ($recent && (isset($recent->payload['client']) || isset($recent->payload['redirect_url']))) {
-            return ['payment' => $recent, 'redirect_url' => $recent->payload['redirect_url'] ?? null, 'client' => $recent->payload['client'] ?? null];
+        if ($recent && array_intersect_key((array) $recent->payload, array_flip(['client', 'redirect_url', 'form'])) !== []) {
+            return ['payment' => $recent, 'redirect_url' => $recent->payload['redirect_url'] ?? null, 'client' => $recent->payload['client'] ?? null, 'form' => $recent->payload['form'] ?? null];
         }
         $gateway = self::make($setting);
         $order->loadMissing('customer');
@@ -95,17 +86,17 @@ class PaymentService
             'status' => OrderPayment::STATUS_CREATED,
         ]);
         try {
-            $started = $gateway->start($payment, $order, $urls);
+            $started = $gateway->start(PaymentRequest::forOrder($payment, $order), $urls);
         } catch (GatewayException $failure) {
             $payment->update(['status' => OrderPayment::STATUS_FAILED, 'error' => mb_substr($failure->getMessage(), 0, 300)]);
             throw $failure;
         }
-        $payment->update(['gateway_order_id' => $started['gateway_order_id'], 'payload' => $started['payload'] + array_filter(['client' => $started['client'], 'redirect_url' => $started['redirect_url']])]);
+        $payment->update(['gateway_order_id' => $started['gateway_order_id'], 'payload' => $started['payload'] + array_filter(['client' => $started['client'], 'redirect_url' => $started['redirect_url'], 'form' => $started['form'] ?? null])]);
         if ($order->payment_method !== $provider) {
             $order->update(['payment_method' => $provider, 'payment_provider' => $provider]);
         }
 
-        return ['payment' => $payment, 'redirect_url' => $started['redirect_url'], 'client' => $started['client']];
+        return ['payment' => $payment, 'redirect_url' => $started['redirect_url'], 'client' => $started['client'], 'form' => $started['form'] ?? null];
     }
 
     /**
@@ -122,7 +113,7 @@ class PaymentService
             return $payment;
         }
         $setting = PaymentGatewaySetting::query()->where('provider', $provider)->first() ?? throw new GatewayException('This way of paying is not available right now.');
-        $result = self::make($setting)->confirm($payment, $input);
+        $result = self::make($setting)->confirm(PaymentRequest::forOrder($payment, $order), $input);
 
         return $this->apply($payment, $result);
     }
@@ -151,6 +142,34 @@ class PaymentService
         }
 
         return true;
+    }
+
+    /**
+     * Gives the shopper the whole amount of a paid online order back, through the provider it was paid with.
+     *
+     * @throws GatewayException
+     */
+    public function refund(Order $order, string $by): void
+    {
+        $payment = OrderPayment::query()->where('order_id', $order->id)->where('status', OrderPayment::STATUS_PAID)->orderByDesc('id')->first();
+        $setting = $payment ? PaymentGatewaySetting::query()->where('provider', $payment->provider)->first() : null;
+        if ($payment === null || $order->payment_status !== Order::PAYMENT_PAID || ! $payment->gateway_payment_id) {
+            throw new GatewayException('There is no online payment to give back for this order.');
+        }
+        if (! $setting || ($payment->mode === 'test') !== (bool) $setting->is_test_mode) {
+            throw new GatewayException('This order was paid in '.$payment->mode.' mode. Choose that mode under Payments, or refund it at '.Gateways::label($payment->provider).'.');
+        }
+        // One number for one payment: pressing twice refunds once.
+        $refund = self::make($setting)->refund(PaymentRequest::forOrder($payment, $order), $payment->gateway_payment_id, 'RF'.$payment->id.'-'.$order->order_number);
+        DB::connection('tenant')->transaction(function () use ($order, $payment, $refund, $by): void {
+            $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
+            if ($locked->payment_status !== Order::PAYMENT_PAID) {
+                return;
+            }
+            $locked->update(['payment_status' => Order::PAYMENT_REFUNDED]);
+            $payment->update(['payload' => ['refund' => ['id' => $refund, 'at' => now()->toIso8601String()]] + $payment->payload]);
+            $locked->addStatusEntry((string) $locked->status, 'Refund started at '.Gateways::label($payment->provider).' ('.$refund.')', $by);
+        });
     }
 
     /** Marks the payment (and its order) paid or failed from a provider's answer. */

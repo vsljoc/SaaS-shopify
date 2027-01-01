@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\PlatformGateway;
 use App\Models\User;
+use App\Payments\GatewayException;
+use App\Payments\GatewayResult;
+use App\Payments\Gateways;
+use App\Payments\PaymentRequest;
+use App\Payments\RazorpayGateway;
+use App\Services\Billing\PlatformGateways;
 use App\Support\Money;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -41,14 +47,29 @@ final class WalletService
         return $this->db()->table('wallet_withdrawals')->where('user_id', $userId)->where('kind', 'closure')->where('status', '!=', 'rejected')->exists();
     }
 
-    /** Whether the platform has a payment account for deposits. */
-    public function takesDeposits(): bool
+    private function gateways(): PlatformGateways
     {
-        return (string) config('platform_billing.razorpay.key_id') !== '' && (string) config('platform_billing.razorpay.key_secret') !== '';
+        return app(PlatformGateways::class);
     }
 
-    /** @return array{key: string, order_id: string, amount: int, deposit: string} */
-    public function startDeposit(User $user, int $amountMinor, int $least = 10000, int $most = 10000000): array
+    /** Whether the platform has a payment account for deposits. */
+    public function takesDeposits(?User $user = null): bool
+    {
+        return $this->gateways()->for($user ?? auth()->user())->isNotEmpty();
+    }
+
+    /** The ways this person can pay, by provider. @return array<string, string> */
+    public function waysToPay(User $user): array
+    {
+        return $this->gateways()->for($user)->map(static fn (PlatformGateway $g): string => Gateways::label($g->provider))->all();
+    }
+
+    /**
+     * Razorpay opens a window on our page with key and order_id; the others have an address of their own to go to.
+     *
+     * @return array{deposit: string, amount: int, provider: string, key?: string, order_id?: string, go?: string}
+     */
+    public function startDeposit(User $user, int $amountMinor, int $least = 10000, int $most = 10000000, ?string $provider = null): array
     {
         if ($amountMinor < $least || $amountMinor > $most) {
             throw ValidationException::withMessages(['amount' => 'Enter an amount between '.Money::format($least).' and '.Money::format($most).'.']);
@@ -56,78 +77,93 @@ final class WalletService
         if ($this->closing($user->id)) {
             throw ValidationException::withMessages(['amount' => 'Deposits are closed after an account closure request.']);
         }
-        $key = (string) config('platform_billing.razorpay.key_id');
-        $secret = (string) config('platform_billing.razorpay.key_secret');
-        if ($key === '' || $secret === '') {
-            throw ValidationException::withMessages(['amount' => 'Wallet deposits are unavailable right now.']);
+        $ways = $this->gateways()->for($user);
+        $chosen = $provider === null ? $ways->first() : $ways->get($provider);
+        if (! $chosen) {
+            throw ValidationException::withMessages(['amount' => $ways->isEmpty() ? 'Wallet deposits are unavailable right now.' : 'Choose one of the ways to pay shown.']);
         }
         $id = (string) Str::uuid();
-        $response = Http::withBasicAuth($key, $secret)->timeout(10)->post('https://api.razorpay.com/v1/orders', [
-            'amount' => $amountMinor, 'currency' => 'INR', 'receipt' => $id,
-            'notes' => ['purpose' => 'wallet_deposit'],
-        ]);
-        if (! $response->successful() || ! is_string($response->json('id'))) {
+        try {
+            $started = PlatformGateways::make($chosen)->start(new PaymentRequest(
+                reference: str_replace('-', '', $id), label: (string) config('platform.name').' payment', amountMinor: $amountMinor, email: $user->email, customer: 'user'.$user->id,
+            ), [
+                'return' => route('payments.back', $id), 'cancel' => route('payments.back', ['deposit' => $id, 'cancelled' => 1]),
+                'callback' => $chosen->provider === 'paytm' ? route('payments.paytm', $id) : route('payments.back', $id),
+            ]);
+        } catch (GatewayException $failure) {
+            report($failure);
             throw ValidationException::withMessages(['amount' => 'Payment could not be started. Please try again.']);
         }
+        $go = array_filter(['url' => $started['redirect_url'] ?? null, 'form' => $started['form'] ?? null]);
         $this->db()->table('wallet_deposits')->insert([
-            'id' => $id, 'user_id' => $user->id, 'amount_minor' => $amountMinor,
-            'status' => 'pending', 'provider_order_id' => $response->json('id'),
+            'id' => $id, 'user_id' => $user->id, 'amount_minor' => $amountMinor, 'provider' => $chosen->provider, 'mode' => $chosen->is_test_mode ? 'test' : 'live',
+            'status' => 'pending', 'provider_order_id' => $started['gateway_order_id'], 'go' => $go === [] ? null : json_encode($go, JSON_UNESCAPED_SLASHES),
             'created_at' => now(), 'updated_at' => now(),
         ]);
-        return ['key' => $key, 'order_id' => $response->json('id'), 'amount' => $amountMinor, 'deposit' => $id];
+        $deposit = ['deposit' => $id, 'amount' => $amountMinor, 'provider' => $chosen->provider];
+
+        return $deposit + ($go === [] ? ['key' => (string) $started['client']['key'], 'order_id' => $started['gateway_order_id']] : ['go' => route('payments.go', $id)]);
     }
 
     /**
-     * The buyer's browser says a payment was made. The signature proves it belongs to our order, and the provider itself
-     * says what was paid. When it can't be asked right now, the webhook brings the money a little later.
+     * The buyer's browser says a payment was made. The provider itself says what was paid. When it can't be asked right
+     * now, the webhook brings the money a little later.
      *
      * @param  array<string, string>  $response
+     * @return ?string what went wrong, in words for the buyer; null when it is paid or still on its way
      */
-    public function confirmDeposit(string $depositId, array $response): void
+    public function confirmDeposit(string $depositId, array $response): ?string
     {
-        $order = (string) $this->db()->table('wallet_deposits')->where('id', $depositId)->value('provider_order_id');
-        $paymentId = (string) ($response['razorpay_payment_id'] ?? '');
-        $secret = (string) config('platform_billing.razorpay.key_secret');
-        if ($order === '' || $secret === '' || preg_match('/\Apay_[A-Za-z0-9]{1,60}\z/', $paymentId) !== 1
-            || ! hash_equals(hash_hmac('sha256', $order.'|'.$paymentId, $secret), (string) ($response['razorpay_signature'] ?? ''))) {
-            throw ValidationException::withMessages(['plan' => 'We could not confirm this payment. If money left your account, it reaches your wallet or goes back to you.']);
+        $deposit = $this->db()->table('wallet_deposits')->where('id', $depositId)->first();
+        if (! $deposit || $deposit->status !== 'pending') {
+            return null;
         }
-        $url = 'https://api.razorpay.com/v1/payments/'.$paymentId;
-        $http = fn () => Http::withBasicAuth((string) config('platform_billing.razorpay.key_id'), $secret)->connectTimeout(5)->timeout(10);
-        $payment = rescue(function () use ($http, $url): ?array {
-            $payment = $http()->get($url);
-            if ($payment->json('status') === 'authorized') {
-                $payment = $http()->post($url.'/capture', ['amount' => $payment->json('amount'), 'currency' => $payment->json('currency')]);
-            }
+        $problem = ValidationException::withMessages(['plan' => 'We could not confirm this payment. If money left your account, it reaches your wallet or goes back to you.']);
+        try {
+            $gateway = $this->gateways()->gateway($deposit->provider);
+        } catch (GatewayException) {
+            throw $problem;
+        }
+        if ($gateway instanceof RazorpayGateway && ! $gateway->signed((string) $deposit->provider_order_id, $response)) {
+            throw $problem;
+        }
+        try {
+            $result = $gateway->confirm(new PaymentRequest(str_replace('-', '', $depositId), '', (int) $deposit->amount_minor, gatewayOrderId: $deposit->provider_order_id), $response);
+        } catch (GatewayException) {
+            return null;
+        }
+        $this->credit($deposit->provider, $result);
 
-            return $payment->successful() ? $payment->json() : null;
-        });
-        if (is_array($payment)) {
-            $this->creditCapturedPayment($payment);
-        }
+        return $result->failed ? ($result->error ?: 'The payment did not go through.') : null;
     }
 
-    public function creditCapturedPayment(array $payment): void
+    /** Puts a payment into the wallet, once, when the provider says it is paid and the amount is the one that was asked for. */
+    public function credit(string $provider, GatewayResult $result): void
     {
-        $orderId = $payment['order_id'] ?? null;
-        $paymentId = $payment['id'] ?? null;
-        if (! is_string($orderId) || ! is_string($paymentId) || ($payment['currency'] ?? null) !== 'INR'
-            || ($payment['status'] ?? null) !== 'captured') {
+        if (! $result->paid || ! $result->paymentId || $result->currency !== 'INR') {
             return;
         }
-        $this->db()->transaction(function () use ($orderId, $paymentId, $payment): void {
-            $deposit = $this->db()->table('wallet_deposits')->where('provider_order_id', $orderId)->lockForUpdate()->first();
-            if (! $deposit || $deposit->status !== 'pending' || (int) $deposit->amount_minor !== (int) ($payment['amount'] ?? -1)) {
+        $this->db()->transaction(function () use ($provider, $result): void {
+            $deposit = $this->db()->table('wallet_deposits')->where('provider_order_id', $result->gatewayOrderId)->where('provider', $provider)->lockForUpdate()->first();
+            if (! $deposit || $deposit->status !== 'pending' || (int) $deposit->amount_minor !== $result->amountMinor) {
                 return;
             }
             $this->open((int) $deposit->user_id);
             $account = $this->db()->table('wallet_accounts')->where('user_id', $deposit->user_id)->lockForUpdate()->first();
             $balance = (int) $account->balance_minor + (int) $deposit->amount_minor;
             $this->db()->table('wallet_accounts')->where('user_id', $deposit->user_id)->update(['balance_minor' => $balance, 'updated_at' => now()]);
-            $this->db()->table('wallet_deposits')->where('id', $deposit->id)->update(['status' => 'paid', 'provider_payment_id' => $paymentId, 'updated_at' => now()]);
+            $this->db()->table('wallet_deposits')->where('id', $deposit->id)->update(['status' => 'paid', 'provider_payment_id' => $result->paymentId, 'go' => null, 'updated_at' => now()]);
             $this->db()->table('wallet_ledger')->insert(['user_id' => $deposit->user_id, 'delta_minor' => $deposit->amount_minor,
                 'balance_after_minor' => $balance, 'source_type' => 'deposit', 'source_id' => $deposit->id, 'created_at' => now()]);
         });
+    }
+
+    /** Razorpay's own form of a payment, as its webhook sends it. */
+    public function creditCapturedPayment(array $payment): void
+    {
+        if (is_string($payment['order_id'] ?? null) && is_string($payment['id'] ?? null)) {
+            $this->credit('razorpay', new GatewayResult($payment['order_id'], ($payment['status'] ?? null) === 'captured', $payment['id'], (int) ($payment['amount'] ?? -1), $payment['currency'] ?? null));
+        }
     }
 
     /** Money above the security hold, or 0 while an account closure is pending. Read inside a locked transaction. */

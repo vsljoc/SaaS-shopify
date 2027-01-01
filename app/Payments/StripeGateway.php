@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Payments;
 
-use App\Models\Tenant\Order;
-use App\Models\Tenant\OrderPayment;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Throwable;
@@ -25,7 +23,7 @@ final class StripeGateway implements PaymentGateway
         return 'stripe';
     }
 
-    public function start(OrderPayment $payment, Order $order, array $urls): array
+    public function start(PaymentRequest $payment, array $urls): array
     {
         $session = $this->call(fn () => $this->http()->asForm()->post(self::API.'/checkout/sessions', [
             'mode' => 'payment',
@@ -33,15 +31,15 @@ final class StripeGateway implements PaymentGateway
                 'quantity' => 1,
                 'price_data' => [
                     'currency' => strtolower($payment->currency),
-                    'unit_amount' => $payment->amount_minor,
-                    'product_data' => ['name' => 'Order '.$order->order_number],
+                    'unit_amount' => $payment->amountMinor,
+                    'product_data' => ['name' => $payment->label],
                 ],
             ]],
             'success_url' => $urls['return'].(str_contains($urls['return'], '?') ? '&' : '?').'session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => $urls['cancel'],
-            'client_reference_id' => (string) $payment->id,
-            'customer_email' => $order->customer?->email,
-            'metadata' => ['order_number' => $order->order_number, 'payment' => (string) $payment->id],
+            'client_reference_id' => $payment->reference,
+            'customer_email' => $payment->email,
+            'metadata' => ['for' => $payment->label, 'payment' => $payment->reference],
         ]));
         if (empty($session['id']) || empty($session['url'])) {
             throw new GatewayException('Stripe did not start the payment. Try again in a moment.');
@@ -55,10 +53,10 @@ final class StripeGateway implements PaymentGateway
         ];
     }
 
-    public function confirm(OrderPayment $payment, array $input): GatewayResult
+    public function confirm(PaymentRequest $payment, array $input): GatewayResult
     {
         $sessionId = (string) ($input['session_id'] ?? '');
-        if ($sessionId === '' || $sessionId !== $payment->gateway_order_id) {
+        if ($sessionId === '' || $sessionId !== $payment->gatewayOrderId) {
             throw new GatewayException('We could not confirm this payment. Try again or choose another way to pay.');
         }
 
@@ -87,6 +85,18 @@ final class StripeGateway implements PaymentGateway
         }
 
         return $this->result($object, failed: ($event['type'] ?? null) === 'checkout.session.async_payment_failed');
+    }
+
+    public function refund(PaymentRequest $payment, string $paymentId, string $reference): string
+    {
+        return (string) ($this->call(fn () => $this->http()->withHeaders(['Idempotency-Key' => 'refund-'.$reference])->asForm()->post(self::API.'/refunds', [
+            'payment_intent' => $paymentId, 'amount' => $payment->amountMinor,
+        ]))['id'] ?? $paymentId);
+    }
+
+    public function check(): void
+    {
+        $this->call(fn () => $this->http()->get(self::API.'/balance'));
     }
 
     private function result(array $session, bool $failed = false): GatewayResult

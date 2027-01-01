@@ -59,7 +59,7 @@ final class GetOrder extends AccountTool
                 'product_id' => $i->product_id, 'name' => $i->product_name, 'variant' => $i->variant_title, 'sku' => $i->sku,
                 'quantity' => $i->quantity, 'price' => $money($i->unit_price_minor), 'sum' => $money($i->line_total_minor),
             ], static fn (mixed $value): bool => $value !== null && $value !== ''))->all(),
-            'amounts' => ['products' => $money($order->subtotal_minor), 'delivery' => $money($order->shipping_minor), 'cash_on_delivery_fee' => $money($order->cod_fee_minor), 'tax' => $money($order->tax_minor)],
+            'amounts' => ['products' => $money($order->subtotal_minor), 'delivery' => $money($order->shipping_minor), 'cash_on_delivery_fee' => $money($order->cod_fee_minor), 'tax_included' => $money($order->tax_minor), 'discount' => $money($order->discount_minor)],
             'delivery' => array_filter(['courier' => $order->courier, 'shipped_at' => $order->shipped_at?->toIso8601String(), 'delivered_at' => $order->delivered_at?->toIso8601String()]
                 + ($customers ? ['tracking_number' => $order->tracking_number, 'tracking_url' => $order->tracking_url] : [])),
             // Notes are typed by people and often name the customer.

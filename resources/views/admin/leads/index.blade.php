@@ -84,7 +84,7 @@
                                 <td data-label="From"><div class="who-cell"><span class="avatar tint-{{ crc32($who) % 6 }}" aria-hidden="true">{{ $initials ?: '?' }}</span><div><a class="row-link" href="{{ route('sites.leads.show', [$tenant->id, $lead->id]) }}"><strong>{{ $who }}</strong></a>@if ($lead->status === 'new')<span class="badge badge--warn">New</span>@endif<span>{{ $lead->name !== '' ? ($lead->email ?: $lead->phone) : '' }}</span></div></div></td>
                                 <td data-label="Message"><span class="lead-preview">{{ \Illuminate\Support\Str::limit($preview, 110) }}</span></td>
                                 <td data-label="Form">{{ SiteLead::kindLabel($lead->kind) }}<span class="sub">{{ $lead->form_title }}</span></td>
-                                <td data-label="Received">{{ $lead->created_at->format('j M, H:i') }}<span class="sub">{{ $lead->created_at->diffForHumans() }}</span></td>
+                                <td data-label="Received">{{ $lead->created_at->local()->format('j M, H:i') }}<span class="sub">{{ $lead->created_at->diffForHumans() }}</span></td>
                             </tr>
                         @endforeach
                     </tbody>

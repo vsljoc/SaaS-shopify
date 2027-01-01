@@ -542,4 +542,13 @@ Finished in this round (branch `vishal`):
 - **New-order email to the store's owner:** at once for cash on delivery, after the payment for online orders.
 - **Delete a product or a project.** Orders keep their own copy of the name and price.
 
-Still missing, in the order of the plan: two-step sign-in for super admins; store time zone (times show in UTC); an audit log; a customers and sites screen for the platform with suspend; deleting a site and handing it to another owner; custom domains; GST on receipts and orders; coupons; merchant customers page; product import from CSV; abandoned carts; wishlist; blog; redirects; scheduled publishing; visitor analytics; backups with a tested restore; tests before each deploy; Terms and Privacy pages; a hotel home page that can be edited in the editor. Production SMTP still needs a real delivery test. For AI chat: streaming answers, meaning-based search and comparing credits with the provider's invoice.
+Then built, from the list of what was missing (branch `vishal`):
+
+- **Payment gateways:** Razorpay, PhonePe, Paytm and Stripe, for the platform and for each store, with test and live keys side by side. Keys go in at Platform → Payment gateways. The same screen has a checklist of what a gateway's reviewer looks for; the legal pages it needs are written from the company details.
+- **Platform:** two-step sign-in (`TWO_STEP_REQUIRED`, on in production), an activity log, customers and sites with suspend, deleting a site or handing it over.
+- **Stores:** time zone (`PLATFORM_TIMEZONE` until a site chooses), GST and invoices, coupons, customers, product import from CSV, abandoned carts with one reminder, wishlist.
+- **Sites:** blog, redirects (also made by themselves when a page's address changes), publishing at a set time, visitor counts without cookies, own domains (`SITE_SERVER_IPS`, `deploy/hosterdaddy/site-domains.sh`), the editor's page as a hotel's home page.
+- **AI chat:** an answer is shown while it is written, but not before its quotes are found in the sources (`ChatPlayground::draft`). Search by meaning (`KnowledgeMeaning`, off until switched on at Platform → AI providers → Check the bill). The same screen compares our token counts with the provider's.
+- **Server:** every test runs on GitHub before a deploy (`.github/workflows/tests.yml`), a nightly backup and a weekly restore test. The timers must be installed once: sections 8 and 11 of `deploy/hosterdaddy/README.md`.
+
+Not tried yet, because it needs accounts, keys or the server: a real payment with any gateway, delivery by the production SMTP, a real domain with its certificate, the backup and domain scripts on the server, the test run on GitHub, and a real AI answer with streaming or search by meaning. The policy texts need a lawyer's eye.
