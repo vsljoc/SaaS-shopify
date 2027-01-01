@@ -115,6 +115,23 @@ class McpSignInTest extends InventoryTestCase
         $this->assertSame(0, DB::table('mcp_codes')->count());
     }
 
+    public function test_chatgpt_connects_although_it_prefers_signed_requests(): void
+    {
+        // As published on 1 January 2027.
+        $app = 'https://chatgpt.com/oauth/client.json';
+        $back = 'https://chatgpt.com/connector_platform_oauth_redirect';
+        Http::fake([$app => Http::response(['client_id' => $app, 'client_name' => 'ChatGPT', 'redirect_uris' => [$back], 'token_endpoint_auth_method' => 'private_key_jwt',
+            'token_endpoint_auth_methods_supported' => ['none', 'private_key_jwt'], 'jwks_uri' => 'https://chatgpt.com/oauth/jwks.json'])]);
+        $request = ['client_id' => $app, 'redirect_uri' => $back];
+        $this->actingAs($this->owner)->get($this->ask($request))->assertOk()->assertSee('ChatGPT')->assertSee('chatgpt.com');
+        $answer = $this->approve($request);
+        $this->assertSame('http://127.0.0.1', $answer['iss'] ?? null);
+        $tokens = $this->trade($answer['code'], $request)->assertOk()->json();
+        $this->assertNotEmpty($tokens['access_token']);
+        // Only to the address it published.
+        $this->get($this->ask(['client_id' => $app, 'redirect_uri' => 'https://chatgpt.com/other']))->assertStatus(400)->assertHeaderMissing('Location');
+    }
+
     public function test_the_details_of_an_app_are_only_read_from_its_own_public_website(): void
     {
         $good = ['client_name' => 'X', 'redirect_uris' => [self::BACK]];
@@ -122,11 +139,12 @@ class McpSignInTest extends InventoryTestCase
             'https://liar.example.com/*' => Http::response(['client_id' => self::APP] + $good),
             'https://moved.example.com/*' => Http::response('', 302, ['Location' => self::APP]),
             'https://secret.example.com/*' => Http::response(['client_id' => 'https://secret.example.com/a', 'token_endpoint_auth_method' => 'client_secret_basic'] + $good),
+            'https://signed.example.com/*' => Http::response(['client_id' => 'https://signed.example.com/a', 'token_endpoint_auth_method' => 'private_key_jwt', 'token_endpoint_auth_methods_supported' => ['private_key_jwt']] + $good),
             'https://empty.example.com/*' => Http::response(['client_id' => 'https://empty.example.com/a', 'client_name' => 'X', 'redirect_uris' => ['http://evil.example/cb']]),
             'https://nameless.example.com/*' => Http::response(['client_id' => 'https://nameless.example.com/a', 'client_name' => "\u{200B} "] + $good),
         ]);
         $this->actingAs($this->owner);
-        foreach (['https://liar.example.com/a', 'https://moved.example.com/a', 'https://secret.example.com/a', 'https://empty.example.com/a', 'https://nameless.example.com/a', 'https://inside.example.com/a', 'https://127.0.0.1/a',
+        foreach (['https://liar.example.com/a', 'https://moved.example.com/a', 'https://secret.example.com/a', 'https://signed.example.com/a', 'https://empty.example.com/a', 'https://nameless.example.com/a', 'https://inside.example.com/a', 'https://127.0.0.1/a',
             'http://app.example.com/a', 'https://app.example.com', 'https://app.example.com:8443/a', 'https://app.example.com/a/../b', 'https://x:y@app.example.com/a', 'file:///etc/passwd'] as $id) {
             $this->get($this->ask(['client_id' => $id]))->assertStatus(400)->assertDontSee(self::BACK);
         }

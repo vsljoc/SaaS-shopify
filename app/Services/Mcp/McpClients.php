@@ -109,8 +109,12 @@ final class McpClients
         $data = $response->status() === 200 && strlen($response->body()) <= self::MAX_BYTES ? json_decode($response->body(), true) : null;
         $redirects = is_array($data) && is_array($data['redirect_uris'] ?? null) ? array_values(array_filter($data['redirect_uris'], McpClient::allowed(...))) : [];
         $name = is_array($data) ? $this->name($data['client_name'] ?? null) : null;
+        // We know apps by their return address and the code challenge, never by a password or signature. An app may prefer
+        // one and still work without, as ChatGPT does.
+        $ways = is_array($data['token_endpoint_auth_methods_supported'] ?? null) ? $data['token_endpoint_auth_methods_supported'] : [];
+        $public = in_array('none', [$data['token_endpoint_auth_method'] ?? 'none', ...array_values($ways)], true);
         // The document has to name itself, or any website could speak for another.
-        if (($data['client_id'] ?? null) !== $url || $redirects === [] || $name === null || ($data['token_endpoint_auth_method'] ?? 'none') !== 'none') {
+        if (($data['client_id'] ?? null) !== $url || $redirects === [] || $name === null || ! $public) {
             throw $wrong;
         }
         $age = preg_match('/max-age=(\d{1,8})/i', (string) $response->header('Cache-Control'), $m) ? (int) $m[1] : 3600;
