@@ -19,31 +19,32 @@
         <p>
             @if ($sub->price_minor !== null){{ $money((int) $sub->price_minor) }} {{ $sub->interval === 'annual' ? 'a year' : 'a month' }} · @endif
             @if ($sub->auto_renew && ! $sub->cancelled_at)
-                Renews {{ \Illuminate\Support\Carbon::parse($sub->period_ends_at)->toFormattedDateString() }}{{ $sub->price_minor ? ' from the owner\'s wallet' : '' }}
+                Renews {{ \Illuminate\Support\Carbon::parse($sub->period_ends_at)->toFormattedDateString() }}{{ $next ? ' for '.$money($next).' from the owner\'s wallet' : '' }}
             @else
                 Ends {{ \Illuminate\Support\Carbon::parse($sub->period_ends_at)->toFormattedDateString() }}
             @endif
         </p>
-        @if ($sub->renewal_failed_at)<div class="alert alert--bad" role="alert">The renewal could not be paid: the wallet does not have enough above the security hold. We try again every hour until the plan ends.</div>@endif
+        @if ($sub->renewal_failed_at)<div class="alert alert--bad" role="alert">The renewal could not be paid: the wallet does not have enough money to spend. We try again every hour until the plan ends.</div>@endif
         @if ($owner && $sub->price_minor !== null)
             <form method="POST" action="{{ route('billing.renewal', ['workspace' => $workspace->id]) }}" @if ($sub->auto_renew && ! $sub->cancelled_at) data-confirm="{{ $plan->name }} works until {{ \Illuminate\Support\Carbon::parse($sub->period_ends_at)->toFormattedDateString() }}. After that, everything that needs a plan stops. You can switch renewal on again before then." data-confirm-title="Stop renewing this plan?" data-confirm-danger data-confirm-ok-label="Stop renewing" @endif>@csrf @method('PATCH')
                 <input type="hidden" name="auto_renew" value="{{ $sub->auto_renew && ! $sub->cancelled_at ? 0 : 1 }}">
                 <button class="btn btn--secondary">{{ $sub->auto_renew && ! $sub->cancelled_at ? 'Stop renewing' : 'Renew from my wallet' }}</button>
             </form>
         @elseif ($owner)
-            <p class="hint">This plan was set up by the platform. Choose a plan below to pay for it from your wallet.</p>
+            <p class="hint">This plan was set up by the platform. Choose a plan to pay for it yourself.</p>
         @endif
     @else
         <p class="bill-big">No plan</p>
-        <p class="hint">Features that need a plan are off. {{ $owner ? 'Choose a plan below.' : 'Ask the workspace owner to choose a plan.' }}</p>
+        <p class="hint">You can use what is free, listed below. Features that need a plan are off.{{ $owner ? '' : ' Ask the workspace owner to choose a plan.' }}</p>
     @endif
+    @if ($owner)<a class="btn{{ $sub ? ' btn--secondary' : '' }}" href="{{ route('billing.checkout', ['workspace' => $workspace->id]) }}">{{ $sub ? 'Change plan or add more' : 'See plans' }}</a>@endif
 </section>
 
 @if ($owner)
 <section class="sheet bill-card" aria-labelledby="bill-wallet">
     <h2 id="bill-wallet">Wallet</h2>
     <p class="bill-big">{{ $money($spendable) }}</p>
-    <p class="hint">Available to spend. Balance {{ $money((int) $account->balance_minor) }}, of which {{ $money((int) $account->security_fee_minor) }} is the security hold.</p>
+    <p class="hint">Available to spend.@if ((int) $account->security_fee_minor > 0) Balance {{ $money((int) $account->balance_minor) }}, of which {{ $money((int) $account->security_fee_minor) }} is the security hold.@endif</p>
     @tool('wallet.deposit')
     <a class="btn btn--secondary" href="{{ route('wallet.index') }}#add-money">Add money</a>
     @endtool
@@ -61,7 +62,7 @@
 </div>
 
 <section class="sheet cal-sheet" aria-labelledby="bill-usage">
-    <h2 id="bill-usage">What your plan includes</h2>
+    <h2 id="bill-usage">{{ $sub ? 'What your plan includes' : 'What is free' }}</h2>
     @forelse ($usage as $group => $rows)
         <h3 class="cal-sub">{{ $group }}</h3>
         <ul class="bill-usage">
@@ -71,47 +72,24 @@
                 <span class="bill-usage__value">@if ($row['shown_used'] !== null){{ $row['shown_used'] }} of @endif{{ $row['shown_limit'] }}</span>
                 @if ($row['percent'] !== null)
                     <span class="bill-meter" role="meter" aria-label="{{ $row['label'] }} used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $row['percent'] }}"><span style="width: {{ $row['percent'] }}%" @class(['is-full' => $row['percent'] >= 100, 'is-near' => $row['percent'] >= 80 && $row['percent'] < 100])></span></span>
-                    @if ($row['percent'] >= 100)<span class="hint">Limit reached: new ones are blocked until you free some up or change plan.</span>@endif
+                    @if ($row['full'])<span class="hint">{{ $row['full'] }}</span>@endif
                 @endif
             </li>
         @endforeach
         </ul>
     @empty
-        <p class="hint">Nothing yet: there is no plan on this workspace.</p>
+        <p class="hint">Nothing is included here.</p>
     @endforelse
 </section>
 
-@if ($owner)
-<section class="sheet cal-sheet" id="plans" aria-labelledby="bill-plans">
-    <h2 id="bill-plans">{{ $sub ? 'Change plan' : 'Choose a plan' }}</h2>
-    @if ($credit > 0)<p class="hint">If you change plan now, {{ $money($credit) }} for the unused part of your current period goes back to your wallet first.</p>@endif
-    @if ($catalog->isEmpty())
-        <p class="hint">No plans are on offer right now.</p>
-    @else
-    <div class="bill-plans">
-    @foreach ($catalog as $p)
-        <article class="bill-plan" aria-labelledby="plan-{{ $p->id }}">
-            <h3 id="plan-{{ $p->id }}">{{ $p->name }}</h3>
-            @php($included = $p->features->reject(fn ($f) => app(\App\Services\ToolSwitches::class)->hidesFeature($f->feature_key))->values())
-            <ul class="bill-plan__features">
-                @foreach ($included->take(8) as $f)<li>{{ \App\Billing\FeatureCatalog::label($f->feature_key) }}@if ($f->limit_quantity !== null && \App\Billing\FeatureCatalog::unit($f->feature_key)): {{ \App\Services\Billing\UsageMeter::amount((int) $f->limit_quantity, \App\Billing\FeatureCatalog::unit($f->feature_key)) }}@endif</li>@endforeach
-                @if ($included->count() > 8)<li class="hint">and {{ $included->count() - 8 }} more</li>@endif
-            </ul>
-            @foreach ($p->quotes as $interval => $q)
-                <form method="POST" action="{{ route('billing.subscribe', ['workspace' => $workspace->id]) }}" class="bill-plan__buy"
-                      data-confirm="{{ $q['price'] > 0 ? 'Pay '.$money($q['price']).' from your wallet for '.$p->name.' ('.strtolower(\App\Services\Billing\WalletBilling::INTERVALS[$interval]).')?' : 'Switch to '.$p->name.'?' }}{{ $q['credit'] > 0 ? ' '.$money($q['credit']).' of unused time comes back first.' : '' }} The new period starts now." data-confirm-title="{{ $sub ? 'Change' : 'Start' }} your plan?" data-confirm-ok-label="{{ $q['price'] > 0 ? 'Pay '.$money($q['price']) : 'Switch' }}">@csrf
-                    <input type="hidden" name="plan" value="{{ $p->id }}"><input type="hidden" name="interval" value="{{ $interval }}"><input type="hidden" name="reference" value="{{ \Ramsey\Uuid\Uuid::uuid5($reference, $p->id.$interval)->toString() }}">
-                    <span><strong>{{ $q['price'] > 0 ? $money($q['price']) : 'Free' }}</strong> {{ $interval === 'annual' ? 'a year' : 'a month' }}</span>
-                    @if ($q['current'])<span class="badge badge--ok">Current</span>
-                    @elseif ($q['short'] > 0)<a class="link" href="{{ route('wallet.index') }}#add-money">Add {{ $money($q['short']) }} first</a>
-                    @else<button class="btn btn--secondary">{{ $q['price'] > 0 ? 'Pay from wallet' : 'Switch' }}</button>@endif
-                </form>
-            @endforeach
-        </article>
+@if ($addons->isNotEmpty())
+<section class="sheet cal-sheet" id="add-ons" aria-labelledby="bill-addons">
+    <h2 id="bill-addons">Add-ons</h2>
+    @foreach ($addons as $a)
+    <div class="cal-row"><div class="cal-row__what"><strong>{{ $a->quantity > 1 ? $a->quantity.' × ' : '' }}{{ $a->name }}</strong>
+        <span class="hint">{{ $money((int) \App\Services\Billing\Addons::price($a, $sub->interval)) }} {{ $sub->interval === 'annual' ? 'a year' : 'a month' }}. {{ $a->auto_renew ? 'Renews with your plan' : 'Ends '.\Illuminate\Support\Carbon::parse($a->period_ends_at)->toFormattedDateString() }}.</span></div>
+        @if ($owner)<form method="POST" action="{{ route('billing.addon', ['id' => $a->id, 'workspace' => $workspace->id]) }}" @if ($a->auto_renew) data-confirm="You keep it until {{ \Illuminate\Support\Carbon::parse($a->period_ends_at)->toFormattedDateString() }}. After that it ends and is not paid again." data-confirm-title="Stop {{ $a->name }}?" data-confirm-ok-label="Stop it" @endif>@csrf @method('PATCH')<input type="hidden" name="auto_renew" value="{{ $a->auto_renew ? 0 : 1 }}"><button class="btn btn--secondary btn--sm">{{ $a->auto_renew ? 'Stop' : 'Keep it' }}</button></form>@endif</div>
     @endforeach
-    </div>
-    <p class="hint">Plans are paid from your wallet, never by card on this page. Money reaches your wallet only after the payment provider confirms it.</p>
-    @endif
 </section>
 @endif
 
@@ -125,7 +103,7 @@
         <tbody>
         @foreach ($invoices as $i)
             <tr><td>{{ \Illuminate\Support\Carbon::parse($i->created_at)->toFormattedDateString() }}</td>
-                <td>{{ $i->plan_name }} · {{ ['new' => 'Started', 'change' => 'Changed', 'renewal' => 'Renewed'][$i->kind] ?? $i->kind }}</td>
+                <td>{{ $i->plan_name }} · {{ ['new' => 'Started', 'change' => 'Changed', 'renewal' => 'Renewed', 'addon' => 'Add-ons'][$i->kind] ?? $i->kind }}</td>
                 <td>{{ \Illuminate\Support\Carbon::parse($i->period_starts_at)->toFormattedDateString() }} – {{ \Illuminate\Support\Carbon::parse($i->period_ends_at)->toFormattedDateString() }}</td>
                 <td>{{ $money((int) $i->amount_minor) }}@if ($i->credit_minor > 0)<br><span class="hint">{{ $money((int) $i->credit_minor) }} returned</span>@endif</td>
                 <td>@if ($owner)<a class="link" href="{{ route('billing.invoice', $i->id) }}">Receipt</a>@endif</td></tr>

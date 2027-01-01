@@ -76,6 +76,7 @@ class AiKnowledgeTest extends TestCase
         (require database_path('migrations/2026_12_22_000001_create_ai_platform_tables.php'))->up();
         (require database_path('migrations/2026_12_20_000002_create_wallet_tables.php'))->up();
         (require database_path('migrations/2026_11_30_000005_create_billing_foundation.php'))->up();
+        (require database_path('migrations/2027_01_13_000001_create_billing_addons.php'))->up();
         (require database_path('migrations/2026_12_23_000001_create_ai_assistants_and_grants.php'))->up();
         (require database_path('migrations/2026_12_23_000003_add_ai_playground.php'))->up();
         (require database_path('migrations/2026_12_23_000004_create_ai_deployments.php'))->up();

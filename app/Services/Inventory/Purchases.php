@@ -9,6 +9,7 @@ use App\Models\Inventory\Movement;
 use App\Models\Inventory\Purchase;
 use App\Models\Inventory\PurchaseLine;
 use App\Models\Inventory\Supplier;
+use App\Services\Billing\PlanLimits;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Validation\ValidationException;
@@ -23,7 +24,9 @@ final class Purchases
 
     public const MOST_PIECES = 1000000;
 
-    public function __construct(private readonly StockBook $book) {}
+    public const LIMIT = 'inventory.purchases';
+
+    public function __construct(private readonly StockBook $book, private readonly PlanLimits $limits) {}
 
     /**
      * Writes a new order or changes an open one.
@@ -33,6 +36,8 @@ final class Purchases
      */
     public function save(string $workspaceId, ?Purchase $purchase, array $data, array $lines, ?int $userId = null): Purchase
     {
+        // An open order can still be changed and booked in when the plan has ended.
+        $purchase === null ? $this->limits->need($workspaceId, self::LIMIT, 'lines') : null;
         for ($try = 1; ; $try++) {
             try {
                 return $this->book->db()->transaction(fn (): Purchase => $this->write($workspaceId, $purchase, $data, $lines, $userId));

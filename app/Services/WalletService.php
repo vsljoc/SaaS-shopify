@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\User;
+use App\Support\Money;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -20,12 +21,18 @@ final class WalletService
 
     public function account(User $user): object
     {
-        $db = $this->db();
-        $db->table('wallet_accounts')->insertOrIgnore([
-            'user_id' => $user->id, 'currency' => 'INR', 'balance_minor' => 0,
-            'security_fee_minor' => 200000, 'created_at' => now(), 'updated_at' => now(),
+        $this->open((int) $user->id);
+
+        return $this->db()->table('wallet_accounts')->where('user_id', $user->id)->first();
+    }
+
+    /** A wallet starts empty and without a hold; the platform owner can hold money back for one person (Payouts). */
+    private function open(int $userId): void
+    {
+        $this->db()->table('wallet_accounts')->insertOrIgnore([
+            'user_id' => $userId, 'currency' => 'INR', 'balance_minor' => 0,
+            'security_fee_minor' => 0, 'created_at' => now(), 'updated_at' => now(),
         ]);
-        return $db->table('wallet_accounts')->where('user_id', $user->id)->first();
     }
 
     /** After a request to close the account no money comes in or goes out. */
@@ -40,10 +47,11 @@ final class WalletService
         return (string) config('platform_billing.razorpay.key_id') !== '' && (string) config('platform_billing.razorpay.key_secret') !== '';
     }
 
-    public function startDeposit(User $user, int $amountMinor): array
+    /** @return array{key: string, order_id: string, amount: int, deposit: string} */
+    public function startDeposit(User $user, int $amountMinor, int $least = 10000, int $most = 10000000): array
     {
-        if ($amountMinor < 10000 || $amountMinor > 10000000) {
-            throw ValidationException::withMessages(['amount' => 'Enter an amount between ₹100 and ₹1,00,000.']);
+        if ($amountMinor < $least || $amountMinor > $most) {
+            throw ValidationException::withMessages(['amount' => 'Enter an amount between '.Money::format($least).' and '.Money::format($most).'.']);
         }
         if ($this->closing($user->id)) {
             throw ValidationException::withMessages(['amount' => 'Deposits are closed after an account closure request.']);
@@ -66,7 +74,37 @@ final class WalletService
             'status' => 'pending', 'provider_order_id' => $response->json('id'),
             'created_at' => now(), 'updated_at' => now(),
         ]);
-        return ['key' => $key, 'order_id' => $response->json('id'), 'amount' => $amountMinor];
+        return ['key' => $key, 'order_id' => $response->json('id'), 'amount' => $amountMinor, 'deposit' => $id];
+    }
+
+    /**
+     * The buyer's browser says a payment was made. The signature proves it belongs to our order, and the provider itself
+     * says what was paid. When it can't be asked right now, the webhook brings the money a little later.
+     *
+     * @param  array<string, string>  $response
+     */
+    public function confirmDeposit(string $depositId, array $response): void
+    {
+        $order = (string) $this->db()->table('wallet_deposits')->where('id', $depositId)->value('provider_order_id');
+        $paymentId = (string) ($response['razorpay_payment_id'] ?? '');
+        $secret = (string) config('platform_billing.razorpay.key_secret');
+        if ($order === '' || $secret === '' || preg_match('/\Apay_[A-Za-z0-9]{1,60}\z/', $paymentId) !== 1
+            || ! hash_equals(hash_hmac('sha256', $order.'|'.$paymentId, $secret), (string) ($response['razorpay_signature'] ?? ''))) {
+            throw ValidationException::withMessages(['plan' => 'We could not confirm this payment. If money left your account, it reaches your wallet or goes back to you.']);
+        }
+        $url = 'https://api.razorpay.com/v1/payments/'.$paymentId;
+        $http = fn () => Http::withBasicAuth((string) config('platform_billing.razorpay.key_id'), $secret)->connectTimeout(5)->timeout(10);
+        $payment = rescue(function () use ($http, $url): ?array {
+            $payment = $http()->get($url);
+            if ($payment->json('status') === 'authorized') {
+                $payment = $http()->post($url.'/capture', ['amount' => $payment->json('amount'), 'currency' => $payment->json('currency')]);
+            }
+
+            return $payment->successful() ? $payment->json() : null;
+        });
+        if (is_array($payment)) {
+            $this->creditCapturedPayment($payment);
+        }
     }
 
     public function creditCapturedPayment(array $payment): void
@@ -82,10 +120,7 @@ final class WalletService
             if (! $deposit || $deposit->status !== 'pending' || (int) $deposit->amount_minor !== (int) ($payment['amount'] ?? -1)) {
                 return;
             }
-            $this->db()->table('wallet_accounts')->insertOrIgnore([
-                'user_id' => $deposit->user_id, 'currency' => 'INR', 'balance_minor' => 0,
-                'security_fee_minor' => 200000, 'created_at' => now(), 'updated_at' => now(),
-            ]);
+            $this->open((int) $deposit->user_id);
             $account = $this->db()->table('wallet_accounts')->where('user_id', $deposit->user_id)->lockForUpdate()->first();
             $balance = (int) $account->balance_minor + (int) $deposit->amount_minor;
             $this->db()->table('wallet_accounts')->where('user_id', $deposit->user_id)->update(['balance_minor' => $balance, 'updated_at' => now()]);
@@ -108,10 +143,7 @@ final class WalletService
     /** Locks the wallet for the rest of the caller's transaction, creating it if needed. */
     public function lock(int $userId): object
     {
-        $this->db()->table('wallet_accounts')->insertOrIgnore([
-            'user_id' => $userId, 'currency' => 'INR', 'balance_minor' => 0,
-            'security_fee_minor' => 200000, 'created_at' => now(), 'updated_at' => now(),
-        ]);
+        $this->open($userId);
 
         return $this->db()->table('wallet_accounts')->where('user_id', $userId)->lockForUpdate()->first();
     }
@@ -123,7 +155,7 @@ final class WalletService
     public function move(object $lockedAccount, int $delta, string $sourceType, string $sourceId): int
     {
         if ($delta < 0 && -$delta > $this->spendable($lockedAccount)) {
-            throw ValidationException::withMessages(['wallet' => 'Not enough money in your wallet above the security hold.']);
+            throw ValidationException::withMessages(['wallet' => 'Your wallet does not have enough money to spend.']);
         }
         $balance = (int) $lockedAccount->balance_minor + $delta;
         $this->db()->table('wallet_accounts')->where('user_id', $lockedAccount->user_id)->update(['balance_minor' => $balance, 'updated_at' => now()]);

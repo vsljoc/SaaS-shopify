@@ -105,7 +105,7 @@
                         @if ($item['key'] === 'inbox')
                             <span class="count {{ isset($marks['inbox']) ? 'count--'.$marks['inbox'] : '' }}" data-inbox-count="{{ route('ai.inbox.count') }}" @if ($n === 0) hidden @endif>{{ $n > 99 ? '99+' : $n }}</span>
                         @elseif ($item['key'] === 'wallet')
-                            <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Spendable balance after security hold">…</span>
+                            <span class="nav-note" data-wallet-available="{{ route('wallet.balance') }}" title="Money you can spend">…</span>
                         @elseif ($item['key'] === 'team' && $shellHere && auth()->user()?->cannot('invite', $shellHere))
                             <span class="nav-note">Owner only</span>
                         @elseif ($n > 0)

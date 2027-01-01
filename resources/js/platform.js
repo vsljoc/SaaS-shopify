@@ -34,7 +34,6 @@
           if (!response.ok) throw new Error('unavailable');
           const data = await response.json();
           wallet.textContent = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(data.available_minor / 100);
-          wallet.title = 'Available to spend after security hold and reserved withdrawals';
         } catch (_) { if (wallet.textContent === '…') wallet.textContent = 'Unavailable'; }
       }
       // Chats waiting for this person: a badge in the menu and a count in the tab title.

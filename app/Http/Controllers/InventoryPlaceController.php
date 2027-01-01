@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\InventoryForms;
 use App\Models\Inventory\Item;
 use App\Models\Inventory\Place;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
 use App\Services\Inventory\Places;
@@ -25,7 +26,7 @@ final class InventoryPlaceController extends Controller
 
     private const MOST_AT_ONCE = 100;
 
-    public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly Places $places, private readonly ChannelSync $sync) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly Places $places, private readonly ChannelSync $sync, private readonly PlanLimits $limits) {}
 
     public function index(Request $r): View
     {
@@ -34,6 +35,7 @@ final class InventoryPlaceController extends Controller
 
         return view('inventory.places', $this->shell($r, $workspace) + [
             'places' => $places, 'sums' => $places->mapWithKeys(fn (Place $p): array => [$p->id => $this->places->sums($p)]), 'skus' => $places->count() > 1 ? $this->skus($workspace->id) : collect(),
+            'room' => $this->limits->missing($r->user(), $workspace->id, Places::LIMIT),
         ]);
     }
 

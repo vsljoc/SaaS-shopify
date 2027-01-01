@@ -47,6 +47,8 @@ class DevDemoSitesSeeder extends Seeder
             throw new RuntimeException('Run DevAccountsSeeder first (DEV_OWNER_EMAIL not found).');
         }
         $this->owner = $owner;
+        // One person has all the demo sites, more than are free.
+        config(['platform_billing.free.sites' => null]);
 
         foreach ($this->sites() as $spec) {
             $site = $this->ensureSite($tenants, $spec);

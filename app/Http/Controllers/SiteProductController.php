@@ -46,6 +46,7 @@ class SiteProductController extends Controller
             'site' => $site,
             'editing' => null,
             'form' => $this->products->form($request->user(), $site, null, $this->oldMediaIds($request)),
+            'room' => $this->products->room($request->user(), $site),
         ]);
     }
 

@@ -42,6 +42,7 @@
 @if ($direct || $byFile)
 <section class="sheet cal-sheet" id="connect">
     <h2>Add a marketplace</h2>
+    <x-needs :items="$room" />
     @foreach ([['Connected directly', 'Stock is sent and orders are read by themselves, every few minutes.', $direct], ['By file', 'There is no open connection to these yet. You download a stock file from here, and upload their order file.', $byFile]] as [$title, $about, $list])
         @continue(! $list)
         <h3 class="inv-sub">{{ $title }}</h3>

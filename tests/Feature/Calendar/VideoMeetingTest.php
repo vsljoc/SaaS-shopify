@@ -10,9 +10,12 @@ use App\Mail\CalendarBookingMail;
 use App\Models\Calendar\Booking;
 use App\Models\Calendar\BookingAttendee;
 use App\Models\Calendar\EventType;
+use App\Services\Attention;
+use App\Services\Billing\UsageMeter;
 use App\Services\Calendar\BookingService;
 use App\Services\Calendar\CalendarSetup;
 use App\Services\Calendar\Video\VideoMeetings;
+use App\Services\Calendar\Video\VideoMinutes;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use Illuminate\Http\Client\Request as HttpRequest;
@@ -32,7 +35,11 @@ final class VideoMeetingTest extends CalendarTestCase
         parent::setUp();
         config(['livekit.url' => 'wss://live.example.test', 'livekit.api_url' => 'https://live.example.test', 'livekit.key' => 'cal_test',
             'livekit.secret' => self::SECRET, 'livekit.room_prefix' => 'caltest', 'livekit.webhooks' => true]);
-        Http::fake(['live.example.test/*' => Http::response([], 200)]);
+        Http::fake(['live.example.test/*' => fn (HttpRequest $r) => match (true) {
+            ! str_ends_with($r->url(), '/ListRooms') => Http::response([], 200),
+            $this->inRooms === null => Http::response([], 500),
+            default => Http::response(['rooms' => array_map(fn (string $name): array => ['name' => $name, 'num_participants' => $this->inRooms[$name]], array_keys($this->inRooms))]),
+        }]);
         $this->enableVideo($this->workspace);
     }
 
@@ -315,5 +322,133 @@ final class VideoMeetingTest extends CalendarTestCase
         $this->get(route('booking.manage', $attendee->manage_key))->assertOk()->assertSee(route('meet.show', $attendee->join_key));
         $this->actingAs($this->owner)->get(route('calendar.bookings.show', $attendee->booking_id))->assertOk()
             ->assertSee('Start the meeting')->assertSee('Has not joined the video meeting');
+    }
+
+    /** What the video server answers when it is asked who is in the meetings; null is no answer. @var array<string, int>|null */
+    private ?array $inRooms = [];
+
+    /** One look at the meetings, at this time. @param array<string, int>|null $people by room */
+    private function look(string $iso, ?array $people): void
+    {
+        $this->at($iso);
+        $this->inRooms = $people;
+        $this->artisan('calendar:video-minutes')->assertSuccessful();
+    }
+
+    private function limitMinutes(?int $minutes): void
+    {
+        DB::table('billing_plan_features')->where('feature_key', VideoMeetings::FEATURE)->update(['limit_quantity' => $minutes]);
+    }
+
+    public function test_the_minutes_of_everybody_in_a_meeting_are_counted_once_a_minute(): void
+    {
+        $room = $this->videoBooking()->fresh()->booking->room_name;
+        $minutes = app(VideoMinutes::class);
+        $used = fn (): int => $minutes->used($this->workspace->id);
+
+        $this->look('2027-01-05T03:25:00Z', []);
+        $this->assertSame(0, $used());
+        $this->look('2027-01-05T03:30:00Z', [$room => 2, 'another-app' => 50]);
+        $this->assertSame(2, $used());
+        $this->look('2027-01-05T03:31:01Z', [$room => 2]);
+        $this->assertSame(4, $used());
+        Http::assertSent(fn (HttpRequest $r) => str_ends_with($r->url(), '/twirp/livekit.RoomService/ListRooms') && $r['names'] === [$room]);
+        // Asked again in the same minute: counted once.
+        $this->look('2027-01-05T03:31:10Z', [$room => 2]);
+        $this->assertSame(4, $used());
+        // No answer is not "nobody": the next look adds the time that was missed.
+        $this->look('2027-01-05T03:32:01Z', null);
+        $this->assertSame(4, $used());
+        $this->look('2027-01-05T03:33:01Z', [$room => 1]);
+        $this->assertSame(6, $used());
+        // After a long break at most five minutes are added.
+        $this->look('2027-01-05T03:50:01Z', [$room => 2]);
+        $this->assertSame(16, $used());
+        // An empty room costs nothing, and its time is not added when somebody comes back.
+        $this->look('2027-01-05T03:51:01Z', []);
+        $this->look('2027-01-05T03:55:01Z', []);
+        $this->look('2027-01-05T03:56:01Z', [$room => 3]);
+        $this->assertSame(19, $used());
+        // A new month starts at 0.
+        $this->at('2027-02-01T00:00:00Z');
+        $this->assertSame(0, $used());
+    }
+
+    public function test_without_a_video_server_nobody_is_asked_and_nothing_is_counted(): void
+    {
+        $this->videoBooking();
+        config(['livekit.secret' => null]);
+        $this->look('2027-01-05T03:30:00Z', []);
+        Http::assertNothingSent();
+        $this->assertSame(0, DB::table('cal_video_usage')->count());
+    }
+
+    public function test_at_the_limit_a_running_meeting_goes_on_and_only_the_next_one_cannot_start(): void
+    {
+        $this->limitMinutes(60);
+        $first = $this->videoBooking()->fresh();
+        $second = app(BookingService::class)->book($this->eventType(['location' => EventType::LOCATION_VIDEO, 'location_details' => null]), null,
+            self::ts('2027-01-05T05:30:00Z'), 60, $this->person('z@example.test'), (string) Str::uuid())->fresh();
+        $alerts = fn (): array => array_column(app(Attention::class)->for($this->owner, collect(), true)['items'], 'text');
+
+        $this->look('2027-01-05T03:30:00Z', [$first->booking->room_name => 2]);
+        $this->assertNotContains('Most video minutes of this month are used', $alerts());
+        DB::table('cal_video_usage')->update(['minutes' => 59]);
+        $this->assertContains('Most video minutes of this month are used', $alerts());
+        $this->postJson(route('meet.token', $second->join_key))->assertStatus(425);
+
+        $this->look('2027-01-05T03:31:00Z', [$first->booking->room_name => 2]);
+        $this->assertSame(61, app(VideoMinutes::class)->used($this->workspace->id));
+        $this->assertContains('Video minutes are used up, so your next video meetings cannot start', $alerts());
+        // The first meeting has started: its people can come back, and its page offers to join.
+        $this->postJson(route('meet.token', $first->join_key))->assertOk();
+        $this->postJson(route('meet.token', $first->booking->host_join_key))->assertOk();
+        $this->get(route('meet.show', $first->join_key))->assertOk()->assertSee('Join meeting');
+
+        // The second one cannot start. Only the host reads why, and how to go on.
+        $this->at('2027-01-05T05:30:00Z');
+        $plans = route('billing.checkout', ['workspace' => $this->workspace->id]);
+        $this->postJson(route('meet.token', $second->join_key))->assertStatus(409)->assertJsonMissingPath('token')->assertJsonPath('message', fn (string $m): bool => str_contains($m, 'Ask the host') && ! str_contains($m, 'plan'));
+        $this->postJson(route('meet.token', $second->booking->host_join_key))->assertStatus(409)->assertJsonPath('message', fn (string $m): bool => str_contains($m, 'used up for this month'));
+        $this->get(route('meet.show', $second->join_key))->assertOk()->assertSee('cannot start right now')->assertDontSee('Join meeting')->assertDontSee($plans);
+        $this->get(route('meet.show', $second->booking->host_join_key))->assertOk()->assertSee('used up for this month')->assertSee('Add minutes')->assertSee($plans);
+
+        // The add-on counts at once.
+        DB::table('billing_workspace_addons')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $this->workspace->id, 'name' => 'More minutes', 'feature_key' => VideoMeetings::FEATURE, 'amount' => 100,
+            'repeats' => true, 'quantity' => 2, 'period_ends_at' => now()->addMonth(), 'created_at' => now(), 'updated_at' => now()]);
+        $this->assertSame(260, app(VideoMinutes::class)->limit($this->workspace->id));
+        $this->postJson(route('meet.token', $second->join_key))->assertOk();
+        $this->assertNotContains('Video minutes are used up, so your next video meetings cannot start', $alerts());
+    }
+
+    public function test_the_used_minutes_start_again_every_month_and_stay_when_a_booking_is_deleted(): void
+    {
+        (require database_path('migrations/2026_11_30_000003_create_workspace_invitations.php'))->up();
+        $this->limitMinutes(10);
+        $booking = $this->videoBooking()->fresh()->booking;
+        $this->look('2027-01-05T03:30:00Z', [$booking->room_name => 10]);
+        $usage = fn (): array => collect(app(UsageMeter::class)->rows($this->workspace->id, DB::table('billing_subscriptions')->where('workspace_id', $this->workspace->id)->value('plan_id')))->flatten(1)->firstWhere('key', VideoMeetings::FEATURE);
+        $this->assertSame([10, 10, 100], [$usage()['used'], $usage()['limit'], $usage()['percent']]);
+        $this->assertStringContainsString('no new one can start until next month', $usage()['full']);
+
+        $later = app(BookingService::class)->book($this->eventType(['location' => EventType::LOCATION_VIDEO, 'location_details' => null]), null,
+            self::ts('2027-02-02T05:30:00Z'), 60, $this->person('z@example.test'), (string) Str::uuid())->fresh();
+        $booking->delete();
+        $this->assertSame(10, $usage()['used']);
+
+        $this->at('2027-02-02T05:30:00Z');
+        $this->postJson(route('meet.token', $later->join_key))->assertOk();
+        $this->assertSame([0, null], [$usage()['used'], $usage()['full']]);
+    }
+
+    public function test_an_add_on_alone_switches_video_on(): void
+    {
+        $plain = $this->workspaceFor($this->owner, 'No video', 5);
+        $video = app(VideoMeetings::class);
+        $this->assertFalse($video->availableFor($plain->id));
+        DB::table('billing_workspace_addons')->insert(['id' => (string) Str::uuid(), 'workspace_id' => $plain->id, 'name' => 'More minutes', 'feature_key' => VideoMeetings::FEATURE, 'amount' => 1000,
+            'repeats' => true, 'quantity' => 1, 'period_ends_at' => now()->addMonth(), 'created_at' => now(), 'updated_at' => now()]);
+        $this->assertTrue($video->availableFor($plain->id));
+        $this->assertSame(1000, app(VideoMinutes::class)->limit($plain->id));
     }
 }

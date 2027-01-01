@@ -424,7 +424,15 @@ Route::middleware('central')->group(function () {
             Route::delete('/chat', [\App\Http\Controllers\SiteConnectionsController::class, 'removeChat'])->middleware('throttle:10,1')->name('chat.destroy');
         });
         Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
-        Route::post('/billing/plan', [\App\Http\Controllers\BillingController::class, 'subscribe'])->middleware('throttle:6,1')->name('billing.subscribe');
+        // Plans, add-ons and paying on one page.
+        Route::prefix('/billing/checkout')->name('billing.checkout')->group(function () {
+            Route::get('/', [\App\Http\Controllers\BillingCheckoutController::class, 'show']);
+            Route::post('/', [\App\Http\Controllers\BillingCheckoutController::class, 'pay'])->middleware('throttle:15,1,billing-pay')->name('.pay');
+            Route::get('/done/{invoice}', [\App\Http\Controllers\BillingCheckoutController::class, 'done'])->whereUuid('invoice')->name('.done');
+            Route::post('/{id}/paid', [\App\Http\Controllers\BillingCheckoutController::class, 'paid'])->whereUuid('id')->middleware('throttle:20,1,billing-paid')->name('.paid');
+            Route::get('/{id}/status', [\App\Http\Controllers\BillingCheckoutController::class, 'status'])->whereUuid('id')->middleware('throttle:60,1,billing-status')->name('.status');
+        });
+        Route::patch('/billing/add-ons/{id}', [\App\Http\Controllers\BillingController::class, 'addon'])->whereUuid('id')->middleware('throttle:20,1,billing-addon')->name('billing.addon');
         Route::patch('/billing/renewal', [\App\Http\Controllers\BillingController::class, 'renewal'])->middleware('throttle:10,1')->name('billing.renewal');
         Route::get('/billing/invoices/{id}', [\App\Http\Controllers\BillingController::class, 'invoice'])->whereUuid('id')->name('billing.invoice');
         Route::get('/wallet', [WalletController::class, 'index'])->name('wallet.index');
@@ -460,6 +468,24 @@ Route::middleware('central')->group(function () {
             Route::get('/', [BillingPlanController::class, 'index'])->name('index');
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
+            Route::post('/suggested', [BillingPlanController::class, 'suggested'])->name('suggested');
+            Route::patch('/to-do/{held}', [\App\Http\Controllers\BillingAddonController::class, 'done'])->whereUuid('held')->name('done');
+            Route::prefix('/add-ons')->name('addons.')->whereUuid('addon')->group(function () {
+                Route::get('/create', [\App\Http\Controllers\BillingAddonController::class, 'create'])->name('create');
+                Route::post('/', [\App\Http\Controllers\BillingAddonController::class, 'store'])->name('store');
+                Route::get('/{addon}/edit', [\App\Http\Controllers\BillingAddonController::class, 'edit'])->name('edit');
+                Route::put('/{addon}', [\App\Http\Controllers\BillingAddonController::class, 'update'])->name('update');
+                Route::post('/{addon}/copy', [\App\Http\Controllers\BillingAddonController::class, 'copy'])->name('copy');
+                Route::patch('/{addon}/active', [\App\Http\Controllers\BillingAddonController::class, 'active'])->name('active');
+                Route::delete('/{addon}', [\App\Http\Controllers\BillingAddonController::class, 'destroy'])->name('destroy');
+            });
+            Route::whereUuid('plan')->group(function () {
+                Route::get('/{plan}/edit', [BillingPlanController::class, 'edit'])->name('edit');
+                Route::put('/{plan}', [BillingPlanController::class, 'update'])->name('update');
+                Route::post('/{plan}/copy', [BillingPlanController::class, 'copy'])->name('copy');
+                Route::patch('/{plan}/active', [BillingPlanController::class, 'active'])->name('active');
+                Route::delete('/{plan}', [BillingPlanController::class, 'destroy'])->name('destroy');
+            });
         });
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/wallet')->name('platform.wallet.')->group(function () {
         Route::get('/', [PlatformWalletController::class, 'index'])->name('index');

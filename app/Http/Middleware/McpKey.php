@@ -50,6 +50,9 @@ final class McpKey
             return $this->refuse(429, 'Too many requests. The limit is '.McpKeys::PER_MINUTE.' a minute for each key.', RateLimiter::availableIn($limiter));
         }
         RateLimiter::hit($limiter, 60);
+        if (($why = $this->keys->refusal($session->user)) !== null) {
+            return $this->refuse(403, $why);
+        }
         if (strlen($request->getContent()) > self::MAX_BYTES) {
             return $this->refuse(413, 'This request is larger than 1 MB. Send smaller changes.');
         }

@@ -73,6 +73,15 @@ class WorkspaceInvitationRepository
             ->toBase();
     }
 
+    /** Has this address an open invitation, or is this person on the team already? */
+    public function expects(Tenant $site, string $email): bool
+    {
+        $email = strtolower(trim($email));
+
+        return $this->pending($site)->contains(static fn (object $i): bool => strtolower($i->email) === $email)
+            || $this->members($site)->contains(static fn (object $m): bool => strtolower($m->email) === $email);
+    }
+
     /** Deleting the row invalidates its token; accepted invitations are history and stay. */
     public function revoke(Tenant $site, int $invitationId): bool
     {

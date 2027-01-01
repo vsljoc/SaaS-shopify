@@ -49,6 +49,7 @@
 
 <section class="sheet cal-sheet" id="new-place" data-job="Add a place" data-job-note="Where else do you keep stock?" data-then="It starts empty|Your numbers and your channels stay as they are" @if ($errors->hasAny(['name', 'main'])) data-job-open @endif>
     <h2 data-job-hide>Add a place</h2>
+    <x-needs :items="$room" />
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.places.store', ['workspace' => $workspace->id]) }}">@csrf
         @if ($first)
         <div class="field"><label class="label" for="np-main">What do you call the place your stock is at now?</label><input class="input" id="np-main" name="main" value="{{ old('main') }}" maxlength="120" required data-miss="Give it a name, like Shop" placeholder="Shop"><p class="hint">It becomes your main place. Everything you have stays there.</p></div>

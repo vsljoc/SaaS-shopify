@@ -9,6 +9,7 @@ use App\Models\Tenant\SiteMedia;
 use App\Models\User;
 use App\Repositories\SiteMediaRepository;
 use App\Repositories\SiteThemeRepository;
+use App\Services\Billing\PlanLimits;
 use App\Support\MediaImageProcessor;
 use App\Support\SiteAccess;
 use Illuminate\Http\UploadedFile;
@@ -28,6 +29,7 @@ class SiteMediaService
         private readonly SiteMediaRepository $media,
         private readonly SiteThemeRepository $themes,
         private readonly MediaImageProcessor $images,
+        private readonly PlanLimits $limits,
     ) {}
 
     public static function directory(Tenant $site): string
@@ -57,12 +59,14 @@ class SiteMediaService
     {
         SiteAccess::authorizeManage($actor, $site);
         $this->assertCentral();
+        $this->limits->need((string) $site->workspace_id, 'storage.media_bytes', 'file');
         $stored = $this->images->storeResponsive($raw, self::directory($site));
         if ($stored === null) {
             throw ValidationException::withMessages(['file' => 'We could not read this picture. Choose a JPG, PNG or WebP file.']);
         }
         try {
-            $media = $this->media->create($site, $stored + ['alt' => mb_substr($alt, 0, 200), 'name' => SiteMedia::cleanName($name), 'uploaded_by' => (int) $actor->getKey()]);
+            // How large it is, is only known now.
+            $media = $this->limits->adding((string) $site->workspace_id, 'storage.media_bytes', 'file', fn (): SiteMedia => $this->media->create($site, $stored + ['alt' => mb_substr($alt, 0, 200), 'name' => SiteMedia::cleanName($name), 'uploaded_by' => (int) $actor->getKey()]), $stored['bytes']);
         } catch (Throwable $failure) {
             Storage::disk('public')->delete(array_values($stored['widths']));
             throw $failure;

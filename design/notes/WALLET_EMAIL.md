@@ -3,7 +3,7 @@
 ## Wallet
 
 - A wallet belongs to a user across all their sites and holds INR only. Amounts are stored in paise.
-- Every new wallet has a ₹2,000 security hold. Super admins can change the hold for an individual user in Platform wallet review.
+- A new wallet has no security hold. Super admins can set one for an individual user in Platform wallet review; the screens mention a hold only when there is one.
 - A user can add ₹100–₹1,00,000 through Razorpay. A verified `payment.captured` webhook credits a matching order and amount once. Browser callbacks never credit a wallet.
 - An ordinary withdrawal can use only the balance above the security hold. Requesting one reserves the amount immediately. A rejected request restores it; an approved request remains reserved until an admin records the payout as paid.
 - A closure request reserves the whole remaining balance, including the hold. An admin must review the closure and make the payout manually. The request closes the wallet to new deposits and withdrawals unless rejected. Site or account deletion is a separate administrative action.

@@ -80,7 +80,7 @@ class AiWebChatTest extends TestCase
             $t->unsignedBigInteger('updated_by')->nullable();
             $t->timestamps();
         });
-        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables', '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings'] as $m) {
+        foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation', '2027_01_13_000001_create_billing_addons', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground', '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts', '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control', '2026_12_24_000001_create_calendar_tables', '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->createSitesTable();

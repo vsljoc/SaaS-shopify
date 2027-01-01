@@ -37,7 +37,7 @@ final class McpController extends Controller
         [$apps, $keys] = $this->keys->list($user)->partition(static fn (object $k): bool => $k->client_id !== null);
 
         return response()->view('mcp.index', [
-            'apps' => $apps, 'keys' => $keys, 'newKey' => $this->revealed($r), 'activity' => $this->keys->activity($user),
+            'room' => $this->keys->missing($user), 'apps' => $apps, 'keys' => $keys, 'newKey' => $this->revealed($r), 'activity' => $this->keys->activity($user),
             'sites' => $sites, 'siteNames' => array_column(array_map(static fn (Tenant $s): array => ['id' => $s->id, 'name' => $s->store_name], $sites), 'name', 'id'),
             'templates' => $this->templates->list($user), 'endpoint' => route('api.mcp'),
         ])->header('Cache-Control', 'no-store, private')->header('Referrer-Policy', 'no-referrer');

@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ChecksMcpRights;
 use App\Services\Mcp\McpClient;
+use App\Services\Mcp\McpKeys;
 use App\Services\Mcp\McpSession;
 use App\Services\Mcp\McpSignIn;
 use App\Services\Mcp\SignInProblem;
@@ -22,7 +23,7 @@ final class McpSignInController extends Controller
 {
     use ChecksMcpRights;
 
-    public function __construct(private readonly McpSignIn $signIn) {}
+    public function __construct(private readonly McpSignIn $signIn, private readonly McpKeys $keys) {}
 
     public function show(Request $r): Response
     {
@@ -35,7 +36,7 @@ final class McpSignInController extends Controller
         return $this->page('mcp.authorize', [
             'client' => $request['client'], 'scopes' => $request['scopes'], 'action' => $r->fullUrl(), 'user' => $r->user(),
             'place' => McpClient::place($request['redirect_uri']), 'onComputer' => ! str_starts_with($request['redirect_uri'], 'https://'),
-            'sites' => McpSession::sitesOf($r->user()),
+            'sites' => McpSession::sitesOf($r->user()), 'room' => $this->keys->missing($r->user()),
         ]);
     }
 

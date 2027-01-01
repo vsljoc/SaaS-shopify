@@ -2,9 +2,10 @@
 
 return [
     'enabled' => env('AI_WIDGET_ENABLED', true),
-    // Finite platform ceilings, in AI credits, in addition to customer deployment caps.
-    'workspace_daily_credits' => 100,
-    'workspace_monthly_credits' => 1000,
+    // The most a customer can set for all chatbots of a workspace, in AI credits. High enough for the largest plan
+    // (2,000 a month) and credits bought on top; what a chatbot really spends is limited in its own settings.
+    'workspace_daily_credits' => 1000,
+    'workspace_monthly_credits' => 10000,
     'request_credits' => 5,
     'concurrent_requests' => 2,
     'session_questions' => 20,

@@ -67,6 +67,7 @@ class AiPlatformTest extends TestCase
         (require database_path('migrations/2026_12_22_000001_create_ai_platform_tables.php'))->up();
         (require database_path('migrations/2026_12_20_000002_create_wallet_tables.php'))->up();
         (require database_path('migrations/2026_11_30_000005_create_billing_foundation.php'))->up();
+        (require database_path('migrations/2027_01_13_000001_create_billing_addons.php'))->up();
         (require database_path('migrations/2026_12_23_000001_create_ai_assistants_and_grants.php'))->up();
         (require database_path('migrations/2026_12_23_000003_add_ai_playground.php'))->up();
         (require database_path('migrations/2026_12_23_000004_create_ai_deployments.php'))->up();
@@ -222,7 +223,7 @@ class AiPlatformTest extends TestCase
     {
         DB::table('platform_settings')->insert(['key' => 'ai_purchase', 'value' => '{"enabled":true,"credits_per_rupee":10}', 'created_at' => now(), 'updated_at' => now()]);
         app(WalletService::class)->account($this->owner);
-        DB::table('wallet_accounts')->where('user_id', $this->owner->id)->update(['balance_minor' => 210000]);
+        DB::table('wallet_accounts')->where('user_id', $this->owner->id)->update(['balance_minor' => 210000, 'security_fee_minor' => 200000]);
         $payload = ['workspace' => $this->workspace->id, 'rupees' => 100, 'expected_rate' => 10, 'confirm' => 1, 'reference' => (string) Str::uuid()];
         $this->withoutMiddleware()->actingAs($this->owner)->post('/ai/purchase', $payload)->assertRedirect();
         $this->post('/ai/purchase', $payload)->assertRedirect();

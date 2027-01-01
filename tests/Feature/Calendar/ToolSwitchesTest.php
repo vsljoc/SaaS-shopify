@@ -216,11 +216,14 @@ final class ToolSwitchesTest extends CalendarTestCase
     {
         $this->feature('calendar.api');
         $plan = DB::table('billing_subscriptions')->where('workspace_id', $this->workspace->id)->value('plan_id');
-        $keys = fn () => collect(app(UsageMeter::class)->rows($this->workspace->id, $plan))->flatten(1)->pluck('key')->sort()->values()->all();
+        // Seats, pictures and the like are always listed too; only the calendar counts here, so the stock tables are not made.
+        (require database_path('migrations/2026_11_30_000003_create_workspace_invitations.php'))->up();
+        $keys = fn () => collect(app(UsageMeter::class)->rows($this->workspace->id, $plan))->flatten(1)->pluck('key')->filter(fn (string $key): bool => str_starts_with($key, 'calendar.'))->sort()->values()->all();
+        $this->off('inventory');
         $this->assertSame(['calendar.api', 'calendar.event_types'], $keys());
-        $this->off('calendar.api');
+        $this->off('inventory', 'calendar.api');
         $this->assertSame(['calendar.event_types'], $keys());
-        $this->off('calendar');
+        $this->off('inventory', 'calendar');
         $this->assertSame([], $keys());
     }
 

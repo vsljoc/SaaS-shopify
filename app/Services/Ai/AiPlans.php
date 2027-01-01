@@ -24,14 +24,16 @@ class AiPlans
         if (! $subscription) {
             return 0;
         }
+        // Add-ons come on top of the plan.
+        $extra = app(\App\Services\Billing\Addons::class)->extra([$workspace], $feature)[$workspace] ?? 0;
         $override = $this->db()->table('billing_admin_overrides')->where('workspace_id', $workspace)->where('feature_key', $feature)->where('expires_at', '>', now())->orderByDesc('id')->first();
         $rule = $override ?? $this->db()->table('billing_plan_features')->where('plan_id', $subscription->plan_id)->where('feature_key', $feature)->first();
         if (! $rule || ! $rule->enabled) {
-            return 0;
+            return $extra;
         }
 
         // Credit grants must be finite even when other resource limits are unlimited.
-        return $rule->limit_quantity === null ? ($feature === 'ai.monthly_credits' ? 0 : PHP_INT_MAX) : (int) $rule->limit_quantity;
+        return $rule->limit_quantity === null ? ($feature === 'ai.monthly_credits' ? 0 : PHP_INT_MAX) : (int) $rule->limit_quantity + $extra;
     }
 
     public function sync(string $workspace): void

@@ -57,6 +57,7 @@
                 <dt>Signed in as</dt><dd>{{ $user->email }}</dd>
             </dl>
         </div>
+        @error('invitation')<div class="alert alert--bad auth-flash" role="alert"><x-icon name="alert" /><span>{{ $message }}</span></div>@enderror
         <form method="POST" action="{{ route('invitations.accept', ['token' => $token]) }}">
             @csrf
             <div class="form-actions">

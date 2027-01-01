@@ -12,8 +12,8 @@ class BillingPlan extends Model
     protected $table = 'billing_plans';
     public $incrementing = false;
     protected $keyType = 'string';
-    protected $fillable = ['id', 'code', 'category', 'version', 'name', 'active', 'effective_at'];
-    protected $casts = ['active' => 'boolean', 'effective_at' => 'datetime'];
+    protected $fillable = ['id', 'code', 'category', 'version', 'name', 'summary', 'highlighted', 'active', 'effective_at', 'deleted_at'];
+    protected $casts = ['active' => 'boolean', 'highlighted' => 'boolean', 'effective_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function getConnectionName()
     {

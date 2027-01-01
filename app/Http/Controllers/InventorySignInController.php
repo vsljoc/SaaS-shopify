@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Inventory\Channel;
 use App\Platform\MarketplaceCatalog;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Connectors\ConnectorFailed;
@@ -22,7 +23,7 @@ final class InventorySignInController extends Controller
 {
     private const SESSION = 'inventory_sign_in';
 
-    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps, private readonly PlanLimits $limits) {}
 
     /** The address each marketplace sends its sellers back to. It is entered there once, so it must not change. */
     public static function address(string $kind): string
@@ -34,6 +35,9 @@ final class InventorySignInController extends Controller
     {
         $workspace = $this->access->workspace($r);
         abort_unless($this->sync->allowed($kind, $r->user()) && in_array($kind, MarketplaceCatalog::bySignIn(), true) && $this->apps->openTo($kind, $r->user()), 404);
+        if (($why = $this->limits->refusal($workspace->id, Channels::LIMIT)) !== null) {
+            return $this->page($kind, $workspace->id, null)->withErrors(['sign_in' => $why]);
+        }
 
         return $this->leave($r, $kind, $workspace->id, null);
     }

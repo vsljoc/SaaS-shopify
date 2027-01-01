@@ -29,6 +29,8 @@
     <h1>Create a new {{ $noun }}</h1>
     <p class="lead">Pick a template and an address. Setup takes about a minute, then you make it yours in the editor.</p>
 
+    <x-needs :items="$room" />
+
     @if ($tools->on('new.store') && $tools->on('new.website'))
     <nav class="kind-switch" aria-label="Kind of site">
         <a href="{{ route('makecommerce') }}" @if ($commerce) aria-current="page" @endif><strong>Online store</strong><span>Products, cart and orders</span></a>
@@ -123,8 +125,13 @@
         </section>
 
         <div class="create-actions">
+            @if ($room === [])
             <p>Next we set up its own database. You can follow along, then open the editor.</p>
             <button class="btn btn--action btn--lg" type="submit">Create site</button>
+            @else
+            <p>{{ $room[0]['text'] }}</p>
+            @isset($room[0]['fix'])<a class="btn btn--action btn--lg" href="{{ $room[0]['fix'][1] }}">{{ $room[0]['fix'][0] }}</a>@endisset
+            @endif
         </div>
     </form>
 @endsection

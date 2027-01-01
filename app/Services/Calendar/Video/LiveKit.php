@@ -79,6 +79,26 @@ class LiveKit
         return $status === 200 ? count($data['participants'] ?? []) : null;
     }
 
+    /**
+     * How many people are in each of these rooms now; null means LiveKit did not answer. Rooms nobody is in may be missing.
+     *
+     * @param  list<string>  $rooms
+     * @return array<string, int>|null
+     */
+    public function peopleIn(array $rooms): ?array
+    {
+        [$status, $data] = $this->call('ListRooms', ['names' => $rooms], ['roomList' => true]);
+        if ($status !== 200) {
+            return null;
+        }
+        $people = [];
+        foreach ($data['rooms'] ?? [] as $room) {
+            $people[(string) ($room['name'] ?? '')] = (int) ($room['num_participants'] ?? $room['numParticipants'] ?? 0);
+        }
+
+        return $people;
+    }
+
     public function removeParticipant(string $room, string $identity): bool
     {
         [$status] = $this->call('RemoveParticipant', ['room' => $room, 'identity' => $identity], ['roomAdmin' => true, 'room' => $room]);

@@ -110,7 +110,7 @@ class AiUsageController extends Controller
             }
             $paise = (int) $data['rupees'] * 100;
             if ($paise > (int) $w->balance_minor - (int) $w->security_fee_minor) {
-                throw ValidationException::withMessages(['purchase' => 'Insufficient spendable wallet balance above the security hold.']);
+                throw ValidationException::withMessages(['purchase' => 'Your wallet does not have enough money to spend.']);
             }
             $units = (int) $data['rupees'] * (int) $price['credits_per_rupee'] * 1000000;
             $balance = (int) $w->balance_minor - $paise;

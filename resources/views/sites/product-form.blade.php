@@ -11,7 +11,7 @@
     $updatedAt = $editing && $editing['updated_at'] ? \Illuminate\Support\Carbon::parse($editing['updated_at'])->timezone(config('app.timezone')) : null;
     $labels = ['name' => 'Name', 'short_description' => 'Short description', 'description' => 'Description', 'price' => 'Price', 'compare_at' => 'MRP',
         'stock_quantity' => 'Stock', 'sku' => 'SKU', 'status' => 'Visibility', 'options' => 'Options', 'variants' => 'Variants', 'images' => 'Pictures',
-        'new_images' => 'Pictures', 'details' => 'Product details', 'tag_list' => 'Tags', 'categories' => 'Categories', 'primary_category' => 'Categories',
+        'new_images' => 'Pictures', 'file' => 'Pictures', 'details' => 'Product details', 'tag_list' => 'Tags', 'categories' => 'Categories', 'primary_category' => 'Categories',
         'collections' => 'Collections', 'seo_title' => 'Page title', 'seo_description' => 'Search description'];
     $labelFor = function (string $key) use ($labels): string {
         $base = explode('.', $key)[0];
@@ -22,7 +22,7 @@
         return match ($parts[0]) {
             'options' => isset($parts[1]) ? 'option-'.$parts[1].'-name' : 'p-options',
             'variants' => 'variants-title',
-            'images', 'new_images' => 'p-pics',
+            'images', 'new_images', 'file' => 'p-pics',
             'details' => 'p-details',
             'tag_list' => 'tags',
             'categories', 'primary_category' => 'p-cats',
@@ -85,6 +85,7 @@
         @csrf
         @if ($editing) @method('PUT') @endif
         <input type="hidden" name="gallery_sent" value="1"><input type="hidden" name="options_sent" value="1"><input type="hidden" name="details_sent" value="1"><input type="hidden" name="organisation_sent" value="1"><input type="hidden" name="featured_sent" value="1">
+        <x-needs :items="$room ?? []" />
         <div class="form-split">
             <div class="form-split__main">
                 <section class="panel" aria-labelledby="p-basics" data-step="Name and description">

@@ -29,10 +29,11 @@
     @elseif (! $client->site)
         <div class="alert alert--warn auth-flash" role="note"><x-icon name="info" /><span>Check that you know <strong>{{ $place }}</strong>. If not, choose “Do not connect”.</span></div>
     @endif
+    <x-needs :items="$room" />
     <form method="POST" action="{{ $action }}">@csrf
-        @include('mcp.partials.rights', ['who' => 'The app'])
+        @includeWhen($room === [], 'mcp.partials.rights', ['who' => 'The app'])
         <div class="form-actions">
-            <button class="btn btn--action btn--lg" type="submit" name="decision" value="approve">Connect</button>
+            @if ($room === [])<button class="btn btn--action btn--lg" type="submit" name="decision" value="approve">Connect</button>@endif
             <button class="btn btn--ghost btn--lg" type="submit" name="decision" value="deny" formnovalidate>Do not connect</button>
         </div>
     </form>

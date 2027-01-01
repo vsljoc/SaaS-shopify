@@ -5,6 +5,7 @@
 @php
     $inr = fn (int $minor) => \App\Services\Billing\WalletBilling::money($minor);
     $free = $closing ? 0 : max(0, $account->balance_minor - $account->security_fee_minor);
+    $held = (int) $account->security_fee_minor > 0;
     $states = ['pending' => ['', 'Waiting for the payment'], 'credited' => ['ok', 'Added'], 'paid' => ['ok', 'Paid out'], 'requested' => ['warn', 'Being reviewed'], 'approved' => ['warn', 'On its way'], 'rejected' => ['bad', 'Turned down']];
 @endphp
 @section('content')
@@ -17,7 +18,7 @@
 @if ($closing)<div class="alert alert--warn" role="note"><x-icon name="alert" /><span>You asked to close this wallet. Nothing can be added, spent or withdrawn while that is being reviewed.</span></div>@endif
 <dl class="inv-numbers" aria-label="Wallet balance">
     <div><dt>You can spend</dt><dd>{{ $inr($free) }}</dd></div>
-    <div><dt>Security hold</dt><dd>{{ $inr((int) $account->security_fee_minor) }}</dd></div>
+    @if ($held)<div><dt>Security hold</dt><dd>{{ $inr((int) $account->security_fee_minor) }}</dd></div>@endif
     <div><dt>Balance</dt><dd>{{ $inr((int) $account->balance_minor) }}</dd></div>
 </dl>
 @tool('wallet.deposit')
@@ -43,12 +44,12 @@
         <div data-step="What to take out">
         <fieldset class="field fieldset"><legend class="label">What would you like to do?</legend>
             <div class="choice-grid">
-                <label class="choice choice--radio"><input type="radio" name="kind" value="ordinary" @checked($free >= 100) @disabled($free < 100)><span class="choice__title">Take money out</span><span class="choice__text">{{ $free < 100 ? 'Nothing above the security hold yet.' : 'Up to '.$inr($free).'. The security hold stays.' }}</span></label>
-                <label class="choice choice--radio"><input type="radio" name="kind" value="closure" required data-miss="Choose what to do" @checked($free < 100)><span class="choice__title">Close the wallet</span><span class="choice__text">Everything comes out, {{ $inr((int) $account->balance_minor) }} with the hold. Plans can't renew after that.</span></label>
+                <label class="choice choice--radio"><input type="radio" name="kind" value="ordinary" @checked($free >= 100) @disabled($free < 100)><span class="choice__title">Take money out</span><span class="choice__text">{{ $free < 100 ? ($held ? 'Nothing above the security hold yet.' : 'There is nothing to take out yet.') : 'Up to '.$inr($free).($held ? '. The security hold stays.' : '.') }}</span></label>
+                <label class="choice choice--radio"><input type="radio" name="kind" value="closure" required data-miss="Choose what to do" @checked($free < 100)><span class="choice__title">Close the wallet</span><span class="choice__text">Everything comes out, {{ $inr((int) $account->balance_minor) }}{{ $held ? ' with the hold' : '' }}. Plans can't renew after that.</span></label>
             </div>
         </fieldset>
         <div class="field"><label class="label" for="withdraw-amount">How much?</label>
-            <div class="input-affix"><span class="affix">₹</span><input class="input" id="withdraw-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" required data-miss="How much would you like to take out?" data-limits="{{ json_encode([['kind', 'ordinary', 1, $free / 100, 'You can take out '.$inr($free).' at most. The security hold stays'], ['kind', 'closure', $all, $all, 'Closing takes out everything: write '.\App\Support\Rupees::forInput((int) $account->balance_minor)]]) }}"></div></div>
+            <div class="input-affix"><span class="affix">₹</span><input class="input" id="withdraw-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" required data-miss="How much would you like to take out?" data-limits="{{ json_encode([['kind', 'ordinary', 1, $free / 100, 'You can take out '.$inr($free).' at most'.($held ? '. The security hold stays' : '')], ['kind', 'closure', $all, $all, 'Closing takes out everything: write '.\App\Support\Rupees::forInput((int) $account->balance_minor)]]) }}"></div></div>
         </div>
         <div data-step="Where it goes">
         <div class="field"><label class="label" for="payout-details">Bank account or UPI ID</label><textarea class="textarea" id="payout-details" name="payout_details" maxlength="1000" rows="3" required data-miss="Where should the money go?" placeholder="UPI: name@bank, or account number, IFSC and name"></textarea><p class="hint">Stored encrypted. Check it well: the money goes exactly there.</p></div>

@@ -9,6 +9,7 @@ use App\Models\SiteProduct;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Repositories\SiteProductRepository;
+use App\Services\Billing\PlanLimits;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 
@@ -18,7 +19,14 @@ class SiteProductService
     public function __construct(
         private readonly SiteProductRepository $products,
         private readonly SiteMediaService $media,
+        private readonly PlanLimits $limits,
     ) {}
+
+    /** What stands in the way of one more product, for <x-needs>. @return list<array> */
+    public function room(User $actor, Tenant $site): array
+    {
+        return $this->limits->missing($actor, (string) $site->workspace_id, 'products.count');
+    }
 
     public function all(User $actor, Tenant $site): Collection
     {
@@ -57,8 +65,11 @@ class SiteProductService
     public function create(User $actor, Tenant $site, array $data, array $uploads = []): array
     {
         $this->authorize($actor, $site);
+        // Before its pictures are stored: they would stay behind when there is no room for the product.
+        $this->limits->need((string) $site->workspace_id, 'products.count', 'name');
+        $data = $this->withUploads($actor, $site, $data, $uploads);
 
-        return $this->products->save($site, null, $this->withUploads($actor, $site, $data, $uploads));
+        return $this->limits->adding((string) $site->workspace_id, 'products.count', 'name', fn (): array => $this->products->save($site, null, $data));
     }
 
     /** @return array{product: SiteProduct, review: bool} */

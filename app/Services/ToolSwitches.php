@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Models\Tenant;
 use App\Platform\ToolCatalog;
 use App\Repositories\PlatformSettingsRepository;
+use App\Services\Calendar\Video\LiveKit;
+use App\Services\Calendar\Video\VideoMeetings;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Throwable;
@@ -59,9 +61,12 @@ final class ToolSwitches
         return null;
     }
 
-    /** Plan features customers do not see while their tool is off. */
+    /** Plan features customers do not see while their tool is off, or cannot work: nobody should pay for them. */
     public function hidesFeature(string $feature): bool
     {
+        if ($feature === VideoMeetings::FEATURE && ! app(LiveKit::class)->enabled()) {
+            return true;
+        }
         foreach (ToolCatalog::all() as $key => $tool) {
             if (in_array($feature, $tool['features'] ?? [], true)) {
                 return ! $this->on($key);

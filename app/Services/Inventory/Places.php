@@ -8,6 +8,7 @@ use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
 use App\Models\Inventory\Place;
 use App\Models\Inventory\Purchase;
+use App\Services\Billing\PlanLimits;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
@@ -18,7 +19,9 @@ final class Places
 {
     public const MOST = 50;
 
-    public function __construct(private readonly StockBook $book) {}
+    public const LIMIT = 'inventory.places';
+
+    public function __construct(private readonly StockBook $book, private readonly PlanLimits $limits) {}
 
     /** The places in use, the main one first; none while everything is in one place. @return Collection<int, Place> */
     public function all(string $workspaceId): Collection
@@ -35,7 +38,7 @@ final class Places
     /** Adds a place. The first time the one the stock is at now gets its name too, and stays the main one. */
     public function add(string $workspaceId, string $name, ?string $note, ?string $mainName = null): Place
     {
-        return $this->book->db()->transaction(function () use ($workspaceId, $name, $note, $mainName): Place {
+        return $this->limits->adding($workspaceId, self::LIMIT, 'name', function () use ($workspaceId, $name, $note, $mainName): Place {
             $places = $this->all($workspaceId);
             if ($places->count() >= self::MOST) {
                 throw ValidationException::withMessages(['name' => 'You have '.self::MOST.' places. That is the most there can be.']);

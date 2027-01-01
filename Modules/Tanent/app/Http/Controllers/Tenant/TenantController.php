@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Tanent\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
+use App\Services\Billing\PlanLimits;
 use App\Site\TemplateRegistry;
 use App\Services\TemplateGalleryService;
 use Illuminate\Http\JsonResponse;
@@ -21,7 +22,7 @@ use Throwable;
 
 class TenantController extends Controller
 {
-    public function __construct(private TenantServiceInterface $tenantService, private TemplateRegistry $templates, private TemplateGalleryService $gallery) {}
+    public function __construct(private TenantServiceInterface $tenantService, private TemplateRegistry $templates, private TemplateGalleryService $gallery, private PlanLimits $limits) {}
 
     public function makeCommerce(Request $request): View
     {
@@ -43,6 +44,7 @@ class TenantController extends Controller
         return view('tanent::tenant.make-store', array_merge($data, [
             'slot' => $slot, 'method' => $method, 'templatePage' => $page,
             'templates' => $page->getCollection()->keyBy('key')->all(),
+            'room' => $this->limits->missingForSite($request->user()),
         ]));
     }
 

@@ -109,6 +109,12 @@ Artisan::command('calendar:video-sweep', function (\App\Services\Calendar\Video\
 })->purpose('Close video rooms of meetings that are over and record the outcome from attendance');
 Schedule::command('calendar:video-sweep')->everyFiveMinutes()->withoutOverlapping();
 
+Artisan::command('calendar:video-minutes', function (\App\Services\Calendar\Video\VideoMinutes $minutes): void {
+    $this->info($minutes->count().' people are in video meetings.');
+})->purpose('Count the minutes people spend in built-in video meetings, for the limit of their plan');
+// A lock left by a killed run must not stop the counting for a day.
+Schedule::command('calendar:video-minutes')->everyMinute()->withoutOverlapping(5);
+
 Artisan::command('calendar:reminders', function (\App\Services\Calendar\Reminders $reminders): void {
     $this->info('Queued '.$reminders->sendDue().' reminder emails.');
 })->purpose('Queue the booking reminder and thank-you emails that are due, each exactly once');

@@ -179,49 +179,39 @@ fieldset.field legend { padding: 0; margin-bottom: 8px; }
 }
 .console-mark { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: 999px; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 600; }
 
-/* Plans list */
+/* Templates list */
 .plan-cat + .plan-cat { margin-top: 40px; }
 .plan-cat__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 4px; }
 .plan-cat__head h2 { font: 600 17px/1.3 var(--font-ui); }
 .plan-cat__head p { font-size: 14px; color: var(--muted); }
-.plans-table th[scope="col"].r { text-align: right; }
-.plans-table .plan-row th { padding: 22px 0 6px; border-top: 1px solid var(--edge); text-align: left; font: 600 15px/1.3 var(--font-ui); color: var(--ink); white-space: normal; }
-.plans-table .plan-row th span { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
-.plans-table tbody tr.plan-row:hover { background: none; }
-.plans-table thead + tbody .plan-row th { border-top: 0; padding-top: 12px; }
-.table.plans-table { table-layout: fixed; }
-.table.plans-table td { vertical-align: top; padding-top: 14px; padding-bottom: 14px; }
-.plans-table .col-ver { width: 24%; } .plans-table .col-status { width: 13%; } .plans-table .col-inr { width: 15%; } .plans-table .col-usd { width: 13%; }
-.plans-table .ver { font-weight: 600; white-space: nowrap; }
-.plans-table .ver span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-.price { display: inline-grid; grid-template-columns: auto auto; justify-content: end; align-items: baseline; gap: 2px 6px; white-space: nowrap; }
-.price b { font-weight: 600; text-align: right; }
-.price span { color: var(--muted); font-size: 13px; text-align: left; }
-.feat-sum { display: grid; gap: 4px; font-size: 14px; }
-.feat-sum details > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--focus); font-weight: 600; cursor: pointer; list-style: none; }
-.feat-sum details > summary::-webkit-details-marker { display: none; }
-.feat-sum details > summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
-.feat-sum details[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
-.feat-sum ul { display: grid; gap: 2px 20px; margin-top: 6px; padding: 0; list-style: none; font-size: 13px; }
-@media (min-width: 1200px) { .feat-sum ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.feat-sum li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--rule); }
-.feat-sum li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-.feat-sum .limits { color: var(--muted); }
-@media (min-width: 750px) and (max-width: 989px) {
-  .plans-table .feat-sum ul { grid-template-columns: 1fr; }
-}
-@media (max-width: 749px) {
-  .plans-table.table--stack tbody tr:not(.plan-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 14px 0; }
-  .plans-table.table--stack tr.plan-row { padding: 18px 0 0; border-top: 1px solid var(--edge); }
-  .plans-table.table--stack tr.plan-row th { display: block; padding: 0; border: 0; }
-  .plans-table.table--stack td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 13px; color: var(--muted); }
-  .plans-table.table--stack td.r { text-align: left; }
-  .plans-table .price { justify-content: start; }
-  .table.plans-table { table-layout: auto; }
-  .plans-table.table--stack td.feat-cell { grid-column: 1 / -1; }
-}
 
-/* Plan create */
+/* Plans and add-ons: one row each, with its switch */
+.pl { margin-top: 32px; }
+.pl > h2 { font: 650 19px/1.3 var(--font-ui); margin-bottom: 10px; }
+.pl-list { border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--white); }
+.pl-row { display: grid; gap: 14px 24px; padding: 18px 20px; }
+.pl-row + .pl-row { border-top: 1px solid var(--rule); }
+.pl-row__what { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.pl-row__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 650; font-size: 16px; }
+.pl-row__price { display: grid; align-content: start; font-variant-numeric: tabular-nums; }
+.pl-row__price b { font-size: 18px; font-weight: 650; }
+.pl-row__do { display: grid; gap: 10px; align-content: start; justify-items: start; }
+.pl-sale label { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font-weight: 600; cursor: pointer; }
+.pl-old .link { border: 0; padding: 0; background: none; font: inherit; }
+#to-do, #add-ons, .pl-row { scroll-margin-top: 80px; }
+.pl-has summary, .pl-unread summary { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; color: var(--focus); font-weight: 600; font-size: 14px; cursor: pointer; }
+.pl-has ul { display: grid; gap: 0 24px; margin-top: 4px; font-size: 14px; }
+.pl-has li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.pl-has li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.pl-unread { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--edge); }
+.pl-unread ul { display: grid; gap: 4px 20px; margin-top: 10px; }
+.pl-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 16px; border-radius: var(--r-card); background: var(--info-bg); color: var(--info); }
+.pl-foot { margin-top: 24px; }
+@media (min-width: 750px) { .pl-unread ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .pl-row { grid-template-columns: minmax(0, 1fr) 150px 220px; } }
+@media (min-width: 1200px) { .pl-has ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Plan form */
 .price-pair { display: grid; gap: 18px; }
 @media (min-width: 750px) { .price-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .price-set + .price-set { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--edge); }

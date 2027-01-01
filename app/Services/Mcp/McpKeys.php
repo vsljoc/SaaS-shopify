@@ -6,6 +6,7 @@ namespace App\Services\Mcp;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Billing\PlanLimits;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -49,8 +50,12 @@ final class McpKeys
 
     public const MAX_KEYS = 10;
 
+    public const LIMIT = 'mcp.connect';
+
     /** How long the list of used tools is kept. */
     public const ACTIVITY_DAYS = 90;
+
+    public function __construct(private readonly PlanLimits $limits) {}
 
     public function db(): Connection
     {
@@ -100,6 +105,9 @@ final class McpKeys
      */
     public function check(User $user, array $scopes, ?array $siteIds, int $days): array
     {
+        if (($why = $this->refusal($user)) !== null) {
+            throw ValidationException::withMessages(['plan' => $why]);
+        }
         $scopes = array_values(array_intersect(self::offeredTo($user), $scopes));
         if ($scopes === []) {
             throw ValidationException::withMessages(['scopes' => 'Choose at least one thing it may do.']);
@@ -134,6 +142,18 @@ final class McpKeys
     public static function designsPlatform(User $user): bool
     {
         return $user->isSuperAdmin() && $user->hasVerifiedEmail();
+    }
+
+    /** Why this person's plans do not let them connect an app, or null. Asked again at every use, as a plan can end. */
+    public function refusal(User $user): ?string
+    {
+        return $this->limits->personRefusal($user, self::LIMIT);
+    }
+
+    /** The same for <x-needs>. @return list<array> */
+    public function missing(User $user): array
+    {
+        return $this->limits->missingFor($user, self::LIMIT);
     }
 
     /** The session of a presented key or token, or null when it is unknown, removed, over, or older than the password. */

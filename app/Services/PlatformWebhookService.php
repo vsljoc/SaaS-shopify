@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Billing\PlatformWebhookSignatures;
 use App\Repositories\PlatformWebhookRepository;
+use App\Services\Billing\PlanCheckout;
 use JsonException;
 
 class PlatformWebhookService
@@ -41,6 +42,8 @@ class PlatformWebhookService
 
         if ($provider === 'razorpay' && $type === 'payment.captured') {
             app(WalletService::class)->creditCapturedPayment((array) data_get($payload, 'payload.payment.entity', []));
+            // A plan that waited for this payment starts now, even when the buyer closed the page.
+            app(PlanCheckout::class)->finishOrder((string) data_get($payload, 'payload.payment.entity.order_id'));
         }
 
         return $result;

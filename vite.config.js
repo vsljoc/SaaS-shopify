@@ -12,6 +12,9 @@ export default defineConfig({
                 // The tool: alerts, search, strict forms and jobs that slide in (layouts/admin.blade.php).
                 'resources/js/tool.js',
                 'resources/js/ai-playground.js',
+                // Plans and paying, one light page of its own (layouts/pay.blade.php).
+                'resources/css/checkout.css',
+                'resources/js/checkout.js',
                 // Built-in video meeting page (LiveKit client); only on /meet/{key}.
                 'resources/js/meet.js',
                 // Tenant storefronts and websites (the four templates).

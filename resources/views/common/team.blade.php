@@ -116,6 +116,7 @@
                     @csrf
                     <div class="panel__head" data-job-hide><h2>Invite someone</h2></div>
                     <div class="panel__body">
+                        <x-needs :items="$room" />
                         <div data-step="Who">
                         <div class="field">
                             <label class="label" for="invite-email">Email address</label>

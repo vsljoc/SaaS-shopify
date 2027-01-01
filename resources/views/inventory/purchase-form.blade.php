@@ -10,6 +10,7 @@
 <div class="page-head"><div><p class="crumbs"><a href="{{ $new ? route('inventory.purchases.index', ['workspace' => $workspace->id]) : route('inventory.purchases.show', $purchase->id) }}">{{ $new ? 'Purchase orders' : $purchase->number() }}</a></p><h1>{{ $title }}</h1></div></div>
 @include('inventory.partials.nav', ['tab' => 'purchases'])
 <div class="sheet cal-sheet" data-job-page="{{ $title }}" data-job-note="{{ $new ? 'What you order, from whom, and when it comes' : 'From '.$purchase->supplier->name }}" @unless ($new) data-job-edit @endunless data-then="Nothing is sent to the supplier by us|Your stock changes only when you book in what arrived">
+    <x-needs :items="$room" />
     <form class="inv-form inv-cost" method="POST" action="{{ $new ? route('inventory.purchases.store', ['workspace' => $workspace->id]) : route('inventory.purchases.update', $purchase->id) }}">@csrf @unless ($new)@method('PUT')@endunless
         <div data-step="Supplier">
             @if ($suppliers->isNotEmpty())

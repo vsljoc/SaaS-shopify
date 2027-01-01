@@ -11,6 +11,7 @@ use App\Models\Inventory\Movement;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Platform\MarketplaceCatalog;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\Connectors\ConnectorFailed;
 use App\Services\Inventory\Connectors\Ebay;
 use App\Services\SiteConnections;
@@ -27,6 +28,9 @@ final class Channels
     public const OURS = 'ours';
     public const THEIRS = 'theirs';
 
+    /** Own stores are always free to connect; marketplaces count towards the plan. */
+    public const LIMIT = 'inventory.marketplaces';
+
     /** Numbers of a marketplace older than this are read again before they may become the shared stock. */
     private const FRESH_MINUTES = 30;
 
@@ -36,6 +40,7 @@ final class Channels
         private readonly ChannelSync $sync,
         private readonly SiteStock $sites,
         private readonly SiteConnections $managed,
+        private readonly PlanLimits $limits,
     ) {}
 
     // ---- Connecting ---------------------------------------------------------------------------
@@ -73,8 +78,10 @@ final class Channels
         if ($market['by'] !== 'api') {
             $name = trim((string) ($input['name'] ?? '')) ?: $market['label'];
 
-            return Channel::create(['workspace_id' => $workspace->id, 'kind' => $kind, 'name' => mb_substr($name, 0, 120), 'status' => Channel::ACTIVE, 'counting_from' => now(), 'connected_by' => $user->id]);
+            return $this->limits->adding($workspace->id, self::LIMIT, 'name', static fn (): Channel => Channel::create(['workspace_id' => $workspace->id, 'kind' => $kind, 'name' => mb_substr($name, 0, 120), 'status' => Channel::ACTIVE, 'counting_from' => now(), 'connected_by' => $user->id]));
         }
+        // Before the marketplace is asked; accept() looks again when it saves.
+        $this->limits->need($workspace->id, self::LIMIT, array_key_first($market['fields']));
         $channel = new Channel(['workspace_id' => $workspace->id, 'kind' => $kind, 'connected_by' => $user->id]);
         $this->tryKeys($channel, $input);
         $this->sync->queue($channel->id);
@@ -161,7 +168,7 @@ final class Channels
         $channel->fill(['credentials' => $trial->credentials, 'access_token' => $trial->access_token, 'token_expires_at' => $trial->token_expires_at]);
         $channel->fill(['settings' => ['account' => $account['account']] + $account['settings'] + ($channel->settings ?? []), 'last_error' => null, 'failures' => 0, 'next_try_at' => null]);
         $channel->name ??= mb_substr($account['name'] ?: MarketplaceCatalog::find($channel->kind)['label'], 0, 120);
-        $channel->save();
+        $channel->exists ? $channel->save() : $this->limits->adding($channel->workspace_id, self::LIMIT, $field, static fn (): bool => $channel->save());
     }
 
     // ---- Compare and start --------------------------------------------------------------------

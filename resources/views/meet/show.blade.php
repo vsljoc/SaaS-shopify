@@ -23,6 +23,9 @@
             <div class="alert alert--warn" role="alert">Video meetings are not available right now. Please contact {{ $isHost ? 'the platform administrator' : 'the host' }}.</div>
         @elseif (! $decision['ok'] && $decision['status'] !== 425)
             <div class="alert alert--bad" role="alert">{{ $decision['message'] }}</div>
+            @if ($isHost && $decision['status'] === 409 && app(\App\Services\ToolSwitches::class)->on('billing'))
+                <div class="form-actions"><a class="btn btn--action" href="{{ route('billing.checkout', ['workspace' => $booking->workspace_id]) }}#add-more">Add minutes</a></div>
+            @endif
         @else
             @if ($decision['status'] === 425)
                 <div class="alert" role="status" data-countdown>{{ $decision['message'] }} <strong data-countdown-left></strong></div>

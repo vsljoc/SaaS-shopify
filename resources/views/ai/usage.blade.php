@@ -15,7 +15,7 @@
 <section class="sheet" id="buy" data-job="Buy AI credits" data-job-note="For {{ $workspace->name }}, paid from your wallet" data-then="The amount leaves your wallet now|The credits are there straight away and do not run out" data-final @if ($errors->has('purchase')) data-job-open @endif>
     <h2 data-job-hide>Buy AI credits</h2>
     @if ($owns && ($purchase['enabled'] ?? false))
-    @if ($rupees < 1)<x-needs :items="[['ok' => false, 'text' => 'Your wallet has nothing to spend above the security hold.', 'fix' => ['Add money', route('wallet.index').'#add-money']]]" />@endif
+    @if ($rupees < 1)<x-needs :items="[['ok' => false, 'text' => 'Your wallet has nothing to spend.', 'fix' => ['Add money', route('wallet.index').'#add-money']]]" />@endif
     <form method="POST" action="{{ route('ai.purchase') }}">@csrf
         <input type="hidden" name="workspace" value="{{ $workspace->id }}"><input type="hidden" name="reference" value="{{ \Illuminate\Support\Str::uuid() }}"><input type="hidden" name="expected_rate" value="{{ $purchase['credits_per_rupee'] }}">
         <div data-step="Amount">

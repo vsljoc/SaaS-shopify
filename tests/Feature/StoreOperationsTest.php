@@ -244,7 +244,7 @@ class StoreOperationsTest extends TestCase
         $this->post(route('platform.plans.store'), $payload)->assertRedirectToRoute('platform.plans.index');
         $this->get(route('platform.plans.index'))->assertOk()
             ->assertSee('Store Starter')->assertSee('₹499')->assertSee('₹4,990')->assertSee('$9.50')->assertSee('$90')
-            ->assertSee('100 products')->assertSee('2 GB')->assertSee('<span class="num">3</span> of '.count(FeatureCatalog::KEYS).' features', false);
+            ->assertSee('100 products')->assertSee('2 GB')->assertSee('<span class="num">2</span> features', false)->assertSee('Nobody has it')->assertDontSee('1073741824');
 
         $create = route('platform.plans.create');
         $bad = ['code' => 'Store Starter', 'category' => 'dynamic_website'] + $payload;
@@ -256,14 +256,14 @@ class StoreOperationsTest extends TestCase
         $this->get($create)->assertOk()
             ->assertSee('value="dynamic_website" checked', false)
             ->assertSee('value="Store Starter"', false)
-            ->assertSee('Fix 2 fields before creating this version.');
+            ->assertSee('Fix 2 fields, then save again.');
 
         $this->post(route('platform.plans.store'), $payload)->assertSessionHasErrors([
-            'version' => 'Version 2 of store-starter already exists for online stores. Use the next version number.',
+            'code' => 'Version 2 of store-starter already exists for online stores. Edit that plan instead, or choose another code.',
         ]);
     }
 
-    public function test_a_plan_is_priced_in_rupees_and_dollars_and_its_next_version_starts_from_the_last(): void
+    public function test_a_plan_is_priced_in_rupees_and_dollars_and_its_edit_form_shows_what_it_has(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'super_admin']));
         $form = [
@@ -280,13 +280,13 @@ class StoreOperationsTest extends TestCase
         $plan = BillingPlan::query()->with(['prices', 'features'])->sole();
         $this->assertSame([49950, 499000, 900, 0], [$plan->priceFor('INR', 'monthly'), $plan->priceFor('INR', 'annual'), $plan->priceFor('USD', 'monthly'), $plan->priceFor('USD', 'annual')]);
 
-        $this->postJson($url, $form, $ask)->assertUnprocessable()->assertJsonPath('errors.version.0', 'Version 1 of store-starter already exists for online stores. Use the next version number.');
-        $this->post($url, ['version' => 2, 'amounts' => ['INR' => ['monthly' => '4,99', 'annual' => ''], 'USD' => ['monthly' => '9', 'annual' => '90']]] + $form)
+        $this->postJson($url, $form, $ask)->assertUnprocessable()->assertJsonPath('errors.code.0', 'Version 1 of store-starter already exists for online stores. Edit that plan instead, or choose another code.');
+        $this->put(route('platform.plans.update', $plan->id), ['amounts' => ['INR' => ['monthly' => '4,99', 'annual' => ''], 'USD' => ['monthly' => '9', 'annual' => '90']]] + $form)
             ->assertSessionHasErrors(['amounts.INR.monthly' => 'Write an amount like 499 or 499.50.', 'amounts.INR.annual' => 'Write the price for a year in rupees, or 0 for free.']);
         session()->flush();
         $this->actingAs(User::query()->where('role', 'super_admin')->firstOrFail());
-        $this->get(route('platform.plans.create', ['from' => $plan->id]))->assertOk()
-            ->assertSee('value="store-starter"', false)->assertSee('value="499.50"', false)->assertSee('value="4990"', false)->assertSee('New version of Store Starter');
+        $this->get(route('platform.plans.edit', $plan->id))->assertOk()
+            ->assertSee('value="Store Starter"', false)->assertSee('value="499.50"', false)->assertSee('value="4990"', false)->assertSee('Edit Store Starter');
         $this->assertSame(1, BillingPlan::query()->count());
     }
 

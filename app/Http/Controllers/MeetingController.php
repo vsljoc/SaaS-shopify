@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Services\Calendar\Video\JoinRules;
 use App\Services\Calendar\Video\LiveKit;
 use App\Services\Calendar\Video\VideoMeetings;
+use App\Services\Calendar\Video\VideoMinutes;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -18,7 +19,7 @@ use Illuminate\Http\Response;
  */
 final class MeetingController extends Controller
 {
-    public function __construct(private readonly LiveKit $livekit, private readonly VideoMeetings $video) {}
+    public function __construct(private readonly LiveKit $livekit, private readonly VideoMeetings $video, private readonly VideoMinutes $minutes) {}
 
     private function entry(string $key): array
     {
@@ -30,7 +31,15 @@ final class MeetingController extends Controller
 
     private function decide(array $found): array
     {
-        return JoinRules::decide($found['booking'], $found['attendee'], now()->getTimestamp(), (int) config('livekit.early_minutes'), (int) config('livekit.late_minutes'));
+        $decision = JoinRules::decide($found['booking'], $found['attendee'], now()->getTimestamp(), (int) config('livekit.early_minutes'), (int) config('livekit.late_minutes'));
+        if (! $decision['ok'] || ! $this->minutes->stops($found['booking'])) {
+            return $decision;
+        }
+
+        // Guests need not know why; the host can do something about it.
+        return ['ok' => false, 'status' => 409, 'message' => $found['attendee'] === null
+            ? 'The video minutes of your plan are used up for this month, so this meeting cannot start. Add minutes or take a larger plan, then load this page again.'
+            : 'This meeting cannot start right now. Ask the host for another way to talk, or load this page again in a few minutes.'];
     }
 
     /** Keys stay out of Referer headers and caches; the page may use the camera and microphone. */

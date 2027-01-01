@@ -84,7 +84,7 @@ final class Screens
             'words' => 'chats replies visitors', 'jobs' => ['Chat alerts and teams' => 'ai.inbox.settings']],
 
         'wallet' => ['area' => 'account', 'icon' => 'payments', 'route' => 'wallet.index', 'tool' => 'wallet', 'on' => ['wallet.*'],
-            'rule' => 'You can’t withdraw or spend more than is free above the security hold', 'words' => 'money balance deposit withdraw',
+            'rule' => 'You can’t withdraw or spend more than your wallet has free', 'words' => 'money balance deposit withdraw',
             'jobs' => ['Add money' => 'wallet.index#add-money', 'Withdraw money' => 'wallet.index#withdraw']],
         'billing' => ['area' => 'account', 'icon' => 'plans', 'route' => 'billing.index', 'tool' => 'billing', 'on' => ['billing.*'],
             'rule' => 'A plan changes only when your wallet can pay for it, so there is never a half-paid plan', 'words' => 'plan subscription invoice renew upgrade'],
@@ -94,7 +94,7 @@ final class Screens
 
         'tools' => ['area' => 'owner', 'label' => 'Sidebar & tools', 'icon' => 'switches', 'route' => 'platform.tools', 'on' => ['platform.tools', 'platform.tools.*'], 'can' => 'manage-billing-catalog',
             'rule' => 'Switching a tool off deletes nothing', 'words' => 'switch on off features'],
-        'plans' => ['area' => 'owner', 'label' => 'Plans', 'icon' => 'plans', 'route' => 'platform.plans.index', 'on' => ['platform.plans.*'], 'can' => 'manage-billing-catalog', 'words' => 'price limits', 'jobs' => ['Add a plan' => 'platform.plans.create']],
+        'plans' => ['area' => 'owner', 'icon' => 'plans', 'route' => 'platform.plans.index', 'on' => ['platform.plans.*'], 'can' => 'manage-billing-catalog', 'label' => 'Plans & add-ons', 'words' => 'price limits addons extras', 'jobs' => ['Add a plan' => 'platform.plans.create', 'Add an add-on' => 'platform.plans.addons.create']],
         'payouts' => ['area' => 'owner', 'label' => 'Wallet review', 'icon' => 'payments', 'route' => 'platform.wallet.index', 'on' => ['platform.wallet.*'], 'nav' => 'wallet', 'can' => 'manage-billing-catalog', 'words' => 'withdrawals payouts approve'],
         'templates' => ['area' => 'owner', 'label' => 'Templates', 'icon' => 'templates', 'route' => 'platform.templates.index', 'on' => ['platform.templates.*', 'platform.template-categories.*'], 'can' => 'manage-templates', 'words' => 'gallery looks', 'jobs' => ['Add a template' => 'platform.templates.create']],
         'website' => ['area' => 'owner', 'label' => 'Website', 'icon' => 'globe', 'route' => 'platform.website', 'on' => ['platform.website', 'platform.website.*'], 'can' => 'manage-templates', 'words' => 'sales landing pages home seo marketing drafts approve'],

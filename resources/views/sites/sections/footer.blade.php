@@ -50,6 +50,8 @@
         }
     }
     $categories = $data['categories'] ?? [];
+    // A plan or an add-on can take our name off.
+    $madeWith = $ctx->demo || ! $ctx->site->workspace_id || ! app(\App\Services\Billing\PlanLimits::class)->grants($ctx->site->workspace_id, 'branding.remove');
     $address = trim((string) ($settings['address'] ?? ''));
     $fine = trim((string) $settings['fine_print']) !== '' ? trim((string) $settings['fine_print']) : '© '.date('Y').' '.$brand;
     $wa = preg_replace('/\D+/', '', (string) ($settings['whatsapp'] ?? ''));
@@ -109,7 +111,7 @@
         @endif
         <div class="sf-foot__base sf-footer__meta">
             <p{!! trim((string) $settings['fine_print']) !== '' ? $ctx->edit('fine_print') : '' !!}>{{ $fine }}</p>
-            <p>Made with {{ config('platform.name') }}</p>
+            @if ($madeWith)<p>Made with {{ config('platform.name') }}</p>@endif
         </div>
     </div>
 </footer>
@@ -146,7 +148,7 @@
         @endif
         <div class="sf-foot__base sf-footer__meta">
             <p{!! trim((string) $settings['fine_print']) !== '' ? $ctx->edit('fine_print') : '' !!}>{{ $fine }}</p>
-            <p>Made with {{ config('platform.name') }}</p>
+            @if ($madeWith)<p>Made with {{ config('platform.name') }}</p>@endif
         </div>
     </div>
 </footer>

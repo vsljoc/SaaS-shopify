@@ -463,7 +463,7 @@ class TenantProvisioningTest extends TestCase
         $this->assertSame(4, DB::table('billing_plan_prices')->where('plan_id', $plan->id)->count());
         $this->assertSame(50, (int) DB::table('billing_plan_features')->where('plan_id', $plan->id)
             ->where('feature_key', 'products.count')->value('limit_quantity'));
-        $this->post($url, $payload)->assertSessionHasErrors('version');
+        $this->post($url, $payload)->assertSessionHasErrors('code');
         $this->assertSame(1, BillingPlan::count());
     }
 

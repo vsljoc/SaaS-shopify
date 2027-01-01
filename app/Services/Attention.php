@@ -14,6 +14,8 @@ use App\Platform\ToolCatalog;
 use App\Repositories\SiteThemeRepository;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\ChatTeams;
+use App\Services\Billing\PlanLimits;
+use App\Services\Calendar\Video\VideoMinutes;
 use App\Services\Inventory\Days;
 use App\Services\Inventory\ReorderReport;
 use App\Shipping\ShippingSettings;
@@ -50,6 +52,8 @@ final class Attention
         private readonly ToolSwitches $tools,
         private readonly SiteThemeRepository $themes,
         private readonly ChatTeams $chats,
+        private readonly PlanLimits $limits,
+        private readonly VideoMinutes $video,
     ) {}
 
     /**
@@ -211,6 +215,13 @@ final class Attention
         foreach ($failed as $c) {
             $items[] = $this->item('warn', 'marketplaces', $c->n.' '.Str::plural('listing', (int) $c->n).' not updated at '.$c->name, 'See why', 'inventory.channels.show', [$c->id, 'show' => 'errors']);
         }
+        if ($this->tools->on('billing')) {
+            // The plan of the owner counts for all their workspaces, so the same words once.
+            $selling = $db->table('inv_channels')->whereIn('workspace_id', $workspaces)->where('kind', '<>', Channel::SITE)->whereNull('removed_at')->distinct()->pluck('workspace_id');
+            foreach ($selling->mapWithKeys(fn (string $id): array => [$this->limits->tooManyOrders($id) ?? '' => $id])->forget('') as $why => $id) {
+                $items[] = $this->item('warn', 'billing', 'More marketplace orders this month than your plan has', 'See plans', 'billing.checkout', ['workspace' => $id], null, $why);
+            }
+        }
         $mine = $db->table('inv_items')->whereIn('workspace_id', $workspaces)->whereNull('archived_at');
         $below = (clone $mine)->where('on_hand', '<', 0)->orderBy('on_hand')->first(['id', 'name', 'on_hand']);
         if ($below) {
@@ -265,6 +276,17 @@ final class Attention
         }
         if ($this->tools->on('calendar.api') && $db->table('cal_webhook_endpoints')->whereIn('workspace_id', $managed)->whereNotNull('disabled_at')->exists()) {
             $items[] = $this->item('warn', 'calendar', 'A webhook was switched off because its address did not answer', 'Look at it', 'calendar.developers');
+        }
+        if ($this->tools->on('calendar.video') && $this->tools->on('billing')) {
+            foreach ($this->video->running($managed) as $workspace => $v) {
+                $over = $v['used'] >= $v['limit'];
+                $items[] = $this->item($over ? 'bad' : 'warn', 'calendar', match (true) {
+                    $v['limit'] === 0 => 'Your plan has no video minutes, so your booked video meetings cannot start',
+                    $over => 'Video minutes are used up, so your next video meetings cannot start',
+                    default => 'Most video minutes of this month are used',
+                }, 'Add minutes', 'billing.checkout', ['workspace' => $workspace], null,
+                    $v['limit'] === 0 ? null : number_format($v['used']).' of '.number_format($v['limit']).' used. New ones come on '.now()->startOfMonth()->addMonth()->format('j M').'.');
+            }
         }
 
         return $items;

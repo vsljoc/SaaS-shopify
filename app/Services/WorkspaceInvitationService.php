@@ -8,13 +8,14 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Notifications\WorkspaceInvitationNotification;
 use App\Repositories\WorkspaceInvitationRepository;
+use App\Services\Billing\PlanLimits;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Collection;
 
 class WorkspaceInvitationService
 {
-    public function __construct(private readonly WorkspaceInvitationRepository $invitations) {}
+    public function __construct(private readonly WorkspaceInvitationRepository $invitations, private readonly PlanLimits $limits) {}
 
     public function invite(Tenant $site, User $actor, string $email, string $role): void
     {
@@ -23,7 +24,8 @@ class WorkspaceInvitationService
             throw ValidationException::withMessages(['role' => 'Choose a valid workspace role.']);
         }
         $email = strtolower(trim($email));
-        $token = $this->invitations->create($site, $actor, $email, $role);
+        // A second invitation to the same person takes no second place.
+        $token = $this->limits->adding((string) $site->workspace_id, 'staff.seats', 'email', fn (): string => $this->invitations->create($site, $actor, $email, $role), $this->invitations->expects($site, $email) ? 0 : 1);
         Notification::route('mail', $email)->notify(new WorkspaceInvitationNotification($site->store_name, $token));
     }
 
@@ -72,8 +74,20 @@ class WorkspaceInvitationService
         return ['role' => $role, 'owner' => $this->invitations->owner($site)];
     }
 
+    /** What stands in the way of one more person, for <x-needs>. @return list<array> */
+    public function room(Tenant $site, User $actor): array
+    {
+        return $this->limits->missing($actor, (string) $site->workspace_id, 'staff.seats');
+    }
+
     public function accept(User $user, string $token): bool
     {
+        $review = $this->review($user, $token);
+        // Its place was counted when it was sent, but the plan may have become smaller since.
+        if ($review['usable'] && $this->limits->refusal((string) $review['site']->workspace_id, 'staff.seats', 0) !== null) {
+            throw ValidationException::withMessages(['invitation' => 'The team of '.$review['site']->store_name.' has no room for another person. Ask the owner to make room, then open this link again.']);
+        }
+
         return $this->invitations->accept($user, $token);
     }
 

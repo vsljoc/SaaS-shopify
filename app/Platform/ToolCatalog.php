@@ -44,14 +44,14 @@ final class ToolCatalog
         'inventory' => [
             'group' => 'account', 'icon' => 'products', 'label' => 'Inventory', 'starts_off' => true,
             'about' => 'One stock for a customer\'s own stores and marketplaces. While off, nothing is sent and no orders are read. Stores and marketplaces keep the stock they show, and what was sold meanwhile is counted when it is on again.',
-            'routes' => ['inventory.*'],
+            'routes' => ['inventory.*'], 'features' => ['inventory.marketplaces', 'inventory.orders'],
         ],
         'inventory.analytics' => [
             'parent' => 'inventory', 'label' => 'Analytics and reorder', 'routes' => ['inventory.analytics', 'inventory.analytics.*', 'inventory.reorder', 'inventory.reorder.*', 'inventory.items.cost'],
             'about' => 'What sells where, what it earns, and when to order again. While off, the numbers are still kept, so nothing is missing later.',
         ],
         'inventory.purchases' => [
-            'parent' => 'inventory', 'label' => 'Purchase orders', 'routes' => ['inventory.purchases.*', 'inventory.suppliers.*'],
+            'parent' => 'inventory', 'label' => 'Purchase orders', 'routes' => ['inventory.purchases.*', 'inventory.suppliers.*'], 'features' => ['inventory.purchases'],
             'about' => 'Orders at suppliers, and booking in what arrives. While off, open orders stay as they are and are not counted as on their way.',
         ],
         'inventory.bundles' => [
@@ -59,7 +59,7 @@ final class ToolCatalog
             'about' => 'Products made of other products. While off, nobody can make or change one. Those that exist go on selling and take their parts off the stock.',
         ],
         'inventory.places' => [
-            'parent' => 'inventory', 'label' => 'Several warehouses', 'routes' => ['inventory.places.*', 'inventory.items.carry', 'inventory.channels.place'],
+            'parent' => 'inventory', 'label' => 'Several warehouses', 'routes' => ['inventory.places.*', 'inventory.items.carry', 'inventory.channels.place'], 'features' => ['inventory.places'],
             'about' => 'Stock at more than one place. While off, the screens show one number for all places, and the pieces stay counted where they are.',
         ],
         'inventory.alerts' => [
@@ -161,7 +161,7 @@ final class ToolCatalog
             'about' => 'New withdrawal requests. Requests already made stay in Wallet review.',
         ],
         'mcp' => [
-            'group' => 'account', 'icon' => 'globe', 'label' => 'Connect AI', 'routes' => ['mcp.*', 'api.mcp', 'api.mcp.*'], 'starts_off' => true,
+            'group' => 'account', 'icon' => 'globe', 'label' => 'Connect AI', 'routes' => ['mcp.*', 'api.mcp', 'api.mcp.*'], 'starts_off' => true, 'features' => ['mcp.connect'],
             'about' => 'Customers connect their own AI app, such as Claude, to build their own sites and templates. Orders, inventory and wallet can only be read. Connected apps and keys stop answering while this is off and work again afterwards.',
         ],
         'new' => [

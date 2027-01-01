@@ -9,6 +9,7 @@ use App\Models\Inventory\Item;
 use App\Models\Inventory\Purchase;
 use App\Models\Inventory\PurchaseLine;
 use App\Models\Inventory\Supplier;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Days;
 use App\Services\Inventory\InventoryAccess;
@@ -32,7 +33,7 @@ final class InventoryPurchaseController extends Controller
 {
     use InventoryForms;
 
-    public function __construct(private readonly InventoryAccess $access, private readonly Purchases $purchases, private readonly Places $places, private readonly ReorderReport $reorder, private readonly StockBook $book) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly Purchases $purchases, private readonly Places $places, private readonly ReorderReport $reorder, private readonly StockBook $book, private readonly PlanLimits $limits) {}
 
     public function index(Request $r): View
     {
@@ -191,6 +192,7 @@ final class InventoryPurchaseController extends Controller
     private function form(Request $r, object $workspace, ?Purchase $purchase, array $rows): View
     {
         return view('inventory.purchase-form', $this->shell($r, $workspace) + [
+            'room' => $purchase === null ? $this->limits->missing($r->user(), $workspace->id, Purchases::LIMIT) : [],
             'purchase' => $purchase, 'rows' => $rows, 'skus' => $this->skus($workspace->id), 'suppliers' => $this->suppliers($workspace->id, $purchase?->supplier_id),
             'places' => $this->shows('inventory.places') ? $this->places->all($workspace->id) : collect(),
             'expected' => ($purchase?->expected_on ?? Days::today()->addDays($this->reorder->settings($workspace->id)['lead_days']))->format('Y-m-d'),

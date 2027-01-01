@@ -56,6 +56,8 @@ abstract class InventoryTestCase extends TestCase
             $t->timestamp('email_verified_at')->nullable();
             $t->timestamps();
         });
+        (require database_path('migrations/2026_11_30_000005_create_billing_foundation.php'))->up();
+        (require database_path('migrations/2027_01_13_000001_create_billing_addons.php'))->up();
         Schema::create('workspaces', function (Blueprint $t) {
             $t->uuid('id')->primary();
             $t->foreignId('owner_id');

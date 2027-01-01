@@ -8,6 +8,7 @@ use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
 use App\Models\Inventory\Listing;
 use App\Platform\MarketplaceCatalog;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
@@ -27,7 +28,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** The stores and marketplaces that sell from the shared stock. */
 final class InventoryChannelController extends Controller
 {
-    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps, private readonly PlanLimits $limits) {}
 
     public function index(Request $r): View
     {
@@ -42,7 +43,7 @@ final class InventoryChannelController extends Controller
             ])->orderByRaw("case when kind = 'site' then 0 else 1 end")->orderBy('name')->get(),
             'stores' => $this->channels->freeStores($r->user()),
             'direct' => $direct, 'byFile' => array_diff_key($markets, $direct),
-            'sync' => $this->sync,
+            'sync' => $this->sync, 'room' => $this->limits->missing($r->user(), $workspace->id, Channels::LIMIT),
         ]);
     }
 
@@ -67,6 +68,7 @@ final class InventoryChannelController extends Controller
             'listing' => $app ? $this->apps->shown($kind)['listing'] ?? '' : '', 'keysToo' => $app && ! $this->apps->isOpen($kind),
             'kind' => $kind, 'market' => $market, 'closed' => ! $this->sync->allowed($kind), 'way' => $app ? 'app' : ($direct && $r->query('by') !== 'file' ? $market['by'] : 'file'), 'choice' => $direct && $market['by'] === 'signin',
             'files' => Channel::query()->connected()->where(['workspace_id' => $workspace->id, 'kind' => $kind])->get()->filter->isByFile()->values(),
+            'room' => $this->limits->missing($r->user(), $workspace->id, Channels::LIMIT),
         ]);
     }
 

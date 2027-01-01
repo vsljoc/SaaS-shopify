@@ -4,6 +4,7 @@
 <div class="page-head"><div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>Connect {{ $market['label'] }}</h1></div></div>
 @include('inventory.partials.nav', ['tab' => 'channels'])
 <div class="sheet cal-sheet" data-job-page="Connect {{ $market['label'] }}" data-job-note="{{ $way === 'file' ? 'By file: you carry the numbers over' : 'Nothing is sent before you compare and start' }}" data-then="{{ $way === 'file' ? 'You get a page to fill their stock sheet and take in their orders|Nothing changes at '.$market['label'].' by itself' : ($way === 'app' ? 'You install the app at '.$market['label'].' and come back here|You compare the numbers and choose whose are right|Only then stock is sent' : 'We try the keys, then read your listings|You compare the numbers and choose whose are right|Only then stock is sent') }}">
+<x-needs :items="$room" />
 @if ($closed)<div class="alert alert--info" role="note" style="margin-bottom:16px"><x-icon name="eye" /><span>{{ $market['label'] }} is off for your customers. You can connect an account of your own to try it. Open it to them under <a class="link" href="{{ route('platform.marketplaces') }}" target="_top">Marketplace access</a>.</span></div>@endif
 @if ($way === 'app')
         <ol class="inv-steps">
@@ -11,7 +12,7 @@
             <li>Shopify asks whether this tool may read your products and orders and set your stock. Agree.</li>
             <li>You come back here by yourself. We read your listings, you compare the numbers, and only when you press Start stock is sent.</li>
         </ol>
-        @if ($listing !== '')<div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.shopify.store', ['workspace' => $workspace->id]) }}" target="_top">Go to the Shopify App Store</a></div>@endif
+        @if ($room === [] && $listing !== '')<div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.shopify.store', ['workspace' => $workspace->id]) }}" target="_top">Go to the Shopify App Store</a></div>@endif
         <p class="hint inv-foot">You need no keys. We never see your Shopify password, and we keep no names or addresses of your buyers.</p>
         @if ($keysToo)<p class="hint inv-foot">Only you see this page: your customers still get the form for their own keys. <a class="link" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id, 'by' => 'keys']) }}">Open that form</a></p>@endif
 @elseif ($way === 'signin')
@@ -22,7 +23,7 @@
             <li>You come back here. We read your listings, you compare the numbers, and only when you press Start stock is sent.</li>
         </ol>
         @isset($market['about'])<p class="hint inv-foot">{{ $market['about'] }}</p>@endisset
-        <div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.channels.sign-in', ['kind' => $kind, 'workspace' => $workspace->id]) }}" target="_top">Go to {{ $market['label'] }} and sign in</a></div>
+        @if ($room === [])<div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.channels.sign-in', ['kind' => $kind, 'workspace' => $workspace->id]) }}" target="_top">Go to {{ $market['label'] }} and sign in</a></div>@endif
         <p class="hint inv-foot">We never see your {{ $market['label'] }} password, and we keep no names or addresses of your buyers. @if ($kind !== 'ebay') Signed in there with another account? Sign out of {{ $market['label'] }} first. @endif</p>
         <p class="hint inv-foot"><a class="link" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id, 'by' => 'file']) }}">Work with files instead</a></p>
         @isset($market['notice'])<p class="hint inv-foot">{{ $market['notice'] }}</p>@endisset

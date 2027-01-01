@@ -5,6 +5,7 @@
 <div class="page-head"><div><h1>Connect AI</h1><p>Let your own AI app, such as Claude or Cursor, build and edit your sites and templates.</p></div></div>
 
 <p class="mcp-rules">Whatever you connect only opens your own sites and templates, and only does what you ticked. Orders, inventory and wallet can be read at most. Everything stops when you change your password.</p>
+<x-needs :items="$room" />
 <section class="sheet cal-sheet" id="connect">
     <h2>Connect an app</h2>
     <p>Give your AI app this address. It opens a page here on which you log in and choose what it may do.</p>
@@ -46,14 +47,14 @@
     @endif
     <p class="hint">For an app that cannot log in, or for your own scripts. It sends the key as <code>Authorization: Bearer YOUR_KEY</code>. Never paste a key into a chat, and never put yours in a connector that others use too.</p>
     @includeWhen($keys->isNotEmpty(), 'mcp.partials.access', ['rows' => $keys, 'title' => 'Remove this key?', 'confirm' => 'Apps using it stop working at once.'])
-    <details class="cal-more" @if($errors->any()) open @endif>
+    @if ($room === [])<details class="cal-more" @if($errors->any()) open @endif>
         <summary>New key</summary>
         <form method="POST" action="{{ route('mcp.keys.store') }}" class="cal-form">@csrf
             <div class="field"><label class="label" for="key-name">Name</label><input class="input" id="key-name" name="name" maxlength="80" required value="{{ old('name') }}" placeholder="For example: Claude on my laptop">@error('name')<p class="error">{{ $message }}</p>@enderror</div>
             @include('mcp.partials.rights', ['scopes' => array_keys(\App\Services\Mcp\McpKeys::SCOPES), 'who' => 'The key'])
             <div class="form-actions"><button class="btn">Create key</button></div>
         </form>
-    </details>
+    </details>@endif
 </section>
 
 <section class="sheet cal-sheet" id="templates">

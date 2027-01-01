@@ -12,8 +12,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * A new version of a plan. The form asks for prices as people write them ("amounts", in rupees and dollars);
- * "prices" in paise and cents is accepted as well.
+ * A new plan, or changes to one. The form asks for prices as people write them ("amounts", in rupees and dollars) and for
+ * sizes like "2 GB"; "prices" in paise and cents and sizes in bytes are accepted as well. Code and kind of site are asked
+ * only for a new plan: a plan keeps them.
  */
 class BillingPlanRequest extends FormRequest
 {
@@ -24,8 +25,24 @@ class BillingPlanRequest extends FormRequest
         return $this->user()?->can('manage-billing-catalog') ?? false;
     }
 
+    private function editing(): ?BillingPlan
+    {
+        $plan = $this->route('plan');
+
+        return $plan instanceof BillingPlan ? $plan : null;
+    }
+
     protected function prepareForValidation(): void
     {
+        $features = $this->input('features');
+        if (is_array($features)) {
+            foreach ($features as $i => $feature) {
+                if (is_array($feature) && FeatureCatalog::unit((string) ($feature['key'] ?? '')) === FeatureCatalog::UNIT_BYTES) {
+                    $features[$i]['limit'] = FeatureCatalog::bytesFrom($feature['limit'] ?? null);
+                }
+            }
+            $this->merge(['features' => $features]);
+        }
         $amounts = $this->input('amounts');
         if (! is_array($amounts)) {
             return;
@@ -64,12 +81,16 @@ class BillingPlanRequest extends FormRequest
                     : ["prices.$currency.$interval" => ['required', 'integer', 'min:0']];
             }
         }
-
-        return $prices + [
+        $own = $this->editing() ? [] : [
             'code' => ['required', 'string', 'max:80', 'regex:/\A[a-z0-9][a-z0-9-]*\z/'],
-            'name' => ['required', 'string', 'max:120'],
             'category' => ['required', Rule::in(['ecommerce', 'dynamic_website'])],
-            'version' => ['required', 'integer', 'min:1'],
+            'version' => ['sometimes', 'integer', 'min:1'],
+        ];
+
+        return $prices + $own + [
+            'name' => ['required', 'string', 'max:120'],
+            'summary' => ['nullable', 'string', 'max:200'],
+            'highlighted' => ['sometimes', 'boolean'],
             'active' => ['sometimes', 'boolean'],
             'prices' => $typed ? ['prohibited'] : ['required', 'array'],
             'features' => ['required', 'array', 'size:'.count(FeatureCatalog::KEYS)],
@@ -101,18 +122,18 @@ class BillingPlanRequest extends FormRequest
             'code.regex' => 'Use lowercase letters, numbers and hyphens, for example store-starter.',
             'name.required' => 'Enter the name site owners will see.',
             'name.max' => 'Keep the name to 120 characters.',
+            'summary.max' => 'Keep the line under the name to 200 characters.',
             'category.required' => 'Choose online stores or business websites.',
             'category.in' => 'Choose online stores or business websites.',
-            'version.required' => 'Enter a version number.',
             'version.integer' => 'Enter the version as a whole number.',
             'version.min' => 'Versions start at 1.',
             'prices.required' => 'Enter all four prices.',
-            'features.required' => 'Every version carries all catalogue features. Reload the page and try again.',
-            'features.size' => 'Every version carries all catalogue features. Reload the page and try again.',
+            'features.required' => 'Every plan carries all catalogue features. Reload the page and try again.',
+            'features.size' => 'Every plan carries all catalogue features. Reload the page and try again.',
             'features.*.key.in' => 'This feature is not in the catalogue. Reload the page and try again.',
             'features.*.key.distinct' => 'A feature appears twice. Reload the page and try again.',
-            'features.*.limit.integer' => 'Enter a whole number, or leave it empty for unlimited.',
-            'features.*.limit.min' => 'Limits can’t be negative. Leave it empty for unlimited.',
+            'features.*.limit.integer' => 'Write a whole number, or a size like 2 GB for storage. Leave it empty for no limit.',
+            'features.*.limit.min' => 'Limits can’t be negative. Leave it empty for no limit.',
         ] + $price('INR', 'monthly', 'paise') + $price('INR', 'annual', 'paise')
           + $price('USD', 'monthly', 'cents') + $price('USD', 'annual', 'cents');
     }
@@ -132,10 +153,11 @@ class BillingPlanRequest extends FormRequest
         return [function ($validator): void {
             $code = $this->input('code');
             $category = $this->input('category');
-            $version = $this->input('version');
-            if (is_string($code) && in_array($category, ['ecommerce', 'dynamic_website'], true) && is_numeric($version)
-                && BillingPlan::query()->where(['code' => $code, 'category' => $category, 'version' => (int) $version])->exists()) {
-                $validator->errors()->add('version', BillingPlanRepository::taken((int) $version, $code, $category));
+            if (! $this->editing() && is_string($code) && in_array($category, ['ecommerce', 'dynamic_website'], true)) {
+                $there = BillingPlan::query()->where(['code' => $code, 'category' => $category])->whereNull('deleted_at')->max('version');
+                if ($there !== null) {
+                    $validator->errors()->add('code', BillingPlanRepository::taken((int) $there, $code, $category));
+                }
             }
             foreach ((array) $this->input('features', []) as $index => $feature) {
                 if (($feature['key'] ?? '') === 'ai.monthly_credits' && ! empty($feature['enabled'])

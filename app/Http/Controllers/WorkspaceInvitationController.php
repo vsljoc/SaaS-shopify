@@ -34,6 +34,7 @@ class WorkspaceInvitationController extends Controller
             'locked' => false,
             'members' => $this->invitations->members($site, $request->user()),
             'pending' => $this->invitations->pending($site, $request->user()),
+            'room' => $this->invitations->room($site, $request->user()),
         ]);
     }
 
