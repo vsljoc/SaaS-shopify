@@ -259,6 +259,21 @@ final class SignInMarketplacesTest extends InventoryTestCase
         $this->assertStringContainsString('not set up here at the moment', $channel->last_error);
     }
 
+    public function test_deleted_app_keys_stop_everything_at_once(): void
+    {
+        foreach (['ebay', 'etsy', 'walmart'] as $kind) {
+            $this->marketplaceApp($kind);
+            // What the marketplace gave us before would still work for an hour.
+            $channel = $this->channel($kind, ['orders_checked_at' => now()->subHour(), 'access_token' => 'still-good', 'token_expires_at' => now()->addHour()]);
+            app(MarketplaceApps::class)->remove($kind, $this->owner->id);
+            $this->answers([]);
+            $channel = $this->sync($channel);
+            $this->assertSame(['active', []], [$channel->status, $this->asked('')], $kind);
+            $this->assertStringContainsString('not set up here at the moment', $channel->last_error);
+            $this->assertTrue($channel->next_try_at->isFuture());
+        }
+    }
+
     public function test_one_that_works_by_file_is_never_asked(): void
     {
         $this->marketplaceApp('ebay');
@@ -398,6 +413,24 @@ final class SignInMarketplacesTest extends InventoryTestCase
         $this->assertStringContainsString('min_last_modified='.strtotime('2027-01-03T06:00:00Z'), $this->asked('/receipts')[0]->url());
         $this->assertHistoryAddsUp();
         $this->assertSame(6, $ring->refresh()->on_hand);
+    }
+
+    public function test_the_owners_warning_about_etsy_ends_with_the_first_good_answer(): void
+    {
+        $this->marketplaceApp('etsy');
+        // The token still works for an hour, so nothing is renewed in between.
+        $channel = $this->channel('etsy', ['orders_checked_at' => now()->subHour(), 'access_token' => '77.token', 'token_expires_at' => now()->addHour()]);
+        $answer = Http::response(['error' => 'Invalid API key: should be in the format keystring:shared_secret.'], 403);
+        $this->answers(['/receipts' => function () use (&$answer) {
+            return $answer;
+        }] + $this->etsy());
+        $channel = $this->sync($channel);
+        $this->assertSame(['active', true], [$channel->status, app(MarketplaceApps::class)->wasRefused('etsy')]);
+        $this->assertStringContainsString('That is ours to fix', $channel->last_error);
+        $this->travel(2)->minutes();
+        $answer = Http::response(['count' => 0, 'results' => []]);
+        $this->assertNull($this->sync($channel)->last_error);
+        $this->assertSame([false, []], [app(MarketplaceApps::class)->wasRefused('etsy'), $this->asked('oauth/token')]);
     }
 
     // ---- Walmart ------------------------------------------------------------------------------

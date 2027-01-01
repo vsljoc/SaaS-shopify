@@ -66,6 +66,10 @@ final class PlatformMarketplacesController extends Controller
         }
         $open = (bool) ($given['open'] ?? false);
         $this->apps->save($kind, $keys, $open, $r->user()->id);
+        if ($keys !== $saved) {
+            // Accounts that waited for the right keys go on with the next run, not when their waiting time is over.
+            Channel::query()->connected()->where('kind', $kind)->whereNotNull('settings->account')->update(['next_try_at' => null]);
+        }
         $label = MarketplaceCatalog::find($kind)['label'];
 
         return redirect()->route('platform.marketplaces')->with('status', $open ? $label.' is saved. Every customer can connect it directly now.' : $label.' is saved. Only you can connect it directly, until you open it to everybody.');

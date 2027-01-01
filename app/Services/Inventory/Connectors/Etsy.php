@@ -83,6 +83,9 @@ final class Etsy extends SignInConnector
                 $this->apps->refused('etsy');
                 throw ConnectorFailed::later('Etsy does not know this platform right now. That is ours to fix: we try again by ourselves.');
             }
+            if ($answer->successful()) {
+                $this->apps->accepted('etsy'); // Etsy names our app in every request, so the first good answer ends the warning.
+            }
 
             return $answer;
         });

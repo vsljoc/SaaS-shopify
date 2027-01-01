@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Inventory\Connectors;
 
+use App\Models\Inventory\Channel;
 use App\Services\Inventory\MarketplaceApps;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
@@ -51,6 +52,14 @@ abstract class SignInConnector extends HttpConnector
     protected function app(): array
     {
         return $this->apps->keys($this->kind()) ?? throw ConnectorFailed::later('The connection to '.$this->label().' is not set up here at the moment. We go on by ourselves as soon as it is.');
+    }
+
+    /** Once the keys of our app are deleted nothing is asked any more, also not with a token that would still work. */
+    protected function withToken(Channel $channel, callable $ask): Response
+    {
+        $this->app();
+
+        return parent::withToken($channel, $ask);
     }
 
     protected function shutOut(): string

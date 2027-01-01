@@ -95,6 +95,14 @@ final class MarketplaceAppsTest extends InventoryTestCase
         $this->delete($url)->assertRedirect(route('platform.marketplaces'));
         $this->assertFalse(app(MarketplaceApps::class)->ready('ebay'));
         $this->assertSame(1, Channel::query()->connected()->count());
+        // It waits an hour between its tries by now. With the right keys it goes on at once; opening it to everybody changes no waiting time.
+        $known = true;
+        Channel::query()->update(['next_try_at' => now()->addHour()]);
+        $this->put($url, self::EBAY)->assertSessionHasNoErrors();
+        $this->assertNull(Channel::query()->sole()->next_try_at);
+        Channel::query()->update(['next_try_at' => now()->addHour()]);
+        $this->put($url, ['client_secret' => '', 'open' => '1'] + self::EBAY)->assertSessionHasNoErrors();
+        $this->assertNotNull(Channel::query()->sole()->next_try_at);
     }
 
     public function test_etsy_keys_are_tried_and_walmart_keys_cannot_be(): void
