@@ -24,10 +24,11 @@ namespace App\Site\Sections;
  *   category        ?int category id (stores)
  *   categories      list<int> category ids (max n, default 12; stores)
  *   collection      ?int collection id (stores)
+ *   booking_page    ?int booking page id of the calendar (null = every booking page of the site)
  */
 final class Field
 {
-    public const TYPES = ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page', 'project', 'category', 'categories', 'collection'];
+    public const TYPES = ['text', 'textarea', 'richtext', 'image', 'link', 'select', 'toggle', 'range', 'color', 'products', 'page', 'project', 'category', 'categories', 'collection', 'booking_page'];
 
     /** Link kinds; the last three point into a store's catalogue. */
     public const LINK_KINDS = ['none', 'page', 'url', 'category', 'collection', 'product'];
@@ -169,6 +170,12 @@ final class Field
     public static function collection(string $key, string $label): self
     {
         return new self('collection', $key, $label);
+    }
+
+    /** One booking page of the calendar (stored as its id); null shows all booking pages of the site. */
+    public static function bookingPage(string $key, string $label): self
+    {
+        return new self('booking_page', $key, $label);
     }
 
     public function required(bool $required = true): self

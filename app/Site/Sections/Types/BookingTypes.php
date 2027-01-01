@@ -10,8 +10,9 @@ use App\Site\Sections\RenderContext;
 use App\Site\Sections\SectionType;
 
 /**
- * What visitors can book, from the booking pages the owner connected to this site (Booking & chat in the site
- * admin). Always the live meeting types; picking a time happens on the booking page.
+ * What visitors can book: one booking page of the owner's calendar, or all those connected to this site (Booking &
+ * chat in the site admin). Always the live meeting types. "Free times" shows the booking page itself in a frame;
+ * the details are always filled in on the booking page.
  */
 final class BookingTypes extends SectionType
 {
@@ -28,7 +29,8 @@ final class BookingTypes extends SectionType
         return [
             Field::text('heading', 'Heading', 120),
             Field::textarea('text', 'Text under the heading (optional)', 300),
-            Field::select('layout', 'Layout', ['cards' => 'Cards', 'list' => 'List']),
+            Field::bookingPage('page', 'Booking page'),
+            Field::select('layout', 'Layout', ['cards' => 'Cards', 'list' => 'List', 'times' => 'Free times to pick from']),
             Field::text('button_label', 'Button text', 24),
             Field::toggle('details', 'Show each description', true),
             Field::color('background', 'Background'),
@@ -46,7 +48,8 @@ final class BookingTypes extends SectionType
         if ($context->demo) {
             return null;
         }
-        $pages = app(SiteConnections::class)->publicPages($context->site)
+        $chosen = is_numeric($settings['page'] ?? null) ? (int) $settings['page'] : 0;
+        $pages = app(SiteConnections::class)->publicPages($context->site, $chosen ?: null)
             ->filter(fn ($page) => $page->eventTypes->isNotEmpty())->values();
 
         return $pages->isEmpty() ? null : ['pages' => $pages];

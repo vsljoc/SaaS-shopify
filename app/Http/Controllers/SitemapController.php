@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Http\Middleware\InitializeActiveTenant;
 use App\Models\Tenant\SitePage;
 use App\Services\OwnSite;
+use App\Services\SalesSite;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -17,7 +18,7 @@ use Throwable;
  */
 final class SitemapController extends Controller
 {
-    public function __invoke(Request $request, InitializeActiveTenant $initialize, OwnSite $own): Response
+    public function __invoke(Request $request, InitializeActiveTenant $initialize, OwnSite $own, SalesSite $sales): Response
     {
         $base = $request->getSchemeAndHttpHost();
         if (! in_array($request->getHost(), config('tenancy.central_domains'), true)) {
@@ -37,7 +38,7 @@ final class SitemapController extends Controller
         // The home page is always there: the hand-written one, or the own website's.
         unset($pages['']);
 
-        return $this->xml($base, ['' => null] + $pages);
+        return $this->xml($base, ['' => null] + $pages + array_fill_keys($sales->addresses(), null));
     }
 
     /** @return array<string, ?string> address => day of the last change */

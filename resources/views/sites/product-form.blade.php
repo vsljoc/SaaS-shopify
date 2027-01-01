@@ -357,6 +357,17 @@
             </div>
         </div>
     </form>
+
+    @if ($editing)
+        <form class="cat-danger" method="POST" action="{{ route('sites.products.destroy', [$site->id, $editing['id']]) }}"
+              data-confirm="It can’t be brought back. Its page stops working and it leaves every cart. Orders that include it stay as they are." data-confirm-danger data-confirm-title="Delete {{ $editing['name'] }}?" data-confirm-ok-label="Delete product">
+            @csrf
+            @method('DELETE')
+            <h2>Delete this product</h2>
+            <p>Its page, stock and reviews go away for good. To take it out of your shop and keep it, set it to Draft instead.</p>
+            <div class="form-actions" data-job-keep><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete product</button></div>
+        </form>
+    @endif
     @include('sites.products-parts.library')
     @include('sites.products-parts.script')
 @endsection

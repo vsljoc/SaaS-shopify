@@ -97,7 +97,7 @@ final class CalendarSetup
                 'reminders' => array_key_exists('reminders', $data) || array_key_exists('follow_up', $data)
                     ? self::reminders((array) ($data['reminders'] ?? [])) : ($type?->reminders ?? [1440, 60]),
                 'follow_up' => (bool) ($data['follow_up'] ?? ($type?->follow_up ?? true)),
-                'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type),
+                'slug' => $this->slug($workspace, $data['slug'] ?? null, $data['title'], $type, (bool) ($data['is_hidden'] ?? false)),
                 'price_minor' => $priceMinor, 'currency' => $currency,
                 'refund_on_cancel' => (bool) ($data['refund_on_cancel'] ?? ($type?->refund_on_cancel ?? true)),
                 // Not sent = keep the questions the type had.
@@ -140,8 +140,8 @@ final class CalendarSetup
         });
     }
 
-    /** A typed link name must be free; one made from the title gets a number when needed. */
-    private function slug(object $workspace, ?string $wanted, string $title, ?EventType $type): string
+    /** A typed link name must be free; one made from the title gets a number when needed. A private one gets an ending nobody can guess. */
+    private function slug(object $workspace, ?string $wanted, string $title, ?EventType $type, bool $private = false): string
     {
         $taken = fn (string $slug) => EventType::query()->where(['workspace_id' => $workspace->id, 'slug' => $slug])
             ->when($type, fn ($q) => $q->whereKeyNot($type->id))->exists();
@@ -152,10 +152,11 @@ final class CalendarSetup
 
             return $wanted;
         }
-        if ($type) {
+        // Made private with the link name cleared: the old, guessable link must stop working.
+        if ($type && (! $private || $type->is_hidden)) {
             return $type->slug;
         }
-        $base = Str::limit(Str::slug($title) ?: 'meeting', 50, '');
+        $base = trim(Str::limit(Str::slug($title) ?: 'meeting', $private ? 40 : 50, ''), '-').($private ? '-'.Str::lower(Str::random(12)) : '');
         $slug = $base;
         for ($n = 2; $taken($slug); $n++) {
             $slug = $base.'-'.$n;
@@ -258,8 +259,13 @@ final class CalendarSetup
             throw ValidationException::withMessages(['schedule_id' => 'Choose hours from this workspace.']);
         }
 
-        return $this->db()->transaction(function () use ($workspace, $data, $page, $slug, $ids, $hours) {
-            $values = $hours + ['slug' => $slug, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'is_active' => (bool) ($data['is_active'] ?? false)]
+        $chat = array_key_exists('chat_deployment_id', $data) ? ['chat_deployment_id' => $data['chat_deployment_id'] ?: null] : [];
+        if (! empty($chat['chat_deployment_id']) && ! $this->db()->table('ai_deployments')->where(['id' => $chat['chat_deployment_id'], 'workspace_id' => $workspace->id])->exists()) {
+            throw ValidationException::withMessages(['chat_deployment_id' => 'Choose one of your chatbots.']);
+        }
+
+        return $this->db()->transaction(function () use ($workspace, $data, $page, $slug, $ids, $hours, $chat) {
+            $values = $hours + $chat + ['slug' => $slug, 'title' => $data['title'], 'description' => $data['description'] ?? null, 'is_active' => (bool) ($data['is_active'] ?? false)]
                 + array_intersect_key($data, ['accent' => 1, 'logo_path' => 1]);
             if ($page) {
                 $page->update($values);

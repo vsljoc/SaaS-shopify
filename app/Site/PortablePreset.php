@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Storage;
  */
 final class PortablePreset
 {
-    private const PICKERS = ['products', 'project', 'category', 'categories', 'collection'];
+    private const PICKERS = ['products', 'project', 'category', 'categories', 'collection', 'booking_page'];
 
     public function __construct(private readonly SiteThemeRepository $themes, private readonly SectionWalker $walker) {}
 

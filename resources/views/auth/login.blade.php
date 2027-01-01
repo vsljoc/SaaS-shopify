@@ -12,9 +12,9 @@
 @endsection
 
 @section('say', 'Everything is where you left it.')
-@section('aside_label', 'A store built on '.config('platform.name'))
+@section('aside_label', 'About '.config('platform.name'))
 @section('aside')
-    @include('auth.partials.site-fragment')
+    @include('auth.partials.tool-shot', ['shot' => 'dashboard', 'more' => 'Home lists what needs you first: orders to send, products that sold out, a visitor waiting for an answer.'])
 @endsection
 
 @section('content')
@@ -53,7 +53,7 @@
             </div>
             @if ($passwordError)<p class="error" id="password-error">{{ $passwordError }}</p>@endif
         </div>
-        {{-- No password reset route exists yet; add "Forgot your password?" here once it does. --}}
+        <p class="auth-forgot"><a class="link" href="{{ route('password.request') }}">Forgot your password?</a></p>
         <div class="form-actions"><button class="btn btn--action btn--lg btn--block" type="submit">Log in</button></div>
     </form>
 @endsection

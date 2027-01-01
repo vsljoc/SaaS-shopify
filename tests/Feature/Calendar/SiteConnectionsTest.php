@@ -141,15 +141,18 @@ final class SiteConnectionsTest extends CalendarTestCase
         $attendee = app(BookingService::class)->book($type, $this->page, self::ts(self::TUESDAY_0900_IST), 60, $this->person(), (string) Str::uuid());
         $this->get('/booking/'.$attendee->manage_key)->assertOk()->assertSee('Back to Kora');
 
-        // Another page, an unknown site or one that does not show this page never appears.
+        // Another page, an unknown site or one of somebody else never appears.
         $this->page('team', 'Book the team');
-        $this->site($this->owner, 'Rangrez');
+        $this->site($this->user('Mia', 'mia@example.test'), 'Rangrez');
         $this->get('/book/team')->assertDontSee('Back to');
         $this->flushSession();
         foreach (['rangrez', 'nowhere', 'https://evil.example'] as $slug) {
             $this->get('/book/asha?site='.urlencode($slug))->assertOk()->assertDontSee('Back to');
         }
         $this->get('/book/asha?site[]=kora')->assertOk()->assertDontSee('Back to');
+        // Another site of the same owner can show the page in a section without being connected.
+        $this->site($this->owner, 'Lune');
+        $this->get('/book/asha?site=lune')->assertOk()->assertSee('Back to Lune');
     }
 
     // ---- Chatbots ----

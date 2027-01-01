@@ -38,7 +38,12 @@ final class CalendarPageController extends Controller
         $workspace = $this->managed($r);
         $pages = BookingPage::query()->where('workspace_id', $workspace->id)->with(['eventTypes:id', 'schedule:id,name,timezone'])->orderBy('title')->get();
 
+        // Chatbots this page can show. They need the AI tools, the calendar works without.
+        $chatbots = app(ToolSwitches::class)->on('connections') && app(ToolSwitches::class)->on('ai.chatbot')
+            ? DB::connection(config('tenancy.database.central_connection'))->table('ai_deployments')->where('workspace_id', $workspace->id)->orderBy('name')->get(['id', 'name', 'enabled', 'verified_at', 'assistant_id']) : collect();
+
         return view('calendar.pages', [
+            'chatbots' => $chatbots,
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()),
             'pages' => $pages, 'sites' => $this->sites->sites($r->user()), 'shownOn' => app(ToolSwitches::class)->on('connections') ? $this->sites->sitesOfPages($pages->pluck('id')) : collect(),
             'schedules' => Schedule::query()->where('workspace_id', $workspace->id)->with('user:id,name')->orderByDesc('is_default')->orderBy('name')->get(),
@@ -125,6 +130,7 @@ final class CalendarPageController extends Controller
             'sites_shown' => ['nullable', 'boolean'],
             'sites' => ['nullable', 'array', 'max:200'],
             'sites.*' => ['uuid'],
+            'chat_deployment_id' => ['nullable', 'uuid'],
             'own_colour' => ['nullable', 'boolean'],
             'accent' => ['nullable', 'required_if_accepted:own_colour', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=6000,max_height=6000'],

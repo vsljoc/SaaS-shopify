@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Ai;
 
+use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\Schedule;
 use App\Models\Tenant;
 use App\Models\User;
@@ -16,6 +17,9 @@ use Illuminate\Validation\ValidationException;
 class WidgetDeployments
 {
     use AiDatabase;
+
+    /** Kept as the address of a chatbot that shows only on booking pages. Never a real origin, so no website can use it. */
+    public const PAGES_ONLY = 'booking-pages';
 
     public function __construct(private KnowledgeService $knowledge, private AiPlans $plans, private ToolSwitches $tools) {}
 
@@ -44,11 +48,12 @@ class WidgetDeployments
             $count = $this->db()->table('ai_deployments')->where('workspace_id', $a->workspace_id)->count();
             $this->need(($old && empty($data['enabled'])) || ($limit > 0 && ($old || $count < $limit)), 'name', 'Your plan has no room for another chatbot. Remove one you do not use, or change the plan.');
             $site = $this->site($user, $data, $old);
-            $origin = $site ? self::siteOrigin($site) : $this->origin((string) ($data['origin'] ?? ''));
+            $pagesOnly = ! $site && (array_key_exists('site', $data) ? $data['site'] === 'pages' : ($old->origin ?? null) === self::PAGES_ONLY);
+            $origin = $site ? self::siteOrigin($site) : ($pagesOnly ? self::PAGES_ONLY : $this->origin((string) ($data['origin'] ?? '')));
             // Moving from an own site to any other address always needs a new proof of ownership.
             $sameOrigin = $old && $old->origin === $origin && ($old->tenant_id ?? null) === ($site ? (string) $site->getKey() : null);
-            // An own site needs no DNS record: managing it is the proof.
-            $verified = $sameOrigin ? $old->verified_at : ($site ? now() : null);
+            // An own site or booking page needs no DNS record: managing it is the proof.
+            $verified = $sameOrigin ? $old->verified_at : ($site || $pagesOnly ? now() : null);
             $enabled = (bool) ($data['enabled'] ?? false);
             $this->need(! $enabled || $verified, 'enabled', 'This address has not been checked yet. Save without switching it on, add the DNS record, then switch it on.');
             $daily = AiCredits::units($data['daily_limit']);
@@ -101,9 +106,24 @@ class WidgetDeployments
             } else {
                 $this->db()->table('ai_deployments')->insert($values + ['id' => $id, 'created_at' => now()]);
             }
+            if (! empty($data['on_pages_shown']) || ($pagesOnly && ! $old)) {
+                $this->showOnPages($a->workspace_id, $id, array_map('intval', $data['on_pages'] ?? []), $pagesOnly);
+            }
 
             return $id;
         });
+    }
+
+    /** The booking pages this chatbot shows on. A page has one chatbot. @param list<int> $pages */
+    private function showOnPages(string $workspace, string $id, array $pages, bool $pagesOnly): void
+    {
+        $this->need($pages !== [] || ! $pagesOnly, 'on_pages', 'Tick at least one booking page, or choose a site.');
+        $found = BookingPage::query()->where('workspace_id', $workspace)->whereIn('id', $pages)->lockForUpdate()->get();
+        $this->need($found->count() === count(array_unique($pages)), 'on_pages', 'Choose your own booking pages.');
+        $taken = $found->first(fn (BookingPage $p) => $p->chat_deployment_id !== null && $p->chat_deployment_id !== $id);
+        $this->need($taken === null, 'on_pages', '“'.$taken?->title.'” already shows another chatbot. Take that one off the page first.');
+        BookingPage::query()->where('chat_deployment_id', $id)->whereNotIn('id', $pages)->update(['chat_deployment_id' => null]);
+        BookingPage::query()->whereIn('id', $pages)->update(['chat_deployment_id' => $id]);
     }
 
     private function need(bool $fine, string $field, string $message): void
@@ -146,7 +166,7 @@ class WidgetDeployments
     {
         $current = $old->tenant_id ?? null;
         $wanted = array_key_exists('site', $data) ? ($data['site'] ?: null) : $current;
-        if ($wanted === null) {
+        if ($wanted === null || $wanted === 'pages') {
             return null;
         }
         // Locked, so two chatbots saved at once cannot both take the site.
@@ -166,6 +186,21 @@ class WidgetDeployments
     public static function siteOrigin(Tenant $site): string
     {
         return rtrim($site->publicUrl(), '/');
+    }
+
+    /**
+     * Visitors of our own booking pages: a chatbot put on one of them, or the one of a live site, because booking pages
+     * opened from that site keep showing it (SiteConnections::pageChat).
+     */
+    private function onBookingPages(object $d, string $origin): bool
+    {
+        $here = request()->getHttpHost();
+        if (! in_array($origin, [rtrim((string) config('app.url'), '/'), request()->getScheme().'://'.$here, 'https://'.$here], true) || ! $this->tools->on('calendar') || ! $this->tools->on('connections')) {
+            return false;
+        }
+
+        return BookingPage::query()->where(['chat_deployment_id' => $d->id, 'is_active' => true])->exists()
+            || (($d->tenant_id ?? null) && Tenant::query()->whereKey($d->tenant_id)->where('status', 'active')->exists());
     }
 
     /** Takes a chatbot off a site and pauses it. Its settings and chats stay. */
@@ -233,8 +268,8 @@ class WidgetDeployments
     {
         $this->knowledge->assistant($user, $assistant);
         $d = $this->db()->table('ai_deployments')->where(['id' => $id, 'assistant_id' => $assistant])->firstOrFail();
-        if ($d->tenant_id ?? null) {
-            return; // Its own site: verified when it was chosen.
+        if (($d->tenant_id ?? null) || $d->origin === self::PAGES_ONLY) {
+            return; // Its own site or booking page: verified when it was chosen.
         }
         $host = parse_url($d->origin, PHP_URL_HOST);
         $local = app()->environment('local', 'testing') && in_array($host, ['localhost', '127.0.0.1'], true);
@@ -251,7 +286,11 @@ class WidgetDeployments
         $d = $this->db()->table('ai_deployments')->where('id', $id)->where('enabled', true)->whereNotNull('verified_at')->firstOrFail();
         // Without the inbox nobody can answer, so a chatbot that only passes chats on has nothing to offer.
         abort_unless($d->ai_replies || $this->tools->on('inbox'), 404);
-        if ($d->tenant_id ?? null) {
+        if ($this->onBookingPages($d, $origin)) {
+            $d->origin = $origin;
+        } elseif ($d->origin === self::PAGES_ONLY) {
+            abort(403);
+        } elseif ($d->tenant_id ?? null) {
             abort_unless($this->tools->on('connections'), 404);
             // Follow the site itself, so the chatbot stops with the site and survives a change of its address.
             $site = Tenant::query()->where('status', 'active')->find($d->tenant_id);

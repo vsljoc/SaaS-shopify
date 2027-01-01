@@ -142,6 +142,33 @@ class SiteBookingChatTest extends TestCase
         $this->get('http://127.0.0.1/sites/'.$this->site->id.'/booking-chat')->assertOk()->assertSee('The whole team');
     }
 
+    public function test_a_page_of_the_site_can_be_made_from_a_booking_page(): void
+    {
+        $page = $this->bookingPage('asha-desk', 'Asha at the desk', [['title' => 'Fitting'], ['title' => 'Secret slot', 'is_hidden' => true]]);
+        $stranger = User::factory()->create(['role' => 'admin']);
+        $office = (string) Str::uuid();
+        DB::table('workspaces')->insert(['id' => $office, 'owner_id' => $stranger->id, 'name' => 'Other', 'created_at' => now(), 'updated_at' => now()]);
+        $theirs = BookingPage::create(['workspace_id' => $office, 'slug' => 'mia', 'title' => 'Mia']);
+
+        $this->get($this->editor)->assertOk()->assertSee('A booking page from your calendar');
+        foreach ([['booking_page' => null], ['booking_page' => $theirs->id], ['booking_page' => 999999]] as $wrong) {
+            $this->postJson($this->editor.'/pages', $wrong + ['title' => 'Book', 'from' => 'booking'])->assertUnprocessable()->assertJsonValidationErrors('booking_page');
+        }
+        // The booking page needs no connection first: both belong to the same person.
+        $made = $this->postJson($this->editor.'/pages', ['title' => 'Book a fitting', 'from' => 'booking', 'booking_page' => $page->id])->assertCreated()->json();
+        $settings = $made['sections'][0]['settings'];
+        $this->assertSame(['booking', 'Asha at the desk', $page->id, 'times'], [$made['sections'][0]['type'], $settings['heading'], $settings['page'], $settings['layout']]);
+        $this->postJson($this->editor.'/publish')->assertOk();
+
+        // One meeting people may see: its times straight away, in a frame of the platform.
+        $app = rtrim((string) config('app.url'), '/');
+        $frame = $app.'/book/asha-desk/asha-desk-0?embed=1&site=kora-books';
+        $address = $made['page']['url'];
+        $this->get($address)->assertOk()->assertSee('Asha at the desk')->assertSee('data-book-frame', false)->assertSee(e($frame), false);
+        $page->update(['is_active' => false]);
+        $this->get($address)->assertDontSee('data-book-frame', false);
+    }
+
     public function test_the_chatbot_script_is_on_the_site_only_while_visitors_can_use_it(): void
     {
         $this->publishHome([app(Registry::class)->make('hero')]);

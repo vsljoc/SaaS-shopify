@@ -50,6 +50,27 @@ class SiteProductRepository
         return TenantScope::run($site, fn (): SiteProduct => SiteProduct::query()->findOrFail($productId));
     }
 
+    /**
+     * Deletes a product with its variants, gallery, reviews and its lines in carts. Orders keep their own copy of the
+     * name and the price; pictures stay in the media library. Locks in the order checkout uses: variants, then product.
+     *
+     * @return string its name
+     */
+    public function delete(Tenant $site, int $productId): string
+    {
+        return TenantScope::run($site, fn (): string => DB::connection('tenant')->transaction(function () use ($productId): string {
+            $variants = SiteProductVariant::query()->where('product_id', $productId)->orderBy('id')->lockForUpdate()->get(['id', 'stock_quantity']);
+            $product = SiteProduct::query()->lockForUpdate()->findOrFail($productId);
+            $name = (string) $product->name;
+            $product->delete();
+            $this->changes->add(StockChangeRepository::REMOVED, $variants->map(static fn (SiteProductVariant $v): array => [
+                'variant_id' => (int) $v->id, 'product_id' => $productId, 'quantity' => -(int) $v->stock_quantity,
+            ])->all(), null, auth()->id());
+
+            return $name;
+        }));
+    }
+
     /** Older callers: name, description, price_minor, stock_quantity, status, optional image_path. */
     public function create(Tenant $site, array $data): SiteProduct
     {

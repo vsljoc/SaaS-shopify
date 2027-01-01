@@ -127,7 +127,7 @@
 
 <div class="cal-checks">
     <label class="check"><input type="hidden" name="requires_approval" value="0"><input type="checkbox" name="requires_approval" value="1" @checked($v('requires_approval', false))> <span>I approve each booking first <span class="hint">(the time is held until you decide)</span><span class="hint" data-cal-show="group"> For a group session you approve the session once. After that, more people can take the free seats.</span></span></label>
-    <label class="check"><input type="hidden" name="is_hidden" value="0"><input type="checkbox" name="is_hidden" value="1" @checked($v('is_hidden', false))> <span>Private: only people with the direct link can book <span class="hint">(not listed on booking pages)</span></span></label>
+    <label class="check"><input type="hidden" name="is_hidden" value="0"><input type="checkbox" name="is_hidden" value="1" @checked($v('is_hidden', false))> <span>Private: only people with the direct link can book <span class="hint">(not listed on booking pages; leave the link name empty and the link gets an ending nobody can guess)</span></span></label>
     @php($full = ! ($type->exists && $type->is_active) && $active >= $limit)
     <label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked(! $full && $v('is_active', true)) @disabled($full)> <span>Taking bookings @if ($full)<span class="hint">({{ $limit === 0 ? 'your plan does not include bookable meeting types yet, so it is saved switched off' : 'your plan allows '.$limit.' at a time and all are in use. This one is saved switched off; switch another one off to use it' }})</span>@endif</span></label>
 </div>

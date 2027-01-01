@@ -70,4 +70,11 @@ class SiteProjectController extends Controller
         $this->projects->update($request->user(), $site, $projectId, $data);
         return redirect()->route('sites.projects', ['tenantId' => $site->id])->with('status', 'Project updated.');
     }
+
+    public function destroy(Request $request, string $tenantId, int $projectId): RedirectResponse
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $title = $this->projects->delete($request->user(), $site, $projectId);
+        return redirect()->route('sites.projects', ['tenantId' => $site->id])->with('status', $title.' deleted.');
+    }
 }

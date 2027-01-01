@@ -1,17 +1,26 @@
-{{-- A chatbot on a website. Needs $d (null for a new one), $assistant, $sites, $taken, $schedules, $bookingPages. --}}
+{{-- A chatbot on a website or booking page. Needs $d (null for a new one), $assistant, $sites, $taken, $schedules, $bookingPages, $shownOn, $pagesFree. --}}
 @php($ownSite = $d?->tenant_id ? $sites->firstWhere('id', $d->tenant_id) : null)
 @php($free = $sites->first(fn ($s) => ! isset($taken[$s->id])))
-@php($chosen = $d ? $ownSite?->id : $free?->id)
+@php($onPages = $d ? ($shownOn[$d->id] ?? collect()) : collect())
+@php($pagesOnly = $d?->origin === \App\Services\Ai\WidgetDeployments::PAGES_ONLY)
+@php($pageChoices = $onPages->concat($pagesFree)->sortBy('title'))
+@php($canPages = app(\App\Services\ToolSwitches::class)->on('calendar') && app(\App\Services\ToolSwitches::class)->on('connections') && $pageChoices->isNotEmpty())
+@php($chosen = $d ? ($pagesOnly ? 'pages' : $ownSite?->id) : $free?->id)
 @php($local = app()->environment('local', 'testing') ? '|http:\/\/(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?\/?' : '')
 @include('partials.form-errors', ['form' => $d->id ?? 'new'])
 <form method="POST" action="{{ $d ? route('ai.deployments.update', [$assistant->id, $d->id]) : route('ai.deployments.store', $assistant->id) }}">@csrf @if($d) @method('PUT') @endif <input type="hidden" name="_form" value="{{ $d->id ?? 'new' }}">
 <div data-step="Where it shows"><div class="ai-form-grid">
 <label>Name, for your team<input class="input" name="name" maxlength="100" value="{{ $d?->name ?? $assistant->name }}" required data-miss="Give it a name you will recognise"></label>
-<label>Show it on<select class="input" name="site">@foreach ($sites as $s)<option value="{{ $s->id }}" @selected($chosen === $s->id) @disabled(isset($taken[$s->id]) && $ownSite?->id !== $s->id)>{{ $s->store_name }} ({{ $s->platform_host }}){{ isset($taken[$s->id]) && $ownSite?->id !== $s->id ? ': has “'.$taken[$s->id].'”' : '' }}</option>@endforeach<option value="" @selected(! $chosen)>Another website</option></select></label>
-<label data-when="site=">Address of the other website<input class="input" name="origin" maxlength="255" value="{{ $ownSite ? '' : $d?->origin }}" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://www.example.com" pattern="https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?\.)+[A-Za-z][A-Za-z0-9\-]*(?::[0-9]{1,5})?\/?{{ $local }}" data-need-if="site=" data-miss="Write the address of the website" data-wrong="Only the start of the address, like https://www.example.com, without a page behind it"></label>
+<label>Show it on<select class="input" name="site">@foreach ($sites as $s)<option value="{{ $s->id }}" @selected($chosen === $s->id) @disabled(isset($taken[$s->id]) && $ownSite?->id !== $s->id)>{{ $s->store_name }} ({{ $s->platform_host }}){{ isset($taken[$s->id]) && $ownSite?->id !== $s->id ? ': has “'.$taken[$s->id].'”' : '' }}</option>@endforeach @if ($canPages || $pagesOnly)<option value="pages" @selected($pagesOnly)>Only my booking pages</option>@endif<option value="" @selected(! $chosen)>Another website</option></select></label>
+<label data-when="site=">Address of the other website<input class="input" name="origin" maxlength="255" value="{{ $ownSite || $pagesOnly ? '' : $d?->origin }}" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://www.example.com" pattern="https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?\.)+[A-Za-z][A-Za-z0-9\-]*(?::[0-9]{1,5})?\/?{{ $local }}" data-need-if="site=" data-miss="Write the address of the website" data-wrong="Only the start of the address, like https://www.example.com, without a page behind it"></label>
 </div>
-<p class="hint" data-when="site!=">It appears on the site by itself, nothing to copy. It does not show in the editor or in previews.</p>
+<p class="hint" data-when="site!=&amp;site!=pages">It appears on the whole site by itself, nothing to copy, and stays with visitors who open a booking page from there. It does not show in the editor or in previews.</p>
 <p class="hint" data-when="site=">You prove that the website is yours with a DNS record, then copy one line into it. An address with and without www counts as two.</p>
+@if ($canPages)
+<fieldset class="cal-fieldset"><legend class="label">Booking pages that show it</legend><input type="hidden" name="on_pages_shown" value="1">
+@foreach ($pageChoices as $p)<label class="check"><input type="checkbox" name="on_pages[]" value="{{ $p->id }}" @checked($onPages->contains('id', $p->id))> <span>{{ $p->title }}{{ $p->is_active ? '' : ' (off)' }}</span></label>@endforeach
+<span class="hint">People who open the link of a ticked page can ask it questions while they choose a time. A page that shows another chatbot is not listed.</span></fieldset>
+@endif
 </div>
 <div data-step="How it looks">
 @php($c = \App\Services\Ai\WidgetLook::colours($d ?? (object) ['theme' => 'teal', 'accent' => null]))

@@ -529,3 +529,17 @@ checks remain **untested**. Next agent should run the commands in
 - Merged `origin/feature/leads` into `main`. That branch contains the newer Tadka, Haveli, Hotel 2 and Food 2 template work and tenant lead forms; its hotel and template topic branches are ancestors of it. Kept both the hotel-specific public homepage route and the lead form page context during conflict resolution.
 - Updated the template form coverage test to exempt the two booking templates, whose booking flow is covered by `HotelBookingTest`. The complete isolated PostgreSQL suite passed: **236 tests / 7933 assertions**. Frontend build and Blade compilation passed. No production SMTP or payment keys were used.
 - After syncing `main` and `vishal`, the local `sites:migrate` command checked 22 sites with zero failures and added the leads table where pending. Imported `food-2`, `handloom-boutique`, `haveli-stays`, `hotel-2`, and `tadka-kitchen` into the local template gallery as version 1. The owner's `.claude/launch.json` port edit remains local and uncommitted.
+
+## Plans compared with the code — 2027-01-01
+
+This section supersedes every "still open" list above. Built since those lists were written: shipping, payments, shopper password reset, lead forms, inventory and its analytics, AI assistants and chat inbox, calendar, plans, add-ons and checkout, product variants and compare prices, editor history, sitemap and security headers.
+
+Finished in this round (branch `vishal`):
+
+- **Booking pages anywhere:** a booking page as a page of a site, one line of code for other websites, the chatbot on booking pages, private links for hidden meeting types.
+- **The platform's own website:** home, About and a sales page for each tool (`App\Platform\SalesPages`, `App\Services\SalesSite`). They are not routes, because a route would take the address from customers' sites; a page published on the platform's own website comes first. Prices and limits come from Plans & add-ons, and a tool that is off is not sold. "The people behind it" shows once `PLATFORM_COMPANY` and `PLATFORM_COMPANY_EMAIL` are set.
+- **Forgotten password for platform accounts** (`App\Services\AccountPasswords`). A new password, also from the account settings, signs the other devices out.
+- **New-order email to the store's owner:** at once for cash on delivery, after the payment for online orders.
+- **Delete a product or a project.** Orders keep their own copy of the name and price.
+
+Still missing, in the order of the plan: two-step sign-in for super admins; store time zone (times show in UTC); an audit log; a customers and sites screen for the platform with suspend; deleting a site and handing it to another owner; custom domains; GST on receipts and orders; coupons; merchant customers page; product import from CSV; abandoned carts; wishlist; blog; redirects; scheduled publishing; visitor analytics; backups with a tested restore; tests before each deploy; Terms and Privacy pages; a hotel home page that can be edited in the editor. Production SMTP still needs a real delivery test. For AI chat: streaming answers, meaning-based search and comparing credits with the provider's invoice.

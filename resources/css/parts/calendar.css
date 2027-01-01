@@ -118,6 +118,11 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .bk-main { flex: 1; padding: clamp(16px, 5vw, 56px) var(--page-x); }
 .bk-card { max-width: 640px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--edge); border-radius: var(--r-sheet); padding: clamp(20px, 4vw, 36px); }
 .bk-card--wide { max-width: 920px; }
+/* Inside a frame on another website: no page around it, and no scroll bar because the frame takes its height. */
+.bk--embed { min-height: 0; background: transparent; overflow-x: hidden; }
+.bk--embed .bk-main { flex: none; padding: 2px; }
+.bk--embed .bk-logo { display: none; }
+.bk--embed .bk-card { max-width: none; }
 .bk-card > * + * { margin-top: 20px; }
 .bk-intro h1 { font: 650 26px/1.2 var(--font-ui); letter-spacing: -.02em; }
 .bk-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 14px; color: var(--muted); text-decoration: none; }
@@ -126,6 +131,7 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .bk-desc { margin-top: 10px; white-space: pre-line; color: var(--ink); line-height: 1.55; }
 .bk-empty { color: var(--muted); }
 .bk-types { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bk-intro + .bk-types { margin-top: 20px; }
 .bk-type { position: relative; display: grid; gap: 4px; padding: 16px 48px 16px 18px; border: 1px solid var(--edge); border-radius: var(--r-card); color: var(--ink); text-decoration: none; transition: border-color .15s, background-color .15s; }
 .bk-type:hover, .bk-type:focus-visible { border-color: var(--focus); background: var(--raised); }
 .bk-type .icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); }
@@ -217,6 +223,7 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 /* Reminder choices sit in one row; the calendar feed card. */
 .cal-checks.cal-checks-inline { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 6px 0 8px; }
 .cal-feed { display: grid; gap: 12px; }
+.cal-type-link { margin: 4px 0; max-width: 720px; }
 .cal-feed-link { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .cal-feed-link .input { flex: 1 1 320px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .cal-feed-apps { display: flex; gap: 8px; flex-wrap: wrap; }

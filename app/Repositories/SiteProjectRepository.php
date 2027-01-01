@@ -7,6 +7,7 @@ namespace App\Repositories;
 use App\Models\SiteProject;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -63,6 +64,22 @@ class SiteProjectRepository
                 'image_path' => $data['image_path'] ?? $project->image_path,
             ]);
             return $project;
+        });
+    }
+
+    /** @return string its title */
+    public function delete(Tenant $site, int $projectId): string
+    {
+        return $this->within($site, function () use ($site, $projectId): string {
+            $project = SiteProject::query()->findOrFail($projectId);
+            $project->delete();
+            // Only a picture this form stored for this site, and only when no other project shows it.
+            $picture = (string) $project->image_path;
+            if (str_starts_with($picture, 'sites/'.$site->id.'/projects/') && ! SiteProject::query()->where('image_path', $picture)->exists()) {
+                Storage::disk('public')->delete($picture);
+            }
+
+            return (string) $project->title;
         });
     }
 

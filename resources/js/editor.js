@@ -109,7 +109,7 @@ function normValue(f, v) {
       return Array.isArray(v) ? v.map(Number).filter((n) => n > 0) : [];
     case 'page':
       return v == null || v === '' ? null : Number(v);
-    case 'category': case 'collection':
+    case 'category': case 'collection': case 'booking_page':
       return Number(v) > 0 ? Number(v) : null;
     case 'categories':
       return Array.isArray(v) ? v.map(Number).filter((n) => n > 0) : [];
@@ -401,6 +401,7 @@ Alpine.data('editor', () => {
     products: {},
     categories: [],     // stores: [{id, name, label ("Cloth › Wear"), depth, visible}] in tree order
     collections: [],    // stores: [{id, name, slug, status}]
+    bookingPages: [],   // booking pages of the calendar: [{id, title, active}]
 
     sel: null,          // {scope: 'page'|'global', id}
     panel: 'page',      // section | page | theme | menus | revisions
@@ -500,6 +501,9 @@ Alpine.data('editor', () => {
           this.showPanel('theme');
           this.notify('ok', 'Template switched to ' + this.templateName(wanted) + '. Save to see it, then publish when you are ready.');
         }
+        // Arriving from a booking page ("Add as a page"): the form is open with it chosen.
+        const booking = this.bookingPages.find((p) => p.id === Number(new URLSearchParams(window.location.search).get('booking')));
+        if (booking) { this.openAddPage(); this.addPg.from = 'booking'; this.chooseBooking(booking.id); }
       });
     },
 
@@ -518,6 +522,7 @@ Alpine.data('editor', () => {
       if (s.site) this.site = { ...this.site, ...(s.site.kind || s.site.site_type ? { kind: s.site.kind || s.site.site_type } : {}) };
       if (Array.isArray(s.categories)) this.categories = s.categories.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), label: String(c.label ?? c.name ?? ''), depth: Number(c.depth) || 0, visible: c.visible !== false }));
       if (Array.isArray(s.collections)) this.collections = s.collections.filter(isObj).map((c) => ({ id: Number(c.id), name: String(c.name ?? ''), slug: String(c.slug ?? ''), status: String(c.status ?? 'draft') }));
+      if (Array.isArray(s.booking_pages)) this.bookingPages = s.booking_pages.filter(isObj).map((p) => ({ id: Number(p.id), title: String(p.title ?? ''), active: p.active !== false }));
       if (Array.isArray(s.fonts)) this.fonts = s.fonts.filter((f) => isObj(f) && typeof f.key === 'string').map((f) => ({ key: f.key, name: String(f.name ?? f.key), category: String(f.category ?? 'sans'), category_name: String(f.category_name ?? f.category ?? ''), stack: String(f.stack ?? ''), url: typeof f.url === 'string' ? f.url : '' }));
       if (s.theme_status) this.themeStatus = s.theme_status;
       if (s.theme && (!this.theme || !this.dirtyTheme)) {
@@ -1675,9 +1680,16 @@ Alpine.data('editor', () => {
     pageInput(field) { this.clearErr('page:' + field); this.touch('page:' + field); },
 
     openAddPage(copy = null) {
-      this.addPg = { title: copy ? 'Copy of ' + copy.title : '', slug: '', slugTouched: false, from: copy ? 'copy' : 'blank', copyOf: copy ? copy.id : this.page?.id ?? null, busy: false, errors: {} };
+      this.addPg = { title: copy ? 'Copy of ' + copy.title : '', slug: '', slugTouched: false, from: copy ? 'copy' : 'blank', copyOf: copy ? copy.id : this.page?.id ?? null, booking: this.bookingPages[0]?.id ?? null, busy: false, errors: {} };
       if (copy) this.addPg.slug = slugify(this.addPg.title);
       this.openDialog('addPage', 'addTitle');
+    },
+    // The page is called after the booking page until the person writes a title.
+    chooseBooking(id) {
+      const names = this.bookingPages.map((p) => p.title);
+      this.addPg.booking = Number(id);
+      const page = this.bookingPages.find((p) => p.id === this.addPg.booking);
+      if (page && (!this.addPg.title.trim() || names.includes(this.addPg.title))) { this.addPg.title = page.title; this.addTitleInput(); }
     },
     addTitleInput() { if (!this.addPg.slugTouched) this.addPg.slug = slugify(this.addPg.title); },
     async submitAddPage() {
@@ -1694,6 +1706,7 @@ Alpine.data('editor', () => {
         const body = { title, from: this.addPg.from };
         if (this.addPg.slug) body.slug = this.addPg.slug;
         if (this.addPg.from === 'copy') body.copy_of = Number(this.addPg.copyOf);
+        if (this.addPg.from === 'booking') body.booking_page = Number(this.addPg.booking);
         const data = await api('POST', this.urls.pages, body);
         await this.refreshState();
         this.closeDialog('addPage');
@@ -1702,7 +1715,7 @@ Alpine.data('editor', () => {
         this.notify('ok', '“' + title + '” was added as a draft. Publish to make it live.');
       } catch (e) {
         const errs = e.data && isObj(e.data.errors) ? e.data.errors : null;
-        this.addPg.errors = errs ? Object.fromEntries(Object.entries(errs).map(([k, v]) => [k === 'copy_of' || k === 'from' ? 'title' : k, Array.isArray(v) ? v[0] : String(v)])) : { title: e.message };
+        this.addPg.errors = errs ? Object.fromEntries(Object.entries(errs).map(([k, v]) => [k === 'copy_of' || k === 'booking_page' || k === 'from' ? 'title' : k, Array.isArray(v) ? v[0] : String(v)])) : { title: e.message };
       }
       this.addPg.busy = false;
     },

@@ -12,7 +12,9 @@
     </div>
     @if ($p->is_active)<p class="cal-wrap">Share: <a class="link" href="{{ route('book.page', $p->slug) }}" target="_blank" rel="noopener">{{ route('book.page', $p->slug) }}</a></p>@endif
     <p class="hint">Hours: {{ $p->schedule?->name ?? 'as set on each meeting type' }}@if ($p->schedule) ({{ $p->schedule->timezone }})@endif · {{ isset($shownOn[$p->id]) ? 'On '.$shownOn[$p->id]->pluck('store_name')->implode(', ') : 'Not on a website yet' }}</p>
-    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#page-{{ $p->id }}">Edit page</a></div>
+    @if ($p->chat_deployment_id && ($bot = $chatbots->firstWhere('id', $p->chat_deployment_id)))<p class="hint">Chatbot: {{ $bot->name }}{{ $bot->enabled && $bot->verified_at ? '' : ' (off, so visitors do not see it)' }}</p>@endif
+    <div class="cal-hook__actions"><a class="btn btn--secondary" href="#page-{{ $p->id }}">Edit page</a><a class="btn btn--secondary" href="#share-{{ $p->id }}">Share &amp; embed</a></div>
+    @include('calendar.partials.page-share', ['page' => $p])
     <div id="page-{{ $p->id }}" data-job="{{ $p->title }}" data-job-note="People see your changes at once" data-job-edit @if ($errors->any() && old('_page') === (string) $p->id) data-job-open @endif>
         <form method="POST" action="{{ route('calendar.pages.update', ['page' => $p->id, 'workspace' => $workspace->id]) }}" enctype="multipart/form-data">@csrf @method('PUT')
             @include('calendar.partials.page-form', ['page' => $p, 'prefix' => 'p'.$p->id])

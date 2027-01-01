@@ -12,9 +12,9 @@
 @endsection
 
 @section('say', 'An account first, then your own address.')
-@section('aside_label', 'A store built on '.config('platform.name'))
+@section('aside_label', 'About '.config('platform.name'))
 @section('aside')
-    @include('auth.partials.site-fragment')
+    @include('auth.partials.tool-shot', ['shot' => 'editor', 'more' => 'Pick a template, change the words, colours and pictures, and publish when it looks right.'])
 @endsection
 
 @section('content')

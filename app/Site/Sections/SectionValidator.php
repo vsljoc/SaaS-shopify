@@ -279,6 +279,7 @@ final class SectionValidator
                 return $id !== null && in_array($id, $pageIds, true) ? $id : null;
 
             case 'project':
+            case 'booking_page': // SiteConnections decides whether the site may show it.
                 $id = is_numeric($value) ? (int) $value : 0;
 
                 return $id > 0 ? $id : null;

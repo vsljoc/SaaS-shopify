@@ -66,12 +66,12 @@ class SitePageRepository
      * @param  array{title: string, slug: ?string, seo_title?: string, seo_description?: string}  $fields
      * @param  ?int  $copyOf  page whose draft sections (and SEO text) the new page starts with
      */
-    public function create(Tenant $site, array $fields, ?int $copyOf = null): SitePage
+    public function create(Tenant $site, array $fields, ?int $copyOf = null, array $sections = []): SitePage
     {
-        return TenantScope::run($site, function () use ($fields, $copyOf): SitePage {
+        return TenantScope::run($site, function () use ($fields, $copyOf, $sections): SitePage {
             $db = DB::connection('tenant');
 
-            return $db->transaction(function () use ($db, $fields, $copyOf): SitePage {
+            return $db->transaction(function () use ($db, $fields, $copyOf, $sections): SitePage {
                 // Serialise page creation per site so the slug check and the count stay true.
                 $db->select("select pg_advisory_xact_lock(hashtext(current_schema() || '.site_pages.create'))");
                 if (SitePage::query()->count() >= self::MAX_PAGES) {
@@ -98,7 +98,7 @@ class SitePageRepository
                         'slug' => $slug,
                         'kind' => SitePage::KIND_PAGE,
                         'visible' => true,
-                        'draft' => $source ? $source->draft : [],
+                        'draft' => $source ? $source->draft : $sections,
                         'seo_title' => $fields['seo_title'] ?? ($source ? $source->seo_title : ''),
                         'seo_description' => $fields['seo_description'] ?? ($source ? $source->seo_description : ''),
                         'sort_order' => (int) SitePage::query()->max('sort_order') + 1,

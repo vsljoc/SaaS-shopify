@@ -123,4 +123,15 @@
             <button class="btn" type="submit">{{ $editing ? 'Update project' : 'Save project' }}</button>
         </div>
     </form>
+
+    @if ($editing)
+        <form class="cat-danger" method="POST" action="{{ route('sites.projects.destroy', [$site->id, $editing->id]) }}"
+              data-confirm="It can’t be brought back. Its page stops working at once." data-confirm-danger data-confirm-title="Delete {{ $editing->title }}?" data-confirm-ok-label="Delete project">
+            @csrf
+            @method('DELETE')
+            <h2>Delete this project</h2>
+            <p>Its page and its picture go away for good. To take it off your site and keep it, set it to Draft instead.</p>
+            <div class="form-actions" data-job-keep><button class="btn btn--danger" type="submit"><x-icon name="trash" />Delete project</button></div>
+        </form>
+    @endif
 @endsection

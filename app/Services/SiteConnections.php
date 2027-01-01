@@ -178,13 +178,47 @@ final class SiteConnections
         return self::platformUrl(route('book.'.($type ? 'event' : 'page'), array_filter(['page' => $page->slug, 'type' => $type?->slug, 'site' => $site->slug]), false));
     }
 
-    /** Live booking pages of a site with the meeting types visitors may see. */
-    public function publicPages(Tenant $site): Collection
+    /** The booking page inside a frame: the same free times, without the page around them. */
+    public static function frameUrl(Tenant $site, BookingPage $page): string
+    {
+        $types = $page->eventTypes;
+
+        return self::platformUrl(route($types->count() === 1 ? 'book.event' : 'book.page', array_filter(['page' => $page->slug, 'type' => $types->count() === 1 ? $types->first()->slug : null, 'embed' => 1, 'site' => $site->slug]), false));
+    }
+
+    /**
+     * Booking pages a Booking section of this site can show, for the editor: those connected to it, and all of the
+     * person's own when the site is theirs too.
+     *
+     * @return list<array{id: int, title: string, active: bool}>
+     */
+    public function sectionPages(User $user, Tenant $site): array
+    {
+        $own = (int) $site->owner_id === (int) $user->getKey();
+
+        return BookingPage::query()->where(fn ($q) => $q->whereIn('id', $this->linksOf($site)->pluck('booking_page_id'))->when($own, fn ($q) => $q->orWhereIn('workspace_id', $this->ownedBy($site))))
+            ->orderBy('title')->get(['id', 'title', 'is_active'])->map(fn (BookingPage $p): array => ['id' => (int) $p->id, 'title' => $p->title, 'active' => $p->is_active])->all();
+    }
+
+    /** Everything the owner of a site owns. */
+    private function ownedBy(Tenant $site): \Illuminate\Database\Query\Builder
+    {
+        return $this->db()->table('workspaces')->where('owner_id', $site->owner_id)->select('id');
+    }
+
+    /**
+     * Live booking pages of a site with the meeting types visitors may see. One chosen for a section needs no
+     * connection when it belongs to the owner of the site.
+     */
+    public function publicPages(Tenant $site, ?int $only = null): Collection
     {
         if (! $this->tools->on('connections') || ! $this->tools->on('calendar')) {
             return collect();
         }
         $ids = $this->linksOf($site)->pluck('booking_page_id');
+        if ($only !== null) {
+            $ids = collect($ids->contains($only) || BookingPage::query()->whereKey($only)->whereIn('workspace_id', $this->ownedBy($site))->exists() ? [$only] : []);
+        }
         if ($ids->isEmpty()) {
             return collect();
         }
@@ -209,10 +243,7 @@ final class SiteConnections
         try {
             $link = ! $this->tools->on('calendar') ? null : $this->db()->table('cal_booking_page_sites as l')->join('cal_booking_pages as p', 'p.id', '=', 'l.booking_page_id')
                 ->where('l.tenant_id', $site->getKey())->where('l.show_button', true)->where('p.is_active', true)->first(['p.slug', 'l.button_label', 'l.button_side']);
-            $chat = ! $this->tools->on('ai.chatbot') ? null : $this->db()->table('ai_deployments as d')->join('ai_assistants as a', 'a.id', '=', 'd.assistant_id')
-                ->where('d.tenant_id', $site->getKey())->where('d.enabled', true)->whereNotNull('d.verified_at')
-                ->where('a.active', true)->where('a.suspended', false)->whereNotNull('a.active_release_id')
-                ->when(! $this->tools->on('inbox'), fn ($q) => $q->where('d.ai_replies', true))->first(['d.id', 'd.position']);
+            $chat = $this->liveChat('d.tenant_id', (string) $site->getKey());
         } catch (Throwable $e) {
             report($e);
 
@@ -222,13 +253,49 @@ final class SiteConnections
         return [
             'button' => $link ? ['url' => self::platformUrl(route('book.page', ['page' => $link->slug, 'site' => $site->slug], false)),
                 'label' => $link->button_label, 'side' => $link->button_side] : null,
-            'chat' => $chat && config('ai_widget.enabled') ? ['id' => $chat->id, 'side' => $chat->position, 'src' => self::platformUrl('/widget/v1.js')] : null,
+            'chat' => $chat ? ['id' => $chat->id, 'side' => $chat->position, 'src' => self::platformUrl('/widget/v1.js')] : null,
         ];
+    }
+
+    /** A chatbot that answers visitors now, found by its site or its own id. */
+    private function liveChat(string $column, string $value): ?object
+    {
+        if (! config('ai_widget.enabled') || ! $this->tools->on('ai.chatbot')) {
+            return null;
+        }
+
+        return $this->db()->table('ai_deployments as d')->join('ai_assistants as a', 'a.id', '=', 'd.assistant_id')
+            ->where($column, $value)->where('d.enabled', true)->whereNotNull('d.verified_at')
+            ->where('a.active', true)->where('a.suspended', false)->whereNotNull('a.active_release_id')
+            ->when(! $this->tools->on('inbox'), fn ($q) => $q->where('d.ai_replies', true))->first(['d.id', 'd.position']);
+    }
+
+    /**
+     * The chatbot of a booking page: its own, or the one of the site the visitor came from, so they can still ask
+     * something while they book. Booking must work even when this cannot be read.
+     *
+     * @return ?array{id: string, side: string, src: string}
+     */
+    public function pageChat(BookingPage $page, ?array $fromSite): ?array
+    {
+        if (! $this->tools->on('connections')) {
+            return null;
+        }
+        try {
+            $chat = $page->chat_deployment_id ? $this->liveChat('d.id', $page->chat_deployment_id) : null;
+            $chat ??= ! empty($fromSite['site_id']) ? $this->liveChat('d.tenant_id', (string) $fromSite['site_id']) : null;
+        } catch (Throwable $e) {
+            report($e);
+
+            return null;
+        }
+
+        return $chat ? ['id' => $chat->id, 'side' => $chat->position, 'src' => url('/widget/v1.js')] : null;
     }
 
     // ---- Back from the booking page -----------------------------------------------------------
 
-    /** Notes the site a visitor came from. Only a site that really shows this booking page counts. */
+    /** Notes the site a visitor came from. Only a site that shows this booking page counts, or one of the same owner: its pages can show it in a Booking section. */
     public function remember(Request $r, BookingPage $page): void
     {
         $slug = $r->query('site');
@@ -236,13 +303,14 @@ final class SiteConnections
             return;
         }
         $site = Tenant::query()->where(['slug' => $slug, 'status' => 'active'])
-            ->whereIn('id', $this->db()->table('cal_booking_page_sites')->where('booking_page_id', $page->id)->select('tenant_id'))->first();
+            ->where(fn ($q) => $q->whereIn('id', $this->db()->table('cal_booking_page_sites')->where('booking_page_id', $page->id)->select('tenant_id'))
+                ->orWhereIn('owner_id', $this->db()->table('workspaces')->where('id', $page->workspace_id)->select('owner_id')))->first();
         if ($site) {
-            $r->session()->put(self::SESSION_KEY, ['page_id' => (int) $page->id, 'name' => $site->store_name, 'url' => $site->publicUrl()]);
+            $r->session()->put(self::SESSION_KEY, ['page_id' => (int) $page->id, 'site_id' => (string) $site->getKey(), 'name' => $site->store_name, 'url' => $site->publicUrl()]);
         }
     }
 
-    /** @return array{name:string, url:string}|null the site to lead back to, for this booking page only */
+    /** @return array{name:string, url:string, site_id?:string}|null the site to lead back to, for this booking page only */
     public static function back(?array $from, ?int $pageId): ?array
     {
         return $from && $pageId !== null && ($from['page_id'] ?? null) === $pageId ? $from : null;

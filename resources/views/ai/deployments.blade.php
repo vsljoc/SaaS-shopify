@@ -9,17 +9,20 @@
 <section class="sheet cal-sheet">
 <div class="cal-head"><h2>Chatbots</h2><span class="hint">{{ $limit === PHP_INT_MAX ? '' : $used.' of '.$limit.' in use in this workspace' }}</span></div>
 @if ($deployments->isEmpty())
-<p class="cal-empty">Not on a website yet. @if (! $full)<a class="link" href="#new-chatbot">Add it to one</a>. @endif On a site you built here it appears by itself.</p>
+<p class="cal-empty">Not on a website yet. @if (! $full)<a class="link" href="#new-chatbot">Add it to one</a>. @endif On a site or booking page you made here it appears by itself.</p>
 @else
 <ul class="cal-list">
 @foreach ($deployments as $d)
 @php($ownSite = $d->tenant_id ? $sites->firstWhere('id', $d->tenant_id) : null)
+@php($onPages = $shownOn[$d->id] ?? collect())
+@php($pagesOnly = $d->origin === \App\Services\Ai\WidgetDeployments::PAGES_ONLY)
 @php($spent = $costs->monthUsed($d))
 @php($pct = (int) $d->monthly_limit > 0 ? (int) min(100, round(100 * $spent / (int) $d->monthly_limit)) : 0)
 <li class="cal-row" id="row-{{ $d->id }}">
 <div class="cal-row__what">
 <a class="cal-row__title" href="#chatbot-{{ $d->id }}">{{ $d->name }}</a>
-<span class="hint cal-wrap">@if ($ownSite)On your site <a href="{{ $ownSite->publicUrl() }}" target="_blank" rel="noopener">{{ $ownSite->store_name }}</a>. Nothing to copy. It does not show in the editor or in previews.@else On {{ $d->origin }}@endif</span>
+<span class="hint cal-wrap">@if ($ownSite)On your site <a href="{{ $ownSite->publicUrl() }}" target="_blank" rel="noopener">{{ $ownSite->store_name }}</a>. Nothing to copy. It does not show in the editor or in previews.@elseif (! $pagesOnly) On {{ $d->origin }}@endif
+@if ($onPages->isNotEmpty())On your booking {{ $onPages->count() === 1 ? 'page' : 'pages' }} @foreach ($onPages as $p)<a href="{{ route('book.page', $p->slug) }}" target="_blank" rel="noopener">{{ $p->title }}</a>{{ $p->is_active ? '' : ' (off)' }}{{ $loop->last ? '.' : ', ' }}@endforeach @elseif ($pagesOnly) On no booking page yet, so nobody sees it. Press Change and tick one.@endif</span>
 @if (! $d->verified_at)<span class="error">Not checked yet: prove that the website is yours, then switch it on.</span>
 @elseif (! $d->enabled)<span class="hint">Switched off, so visitors do not see it.</span>@endif
 <div class="ai-budget">
@@ -30,10 +33,10 @@
 </div>
 <span class="cal-tags"><span @class(['badge', 'badge--ok' => $d->verified_at && $d->enabled && $ready, 'badge--warn' => ! $d->verified_at || ($d->enabled && ! $ready)])>{{ ! $d->verified_at ? 'Waits for the check' : (! $d->enabled ? 'Off' : ($ready ? 'On' : 'On, but cannot answer')) }}</span></span>
 <div class="cal-row__do">
-@if (! $ownSite && ! $d->verified_at)<a class="btn btn--sm" href="#verify-{{ $d->id }}">Check website</a>@endif
-@if (! $ownSite)<a class="btn btn--secondary btn--sm" href="#script-{{ $d->id }}">Get the script</a>@endif
+@if (! $ownSite && ! $pagesOnly && ! $d->verified_at)<a class="btn btn--sm" href="#verify-{{ $d->id }}">Check website</a>@endif
+@if (! $ownSite && ! $pagesOnly)<a class="btn btn--secondary btn--sm" href="#script-{{ $d->id }}">Get the script</a>@endif
 <a class="btn btn--secondary btn--sm" href="#chatbot-{{ $d->id }}">Change<span class="sr-only"> {{ $d->name }}</span></a>
-<form method="POST" action="{{ route('ai.deployments.destroy', [$assistant->id, $d->id]) }}" data-confirm="{{ $ownSite ? 'It disappears from '.$ownSite->store_name : 'It stops on '.$d->origin }} at once, and chats that are open end. Its costs stay in your credit history." data-confirm-title="Remove “{{ $d->name }}”?" data-confirm-ok-label="Remove chatbot" data-confirm-danger>@csrf @method('DELETE')<input type="hidden" name="confirm" value="1"><button class="btn btn--ghost btn--sm">Remove<span class="sr-only"> {{ $d->name }}</span></button></form>
+<form method="POST" action="{{ route('ai.deployments.destroy', [$assistant->id, $d->id]) }}" data-confirm="{{ $ownSite ? 'It disappears from '.$ownSite->store_name : ($pagesOnly ? 'It leaves your booking pages' : 'It stops on '.$d->origin) }} at once, and chats that are open end. Its costs stay in your credit history." data-confirm-title="Remove “{{ $d->name }}”?" data-confirm-ok-label="Remove chatbot" data-confirm-danger>@csrf @method('DELETE')<input type="hidden" name="confirm" value="1"><button class="btn btn--ghost btn--sm">Remove<span class="sr-only"> {{ $d->name }}</span></button></form>
 </div>
 </li>
 @endforeach
@@ -41,7 +44,7 @@
 @endif
 <p class="hint">All chatbots of a workspace together use at most {{ config('ai_widget.workspace_daily_credits') }} credits a day and {{ config('ai_widget.workspace_monthly_credits') }} a month, and up to {{ config('ai_widget.request_credits') }} for one question. Days and months follow {{ config('app.timezone') }}. Failed AI attempts give their credits back but still count towards the limit, so nobody can wear it out for free.</p>
 </section>
-<section class="sheet ai-settings" id="new-chatbot" data-job="Add to a website" data-job-note="{{ $assistant->name }} answers the visitors there" data-job-size="wide" data-then="It is saved with your chatbots|On a site you built here it appears by itself; on another website you add a DNS record and one line first">
+<section class="sheet ai-settings" id="new-chatbot" data-job="Add to a website" data-job-note="{{ $assistant->name }} answers the visitors there" data-job-size="wide" data-then="It is saved with your chatbots|On a site or booking page you made here it appears by itself; on another website you add a DNS record and one line first">
 <h2 data-job-hide>Add to a website</h2>
 <x-needs :items="$full ? [['ok' => false, 'text' => $limit < 1 ? 'Your plan does not include chatbots on websites. Ask the platform administrator to add them.' : 'All '.$limit.' chatbots of your plan are in use. Remove one you do not need, or change the plan.']] : []" />
 @include('ai.partials.chatbot-form', ['d' => null])
@@ -52,7 +55,7 @@
 <h2 data-job-hide>{{ $d->name }}</h2>
 @include('ai.partials.chatbot-form', ['d' => $d])
 </section>
-@if (! $ownSite)
+@if (! $ownSite && $d->origin !== \App\Services\Ai\WidgetDeployments::PAGES_ONLY)
 @php($host = parse_url($d->origin, PHP_URL_HOST))
 <section class="sheet ai-settings" id="verify-{{ $d->id }}" data-job="Check website" data-job-note="Proves that {{ $host }} is yours" @if ($errors->has('origin') && old('_form') === 'verify-'.$d->id) data-job-open @endif>
 <h2 data-job-hide>Check {{ $host }}</h2>

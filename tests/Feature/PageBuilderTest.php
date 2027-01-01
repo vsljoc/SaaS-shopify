@@ -308,8 +308,12 @@ class PageBuilderTest extends TestCase
         $this->putJson($base.'/pages/'.$about['id'], ['visible' => false])->assertOk();
         $this->get($public.'/zebra-studio')->assertNotFound();
         $this->get($public.'/no-such-page')->assertNotFound();
-        // Page addresses never exist on the central host.
-        $this->get('http://127.0.0.1/about')->assertNotFound();
+        // A customer's page never exists on the central host, also where the platform has a page of its own.
+        $this->putJson($base.'/pages/'.$about['id'], ['visible' => true])->assertOk();
+        $this->postJson($base.'/publish')->assertOk();
+        $this->get($public.'/zebra-studio')->assertOk()->assertSee('About the studio');
+        $this->get('http://127.0.0.1/about')->assertOk()->assertDontSee('About the studio');
+        $this->get('http://127.0.0.1/zebra-studio')->assertNotFound();
         // Product pages and the cart keep working beside the slug route.
         $this->get($public.'/cart')->assertOk();
     }

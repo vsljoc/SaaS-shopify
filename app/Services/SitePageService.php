@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Repositories\SiteMediaRepository;
 use App\Repositories\SitePageRepository;
 use App\Repositories\SiteThemeRepository;
+use App\Site\Sections\Registry;
 use App\Site\Sections\SectionValidator;
 use App\Site\SectionWalker;
 use App\Site\ThemeValidator;
@@ -63,7 +64,7 @@ class SitePageService
     }
 
     /**
-     * @param  array{title: string, slug?: ?string, from?: string, copy_of?: ?int}  $input
+     * @param  array{title: string, slug?: ?string, from?: string, copy_of?: ?int, booking_page?: ?int}  $input
      */
     public function create(User $actor, Tenant $site, array $input): array
     {
@@ -72,13 +73,27 @@ class SitePageService
         $page = $this->pages->create($site, [
             'title' => $input['title'],
             'slug' => isset($input['slug']) && $input['slug'] !== '' ? $input['slug'] : null,
-        ], $copyOf);
+        ], $copyOf, ($input['from'] ?? 'blank') === 'booking' ? $this->bookingSections($actor, $site, (int) ($input['booking_page'] ?? 0)) : []);
 
         return [
             'page' => $this->summary($site, $page, full: true),
             'sections' => $page->draft,
             'media' => TenantScope::run($site, fn (): object => $this->mediaFor($page->draft)),
         ];
+    }
+
+    /** A page that is there for one booking page of the calendar: its name and the free times. @return list<array> */
+    private function bookingSections(User $actor, Tenant $site, int $bookingPage): array
+    {
+        $chosen = collect(app(SiteConnections::class)->sectionPages($actor, $site))->firstWhere('id', $bookingPage);
+        $tools = app(ToolSwitches::class);
+        if (! $chosen || ! $tools->on('calendar') || ! $tools->on('connections')) {
+            throw ValidationException::withMessages(['booking_page' => 'Choose one of your booking pages.']);
+        }
+        $section = app(Registry::class)->make('booking');
+        $section['settings'] = ['heading' => mb_substr($chosen['title'], 0, 120), 'page' => $chosen['id'], 'layout' => 'times'] + $section['settings'];
+
+        return $this->sections->page([$section], (string) $site->site_type, $this->pages->ids($site));
     }
 
     /**

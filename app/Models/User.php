@@ -8,6 +8,9 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\AccountPasswordReset;
+use App\Services\AccountPasswords;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -59,6 +62,12 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /** @param string $token */
+    public function sendPasswordResetNotification($token): void
+    {
+        Mail::to($this->email)->send(new AccountPasswordReset($this->name, route('password.reset', ['token' => $token, 'email' => $this->email]), AccountPasswords::minutes()));
     }
 
     public function isSuperAdmin(): bool

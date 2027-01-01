@@ -81,6 +81,14 @@ class SiteProductService
         return $this->products->save($site, $productId, $this->withUploads($actor, $site, $data, $uploads));
     }
 
+    /** @return string its name */
+    public function delete(User $actor, Tenant $site, int $productId): string
+    {
+        $this->authorize($actor, $site);
+
+        return $this->products->delete($site, $productId);
+    }
+
     /** For pages that show no product data yet. */
     public function ensureCanManage(User $actor, Tenant $site): void
     {

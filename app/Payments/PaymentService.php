@@ -8,6 +8,7 @@ use App\Models\Tenant\Order;
 use App\Models\Tenant\OrderPayment;
 use App\Models\Tenant\PaymentGatewaySetting;
 use App\Repositories\StoreOrderRepository;
+use App\Services\OrderNotices;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -166,25 +167,25 @@ class PaymentService
 
     private function markPaid(OrderPayment $payment, GatewayResult $result): void
     {
-        DB::connection('tenant')->transaction(function () use ($payment, $result): void {
+        $paid = DB::connection('tenant')->transaction(function () use ($payment, $result): ?Order {
             $order = Order::query()->lockForUpdate()->findOrFail($payment->order_id);
             $locked = OrderPayment::query()->lockForUpdate()->findOrFail($payment->id);
             if ($locked->status === OrderPayment::STATUS_PAID) {
-                return;
+                return null;
             }
             if ($result->amountMinor !== null && $result->amountMinor !== $locked->amount_minor
                 || $result->currency !== null && strtoupper($result->currency) !== strtoupper($locked->currency)) {
                 Log::warning('Payment amount or currency does not match the order', ['payment' => $locked->id, 'provider' => $locked->provider]);
                 $locked->update(['status' => OrderPayment::STATUS_FAILED, 'error' => 'The amount paid does not match the order. Contact the store.']);
 
-                return;
+                return null;
             }
             $locked->update([
                 'status' => OrderPayment::STATUS_PAID, 'gateway_payment_id' => $result->paymentId,
                 'error' => null, 'payload' => $result->payload + $locked->payload,
             ]);
             if ($order->payment_status === Order::PAYMENT_PAID) {
-                return;
+                return null;
             }
             $label = Order::PROVIDER_LABELS[$locked->provider] ?? ucfirst($locked->provider);
             $order->update([
@@ -200,7 +201,12 @@ class PaymentService
             } else {
                 $order->addStatusEntry((string) $order->status, 'Payment received ('.$label.')');
             }
+
+            return $order;
         });
+        if ($paid !== null) {
+            app(OrderNotices::class)->placed($paid);
+        }
     }
 
     /** The shopper gives up on paying: the order is cancelled and its stock goes back. */
@@ -221,10 +227,10 @@ class PaymentService
     /** Switches an unpaid online order to cash on delivery (when the store offers it). */
     public function switchToCod(Order $order, int $codFee): void
     {
-        DB::connection('tenant')->transaction(function () use ($order, $codFee): void {
+        $changed = DB::connection('tenant')->transaction(function () use ($order, $codFee): ?Order {
             $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
             if (! $locked->awaitsPayment() || $locked->status !== Order::STATUS_PENDING) {
-                return;
+                return null;
             }
             $locked->update([
                 'payment_method' => 'cod', 'payment_provider' => 'cod', 'cod_fee_minor' => $codFee,
@@ -232,6 +238,11 @@ class PaymentService
             ]);
             $locked->addStatusEntry(Order::STATUS_PENDING, 'Payment changed to cash on delivery');
             OrderPayment::query()->where('order_id', $locked->id)->where('status', OrderPayment::STATUS_CREATED)->update(['status' => OrderPayment::STATUS_CANCELLED]);
+
+            return $locked;
         });
+        if ($changed !== null) {
+            app(OrderNotices::class)->placed($changed);
+        }
     }
 }

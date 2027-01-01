@@ -182,6 +182,10 @@ Route::middleware('central')->group(function () {
         Route::post('/register', [AuthController::class, 'normalUserRegister'])->middleware('throttle:5,1')->name('auth.register');
         Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login');
         Route::post('/login', [AuthController::class, 'normalUserLogin'])->middleware('throttle:central-login')->name('auth.login');
+        Route::get('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'request'])->name('password.request');
+        Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
+        Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\PasswordResetController::class, 'edit'])->where('token', '[A-Za-z0-9]{20,200}')->name('password.reset');
+        Route::post('/reset-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
     });
 
     // Home sends people who did not confirm their email yet to that step, so it has no 'verified' here.
@@ -563,6 +567,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.edit');
         Route::put('/sites/{tenantId}/projects/{projectId}', [SiteProjectController::class, 'update'])
             ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.update');
+        Route::delete('/sites/{tenantId}/projects/{projectId}', [SiteProjectController::class, 'destroy'])
+            ->whereUuid('tenantId')->whereNumber('projectId')->name('sites.projects.destroy');
         Route::get('/sites/{tenantId}/products', [SiteProductController::class, 'index'])
             ->whereUuid('tenantId')->name('sites.products');
         Route::get('/sites/{tenantId}/products/create', [SiteProductController::class, 'create'])
@@ -573,6 +579,8 @@ Route::middleware('central')->group(function () {
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.edit');
         Route::put('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'update'])
             ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.update');
+        Route::delete('/sites/{tenantId}/products/{productId}', [SiteProductController::class, 'destroy'])
+            ->whereUuid('tenantId')->whereNumber('productId')->name('sites.products.destroy');
         // Catalogue: the category tree and collections of a store.
         Route::prefix('/sites/{tenantId}')->whereUuid('tenantId')->group(function () {
             Route::get('/categories', [SiteCategoryController::class, 'index'])->name('sites.categories');

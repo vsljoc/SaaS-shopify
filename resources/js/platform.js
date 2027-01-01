@@ -315,6 +315,13 @@
     }
   }
 
+  // Free times inside a frame on another website: tell it how high they are.
+  if (document.body.hasAttribute('data-bk-embed') && window.parent !== window) {
+    const tell = () => window.parent.postMessage({ type: 'studio-book-height', height: Math.ceil($('#main').getBoundingClientRect().height) }, '*');
+    new ResizeObserver(tell).observe($('#main'));
+    tell();
+  }
+
   // Time ranges of a day: add and remove rows. The spare empty row is only for pages without JavaScript.
   $$('[data-ranges]').forEach((box) => {
     const rows = () => $$('[data-range]', box);

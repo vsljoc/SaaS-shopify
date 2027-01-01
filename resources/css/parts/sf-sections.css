@@ -830,6 +830,9 @@ body { --dock: 0px; --studio-chat-bottom: calc(20px + var(--dock)); }
 .sf-booking--list .sf-booking__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: clamp(18px, 2vw, 26px) 0; border-top: 1px solid var(--line); }
 .sf-booking--list .sf-booking__item:last-child { border-bottom: 1px solid var(--line); }
 .sf-booking--list .sf-booking__what { flex: 1 1 320px; }
+/* The frame gets its real height from the page inside it (storefront.js); this is what it starts with. */
+.sf-booking-frame { display: block; width: 100%; max-width: 960px; height: 560px; margin-inline: auto; border: 0; }
+.sf-booking-frame + .sf-booking__page { margin-top: clamp(32px, 4vw, 56px); }
 .sf-booking__title { margin: 0; font: 600 clamp(18px, 1.5vw, 21px)/1.3 var(--font-text); }
 .sf-booking__meta { margin: 6px 0 0; font-size: 15px; opacity: .75; }
 .sf-booking__text { margin: 12px 0 0; max-width: 62ch; line-height: 1.55; }

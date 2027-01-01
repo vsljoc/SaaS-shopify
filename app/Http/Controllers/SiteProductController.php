@@ -80,6 +80,14 @@ class SiteProductController extends Controller
         return $this->saved($site, $result, 'Product updated.');
     }
 
+    public function destroy(Request $request, string $tenantId, int $productId): RedirectResponse
+    {
+        $site = Tenant::query()->findOrFail($tenantId);
+        $name = $this->products->delete($request->user(), $site, $productId);
+
+        return redirect()->route('sites.products', ['tenantId' => $site->id])->with('status', $name.' deleted. Orders that include it stay as they are.');
+    }
+
     private function saved(Tenant $site, array $result, string $message): RedirectResponse
     {
         if ($result['review']) {

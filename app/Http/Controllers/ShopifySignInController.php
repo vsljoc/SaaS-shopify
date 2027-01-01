@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Inventory\Channel;
 use App\Models\User;
+use App\Services\Billing\PlanLimits;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Connectors\ConnectorFailed;
@@ -39,7 +40,7 @@ final class ShopifySignInController extends Controller
     private const CHOSEN = 'shopify_inventory';
 
     public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps,
-        private readonly Shopify $shopify) {}
+        private readonly Shopify $shopify, private readonly PlanLimits $limits) {}
 
     /** Shopify sends the owner here after the installation, and every time they open the app in their admin ("App URL"). */
     public static function address(): string
@@ -109,6 +110,9 @@ final class ShopifySignInController extends Controller
         $workspace = $this->access->workspace($r);
         $listing = $this->listing();
         abort_unless($listing !== '' && $this->apps->openTo('shopify', $r->user()), 404);
+        if (($why = $this->limits->refusal($workspace->id, Channels::LIMIT)) !== null) {
+            return $this->page($workspace->id, null)->withErrors(['sign_in' => $why]);
+        }
         $r->session()->put(self::CHOSEN, ['workspace' => $workspace->id, 'until' => now()->addHours(2)->getTimestamp()]);
 
         return redirect()->away($listing);
@@ -149,6 +153,9 @@ final class ShopifySignInController extends Controller
             if ($home !== null && $known === null) {
                 // Said before the access is fetched: at Shopify new access ends the one the other inventory has.
                 throw ValidationException::withMessages(['sign_in' => 'This store is already connected to another inventory. Its owner can disconnect it there.']);
+            }
+            if ($known === null && ($why = $this->limits->refusal($workspace->id, Channels::LIMIT)) !== null) {
+                throw ValidationException::withMessages(['sign_in' => $why]);
             }
             $channel = $this->shopify->alone($answer['shop'], fn (): Channel => $this->channels->signedIn($user, $workspace, 'shopify', $this->shopify->access($answer, '', self::back()), $known?->refresh()));
         } catch (ConnectorFailed $e) {

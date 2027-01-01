@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\NewOrder;
 use App\Models\SiteProduct;
 use App\Models\Tenant;
 use App\Models\Tenant\Customer;
@@ -18,6 +19,7 @@ use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Modules\Tanent\Jobs\ProvisionTenant;
 use Modules\Tanent\Services\TenantServiceInterface;
@@ -120,6 +122,7 @@ class PaymentsShippingTest extends TestCase
     public function test_a_cash_order_pays_shipping_and_the_fee_and_undeliverable_pincodes_are_refused(): void
     {
         $this->settings(['rates' => ['type' => 'flat', 'flat_minor' => 9900], 'pincodes' => ['mode' => 'except', 'list' => ['110001']], 'eta' => '4 days'], ['enabled' => true, 'fee_minor' => 4900]);
+        Mail::fake();
         $product = $this->product('Chanderi saree', 185000, 5);
         $this->shopperWithCart($product, 1);
 
@@ -134,11 +137,17 @@ class PaymentsShippingTest extends TestCase
         $order = $this->inTenant(fn () => Order::query()->sole());
         $this->assertSame([185000, 9900, 4900, 199800, 'own', 'cod'], [(int) $order->subtotal_minor, (int) $order->shipping_minor, (int) $order->cod_fee_minor, (int) $order->total_minor, $order->shipping_mode, $order->payment_provider]);
         $this->assertFalse($order->awaitsPayment());
+
+        // The owner hears about it once; the refused try above sent nothing.
+        Mail::assertSent(NewOrder::class, 1);
+        Mail::assertSent(NewOrder::class, fn (NewOrder $m): bool => $m->hasTo($this->owner->email) && $m->hasReplyTo('priya@example.com') && $m->number === $order->order_number
+            && str_contains($m->render(), 'Chanderi saree') && str_contains($m->render(), 'collect ₹1,998') && str_contains($m->render(), '/orders/'.$order->id));
     }
 
     public function test_razorpay_payment_is_confirmed_by_signature_and_webhooks_are_idempotent(): void
     {
         $this->gateway('razorpay', ['api_key' => 'rzp_test_key', 'api_secret' => 'rzp_secret', 'webhook_secret' => 'whsec_rzp']);
+        Mail::fake();
         $product = $this->product('Banarasi saree', 250000, 3);
         $this->shopperWithCart($product, 1);
         Http::fake([
@@ -160,6 +169,7 @@ class PaymentsShippingTest extends TestCase
         $callback = $this->base.'/order/'.$order->order_number.'/pay/razorpay';
         $this->post($callback, ['razorpay_order_id' => 'order_RZ1', 'razorpay_payment_id' => 'pay_RZ1', 'razorpay_signature' => 'forged'])
             ->assertRedirect($this->base.'/order/'.$order->order_number.'/pay');
+        Mail::assertNotSent(NewOrder::class);
         $this->assertSame(Order::PAYMENT_UNPAID, $this->inTenant(fn () => $order->fresh()->payment_status));
 
         $this->post($callback, ['razorpay_order_id' => 'order_RZ1', 'razorpay_payment_id' => 'pay_RZ1', 'razorpay_signature' => hash_hmac('sha256', 'order_RZ1|pay_RZ1', 'rzp_secret')])
@@ -173,6 +183,8 @@ class PaymentsShippingTest extends TestCase
         $this->call('POST', $this->base.'/webhooks/payments/razorpay', [], [], [], ['HTTP_X_RAZORPAY_SIGNATURE' => 'nope', 'CONTENT_TYPE' => 'application/json'], $body)->assertStatus(400);
         $this->call('POST', $this->base.'/webhooks/payments/razorpay', [], [], [], ['HTTP_X_RAZORPAY_SIGNATURE' => hash_hmac('sha256', $body, 'whsec_rzp'), 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
         $this->assertSame(1, $this->inTenant(fn () => $order->fresh()->statusHistory()->where('note', 'Payment received (Razorpay)')->count()));
+        Mail::assertSent(NewOrder::class, 1);
+        Mail::assertSent(NewOrder::class, fn (NewOrder $m): bool => $m->payment === 'Paid with Razorpay');
     }
 
     public function test_stripe_checkout_and_a_signed_webhook_pay_the_order_and_a_wrong_amount_does_not(): void

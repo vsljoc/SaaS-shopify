@@ -6,9 +6,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdatePasswordRequest;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Services\AccountPasswords;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class AccountSettingsController extends Controller
@@ -24,10 +24,10 @@ class AccountSettingsController extends Controller
         return back()->with('status', 'Profile updated.');
     }
 
-    public function password(UpdatePasswordRequest $request): RedirectResponse
+    public function password(UpdatePasswordRequest $request, AccountPasswords $passwords): RedirectResponse
     {
-        $request->user()->forceFill(['password' => Hash::make($request->validated('password'))])->save();
-        $request->session()->regenerate();
-        return back()->with('status', 'Password changed. You are still signed in on this device.');
+        $request->session()->regenerate(true);
+        $passwords->change($request->user(), $request->validated('password'), $request->session()->getId());
+        return back()->with('status', 'Password changed. You are still signed in on this device and signed out on the others.');
     }
 }

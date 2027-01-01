@@ -1,4 +1,4 @@
-{{-- Booking page fields. Needs $page (new or saved), $types, $schedules, $sites, $shownOn and a unique $prefix for ids. Old input only refills the form that was sent. --}}
+{{-- Booking page fields. Needs $page (new or saved), $types, $schedules, $sites, $shownOn, $chatbots and a unique $prefix for ids. Old input only refills the form that was sent. --}}
 @php($mine = $page->exists ? old('_page') === (string) $page->id : old('_page') === 'new')
 @php($v = fn ($field, $default = null) => $mine ? old($field, $default) : ($page->exists ? $page->{$field} : $default))
 @php($chosen = array_map('intval', $mine ? old('event_types', []) : ($page->exists ? $page->eventTypes->pluck('id')->all() : $types->where('is_active', true)->pluck('id')->all())))
@@ -47,8 +47,20 @@
     @empty
         <p class="hint">You have no live websites yet. <a class="link" href="{{ route('sites.index') }}">Your sites</a></p>
     @endforelse
-    @if ($sites->isNotEmpty())<span class="hint">Visitors get a "Book a time" button on the site. Change its text and place under Booking &amp; chat in the site's menu. You can also add the Booking section to any page in the editor.</span>@endif
+    @if ($sites->isNotEmpty())<span class="hint">Visitors get a "Book a time" button on the site. Change its text and place under Booking &amp; chat in the site's menu. You can also make it a page of the site: see Share &amp; embed.</span>@endif
 </fieldset>
+@tool('ai.chatbot')
+<div class="field"><label class="label" for="{{ $prefix }}-chat">Chatbot on this page</label>
+    @if ($chatbots->isEmpty())
+        <p class="hint">You have no chatbot yet. <a class="link" href="{{ route('ai.assistants.index', ['workspace' => $workspace->id]) }}">Create one</a>, then choose it here.</p>
+    @else
+    <select class="select" id="{{ $prefix }}-chat" name="chat_deployment_id"><option value="">None of its own</option>
+        @foreach ($chatbots as $c)<option value="{{ $c->id }}" @selected((string) $v('chat_deployment_id') === $c->id)>{{ $c->name }}{{ $c->enabled && $c->verified_at ? '' : ' (off)' }}</option>@endforeach
+    </select>
+    <span class="hint">People can ask it questions while they choose a time. Without one, visitors who come from one of your sites see the chatbot of that site.</span>
+    @endif
+</div>
+@endtool
 @endtool
 <label class="check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked($v('is_active', true))> <span>Page is live</span></label>
 </div>

@@ -21,6 +21,14 @@
   $$('[data-sf-close]').forEach((b) => b.addEventListener('click', () => close(b.closest('.sf-drawer'))));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.sf-drawer:not([hidden])').forEach(close); });
 
+  // Free times shown inside a page: the booking page in the frame says how high it is.
+  window.addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'studio-book-height') return;
+    const frame = $$('iframe[data-book-frame]').find((f) => f.contentWindow === e.source && new URL(f.src).origin === e.origin);
+    const height = Number(e.data.height);
+    if (frame && height > 0) frame.style.height = Math.min(6000, Math.ceil(height)) + 'px';
+  });
+
   $$('.sf-qty').forEach((q) => {
     const input = q.querySelector('input');
     if (!input) return;

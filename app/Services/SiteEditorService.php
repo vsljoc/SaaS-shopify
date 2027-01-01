@@ -87,6 +87,8 @@ class SiteEditorService
             'projects' => $snapshot['projects'],
             'categories' => $snapshot['catalogue']['categories'],
             'collections' => $snapshot['catalogue']['collections'],
+            // Booking pages of the calendar, for a page or section that shows one.
+            'booking_pages' => $this->tools->on('calendar') && $this->tools->on('connections') ? app(SiteConnections::class)->sectionPages($actor, $site) : [],
             'media' => $snapshot['media'],
             'accents' => $this->accents($template),
             // Fonts for the Style tab and Site style (design/notes/STYLE.md §3).

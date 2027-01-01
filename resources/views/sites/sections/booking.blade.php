@@ -1,4 +1,4 @@
-{{-- Booking: the meeting types of the site's booking pages. Page titles show only when there are several pages. --}}
+{{-- Booking: the meeting types of the site's booking pages, or the free times themselves in a frame (storefront.js gives it its height). Page titles show only when there are several pages. --}}
 @php
     use App\Services\SiteConnections;
     use App\Site\Sections\SectionView as V;
@@ -9,6 +9,7 @@
     $heading = trim((string) $settings['heading']);
     $label = trim((string) ($settings['button_label'] ?? '')) ?: 'Book';
     $cards = $settings['layout'] !== 'list';
+    $times = $settings['layout'] === 'times';
     $several = $data['pages']->count() > 1;
     $places = ['built_in_video' => 'Video call', 'custom_url' => 'Online', 'phone' => 'Phone call', 'in_person' => 'In person'];
 @endphp
@@ -24,6 +25,10 @@
         @endif
         @foreach ($data['pages'] as $page)
             @if ($several)<{{ $sub }} class="sf-booking__page">{{ $page->title }}</{{ $sub }}>@endif
+            @if ($times)
+            <iframe class="sf-booking-frame" data-book-frame src="{{ SiteConnections::frameUrl($ctx->site, $page) }}" title="{{ $page->title }}: free times" loading="lazy"></iframe>
+            @continue
+            @endif
             <ul class="sf-booking sf-booking--{{ $cards ? 'cards' : 'list' }}" role="list">
                 @foreach ($page->eventTypes as $type)
                     <li class="sf-booking__item">

@@ -288,6 +288,19 @@
         </div>
     </template>
 
+    {{-- One booking page of the calendar; empty shows all that are connected to the site --}}
+    <template x-if="row.f.type === 'booking_page'">
+        <div class="field">
+            <label class="label" :for="row.id" x-text="row.f.label"></label>
+            <p class="error" :id="row.id + '-err'" x-show="err(row.err)" x-text="err(row.err)"></p>
+            <select class="select" :id="row.id" x-on:change="setValue(row, $event.target.value === '' ? null : Number($event.target.value))" :aria-describedby="described(row)">
+                <option value="" :selected="row.obj[row.f.key] == null">All booking pages of this site</option>
+                <template x-for="p in bookingPages" :key="p.id"><option :value="p.id" x-text="p.title + (p.active ? '' : ' (off)')" :selected="p.id === row.obj[row.f.key]"></option></template>
+            </select>
+            <p class="hint" :id="row.id + '-hint'" x-text="bookingPages.length ? 'Which ones belong to this site is set under Booking & chat in the site admin.' : 'Create a booking page under Calendar first.'"></p>
+        </div>
+    </template>
+
     {{-- One of the store's collections (drafts are marked; they show nothing on the live site) --}}
     <template x-if="row.f.type === 'collection'">
         <div class="field">

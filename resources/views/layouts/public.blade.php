@@ -1,16 +1,25 @@
+{{--
+    The platform's own hand-written pages: home, About and a sales page for each tool (App\Services\SalesSite).
+    Sections: title, description, content.
+--}}
+@php
+    $name = config('platform.name');
+    $pages = collect(app(\App\Services\SalesSite::class)->tools())->map(fn ($p) => $p['nav']);
+    $links = $pages->put(\App\Platform\SalesPages::ABOUT, 'About');
+    $here = trim(request()->path(), '/');
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
 @include('partials.head')
+<link rel="canonical" href="{{ url()->current() }}">
 </head>
-<body class="pub">
+<body class="pub sale">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="pub-header">
     <div class="wrap">
-        <a class="wordmark" href="{{ url('/') }}" aria-label="{{ config('platform.name') }} home">{{ config('platform.name') }}<i>.</i></a>
-        <nav class="pub-nav" aria-label="Main">
-            <a href="{{ url('/') }}#kinds">Stores</a><a href="{{ url('/') }}#kinds">Websites</a><a href="{{ url('/') }}#templates">Templates</a><a href="{{ url('/') }}#pricing">Pricing</a><a href="{{ url('/') }}#questions">Questions</a>
-        </nav>
+        <a class="wordmark" href="{{ url('/') }}" aria-label="{{ $name }} home">{{ $name }}<i>.</i></a>
+        <nav class="pub-nav" aria-label="Main">@foreach ($links as $slug => $label)<a href="{{ url($slug) }}" @if ($here === $slug) aria-current="page" @endif>{{ $label }}</a>@endforeach</nav>
         <div class="pub-header__actions">
             @auth
                 <a class="btn btn--action" href="{{ route('sites.index') }}">Your sites</a>
@@ -25,16 +34,12 @@
 <div class="drawer" id="pub-menu" hidden>
     <div class="drawer__scrim" data-drawer-close></div>
     <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="drawer__head"><span class="wordmark">{{ config('platform.name') }}<i>.</i></span><button class="menu-toggle" type="button" data-drawer-close aria-label="Close menu"><x-icon name="close" /></button></div>
+        <div class="drawer__head"><span class="wordmark">{{ $name }}<i>.</i></span><button class="menu-toggle" type="button" data-drawer-close aria-label="Close menu"><x-icon name="close" /></button></div>
         <nav aria-label="Mobile">
-            <a href="{{ url('/') }}#kinds">Stores</a><a href="{{ url('/') }}#kinds">Websites</a><a href="{{ url('/') }}#templates">Templates</a><a href="{{ url('/') }}#pricing">Pricing</a><a href="{{ url('/') }}#questions">Questions</a>
+            @foreach ($links as $slug => $label)<a href="{{ url($slug) }}">{{ $label }}</a>@endforeach
+            <a href="{{ url('/') }}#pricing">Plans and prices</a>
             @guest<a href="{{ route('login') }}">Log in</a>@endguest
         </nav>
-        @auth
-            <a class="btn btn--action btn--block" href="{{ route('sites.index') }}" style="margin-top:16px">Your sites</a>
-        @else
-            <a class="btn btn--action btn--block" href="{{ route('auth.register.show') }}" style="margin-top:16px">Create your site</a>
-        @endauth
     </div>
 </div>
 
@@ -42,16 +47,15 @@
 @yield('content')
 </main>
 
-<footer class="pub-footer">
+<footer class="sale-footer">
     <div class="wrap">
-        <div class="pub-footer__top">
-            <div><h2>Build</h2><a href="{{ route('auth.register.show') }}">Online store</a><a href="{{ route('auth.register.show') }}">Business website</a><a href="{{ url('/') }}#templates">Templates</a></div>
-            <div><h2>Learn</h2><a href="{{ url('/') }}#pricing">Pricing</a><a href="{{ url('/') }}#questions">Questions</a></div>
+        <div class="sale-footer__top">
+            <div class="sale-footer__name"><a class="wordmark wordmark--light" href="{{ url('/') }}" aria-label="{{ $name }} home">{{ $name }}<i>.</i></a><p>Stores, websites, stock, bookings and chat on your own address.</p></div>
+            <div><h2>Tools</h2>@foreach ($pages->except(\App\Platform\SalesPages::ABOUT) as $slug => $label)<a href="{{ url($slug) }}">{{ $label }}</a>@endforeach</div>
+            <div><h2>Company</h2><a href="{{ url(\App\Platform\SalesPages::ABOUT) }}">About</a><a href="{{ url('/') }}#pricing">Plans and prices</a></div>
             <div><h2>Account</h2>@auth<a href="{{ route('sites.index') }}">Your sites</a>@else<a href="{{ route('login') }}">Log in</a><a href="{{ route('auth.register.show') }}">Create an account</a>@endauth</div>
-            <div><h2>Legal</h2><span style="display:block;padding:4px 0">Terms and privacy pages are being prepared.</span></div>
         </div>
-        <p class="pub-footer__name" aria-hidden="true">{{ config('platform.name') }}<i>.</i></p>
-        <div class="pub-footer__meta"><span>© {{ now()->year }} {{ config('platform.name') }}</span><span>Stores and websites on your own address</span><a href="#main">Back to top</a></div>
+        <p class="sale-footer__meta">© {{ now()->year }} {{ $name }} · Prices in rupees</p>
     </div>
 </footer>
 </body>

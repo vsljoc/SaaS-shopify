@@ -1,0 +1,2 @@
+{{-- A screenshot: $pic = [file, what it shows]; $phone for a phone one; $first when it is at the top of the page. --}}
+<img class="sale-shot{{ ($phone ?? false) ? ' sale-shot--phone' : '' }}" src="{{ asset('images/marketing/'.$pic[0].'.jpg') }}" alt="{{ $pic[1] }}" @if ($phone ?? false) width="780" height="1688" @else width="1440" height="900" @endif @if ($first ?? false) fetchpriority="high" @else loading="lazy" @endif>

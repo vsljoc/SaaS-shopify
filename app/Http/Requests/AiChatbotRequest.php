@@ -23,7 +23,7 @@ class AiChatbotRequest extends FormRequest
     {
         $credits = ['required', 'regex:/\A\d{1,4}(?:\.\d{1,6})?\z/'];
 
-        return ['name' => 'required|string|max:100', 'site' => 'nullable|uuid', 'origin' => 'nullable|required_without:site|string|max:255', 'greeting' => 'required|string|max:250',
+        return ['name' => 'required|string|max:100', 'site' => ['nullable', 'string', 'regex:/\A(?:pages|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\z/i'], 'on_pages_shown' => 'nullable|boolean', 'on_pages' => 'nullable|array|max:200', 'on_pages.*' => 'integer', 'origin' => 'nullable|required_without:site|string|max:255', 'greeting' => 'required|string|max:250',
             'theme' => 'required|in:'.implode(',', array_keys(WidgetLook::THEMES)), 'title' => 'nullable|string|max:60', 'subtitle' => 'nullable|string|max:120', 'launcher_label' => 'nullable|string|max:40',
             'own_colour' => 'nullable|boolean', 'accent' => ['nullable', 'regex:/\A#[0-9a-fA-F]{6}\z/'], 'position' => 'required|in:left,right',
             'daily_limit' => $credits, 'monthly_limit' => $credits, 'enabled' => 'nullable|boolean', 'consent' => 'accepted',
@@ -37,7 +37,7 @@ class AiChatbotRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['origin.required_without' => 'Choose one of your sites, or enter the address of another website.',
+        return ['origin.required_without' => 'Choose one of your sites, or enter the address of another website.', 'site.regex' => 'Choose one of your sites.',
             'consent.accepted' => 'Tick the box that allows visitor questions to be sent to the AI provider.',
             'daily_limit.regex' => 'The daily credits cap must be a number such as 10 or 2.5.', 'monthly_limit.regex' => 'The monthly credits cap must be a number such as 100 or 2.5.',
             'accent.regex' => 'Choose a colour such as #0f766e.'];

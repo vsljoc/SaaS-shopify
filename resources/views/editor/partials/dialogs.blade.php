@@ -205,6 +205,16 @@
                         </select>
                     </div>
                 </template>
+                <template x-if="bookingPages.length">
+                    <label class="choice choice--radio"><input type="radio" name="ap-from" value="booking" :checked="addPg.from === 'booking'" x-on:change="addPg.from = 'booking'; chooseBooking(addPg.booking)"><span class="choice__title">A booking page from your calendar</span><span class="choice__text">Visitors pick a free time right on this page.</span></label>
+                </template>
+                <template x-if="addPg.from === 'booking'">
+                    <div class="field"><label class="label" for="ap-booking">Booking page to show</label>
+                        <select class="select" id="ap-booking" x-on:change="chooseBooking($event.target.value)">
+                            <template x-for="p in bookingPages" :key="p.id"><option :value="p.id" x-text="p.title + (p.active ? '' : ' (off)')" :selected="p.id === addPg.booking"></option></template>
+                        </select>
+                    </div>
+                </template>
             </fieldset>
         </div>
         <div class="dialog__foot">

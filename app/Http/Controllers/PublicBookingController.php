@@ -18,6 +18,7 @@ use App\Services\SiteConnections;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
@@ -60,31 +61,51 @@ final class PublicBookingController extends Controller
         return redirect()->to($r->fullUrlWithoutQuery(['handoff']));
     }
 
-    public function page(Request $r, string $page): View|RedirectResponse
+    /**
+     * The same page inside a frame on any website (public/widget/book-v1.js or the Booking section). Only looking happens there:
+     * choosing a time opens the booking page itself in a new tab, where browsers allow its session and the payment.
+     */
+    private function framed(Request $r, string $view, array $data): View|Response
+    {
+        $site = $r->query('site');
+        $data['embed'] = $r->boolean('embed');
+        $data['site'] = $data['embed'] && is_string($site) && preg_match('/\A[a-z0-9-]{1,63}\z/', $site) ? $site : null;
+
+        return $data['embed'] ? response()->view($view, $data)->header('Content-Security-Policy', 'frame-ancestors *') : view($view, $data);
+    }
+
+    public function page(Request $r, string $page): View|RedirectResponse|Response
     {
         $page = $this->findPage($page);
         if ($redirect = $this->takeHandoff($r, $page)) {
             return $redirect;
         }
-        $this->sites->remember($r, $page);
-        $this->insights->recordView($r, $page);
+        // A frame is on show wherever the website puts it; a visit counts when someone opens the page itself.
+        if (! $r->boolean('embed')) {
+            $this->sites->remember($r, $page);
+            $this->insights->recordView($r, $page);
+        }
+        $fromSite = $this->fromSite($r, $page);
 
-        return view('book.page', [
+        return $this->framed($r, 'book.page', [
             'page' => $page,
             'types' => $page->eventTypes()->where('is_active', true)->where('is_hidden', false)->get(),
-            'fromSite' => $this->fromSite($r, $page),
+            'fromSite' => $fromSite, 'chat' => $this->sites->pageChat($page, $fromSite),
         ]);
     }
 
-    public function event(Request $r, string $page, string $type): View|RedirectResponse
+    public function event(Request $r, string $page, string $type): View|RedirectResponse|Response
     {
         $page = $this->findPage($page);
         $type = $this->findType($page, $type);
         if ($redirect = $this->takeHandoff($r, $page)) {
             return $redirect;
         }
-        $this->sites->remember($r, $page);
-        $this->insights->recordView($r, $page, $type);
+        if (! $r->boolean('embed')) {
+            $this->sites->remember($r, $page);
+            $this->insights->recordView($r, $page, $type);
+        }
+        $fromSite = $this->fromSite($r, $page);
         $q = $r->validate([
             'tz' => ['nullable', 'string', 'max:64'],
             'duration' => ['nullable', 'integer'],
@@ -99,12 +120,12 @@ final class PublicBookingController extends Controller
             array_unshift($zones, $tz);
         }
         $minutes = in_array((int) ($q['duration'] ?? 0), $type->durations, true) ? (int) $q['duration'] : $type->defaultDuration();
-        $start = $q['start'] ?? null;
+        $start = $r->boolean('embed') ? null : ($q['start'] ?? null);
         $week = isset($q['week']) ? (int) $q['week'] : ($start ? $this->weekOf($start, $tz) : 0);
         $calendar = $this->calendar->week($type, $tz, $minutes, $week, page: $page);
         $offered = $start ? collect($calendar['days'])->flatten(1)->firstWhere('start', $start) : null;
 
-        return view('book.event', [
+        return $this->framed($r, 'book.event', [
             'page' => $page, 'type' => $type, 'tz' => $tz, 'tzGiven' => $tzGiven, 'minutes' => $minutes,
             'calendar' => $calendar, 'start' => $offered ? $start : null, 'startGone' => $start && ! $offered,
             'selected' => $offered ? Carbon::parse($start)->setTimezone($tz) : null, 'seatsLeft' => $offered['seatsLeft'] ?? null,
@@ -112,7 +133,7 @@ final class PublicBookingController extends Controller
             'hosts' => $type->hosts()->wherePivot('is_active', true)->orderBy('cal_event_type_hosts.user_id')->pluck('users.name')
                 ->take($type->kind === EventType::KIND_ROUND_ROBIN ? 10 : 1),
             'questions' => Questions::of($type),
-            'fromSite' => $this->fromSite($r, $page),
+            'fromSite' => $fromSite, 'chat' => $this->sites->pageChat($page, $fromSite),
             'prefill' => ChatBooking::fromSession($r->session()->get(ChatBooking::SESSION_KEY), $page),
         ]);
     }

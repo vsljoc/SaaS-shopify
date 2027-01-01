@@ -11,7 +11,7 @@ class BookingPage extends CalendarModel
 {
     protected $table = 'cal_booking_pages';
 
-    protected $fillable = ['workspace_id', 'slug', 'title', 'description', 'is_active', 'schedule_id', 'accent', 'logo_path'];
+    protected $fillable = ['workspace_id', 'slug', 'title', 'description', 'is_active', 'schedule_id', 'accent', 'logo_path', 'chat_deployment_id'];
 
     protected $attributes = ['is_active' => true];
 

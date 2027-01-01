@@ -1,6 +1,6 @@
 {{--
     One week of times as plain links, so booking works without JavaScript.
-    Needs $calendar, $selected (a start or null) and $link: fn(array $query) => url.
+    Needs $calendar, $selected (a start or null) and $link: fn(array $query) => url. In a frame ($embed) a time opens in a new tab.
 --}}
 <div class="bk-week">
     <div class="bk-week__nav">
@@ -18,7 +18,7 @@
             <h3>{{ \Illuminate\Support\Carbon::parse($day)->format('D') }} <span>{{ \Illuminate\Support\Carbon::parse($day)->format('j M') }}</span></h3>
             <ul>
             @foreach ($slots as $s)
-                <li><a @class(['bk-slot', 'is-selected' => $selected === $s['start']]) href="{{ $link(['start' => $s['start'], 'week' => $calendar['week']]) }}#bk-form" rel="nofollow" @if($selected === $s['start']) aria-current="true" @endif>{{ $s['time'] }}@if($s['seatsLeft'] !== null)<small>{{ $s['seatsLeft'] }} left</small>@endif</a></li>
+                <li><a @class(['bk-slot', 'is-selected' => $selected === $s['start']]) href="{{ $link(['start' => $s['start'], 'week' => $calendar['week']]) }}#bk-form" @if ($embed ?? false) target="_blank" rel="noopener nofollow" @else rel="nofollow" @endif @if($selected === $s['start']) aria-current="true" @endif>{{ $s['time'] }}@if($s['seatsLeft'] !== null)<small>{{ $s['seatsLeft'] }} left</small>@endif</a></li>
             @endforeach
             </ul>
         </section>

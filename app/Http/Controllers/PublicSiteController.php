@@ -9,6 +9,7 @@ use App\Repositories\SitePageRepository;
 use App\Repositories\SiteProductRepository;
 use App\Repositories\SiteProjectRepository;
 use App\Services\OwnSite;
+use App\Services\SalesSite;
 use App\Services\SitePreviewService;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontReviewService;
@@ -66,7 +67,7 @@ class PublicSiteController extends Controller
                 }
             }
 
-            return response()->view('home');
+            return response()->view('home', app(SalesSite::class)->home());
         }
 
         return $initialize->handle($request, fn (): Response => $this->publishedPage($request, ''));
@@ -75,10 +76,7 @@ class PublicSiteController extends Controller
     public function page(Request $request, InitializeActiveTenant $initialize, string $slug): Response
     {
         if ($this->isCentral($request)) {
-            $own = $this->own()->live();
-            abort_unless($own, 404);
-
-            return $this->onOwnSite($own, fn (): Response => $this->publishedPage($request, $slug));
+            return $this->centralPage($request, $slug);
         }
 
         // Render a missing page while the tenant is still initialised, so the store-styled 404 applies.
@@ -89,6 +87,25 @@ class PublicSiteController extends Controller
                 return app(ExceptionHandler::class)->render($request, $e);
             }
         });
+    }
+
+    /** A page of the platform's own website, or else a hand-written one (App\Platform\SalesPages). */
+    private function centralPage(Request $request, string $slug): Response
+    {
+        $written = app(SalesSite::class)->page($slug);
+        if ($own = $this->own()->live()) {
+            try {
+                return $this->onOwnSite($own, fn (): Response => $this->publishedPage($request, $slug));
+            } catch (NotFoundHttpException|ModelNotFoundException $missing) {
+                $written ?? throw $missing;
+            } catch (Throwable $failure) {
+                $written ?? throw $failure;
+                report($failure);
+            }
+        }
+        abort_unless($written !== null, 404);
+
+        return response()->view(...$written);
     }
 
     private function publishedPage(Request $request, string $slug): Response

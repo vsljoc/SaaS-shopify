@@ -33,11 +33,14 @@ final class CalendarEventTypeController extends Controller
     {
         $workspace = $this->managed($r);
         $types = EventType::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->with('hosts:id,name')->orderByDesc('is_active')->orderBy('title')->get();
-        $firstPage = BookingPage::query()->where('workspace_id', $workspace->id)->where('is_active', true)->orderBy('id')->first();
+        // A type is shared through a page that lists it, so that its look and hours apply; any page opens a private one.
+        $pages = BookingPage::query()->where('workspace_id', $workspace->id)->where('is_active', true)->orderBy('id')->with('eventTypes:id')->get();
+        $firstPage = $pages->first();
 
         return view('calendar.event-types', [
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()), 'types' => $types,
             'firstPage' => $firstPage,
+            'pageOf' => $types->mapWithKeys(fn ($t) => [$t->id => $pages->first(fn ($p) => $p->eventTypes->contains('id', $t->id)) ?? $firstPage])->filter(),
             'warnings' => $types->where('is_active', true)->mapWithKeys(fn ($t) => [$t->id => $this->availability->hostsOf($t)['missing']])->filter(),
         ] + $this->formData($workspace, new EventType));
     }

@@ -271,6 +271,36 @@ class CatalogueAdminTest extends TestCase
         $this->assertSame(1, $this->inStore(fn () => SiteProductVariant::count()));
     }
 
+    public function test_a_deleted_product_leaves_carts_and_stays_in_old_orders(): void
+    {
+        $this->actingAs($this->owner);
+        $id = $this->product(['name' => 'Kantha throw']);
+        $other = $this->product(['name' => 'Kantha cushion']);
+        $orderId = $this->inStore(function () use ($id): int {
+            $variant = SiteProductVariant::query()->where('product_id', $id)->sole();
+            $customer = \App\Models\Tenant\Customer::query()->create(['name' => 'Priya', 'email' => 'priya@example.com', 'password' => 'Secret-123']);
+            $order = \App\Models\Tenant\Order::query()->create(['order_number' => 'ORD-GONE', 'customer_id' => $customer->id, 'status' => 'pending', 'payment_status' => 'unpaid', 'payment_method' => 'cod', 'subtotal_minor' => 240000, 'total_minor' => 240000,
+                'shipping_name' => 'Priya', 'shipping_phone' => '9876543210', 'shipping_address' => '1 Lane', 'shipping_city' => 'Pune', 'shipping_state' => 'Maharashtra', 'shipping_postal_code' => '411001']);
+            \App\Models\Tenant\OrderItem::query()->create(['order_id' => $order->id, 'product_id' => $id, 'variant_id' => $variant->id, 'product_name' => 'Kantha throw', 'quantity' => 1, 'unit_price_minor' => 240000, 'line_total_minor' => 240000]);
+
+            return (int) $order->id;
+        });
+        $this->get($this->url('products/'.$id.'/edit'))->assertOk()->assertSee('Delete this product');
+
+        $outsider = User::factory()->create(['role' => 'customer_owner']);
+        $this->actingAs($outsider)->delete($this->url('products/'.$id))->assertNotFound();
+        $this->actingAs($this->owner)->delete($this->url('products/'.$id))->assertRedirect($this->url('products'))->assertSessionHas('status');
+        $this->inStore(function () use ($id, $other, $orderId): void {
+            $this->assertSame([$other], SiteProduct::query()->pluck('id')->map(fn ($i) => (int) $i)->all());
+            $this->assertSame(0, SiteProductVariant::query()->where('product_id', $id)->count());
+            $item = \App\Models\Tenant\OrderItem::query()->where('order_id', $orderId)->sole();
+            $this->assertSame(['Kantha throw', null, null], [$item->product_name, $item->product_id, $item->variant_id]);
+            $this->assertSame(-4, (int) DB::connection('tenant')->table('stock_changes')->where('product_id', $id)->where('reason', 'removed')->sum('quantity'));
+        });
+        $this->get('http://127.0.0.1/sites/'.$this->store->id.'/orders/'.$orderId)->assertOk()->assertSee('Kantha throw');
+        $this->delete($this->url('products/'.$id))->assertNotFound();
+    }
+
     public function test_names_and_skus_in_use_are_said_before_the_form_is_sent(): void
     {
         $this->actingAs($this->owner);

@@ -72,6 +72,13 @@ class SiteAdminTest extends TestCase
         $this->get('http://127.0.0.1/sites/'.$studio->id.'/projects/create')->assertOk()->assertSee('Add project');
         $this->get('http://127.0.0.1/sites/'.$store->id.'/projects/create')->assertNotFound();
 
+        $projects = 'http://127.0.0.1/sites/'.$studio->id.'/projects';
+        $this->post($projects, ['title' => 'Old shop', 'summary' => 'A shop.', 'body' => 'We drew it.', 'status' => 'published'])->assertSessionHasNoErrors();
+        $project = app(\App\Repositories\SiteProjectRepository::class)->all($studio)->sole();
+        $this->get($projects.'/'.$project->id.'/edit')->assertOk()->assertSee('Delete this project');
+        $this->delete($projects.'/'.$project->id)->assertRedirect($projects)->assertSessionHas('status', 'Old shop deleted.');
+        $this->assertCount(0, app(\App\Repositories\SiteProjectRepository::class)->all($studio));
+
         $base = ['description' => 'Stoneware.', 'stock_quantity' => 3, 'status' => 'draft'];
         foreach ([['Sand bud vase', '1,450.50', 145050], ['Moon vase', '₹2,400', 240000], ['Long table', '1,00,000', 10000000], ['Shelf', '12,500', 1250000]] as [$name, $typed, $paise]) {
             $this->post($products, ['name' => $name, 'price' => $typed] + $base)->assertRedirect()->assertSessionHasNoErrors();

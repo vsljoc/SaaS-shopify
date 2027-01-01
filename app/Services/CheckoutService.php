@@ -153,6 +153,11 @@ class CheckoutService
             ]);
         }
 
+        // An online order is only told to the owner once it is paid (PaymentService).
+        if (! $order->awaitsPayment()) {
+            app(OrderNotices::class)->placed($order);
+        }
+
         return $order;
     }
 

@@ -38,6 +38,13 @@ class SiteProjectService
         return $this->projects->update($site, $projectId, $data);
     }
 
+    /** @return string its title */
+    public function delete(User $actor, Tenant $site, int $projectId): string
+    {
+        $this->authorize($actor, $site);
+        return $this->projects->delete($site, $projectId);
+    }
+
     /** For pages that show no project data yet (the empty create form). */
     public function ensureCanManage(User $actor, Tenant $site): void
     {
