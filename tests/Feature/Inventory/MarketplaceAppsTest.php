@@ -8,6 +8,7 @@ use App\Jobs\SyncInventoryChannel;
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Order;
 use App\Models\User;
+use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\EbayNotices;
 use App\Services\Inventory\MarketplaceApps;
 use Illuminate\Http\Client\Request;
@@ -40,8 +41,11 @@ final class MarketplaceAppsTest extends InventoryTestCase
     public function test_only_the_platform_owner_sees_and_changes_the_apps(): void
     {
         $this->get('/platform/marketplaces')->assertRedirect('/auth/login');
+        $this->put('/platform/marketplaces', ['shown' => ['inventory.ebay'], 'on' => []])->assertRedirect('/auth/login');
         $this->actingAs($this->owner);
         $this->get('/platform/marketplaces')->assertForbidden();
+        $this->put('/platform/marketplaces', ['shown' => ['inventory.ebay'], 'on' => []])->assertForbidden();
+        $this->assertTrue(app(ChannelSync::class)->allowed('ebay'));
         $this->put('/platform/marketplaces/ebay', self::EBAY)->assertForbidden();
         $this->delete('/platform/marketplaces/ebay')->assertForbidden();
         $this->actingAs($this->boss);
@@ -116,6 +120,93 @@ final class MarketplaceAppsTest extends InventoryTestCase
         $this->put('/platform/marketplaces/walmart', ['client_id' => '7b2c8e1a-1111', 'client_secret' => 'AbC_123-xyz=='])->assertSessionHasNoErrors();
         $this->assertSame([true, true, false], [app(MarketplaceApps::class)->ready('etsy'), app(MarketplaceApps::class)->ready('walmart'), app(MarketplaceApps::class)->isOpen('walmart')]);
         $this->assertStringNotContainsString('goodsecret', $this->saved());
+    }
+
+    // ---- What customers can connect -----------------------------------------------------------
+
+    public function test_the_owner_chooses_what_customers_can_connect(): void
+    {
+        $url = '/platform/marketplaces';
+        // As it is in the beginning: what needs an approval first is off, the rest waits for the tool.
+        DB::table('platform_settings')->where('key', 'tools')->delete();
+        app()->forgetScopedInstances();
+        $this->channel('woocommerce');
+        $page = preg_replace('/\s+/', ' ', (string) $this->actingAs($this->boss)->get($url)->assertOk()->assertSee('The Inventory tool is off')->assertSee('Only after approval')->assertSee('1 account is connected.')->getContent());
+        foreach (['amazon' => false, 'flipkart' => false, 'shopify' => true, 'ebay' => true, 'woocommerce' => true, 'meesho' => true, 'other' => true] as $kind => $on) {
+            $this->assertSame($on, str_contains($page, 'value="inventory.'.$kind.'" checked'), $kind);
+            $this->assertStringContainsString('name="shown[]" value="inventory.'.$kind.'"', $page);
+        }
+        $this->put($url, ['shown' => ['inventory.amazon', 'inventory.meesho', 'inventory.etsy'], 'on' => ['inventory.amazon', 'inventory.etsy']])->assertRedirect(route('platform.marketplaces'))
+            ->assertSessionHas('status', 'Saved. On for your customers: Amazon. Off for your customers: Meesho.');
+        // Only marketplaces can be switched here, and nothing else changed.
+        $this->put($url, ['shown' => ['inventory'], 'on' => ['inventory']])->assertSessionHasErrors('shown.0');
+        $this->put($url, ['shown' => ['inventory.amazon'], 'on' => ['calendar']])->assertSessionHasErrors('on.0');
+        $this->put($url, [])->assertSessionHasErrors('shown');
+        $saved = json_decode((string) DB::table('platform_settings')->where('key', 'tools')->value('value'), true);
+        $this->assertSame([['inventory.meesho'], ['inventory.amazon']], [$saved['off'], $saved['on']]);
+    }
+
+    public function test_the_owner_tries_what_is_off_for_customers(): void
+    {
+        $mine = $this->workspaceFor($this->boss, 'Boss');
+        $this->switches(['inventory.amazon', 'inventory.meesho', 'inventory.walmart']);
+        $this->actingAs($this->owner)->get('/inventory/channels')->assertOk()->assertSee('Connect<span class="sr-only"> eBay', false)->assertDontSee('Connect<span class="sr-only"> Amazon', false)->assertDontSee('it is off for your customers');
+        $this->get('/inventory/channels/connect/amazon')->assertNotFound();
+        $this->post('/inventory/channels/connect/meesho')->assertNotFound();
+
+        $this->actingAs($this->boss);
+        app()->forgetScopedInstances();
+        $this->get('/inventory/channels/connect/amazon?workspace='.$mine->id)->assertOk()->assertSee('Amazon is off for your customers.')->assertSee('Refresh token');
+        $this->get('/inventory/channels/connect/ebay?workspace='.$mine->id)->assertOk()->assertDontSee('is off for your customers.');
+        $this->post('/inventory/channels/connect/meesho?workspace='.$mine->id)->assertSessionHasNoErrors();
+        $channel = Channel::query()->sole();
+        $this->assertSame([$mine->id, 'meesho', $this->boss->id], [$channel->workspace_id, $channel->kind, (int) $channel->connected_by]);
+        $this->get('/inventory/channels?workspace='.$mine->id)->assertOk()->assertSee('/inventory/channels/'.$channel->id)->assertSee('Only you see it: it is off for your customers.')->assertDontSee('Not available right now');
+        $this->get('/inventory/channels/'.$channel->id)->assertOk();
+        // Opening an app to everybody does not open the marketplace.
+        $this->put('/platform/marketplaces/walmart', ['client_id' => '7b2c8e1a-1111', 'client_secret' => 'AbC_123-xyz==', 'open' => '1'])->assertSessionHas('status', 'Walmart is saved. It is still off for your customers: switch it on at the top of this page.');
+    }
+
+    public function test_only_the_owners_accounts_run_while_a_marketplace_is_off(): void
+    {
+        $theirs = $this->channel('amazon', ['connected_by' => $this->owner->id]);
+        $mine = $this->channel('amazon', ['connected_by' => $this->boss->id, 'workspace_id' => $this->workspaceFor($this->boss, 'Boss')->id]);
+        $this->switches(['inventory.amazon']);
+        $sync = app(ChannelSync::class);
+        $this->assertSame([false, true], [$sync->runs($theirs), $sync->runs($mine)]);
+        $this->assertSame([false, false, true], [$sync->allowed('amazon'), $sync->allowed('amazon', $this->owner), $sync->allowed('amazon', $this->boss)]);
+        $this->assertSame(1, $sync->queueDue());
+        Queue::assertPushed(SyncInventoryChannel::class, 1);
+        Queue::assertPushed(SyncInventoryChannel::class, fn ($job) => $job->channelId === $mine->id);
+        $this->sync($theirs);
+        Http::assertNothingSent();
+        // The customer's account is shown, and says so. Helping them, the owner sees the same.
+        $this->actingAs($this->owner)->get('/inventory/channels')->assertOk()->assertSee('Not available right now')->assertDontSee('/inventory/channels/'.$theirs->id.'"', false);
+        $this->switches(['inventory']);
+        $this->assertSame([false, false], [app(ChannelSync::class)->runs($mine), app(ChannelSync::class)->allowed('amazon', $this->boss)]);
+    }
+
+    public function test_a_marketplace_in_use_stays_on_at_the_update(): void
+    {
+        $update = fn () => (require database_path('migrations/2027_01_15_000001_keep_used_marketplaces_on.php'))->up();
+        $tools = fn (): array => json_decode((string) DB::table('platform_settings')->where('key', 'tools')->value('value'), true);
+        $save = fn (array $value) => DB::table('platform_settings')->updateOrInsert(['key' => 'tools'], ['value' => json_encode($value)]);
+        $save(['off' => ['wallet'], 'on' => ['inventory']]);
+        $this->channel('flipkart', ['removed_at' => now()]);
+        $this->channel('shopify');
+        $update();
+        $this->assertSame(['off' => ['wallet'], 'on' => ['inventory']], $tools());
+        $this->channel('amazon');
+        $update();
+        $update();
+        $this->assertSame(['off' => ['wallet'], 'on' => ['inventory', 'inventory.amazon']], $tools());
+        // The owner had switched it off: that stays.
+        $save(['off' => ['inventory.amazon'], 'on' => ['inventory']]);
+        $update();
+        $this->assertSame(['off' => ['inventory.amazon'], 'on' => ['inventory']], $tools());
+        DB::table('platform_settings')->where('key', 'tools')->delete();
+        $update();
+        $this->assertSame(['off' => [], 'on' => ['inventory.amazon']], $tools());
     }
 
     public function test_the_keys_form_is_checked_before_saving_without_saving(): void
@@ -284,7 +375,7 @@ final class MarketplaceAppsTest extends InventoryTestCase
             $this->get($url)->assertNotFound();
         }
         $this->post('/inventory/channels/'.$mine->id.'/keep-sold-out')->assertNotFound();
-        $this->actingAs($this->boss)->get('/platform/marketplaces')->assertOk()->assertSee('so nobody sees it');
+        $this->actingAs($this->boss)->get('/platform/marketplaces')->assertOk()->assertSee('They see it once you switch it on above.');
     }
 
     public function test_a_seller_signs_in_at_etsy_with_a_proof(): void

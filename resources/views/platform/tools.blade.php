@@ -27,7 +27,7 @@
                     </div>
                     <div class="settings__panel tools">
                         @foreach (\App\Platform\ToolCatalog::inGroup($group) as $key => $tool)
-                            @php($options = \App\Platform\ToolCatalog::optionsOf($key))
+                            @php([$away, $options] = collect(\App\Platform\ToolCatalog::optionsOf($key))->partition(fn (array $option): bool => isset($option['at']))->map->all()->all())
                             <div class="tool">
                                 @include('platform.partials.tool-switch', ['key' => $key, 'tool' => $tool])
                                 @if ($options)
@@ -35,6 +35,7 @@
                                         @foreach ($options as $optionKey => $option)
                                             @include('platform.partials.tool-switch', ['key' => $optionKey, 'tool' => $option])
                                         @endforeach
+                                        @if ($away)<p class="hint" style="padding:9px 0">Each marketplace has its own switch under <a class="link" href="{{ route('platform.marketplaces') }}">Marketplace access</a>.</p>@endif
                                     </div>
                                 @endif
                             </div>

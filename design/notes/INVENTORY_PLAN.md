@@ -3,8 +3,9 @@
 **Goal.** A seller keeps one number per product here. Their own stores and their marketplaces follow it, and a
 sale anywhere lowers it everywhere. Nobody types stock into five panels again.
 
-**Switches.** Platform → Sidebar & tools has a switch for the whole tool and one for each marketplace. The tool
-starts **off** for everybody until the platform owner switches it on. These parts have a switch of their own:
+**Switches.** Platform → Sidebar & tools has a switch for the whole tool. It starts **off** for everybody until the platform
+owner switches it on. Each marketplace has its switch under Platform → Marketplace access (see "Which marketplaces customers may
+use"). These parts have a switch of their own:
 
 | Switch | While it is off |
 |---|---|
@@ -44,6 +45,26 @@ starts **off** for everybody until the platform owner switches it on. These part
 Not stated in the official pages, so the first real trial must confirm it: the host of Flipkart's listing calls
 (set in `config/inventory.php`), and Amazon's `DEFAULT` channel for ordinary merchant stock. For eBay, Etsy and Walmart see
 "To confirm in the first trial" below.
+
+## Which marketplaces customers may use (checked 1 January 2027)
+
+Platform → Marketplace access has one switch for each (`inventory.<kind>` in `ToolCatalog`, groups by `MarketplaceCatalog::approval()`).
+**Off means off for customers.** The platform owner can still connect an account of their own, and only accounts they connected are
+kept in step meanwhile (`ChannelSync::allowed()` and `runs()`). Customers' accounts wait and go on when it is on again.
+
+| | Marketplaces | Why |
+|---|---|---|
+| Ready now | WooCommerce, Meesho, Myntra, AJIO, Nykaa, Snapdeal, JioMart, Tata CLiQ, any other | WooCommerce's guide tells shop owners to enter a key in the app that asks for it. Files need nobody's yes. |
+| Ready now, easier once our app is approved | Shopify with the seller's own keys; eBay, Etsy, Walmart by file | Shopify's API terms (2.1.5) let a merchant share keys with a service provider that works for them |
+| Only after approval, start off | Amazon, Flipkart | see below |
+
+- **Amazon.** Its Acceptable Use Policy (section 3, Account access) forbids asking for or taking a seller's keys, and wants every seller to
+  allow the tool through Amazon's own sign-in. That takes a public app that Amazon has approved.
+- **Flipkart.** Its API guide (Application Registration) says sellers must not share the details of their own application with a partner, and
+  that accounts are closed for it. Partners register in the Partner Dashboard (checked within 72 hours) and sellers allow their app.
+- Both are built with the seller's own keys, which is fine for an account of the platform owner. **Still to do:** the sign-in through an app
+  of ours (`SignInConnector`, as for eBay). Until then they stay off for customers.
+- Where a customer had connected one of the two before this rule came, the update left it on.
 
 ## Rules that keep the numbers right
 
@@ -102,12 +123,12 @@ Not stated in the official pages, so the first real trial must confirm it: the h
 
 eBay, Etsy and Walmart give no keys to sellers. One app of the platform works for all of them, and each seller allows it once.
 
-**The platform owner's side** (`MarketplaceApps`, Platform → Marketplace apps)
+**The platform owner's side** (`MarketplaceApps`, Platform → Marketplace access, "Your apps")
 
 - The page holds the steps to get each app approved, the addresses to copy, and the keys. Keys are stored encrypted and never shown.
   eBay's and Etsy's are tried before they are saved; Walmart has no way to try them alone.
 - No keys: the marketplace works by file, as before. "Only me": only the platform owner can connect, to try it. "All my customers": everybody.
-- The switch in Sidebar & tools comes on top: while it is off, the marketplace is not there at all.
+- The switch at the top of the page comes first: while it is off, customers do not see the marketplace at all, also when its app is open.
 - When a marketplace refuses the app itself, the sellers' connections wait and the page says it. It is not the sellers' fault, so they are not asked to sign in again.
 
 | | Approval | Until then |
@@ -254,4 +275,4 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 
 **Adding a marketplace:** add it to `MarketplaceCatalog`, add its switch `inventory.<kind>` to `ToolCatalog`, and for
 a direct connection write one `Connector` (a `SignInConnector` where sellers sign in; then also its fields in `MarketplaceApps` and its
-steps on the page "Marketplace apps"). A test fails while one of the first two is missing.
+steps on the page "Marketplace access"). If its rules forbid sellers' own keys, mark it `approved_only`, and its switch `starts_off`. A test fails while one of the first two is missing.

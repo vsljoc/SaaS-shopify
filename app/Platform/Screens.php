@@ -99,8 +99,8 @@ final class Screens
         'templates' => ['area' => 'owner', 'label' => 'Templates', 'icon' => 'templates', 'route' => 'platform.templates.index', 'on' => ['platform.templates.*', 'platform.template-categories.*'], 'can' => 'manage-templates', 'words' => 'gallery looks', 'jobs' => ['Add a template' => 'platform.templates.create']],
         'website' => ['area' => 'owner', 'label' => 'Website', 'icon' => 'globe', 'route' => 'platform.website', 'on' => ['platform.website', 'platform.website.*'], 'can' => 'manage-templates', 'words' => 'sales landing pages home seo marketing drafts approve'],
         'providers' => ['area' => 'owner', 'label' => 'AI providers & credits', 'icon' => 'spark', 'route' => 'platform.ai.index', 'on' => ['platform.ai.*', 'platform.editor-ai.*'], 'nav' => 'editor-ai', 'can' => 'super', 'words' => 'models keys openai'],
-        'market-apps' => ['area' => 'owner', 'label' => 'Marketplace apps', 'icon' => 'globe', 'route' => 'platform.marketplaces', 'on' => ['platform.marketplaces', 'platform.marketplaces.*'], 'can' => 'super',
-            'rule' => 'Nobody can read saved keys again, and a marketplace without keys works by file', 'words' => 'ebay etsy walmart keys approval developer app'],
+        'market-apps' => ['area' => 'owner', 'label' => 'Marketplace access', 'icon' => 'globe', 'route' => 'platform.marketplaces', 'on' => ['platform.marketplaces', 'platform.marketplaces.*'], 'can' => 'super',
+            'rule' => 'Switching a marketplace off deletes nothing, and nobody can read saved keys again', 'words' => 'amazon flipkart shopify ebay etsy walmart switch on off keys approval developer app'],
         'couriers' => ['area' => 'owner', 'label' => 'Platform shipping', 'icon' => 'shipping', 'route' => 'platform.shipping', 'on' => ['platform.shipping', 'platform.shipping.*'], 'nav' => 'shipping', 'can' => 'manage-templates', 'words' => 'courier rates'],
     ];
 

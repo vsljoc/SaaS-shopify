@@ -22,6 +22,20 @@ final class MarketplaceCatalogTest extends TestCase
         $this->assertTrue(ToolCatalog::find('inventory')['starts_off']);
     }
 
+    public function test_what_needs_an_approval_first_starts_off(): void
+    {
+        $groups = [];
+        foreach (array_keys(MarketplaceCatalog::all()) as $kind) {
+            $switch = ToolCatalog::find('inventory.'.$kind);
+            $this->assertSame('platform.marketplaces', $switch['at'], $kind);
+            $this->assertSame(MarketplaceCatalog::approval($kind) === 'first', $switch['starts_off'] ?? false, $kind);
+            $groups[MarketplaceCatalog::approval($kind)][] = $kind;
+        }
+        $this->assertSame(['amazon', 'flipkart'], $groups['first']);
+        $this->assertSame(['shopify', 'ebay', 'etsy', 'walmart'], $groups['later']);
+        $this->assertSame(['woocommerce', 'meesho', 'myntra', 'ajio', 'nykaa', 'snapdeal', 'jiomart', 'tatacliq', 'other'], $groups['none']);
+    }
+
     public function test_every_entry_is_complete(): void
     {
         $sync = app(ChannelSync::class);

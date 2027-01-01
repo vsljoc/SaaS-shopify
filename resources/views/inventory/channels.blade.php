@@ -9,8 +9,8 @@
     <h2>Connected</h2>
     <ul class="cal-list">
     @foreach ($channels as $channel)
-        @php($on = $sync->allowed($channel->kind))
-        @php([$colour, $words] = $on ? $channel->state() : ['', 'Not available right now'])
+        @php($on = $sync->allowed($channel->kind, auth()->user()))
+        @php([$colour, $words] = $on && $sync->runs($channel) ? $channel->state() : ['', 'Not available right now'])
         <li class="cal-row">
             <div class="cal-row__what">
                 @if ($on)<a class="cal-row__title" href="{{ route('inventory.channels.show', $channel->id) }}">{{ $channel->name }}</a>@else<strong>{{ $channel->name }}</strong>@endif
@@ -48,7 +48,7 @@
         <p class="hint" style="margin:-6px 0 12px">{{ $about }}</p>
         <ul class="inv-markets">
             @foreach ($list as $kind => $market)
-                <li><strong>{{ $market['label'] }}</strong>@if (isset($market['about']) && $list === $direct)<span class="hint">{{ $market['about'] }}</span>@endif<a class="btn btn--secondary btn--sm" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect<span class="sr-only"> {{ $market['label'] }}</span></a></li>
+                <li><strong>{{ $market['label'] }}</strong>@if (isset($market['about']) && $list === $direct)<span class="hint">{{ $market['about'] }}</span>@endif @if (! $sync->allowed($kind))<span class="hint">Only you see it: it is off for your customers.</span>@endif<a class="btn btn--secondary btn--sm" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect<span class="sr-only"> {{ $market['label'] }}</span></a></li>
             @endforeach
         </ul>
     @endforeach

@@ -11,7 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-/** The address eBay tells us at that an account was closed (Platform → Marketplace apps). It works with the inventory switched off too. */
+/** The address eBay tells us at that an account was closed (Platform → Marketplace access). It works with the inventory switched off too. */
 final class EbayAccountDeletionController extends Controller
 {
     public static function address(): string

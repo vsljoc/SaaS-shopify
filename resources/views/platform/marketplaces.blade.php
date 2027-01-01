@@ -1,13 +1,20 @@
 {{--
-    Platform console: our own apps at the marketplaces where sellers sign in (App\Services\Inventory\MarketplaceApps).
-    It doubles as the guide to get each app approved. Needs $list (per marketplace: ready, open, refused, saved, inputs,
-    shops, allowed, copy), $changed (last change) and $secure (are our addresses https?). Secrets are never shown.
+    Platform console: which marketplaces customers can connect, and below it our own apps at the marketplaces where
+    sellers sign in (App\Services\Inventory\MarketplaceApps). It doubles as the guide to get each app approved.
+    Needs $switches (by what has to be approved first: key => tool), $tools (ToolSwitches) and $switched (last change);
+    $list (per marketplace: ready, open, refused, saved, inputs, shops, allowed, copy), $changed (last change) and
+    $secure (are our addresses https?). Secrets are never shown.
 --}}
 @extends('layouts.admin', ['console' => true, 'nav' => 'market-apps'])
-@section('title', 'Marketplace apps')
+@section('title', 'Marketplace access')
 
 @php
     $wrong = $errors->any() ? old('kind') : null;
+    $groups = [
+        'none' => ['Ready now', 'Nobody has to approve anything. Switch on what you want to offer.'],
+        'later' => ['Ready now, easier later', 'They work today in a simpler way. Once your app there is approved, your customers only sign in. The steps are further down.'],
+        'first' => ['Only after approval', 'Keep these off for your customers. They need an app of yours that the marketplace has approved, and a sign-in this tool does not have yet. You can try them with an account of your own.'],
+    ];
     $guide = [
         'shopify' => [
             ['Make the app', 'Open <a class="link" href="https://partners.shopify.com/" target="_blank" rel="noopener">partners.shopify.com</a>, make a free Partner account and create an app in its Dev Dashboard. To offer it in the App Store Shopify takes a one-time fee of $19.'],
@@ -15,7 +22,7 @@
             ['Allow your server', 'In the Dev Dashboard open the app, then “Settings” and “IP allowlist”. Add the address your server goes out with and set it to “Enforced”. Your hoster knows the address. When it changes, change it there first.'],
             ['Ask for access to orders', 'Under “API access requests” ask for protected customer data, without name, address, phone and email. Say: “Orders lower the stock in all channels of the seller. We keep product, pieces and price, and nothing about the buyer.”'],
             ['Try it on a development store', 'Create one in the Dev Dashboard and install the app there. You come back here and the store is connected.'],
-            ['Send it in, then open it', 'Describe the app and send it to Shopify for review. They need an account here to try it with. When it is approved, enter its App Store address here and choose “The Shopify App Store”.'],
+            ['Send it in, then open it', 'Describe the app and send it to Shopify for review. They need an account here to try it with, and Shopify has to be on for your customers at the top of this page. When it is approved, enter its App Store address here and choose “The Shopify App Store”.'],
         ],
         'ebay' => [
             ['Make a developer account', 'Sign up at <a class="link" href="https://developer.ebay.com/signin" target="_blank" rel="noopener">developer.ebay.com</a>. eBay checks it before you can go on.'],
@@ -44,8 +51,42 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Marketplace apps</h1>
-            <p>At Shopify, eBay, Etsy and Walmart an app of yours does the work, and your customers only allow it. You apply for each app once. Until its keys are here, eBay, Etsy and Walmart work by stock file and order file, and Shopify with each customer's own keys.</p>
+            <h1>Marketplace access</h1>
+            <p>Choose what your customers can connect. What is off stays hidden from them, and you can still try it yourself.</p>
+        </div>
+    </div>
+
+    @if (! $tools->on('inventory'))<div class="alert alert--warn" role="note" style="margin-bottom:24px"><x-icon name="alert" /><span>The Inventory tool is off, so nobody sees any marketplace yet, you included. Switch it on under <a class="link" href="{{ route('platform.tools') }}">Sidebar &amp; tools</a>. Your choices here stay as they are.</span></div>@endif
+    @if ($errors->any() && $wrong === null)<div class="alert alert--bad" role="alert" style="margin-bottom:24px"><x-icon name="alert" /><span>{{ $errors->first() }}</span></div>@endif
+
+    <form method="POST" action="{{ route('platform.marketplaces.open') }}" data-dirty-guard class="tools-form" data-confirm-off="Your customers can’t connect it any more. Accounts that are connected get no stock, and no orders are read there, until you switch it on again. Nothing is deleted." data-confirm-title="Switch this off for your customers?" data-confirm-ok-label="Switch off">
+        @csrf @method('PUT')
+        <div class="settings">
+            @foreach ($groups as $group => [$title, $about])
+                <section class="settings__row" aria-labelledby="open-{{ $group }}">
+                    <div class="settings__label">
+                        <h2 id="open-{{ $group }}">{{ $title }}</h2>
+                        <p>{{ $about }}</p>
+                    </div>
+                    <div class="settings__panel tools">
+                        @foreach ($switches[$group] as $key => $tool)
+                            <div class="tool">@include('platform.partials.tool-switch', ['key' => $key, 'tool' => $tool])</div>
+                        @endforeach
+                    </div>
+                </section>
+            @endforeach
+        </div>
+
+        <div class="savebar" style="margin-bottom:0">
+            <span class="state" data-save-state>{{ $switched ? 'Last changed '.$switched['at']->diffForHumans().($switched['by'] ? ' by '.$switched['by'] : '').'.' : 'Not changed yet.' }}</span>
+            <div class="form-actions" style="margin:0"><button class="btn" type="submit">Save switches</button></div>
+        </div>
+    </form>
+
+    <div class="page-head" style="margin-top:56px">
+        <div>
+            <h2 id="apps">Your apps</h2>
+            <p>At Shopify, eBay, Etsy and Walmart an app of yours can do the work, and your customers only allow it. You apply for each app once. Until its keys are here, eBay, Etsy and Walmart work by stock file and order file, and Shopify with each customer's own keys.</p>
         </div>
     </div>
 
@@ -56,8 +97,9 @@
             @php
                 $byStore = $kind === 'shopify';
                 [$colour, $words] = match (true) {
-                    ! $market['ready'] => ['', $byStore ? 'With their own keys until yours are here' : 'By file until the keys are here'],
                     $market['refused'] => ['bad', $byStore ? 'Shopify turns your app away' : 'The marketplace refuses these keys'],
+                    ! $market['allowed'] => ['', 'Off for your customers'],
+                    ! $market['ready'] => ['', $byStore ? 'With their own keys until yours are here' : 'By file until the keys are here'],
                     $byStore && ! $market['open'] => ['warn', 'Only stores that install it'],
                     $market['open'] => ['ok', 'Open to everybody'],
                     default => ['warn', 'Only you can connect it'],
@@ -69,7 +111,7 @@
                     <h2 id="{{ $kind }}-h">{{ $market['label'] }}</h2>
                     <p><span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></p>
                     @if ($market['shops'])<p>{{ $shops }}</p>@endif
-                    @if (! $market['allowed'])<p>Switched off under <a class="link" href="{{ route('platform.tools') }}">Sidebar &amp; tools</a>, so nobody sees it.</p>@endif
+                    @if (! $market['allowed'] && $tools->on('inventory'))<p>You can set it up and try it. They see it once you switch it on above.</p>@endif
                 </div>
                 <div class="settings__panel">
                     @if ($market['refused'])<div class="alert alert--bad" role="alert" style="margin-bottom:16px"><x-icon name="alert" /><span>{{ $market['label'] }} did not accept {{ $byStore ? 'your app today. Is the secret still the same there, is your server on the IP allowlist, and may the app read orders?' : 'the keys of your app today. Was the secret renewed there, or the app switched off?' }} Your customers' accounts wait, and go on by themselves once the keys are right.</span></div>@endif

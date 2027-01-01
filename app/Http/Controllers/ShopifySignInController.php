@@ -55,7 +55,7 @@ final class ShopifySignInController extends Controller
 
     public function open(Request $r): RedirectResponse|Response
     {
-        $this->available();
+        $this->available($r);
         if (! $r->query->has('hmac')) {
             return redirect()->route('inventory.channels.create', 'shopify');
         }
@@ -67,7 +67,7 @@ final class ShopifySignInController extends Controller
 
     public function returned(Request $r): RedirectResponse|Response
     {
-        $this->available();
+        $this->available($r);
         $trip = $r->session()->pull(self::TRIP);
         $answer = $this->shopify->signed((string) $r->server('QUERY_STRING'));
         if (! is_array($trip) || $trip['until'] < now()->getTimestamp() || $answer === null || $answer['shop'] !== $trip['shop']
@@ -88,7 +88,7 @@ final class ShopifySignInController extends Controller
     /** Signed in by now. Who looks after several inventories says which one it is for. */
     public function choose(Request $r): View|RedirectResponse
     {
-        $this->available();
+        $this->available($r);
         $waiting = $this->remembered($r, self::WAITING);
         if ($waiting === null) {
             return redirect()->route('inventory.channels.create', 'shopify');
@@ -105,7 +105,7 @@ final class ShopifySignInController extends Controller
     /** From our page to the app in the Shopify App Store. */
     public function store(Request $r): RedirectResponse
     {
-        $this->available();
+        $this->available($r);
         $workspace = $this->access->workspace($r);
         $listing = $this->listing();
         abort_unless($listing !== '' && $this->apps->openTo('shopify', $r->user()), 404);
@@ -117,7 +117,7 @@ final class ShopifySignInController extends Controller
     /** The access ended, or the seller wants to renew it. An app that was removed can only be installed again at Shopify. */
     public function again(Request $r, Channel $channel): RedirectResponse
     {
-        $this->available();
+        $this->available($r);
         $this->access->managed($r->user(), $channel->workspace_id);
         abort_if($channel->removed_at !== null || $channel->kind !== 'shopify' || ! $channel->isSignedIn(), 404);
         if ($channel->credentials === null) {
@@ -208,9 +208,10 @@ final class ShopifySignInController extends Controller
         return $this->apps->shown('shopify')['listing'] ?? '';
     }
 
-    private function available(): void
+    /** While Shopify is off for customers, only the platform owner gets through, signed in here in the same browser. */
+    private function available(Request $r): void
     {
-        abort_unless($this->sync->allowed('shopify') && $this->apps->ready('shopify'), 404);
+        abort_unless($this->sync->allowed('shopify', $r->user()) && $this->apps->ready('shopify'), 404);
     }
 
     private function page(string $workspaceId, ?Channel $channel): RedirectResponse

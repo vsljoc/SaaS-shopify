@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Inventory\Channel;
 use App\Platform\MarketplaceCatalog;
+use App\Platform\ToolCatalog;
 use App\Repositories\PlatformSettingsRepository;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Connectors\ConnectorFailed;
@@ -14,15 +15,21 @@ use App\Services\Inventory\Connectors\SignInConnector;
 use App\Services\Inventory\EbayNotices;
 use App\Services\Inventory\MarketplaceApps;
 use App\Services\Inventory\ShopifyNotices;
+use App\Services\ToolSwitches;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
-/** Platform console → Marketplace apps: how the owner gets our apps approved, what to enter there, and their keys. */
+/**
+ * Platform console → Marketplace access: which of them customers can connect, and our own apps there (how the owner gets them
+ * approved, what to enter there, and their keys). The switches are those of the inventory options in ToolCatalog.
+ */
 final class PlatformMarketplacesController extends Controller
 {
-    public function __construct(private readonly MarketplaceApps $apps, private readonly ChannelSync $sync) {}
+    public function __construct(private readonly MarketplaceApps $apps, private readonly ChannelSync $sync, private readonly ToolSwitches $tools) {}
 
     public function index(Request $r, EbayNotices $notices, PlatformSettingsRepository $settings): View
     {
@@ -35,7 +42,26 @@ final class PlatformMarketplacesController extends Controller
             ];
         }
 
-        return view('platform.marketplaces', ['list' => $list, 'changed' => $settings->lastChange(MarketplaceApps::SETTING), 'secure' => str_starts_with(InventorySignInController::address('ebay'), 'https://')]);
+        return view('platform.marketplaces', [
+            'list' => $list, 'changed' => $settings->lastChange(MarketplaceApps::SETTING), 'secure' => str_starts_with(InventorySignInController::address('ebay'), 'https://'),
+            'tools' => $this->tools, 'switches' => $this->switches(), 'switched' => $settings->lastChange(ToolSwitches::SETTING),
+        ]);
+    }
+
+    /** What customers can connect. Accounts that are connected already wait while their marketplace is off, and go on later. */
+    public function open(Request $r): RedirectResponse
+    {
+        $this->owner($r);
+        $known = ['string', Rule::in(array_map(static fn (string $kind): string => 'inventory.'.$kind, array_keys(MarketplaceCatalog::all())))];
+        $given = $r->validate(['shown' => ['required', 'array'], 'shown.*' => $known, 'on' => ['nullable', 'array'], 'on.*' => $known], ['*' => 'The switches could not be read. Open the page again and try once more.']);
+        $changes = $this->tools->save($given['shown'], $given['on'] ?? [], (int) $r->user()->id);
+        $names = static fn (array $keys): string => implode(', ', array_map(static fn (string $key): string => ToolCatalog::find($key)['label'], $keys));
+        $parts = array_filter([
+            $changes['on'] ? 'On for your customers: '.$names($changes['on']).'.' : null,
+            $changes['off'] ? 'Off for your customers: '.$names($changes['off']).'.' : null,
+        ]);
+
+        return redirect()->route('platform.marketplaces')->with('status', $parts ? 'Saved. '.implode(' ', $parts) : 'Saved. Nothing changed.');
     }
 
     public function update(Request $r, string $kind): RedirectResponse
@@ -73,6 +99,9 @@ final class PlatformMarketplacesController extends Controller
             Channel::query()->connected()->where('kind', $kind)->whereNotNull('settings->account')->update(['next_try_at' => null]);
         }
         $label = MarketplaceCatalog::find($kind)['label'];
+        if ($open && ! $this->sync->allowed($kind)) {
+            return redirect()->route('platform.marketplaces')->with('status', $label.' is saved. It is still off for your customers: '.($this->tools->on('inventory') ? 'switch it on at the top of this page.' : 'the whole Inventory tool is off under Sidebar & tools.'));
+        }
         if ($kind === 'shopify') {
             return redirect()->route('platform.marketplaces')->with('status', $open ? 'Shopify is saved. Your customers are sent to your app in the Shopify App Store now.' : 'Shopify is saved. A store that installs your app connects through it; your customers still see the form for their own keys.');
         }
@@ -92,6 +121,32 @@ final class PlatformMarketplacesController extends Controller
     private function owner(Request $r): void
     {
         abort_unless($r->user()->isSuperAdmin(), 403);
+    }
+
+    /** Every marketplace with its switch, by what has to be approved first. @return array<string, array<string, array<string, mixed>>> */
+    private function switches(): array
+    {
+        $accounts = Channel::query()->connected()->where('kind', '<>', Channel::SITE)->groupBy('kind')->selectRaw('kind, count(*) as accounts')->toBase()->pluck('accounts', 'kind');
+        $groups = ['none' => [], 'later' => [], 'first' => []];
+        foreach (array_keys(MarketplaceCatalog::all()) as $kind) {
+            $tool = ToolCatalog::find('inventory.'.$kind);
+            $group = MarketplaceCatalog::approval($kind);
+            if ($group === 'later') {
+                $tool['about'] = match (true) {
+                    $this->apps->ready($kind) && $this->apps->isOpen($kind) => 'Directly, through your app.',
+                    $this->apps->ready($kind) => $tool['about'].' Your app is set up below, but only you can use it.',
+                    default => $tool['about'].' Directly once your app is approved.',
+                };
+            }
+            if ($n = (int) ($accounts[$kind] ?? 0)) {
+                $shops = number_format($n).' '.Str::plural('account', $n);
+                $tool['note'] = $shops.($n === 1 ? ' is' : ' are').' connected.';
+                $tool['off'] = $shops.($n === 1 ? ' gets' : ' get').' no stock any more once you save';
+            }
+            $groups[$group]['inventory.'.$kind] = $tool + ['off' => 'Your customers can’t connect it any more once you save'];
+        }
+
+        return $groups;
     }
 
     private function shops(string $kind): int

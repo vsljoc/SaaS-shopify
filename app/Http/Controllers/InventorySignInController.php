@@ -33,7 +33,7 @@ final class InventorySignInController extends Controller
     public function start(Request $r, string $kind): RedirectResponse
     {
         $workspace = $this->access->workspace($r);
-        abort_unless($this->sync->allowed($kind) && in_array($kind, MarketplaceCatalog::bySignIn(), true) && $this->apps->openTo($kind, $r->user()), 404);
+        abort_unless($this->sync->allowed($kind, $r->user()) && in_array($kind, MarketplaceCatalog::bySignIn(), true) && $this->apps->openTo($kind, $r->user()), 404);
 
         return $this->leave($r, $kind, $workspace->id, null);
     }
@@ -42,7 +42,7 @@ final class InventorySignInController extends Controller
     public function again(Request $r, Channel $channel): RedirectResponse
     {
         $this->access->managed($r->user(), $channel->workspace_id);
-        abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind) || ! $channel->isSignedIn(), 404);
+        abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind, $r->user()) || ! $channel->isSignedIn(), 404);
         if ($channel->kind === 'shopify') {
             return redirect()->route('inventory.shopify.again', $channel->id);
         }
@@ -77,7 +77,7 @@ final class InventorySignInController extends Controller
             return redirect()->route('inventory.channels.index')->withErrors(['sign_in' => 'This sign-in at '.$label.' took too long or was not started here. Start it again below.']);
         }
         $workspace = $this->access->managed($r->user(), $open['workspace']);
-        abort_unless($this->sync->allowed($kind), 404);
+        abort_unless($this->sync->allowed($kind, $r->user()), 404);
         $channel = $open['channel'] === null ? null : Channel::query()->connected()->where('workspace_id', $workspace->id)->findOrFail($open['channel']);
         if ($no) {
             return $this->page($kind, $workspace->id, $channel)->withErrors(['sign_in' => $label.' gave us no access, so nothing is connected. Try again and agree there.']);

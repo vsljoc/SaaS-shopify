@@ -7,6 +7,7 @@ namespace App\Services\Inventory;
 use App\Jobs\SyncInventoryChannel;
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Listing;
+use App\Models\User;
 use App\Platform\MarketplaceCatalog;
 use App\Services\Inventory\Connectors\Amazon;
 use App\Services\Inventory\Connectors\Connector;
@@ -49,10 +50,19 @@ final class ChannelSync
         });
     }
 
-    /** The platform owner can switch the whole tool or one marketplace off. */
-    public function allowed(string $kind): bool
+    /**
+     * The platform owner can switch the whole tool off, or one marketplace for their customers (Platform → Marketplace access).
+     * They can still use a marketplace that is off themselves, to try it before they open it.
+     */
+    public function allowed(string $kind, ?User $for = null): bool
     {
-        return $this->tools->on('inventory') && ($kind === Channel::SITE || $this->tools->on('inventory.'.$kind));
+        return $this->tools->on('inventory') && ($kind === Channel::SITE || $this->tools->on('inventory.'.$kind) || $for?->isSuperAdmin() === true);
+    }
+
+    /** Is it kept in step now? While its marketplace is off for customers, only what the platform owner connected is. */
+    public function runs(Channel $channel): bool
+    {
+        return $this->allowed($channel->kind) || $this->allowed($channel->kind, $channel->person);
     }
 
     // ---- Asking for a run ---------------------------------------------------------------------
@@ -101,9 +111,9 @@ final class ChannelSync
     public function queueDue(): int
     {
         $count = 0;
-        foreach (Channel::query()->connected()->whereIn('status', [Channel::ACTIVE, Channel::REVIEW])->select(['id', 'kind', 'status', 'settings', 'listings_read_at'])->lazyById(200) as $channel) {
+        foreach (Channel::query()->connected()->whereIn('status', [Channel::ACTIVE, Channel::REVIEW])->select(['id', 'kind', 'status', 'settings', 'listings_read_at', 'connected_by'])->with('person:id,role')->lazyById(200) as $channel) {
             $waiting = $channel->status === Channel::ACTIVE || $channel->listings_read_at === null || $channel->setting('reading');
-            if ($waiting && ! $channel->isByFile() && $this->allowed($channel->kind) && $this->queue($channel->id)) {
+            if ($waiting && ! $channel->isByFile() && $this->runs($channel) && $this->queue($channel->id)) {
                 $count++;
             }
         }
@@ -124,7 +134,7 @@ final class ChannelSync
         }
         $more = false;
         try {
-            if ($this->allowed($channel->kind) && ! $channel->isByFile() && in_array($channel->status, [Channel::ACTIVE, Channel::REVIEW], true)) {
+            if ($this->runs($channel) && ! $channel->isByFile() && in_array($channel->status, [Channel::ACTIVE, Channel::REVIEW], true)) {
                 $until = microtime(true) + config('inventory.run_seconds');
                 $more = ! ($channel->isSite() ? $this->store($channel, $until) : $this->marketplace($channel, $until));
                 $channel->fill(['last_error' => null, 'failures' => 0, 'next_try_at' => null, 'synced_at' => now()])->save();

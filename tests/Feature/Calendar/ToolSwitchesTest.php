@@ -58,9 +58,15 @@ final class ToolSwitchesTest extends CalendarTestCase
 
     // ---- The screen ----
 
+    /** The switches of Sidebar & tools. Some tools have theirs on another page. @return list<string> */
+    private function onThePage(): array
+    {
+        return array_keys(array_filter(ToolCatalog::all(), fn (array $tool): bool => ! isset($tool['at'])));
+    }
+
     public function test_only_the_platform_owner_opens_and_saves_the_switches(): void
     {
-        $all = ToolCatalog::keys();
+        $all = $this->onThePage();
         $this->get('/platform/tools')->assertRedirect();
         $this->actingAs($this->owner)->get('/platform/tools')->assertForbidden();
         $this->put('/platform/tools', ['shown' => $all])->assertForbidden();
@@ -85,6 +91,9 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->put('/platform/tools', ['shown' => ['calendar', 'nonsense'], 'on' => []])->assertSessionHasErrors();
         $this->put('/platform/tools', ['shown' => 'calendar'])->assertSessionHasErrors('shown');
         $this->assertTrue(app(ToolSwitches::class)->on('calendar'));
+        // The marketplaces have a page of their own. A page opened before that cannot switch them.
+        $this->put('/platform/tools', ['shown' => ['inventory', 'inventory.amazon'], 'on' => ['inventory', 'inventory.amazon']])->assertSessionHasErrors('shown.1');
+        $this->assertFalse(app(ToolSwitches::class)->switchedOn('inventory.amazon'));
 
         // Tools the form did not show keep their switch, on or off.
         $this->off('billing');
@@ -101,8 +110,10 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->assertFalse($tools()->on('inventory'));
         $this->actingAs($this->admin)->put('/platform/tools', ['shown' => ['wallet'], 'on' => ['wallet']])->assertSessionHasNoErrors();
         $this->assertSame([false, true], [$tools()->on('inventory'), $tools()->on('wallet')]);
-        $this->put('/platform/tools', ['shown' => ['inventory', 'inventory.amazon'], 'on' => ['inventory']]);
-        $this->assertSame([true, false, true], [$tools()->on('inventory'), $tools()->on('inventory.amazon'), $tools()->on('inventory.flipkart')]);
+        $this->put('/platform/tools', ['shown' => ['inventory', 'inventory.alerts'], 'on' => ['inventory']]);
+        $this->assertSame([true, false, true], [$tools()->on('inventory'), $tools()->on('inventory.alerts'), $tools()->on('inventory.woocommerce')]);
+        // An option can start off too, also when its tool is on.
+        $this->assertSame([false, false], [$tools()->on('inventory.amazon'), $tools()->on('inventory.flipkart')]);
     }
 
     public function test_an_option_goes_off_with_its_tool_and_comes_back_as_it_was(): void
@@ -132,7 +143,7 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->actingAs($this->admin)->get('/platform/tools')->assertOk();
         $this->get('/settings')->assertOk();
         $this->get('/calendar')->assertNotFound()->assertSee('Open Sidebar &amp; tools', false);
-        $this->put('/platform/tools', ['shown' => ToolCatalog::keys(), 'on' => ToolCatalog::keys()])->assertSessionHasNoErrors();
+        $this->put('/platform/tools', ['shown' => $this->onThePage(), 'on' => $this->onThePage()])->assertSessionHasNoErrors();
         $this->get('/calendar')->assertOk();
     }
 

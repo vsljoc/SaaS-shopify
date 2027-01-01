@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Inventory;
 
 use App\Models\Tenant;
+use App\Models\User;
 use App\Platform\MarketplaceCatalog;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -49,6 +50,12 @@ class Channel extends InventoryModel
     public function site(): BelongsTo
     {
         return $this->belongsTo(Tenant::class, 'tenant_id');
+    }
+
+    /** Who connected it. */
+    public function person(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'connected_by');
     }
 
     public function scopeConnected(Builder $query): void

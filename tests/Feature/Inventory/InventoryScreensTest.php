@@ -376,10 +376,12 @@ final class InventoryScreensTest extends InventoryTestCase
         $this->get('/inventory')->assertNotFound();
         $this->get('/calendar')->assertStatus(500); // The rest is on (its tables are not part of this test).
         $boss = $this->user('Root', 'root@example.test', 'super_admin');
-        $page = $this->actingAs($boss)->get('/platform/tools')->assertOk()->assertSee('Inventory')->assertSee('Flipkart')->assertSee('Not changed yet.');
+        $page = $this->actingAs($boss)->get('/platform/tools')->assertOk()->assertSee('Inventory')->assertSee('Each marketplace has its own switch under')->assertDontSee('Flipkart')->assertSee('Not changed yet.');
         $this->assertStringNotContainsString('value="inventory" checked', preg_replace('/\s+/', ' ', (string) $page->getContent()));
-        $keys = \App\Platform\ToolCatalog::keys();
-        $this->put('/platform/tools', ['shown' => $keys, 'on' => array_values(array_diff($keys, ['inventory.flipkart', 'inventory.meesho']))])->assertSessionHasNoErrors();
+        $this->put('/platform/tools', ['shown' => ['inventory', 'mcp'], 'on' => ['inventory', 'mcp']])->assertSessionHasNoErrors();
+        app()->forgetScopedInstances();
+        $markets = array_map(static fn (string $kind): string => 'inventory.'.$kind, array_keys(\App\Platform\MarketplaceCatalog::all()));
+        $this->put('/platform/marketplaces', ['shown' => $markets, 'on' => array_values(array_diff($markets, ['inventory.flipkart', 'inventory.meesho']))])->assertSessionHasNoErrors();
         app()->forgetScopedInstances();
         $flipkart = $this->channel('flipkart');
         $this->actingAs($this->owner)->get('/inventory/channels')->assertOk()->assertSee('Amazon')->assertSee('Not available right now')->assertDontSee('Connect<span class="sr-only"> Flipkart', false)->assertDontSee('Connect<span class="sr-only"> Meesho', false);
@@ -389,7 +391,7 @@ final class InventoryScreensTest extends InventoryTestCase
         $this->get('/inventory/channels/connect/amazon')->assertOk();
         // The choice stays as it is when something else is changed later.
         $saved = json_decode((string) DB::table('platform_settings')->where('key', 'tools')->value('value'), true);
-        $this->assertSame([['inventory.flipkart', 'inventory.meesho'], ['inventory', 'mcp']], [$saved['off'], $saved['on']]);
+        $this->assertSame([['inventory.meesho'], ['inventory', 'inventory.amazon', 'mcp']], [$saved['off'], $saved['on']]);
     }
 
     /** @return array{0: Channel, 1: Item, 2: Item} an Amazon account that was read: A differs, B agrees, C has no product */

@@ -4,6 +4,7 @@
 <div class="page-head"><div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>Connect {{ $market['label'] }}</h1></div></div>
 @include('inventory.partials.nav', ['tab' => 'channels'])
 <div class="sheet cal-sheet" data-job-page="Connect {{ $market['label'] }}" data-job-note="{{ $way === 'file' ? 'By file: you carry the numbers over' : 'Nothing is sent before you compare and start' }}" data-then="{{ $way === 'file' ? 'You get a page to fill their stock sheet and take in their orders|Nothing changes at '.$market['label'].' by itself' : ($way === 'app' ? 'You install the app at '.$market['label'].' and come back here|You compare the numbers and choose whose are right|Only then stock is sent' : 'We try the keys, then read your listings|You compare the numbers and choose whose are right|Only then stock is sent') }}">
+@if ($closed)<div class="alert alert--info" role="note" style="margin-bottom:16px"><x-icon name="eye" /><span>{{ $market['label'] }} is off for your customers. You can connect an account of your own to try it. Open it to them under <a class="link" href="{{ route('platform.marketplaces') }}" target="_top">Marketplace access</a>.</span></div>@endif
 @if ($way === 'app')
         <ol class="inv-steps">
             <li>{{ $listing !== '' ? 'You go to our app in the Shopify App Store and press Install.' : 'Install the app on a store, from the Dev Dashboard at Shopify.' }}</li>

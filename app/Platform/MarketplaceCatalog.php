@@ -22,7 +22,7 @@ final class MarketplaceCatalog
 {
     private const LIST = [
         'amazon' => [
-            'label' => 'Amazon', 'by' => 'api', 'every' => 5, 'about' => 'Items you ship yourself. Stock held by Amazon (FBA) is left alone.',
+            'label' => 'Amazon', 'by' => 'api', 'approved_only' => true, 'every' => 5, 'about' => 'Items you ship yourself. Stock held by Amazon (FBA) is left alone.',
             'steps' => [
                 'In Seller Central open Apps and Services → Develop Apps and register as a private developer. Choose the roles for listings and orders.',
                 'Create a private app, then press "Authorize app" to get a refresh token.',
@@ -37,7 +37,7 @@ final class MarketplaceCatalog
             ],
         ],
         'flipkart' => [
-            'label' => 'Flipkart', 'by' => 'api', 'every' => 5, 'about' => 'Items you ship yourself.',
+            'label' => 'Flipkart', 'by' => 'api', 'approved_only' => true, 'every' => 5, 'about' => 'Items you ship yourself.',
             'steps' => [
                 'In the Flipkart Seller Dashboard open Manage Profile → Developer Access.',
                 'Press "Create New Access", give it a name and submit.',
@@ -118,6 +118,19 @@ final class MarketplaceCatalog
     public static function withOurApp(): array
     {
         return array_keys(array_filter(self::LIST, static fn (array $m): bool => $m['by'] === 'signin' || ($m['app'] ?? false)));
+    }
+
+    /**
+     * What has to be approved before customers may use it (checked 1 January 2027, design/notes/INVENTORY_PLAN.md):
+     * "none" nothing, "later" it works in a simpler way until our app is approved, "first" nothing is allowed before that.
+     */
+    public static function approval(string $kind): string
+    {
+        return match (true) {
+            self::LIST[$kind]['approved_only'] ?? false => 'first',
+            in_array($kind, self::withOurApp(), true) => 'later',
+            default => 'none',
+        };
     }
 
     /** @return array<string, string> choices of a select field */

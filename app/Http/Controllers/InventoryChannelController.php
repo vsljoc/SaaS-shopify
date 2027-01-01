@@ -33,11 +33,11 @@ final class InventoryChannelController extends Controller
     {
         $workspace = $this->access->workspace($r);
         $live = fn ($q) => $q->live();
-        $markets = array_filter(MarketplaceCatalog::all(), fn (string $kind): bool => $this->sync->allowed($kind), ARRAY_FILTER_USE_KEY);
+        $markets = array_filter(MarketplaceCatalog::all(), fn (string $kind): bool => $this->sync->allowed($kind, $r->user()), ARRAY_FILTER_USE_KEY);
         $direct = array_filter($markets, fn (array $market, string $kind): bool => $this->direct($r, $kind, $market), ARRAY_FILTER_USE_BOTH);
 
         return view('inventory.channels', $this->shell($r, $workspace) + [
-            'channels' => Channel::query()->connected()->where('workspace_id', $workspace->id)->withCount([
+            'channels' => Channel::query()->connected()->where('workspace_id', $workspace->id)->with('person:id,role')->withCount([
                 'listings' => $live, 'listings as linked_count' => fn ($q) => $q->live()->whereNotNull('item_id'), 'listings as error_count' => fn ($q) => $q->live()->whereNotNull('error'),
             ])->orderByRaw("case when kind = 'site' then 0 else 1 end")->orderBy('name')->get(),
             'stores' => $this->channels->freeStores($r->user()),
@@ -57,7 +57,7 @@ final class InventoryChannelController extends Controller
 
     public function create(Request $r, string $kind): View
     {
-        $market = $this->market($kind);
+        $market = $this->market($r, $kind);
         $workspace = $this->access->workspace($r);
         $direct = $this->direct($r, $kind, $market);
         // With our own app nobody needs keys. While it is not open to everybody, the platform owner can look at both ways.
@@ -65,14 +65,14 @@ final class InventoryChannelController extends Controller
 
         return view('inventory.connect', $this->shell($r, $workspace) + [
             'listing' => $app ? $this->apps->shown($kind)['listing'] ?? '' : '', 'keysToo' => $app && ! $this->apps->isOpen($kind),
-            'kind' => $kind, 'market' => $market, 'way' => $app ? 'app' : ($direct && $r->query('by') !== 'file' ? $market['by'] : 'file'), 'choice' => $direct && $market['by'] === 'signin',
+            'kind' => $kind, 'market' => $market, 'closed' => ! $this->sync->allowed($kind), 'way' => $app ? 'app' : ($direct && $r->query('by') !== 'file' ? $market['by'] : 'file'), 'choice' => $direct && $market['by'] === 'signin',
             'files' => Channel::query()->connected()->where(['workspace_id' => $workspace->id, 'kind' => $kind])->get()->filter->isByFile()->values(),
         ]);
     }
 
     public function store(Request $r, string $kind): RedirectResponse
     {
-        $market = $this->market($kind);
+        $market = $this->market($r, $kind);
         $workspace = $this->access->workspace($r);
         if ($market['by'] !== 'api') {
             $r->validate(['name' => ['nullable', 'string', 'max:120']]);
@@ -267,7 +267,7 @@ final class InventoryChannelController extends Controller
     private function mine(Request $r, Channel $channel): object
     {
         $workspace = $this->access->managed($r->user(), $channel->workspace_id);
-        abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind), 404);
+        abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind, $r->user()), 404);
 
         return $workspace;
     }
@@ -285,10 +285,10 @@ final class InventoryChannelController extends Controller
             : Channel::query()->connected()->where(['workspace_id' => $channel->workspace_id, 'kind' => $channel->kind])->whereKeyNot($channel->id)->get()->filter(fn (Channel $c): bool => $c->isByFile() !== $channel->isByFile())->values();
     }
 
-    private function market(string $kind): array
+    private function market(Request $r, string $kind): array
     {
         $market = MarketplaceCatalog::find($kind);
-        abort_unless($market !== null && $this->sync->allowed($kind), 404);
+        abort_unless($market !== null && $this->sync->allowed($kind, $r->user()), 404);
 
         return $market;
     }

@@ -21,6 +21,7 @@ namespace App\Platform;
  *  needs     works only while at least one of these tools is on
  *  features  plan features not shown to customers while the tool is off
  *  starts_off  off until the platform owner switches it on
+ *  at        the page (route) that has this switch instead of Sidebar & tools
  */
 final class ToolCatalog
 {
@@ -65,21 +66,22 @@ final class ToolCatalog
             'parent' => 'inventory', 'label' => 'Low-stock emails', 'routes' => ['inventory.low-mail'],
             'about' => 'An email in the morning when products run low, for those who asked for it. While off, none is sent. The warnings inside the tool stay.',
         ],
-        'inventory.amazon' => ['parent' => 'inventory', 'label' => 'Amazon', 'about' => 'Connected directly.'],
-        'inventory.flipkart' => ['parent' => 'inventory', 'label' => 'Flipkart', 'about' => 'Connected directly.'],
-        'inventory.shopify' => ['parent' => 'inventory', 'label' => 'Shopify', 'about' => 'Connected directly.'],
-        'inventory.woocommerce' => ['parent' => 'inventory', 'label' => 'WooCommerce', 'about' => 'Connected directly.'],
-        'inventory.meesho' => ['parent' => 'inventory', 'label' => 'Meesho', 'about' => 'By stock file and order file.'],
-        'inventory.myntra' => ['parent' => 'inventory', 'label' => 'Myntra', 'about' => 'By stock file and order file.'],
-        'inventory.ajio' => ['parent' => 'inventory', 'label' => 'AJIO', 'about' => 'By stock file and order file.'],
-        'inventory.nykaa' => ['parent' => 'inventory', 'label' => 'Nykaa', 'about' => 'By stock file and order file.'],
-        'inventory.snapdeal' => ['parent' => 'inventory', 'label' => 'Snapdeal', 'about' => 'By stock file and order file.'],
-        'inventory.jiomart' => ['parent' => 'inventory', 'label' => 'JioMart', 'about' => 'By stock file and order file.'],
-        'inventory.tatacliq' => ['parent' => 'inventory', 'label' => 'Tata CLiQ', 'about' => 'By stock file and order file.'],
-        'inventory.ebay' => ['parent' => 'inventory', 'label' => 'eBay', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
-        'inventory.etsy' => ['parent' => 'inventory', 'label' => 'Etsy', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
-        'inventory.walmart' => ['parent' => 'inventory', 'label' => 'Walmart', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
-        'inventory.other' => ['parent' => 'inventory', 'label' => 'Other marketplaces by file', 'about' => 'Any place we have no name for.'],
+        // The marketplaces are off for customers only: the platform owner can still try them (ChannelSync::allowed).
+        'inventory.amazon' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'starts_off' => true, 'label' => 'Amazon', 'about' => 'Amazon lets sellers connect only to apps it has approved, and forbids tools to ask them for their own keys.'],
+        'inventory.flipkart' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'starts_off' => true, 'label' => 'Flipkart', 'about' => 'Flipkart forbids sellers to give their own keys to a tool, and closes accounts for it. Only verified partners may connect them.'],
+        'inventory.shopify' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Shopify', 'about' => 'Each seller makes keys in their own Shopify and enters them here.'],
+        'inventory.woocommerce' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'WooCommerce', 'about' => 'Each seller makes a key in their own shop and enters it here.'],
+        'inventory.meesho' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Meesho', 'about' => 'By stock file and order file.'],
+        'inventory.myntra' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Myntra', 'about' => 'By stock file and order file.'],
+        'inventory.ajio' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'AJIO', 'about' => 'By stock file and order file.'],
+        'inventory.nykaa' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Nykaa', 'about' => 'By stock file and order file.'],
+        'inventory.snapdeal' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Snapdeal', 'about' => 'By stock file and order file.'],
+        'inventory.jiomart' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'JioMart', 'about' => 'By stock file and order file.'],
+        'inventory.tatacliq' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Tata CLiQ', 'about' => 'By stock file and order file.'],
+        'inventory.ebay' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'eBay', 'about' => 'By stock file and order file.'],
+        'inventory.etsy' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Etsy', 'about' => 'By stock file and order file.'],
+        'inventory.walmart' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Walmart', 'about' => 'By stock file and order file.'],
+        'inventory.other' => ['parent' => 'inventory', 'at' => 'platform.marketplaces', 'label' => 'Any other marketplace', 'about' => 'Any place we have no name for. By stock file and order file.'],
         'calendar' => [
             'group' => 'account', 'icon' => 'calendar', 'label' => 'Calendar & bookings',
             'about' => 'Booking pages, meeting types, hours and bookings. While off, nobody can make a new booking. Guests can still open, move or cancel a booking they already made, and get its reminders.',
