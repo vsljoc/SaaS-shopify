@@ -52,7 +52,8 @@ class AuthController extends Controller
     {
         $request->fulfill();
 
-        return redirect()->route('dashboard');
+        // Who was on the way somewhere when they signed up, such as from Shopify, goes on there.
+        return redirect()->intended(route('dashboard'));
     }
 
     public function resendVerification(Request $request): RedirectResponse
@@ -70,7 +71,7 @@ class AuthController extends Controller
         if ($request->user()->markEmailAsVerified()) {
             event(new Verified($request->user()));
         }
-        return redirect()->route('dashboard')->with('status', 'Email verified for local testing.');
+        return redirect()->intended(route('dashboard'))->with('status', 'Email verified for local testing.');
     }
 
     public function logout(Request $request): RedirectResponse

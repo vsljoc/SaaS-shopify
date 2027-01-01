@@ -9,9 +9,11 @@ use App\Platform\MarketplaceCatalog;
 use App\Repositories\PlatformSettingsRepository;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Connectors\ConnectorFailed;
+use App\Services\Inventory\Connectors\Shopify;
 use App\Services\Inventory\Connectors\SignInConnector;
 use App\Services\Inventory\EbayNotices;
 use App\Services\Inventory\MarketplaceApps;
+use App\Services\Inventory\ShopifyNotices;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -26,7 +28,7 @@ final class PlatformMarketplacesController extends Controller
     {
         $this->owner($r);
         $list = [];
-        foreach (MarketplaceCatalog::bySignIn() as $kind) {
+        foreach (MarketplaceCatalog::withOurApp() as $kind) {
             $list[$kind] = MarketplaceCatalog::find($kind) + [
                 'ready' => $this->apps->ready($kind), 'open' => $this->apps->isOpen($kind), 'refused' => $this->apps->wasRefused($kind), 'saved' => $this->apps->shown($kind),
                 'inputs' => MarketplaceApps::FIELDS[$kind], 'shops' => $this->shops($kind), 'allowed' => $this->sync->allowed($kind), 'copy' => $this->copy($kind, $notices),
@@ -47,14 +49,14 @@ final class PlatformMarketplacesController extends Controller
         $rules = ['open' => ['nullable', 'boolean']];
         $say = [];
         foreach ($fields as $name => $field) {
-            $rules[$name] = [$same && ($field['secret'] ?? false) ? 'nullable' : 'required', 'string', 'regex:'.$field['form']];
-            $say[$name.'.required'] = 'Enter the '.$field['label'].'.';
+            $rules[$name] = [...(($field['optional'] ?? false) ? ['nullable', 'required_if:open,1'] : [$same && ($field['secret'] ?? false) ? 'nullable' : 'required']), 'string', 'regex:'.$field['form']];
+            $say[$name.'.required'] = $say[$name.'.required_if'] = $field['missing'] ?? 'Enter the '.$field['label'].'.';
             $say[$name.'.regex'] = $field['wrong'] ?? 'Copy the '.$field['label'].' exactly as it is shown there, without spaces.';
         }
         $given = $r->validate($rules, $say);
         $keys = [];
         foreach ($fields as $name => $field) {
-            $keys[$name] = (string) (($given[$name] ?? '') ?: $saved[$name]);
+            $keys[$name] = (string) (($given[$name] ?? '') ?: (($field['optional'] ?? false) ? '' : $saved[$name]));
         }
         $connector = $this->sync->connector($kind);
         if ($connector instanceof SignInConnector && $keys !== $saved) {
@@ -71,6 +73,9 @@ final class PlatformMarketplacesController extends Controller
             Channel::query()->connected()->where('kind', $kind)->whereNotNull('settings->account')->update(['next_try_at' => null]);
         }
         $label = MarketplaceCatalog::find($kind)['label'];
+        if ($kind === 'shopify') {
+            return redirect()->route('platform.marketplaces')->with('status', $open ? 'Shopify is saved. Your customers are sent to your app in the Shopify App Store now.' : 'Shopify is saved. A store that installs your app connects through it; your customers still see the form for their own keys.');
+        }
 
         return redirect()->route('platform.marketplaces')->with('status', $open ? $label.' is saved. Every customer can connect it directly now.' : $label.' is saved. Only you can connect it directly, until you open it to everybody.');
     }
@@ -81,7 +86,7 @@ final class PlatformMarketplacesController extends Controller
         abort_unless($this->apps->ready($kind), 404);
         $this->apps->remove($kind, $r->user()->id);
 
-        return redirect()->route('platform.marketplaces')->with('status', 'The keys of '.MarketplaceCatalog::find($kind)['label'].' are deleted. It works by file again.');
+        return redirect()->route('platform.marketplaces')->with('status', 'The keys of '.MarketplaceCatalog::find($kind)['label'].' are deleted. '.($kind === 'shopify' ? 'Your customers connect it with their own keys again.' : 'It works by file again.'));
     }
 
     private function owner(Request $r): void
@@ -91,7 +96,38 @@ final class PlatformMarketplacesController extends Controller
 
     private function shops(string $kind): int
     {
-        return Channel::query()->connected()->where('kind', $kind)->whereNotNull('settings->account')->count();
+        return Channel::query()->connected()->where('kind', $kind)->whereNotNull('settings->account')->when($kind === 'shopify', fn ($q) => $q->where('settings->by_app', true))->count();
+    }
+
+    /** Shopify takes the privacy addresses of an app from this file (shopify app deploy). */
+    private function shopifyFile(): string
+    {
+        $text = static fn (string $value): string => json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $notices = $text(ShopifyNoticeController::address());
+
+        return implode("\n", [
+            'name = '.$text((string) config('app.name')),
+            'client_id = '.$text($this->apps->shown('shopify')['client_id'] ?? 'the Client ID of your app'),
+            'application_url = '.$text(ShopifySignInController::address()),
+            'embedded = false',
+            '',
+            '[access_scopes]',
+            'scopes = '.$text(implode(',', Shopify::SCOPES)),
+            '',
+            '[auth]',
+            'redirect_urls = ['.$text(ShopifySignInController::back()).']',
+            '',
+            '[webhooks]',
+            'api_version = '.$text((string) config('inventory.shopify.version')),
+            '',
+            '[[webhooks.subscriptions]]',
+            'topics = ['.$text(ShopifyNotices::REMOVED).']',
+            'uri = '.$notices,
+            '',
+            '[[webhooks.subscriptions]]',
+            'compliance_topics = ['.implode(', ', array_map($text, ShopifyNotices::PRIVACY)).']',
+            'uri = '.$notices,
+        ]);
     }
 
     /** What the owner copies into the form at the marketplace. @return array<string, array{0: string, 1: string}> name => value and hint */
@@ -100,6 +136,11 @@ final class PlatformMarketplacesController extends Controller
         $back = InventorySignInController::address($kind);
 
         return match ($kind) {
+            'shopify' => [
+                'Settings file' => [$this->shopifyFile(), 'Step 2, saved as shopify.app.toml. It tells Shopify the addresses, the rights and the privacy notices in one go.'],
+                'App URL' => [ShopifySignInController::address(), 'Only if you enter it by hand. It is in the settings file.'],
+                'Redirect URL' => [ShopifySignInController::back(), 'The same.'],
+            ],
             'ebay' => [
                 'Address for closed accounts' => [EbayAccountDeletionController::address(), 'Step 2, "Marketplace account deletion notification endpoint".'],
                 'Verification token' => [$notices->token(), 'Step 2, below that address.'],

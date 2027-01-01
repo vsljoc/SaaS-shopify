@@ -11,7 +11,7 @@
     <div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>{{ $channel->name }}</h1>
         <p>{{ $channel->kindLabel() }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span>@if ($channel->setting('location_name')) · stock at {{ $channel->setting('location_name') }}@endif @if ($channel->synced_at && ! $byFile) · checked {{ $channel->synced_at->diffForHumans() }}@endif</p></div>
     <div class="page-head__actions">
-        @if ($channel->isSignedIn() && $channel->status === \App\Models\Inventory\Channel::PROBLEM)<a class="btn" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in again</a>@endif
+        @if ($channel->isSignedIn() && $channel->status === \App\Models\Inventory\Channel::PROBLEM)<a class="btn" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">{{ $channel->credentials === null ? 'Install it again' : 'Sign in again' }}</a>@endif
         @if (! $byFile && ! $reading)<form method="POST" action="{{ route('inventory.channels.read', $channel->id) }}">@csrf<button class="btn btn--secondary">Read again</button></form>@endif
         @if ($channel->status === \App\Models\Inventory\Channel::ACTIVE)<form method="POST" action="{{ route('inventory.channels.pause', $channel->id) }}" data-confirm="{{ $channel->name }} keeps the numbers it shows now, and its sales are taken off your stock only after you go on." data-confirm-title="Pause {{ $channel->name }}?" data-confirm-ok-label="Pause">@csrf<button class="btn btn--secondary">Pause</button></form>@endif
         @if ($channel->status === \App\Models\Inventory\Channel::PAUSED)<form method="POST" action="{{ route('inventory.channels.resume', $channel->id) }}">@csrf<button class="btn">Go on</button></form>@endif
@@ -133,10 +133,11 @@
 @endif
 
 @if ($channel->isSignedIn())
-<div class="cal-hook__actions"><a class="btn btn--secondary" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in at {{ $channel->kindLabel() }} again</a></div>
+@if ($channel->credentials !== null)<div class="cal-hook__actions"><a class="btn btn--secondary" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in at {{ $channel->kindLabel() }} again</a></div>@endif
 @isset($market['notice'])<p class="hint inv-foot">{{ $market['notice'] }}</p>@endisset
 @elseif (! $channel->isSite() && ! $byFile)
 <div class="cal-hook__actions"><a class="btn btn--secondary" href="#keys">Change the keys</a></div>
+@if ($toApp)<p class="hint inv-foot">{{ $channel->kindLabel() }} has an app for this now, so you need no keys any more. <a class="link" href="{{ route('inventory.channels.create', ['kind' => $channel->kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Install it on this store</a>, and everything here goes on as it is.</p>@endif
 <section id="keys" data-job="Change the keys" data-job-note="Of the same {{ $channel->kindLabel() }} account" @if ($errors->hasAny(array_keys($market['fields']))) data-job-open @endif>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.channels.keys', $channel->id) }}" autocomplete="off">@csrf @method('PUT')
         @include('inventory.partials.keys', ['saved' => array_intersect_key($channel->credentials ?? [], array_filter($market['fields'], fn ($f) => $f['type'] !== 'password'))])

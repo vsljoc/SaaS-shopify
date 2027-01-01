@@ -44,6 +44,13 @@ final class MarketplaceCatalogTest extends TestCase
             }
             $this->assertSame('api', $market['by'], $kind);
             $this->assertNotEmpty($market['steps'], $kind);
+            if ($market['app'] ?? false) {
+                // Connected with keys, or through an app of ours.
+                $this->assertContains($kind, MarketplaceCatalog::withOurApp());
+                $this->assertNotContains($kind, MarketplaceCatalog::bySignIn());
+                $this->assertInstanceOf(SignInConnector::class, $sync->connector($kind));
+                $this->assertSame(['client_secret'], array_keys(array_filter(MarketplaceApps::FIELDS[$kind], static fn (array $f): bool => $f['secret'] ?? false)), $kind);
+            }
             foreach ($market['fields'] as $name => $field) {
                 $this->assertContains($field['type'], ['text', 'password', 'select'], $kind.' '.$name);
                 // What is secret is never put back into a form (bootstrap/app.php, dontFlash).

@@ -118,6 +118,21 @@ Route::middleware('central')->group(function () {
             \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
         ])->middleware('throttle:1200,1,ebay-notices')->name('marketplaces.ebay.deletion');
 
+    // Shopify's notices to our app: three about privacy, and one when a store removes the app. Its signature is the credential.
+    Route::post('/webhooks/shopify', \App\Http\Controllers\ShopifyNoticeController::class)
+        ->withoutMiddleware([
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            ValidateCsrfToken::class,
+            \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        ])->middleware('throttle:1200,1,shopify-notices')->name('marketplaces.shopify.notices');
+
+    // A store comes from Shopify, and its owner may not be signed in here yet: Shopify wants its own "Agree" page first.
+    Route::get('/inventory/shopify', [\App\Http\Controllers\ShopifySignInController::class, 'open'])->middleware('throttle:60,1,shopify-open')->name('inventory.shopify.open');
+    Route::get('/inventory/shopify/back', [\App\Http\Controllers\ShopifySignInController::class, 'returned'])->middleware('throttle:60,1,shopify-back')->name('inventory.shopify.back');
+
     // Payment providers confirm paid bookings here. The signature (the workspace's own webhook secret) is the credential.
     Route::post('/webhooks/calendar-payments/{workspace}', \App\Http\Controllers\CalendarPaymentWebhookController::class)->whereUuid('workspace')
         ->withoutMiddleware([
@@ -284,6 +299,12 @@ Route::middleware('central')->group(function () {
                 Route::post('/place', [\App\Http\Controllers\InventoryController::class, 'carry'])->middleware('throttle:120,1,inv-carry')->name('carry');
                 Route::post('/cost', [\App\Http\Controllers\InventoryController::class, 'cost'])->middleware('throttle:120,1,inv-cost')->name('cost');
                 Route::post('/archive', [\App\Http\Controllers\InventoryController::class, 'archive'])->middleware('throttle:60,1,inv-archive')->name('archive');
+            });
+            // The parts of connecting a Shopify store that need somebody signed in. The others are public, further up.
+            Route::prefix('/shopify')->name('shopify.')->middleware('throttle:30,1,shopify-sign-in')->group(function () {
+                Route::get('/connect', [\App\Http\Controllers\ShopifySignInController::class, 'choose'])->name('connect');
+                Route::get('/app-store', [\App\Http\Controllers\ShopifySignInController::class, 'store'])->name('store');
+                Route::get('/{channel}/sign-in', [\App\Http\Controllers\ShopifySignInController::class, 'again'])->whereNumber('channel')->name('again');
             });
             Route::prefix('/channels')->name('channels.')->group(function () {
                 Route::get('/', [\App\Http\Controllers\InventoryChannelController::class, 'index'])->name('index');

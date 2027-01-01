@@ -43,6 +43,9 @@ final class InventorySignInController extends Controller
     {
         $this->access->managed($r->user(), $channel->workspace_id);
         abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind) || ! $channel->isSignedIn(), 404);
+        if ($channel->kind === 'shopify') {
+            return redirect()->route('inventory.shopify.again', $channel->id);
+        }
 
         return $this->leave($r, $channel->kind, $channel->workspace_id, $channel);
     }

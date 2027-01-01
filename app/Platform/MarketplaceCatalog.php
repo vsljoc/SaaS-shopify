@@ -11,6 +11,7 @@ namespace App\Platform;
  *  by      "api": connected directly with the seller's own keys; "signin": connected directly, the seller signs in at the
  *          marketplace and our own app there does the work (both need a class in Services/Inventory/Connectors);
  *          "file": by Excel or CSV file. Until our app is set up, "signin" works by file too (MarketplaceApps::ready).
+ *  app     an "api" one that can also be connected through an app of ours, once that is set up (MarketplaceApps)
  *  about   one line under its name
  *  every   minutes between two looks for new orders
  *  steps   how the seller gets the keys
@@ -49,10 +50,10 @@ final class MarketplaceCatalog
             ],
         ],
         'shopify' => [
-            'label' => 'Shopify', 'by' => 'api', 'every' => 5, 'about' => 'A Shopify store of yours.',
+            'label' => 'Shopify', 'by' => 'api', 'app' => true, 'every' => 5, 'about' => 'A Shopify store of yours.',
             'steps' => [
-                'In Shopify\'s Dev Dashboard, in the same organisation as your store, create an app and install it on the store.',
-                'Give it these scopes: read_products, read_inventory, write_inventory, read_locations, read_orders.',
+                'In Shopify\'s Dev Dashboard, in the same organisation as your store, create an app.',
+                'Give it these scopes: read_products, read_inventory, write_inventory, read_locations, read_orders. Press Release, then install the app on your store.',
                 'Copy the client ID and secret. Have an older admin app? Enter its token (shpat_…) instead.',
             ],
             'fields' => [
@@ -111,6 +112,12 @@ final class MarketplaceCatalog
     public static function bySignIn(): array
     {
         return array_keys(array_filter(self::LIST, static fn (array $m): bool => $m['by'] === 'signin'));
+    }
+
+    /** @return list<string> marketplaces where an app of ours can do the work */
+    public static function withOurApp(): array
+    {
+        return array_keys(array_filter(self::LIST, static fn (array $m): bool => $m['by'] === 'signin' || ($m['app'] ?? false)));
     }
 
     /** @return array<string, string> choices of a select field */

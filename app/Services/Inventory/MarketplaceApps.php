@@ -10,15 +10,24 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 
 /**
- * Our own apps at the marketplaces where sellers sign in (MarketplaceCatalog, by "signin"). The platform owner applies
+ * Our own apps at the marketplaces where sellers sign in (MarketplaceCatalog::withOurApp). The platform owner applies
  * for them and enters their keys once. Secrets are stored encrypted and never shown again.
+ *
+ * "Open" means for Shopify only what our own pages show: the way to the app in the Shopify App Store instead of the form
+ * for the seller's own keys. Who may install the app is decided by Shopify, so whoever comes from there is let in.
  */
 final class MarketplaceApps
 {
     public const SETTING = 'marketplace_apps';
 
-    /** What the platform owner enters: name => label, hint, form, and whether it is secret. */
+    /** What the platform owner enters: name => label, hint, form, and whether it is secret. What is optional is needed to open the app to everybody. */
     public const FIELDS = [
+        'shopify' => [
+            'client_id' => ['label' => 'Client ID', 'form' => '/^[A-Za-z0-9]{20,80}$/'],
+            'client_secret' => ['label' => 'Client secret', 'form' => '/^[A-Za-z0-9_]{20,200}$/', 'secret' => true],
+            'listing' => ['label' => 'Address in the Shopify App Store', 'hint' => 'Once Shopify has approved the app. For example https://apps.shopify.com/your-app', 'form' => '/^https:\/\/apps\.shopify\.com\/[a-z0-9][a-z0-9-]{1,100}$/', 'optional' => true,
+                'wrong' => 'Copy the address of your app\'s page in the Shopify App Store. It begins with https://apps.shopify.com/', 'missing' => 'Enter the address of your app in the Shopify App Store. Your customers are sent there.'],
+        ],
         'ebay' => [
             'client_id' => ['label' => 'App ID (Client ID)', 'form' => '/^(?!.*-SBX-)[A-Za-z0-9._-]{8,120}$/', 'wrong' => 'Copy the App ID from the Production column. A Sandbox one does not reach real shops.'],
             'client_secret' => ['label' => 'Cert ID (Client Secret)', 'form' => '/^(?!SBX-)[A-Za-z0-9._-]{8,120}$/', 'secret' => true, 'wrong' => 'Copy the Cert ID from the Production column. A Sandbox one does not reach real shops.'],
@@ -40,7 +49,7 @@ final class MarketplaceApps
     {
         $saved = $this->saved()[$kind] ?? [];
 
-        return isset(self::FIELDS[$kind]) && array_diff_key(self::FIELDS[$kind], array_filter($saved)) === [];
+        return isset(self::FIELDS[$kind]) && array_diff_key(array_filter(self::FIELDS[$kind], static fn (array $f): bool => ! ($f['optional'] ?? false)), array_filter($saved)) === [];
     }
 
     /** May this person connect directly? Until the owner opens an app to everybody, only they can try it. */
@@ -63,7 +72,7 @@ final class MarketplaceApps
         $saved = $this->saved()[$kind];
         $keys = [];
         foreach (self::FIELDS[$kind] as $name => $field) {
-            $value = (string) $saved[$name];
+            $value = (string) ($saved[$name] ?? '');
             $keys[$name] = ($field['secret'] ?? false) ? Crypt::decryptString($value) : $value;
         }
 
@@ -81,7 +90,7 @@ final class MarketplaceApps
     {
         $app = ['open' => $open];
         foreach (self::FIELDS[$kind] as $name => $field) {
-            $app[$name] = ($field['secret'] ?? false) ? Crypt::encryptString($keys[$name]) : $keys[$name];
+            $app[$name] = ($field['secret'] ?? false) ? Crypt::encryptString($keys[$name]) : ($keys[$name] ?? '');
         }
         $this->write([$kind => $app] + $this->saved(), $actorId);
         Cache::forget($this->flag($kind));

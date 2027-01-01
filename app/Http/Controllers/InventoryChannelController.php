@@ -60,9 +60,12 @@ final class InventoryChannelController extends Controller
         $market = $this->market($kind);
         $workspace = $this->access->workspace($r);
         $direct = $this->direct($r, $kind, $market);
+        // With our own app nobody needs keys. While it is not open to everybody, the platform owner can look at both ways.
+        $app = ($market['app'] ?? false) && $this->apps->openTo($kind, $r->user()) && ($this->apps->isOpen($kind) || $r->query('by') !== 'keys');
 
         return view('inventory.connect', $this->shell($r, $workspace) + [
-            'kind' => $kind, 'market' => $market, 'way' => $direct && $r->query('by') !== 'file' ? $market['by'] : 'file', 'choice' => $direct && $market['by'] === 'signin',
+            'listing' => $app ? $this->apps->shown($kind)['listing'] ?? '' : '', 'keysToo' => $app && ! $this->apps->isOpen($kind),
+            'kind' => $kind, 'market' => $market, 'way' => $app ? 'app' : ($direct && $r->query('by') !== 'file' ? $market['by'] : 'file'), 'choice' => $direct && $market['by'] === 'signin',
             'files' => Channel::query()->connected()->where(['workspace_id' => $workspace->id, 'kind' => $kind])->get()->filter->isByFile()->values(),
         ]);
     }
@@ -73,6 +76,9 @@ final class InventoryChannelController extends Controller
         $workspace = $this->access->workspace($r);
         if ($market['by'] !== 'api') {
             $r->validate(['name' => ['nullable', 'string', 'max:120']]);
+        }
+        if (($market['app'] ?? false) && $this->apps->isOpen($kind) && $this->apps->ready($kind)) {
+            return redirect()->route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id])->withErrors(['sign_in' => $market['label'].' is connected through its app now. You need no keys.']);
         }
         $channel = $this->channels->connectMarketplace($r->user(), $workspace, $kind, $r->except(['workspace', '_token']));
 
@@ -100,7 +106,7 @@ final class InventoryChannelController extends Controller
         }
 
         return view('inventory.channel', $this->shell($r, $workspace) + [
-            'channel' => $channel, 'market' => $market = MarketplaceCatalog::find($channel->kind), 'twins' => $this->twins($channel), 'direct' => $market !== null && $this->direct($r, $channel->kind, $market), 'counts' => $counts, 'show' => $show, 'q' => $f['q'] ?? '',
+            'channel' => $channel, 'market' => $market = MarketplaceCatalog::find($channel->kind), 'twins' => $this->twins($channel), 'direct' => $market !== null && $this->direct($r, $channel->kind, $market), 'toApp' => ($market['app'] ?? false) && ! $channel->isSignedIn() && $this->apps->isOpen($channel->kind) && $this->apps->ready($channel->kind), 'counts' => $counts, 'show' => $show, 'q' => $f['q'] ?? '',
             'places' => $tools->on('inventory.places') ? $places->all($channel->workspace_id) : collect(),
             'listings' => $listings->with('item.parts')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(40)->withQueryString(),
             'skus' => $counts['unlinked'] ? Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->orderBy('name')->limit(1000)->get(['sku', 'name']) : collect(),

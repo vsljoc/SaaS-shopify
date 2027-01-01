@@ -72,7 +72,7 @@ class Channel extends InventoryModel
     /** The seller signed in at the marketplace; there are no keys to change. */
     public function isSignedIn(): bool
     {
-        return ! $this->isByFile() && in_array($this->kind, MarketplaceCatalog::bySignIn(), true);
+        return ! $this->isByFile() && (in_array($this->kind, MarketplaceCatalog::bySignIn(), true) || $this->setting('by_app') === true);
     }
 
     /** The marketplace ends a listing for good when its number reaches 0. Nothing is sent before that is changed there. */

@@ -86,14 +86,14 @@ abstract class SignInConnector extends HttpConnector
 
             return $answer;
         }
-        if ($answer->json('error') === 'invalid_client') {
+        if (in_array($answer->json('error'), ['invalid_client', 'application_cannot_be_found'], true)) {
             $this->apps->refused($this->kind());
             throw ConnectorFailed::later($this->label().' does not know this platform right now. That is ours to fix: we try again by ourselves.');
         }
         throw match (true) {
             $status === 429 => ConnectorFailed::later($this->label().' asked us to slow down.', (int) $answer->header('Retry-After')),
             $status >= 500 => ConnectorFailed::later($this->label().' has a problem at the moment (error '.$status.').'),
-            $status === 400 => ConnectorFailed::keys($this->shutOut()),
+            $status === 400, $answer->json('error') === 'invalid_grant' => ConnectorFailed::keys($this->shutOut()),
             default => ConnectorFailed::refused($this->label().' did not renew our access. If this stays, sign in again.'),
         };
     }

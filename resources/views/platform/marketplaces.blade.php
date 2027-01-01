@@ -9,6 +9,14 @@
 @php
     $wrong = $errors->any() ? old('kind') : null;
     $guide = [
+        'shopify' => [
+            ['Make the app', 'Open <a class="link" href="https://partners.shopify.com/" target="_blank" rel="noopener">partners.shopify.com</a>, make a free Partner account and create an app in its Dev Dashboard. To offer it in the App Store Shopify takes a one-time fee of $19.'],
+            ['Enter the keys here, then send the settings', 'The client ID and secret are under “Settings” of the app. Enter them below first. Then copy the settings file from below, save it as <strong>shopify.app.toml</strong> in an empty folder, and run <strong>npx @shopify/cli@latest app deploy</strong> there.'],
+            ['Allow your server', 'In the Dev Dashboard open the app, then “Settings” and “IP allowlist”. Add the address your server goes out with and set it to “Enforced”. Your hoster knows the address. When it changes, change it there first.'],
+            ['Ask for access to orders', 'Under “API access requests” ask for protected customer data, without name, address, phone and email. Say: “Orders lower the stock in all channels of the seller. We keep product, pieces and price, and nothing about the buyer.”'],
+            ['Try it on a development store', 'Create one in the Dev Dashboard and install the app there. You come back here and the store is connected.'],
+            ['Send it in, then open it', 'Describe the app and send it to Shopify for review. They need an account here to try it with. When it is approved, enter its App Store address here and choose “The Shopify App Store”.'],
+        ],
         'ebay' => [
             ['Make a developer account', 'Sign up at <a class="link" href="https://developer.ebay.com/signin" target="_blank" rel="noopener">developer.ebay.com</a>. eBay checks it before you can go on.'],
             ['Get the Production keys', 'Under “Application Keys” create a keyset for <strong>Production</strong>. eBay keeps it switched off until it can tell you about closed accounts: open “Marketplace account deletion” there, enter your email, the address and the verification token from below, and save.'],
@@ -37,7 +45,7 @@
     <div class="page-head">
         <div>
             <h1>Marketplace apps</h1>
-            <p>At eBay, Etsy and Walmart your customers sign in, and an app of yours does the work for them. You apply for each app once. Until its keys are here, that marketplace works by stock file and order file.</p>
+            <p>At Shopify, eBay, Etsy and Walmart an app of yours does the work, and your customers only allow it. You apply for each app once. Until its keys are here, eBay, Etsy and Walmart work by stock file and order file, and Shopify with each customer's own keys.</p>
         </div>
     </div>
 
@@ -46,9 +54,11 @@
     <div class="settings">
         @foreach ($list as $kind => $market)
             @php
+                $byStore = $kind === 'shopify';
                 [$colour, $words] = match (true) {
-                    ! $market['ready'] => ['', 'By file until the keys are here'],
-                    $market['refused'] => ['bad', 'The marketplace refuses these keys'],
+                    ! $market['ready'] => ['', $byStore ? 'With their own keys until yours are here' : 'By file until the keys are here'],
+                    $market['refused'] => ['bad', $byStore ? 'Shopify turns your app away' : 'The marketplace refuses these keys'],
+                    $byStore && ! $market['open'] => ['warn', 'Only stores that install it'],
                     $market['open'] => ['ok', 'Open to everybody'],
                     default => ['warn', 'Only you can connect it'],
                 };
@@ -62,19 +72,19 @@
                     @if (! $market['allowed'])<p>Switched off under <a class="link" href="{{ route('platform.tools') }}">Sidebar &amp; tools</a>, so nobody sees it.</p>@endif
                 </div>
                 <div class="settings__panel">
-                    @if ($market['refused'])<div class="alert alert--bad" role="alert" style="margin-bottom:16px"><x-icon name="alert" /><span>{{ $market['label'] }} did not accept the keys of your app today. Was the secret renewed there, or the app switched off? Your customers' accounts wait, and go on by themselves once the keys are right.</span></div>@endif
+                    @if ($market['refused'])<div class="alert alert--bad" role="alert" style="margin-bottom:16px"><x-icon name="alert" /><span>{{ $market['label'] }} did not accept {{ $byStore ? 'your app today. Is the secret still the same there, is your server on the IP allowlist, and may the app read orders?' : 'the keys of your app today. Was the secret renewed there, or the app switched off?' }} Your customers' accounts wait, and go on by themselves once the keys are right.</span></div>@endif
                     <details @if (! $market['ready']) open @endif>
                         <summary class="market-guide__open">How to get the app approved</summary>
                         <ol class="market-guide">@foreach ($guide[$kind] as [$title, $text])<li><strong>{{ $title }}</strong><p>{!! $text !!}</p></li>@endforeach</ol>
                         @foreach ($market['copy'] as $name => [$value, $hint])
                             @php($id = $kind.'-'.\Illuminate\Support\Str::slug($name))
-                            <div class="field"><label class="label" for="{{ $id }}">{{ $name }}</label><div class="cal-feed-link"><input class="input" id="{{ $id }}" readonly value="{{ $value }}"><button type="button" class="btn btn--secondary" data-copy="#{{ $id }}">Copy<span class="sr-only"> {{ $name }}</span></button></div><p class="hint">{{ $hint }}</p></div>
+                            <div class="field"><label class="label" for="{{ $id }}">{{ $name }}</label><div class="cal-feed-link">@if (str_contains($value, "\n"))<textarea class="input" id="{{ $id }}" readonly rows="6" wrap="off" spellcheck="false">{{ $value }}</textarea>@else<input class="input" id="{{ $id }}" readonly value="{{ $value }}">@endif<button type="button" class="btn btn--secondary" data-copy="#{{ $id }}">Copy<span class="sr-only"> {{ $name }}</span></button></div><p class="hint">{{ $hint }}</p></div>
                         @endforeach
                     </details>
                     <div class="form-actions">
                         <a class="btn @if ($market['ready']) btn--secondary @endif" href="#keys-{{ $kind }}">{{ $market['ready'] ? 'Change' : 'Enter the keys' }}<span class="sr-only"> of {{ $market['label'] }}</span></a>
                         @if ($market['ready'])
-                            <form method="POST" action="{{ route('platform.marketplaces.destroy', $kind) }}" data-confirm="{{ $market['shops'] ? $shops.($market['shops'] === 1 ? ' gets' : ' get').' no stock any more, and no orders are read there, until you enter the same keys again. New ones work by file.' : 'Nobody is connected through it now. Your customers can use files again.' }}" data-confirm-title="Delete the keys of {{ $market['label'] }}?" data-confirm-danger data-confirm-ok-label="Delete the keys">@csrf @method('DELETE')<button class="btn btn--ghost">Delete the keys</button></form>
+                            <form method="POST" action="{{ route('platform.marketplaces.destroy', $kind) }}" data-confirm="{{ $market['shops'] ? $shops.($market['shops'] === 1 ? ' gets' : ' get').' no stock any more, and no orders are read there, until you enter the same keys again. New ones work '.($byStore ? 'with their own keys.' : 'by file.') : 'Nobody is connected through it now. Your customers can use '.($byStore ? 'their own keys' : 'files').' again.' }}" data-confirm-title="Delete the keys of {{ $market['label'] }}?" data-confirm-danger data-confirm-ok-label="Delete the keys">@csrf @method('DELETE')<button class="btn btn--ghost">Delete the keys</button></form>
                         @endif
                     </div>
                     <section id="keys-{{ $kind }}" data-job="Keys of your {{ $market['label'] }} app" data-job-note="Stored encrypted. Nobody can read them again" @if ($wrong === $kind) data-job-open @endif>
@@ -84,17 +94,24 @@
                                 @php($secret = $field['secret'] ?? false)
                                 <div class="field">
                                     <label class="label" for="{{ $kind }}-{{ $name }}">{{ $field['label'] }}</label>
-                                    <input class="input" id="{{ $kind }}-{{ $name }}" name="{{ $name }}" type="{{ $secret ? 'password' : 'text' }}" @unless ($secret) value="{{ $wrong === $kind ? old($name) : ($market['saved'][$name] ?? '') }}" @endunless maxlength="500" autocomplete="{{ $secret ? 'new-password' : 'off' }}" spellcheck="false" @required(! ($secret && $market['ready'])) data-miss="Copy it from your app at {{ $market['label'] }}" @if ($wrong === $kind && $errors->has($name)) aria-invalid="true" @endif>
+                                    <input class="input" id="{{ $kind }}-{{ $name }}" name="{{ $name }}" type="{{ $secret ? 'password' : 'text' }}" @unless ($secret) value="{{ $wrong === $kind ? old($name) : ($market['saved'][$name] ?? '') }}" @endunless maxlength="500" autocomplete="{{ $secret ? 'new-password' : 'off' }}" spellcheck="false" @required(! ($secret && $market['ready']) && ! ($field['optional'] ?? false)) data-miss="Copy it from your app at {{ $market['label'] }}" @if ($wrong === $kind && $errors->has($name)) aria-invalid="true" @endif>
                                     @if ($secret && $market['ready'])<p class="hint">Saved. Leave it empty to keep it.</p>@elseif (isset($field['hint']))<p class="hint">{{ $field['hint'] }}</p>@endif
                                 </div>
                             @endforeach
+                            @php($open = $wrong === $kind ? (bool) old('open') : $market['open'])
+                            @if ($byStore)
+                            <fieldset class="inv-choice"><legend class="label" style="margin-bottom:10px">What do your customers see when they connect Shopify?</legend>
+                                <label class="check"><input type="radio" name="open" value="0" @checked(! $open)><span>The form for their own keys<span class="hint">Until Shopify has approved your app. Stores that install it connect through it already, and you can try it.</span></span></label>
+                                <label class="check"><input type="radio" name="open" value="1" @checked($open)><span>The Shopify App Store<span class="hint">Choose this after the approval. It needs the App Store address above.</span></span></label>
+                            </fieldset>
+                            @else
                             <fieldset class="inv-choice"><legend class="label" style="margin-bottom:10px">Who may connect {{ $market['label'] }} directly?</legend>
-                                @php($open = $wrong === $kind ? (bool) old('open') : $market['open'])
                                 <label class="check"><input type="radio" name="open" value="0" @checked(! $open)><span>Only me, to try it<span class="hint">Your customers go on by file.</span></span></label>
                                 <label class="check"><input type="radio" name="open" value="1" @checked($open)><span>All my customers<span class="hint">Choose this after {{ $market['label'] }} has approved the app for other sellers.</span></span></label>
                             </fieldset>
+                            @endif
                             @if ($market['shops'])<p class="hint inv-foot">With the keys of another app, {{ $shops }} would have to sign in again.</p>@endif
-                            <div class="form-actions"><button class="btn">{{ $market['ready'] ? 'Save' : ($kind === 'walmart' ? 'Save the keys' : 'Try and save the keys') }}</button></div>
+                            <div class="form-actions"><button class="btn">{{ $market['ready'] ? 'Save' : (in_array($kind, ['walmart', 'shopify'], true) ? 'Save the keys' : 'Try and save the keys') }}</button></div>
                         </form>
                     </section>
                 </div>

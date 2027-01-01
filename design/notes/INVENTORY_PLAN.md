@@ -31,7 +31,7 @@ starts **off** for everybody until the platform owner switches it on. These part
 
 | Marketplace | How | What the seller needs |
 |---|---|---|
-| Shopify | API (GraphQL 2026-10) | An app from Shopify's Dev Dashboard in the same organisation (client ID and secret), or an older admin token. New admin tokens can no longer be made. |
+| Shopify | API (GraphQL 2026-10) | Our app from the Shopify App Store, once it is approved (see "Shopify through our own app"). Until then an app from Shopify's Dev Dashboard in the same organisation (client ID and secret), or an older admin token. New admin tokens can no longer be made. |
 | WooCommerce | API (REST v3) | A read/write key from WooCommerce → Settings → Advanced → REST API |
 | Amazon | API (Listings Items 2021-08-01, Orders 2026-01-01) | A private app in Seller Central: seller ID, client ID, secret, refresh token. The old Orders v0 is removed on 27 March 2027, so it is not used. |
 | Flipkart | API (Marketplace Seller v3) | App ID and secret from Seller Dashboard → Manage Profile → Developer Access |
@@ -139,6 +139,41 @@ checked; the connection and the name of the account go. The verification token c
 - Etsy: is 0 taken for one variation while others have stock; is the price in an order for one piece.
 - Walmart: does the number drop when an order ships; is the charge for one piece or the whole line; what WFS answers for a seller who is not in it.
 
+## Shopify through our own app
+
+Shopify wants one public app for a tool that many stores use. Sellers then need no keys and no developer account. Their own keys go on
+working beside it, and a store with keys changes over by installing the app: same connection, same listings.
+
+**Shopify's rules that shaped it** (App Store requirements, read on 1 January 2027)
+
+- An installation starts at Shopify. We never ask for a store address, and Shopify's "Agree" page comes before any page of ours.
+  So `/inventory/shopify` (the App URL) is public, checks Shopify's signature and goes straight on to "Agree".
+- Who is not signed in here signs in or signs up after that. Until then only the name of the store is kept, in the session, and no
+  access to it. Then the way through Shopify is taken once more. Who has several inventories chooses one.
+- Access lives one hour and is renewed with a refresh token of 90 days. Each renewal gives a new refresh token and ends the older ones, so
+  only one process at a time may renew (`Shopify::alone`), and it looks first whether somebody else has done it.
+- Shopify lets the app in only from the addresses on its IP allowlist. A 403 is therefore our fault, not the seller's.
+
+**Notices** (`/webhooks/shopify`, `ShopifyNotices`, done by the job `HandleShopifyNotice`): the signature is checked, the answer goes out at once.
+
+| Notice | What happens |
+|---|---|
+| `app/uninstalled` | We ask Shopify first: it may be installed again already. If not, the keys go and the seller is told. |
+| `shop/redact` (48 hours later) | Listings, orders, name and address of the store go, also when it was disconnected here before. The seller's products, stock and its steps stay, without order, price and note. |
+| `customers/redact` | We keep nothing about buyers. The number of the named orders becomes "Erased". Shopify's ID of the order stays, or a changed order would be counted twice. |
+| `customers/data_request` | The owners and admins get an email with what we keep about those orders, to answer the buyer. |
+
+**"Open" means something else here:** it decides only what our own pages show, the App Store or the form for keys. Who may install the app is
+decided by Shopify, so a store that comes from there is let in before that too (development stores, and Shopify's reviewers).
+
+**Still to do:** billing through Shopify. Shopify requires it for stores that come through its App Store and pay, so it has to be there before the
+app is sent in with paid plans. Also open: a review may ask for an embedded app (inside the Shopify admin); ours opens on our own site.
+
+**To confirm in the first trial** (the official pages do not say)
+
+- Shopify: what exactly it sends to the App URL after an installation; whether "Agree" is skipped the second time; whether the command that sends the
+  settings file works in a folder with nothing else in it.
+
 ## Own stores
 
 A store keeps its stock in its own schema, because checkout must lock it. The two sides cannot share one
@@ -208,6 +243,7 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 | The platform's own apps and their keys | `app/Services/Inventory/MarketplaceApps.php`, `app/Http/Controllers/PlatformMarketplacesController.php` |
 | Signing in at a marketplace | `app/Http/Controllers/InventorySignInController.php` |
 | Notices of closed eBay accounts | `app/Services/Inventory/EbayNotices.php` |
+| Installing our Shopify app, and Shopify's notices | `app/Http/Controllers/ShopifySignInController.php`, `app/Services/Inventory/ShopifyNotices.php` |
 | Stock and order files | `app/Services/Inventory/StockFiles.php`, `app/Support/XlsxFile.php` |
 | Downloads as Excel or CSV | `app/Services/Inventory/SheetDownload.php`, `app/Support/XlsxWriter.php` |
 | Places, bundles, purchase orders | `app/Services/Inventory/Places.php`, `Bundles.php`, `Purchases.php` |

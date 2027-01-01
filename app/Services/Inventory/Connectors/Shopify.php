@@ -7,16 +7,172 @@ namespace App\Services\Inventory\Connectors;
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Order;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
-/** Shopify's GraphQL Admin API. Stock is set at one location, as "available". */
-final class Shopify extends HttpConnector
+/**
+ * Shopify's GraphQL Admin API. Stock is set at one location, as "available". A store comes in one of two ways: its owner
+ * installs our own app from the Shopify App Store (ShopifySignInController), or enters the keys of an app they made for
+ * their own store.
+ */
+final class Shopify extends SignInConnector
 {
+    /** What our app asks for. A "write" right includes the "read" right of the same name. */
+    public const SCOPES = ['read_products', 'write_inventory', 'read_locations', 'read_orders'];
+
+    protected function kind(): string
+    {
+        return 'shopify';
+    }
+
     protected function label(): string
     {
         return 'Shopify';
     }
+
+    /** Through our own app; otherwise with keys of the seller's own. */
+    private static function byApp(Channel $channel): bool
+    {
+        return array_intersect_key($channel->credentials ?? [], ['client_id' => true, 'admin_token' => true]) === [];
+    }
+
+    // ---- Signing in through our own app -------------------------------------------------------
+
+    public static function isShop(mixed $shop): bool
+    {
+        return is_string($shop) && preg_match('/^[a-z0-9][a-z0-9-]{0,80}\.myshopify\.com$/D', $shop) === 1;
+    }
+
+    /**
+     * Did Shopify write this address? It signs everything in it with the secret of our app.
+     *
+     * @return array<string, string>|null what the address says, null when it is not from Shopify
+     */
+    public function signed(string $query): ?array
+    {
+        parse_str($query, $given);
+        $mark = $given['hmac'] ?? null;
+        unset($given['hmac'], $given['signature']);
+        if (! is_string($mark) || array_filter($given, 'is_array') !== []) {
+            return null;
+        }
+        ksort($given, SORT_STRING);
+        $right = hash_equals(hash_hmac('sha256', http_build_query($given, '', '&', PHP_QUERY_RFC3986), $this->app()['client_secret']), $mark);
+
+        return $right && self::isShop($given['shop'] ?? null) ? $given : null;
+    }
+
+    /** @param  string  $shop  the store; it always comes from Shopify, sellers are never asked for it */
+    public function signInUrl(string $state, string $proof, string $back, string $shop = ''): string
+    {
+        if (! self::isShop($shop)) {
+            throw ConnectorFailed::refused('Open the app in your Shopify admin. You come back here from there.');
+        }
+
+        return 'https://'.$shop.'/admin/oauth/authorize?'.http_build_query(['client_id' => $this->app()['client_id'], 'scope' => implode(',', self::SCOPES), 'redirect_uri' => $back, 'state' => $state], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /** @param  array<string, mixed>  $answer  as signed() gave it */
+    public function access(array $answer, string $proof, string $back): array
+    {
+        $shop = self::isShop($answer['shop'] ?? null) ? $answer['shop'] : throw ConnectorFailed::refused('This is not a Shopify store address.');
+        // expiring: from public apps Shopify takes only tokens that end and are renewed.
+        $given = $this->tokens(fn (): Response => $this->tokenAddress($shop, ['code' => (string) ($answer['code'] ?? ''), 'expiring' => 1]));
+        $scopes = explode(',', str_replace(' ', '', (string) $given->json('scope')));
+        $missing = array_filter(self::SCOPES, static fn (string $s): bool => ! in_array($s, $scopes, true) && ! in_array(str_replace('read_', 'write_', $s), $scopes, true));
+        if ($missing !== []) {
+            throw ConnectorFailed::refused('Shopify did not give every right that is needed ('.implode(', ', $missing).'). Open the app in Shopify again and agree to all of them.');
+        }
+        if (! is_string($given->json('refresh_token')) || $given->json('refresh_token') === '') {
+            throw ConnectorFailed::refused('Shopify gave no lasting access. Open the app in Shopify again.');
+        }
+
+        return ['credentials' => ['shop' => $shop, 'refresh_token' => $given->json('refresh_token')], 'token' => (string) $given->json('access_token'), 'seconds' => (int) $given->json('expires_in', 3600)];
+    }
+
+    /**
+     * Only one process at a time may get new access to a store: with every new one Shopify ends the older refresh tokens.
+     *
+     * @template T
+     *
+     * @param  callable(): T  $do  has to save what it got
+     * @return T
+     *
+     * @throws ConnectorFailed
+     */
+    public function alone(string $shop, callable $do): mixed
+    {
+        try {
+            return Cache::lock('shopify-access.'.$shop, 90)->block(25, $do);
+        } catch (LockTimeoutException) {
+            throw ConnectorFailed::later('We are signing in to this store at Shopify already. Try again in a minute.');
+        }
+    }
+
+    /** A token lives an hour. @return array{0: string, 1: int} */
+    private function renew(Channel $channel): array
+    {
+        if (! $channel->exists) {
+            // Access that is being tried right after the sign-in, which holds the lock already. When it is refused, newer access will not help.
+            throw ConnectorFailed::keys($this->shutOut());
+        }
+
+        return $this->alone($this->shop($channel), function () use ($channel): array {
+            $now = Channel::query()->connected()->find($channel->id, ['id', 'credentials', 'access_token', 'token_expires_at']);
+            if ($now && $now->access_token && $now->access_token !== $channel->access_token && $now->token_expires_at?->subMinute()->isFuture()) {
+                // Renewed while we waited, or the owner opened the app in Shopify. What is saved counts, so nothing is written here.
+                $channel->forceFill(['credentials' => $now->credentials, 'access_token' => $now->access_token, 'token_expires_at' => $now->token_expires_at])->syncOriginalAttributes(['credentials', 'access_token', 'token_expires_at']);
+
+                return [$now->access_token, (int) now()->diffInSeconds($now->token_expires_at)];
+            }
+            $keys = ($now ?? $channel)->credentials;
+            if (empty($keys['refresh_token'])) {
+                throw ConnectorFailed::keys($this->shutOut());
+            }
+            $given = $this->tokens(fn (): Response => $this->tokenAddress($this->shop($channel), ['grant_type' => 'refresh_token', 'refresh_token' => $keys['refresh_token']]));
+            [$token, $seconds] = [(string) $given->json('access_token'), (int) $given->json('expires_in', 3600)];
+            // The old refresh token ends only when the new one is used, so nothing is lost when this answer does not reach us.
+            $channel->fill(['credentials' => ['refresh_token' => (string) ($given->json('refresh_token') ?: $keys['refresh_token'])] + $keys, 'access_token' => $token, 'token_expires_at' => now()->addSeconds(max(60, $seconds))])->save();
+
+            return [$token, $seconds];
+        });
+    }
+
+    private function tokenAddress(string $shop, array $form): Response
+    {
+        $app = $this->app();
+
+        return $this->http()->asForm()->post('https://'.$shop.'/admin/oauth/access_token', ['client_id' => $app['client_id'], 'client_secret' => $app['client_secret']] + $form);
+    }
+
+    protected function withToken(Channel $channel, callable $ask): Response
+    {
+        if (! self::byApp($channel)) {
+            return HttpConnector::withToken($channel, $ask);
+        }
+        try {
+            return parent::withToken($channel, $ask);
+        } catch (ConnectorFailed $e) {
+            throw $e->why === ConnectorFailed::KEYS ? ConnectorFailed::keys('Shopify does not let us in to this store any more. Sign in again, or open the app in your Shopify admin.') : $e;
+        }
+    }
+
+    protected function shutOut(): string
+    {
+        return HttpConnector::shutOut();
+    }
+
+    /** Shopify turned our app away, not this seller: the platform owner is told, and the seller has nothing to do. */
+    private function ours(string $message): ConnectorFailed
+    {
+        $this->apps->refused('shopify');
+
+        return ConnectorFailed::later($message.' That is ours to fix: we try again by ourselves.');
+    }
+
+    // ---- The store ----------------------------------------------------------------------------
 
     public function check(Channel $channel): array
     {
@@ -28,7 +184,7 @@ final class Shopify extends HttpConnector
         }
 
         return ['name' => (string) $data['shop']['name'], 'account' => $this->shop($channel), 'settings' => [
-            'location_id' => $location['id'], 'location_name' => $location['name'], 'locations' => $locations->pluck('name', 'id')->all(), 'currency' => $data['shop']['currencyCode'] ?? 'INR',
+            'by_app' => self::byApp($channel), 'location_id' => $location['id'], 'location_name' => $location['name'], 'locations' => $locations->pluck('name', 'id')->all(), 'currency' => $data['shop']['currencyCode'] ?? 'INR',
         ]];
     }
 
@@ -140,6 +296,9 @@ final class Shopify extends HttpConnector
 
     protected function newToken(Channel $channel): array
     {
+        if (self::byApp($channel)) {
+            return $this->renew($channel);
+        }
         $keys = $channel->credentials;
         if (! empty($keys['admin_token'])) {
             return [$keys['admin_token'], 86400 * 365];
@@ -155,10 +314,18 @@ final class Shopify extends HttpConnector
     private function query(Channel $channel, string $query, array $variables = []): array
     {
         $url = 'https://'.$this->shop($channel).'/admin/api/'.config('inventory.shopify.version').'/graphql.json';
-        $answer = $this->withToken($channel, fn (string $token): Response => $this->http()->withHeaders(['X-Shopify-Access-Token' => $token])
-            ->post($url, ['query' => $query] + ($variables === [] ? [] : ['variables' => $variables])));
+        $byApp = self::byApp($channel);
+        $answer = $this->withToken($channel, function (string $token) use ($url, $query, $variables, $byApp): Response {
+            $answer = $this->http()->withHeaders(['X-Shopify-Access-Token' => $token])->post($url, ['query' => $query] + ($variables === [] ? [] : ['variables' => $variables]));
+
+            // Shopify lets a public app in only from the addresses on its IP allowlist.
+            return $byApp && $answer->status() === 403 ? throw $this->ours('Shopify does not let this platform in right now.') : $answer;
+        });
         $error = $answer->json('errors.0') ?? (is_string($answer->json('errors')) ? ['message' => $answer->json('errors')] : null);
         if ($error !== null) {
+            if ($byApp && str_contains((string) ($error['message'] ?? ''), 'not approved to access')) {
+                throw $this->ours('Shopify has not allowed this platform to read orders yet.');
+            }
             throw match ($error['extensions']['code'] ?? '') {
                 'THROTTLED' => ConnectorFailed::later('Shopify asked us to slow down.', 10),
                 'ACCESS_DENIED' => ConnectorFailed::keys('The Shopify app lacks a permission: '.Str::limit((string) ($error['message'] ?? ''), 200)),
@@ -171,9 +338,9 @@ final class Shopify extends HttpConnector
 
     private function shop(Channel $channel): string
     {
-        $shop = strtolower((string) ($channel->credentials['shop'] ?? ''));
+        $shop = strtolower((string) ($channel->credentials['shop'] ?? $channel->setting('account', '')));
 
         // The keys go to this address: never anywhere else than a Shopify store.
-        return preg_match('/^[a-z0-9][a-z0-9-]{0,80}\.myshopify\.com$/', $shop) ? $shop : throw ConnectorFailed::refused('This is not a Shopify store address.');
+        return self::isShop($shop) ? $shop : throw ConnectorFailed::refused('This is not a Shopify store address.');
     }
 }

@@ -233,7 +233,9 @@ final class Channels
     public function disconnect(Channel $channel): void
     {
         $channel->listings()->delete();
-        $channel->update(['removed_at' => now(), 'credentials' => null, 'access_token' => null, 'token_expires_at' => null, 'status' => Channel::PAUSED, 'last_error' => null, 'settings' => null]);
+        // Shopify tells us later to erase what we know about a store, so its address stays until then (ShopifyNotices).
+        $channel->update(['removed_at' => now(), 'credentials' => null, 'access_token' => null, 'token_expires_at' => null, 'status' => Channel::PAUSED, 'last_error' => null,
+            'settings' => $channel->setting('by_app') === true ? ['account' => $channel->setting('account'), 'by_app' => true] : null]);
     }
 
     // ---- Linking ------------------------------------------------------------------------------
