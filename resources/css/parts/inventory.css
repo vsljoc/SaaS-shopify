@@ -113,3 +113,8 @@
   .rep--lines .rep__row + .rep__row { padding-top: 14px; border-top: 1px solid var(--edge); }
   .inv-tick { width: auto; }
 }
+
+/* Platform → Marketplace apps: the steps to an approved app. */
+.market-guide__open { cursor: pointer; font: 600 15px/1.4 var(--font-ui); }
+.market-guide { margin: 16px 0 24px; padding-left: 20px; display: grid; gap: 14px; max-width: 68ch; }
+.market-guide p { margin: 2px 0 0; color: var(--muted); }

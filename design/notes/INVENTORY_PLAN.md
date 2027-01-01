@@ -24,7 +24,8 @@ starts **off** for everybody until the platform owner switches it on. These part
 | 4. By file | Meesho, Myntra and others: fill in their stock sheet, read their order file | built (CSV and Excel) |
 | 5. Analytics | Sales by channel and product, days of stock left, when to reorder and how many, slow and fast sellers, profit | built |
 | 6. More control | Several warehouses, bundles and packs, purchase orders, low-stock emails, XLSX sheets | built |
-| 7. More direct connections | eBay, Etsy, Walmart; Meesho, Myntra and others once they grant API access | later, each needs its own approval |
+| 7. More direct connections | Sellers sign in at eBay, Etsy and Walmart instead of copying keys | built; by file until the platform owner's app is approved there, then a trial |
+| Later | Meesho, Myntra and others | once they grant API access |
 
 ## Which marketplaces connect how (checked 31 December 2026)
 
@@ -36,10 +37,13 @@ starts **off** for everybody until the platform owner switches it on. These part
 | Flipkart | API (Marketplace Seller v3) | App ID and secret from Seller Dashboard → Manage Profile → Developer Access |
 | Meesho, JioMart, AJIO, Nykaa, Tata CLiQ | File | No open seller API found |
 | Myntra, Snapdeal | File | An API exists for approved partners only |
-| eBay, Etsy, Walmart | File for now | APIs exist; Etsy reviews apps that serve several sellers by hand |
+| eBay | API (GraphQL Listing API, Fulfillment API), sign-in | Only their eBay account. The platform owner's app must be approved first. Until then by file. |
+| Etsy | API (Open API v3), sign-in | The same, with their Etsy account |
+| Walmart (US) | API (Marketplace), sign-in | The same, with their Seller Center account |
 
 Not stated in the official pages, so the first real trial must confirm it: the host of Flipkart's listing calls
-(set in `config/inventory.php`), and Amazon's `DEFAULT` channel for ordinary merchant stock.
+(set in `config/inventory.php`), and Amazon's `DEFAULT` channel for ordinary merchant stock. For eBay, Etsy and Walmart see
+"To confirm in the first trial" below.
 
 ## Rules that keep the numbers right
 
@@ -93,6 +97,47 @@ Not stated in the official pages, so the first real trial must confirm it: the h
   A stock column made of formulas is refused with words, and so are old .xls files, broken files and files with outside references.
 - Our lists are written as text and numbers, never as formulas.
 - Checked with Excel 2010: it opens both kinds without repairing anything.
+
+## Marketplaces where the seller signs in
+
+eBay, Etsy and Walmart give no keys to sellers. One app of the platform works for all of them, and each seller allows it once.
+
+**The platform owner's side** (`MarketplaceApps`, Platform → Marketplace apps)
+
+- The page holds the steps to get each app approved, the addresses to copy, and the keys. Keys are stored encrypted and never shown.
+  eBay's and Etsy's are tried before they are saved; Walmart has no way to try them alone.
+- No keys: the marketplace works by file, as before. "Only me": only the platform owner can connect, to try it. "All my customers": everybody.
+- The switch in Sidebar & tools comes on top: while it is off, the marketplace is not there at all.
+- When a marketplace refuses the app itself, the sellers' connections wait and the page says it. It is not the sellers' fault, so they are not asked to sign in again.
+
+| | Approval | Until then |
+|---|---|---|
+| eBay | Developer account, Production keys. They work only after eBay could reach our address for closed accounts. Later "Application Growth Check" for more calls a day. | nothing works |
+| Etsy | The app is approved by hand, then "Commercial Access" for other sellers | the owner's own shop |
+| Walmart | Solution provider: form, contract (about 3 to 5 weeks), app in the Solution Provider Center, a demo | nothing works |
+
+**The seller's side** (`InventorySignInController`, `SignInConnector`)
+
+- They go to the marketplace, sign in and agree, and come back to "Compare, then start". We never see a password.
+- A sign-in is good for 20 minutes, in the browser it was started in, and only once. Signing in again must be with the same account.
+- Who keeps the same marketplace by file is told what to do first. An order counted there is not counted a second time.
+
+**What is special at each**
+
+| | |
+|---|---|
+| eBay | Fixed-price listings only; each may be changed 250 times a day. Without its "out-of-stock" setting eBay **ends** a sold-out listing, so a connection cannot start before it is on (one button). Listings made through the Inventory API are changed there. A hidden sold-out listing is kept for 90 days. |
+| Etsy | No 0 for a whole listing: we take it off sale and put it back when there is stock. A listing that sold out at Etsy itself is not put back, because Etsy takes a fee for that. Each refresh token works once. The trademark sentence has to be seen. |
+| Walmart | One warehouse is set. Its number includes pieces ordered but not shipped yet, so those are added. Items Walmart ships itself (WFS) are left alone. Stock at other warehouses is only pointed out. |
+
+**Closed eBay accounts** (`EbayNotices`, `/webhooks/ebay-account-deletion`): eBay tells every app, and wants the data deleted. The signature is
+checked; the connection and the name of the account go. The verification token comes from `APP_KEY`: with a new `APP_KEY` enter the new token at eBay.
+
+**To confirm in the first trial** (the official pages do not say)
+
+- eBay: are sold-out listings still in the list; two variation listings with the same SKU; do we get all the rights we ask for.
+- Etsy: is 0 taken for one variation while others have stock; is the price in an order for one piece.
+- Walmart: does the number drop when an order ships; is the charge for one piece or the whole line; what WFS answers for a seller who is not in it.
 
 ## Own stores
 
@@ -160,6 +205,9 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 | Own stores | `app/Services/Inventory/SiteStock.php`, `app/Repositories/StockChangeRepository.php` |
 | Connections, sending, order pickup, retries | `app/Services/Inventory/ChannelSync.php`, `Channels.php` |
 | One class per marketplace API | `app/Services/Inventory/Connectors/` |
+| The platform's own apps and their keys | `app/Services/Inventory/MarketplaceApps.php`, `app/Http/Controllers/PlatformMarketplacesController.php` |
+| Signing in at a marketplace | `app/Http/Controllers/InventorySignInController.php` |
+| Notices of closed eBay accounts | `app/Services/Inventory/EbayNotices.php` |
 | Stock and order files | `app/Services/Inventory/StockFiles.php`, `app/Support/XlsxFile.php` |
 | Downloads as Excel or CSV | `app/Services/Inventory/SheetDownload.php`, `app/Support/XlsxWriter.php` |
 | Places, bundles, purchase orders | `app/Services/Inventory/Places.php`, `Bundles.php`, `Purchases.php` |
@@ -169,4 +217,5 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 | Every five minutes, and every morning | `inventory:sync`, `inventory:low-stock` in `routes/console.php` |
 
 **Adding a marketplace:** add it to `MarketplaceCatalog`, add its switch `inventory.<kind>` to `ToolCatalog`, and for
-a direct connection write one `Connector`. A test fails while one of the first two is missing.
+a direct connection write one `Connector` (a `SignInConnector` where sellers sign in; then also its fields in `MarketplaceApps` and its
+steps on the page "Marketplace apps"). A test fails while one of the first two is missing.

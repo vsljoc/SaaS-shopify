@@ -44,7 +44,7 @@ final class Screens
                 'See your warehouses and what is there' => 'inventory.places.index', 'Move stock to another warehouse' => 'inventory.places.index#move', 'See what to order again' => 'inventory.reorder', 'See what sells where' => 'inventory.analytics', 'Set how long new stock takes to arrive' => 'inventory.reorder#times',
                 'See every change of stock' => 'inventory.history', 'See orders from all channels' => 'inventory.orders']],
         'marketplaces' => ['area' => 'sell', 'label' => 'Marketplaces', 'icon' => 'globe', 'route' => 'inventory.channels.index', 'tool' => 'inventory', 'on' => ['inventory.channels.*'], 'nav' => 'inventory-channels',
-            'rule' => 'Nothing is sent to a marketplace before you have checked the numbers and pressed start', 'words' => 'amazon flipkart shopify woocommerce meesho myntra channels',
+            'rule' => 'Nothing is sent to a marketplace before you have checked the numbers and pressed start', 'words' => 'amazon flipkart shopify woocommerce ebay etsy walmart meesho myntra channels',
             'jobs' => ['Connect a marketplace' => 'inventory.channels.index#connect']],
         'orders' => ['area' => 'sell', 'icon' => 'orders', 'route' => 'admin.orders.index', 'tool' => 'orders', 'of' => 'store', 'on' => ['admin.orders.*'],
             'rule' => 'An order that waits for an online payment can’t be shipped before it is paid', 'words' => 'sales ship parcel tracking'],
@@ -98,6 +98,8 @@ final class Screens
         'payouts' => ['area' => 'owner', 'label' => 'Wallet review', 'icon' => 'payments', 'route' => 'platform.wallet.index', 'on' => ['platform.wallet.*'], 'nav' => 'wallet', 'can' => 'manage-billing-catalog', 'words' => 'withdrawals payouts approve'],
         'templates' => ['area' => 'owner', 'label' => 'Templates', 'icon' => 'templates', 'route' => 'platform.templates.index', 'on' => ['platform.templates.*', 'platform.template-categories.*'], 'can' => 'manage-templates', 'words' => 'gallery looks', 'jobs' => ['Add a template' => 'platform.templates.create']],
         'providers' => ['area' => 'owner', 'label' => 'AI providers & credits', 'icon' => 'spark', 'route' => 'platform.ai.index', 'on' => ['platform.ai.*', 'platform.editor-ai.*'], 'nav' => 'editor-ai', 'can' => 'super', 'words' => 'models keys openai'],
+        'market-apps' => ['area' => 'owner', 'label' => 'Marketplace apps', 'icon' => 'globe', 'route' => 'platform.marketplaces', 'on' => ['platform.marketplaces', 'platform.marketplaces.*'], 'can' => 'super',
+            'rule' => 'Nobody can read saved keys again, and a marketplace without keys works by file', 'words' => 'ebay etsy walmart keys approval developer app'],
         'couriers' => ['area' => 'owner', 'label' => 'Platform shipping', 'icon' => 'shipping', 'route' => 'platform.shipping', 'on' => ['platform.shipping', 'platform.shipping.*'], 'nav' => 'shipping', 'can' => 'manage-templates', 'words' => 'courier rates'],
     ];
 

@@ -36,7 +36,7 @@ final class CheckBeforeSaving
         'inventory.bundles.store', 'inventory.bundles.update', 'inventory.places.store', 'inventory.places.update', 'inventory.places.carry', 'inventory.channels.place',
         'inventory.purchases.store', 'inventory.purchases.update', 'inventory.purchases.order', 'inventory.purchases.receive', 'inventory.suppliers.update',
         'wallet.deposit', 'wallet.withdraw', 'sites.email.update', 'admin.payment-settings.cod',
-        'platform.shipping.update', 'platform.wallet.fee',
+        'platform.shipping.update', 'platform.wallet.fee', 'platform.marketplaces.update',
         'platform.ai.models.store', 'platform.ai.models.update', 'platform.ai.overrides.store', 'platform.ai.grants', 'platform.ai.purchase-settings',
     ];
 

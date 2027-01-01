@@ -8,6 +8,7 @@ use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
 use App\Models\Inventory\Listing;
 use App\Models\Inventory\Order;
+use App\Platform\MarketplaceCatalog;
 use App\Support\XlsxFile;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
@@ -25,15 +26,15 @@ final class StockFiles
     /** The names of the columns stand somewhere in these first rows. */
     private const TOP = 15;
 
-    private const SKU = ['sku', 'seller sku', 'seller sku code', 'sku id', 'sku code', 'seller sku id', 'supplier sku', 'style id', 'product sku', 'item sku', 'skuid', 'vendor sku'];
+    private const SKU = ['sku', 'seller sku', 'seller sku code', 'sku id', 'sku code', 'seller sku id', 'supplier sku', 'style id', 'product sku', 'item sku', 'skuid', 'vendor sku', 'custom label', 'custom label sku'];
     private const STOCK = ['stock', 'inventory', 'quantity', 'qty', 'available stock', 'your stock count', 'stock count', 'stock quantity', 'available quantity', 'inventory count', 'new stock', 'updated stock', 'inventory quantity'];
     private const ORDER = [
-        'id' => ['order id', 'sub order no', 'sub order number', 'suborder number', 'suborder id', 'order number', 'order no', 'order release id', 'order item id', 'orderid'],
+        'id' => ['order id', 'sub order no', 'sub order number', 'suborder number', 'suborder id', 'order number', 'order no', 'order release id', 'order item id', 'orderid', 'po', 'purchase order id'],
         'quantity' => ['quantity', 'qty', 'item quantity', 'units', 'ordered quantity'],
-        'price' => ['price', 'selling price', 'item price', 'unit price', 'supplier discounted price', 'supplier discounted price incl gst and commision', 'final amount', 'mrp'],
-        'date' => ['order date', 'ordered on', 'date', 'order created date', 'created on', 'purchase date'],
+        'price' => ['price', 'selling price', 'item price', 'unit price', 'supplier discounted price', 'supplier discounted price incl gst and commision', 'final amount', 'mrp', 'sold for', 'item cost'],
+        'date' => ['order date', 'ordered on', 'date', 'order created date', 'created on', 'purchase date', 'sale date'],
         'status' => ['status', 'order status', 'reason for credit entry', 'order item status'],
-        'title' => ['product name', 'product', 'title', 'item name', 'product title'],
+        'title' => ['product name', 'product', 'title', 'item name', 'product title', 'item title', 'item description'],
     ];
 
     public function __construct(private readonly StockBook $book, private readonly OrderBook $orders, private readonly ChannelSync $sync) {}
@@ -128,13 +129,22 @@ final class StockFiles
             }
             $id = $cell('id');
             $status = $this->status($cell('status'));
-            $orders[$id] ??= ['id' => $id, 'number' => $id, 'status' => $status, 'currency' => 'INR', 'ordered_at' => $this->date($cell('date')), 'lines' => []];
+            $orders[$id] ??= ['id' => $id, 'number' => $id, 'status' => $status, 'currency' => $this->currency($channel, $cell('price')), 'ordered_at' => $this->date($cell('date')), 'lines' => []];
             $line = $id.'|'.mb_strtolower($cell('sku'));
             // The same SKU twice in one order is one line with both quantities.
             $orders[$id]['lines'][$line] = ['id' => mb_strtolower($cell('sku')), 'sku' => $cell('sku'), 'title' => $cell('title'), 'status' => $status,
                 'quantity' => ($orders[$id]['lines'][$line]['quantity'] ?? 0) + $quantity, 'price_minor' => (int) round($this->number($cell('price')) * 100)];
         }
         $result = ['new' => 0, 'known' => 0, 'early' => 0, 'unknown' => [], 'skipped' => $skipped];
+        // Whoever moved from files to a direct connection may still have orders in the file that came in by themselves.
+        $there = Order::query()->where('counted', true)->whereIn('channel_id', Channel::query()->where('workspace_id', $channel->workspace_id)->where('kind', $channel->kind)->whereKeyNot($channel->id)
+            ->whereIn('kind', MarketplaceCatalog::bySignIn())->select('id'));
+        foreach (array_chunk(array_map('strval', array_keys($orders)), 5000) as $ids) {
+            foreach ((clone $there)->whereIn('external_id', $ids)->pluck('external_id') as $id) {
+                unset($orders[$id]);
+                $result['known']++;
+            }
+        }
         foreach ($orders as $order) {
             $order['lines'] = array_values($order['lines']);
             $done = $this->orders->record($channel, $order);
@@ -155,6 +165,18 @@ final class StockFiles
     private function number(string $text): float
     {
         return preg_match('/-?\d+(\.\d+)?/', str_replace(',', '', $text), $m) === 1 ? (float) $m[0] : 0.0;
+    }
+
+    /** The sign at the price; without one the money most sellers there are paid in. */
+    private function currency(Channel $channel, string $price): string
+    {
+        foreach (['₹' => 'INR', 'Rs' => 'INR', '£' => 'GBP', '€' => 'EUR', '$' => 'USD'] as $sign => $currency) {
+            if (str_contains($price, $sign)) {
+                return $currency;
+            }
+        }
+
+        return in_array($channel->kind, MarketplaceCatalog::bySignIn(), true) ? 'USD' : 'INR';
     }
 
     /** What this channel may be offered, by the SKU in lower case. @return array<string, int> */

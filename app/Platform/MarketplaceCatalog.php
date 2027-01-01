@@ -8,10 +8,13 @@ namespace App\Platform;
  * The marketplaces a seller can connect to the shared stock. Each has its own switch in ToolCatalog,
  * "inventory.<kind>" (tests/Unit/MarketplaceCatalogTest checks that both lists agree).
  *
- *  by      "api": connected directly (needs a class in Services/Inventory/Connectors); "file": by CSV file
+ *  by      "api": connected directly with the seller's own keys; "signin": connected directly, the seller signs in at the
+ *          marketplace and our own app there does the work (both need a class in Services/Inventory/Connectors);
+ *          "file": by Excel or CSV file. Until our app is set up, "signin" works by file too (MarketplaceApps::ready).
  *  about   one line under its name
  *  every   minutes between two looks for new orders
  *  steps   how the seller gets the keys
+ *  notice  words the marketplace wants to see wherever it is used
  *  fields  what the seller enters: name => label, type (text, password, select), hint, rules
  */
 final class MarketplaceCatalog
@@ -79,9 +82,11 @@ final class MarketplaceCatalog
         'snapdeal' => ['label' => 'Snapdeal', 'by' => 'file'],
         'jiomart' => ['label' => 'JioMart', 'by' => 'file'],
         'tatacliq' => ['label' => 'Tata CLiQ', 'by' => 'file'],
-        'ebay' => ['label' => 'eBay', 'by' => 'file'],
-        'etsy' => ['label' => 'Etsy', 'by' => 'file'],
-        'walmart' => ['label' => 'Walmart', 'by' => 'file'],
+        'ebay' => ['label' => 'eBay', 'by' => 'signin', 'every' => 5, 'about' => 'Your listings with a fixed price. Auctions are left alone.'],
+        // Etsy counts the questions of all our sellers together, so it is asked less often.
+        'etsy' => ['label' => 'Etsy', 'by' => 'signin', 'every' => 10, 'about' => 'Your physical listings, with their variations.',
+            'notice' => 'The term \'Etsy\' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.'],
+        'walmart' => ['label' => 'Walmart', 'by' => 'signin', 'every' => 5, 'about' => 'Walmart.com in the US. Items you ship yourself; stock held by Walmart (WFS) is left alone.'],
         'other' => ['label' => 'Another marketplace or shop', 'by' => 'file'],
     ];
 
@@ -100,6 +105,12 @@ final class MarketplaceCatalog
     public static function byFile(): array
     {
         return array_keys(array_filter(self::LIST, static fn (array $m): bool => $m['by'] === 'file'));
+    }
+
+    /** @return list<string> marketplaces where the seller signs in */
+    public static function bySignIn(): array
+    {
+        return array_keys(array_filter(self::LIST, static fn (array $m): bool => $m['by'] === 'signin'));
     }
 
     /** @return array<string, string> choices of a select field */

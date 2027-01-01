@@ -107,6 +107,17 @@ Route::middleware('central')->group(function () {
         Route::post('/oauth/register', [$signIn, 'register'])->middleware('throttle:20,1,mcp-register')->name('api.mcp.register');
     });
 
+    // eBay tells us here that somebody closed their account. Its signature is the credential; the GET proves that the address is ours.
+    Route::match(['get', 'post'], '/webhooks/ebay-account-deletion', \App\Http\Controllers\EbayAccountDeletionController::class)
+        ->withoutMiddleware([
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            ValidateCsrfToken::class,
+            \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        ])->middleware('throttle:1200,1,ebay-notices')->name('marketplaces.ebay.deletion');
+
     // Payment providers confirm paid bookings here. The signature (the workspace's own webhook secret) is the credential.
     Route::post('/webhooks/calendar-payments/{workspace}', \App\Http\Controllers\CalendarPaymentWebhookController::class)->whereUuid('workspace')
         ->withoutMiddleware([
@@ -279,8 +290,13 @@ Route::middleware('central')->group(function () {
                 Route::post('/store', [\App\Http\Controllers\InventoryChannelController::class, 'connectStore'])->middleware('throttle:10,1,inv-connect')->name('store.connect');
                 Route::get('/connect/{kind}', [\App\Http\Controllers\InventoryChannelController::class, 'create'])->where('kind', '[a-z]+')->name('create');
                 Route::post('/connect/{kind}', [\App\Http\Controllers\InventoryChannelController::class, 'store'])->where('kind', '[a-z]+')->middleware('throttle:10,1,inv-store')->name('store');
+                // The seller signs in at the marketplace and comes back to the second address.
+                Route::get('/sign-in/{kind}/start', [\App\Http\Controllers\InventorySignInController::class, 'start'])->where('kind', '[a-z]+')->middleware('throttle:15,1,inv-sign-in')->name('sign-in');
+                Route::get('/sign-in/{kind}', [\App\Http\Controllers\InventorySignInController::class, 'back'])->where('kind', '[a-z]+')->middleware('throttle:30,1,inv-sign-in.back')->name('sign-in.back');
                 Route::prefix('/{channel}')->whereNumber('channel')->group(function () {
                     Route::get('/', [\App\Http\Controllers\InventoryChannelController::class, 'show'])->name('show');
+                    Route::get('/sign-in', [\App\Http\Controllers\InventorySignInController::class, 'again'])->middleware('throttle:15,1,inv-sign-in.again')->name('sign-in.again');
+                    Route::post('/keep-sold-out', [\App\Http\Controllers\InventoryChannelController::class, 'keepSoldOut'])->middleware('throttle:10,1,inv-keep-sold-out')->name('keep-sold-out');
                     Route::put('/keys', [\App\Http\Controllers\InventoryChannelController::class, 'keys'])->middleware('throttle:10,1,inv-keys')->name('keys');
                     Route::put('/place', [\App\Http\Controllers\InventoryChannelController::class, 'place'])->middleware('throttle:20,1,inv-channel.place')->name('place');
                     Route::post('/start', [\App\Http\Controllers\InventoryChannelController::class, 'start'])->middleware('throttle:10,1,inv-start')->name('start');
@@ -433,6 +449,12 @@ Route::middleware('central')->group(function () {
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {
         Route::get('/platform/tools', [\App\Http\Controllers\PlatformToolsController::class, 'edit'])->name('platform.tools');
         Route::put('/platform/tools', [\App\Http\Controllers\PlatformToolsController::class, 'update'])->middleware('throttle:30,1')->name('platform.tools.update');
+    });
+    // Our own apps at the marketplaces where sellers sign in: their keys, and what to enter there.
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {
+        Route::get('/platform/marketplaces', [\App\Http\Controllers\PlatformMarketplacesController::class, 'index'])->name('platform.marketplaces');
+        Route::put('/platform/marketplaces/{kind}', [\App\Http\Controllers\PlatformMarketplacesController::class, 'update'])->where('kind', '[a-z]+')->middleware('throttle:20,1,market-apps')->name('platform.marketplaces.update');
+        Route::delete('/platform/marketplaces/{kind}', [\App\Http\Controllers\PlatformMarketplacesController::class, 'destroy'])->where('kind', '[a-z]+')->middleware('throttle:10,1,market-apps.destroy')->name('platform.marketplaces.destroy');
     });
     // Studio shipping rate card (stores that choose Studio shipping charge these rates).
     Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {

@@ -3,9 +3,22 @@
 @section('content')
 <div class="page-head"><div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>Connect {{ $market['label'] }}</h1></div></div>
 @include('inventory.partials.nav', ['tab' => 'channels'])
-<div class="sheet cal-sheet" data-job-page="Connect {{ $market['label'] }}" data-job-note="{{ $market['by'] === 'file' ? 'By file: you carry the numbers over' : 'Nothing is sent before you compare and start' }}" data-then="{{ $market['by'] === 'file' ? 'You get a page to fill their stock sheet and take in their orders|Nothing changes at '.$market['label'].' by itself' : 'We try the keys, then read your listings|You compare the numbers and choose whose are right|Only then stock is sent' }}">
-@if ($market['by'] === 'file')
-        <form method="POST" action="{{ route('inventory.channels.store', ['kind' => $kind, 'workspace' => $workspace->id]) }}">@csrf
+<div class="sheet cal-sheet" data-job-page="Connect {{ $market['label'] }}" data-job-note="{{ $way === 'file' ? 'By file: you carry the numbers over' : 'Nothing is sent before you compare and start' }}" data-then="{{ $way === 'file' ? 'You get a page to fill their stock sheet and take in their orders|Nothing changes at '.$market['label'].' by itself' : 'We try the keys, then read your listings|You compare the numbers and choose whose are right|Only then stock is sent' }}">
+@if ($way === 'signin')
+        @if ($files->isNotEmpty())<div class="alert alert--warn" role="note" style="margin-bottom:16px"><x-icon name="alert" /><span>You already keep {{ $files->pluck('name')->join(', ', ' and ') }} by file. If it is the same account: upload its last order file first, connect here, press Start, and then disconnect the one by file.</span></div>@endif
+        <ol class="inv-steps">
+            <li>You go to {{ $market['label'] }} and sign in with the account you sell with.</li>
+            <li>{{ $market['label'] }} asks whether this tool may read your listings and orders and set your stock. Agree.</li>
+            <li>You come back here. We read your listings, you compare the numbers, and only when you press Start stock is sent.</li>
+        </ol>
+        @isset($market['about'])<p class="hint inv-foot">{{ $market['about'] }}</p>@endisset
+        <div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.channels.sign-in', ['kind' => $kind, 'workspace' => $workspace->id]) }}" target="_top">Go to {{ $market['label'] }} and sign in</a></div>
+        <p class="hint inv-foot">We never see your {{ $market['label'] }} password, and we keep no names or addresses of your buyers. @if ($kind !== 'ebay') Signed in there with another account? Sign out of {{ $market['label'] }} first. @endif</p>
+        <p class="hint inv-foot"><a class="link" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id, 'by' => 'file']) }}">Work with files instead</a></p>
+        @isset($market['notice'])<p class="hint inv-foot">{{ $market['notice'] }}</p>@endisset
+@elseif ($way === 'file')
+        @if ($choice)<p class="hint" style="margin-bottom:16px">{{ $market['label'] }} can also be <a class="link" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id]) }}">connected directly</a>. Then stock and orders go by themselves.</p>@endif
+        <form class="inv-form" method="POST" action="{{ route('inventory.channels.store', ['kind' => $kind, 'workspace' => $workspace->id]) }}">@csrf
         <div data-step="How it works">
         <ol class="inv-steps">
             <li>Download the stock sheet from {{ $kind === 'other' ? 'the marketplace' : $market['label'] }}. Upload it here and you get it back with your numbers filled in.</li>
@@ -19,7 +32,7 @@
             <div class="form-actions"><button class="btn">Set up {{ $kind === 'other' ? '' : $market['label'] }}</button></div>
         </form>
 @else
-        <form method="POST" action="{{ route('inventory.channels.store', ['kind' => $kind, 'workspace' => $workspace->id]) }}" autocomplete="off">@csrf
+        <form class="inv-form" method="POST" action="{{ route('inventory.channels.store', ['kind' => $kind, 'workspace' => $workspace->id]) }}" autocomplete="off">@csrf
         <div data-step="Get your keys">
         <ol class="inv-steps">@foreach ($market['steps'] as $step)<li>{{ $step }}</li>@endforeach</ol>
         </div>

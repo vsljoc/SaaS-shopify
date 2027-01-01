@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['nav' => 'inventory'])
 @section('title', 'Stores & marketplaces')
 @section('content')
-<div class="page-head"><div><h1>Inventory</h1><p>Everything that sells from your stock. A sale in one place lowers the number in all of them.</p></div>@if ($markets)<a class="btn" href="#connect">Add a marketplace</a>@endif</div>
+<div class="page-head"><div><h1>Inventory</h1><p>Everything that sells from your stock. A sale in one place lowers the number in all of them.</p></div>@if ($direct || $byFile)<a class="btn" href="#connect">Add a marketplace</a>@endif</div>
 @include('inventory.partials.nav', ['tab' => 'channels'])
 
 @if ($channels->isNotEmpty())
@@ -39,17 +39,16 @@
     @endif
 </section>
 
-@if ($markets)
+@if ($direct || $byFile)
 <section class="sheet cal-sheet" id="connect">
     <h2>Add a marketplace</h2>
-    @foreach (['api' => ['Connected directly', 'Stock is sent and orders are read by themselves, every few minutes.'], 'file' => ['By file', 'These give no open access to sellers yet. You download a stock file from here, and upload their order file.']] as $by => [$title, $about])
-        @php($list = array_filter($markets, fn ($m) => $m['by'] === $by))
+    @foreach ([['Connected directly', 'Stock is sent and orders are read by themselves, every few minutes.', $direct], ['By file', 'There is no open connection to these yet. You download a stock file from here, and upload their order file.', $byFile]] as [$title, $about, $list])
         @continue(! $list)
         <h3 class="inv-sub">{{ $title }}</h3>
         <p class="hint" style="margin:-6px 0 12px">{{ $about }}</p>
         <ul class="inv-markets">
             @foreach ($list as $kind => $market)
-                <li><strong>{{ $market['label'] }}</strong>@isset($market['about'])<span class="hint">{{ $market['about'] }}</span>@endisset<a class="btn btn--secondary btn--sm" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect<span class="sr-only"> {{ $market['label'] }}</span></a></li>
+                <li><strong>{{ $market['label'] }}</strong>@if (isset($market['about']) && $list === $direct)<span class="hint">{{ $market['about'] }}</span>@endif<a class="btn btn--secondary btn--sm" href="{{ route('inventory.channels.create', ['kind' => $kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect<span class="sr-only"> {{ $market['label'] }}</span></a></li>
             @endforeach
         </ul>
     @endforeach

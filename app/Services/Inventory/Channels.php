@@ -12,6 +12,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Platform\MarketplaceCatalog;
 use App\Services\Inventory\Connectors\ConnectorFailed;
+use App\Services\Inventory\Connectors\Ebay;
 use App\Services\SiteConnections;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
@@ -69,7 +70,7 @@ final class Channels
     public function connectMarketplace(User $user, object $workspace, string $kind, array $input): Channel
     {
         $market = MarketplaceCatalog::find($kind) ?? abort(404);
-        if ($market['by'] === 'file') {
+        if ($market['by'] !== 'api') {
             $name = trim((string) ($input['name'] ?? '')) ?: $market['label'];
 
             return Channel::create(['workspace_id' => $workspace->id, 'kind' => $kind, 'name' => mb_substr($name, 0, 120), 'status' => Channel::ACTIVE, 'counting_from' => now(), 'connected_by' => $user->id]);
@@ -85,9 +86,45 @@ final class Channels
     public function updateKeys(Channel $channel, array $input): void
     {
         $this->tryKeys($channel, $input);
+        $this->goOn($channel);
+    }
+
+    /**
+     * The seller signed in at the marketplace and allowed access.
+     *
+     * @param  array{credentials: array<string, string>, token: string, seconds: int}  $access
+     * @param  ?Channel  $channel  the one whose access is renewed
+     */
+    public function signedIn(User $user, object $workspace, string $kind, array $access, ?Channel $channel = null): Channel
+    {
+        $channel ??= new Channel(['workspace_id' => $workspace->id, 'kind' => $kind, 'connected_by' => $user->id]);
+        $trial = (new Channel)->forceFill(['kind' => $kind, 'credentials' => $access['credentials'], 'settings' => $channel->settings, 'access_token' => $access['token'], 'token_expires_at' => now()->addSeconds(max(60, $access['seconds']))]);
+        $this->accept($channel, $trial, 'sign_in', 'You signed in with another '.$channel->kindLabel().' account. Sign in with the one of '.$channel->name.', or disconnect it first.');
+        $this->goOn($channel);
+
+        return $channel;
+    }
+
+    private function goOn(Channel $channel): void
+    {
         if ($channel->status === Channel::PROBLEM) {
             $channel->update(['status' => $channel->counting_from ? Channel::ACTIVE : Channel::REVIEW]);
         }
+        $this->sync->queue($channel->id);
+    }
+
+    /** The seller wants their listings kept when a product is sold out (a setting at eBay). */
+    public function keepSoldOut(Channel $channel): void
+    {
+        try {
+            app(Ebay::class)->keepSoldOut($channel);
+        } catch (ConnectorFailed $e) {
+            throw ValidationException::withMessages(['keep' => $e->getMessage()]);
+        }
+        if ($channel->losesSoldOut()) {
+            throw ValidationException::withMessages(['keep' => 'eBay did not switch it on. Do it at eBay, then press "Read again" here.']);
+        }
+        $channel->listings()->whereNotNull('error')->update(['retry_at' => null]);
         $this->sync->queue($channel->id);
     }
 
@@ -100,22 +137,28 @@ final class Channels
         }
         $input = array_map(static fn ($value) => is_string($value) ? trim($value) : $value, array_intersect_key($input, $fields));
         $keys = array_filter(Validator::make($input, $rules, [], array_map(static fn (array $f): string => mb_strtolower($f['label']), $fields))->validate(), static fn ($value): bool => $value !== null && $value !== '');
-        $before = $channel->setting('account');
         // Tried on a copy: a refused key must never replace one that works.
         $trial = (new Channel)->forceFill(['kind' => $channel->kind, 'credentials' => $keys, 'settings' => $channel->settings]);
+        $this->accept($channel, $trial, array_key_first($fields), 'These keys belong to another account. Disconnect this one first, then connect the other.');
+    }
+
+    /** Takes over the access of $trial when it works, belongs to the same account as before and to no other inventory. */
+    private function accept(Channel $channel, Channel $trial, string $field, string $other): void
+    {
+        $before = $channel->setting('account');
         try {
             $account = $this->sync->connector($channel->kind)->check($trial);
         } catch (ConnectorFailed $e) {
-            throw ValidationException::withMessages([array_key_first($fields) => $e->getMessage()]);
+            throw ValidationException::withMessages([$field => $e->getMessage()]);
         }
         if ($before !== null && $before !== $account['account']) {
-            throw ValidationException::withMessages([array_key_first($fields) => 'These keys belong to another account. Disconnect this one first, then connect the other.']);
+            throw ValidationException::withMessages([$field => $other]);
         }
         // Two inventories setting the stock of one account would undo each other.
         if (Channel::query()->connected()->where('kind', $channel->kind)->where('settings->account', $account['account'])->when($channel->exists, fn ($q) => $q->whereKeyNot($channel->id))->exists()) {
-            throw ValidationException::withMessages([array_key_first($fields) => 'This account is already connected to an inventory.']);
+            throw ValidationException::withMessages([$field => 'This account is already connected to an inventory.']);
         }
-        $channel->fill(['credentials' => $keys, 'access_token' => $trial->access_token, 'token_expires_at' => $trial->token_expires_at]);
+        $channel->fill(['credentials' => $trial->credentials, 'access_token' => $trial->access_token, 'token_expires_at' => $trial->token_expires_at]);
         $channel->fill(['settings' => ['account' => $account['account']] + $account['settings'] + ($channel->settings ?? []), 'last_error' => null, 'failures' => 0, 'next_try_at' => null]);
         $channel->name ??= mb_substr($account['name'] ?: MarketplaceCatalog::find($channel->kind)['label'], 0, 120);
         $channel->save();
@@ -140,6 +183,9 @@ final class Channels
             // What it sold while it was paused is part of that number, so only the reports still need it.
             StoreHistory::forget($channel);
         } elseif (! $channel->isByFile()) {
+            if ($channel->losesSoldOut()) {
+                throw ValidationException::withMessages(['side' => 'eBay would end your listings when they are sold out. Switch on its out-of-stock setting first.']);
+            }
             if ($channel->listings_read_at === null || $channel->setting('reading')) {
                 throw ValidationException::withMessages(['side' => 'The listings are still being read. Try again in a minute.']);
             }

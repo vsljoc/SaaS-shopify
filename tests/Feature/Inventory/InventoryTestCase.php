@@ -11,6 +11,7 @@ use App\Models\Inventory\Movement;
 use App\Models\User;
 use App\Services\Calendar\Webhooks;
 use App\Services\Inventory\ChannelSync;
+use App\Services\Inventory\MarketplaceApps;
 use App\Services\Inventory\StockBook;
 use App\Services\ToolSwitches;
 use App\View\Composers\AdminShellComposer;
@@ -182,6 +183,8 @@ abstract class InventoryTestCase extends TestCase
             'flipkart' => ['client_id' => 'fk-id', 'client_secret' => 'fk-secret'],
             'shopify' => ['shop' => 'asha.myshopify.com', 'client_id' => 'sh-id', 'client_secret' => 'sh-secret'],
             'woocommerce' => ['url' => 'https://shop.example.com', 'client_id' => 'ck_test', 'client_secret' => 'cs_test'],
+            'ebay', 'etsy' => ['refresh_token' => $kind.'-refresh'],
+            'walmart' => ['refresh_token' => 'walmart-refresh', 'seller_id' => '10001'],
             default => [],
         };
     }
@@ -190,7 +193,16 @@ abstract class InventoryTestCase extends TestCase
     {
         return match ($kind) {
             'shopify' => ['account' => 'asha.myshopify.com', 'location_id' => 'gid://shopify/Location/1', 'location_name' => 'Pune', 'currency' => 'INR'],
+            'etsy' => ['account' => '77', 'currency' => 'USD'],
+            'walmart' => ['account' => '10001', 'location_id' => 'W1', 'location_name' => 'Dallas', 'currency' => 'USD'],
             default => ['account' => $kind.'-1'],
         };
+    }
+
+    /** Our own app at a marketplace where sellers sign in. */
+    protected function marketplaceApp(string $kind, bool $open = true): void
+    {
+        $keys = ['client_id' => $kind.'-app-id', 'client_secret' => $kind.'AppSecret', 'ru_name' => 'Studio-Studio-run'];
+        app(MarketplaceApps::class)->save($kind, array_intersect_key($keys, MarketplaceApps::FIELDS[$kind]), $open, $this->owner->id);
     }
 }

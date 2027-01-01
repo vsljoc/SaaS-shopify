@@ -11,6 +11,7 @@ use App\Platform\MarketplaceCatalog;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
+use App\Services\Inventory\MarketplaceApps;
 use App\Services\Inventory\Places;
 use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockFiles;
@@ -26,19 +27,21 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** The stores and marketplaces that sell from the shared stock. */
 final class InventoryChannelController extends Controller
 {
-    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly Channels $channels, private readonly ChannelSync $sync, private readonly MarketplaceApps $apps) {}
 
     public function index(Request $r): View
     {
         $workspace = $this->access->workspace($r);
         $live = fn ($q) => $q->live();
+        $markets = array_filter(MarketplaceCatalog::all(), fn (string $kind): bool => $this->sync->allowed($kind), ARRAY_FILTER_USE_KEY);
+        $direct = array_filter($markets, fn (array $market, string $kind): bool => $this->direct($r, $kind, $market), ARRAY_FILTER_USE_BOTH);
 
         return view('inventory.channels', $this->shell($r, $workspace) + [
             'channels' => Channel::query()->connected()->where('workspace_id', $workspace->id)->withCount([
                 'listings' => $live, 'listings as linked_count' => fn ($q) => $q->live()->whereNotNull('item_id'), 'listings as error_count' => fn ($q) => $q->live()->whereNotNull('error'),
             ])->orderByRaw("case when kind = 'site' then 0 else 1 end")->orderBy('name')->get(),
             'stores' => $this->channels->freeStores($r->user()),
-            'markets' => array_filter(MarketplaceCatalog::all(), fn (string $kind): bool => $this->sync->allowed($kind), ARRAY_FILTER_USE_KEY),
+            'direct' => $direct, 'byFile' => array_diff_key($markets, $direct),
             'sync' => $this->sync,
         ]);
     }
@@ -54,14 +57,21 @@ final class InventoryChannelController extends Controller
 
     public function create(Request $r, string $kind): View
     {
-        return view('inventory.connect', $this->shell($r, $this->access->workspace($r)) + ['kind' => $kind, 'market' => $this->market($kind)]);
+        $market = $this->market($kind);
+        $workspace = $this->access->workspace($r);
+        $direct = $this->direct($r, $kind, $market);
+
+        return view('inventory.connect', $this->shell($r, $workspace) + [
+            'kind' => $kind, 'market' => $market, 'way' => $direct && $r->query('by') !== 'file' ? $market['by'] : 'file', 'choice' => $direct && $market['by'] === 'signin',
+            'files' => Channel::query()->connected()->where(['workspace_id' => $workspace->id, 'kind' => $kind])->get()->filter->isByFile()->values(),
+        ]);
     }
 
     public function store(Request $r, string $kind): RedirectResponse
     {
         $market = $this->market($kind);
         $workspace = $this->access->workspace($r);
-        if ($market['by'] === 'file') {
+        if ($market['by'] !== 'api') {
             $r->validate(['name' => ['nullable', 'string', 'max:120']]);
         }
         $channel = $this->channels->connectMarketplace($r->user(), $workspace, $kind, $r->except(['workspace', '_token']));
@@ -90,7 +100,7 @@ final class InventoryChannelController extends Controller
         }
 
         return view('inventory.channel', $this->shell($r, $workspace) + [
-            'channel' => $channel, 'market' => MarketplaceCatalog::find($channel->kind), 'counts' => $counts, 'show' => $show, 'q' => $f['q'] ?? '',
+            'channel' => $channel, 'market' => $market = MarketplaceCatalog::find($channel->kind), 'twins' => $this->twins($channel), 'direct' => $market !== null && $this->direct($r, $channel->kind, $market), 'counts' => $counts, 'show' => $show, 'q' => $f['q'] ?? '',
             'places' => $tools->on('inventory.places') ? $places->all($channel->workspace_id) : collect(),
             'listings' => $listings->with('item.parts')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(40)->withQueryString(),
             'skus' => $counts['unlinked'] ? Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->orderBy('name')->limit(1000)->get(['sku', 'name']) : collect(),
@@ -101,7 +111,7 @@ final class InventoryChannelController extends Controller
     public function keys(Request $r, Channel $channel): RedirectResponse
     {
         $this->mine($r, $channel);
-        abort_if($channel->isSite() || $channel->isByFile(), 404);
+        abort_if($channel->isSite() || $channel->isByFile() || $channel->isSignedIn(), 404);
         $this->channels->updateKeys($channel, $r->except(['_token', '_method']));
 
         return back()->with('status', 'The new keys work.');
@@ -114,6 +124,16 @@ final class InventoryChannelController extends Controller
         $this->channels->start($channel, $side, $r->user());
 
         return redirect()->route('inventory.channels.show', $channel->id)->with('status', $channel->name.' now follows your stock.');
+    }
+
+    /** eBay keeps a sold-out listing only when the seller wants that. */
+    public function keepSoldOut(Request $r, Channel $channel): RedirectResponse
+    {
+        $this->mine($r, $channel);
+        abort_unless($channel->kind === 'ebay' && $channel->isSignedIn(), 404);
+        $this->channels->keepSoldOut($channel);
+
+        return back()->with('status', 'Switched on at eBay. Sold-out listings are hidden there and come back with new stock.');
     }
 
     /** The place its sales are taken from first. */
@@ -244,6 +264,19 @@ final class InventoryChannelController extends Controller
         abort_if($channel->removed_at !== null || ! $this->sync->allowed($channel->kind), 404);
 
         return $workspace;
+    }
+
+    /** With keys always; where the seller signs in only once our own app there is set up. */
+    private function direct(Request $r, string $kind, array $market): bool
+    {
+        return $market['by'] === 'api' || ($market['by'] === 'signin' && $this->apps->openTo($kind, $r->user()));
+    }
+
+    /** The same marketplace connected the other way: by file next to directly. Both together may mean one account twice. */
+    private function twins(Channel $channel): \Illuminate\Support\Collection
+    {
+        return ! in_array($channel->kind, MarketplaceCatalog::bySignIn(), true) ? collect()
+            : Channel::query()->connected()->where(['workspace_id' => $channel->workspace_id, 'kind' => $channel->kind])->whereKeyNot($channel->id)->get()->filter(fn (Channel $c): bool => $c->isByFile() !== $channel->isByFile())->values();
     }
 
     private function market(string $kind): array

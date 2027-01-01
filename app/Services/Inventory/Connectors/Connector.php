@@ -25,9 +25,11 @@ interface Connector
     public function check(Channel $channel): array;
 
     /**
-     * What is for sale there. quantity null = stock is not tracked there yet.
+     * What is for sale there. quantity null = stock is not tracked there yet; left out = it comes in a later page.
+     * A row with "known" only adds to one that came before; alone it says nothing is for sale. What should be kept for
+     * the whole account goes into $channel->settings and is saved with the page.
      *
-     * @return array{0: list<array{external_id: string, sku: string, title: string, quantity: ?int, fulfilled_by_channel?: bool, meta?: array<string, mixed>}>, 1: ?string}
+     * @return array{0: list<array{external_id: string, sku?: string, title?: string, quantity?: ?int, fulfilled_by_channel?: bool, meta?: array<string, mixed>, known?: true}>, 1: ?string}
      *
      * @throws ConnectorFailed
      */

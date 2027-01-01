@@ -11,6 +11,7 @@
     <div><p class="crumbs"><a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a></p><h1>{{ $channel->name }}</h1>
         <p>{{ $channel->kindLabel() }} · <span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span>@if ($channel->setting('location_name')) · stock at {{ $channel->setting('location_name') }}@endif @if ($channel->synced_at && ! $byFile) · checked {{ $channel->synced_at->diffForHumans() }}@endif</p></div>
     <div class="page-head__actions">
+        @if ($channel->isSignedIn() && $channel->status === \App\Models\Inventory\Channel::PROBLEM)<a class="btn" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in again</a>@endif
         @if (! $byFile && ! $reading)<form method="POST" action="{{ route('inventory.channels.read', $channel->id) }}">@csrf<button class="btn btn--secondary">Read again</button></form>@endif
         @if ($channel->status === \App\Models\Inventory\Channel::ACTIVE)<form method="POST" action="{{ route('inventory.channels.pause', $channel->id) }}" data-confirm="{{ $channel->name }} keeps the numbers it shows now, and its sales are taken off your stock only after you go on." data-confirm-title="Pause {{ $channel->name }}?" data-confirm-ok-label="Pause">@csrf<button class="btn btn--secondary">Pause</button></form>@endif
         @if ($channel->status === \App\Models\Inventory\Channel::PAUSED)<form method="POST" action="{{ route('inventory.channels.resume', $channel->id) }}">@csrf<button class="btn">Go on</button></form>@endif
@@ -20,11 +21,19 @@
 
 @if ($channel->last_error)<div class="alert alert--{{ $channel->status === 'problem' ? 'bad' : 'warn' }}" role="alert" style="margin-bottom:20px"><x-icon name="alert" /><span>{{ $channel->last_error }} @if ($channel->status === 'problem') Nothing is sent and no orders are read until this is fixed. @elseif ($channel->next_try_at?->isFuture()) We try again {{ $channel->next_try_at->diffForHumans() }}. @endif</span></div>@endif
 @if ($reading)<div class="alert alert--info" role="status" data-reload-after="6" style="margin-bottom:20px"><x-icon name="info" /><span>Reading your listings: {{ number_format($counts['all']) }} so far. This page refreshes by itself.</span></div>@endif
+@if ($channel->losesSoldOut())
+<div class="alert alert--warn" role="alert" style="margin-bottom:20px"><x-icon name="alert" /><div><p style="margin:0 0 10px"><strong>eBay ends your listings when they are sold out.</strong> Their reviews and sales rank would be lost. With eBay's out-of-stock setting they are only hidden and come back with new stock. {{ $review ? 'Switch it on before you start.' : 'Until it is on we send no 0 to eBay.' }}</p>
+    <form method="POST" action="{{ route('inventory.channels.keep-sold-out', $channel->id) }}" data-confirm="This changes your selling preferences at eBay, for all your fixed-price listings. You can switch it off there again." data-confirm-title="Switch on eBay's out-of-stock setting?" data-confirm-ok-label="Switch it on">@csrf<button class="btn btn--secondary btn--sm">Switch it on at eBay</button></form></div></div>
+@endif
+@if (! $byFile && $channel->setting('elsewhere'))<div class="alert alert--warn" role="note" style="margin-bottom:20px"><x-icon name="alert" /><span>{{ number_format($channel->setting('elsewhere')) }} {{ \Illuminate\Support\Str::plural('item', $channel->setting('elsewhere')) }} also {{ $channel->setting('elsewhere') === 1 ? 'has' : 'have' }} stock at another {{ $channel->kindLabel() }} warehouse. We set only {{ $channel->setting('location_name') ?: 'one of them' }}, so set the other ones to 0 there, or more is offered than you have.</span></div>@endif
+@if ($byFile && $twins->contains(fn ($c) => $c->isActive()))<div class="alert alert--warn" role="note" style="margin-bottom:20px"><x-icon name="alert" /><span>{{ $twins->pluck('name')->join(', ', ' and ') }} is connected directly now. Is it the same {{ $channel->kindLabel() }} account? Then disconnect this one: its orders come in by themselves.</span></div>
+@elseif ($byFile && $direct && $twins->isEmpty() && $market['by'] === 'signin')<div class="alert" role="note" style="margin-bottom:20px"><x-icon name="info" /><span>{{ $channel->kindLabel() }} can be connected directly now, without files. <a class="link" href="{{ route('inventory.channels.create', ['kind' => $channel->kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect it directly</a></span></div>@endif
 
 @if ($review && ! $reading && $channel->listings_read_at)
 <section class="sheet cal-sheet">
     <h2>Compare, then start</h2>
     <p>{{ number_format($counts['all'] - $counts['unlinked']) }} of {{ number_format($counts['all']) }} listings belong to a product of yours. @if ($counts['differ']) In {{ number_format($counts['differ']) }} of them the numbers differ (listed below). @else All their numbers agree. @endif Nothing is sent before you start.</p>
+    @if (! $byFile && $twins->isNotEmpty())<p class="inv-foot"><strong>You also keep {{ $twins->pluck('name')->join(', ', ' and ') }} by file.</strong> If it is the same account, upload its last order file now, start here, and then disconnect it.</p>@endif
     <form class="inv-form" method="POST" action="{{ route('inventory.channels.start', $channel->id) }}" style="margin-top:16px" data-confirm="From now on every sale and every change is carried over between your stock and {{ $channel->name }}. You can pause it at any time." data-confirm-title="Start {{ $channel->name }}?" data-confirm-ok-label="Start">@csrf
         @if ($counts['differ'])
         <fieldset class="inv-choice"><legend class="label" style="margin-bottom:10px">Where they differ, whose numbers are right?</legend>
@@ -34,7 +43,7 @@
         @else
         <input type="hidden" name="side" value="ours">
         @endif
-        <div class="form-actions"><button class="btn">Start {{ $channel->name }}</button></div>
+        <div class="form-actions"><button class="btn" @disabled($channel->losesSoldOut())>Start {{ $channel->name }}</button>@if ($channel->losesSoldOut())<span class="hint">Switch on eBay's out-of-stock setting first (above).</span>@endif</div>
     </form>
 </section>
 @endif
@@ -123,7 +132,10 @@
 </section>
 @endif
 
-@if (! $channel->isSite() && ! $byFile)
+@if ($channel->isSignedIn())
+<div class="cal-hook__actions"><a class="btn btn--secondary" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in at {{ $channel->kindLabel() }} again</a></div>
+@isset($market['notice'])<p class="hint inv-foot">{{ $market['notice'] }}</p>@endisset
+@elseif (! $channel->isSite() && ! $byFile)
 <div class="cal-hook__actions"><a class="btn btn--secondary" href="#keys">Change the keys</a></div>
 <section id="keys" data-job="Change the keys" data-job-note="Of the same {{ $channel->kindLabel() }} account" @if ($errors->hasAny(array_keys($market['fields']))) data-job-open @endif>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.channels.keys', $channel->id) }}" autocomplete="off">@csrf @method('PUT')

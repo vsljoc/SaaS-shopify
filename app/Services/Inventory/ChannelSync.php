@@ -11,8 +11,11 @@ use App\Platform\MarketplaceCatalog;
 use App\Services\Inventory\Connectors\Amazon;
 use App\Services\Inventory\Connectors\Connector;
 use App\Services\Inventory\Connectors\ConnectorFailed;
+use App\Services\Inventory\Connectors\Ebay;
+use App\Services\Inventory\Connectors\Etsy;
 use App\Services\Inventory\Connectors\Flipkart;
 use App\Services\Inventory\Connectors\Shopify;
+use App\Services\Inventory\Connectors\Walmart;
 use App\Services\Inventory\Connectors\WooCommerce;
 use App\Services\ToolSwitches;
 use Carbon\CarbonImmutable;
@@ -41,6 +44,7 @@ final class ChannelSync
     {
         return app(match ($kind) {
             'amazon' => Amazon::class, 'flipkart' => Flipkart::class, 'shopify' => Shopify::class, 'woocommerce' => WooCommerce::class,
+            'ebay' => Ebay::class, 'etsy' => Etsy::class, 'walmart' => Walmart::class,
             default => throw new InvalidArgumentException('No direct connection to '.$kind),
         });
     }
@@ -79,6 +83,7 @@ final class ChannelSync
     public function queue(int $channelId): bool
     {
         $mine = Channel::query()->whereKey($channelId)->connected()->whereIn('status', [Channel::ACTIVE, Channel::REVIEW])->whereNotIn('kind', MarketplaceCatalog::byFile())
+            ->where(fn ($q) => $q->whereNotIn('kind', MarketplaceCatalog::bySignIn())->orWhereNotNull('settings->account'))
             ->where(fn ($q) => $q->whereNull('next_try_at')->orWhere('next_try_at', '<=', now()))
             ->where(fn ($q) => $q->whereNull('queued_at')->orWhere('queued_at', '<', now()->subMinutes(3)))->update(['queued_at' => now()]);
         if ($mine) {
@@ -195,9 +200,17 @@ final class ChannelSync
     private function saveListing(Channel $channel, array $row): void
     {
         $listing = Listing::query()->firstOrNew(['channel_id' => $channel->id, 'external_id' => mb_substr($row['external_id'], 0, 191)], ['workspace_id' => $channel->workspace_id]);
+        if ($row['known'] ?? false) {
+            if ($listing->exists && $listing->gone_at === null) {
+                $listing->timestamps = false; // It was not seen for sale, only counted.
+                $listing->fill(array_intersect_key($row, ['quantity' => true, 'fulfilled_by_channel' => true]))->save();
+            }
+
+            return;
+        }
         $keepApart = (bool) ($listing->meta['unlinked'] ?? false);
         $listing->fill([
-            'sku' => mb_substr($row['sku'], 0, 191), 'title' => mb_substr($row['title'], 0, 255), 'quantity' => $row['quantity'], 'gone_at' => null,
+            'sku' => mb_substr($row['sku'], 0, 191), 'title' => mb_substr($row['title'], 0, 255), 'quantity' => array_key_exists('quantity', $row) ? $row['quantity'] : $listing->quantity, 'gone_at' => null,
             'fulfilled_by_channel' => $row['fulfilled_by_channel'] ?? false, 'meta' => ($row['meta'] ?? []) + ($keepApart ? ['unlinked' => true] : []),
         ]);
         $linked = false;

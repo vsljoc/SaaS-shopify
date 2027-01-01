@@ -8,6 +8,8 @@ use App\Platform\MarketplaceCatalog;
 use App\Platform\ToolCatalog;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\Connectors\Connector;
+use App\Services\Inventory\Connectors\SignInConnector;
+use App\Services\Inventory\MarketplaceApps;
 use Tests\TestCase;
 
 /** Every marketplace has its switch, and what is connected directly has a class and complete instructions. */
@@ -31,6 +33,16 @@ final class MarketplaceCatalogTest extends TestCase
             }
             $this->assertInstanceOf(Connector::class, $sync->connector($kind));
             $this->assertGreaterThanOrEqual(5, $market['every'], $kind);
+            if ($market['by'] === 'signin') {
+                $this->assertContains($kind, MarketplaceCatalog::bySignIn());
+                $this->assertInstanceOf(SignInConnector::class, $sync->connector($kind));
+                $this->assertArrayHasKey('client_id', MarketplaceApps::FIELDS[$kind]);
+                // Only names that never go back into a form may be secret (bootstrap/app.php, dontFlash).
+                $this->assertSame(['client_secret'], array_keys(array_filter(MarketplaceApps::FIELDS[$kind], static fn (array $f): bool => $f['secret'] ?? false)), $kind);
+                $this->assertNotEmpty(config('inventory.'.$kind.'.sign_in_url'));
+                continue;
+            }
+            $this->assertSame('api', $market['by'], $kind);
             $this->assertNotEmpty($market['steps'], $kind);
             foreach ($market['fields'] as $name => $field) {
                 $this->assertContains($field['type'], ['text', 'password', 'select'], $kind.' '.$name);

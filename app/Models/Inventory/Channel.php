@@ -61,10 +61,24 @@ class Channel extends InventoryModel
         return $this->kind === self::SITE;
     }
 
-    /** Works with files the seller uploads and downloads, because there is no open connection. */
+    /** Works with files the seller uploads and downloads, because there is no open connection, or nobody signed in. */
     public function isByFile(): bool
     {
-        return ! $this->isSite() && (MarketplaceCatalog::find($this->kind)['by'] ?? null) === 'file';
+        return ! $this->isSite() && match (MarketplaceCatalog::find($this->kind)['by'] ?? null) {
+            'file' => true, 'signin' => $this->setting('account') === null, default => false,
+        };
+    }
+
+    /** The seller signed in at the marketplace; there are no keys to change. */
+    public function isSignedIn(): bool
+    {
+        return ! $this->isByFile() && in_array($this->kind, MarketplaceCatalog::bySignIn(), true);
+    }
+
+    /** The marketplace ends a listing for good when its number reaches 0. Nothing is sent before that is changed there. */
+    public function losesSoldOut(): bool
+    {
+        return $this->setting('keeps_sold_out') === false;
     }
 
     public function isActive(): bool

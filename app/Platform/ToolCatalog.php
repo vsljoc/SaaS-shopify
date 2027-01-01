@@ -76,9 +76,9 @@ final class ToolCatalog
         'inventory.snapdeal' => ['parent' => 'inventory', 'label' => 'Snapdeal', 'about' => 'By stock file and order file.'],
         'inventory.jiomart' => ['parent' => 'inventory', 'label' => 'JioMart', 'about' => 'By stock file and order file.'],
         'inventory.tatacliq' => ['parent' => 'inventory', 'label' => 'Tata CLiQ', 'about' => 'By stock file and order file.'],
-        'inventory.ebay' => ['parent' => 'inventory', 'label' => 'eBay', 'about' => 'By stock file and order file.'],
-        'inventory.etsy' => ['parent' => 'inventory', 'label' => 'Etsy', 'about' => 'By stock file and order file.'],
-        'inventory.walmart' => ['parent' => 'inventory', 'label' => 'Walmart', 'about' => 'By stock file and order file.'],
+        'inventory.ebay' => ['parent' => 'inventory', 'label' => 'eBay', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
+        'inventory.etsy' => ['parent' => 'inventory', 'label' => 'Etsy', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
+        'inventory.walmart' => ['parent' => 'inventory', 'label' => 'Walmart', 'about' => 'Connected directly once its keys are under Marketplace apps, by file until then.'],
         'inventory.other' => ['parent' => 'inventory', 'label' => 'Other marketplaces by file', 'about' => 'Any place we have no name for.'],
         'calendar' => [
             'group' => 'account', 'icon' => 'calendar', 'label' => 'Calendar & bookings',

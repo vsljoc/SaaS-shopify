@@ -28,4 +28,14 @@ return [
     ],
 
     'shopify' => ['version' => env('SHOPIFY_API_VERSION', '2026-10')],
+
+    // Sellers sign in at these three. The keys of our own apps there are entered under Platform → Marketplace apps.
+    'ebay' => [
+        'sign_in_url' => 'https://auth.ebay.com/oauth2/authorize',
+        'api_url' => 'https://api.ebay.com',
+        'identity_url' => 'https://apiz.ebay.com/commerce/identity/v1/user/',
+        'graphql_url' => 'https://graphqlapi.ebay.com/graphql',
+    ],
+    'etsy' => ['sign_in_url' => 'https://www.etsy.com/oauth/connect', 'api_url' => 'https://api.etsy.com/v3'],
+    'walmart' => ['sign_in_url' => 'https://login.account.wal-mart.com/authorize', 'api_url' => 'https://marketplace.walmartapis.com'],
 ];

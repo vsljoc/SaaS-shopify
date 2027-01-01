@@ -36,12 +36,17 @@ abstract class HttpConnector implements Connector
         }
         $status = $response->status();
         throw match (true) {
-            $status === 401, $status === 403 => ConnectorFailed::keys($this->label().' did not accept the keys, or they lack a permission.'),
+            $status === 401, $status === 403 => ConnectorFailed::keys($this->shutOut()),
             $status === 429 => ConnectorFailed::later($this->label().' asked us to slow down.', (int) $response->header('Retry-After')),
             $status >= 500 => ConnectorFailed::later($this->label().' has a problem at the moment (error '.$status.').'),
             $response->redirect() => ConnectorFailed::refused($this->label().' answered with a redirect. Use the final address.'),
             default => ConnectorFailed::refused($this->label().' refused the request (error '.$status.')'.$this->reason($response).'.'),
         };
+    }
+
+    protected function shutOut(): string
+    {
+        return $this->label().' did not accept the keys, or they lack a permission.';
     }
 
     /** Asks with a token; a token that stopped working early is renewed once. @param callable(string): Response $ask */
