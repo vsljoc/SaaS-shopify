@@ -29,28 +29,64 @@ final class WooCommerce extends HttpConnector
         $this->get($channel, 'products', ['per_page' => 1]);
         $url = $this->base($channel);
 
-        return ['name' => (string) parse_url($url, PHP_URL_HOST), 'account' => Str::lower(preg_replace('#^https?://(www\.)?#i', '', $url)), 'settings' => []];
+        return ['name' => (string) parse_url($url, PHP_URL_HOST), 'account' => Str::lower(preg_replace('#^https?://(www\.)?#i', '', $url)), 'settings' => array_filter(['currency' => $this->currency($channel)])];
+    }
+
+    /** The money of the shop; null when it does not say. */
+    private function currency(Channel $channel): ?string
+    {
+        foreach (['data/currencies/current' => 'code', 'settings/general/woocommerce_currency' => 'value'] as $path => $field) {
+            try {
+                $code = (string) $this->get($channel, $path, ['_fields' => $field])->json($field);
+                if (preg_match('/^[A-Z]{3}$/', $code)) {
+                    return $code;
+                }
+            } catch (ConnectorFailed $e) {
+                // Older shops do not know the first address, and some keys may not read the second.
+                $e->why === ConnectorFailed::LATER ? throw $e : null;
+            }
+        }
+
+        return null;
+    }
+
+    /** The regular price; a sale price only counts while it is lower. @return array{price: ?array{minor: int, currency: string}} */
+    private function shownPrice(Channel $channel, array $p): array
+    {
+        return ['price' => self::price($p['regular_price'] ?? 0, $channel->setting('currency', 'INR'))];
+    }
+
+    private static function sale(array $p): array
+    {
+        $sale = self::minor($p['sale_price'] ?? 0);
+
+        return $sale > 0 && $sale === self::minor($p['price'] ?? 0) && $sale < self::minor($p['regular_price'] ?? 0) ? ['sale' => $sale] : [];
     }
 
     /** Products page by page; the sizes and colours of a product are its variations. */
     public function listings(Channel $channel, ?string $cursor): array
     {
         $page = max(1, (int) $cursor);
+        if ($page === 1 && $channel->setting('currency') === null && ($currency = $this->currency($channel))) {
+            $channel->settings = ['currency' => $currency] + ($channel->settings ?? []);
+        }
         // Few per page: every product with variations needs one more request.
-        $answer = $this->get($channel, 'products', ['per_page' => 20, 'page' => $page, 'orderby' => 'id', 'order' => 'asc', '_fields' => 'id,name,sku,type,manage_stock,stock_quantity']);
+        $answer = $this->get($channel, 'products', ['per_page' => 20, 'page' => $page, 'orderby' => 'id', 'order' => 'asc', '_fields' => 'id,name,sku,type,manage_stock,stock_quantity,price,regular_price,sale_price']);
         $rows = [];
         foreach ($answer->json() ?? [] as $p) {
             $byProduct = $p['manage_stock'] === true;
             if ($p['type'] === 'variable' && ! $byProduct) {
                 for ($v = 1; $v !== null; $v = $this->more($variations, $v)) {
-                    $variations = $this->get($channel, 'products/'.$p['id'].'/variations', ['per_page' => self::PAGE, 'page' => $v, '_fields' => 'id,sku,manage_stock,stock_quantity,attributes']);
+                    $variations = $this->get($channel, 'products/'.$p['id'].'/variations', ['per_page' => self::PAGE, 'page' => $v, '_fields' => 'id,sku,manage_stock,stock_quantity,attributes,price,regular_price,sale_price']);
                     foreach ($variations->json() ?? [] as $x) {
                         $rows[] = ['external_id' => 'v:'.$p['id'].':'.$x['id'], 'sku' => (string) $x['sku'], 'quantity' => $x['manage_stock'] === true ? (int) $x['stock_quantity'] : null,
-                            'title' => trim($p['name'].' · '.implode(' / ', array_filter(array_column($x['attributes'] ?? [], 'option'))), ' ·'), 'meta' => ['product' => $p['id'], 'variation' => $x['id']]];
+                            'title' => trim($p['name'].' · '.implode(' / ', array_filter(array_column($x['attributes'] ?? [], 'option'))), ' ·'), 'meta' => ['product' => $p['id'], 'variation' => $x['id']] + self::sale($x)] + $this->shownPrice($channel, $x);
                     }
                 }
             } elseif (in_array($p['type'], ['simple', 'variable'], true)) {
-                $rows[] = ['external_id' => 'p:'.$p['id'], 'sku' => (string) $p['sku'], 'quantity' => $byProduct ? (int) $p['stock_quantity'] : null, 'title' => (string) $p['name'], 'meta' => ['product' => $p['id']]];
+                $rows[] = ['external_id' => 'p:'.$p['id'], 'sku' => (string) $p['sku'], 'quantity' => $byProduct ? (int) $p['stock_quantity'] : null, 'title' => (string) $p['name'],
+                    // Its sizes share the stock, but each has a price of its own.
+                    'meta' => ['product' => $p['id']] + ($p['type'] === 'variable' ? ['several_prices' => true] : self::sale($p))] + ($p['type'] === 'variable' ? ['price' => null] : $this->shownPrice($channel, $p));
             }
         }
         $next = $this->more($answer, $page);
@@ -65,11 +101,27 @@ final class WooCommerce extends HttpConnector
 
     public function send(Channel $channel, array $updates): array
     {
+        return $this->update($channel, $updates, static fn (int $quantity): array => ['manage_stock' => true, 'stock_quantity' => $quantity]);
+    }
+
+    public function priceBatch(): int
+    {
+        return 50;
+    }
+
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        return $this->update($channel, $updates, static fn (int $minor): array => ['regular_price' => self::decimal($minor)]);
+    }
+
+    /** @param callable(int): array<string, mixed> $fields what is set, from the number */
+    private function update(Channel $channel, array $updates, callable $fields): array
+    {
         // Products in one list; the variations of each product in a list of their own.
         $lists = [];
-        foreach ($updates as [$listing, $quantity]) {
+        foreach ($updates as [$listing, $value]) {
             $variation = $listing->meta['variation'] ?? null;
-            $lists[$variation ? 'products/'.$listing->meta['product'].'/variations/batch' : 'products/batch'][] = [$listing, ['id' => $variation ?? $listing->meta['product'], 'manage_stock' => true, 'stock_quantity' => $quantity]];
+            $lists[$variation ? 'products/'.$listing->meta['product'].'/variations/batch' : 'products/batch'][] = [$listing, ['id' => $variation ?? $listing->meta['product']] + $fields($value)];
         }
         $results = [];
         foreach ($lists as $path => $list) {

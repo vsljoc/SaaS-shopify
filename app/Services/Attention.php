@@ -17,6 +17,7 @@ use App\Services\Ai\ChatTeams;
 use App\Services\Billing\PlanLimits;
 use App\Services\Calendar\Video\VideoMinutes;
 use App\Services\Inventory\Days;
+use App\Services\Inventory\PriceBook;
 use App\Services\Inventory\ReorderReport;
 use App\Shipping\ShippingSettings;
 use Closure;
@@ -214,6 +215,19 @@ final class Attention
             ->groupBy('c.id', 'c.name')->orderBy('c.name')->selectRaw('c.id, c.name, count(*) as n')->get();
         foreach ($failed as $c) {
             $items[] = $this->item('warn', 'marketplaces', $c->n.' '.Str::plural('listing', (int) $c->n).' not updated at '.$c->name, 'See why', 'inventory.channels.show', [$c->id, 'show' => 'errors']);
+        }
+        if ($this->tools->on('inventory.prices')) {
+            $sending = $db->table('inv_channels as c')->whereIn('c.workspace_id', $workspaces)->whereNull('c.removed_at')->where('c.status', Channel::ACTIVE)->whereNotNull('c.prices_on_at');
+            foreach ((clone $sending)->whereNotNull('c.price_error')->where('c.price_failures', '>', 1)->orderBy('c.name')->get(['c.id', 'c.name', 'c.price_error']) as $c) {
+                $items[] = $this->item('warn', 'marketplaces', 'Your prices do not reach '.$c->name, 'See why', 'inventory.prices.show', [$c->id], null, $c->price_error);
+            }
+            $waiting = $sending->join('inv_listings as l', 'l.channel_id', '=', 'c.id')->whereNull('l.gone_at')->where(fn ($q) => $q->whereIn('l.price_hold', PriceBook::TO_CHECK)->orWhereNotNull('l.price_error'))->groupBy('c.id', 'c.name')->orderBy('c.name')
+                ->selectRaw('c.id, c.name, count(l.id) as n, count(l.price_error) as refused')->get();
+            foreach ($waiting as $c) {
+                [$n, $refused] = [(int) $c->n, (int) $c->refused];
+                $items[] = $refused > 0 ? $this->item('warn', 'marketplaces', $refused.' '.Str::plural('price', $refused).' not accepted by '.$c->name, 'See why', 'inventory.prices.show', [$c->id, 'show' => 'refused'])
+                    : $this->item('warn', 'marketplaces', $n.' '.Str::plural('price', $n).' for '.$c->name.' '.($n === 1 ? 'needs' : 'need').' a look', 'Check', 'inventory.prices.show', [$c->id, 'show' => 'check']);
+            }
         }
         if ($this->tools->on('billing')) {
             // The plan of the owner counts for all their workspaces, so the same words once.

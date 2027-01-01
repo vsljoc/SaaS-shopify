@@ -76,6 +76,7 @@ abstract class InventoryTestCase extends TestCase
         (require database_path('migrations/2027_01_07_000001_create_inventory_tables.php'))->up();
         (require database_path('migrations/2027_01_09_000001_add_inventory_reorder_settings.php'))->up();
         (require database_path('migrations/2027_01_10_000001_create_inventory_control_tables.php'))->up();
+        (require database_path('migrations/2027_01_12_000001_create_inventory_price_tables.php'))->up();
         $this->createSitesTable();
         Carbon::setTestNow(Carbon::parse(self::NOW, 'UTC'));
         Queue::fake();

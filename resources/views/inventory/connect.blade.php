@@ -9,7 +9,7 @@
 @if ($way === 'app')
         <ol class="inv-steps">
             <li>{{ $listing !== '' ? 'You go to our app in the Shopify App Store and press Install.' : 'Install the app on a store, from the Dev Dashboard at Shopify.' }}</li>
-            <li>Shopify asks whether this tool may read your products and orders and set your stock. Agree.</li>
+            <li>Shopify asks whether this tool may read your products and orders and change their stock and prices. Agree. Prices are only changed if you switch that on.</li>
             <li>You come back here by yourself. We read your listings, you compare the numbers, and only when you press Start stock is sent.</li>
         </ol>
         @if ($room === [] && $listing !== '')<div class="form-actions" data-job-keep><a class="btn" href="{{ route('inventory.shopify.store', ['workspace' => $workspace->id]) }}" target="_top">Go to the Shopify App Store</a></div>@endif

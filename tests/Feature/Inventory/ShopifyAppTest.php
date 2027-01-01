@@ -13,6 +13,7 @@ use App\Models\Inventory\Listing;
 use App\Models\Inventory\Movement;
 use App\Models\Inventory\Order;
 use App\Models\Inventory\OrderLine;
+use App\Models\Inventory\PriceChange;
 use App\Services\Inventory\Connectors\ConnectorFailed;
 use App\Services\Inventory\Connectors\Shopify;
 use App\Services\Inventory\MarketplaceApps;
@@ -38,7 +39,7 @@ final class ShopifyAppTest extends InventoryTestCase
 
     private const LISTING = 'https://apps.shopify.com/studio-stock';
 
-    private const SCOPE = 'read_products,write_inventory,read_locations,read_orders';
+    private const SCOPE = 'write_products,write_inventory,read_locations,read_orders';
 
     /** What Shopify answers to the next questions. */
     private string $scope = self::SCOPE;
@@ -235,7 +236,7 @@ final class ShopifyAppTest extends InventoryTestCase
     {
         $this->app();
         $this->actingAs($this->owner);
-        $this->scope = 'read_products,read_inventory,read_locations,read_orders';
+        $this->scope = 'write_products,read_inventory,read_locations,read_orders';
         $this->install()->assertRedirect(route('inventory.channels.create', ['kind' => 'shopify', 'workspace' => $this->workspace->id]))->assertSessionHasErrors('sign_in');
         $this->assertStringContainsString('(write_inventory)', session('errors')->first('sign_in'));
         $this->assertSame(0, Channel::query()->count());
@@ -543,6 +544,9 @@ final class ShopifyAppTest extends InventoryTestCase
         $channel = $this->sold();
         $other = $this->channel('amazon');
         app(OrderBook::class)->record($other, $this->order('A-1', [['sku' => 'X', 'quantity' => 1]]));
+        foreach ([[$channel->id, 'sent'], [$channel->id, 'there'], [$channel->id, 'here'], [$other->id, 'sent']] as [$id, $what]) {
+            PriceChange::query()->create(['workspace_id' => $this->workspace->id, 'item_id' => Item::query()->firstOrFail()->id, 'channel_id' => $id, 'what' => $what, 'new_minor' => 500, 'currency' => 'INR', 'happened_at' => now()]);
+        }
         // Installed again within the 48 hours.
         $this->handle('shop/redact');
         $this->assertSame(3, Order::query()->count());
@@ -553,6 +557,7 @@ final class ShopifyAppTest extends InventoryTestCase
         $this->assertNotNull($row->removed_at);
         $this->assertSame([0, 1, 1], [Listing::query()->where('channel_id', $channel->id)->count(), Order::query()->count(), OrderLine::query()->count()]);
         $this->assertSame(0, Movement::query()->where('channel_id', $channel->id)->where(fn ($q) => $q->whereNotNull('order_id')->orWhereNotNull('unit_price_minor')->orWhereNotNull('note'))->count());
+        $this->assertSame([[$channel->id, 'here'], [$other->id, 'sent']], PriceChange::query()->orderBy('id')->get()->map(fn (PriceChange $c): array => [$c->channel_id, $c->what])->all());
         $this->assertHistoryAddsUp();
         $this->handle('shop/redact'); // A second time there is nothing left.
     }

@@ -121,6 +121,15 @@
     <p class="cal-empty">{{ $channel->isSite() ? 'This store has no products of your own yet. Products you add there appear here by themselves.' : 'We found no listings in this account.' }}</p>
 @endif
 
+@tool('inventory.prices')
+@if ($counts['all'] > 0)
+@php([$priceColour, $priceWords] = $channel->priceState())
+<section class="sheet cal-sheet" id="prices">
+    <div class="cal-head"><h2>Prices</h2><a class="btn btn--secondary btn--sm" href="{{ route('inventory.prices.show', $channel->id) }}">{{ $channel->price_rule === null ? 'Set up' : 'Open prices' }}</a></div>
+    <p><span @class(['badge', 'badge--'.$priceColour => $priceColour])>{{ $priceWords }}</span> {{ $channel->price_rule === null ? $channel->name.' keeps the prices it has. It can follow yours, for example with 12% on top.' : \App\Services\Inventory\PriceRule::of($channel)->words(\App\Services\Inventory\PriceBook::currency($channel)).'.' }}</p>
+</section>
+@endif
+@endtool
 @if ($places->count() > 1)
 <section class="sheet cal-sheet" id="ships-from">
     <h2>Ships from</h2>

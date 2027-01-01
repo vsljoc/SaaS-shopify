@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 final class Shopify extends SignInConnector
 {
     /** What our app asks for. A "write" right includes the "read" right of the same name. */
-    public const SCOPES = ['read_products', 'write_inventory', 'read_locations', 'read_orders'];
+    public const SCOPES = ['write_products', 'write_inventory', 'read_locations', 'read_orders'];
 
     protected function kind(): string
     {
@@ -190,7 +190,7 @@ final class Shopify extends SignInConnector
 
     public function listings(Channel $channel, ?string $cursor): array
     {
-        $data = $this->query($channel, 'query ($after: String, $location: ID!) { productVariants(first: 50, after: $after) { nodes { id sku title product { title }
+        $data = $this->query($channel, 'query ($after: String, $location: ID!) { productVariants(first: 50, after: $after) { nodes { id sku title price compareAtPrice product { id title }
             inventoryItem { id tracked inventoryLevel(locationId: $location) { quantities(names: ["available"]) { quantity } } } } pageInfo { hasNextPage endCursor } } }',
             ['after' => $cursor, 'location' => $channel->setting('location_id')])['productVariants'];
         $rows = [];
@@ -198,7 +198,8 @@ final class Shopify extends SignInConnector
             $stock = $v['inventoryItem']['inventoryLevel']['quantities'][0]['quantity'] ?? null;
             $rows[] = [
                 'external_id' => $v['id'], 'sku' => (string) ($v['sku'] ?? ''), 'title' => $v['product']['title'].($v['title'] === 'Default Title' ? '' : ' · '.$v['title']),
-                'quantity' => $v['inventoryItem']['tracked'] ? $stock : null, 'meta' => ['inventory_item' => $v['inventoryItem']['id']],
+                'quantity' => $v['inventoryItem']['tracked'] ? $stock : null, 'meta' => array_filter(['inventory_item' => $v['inventoryItem']['id'], 'product' => $v['product']['id'] ?? null]),
+                'price' => self::price($v['price'] ?? 0, $channel->setting('currency', 'INR')),
             ];
         }
 
@@ -244,6 +245,49 @@ final class Shopify extends SignInConnector
         }
         foreach ($updates as [$listing]) {
             $results[$listing->id] = 'Shopify refused other lines of the same list. It will be sent again.';
+        }
+
+        return $results;
+    }
+
+    public function priceBatch(): int
+    {
+        return 50;
+    }
+
+    /** Shopify takes prices product by product. Needs the right "write_products". */
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        $results = [];
+        $products = [];
+        foreach ($updates as [$listing, $minor]) {
+            if (isset($listing->meta['product'])) {
+                $products[$listing->meta['product']][] = [$listing, ['id' => $listing->external_id, 'price' => self::decimal($minor)]];
+            } else {
+                $results[$listing->id] = 'We do not know its product at Shopify yet. Read the listings again.';
+            }
+        }
+        foreach ($products as $product => $variants) {
+            try {
+                $errors = $this->query($channel, 'mutation ($product: ID!, $variants: [ProductVariantsBulkInput!]!) { productVariantsBulkUpdate(productId: $product, variants: $variants, allowPartialUpdates: true) { userErrors { code field message } } }',
+                    ['product' => $product, 'variants' => array_column($variants, 1)])['productVariantsBulkUpdate']['userErrors'] ?? [];
+            } catch (ConnectorFailed $e) {
+                if ($e->why === ConnectorFailed::REFUSED) {
+                    $errors = [['message' => $e->getMessage()]];
+                } elseif ($results === []) {
+                    throw $e;
+                } else {
+                    break; // What was accepted counts; the rest follows with the next run.
+                }
+            }
+            $wrong = [];
+            foreach ($errors as $error) {
+                $index = collect($error['field'] ?? [])->first(static fn ($part): bool => is_numeric($part));
+                $wrong[$index === null ? 'all' : (int) $index] = Str::limit((string) $error['message'], 200);
+            }
+            foreach ($variants as $i => [$listing]) {
+                $results[$listing->id] = $wrong[$i] ?? $wrong['all'] ?? null;
+            }
         }
 
         return $results;

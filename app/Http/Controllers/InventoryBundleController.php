@@ -9,6 +9,7 @@ use App\Models\Inventory\Item;
 use App\Services\Inventory\Bundles;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
+use App\Services\Inventory\PriceBook;
 use App\Services\Inventory\StockBook;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,8 @@ final class InventoryBundleController extends Controller
         $lines = $this->lines($workspace->id, $d);
         $item = $this->bundles->make($workspace->id, ['name' => $d['name'], 'sku' => $d['sku'], 'price_minor' => ($d['price'] ?? null) === null ? null : (int) round((float) $d['price'] * 100),
             'currency' => Item::query()->whereKey(array_key_first($lines))->value('currency') ?? 'INR'], array_map(static fn (array $l): int => $l['pieces'], $lines));
+        app(PriceBook::class)->changed($item, null, $r->user()->id);
+        $this->sync->announce();
 
         return redirect()->route('inventory.items.show', $item->id)->with('status', $item->name.' is ready: you can sell '.number_format($item->available()).' now.');
     }
@@ -62,6 +65,7 @@ final class InventoryBundleController extends Controller
         $d = $r->validate($this->partRules($item->workspace_id), $this->lineMessages());
         $new = ! $item->is_bundle;
         $this->bundles->change($item, array_map(static fn (array $l): int => $l['pieces'], $this->lines($item->workspace_id, $d)), $r->user()->id);
+        app(PriceBook::class)->follow([$item->id]);
         $this->sync->announce();
         $item->refresh();
 

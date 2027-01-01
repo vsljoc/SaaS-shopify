@@ -33,7 +33,7 @@ final class Amazon extends HttpConnector
     public function listings(Channel $channel, ?string $cursor): array
     {
         $answer = $this->get($channel, $this->items($channel), array_filter([
-            'marketplaceIds' => $this->store($channel)[0], 'includedData' => 'summaries,fulfillmentAvailability', 'pageSize' => 20, 'pageToken' => $cursor,
+            'marketplaceIds' => $this->store($channel)[0], 'includedData' => 'summaries,fulfillmentAvailability,attributes,offers', 'pageSize' => 20, 'pageToken' => $cursor,
         ]));
         $rows = [];
         foreach ($answer->json('items') ?? [] as $item) {
@@ -42,7 +42,7 @@ final class Amazon extends HttpConnector
             $rows[] = [
                 'external_id' => (string) $item['sku'], 'sku' => (string) $item['sku'], 'title' => (string) ($item['summaries'][0]['itemName'] ?? $item['sku']),
                 'quantity' => $own ? (int) ($own['quantity'] ?? 0) : ($stock->isEmpty() ? null : (int) $stock->sum('quantity')),
-                'fulfilled_by_channel' => $own === null && $stock->isNotEmpty(), 'meta' => array_filter(['asin' => $item['summaries'][0]['asin'] ?? null]),
+                'fulfilled_by_channel' => $own === null && $stock->isNotEmpty(), 'meta' => array_filter(['asin' => $item['summaries'][0]['asin'] ?? null] + $this->priceNotes($channel, $item)), 'price' => $this->shownPrice($channel, $item),
             ];
         }
 
@@ -54,22 +54,69 @@ final class Amazon extends HttpConnector
         return 20;
     }
 
-    /** One request per item; Amazon allows five a second. */
+    /** The seller's own price for everybody; prices for business buyers stand next to it. @return array<string, mixed> */
+    private function offer(Channel $channel, array $item): array
+    {
+        $market = $this->store($channel)[0];
+
+        return collect($item['attributes']['purchasable_offer'] ?? [])->first(static fn (array $o): bool => ($o['marketplace_id'] ?? $market) === $market && ($o['audience'] ?? 'ALL') === 'ALL') ?? [];
+    }
+
+    private function shownPrice(Channel $channel, array $item): ?array
+    {
+        $offer = $this->offer($channel, $item);
+        $currency = (string) $channel->setting('currency', 'INR');
+        if (isset($offer['our_price'][0]['schedule'][0]['value_with_tax'])) {
+            return self::price($offer['our_price'][0]['schedule'][0]['value_with_tax'], $offer['currency'] ?? $currency);
+        }
+        $market = $this->store($channel)[0];
+        $live = collect($item['offers'] ?? [])->first(static fn (array $o): bool => ($o['marketplaceId'] ?? $market) === $market && ($o['offerType'] ?? 'B2C') === 'B2C');
+
+        return self::price($live['price']['amount'] ?? 0, $live['price']['currencyCode'] ?? $live['price']['currency'] ?? $currency);
+    }
+
+    /** In India no price may be above the MRP; and a sale that runs now. @return array<string, ?int> */
+    private function priceNotes(Channel $channel, array $item): array
+    {
+        $offer = $this->offer($channel, $item);
+        $sale = collect($offer['discounted_price'][0]['schedule'] ?? [])->first(static fn (array $s): bool => (! isset($s['start_at']) || CarbonImmutable::parse($s['start_at'])->isPast()) && (! isset($s['end_at']) || CarbonImmutable::parse($s['end_at'])->endOfDay()->isFuture()));
+
+        return ['mrp' => self::minor($offer['maximum_retail_price'][0]['schedule'][0]['value_with_tax'] ?? $item['attributes']['maximum_retail_price'][0]['value_with_tax'] ?? 0), 'sale' => self::minor($sale['value_with_tax'] ?? 0)];
+    }
+
     public function send(Channel $channel, array $updates): array
     {
+        return $this->patchEach($channel, $updates, static fn (int $quantity): array => ['op' => 'replace', 'path' => '/attributes/fulfillment_availability', 'value' => [['fulfillment_channel_code' => self::MERCHANT, 'quantity' => $quantity]]], 'stock');
+    }
+
+    public function priceBatch(): int
+    {
+        return 20;
+    }
+
+    /** "merge" changes only what is named: sale prices, limits and business prices stay. */
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        return $this->patchEach($channel, $updates, fn (int $minor, string $currency): array => ['op' => 'merge', 'path' => '/attributes/purchasable_offer', 'value' => [[
+            'currency' => $currency, 'audience' => 'ALL', 'marketplace_id' => $this->store($channel)[0], 'our_price' => [['schedule' => [['value_with_tax' => $minor / 100]]]],
+        ]]], 'price');
+    }
+
+    /** One request per item; Amazon allows five a second. @param callable(int, string): array $patch */
+    private function patchEach(Channel $channel, array $updates, callable $patch, string $what): array
+    {
         $results = [];
-        foreach ($updates as $i => [$listing, $quantity]) {
+        foreach ($updates as $i => $update) {
+            [$listing, $value] = $update;
             if ($i > 0) {
                 Sleep::for(220)->milliseconds();
             }
             try {
                 $answer = $this->withToken($channel, fn (string $token): Response => $this->http()->withHeaders(['x-amz-access-token' => $token])
                     ->withQueryParameters(['marketplaceIds' => $this->store($channel)[0]])
-                    ->patch($this->store($channel)[1].$this->items($channel).'/'.rawurlencode($listing->external_id), ['productType' => 'PRODUCT', 'patches' => [[
-                        'op' => 'replace', 'path' => '/attributes/fulfillment_availability', 'value' => [['fulfillment_channel_code' => self::MERCHANT, 'quantity' => $quantity]],
-                    ]]]));
+                    ->patch($this->store($channel)[1].$this->items($channel).'/'.rawurlencode($listing->external_id), ['productType' => 'PRODUCT', 'patches' => [$patch($value, $update[2] ?? '')]]));
                 $issue = collect($answer->json('issues') ?? [])->firstWhere('severity', 'ERROR');
-                $results[$listing->id] = $answer->json('status') === 'INVALID' ? Str::limit((string) ($issue['message'] ?? 'Amazon did not accept the stock.'), 200) : null;
+                $results[$listing->id] = $answer->json('status') === 'INVALID' ? Str::limit((string) ($issue['message'] ?? 'Amazon did not accept the '.$what.'.'), 200) : null;
             } catch (ConnectorFailed $e) {
                 if ($e->why === ConnectorFailed::REFUSED) {
                     $results[$listing->id] = $e->getMessage();

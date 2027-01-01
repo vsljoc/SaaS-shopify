@@ -266,6 +266,24 @@ Route::middleware('central')->group(function () {
                 Route::put('/{item}', [\App\Http\Controllers\InventoryBundleController::class, 'update'])->whereNumber('item')->middleware('throttle:60,1,inv-bundles.update')->name('update');
                 Route::delete('/{item}', [\App\Http\Controllers\InventoryBundleController::class, 'destroy'])->whereNumber('item')->middleware('throttle:30,1,inv-bundles.destroy')->name('destroy');
             });
+            Route::get('/prices', [\App\Http\Controllers\InventoryPriceController::class, 'index'])->name('prices');
+            Route::prefix('/prices')->name('prices.')->group(function () {
+                Route::get('/export', [\App\Http\Controllers\InventoryPriceController::class, 'export'])->middleware('throttle:10,1,inv-prices.export')->name('export');
+                Route::post('/products/{item}', [\App\Http\Controllers\InventoryPriceController::class, 'item'])->whereNumber('item')->middleware('throttle:120,1,inv-prices.item')->name('item');
+                Route::prefix('/{channel}')->whereNumber('channel')->group(function () {
+                    Route::get('/', [\App\Http\Controllers\InventoryPriceController::class, 'show'])->name('show');
+                    Route::put('/rule', [\App\Http\Controllers\InventoryPriceController::class, 'rule'])->middleware('throttle:30,1,inv-prices.rule')->name('rule');
+                    Route::post('/read', [\App\Http\Controllers\InventoryPriceController::class, 'read'])->middleware('throttle:6,1,inv-prices.read')->name('read');
+                    Route::post('/start', [\App\Http\Controllers\InventoryPriceController::class, 'start'])->middleware('throttle:20,1,inv-prices.start')->name('start');
+                    Route::post('/stop', [\App\Http\Controllers\InventoryPriceController::class, 'stop'])->middleware('throttle:20,1,inv-prices.stop')->name('stop');
+                    Route::post('/again', [\App\Http\Controllers\InventoryPriceController::class, 'again'])->middleware('throttle:10,1,inv-prices.again')->name('again');
+                    Route::post('/take', [\App\Http\Controllers\InventoryPriceController::class, 'take'])->middleware('throttle:10,1,inv-prices.take')->name('take');
+                    Route::post('/agree', [\App\Http\Controllers\InventoryPriceController::class, 'agreeAll'])->middleware('throttle:20,1,inv-prices.agree')->name('agree');
+                    Route::post('/listings/{listing}', [\App\Http\Controllers\InventoryPriceController::class, 'listing'])->whereNumber('listing')->middleware('throttle:120,1,inv-prices.listing')->name('listing');
+                    Route::get('/file', [\App\Http\Controllers\InventoryPriceController::class, 'file'])->middleware('throttle:20,1,inv-prices.file')->name('file');
+                    Route::post('/sheet', [\App\Http\Controllers\InventoryPriceController::class, 'sheet'])->middleware('throttle:20,1,inv-prices.sheet')->name('sheet');
+                });
+            });
             Route::prefix('/places')->name('places.')->group(function () {
                 Route::get('/', [\App\Http\Controllers\InventoryPlaceController::class, 'index'])->name('index');
                 Route::post('/', [\App\Http\Controllers\InventoryPlaceController::class, 'store'])->middleware('throttle:20,1,inv-places.store')->name('store');

@@ -41,7 +41,7 @@ final class Ebay extends SignInConnector
         query ($input: SellerActiveListingSearchInput) { sellerListingSearch { activeListings(searchInput: $input) {
           ... on SellerListings {
             listings { listingId listing { __typename marketplace sellerProduct { title ebayGeneratedTitle }
-              items { itemId sku itemSellerProduct { traits { name value } } itemTerms { availability { quantityAvailable } } } } }
+              items { itemId sku itemSellerProduct { traits { name value } } itemTerms { availability { quantityAvailable } pricingTerms { fixedPrice { original { currency value } } } } } } }
             pagination { nextCursor }
           }
           ... on SellerListingSearchInvalidInput { errorCode displayableErrorMessage }
@@ -154,9 +154,11 @@ final class Ebay extends SignInConnector
             foreach ($listing['items'] ?? [] as $item) {
                 $sku = (string) ($item['sku'] ?? '');
                 $traits = implode(', ', array_column($item['itemSellerProduct']['traits'] ?? [], 'value'));
+                $price = $item['itemTerms']['pricingTerms']['fixedPrice']['original'] ?? [];
                 $rows[] = [
                     'external_id' => $row['listingId'].($many ? '/'.($sku !== '' ? $sku : '#'.$item['itemId']) : ''), 'sku' => $sku, 'title' => $title.($many && $traits !== '' ? ' · '.$traits : ''),
                     'quantity' => $item['itemTerms']['availability']['quantityAvailable'] ?? null, 'meta' => $many ? ['variation' => true] : [],
+                    'price' => self::price($price['value'] ?? 0, $price['currency'] ?? self::CURRENCIES[$listing['marketplace'] ?? ''] ?? null),
                 ];
             }
         }
@@ -190,22 +192,45 @@ final class Ebay extends SignInConnector
     public function send(Channel $channel, array $updates): array
     {
         $results = [];
-        $wanted = [];
-        foreach ($updates as [$listing, $quantity]) {
+        foreach ($updates as $i => [$listing, $quantity]) {
             if ($quantity === 0 && $channel->losesSoldOut()) {
                 $results[$listing->id] = 'Sold out here. eBay would end this listing for good at 0, so it still shows its last number. Switch on eBay\'s out-of-stock setting (top of this page).';
-                continue;
+                unset($updates[$i]);
             }
+        }
+
+        return $results + $this->update($channel, array_map(static fn (array $u): array => [$u[0], ['availableQuantity' => $u[1]]], $updates));
+    }
+
+    public function priceBatch(): int
+    {
+        return 5 * self::AT_ONCE;
+    }
+
+    /** In the money of the country the listing is in. */
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        return $this->update($channel, array_map(static fn (array $u): array => [$u[0], ['fixedPrice' => $u[1] / 100], $u[2]], $updates));
+    }
+
+    /** @param array<int, array{0: Listing, 1: array<string, int|float>, 2?: string}> $updates listing, what is set, and the currency of a price */
+    private function update(Channel $channel, array $updates): array
+    {
+        $results = [];
+        $wanted = [];
+        foreach ($updates as $update) {
+            [$listing, $set] = $update;
             // eBay finds a variation by its SKU alone, and everything else by the number of the listing.
             $by = ($listing->meta['variation'] ?? false) ? ['sku' => $listing->sku] : ['listingId' => $listing->external_id];
             if (($by['sku'] ?? null) === '') {
-                $results[$listing->id] = 'This variation has no SKU at eBay, so its stock cannot be set. Give it one there.';
+                $results[$listing->id] = 'This variation has no SKU at eBay, so we cannot change it. Give it one there.';
                 continue;
             }
             $key = key($by).':'.current($by);
-            $wanted[$key] ??= ['by' => $by, 'quantity' => $quantity, 'sku' => $listing->sku, 'listings' => []];
-            if ($wanted[$key]['quantity'] !== $quantity) {
-                $results[$listing->id] = 'Two of your eBay listings share the SKU '.$listing->sku.' but follow different products here. Link both to the same one.';
+            $wanted[$key] ??= ['by' => $by, 'set' => $set, 'currency' => $update[2] ?? '', 'sku' => $listing->sku, 'listings' => []];
+            if ($wanted[$key]['set'] !== $set || $wanted[$key]['currency'] !== ($update[2] ?? '')) {
+                $results[$listing->id] = isset($set['fixedPrice']) ? 'Two of your eBay listings share the SKU '.$listing->sku.' but need different prices. Give one of them another SKU there, or leave its price alone.'
+                    : 'Two of your eBay listings share the SKU '.$listing->sku.' but follow different products here. Link both to the same one.';
                 continue;
             }
             $wanted[$key]['listings'][] = $listing->id;
@@ -225,7 +250,7 @@ final class Ebay extends SignInConnector
     private function revise(Channel $channel, array $wanted): array
     {
         try {
-            $done = $this->graph($channel, self::REVISE, ['input' => ['inventory' => array_values(array_map(static fn (array $w): array => ['listingItemIdentifier' => $w['by'], 'availableQuantity' => $w['quantity']], $wanted))]])['bulkUpdateInventory'] ?? [];
+            $done = $this->graph($channel, self::REVISE, ['input' => ['inventory' => array_values(array_map(static fn (array $w): array => ['listingItemIdentifier' => $w['by']] + $w['set'], $wanted))]])['bulkUpdateInventory'] ?? [];
         } catch (ConnectorFailed $e) {
             if ($e->why !== ConnectorFailed::REFUSED) {
                 throw $e;
@@ -264,11 +289,17 @@ final class Ebay extends SignInConnector
             $offers = $this->withToken($channel, fn (string $token): Response => $this->http()->withToken($token)->get($base.'/offer', ['sku' => $wanted['sku']]))->json('offers') ?? [];
             $offers = array_values(array_filter($offers, static fn (array $o): bool => ($o['status'] ?? '') === 'PUBLISHED'));
             if ($offers === []) {
-                return 'The program that made this listing keeps its stock. Change it there.';
+                return 'The program that made this listing keeps its stock and price. Change it there.';
+            }
+            $quantity = $wanted['set']['availableQuantity'] ?? null;
+            $offer = $quantity === null ? ['price' => ['currency' => $wanted['currency'], 'value' => number_format($wanted['set']['fixedPrice'], 2, '.', '')]] : ['availableQuantity' => $quantity];
+            if ($quantity === null) {
+                // The same SKU can be on sale in several countries, each with its own money.
+                $offers = array_values(array_filter($offers, static fn (array $o): bool => ($o['pricingSummary']['price']['currency'] ?? $wanted['currency']) === $wanted['currency']));
             }
             $answers = $this->withToken($channel, fn (string $token): Response => $this->http()->withToken($token)->asJson()->post($base.'/bulk_update_price_quantity', ['requests' => [[
-                'sku' => $wanted['sku'], 'shipToLocationAvailability' => ['quantity' => $wanted['quantity']],
-                'offers' => array_map(static fn (array $o): array => ['offerId' => $o['offerId'], 'availableQuantity' => $wanted['quantity']], $offers),
+                'sku' => $wanted['sku'], ...($quantity === null ? [] : ['shipToLocationAvailability' => ['quantity' => $quantity]]),
+                'offers' => array_map(static fn (array $o): array => ['offerId' => $o['offerId']] + $offer, $offers),
             ]]]))->json('responses') ?? [];
         } catch (ConnectorFailed $e) {
             return $e->why === ConnectorFailed::REFUSED ? $e->getMessage() : throw $e;

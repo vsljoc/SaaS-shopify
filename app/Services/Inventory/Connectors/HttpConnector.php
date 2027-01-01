@@ -89,7 +89,7 @@ abstract class HttpConnector implements Connector
     /** A short reason from the answer, if there is one we can show. */
     protected function reason(Response $response): string
     {
-        $text = $response->json('errors.0.message') ?? $response->json('errors.0.description') ?? $response->json('message') ?? $response->json('error_description');
+        $text = $response->json('errors.0.message') ?? $response->json('errors.0.description') ?? $response->json('error.0.description') ?? $response->json('message') ?? $response->json('error_description');
 
         return is_string($text) && $text !== '' ? ': '.rtrim(Str::limit(strip_tags($text), 160), '.') : '';
     }
@@ -98,6 +98,20 @@ abstract class HttpConnector implements Connector
     protected static function minor(mixed $amount): int
     {
         return is_numeric($amount) ? (int) round((float) $amount * 100) : 0;
+    }
+
+    /** A price for a row of listings(); null when there is none. @return ?array{minor: int, currency: string} */
+    protected static function price(mixed $amount, ?string $currency): ?array
+    {
+        $minor = self::minor($amount);
+
+        return $minor > 0 && $currency ? ['minor' => $minor, 'currency' => strtoupper($currency)] : null;
+    }
+
+    /** 145050 → "1450.50" */
+    protected static function decimal(int $minor): string
+    {
+        return sprintf('%d.%02d', intdiv($minor, 100), $minor % 100);
     }
 
     protected static function utc(\DateTimeInterface $time): string

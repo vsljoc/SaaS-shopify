@@ -18,7 +18,7 @@
         <div data-step="Name">
             <div class="field"><label class="label" for="bu-name">Name</label><input class="input" id="bu-name" name="name" value="{{ old('name') }}" maxlength="255" required data-miss="What is the bundle called?" placeholder="Diwali gift box"></div>
             <div class="field"><label class="label" for="bu-sku">SKU</label><input class="input" id="bu-sku" name="sku" value="{{ old('sku') }}" maxlength="100" required data-miss="A bundle needs its own SKU" spellcheck="false"><p class="hint">Use the SKU the bundle has in your stores and marketplaces, and its listings link themselves.</p></div>
-            <div class="field"><label class="label" for="bu-price">Usual price <span class="opt">(optional)</span></label><input class="input" id="bu-price" name="price" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" value="{{ old('price') }}"><p class="hint">For your own use. It changes no price in your stores.</p></div>
+            <div class="field"><label class="label" for="bu-price">Your price <span class="opt">(optional)</span></label><input class="input" id="bu-price" name="price" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" value="{{ old('price') }}"><p class="hint">@tool('inventory.prices')Stores and marketplaces that send your prices make theirs from it. @else For your own use. It changes no price in your stores. @endtool</p></div>
         </div>
         @endif
         <div data-step="What is in it">

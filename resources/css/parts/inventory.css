@@ -53,6 +53,7 @@
 .inv-table + nav, .inv-table + .pagination { margin-top: 18px; }
 @media (max-width: 749px) {
   .inv-count, .inv-link { justify-content: flex-start; }
+  .inv-count .btn { order: 1; }
   .inv-link form, .inv-link .input { flex: 1 1 auto; }
   .inv-count .input { min-height: 44px; }
 }
@@ -118,3 +119,19 @@
 .market-guide__open { cursor: pointer; font: 600 15px/1.4 var(--font-ui); }
 .market-guide { margin: 16px 0 24px; padding-left: 20px; display: grid; gap: 14px; max-width: 68ch; }
 .market-guide p { margin: 2px 0 0; color: var(--muted); }
+
+/* Prices: one of your own, and one at each store and marketplace. */
+.inv-row-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 10px; }
+.inv-prices { gap: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.inv-prices li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.inv-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 360px; }
+.inv-do__why { flex: 1 1 100%; }
+.inv-table .id-cell span.error { color: var(--bad); }
+.inv-do__why .hint { display: block; margin-top: 4px; }
+/* A quiet button keeps its words in line with the text above it. */
+.inv-do .btn--ghost:first-child, .inv-do__why + .btn--ghost { margin-left: -12px; }
+#start .inv-form { margin-top: 14px; }
+@media (max-width: 749px) {
+  .inv-row-end { justify-content: flex-start; }
+  .inv-do { max-width: none; }
+}

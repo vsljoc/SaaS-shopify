@@ -36,6 +36,7 @@
     <div><dt>You have</dt><dd>{{ number_format($item->on_hand) }}</dd></div>
     <div><dt>Kept back</dt><dd>{{ number_format($item->buffer) }}</dd></div>
     <div><dt>Offered everywhere</dt><dd>{{ number_format($item->available()) }}</dd></div>
+    @if ($changes !== null && $item->price_minor !== null)<div><dt>Your price</dt><dd>{{ \App\Support\Money::format($item->price_minor, $item->currency) }}</dd></div>@endif
 </dl>
 @endif
 @if ($plan)
@@ -123,12 +124,24 @@
                         @elseif ($listing->channel->isByFile()) By file
                         @elseif ($listing->quantity === null) Waiting to be sent
                         @else Shows {{ number_format($listing->quantity) }}@if ($listing->sent_at), sent {{ $listing->sent_at->diffForHumans() }}@endif @endif
+                        @if ($changes !== null && $listing->price_minor !== null && ! $listing->channel->isByFile()) · <a href="{{ route('inventory.prices.show', ['channel' => $listing->channel_id, 'show' => 'all', 'q' => $listing->sku]) }}">{{ \App\Support\Money::format($listing->price_minor, $listing->price_currency) }}</a>@endif
                     </span>
                 </li>
             @endforeach
         </ul>
         @endif
     </section>
+
+@if ($changes?->isNotEmpty())
+<section class="sheet cal-sheet" style="margin-top:20px">
+    <h2>Price changes</h2>
+    <ul class="cal-list">
+        @foreach ($changes as $change)
+            <li class="cal-row"><div class="cal-row__what"><span>{{ $change->label() }}: @if ($change->old_minor !== null)<s class="hint">{{ \App\Support\Money::format($change->old_minor, $change->currency) }}</s> @endif<strong>{{ $change->new_minor === null ? 'no price' : \App\Support\Money::format($change->new_minor, $change->currency) }}</strong></span>@if ($change->what === \App\Models\Inventory\PriceChange::HERE && ($change->user || $change->channel))<span class="hint">{{ $change->channel ? 'from '.$change->channel->name : 'by '.$change->user->name }}</span>@endif</div><span class="hint">{{ $change->happened_at->diffForHumans() }}</span></li>
+        @endforeach
+    </ul>
+</section>
+@endif
 
 @if ($item->bundles->isNotEmpty())
 <section class="sheet cal-sheet" style="margin-top:20px">

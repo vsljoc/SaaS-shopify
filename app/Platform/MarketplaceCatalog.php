@@ -53,7 +53,7 @@ final class MarketplaceCatalog
             'label' => 'Shopify', 'by' => 'api', 'app' => true, 'every' => 5, 'about' => 'A Shopify store of yours.',
             'steps' => [
                 'In Shopify\'s Dev Dashboard, in the same organisation as your store, create an app.',
-                'Give it these scopes: read_products, read_inventory, write_inventory, read_locations, read_orders. Press Release, then install the app on your store.',
+                'Give it these scopes: read_products, write_products, read_inventory, write_inventory, read_locations, read_orders. Press Release, then install the app on your store.',
                 'Copy the client ID and secret. Have an older admin app? Enter its token (shpat_…) instead.',
             ],
             'fields' => [

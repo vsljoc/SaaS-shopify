@@ -147,11 +147,16 @@ final class Etsy extends SignInConnector
             $sku = (string) ($product['sku'] ?? '');
             $id = self::ids((string) $listing['listing_id'], $many, $product)[0];
             $values = implode(', ', array_merge(...array_column($product['property_values'] ?? [], 'values')));
-            $row = [
+            $price = self::offering($product)['price'] ?? [];
+            $row = ['price' => self::price(($price['amount'] ?? 0) / max(1, $price['divisor'] ?? 100), $price['currency_code'] ?? null),
                 'external_id' => $id, 'sku' => $sku, 'title' => (string) $listing['title'].($many && $values !== '' ? ' · '.$values : ''),
                 'quantity' => $state === 'active' ? (int) (self::offering($product)['quantity'] ?? 0) : 0, 'meta' => $state === 'inactive' ? ['paused' => true] : [],
             ];
-            $rows[$id] = isset($rows[$id]) ? ['title' => (string) $listing['title']] + $rows[$id] : $row;
+            if (isset($rows[$id])) {
+                // Sizes that share a SKU but not the price: one price for all would be wrong.
+                $row = ($row['price'] !== $rows[$id]['price'] ? ['price' => null, 'meta' => ['several_prices' => true] + $rows[$id]['meta']] : []) + ['title' => (string) $listing['title']] + $rows[$id];
+            }
+            $rows[$id] = $row;
         }
 
         return array_values($rows);
@@ -166,14 +171,30 @@ final class Etsy extends SignInConnector
 
     public function send(Channel $channel, array $updates): array
     {
+        return $this->byListing($updates, fn (string $id, array $some): array => $this->set($channel, $id, $some));
+    }
+
+    public function priceBatch(): int
+    {
+        return 20;
+    }
+
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        return $this->byListing($updates, fn (string $id, array $some): array => $this->setPrices($channel, $id, $some));
+    }
+
+    /** @param callable(string, array): array<int, ?string> $set */
+    private function byListing(array $updates, callable $set): array
+    {
         $byListing = [];
-        foreach ($updates as [$listing, $quantity]) {
-            $byListing[Str::before($listing->external_id, '/')][] = [$listing, $quantity];
+        foreach ($updates as $update) {
+            $byListing[Str::before($update[0]->external_id, '/')][] = $update;
         }
         $results = [];
         foreach ($byListing as $id => $some) {
             try {
-                $results += $this->set($channel, (string) $id, $some);
+                $results += $set((string) $id, $some);
             } catch (ConnectorFailed $e) {
                 if ($e->why !== ConnectorFailed::REFUSED) {
                     throw $e;
@@ -238,6 +259,36 @@ final class Etsy extends SignInConnector
         return $say(null);
     }
 
+    /** The same table with other prices; its numbers go back as they are. @return array<int, ?string> */
+    private function setPrices(Channel $channel, string $id, array $updates): array
+    {
+        $etsy = $this->call($channel, fn (PendingRequest $http, string $base): Response => $http->get($base.'/listings/'.$id, ['includes' => 'Inventory']))->json() ?? [];
+        $state = (string) ($etsy['state'] ?? '');
+        $products = self::products($etsy);
+        $wanted = [];
+        $results = [];
+        foreach ($updates as [$listing, $minor]) {
+            $wanted[$listing->external_id] = $minor;
+            $results[$listing->id] = ! in_array($state, ['active', 'inactive'], true) ? 'This listing is not on sale at Etsy. Its price follows once it is.' : 'This variation is not at Etsy any more. Read the listings again.';
+        }
+        if (! in_array($state, ['active', 'inactive'], true)) {
+            return $results;
+        }
+        $prices = $numbers = $met = [];
+        foreach ($products as $at => $product) {
+            $offering = self::offering($product);
+            $numbers[$at] = (int) ($offering['quantity'] ?? 0);
+            $mine = array_values(array_filter(self::ids($id, count($products) > 1, $product), static fn (string $key): bool => isset($wanted[$key])))[0] ?? null;
+            $prices[$at] = $mine !== null ? $wanted[$mine] / 100 : ($offering['price']['amount'] ?? 0) / max(1, $offering['price']['divisor'] ?? 100);
+            $mine === null ?: $met[$mine] = true;
+        }
+        if ($met !== []) {
+            $this->call($channel, fn (PendingRequest $http, string $base): Response => $http->asJson()->put($base.'/listings/'.$id.'/inventory', self::table($etsy['inventory'] ?? [], $products, $numbers, $prices)));
+        }
+
+        return array_replace($results, collect($updates)->filter(static fn (array $u): bool => isset($met[$u[0]->external_id]))->mapWithKeys(static fn (array $u): array => [$u[0]->id => null])->all());
+    }
+
     /** Takes a listing off sale or puts it back, and remembers that it was us. */
     private function sale(Channel $channel, string $id, bool $on, \Illuminate\Support\Collection $rows): void
     {
@@ -247,8 +298,8 @@ final class Etsy extends SignInConnector
         }
     }
 
-    /** The table as Etsy wants it back: without its own numbers of rows, prices as decimals. */
-    private static function table(array $inventory, array $products, array $numbers): array
+    /** The table as Etsy wants it back: without its own numbers of rows, prices as decimals. @param ?array<int, float> $prices new ones, for every row */
+    private static function table(array $inventory, array $products, array $numbers, ?array $prices = null): array
     {
         $rows = [];
         foreach ($products as $at => $product) {
@@ -256,23 +307,23 @@ final class Etsy extends SignInConnector
             $price = $offering['price'] ?? [];
             $values = array_map(static fn (array $v): array => array_intersect_key($v, array_flip(['property_id', 'value_ids', 'scale_id', 'property_name', 'values'])), $product['property_values'] ?? []);
             $rows[] = ['sku' => (string) ($product['sku'] ?? ''), 'property_values' => $values, 'offerings' => [[
-                'price' => ($price['amount'] ?? 0) / max(1, $price['divisor'] ?? 100), 'quantity' => $numbers[$at], 'is_enabled' => (bool) ($offering['is_enabled'] ?? true),
+                'price' => $prices[$at] ?? ($price['amount'] ?? 0) / max(1, $price['divisor'] ?? 100), 'quantity' => $numbers[$at], 'is_enabled' => (bool) ($offering['is_enabled'] ?? true),
             ] + (isset($offering['readiness_state_id']) ? ['readiness_state_id' => $offering['readiness_state_id']] : [])]];
         }
         $on = static fn (string $what): array => array_values($inventory[$what.'_on_property'] ?? []);
 
-        return ['products' => $rows, 'price_on_property' => $on('price'), 'quantity_on_property' => self::dependsOn($products, $numbers, $on('quantity'), $on('sku')),
+        return ['products' => $rows, 'price_on_property' => $prices === null ? $on('price') : self::dependsOn($products, $prices, $on('price'), $on('sku')), 'quantity_on_property' => self::dependsOn($products, $numbers, $on('quantity'), $on('sku')),
             'sku_on_property' => $on('sku'), 'readiness_state_on_property' => $on('readiness_state')];
     }
 
-    /** Etsy takes different numbers only when it is told which properties (colour, size) they depend on. @return list<int> */
+    /** Etsy takes different numbers or prices only when it is told which properties (colour, size) they depend on. @return list<int> */
     private static function dependsOn(array $products, array $numbers, array $now, array $sku): array
     {
         $all = array_values(array_unique(array_merge(...array_map(static fn (array $p): array => array_column($p['property_values'] ?? [], 'property_id'), $products))));
         foreach ([$now, array_values(array_unique([...$now, ...$sku]))] as $properties) {
             $seen = [];
             foreach ($products as $at => $product) {
-                $seen[json_encode(array_map(static fn (array $v): array => $v['value_ids'] ?? [], array_values(array_filter($product['property_values'] ?? [], static fn (array $v): bool => in_array($v['property_id'], $properties, true)))))][$numbers[$at]] = true;
+                $seen[json_encode(array_map(static fn (array $v): array => $v['value_ids'] ?? [], array_values(array_filter($product['property_values'] ?? [], static fn (array $v): bool => in_array($v['property_id'], $properties, true)))))][(string) $numbers[$at]] = true;
             }
             if (max(array_map('count', $seen)) === 1) {
                 return $properties;

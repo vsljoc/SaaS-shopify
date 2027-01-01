@@ -39,6 +39,8 @@ final class ChannelSync
         private readonly StoreHistory $history,
         private readonly ToolSwitches $tools,
         private readonly Bundles $bundles,
+        private readonly PriceBook $priceBook,
+        private readonly PriceSync $prices,
     ) {}
 
     public function connector(string $kind): Connector
@@ -166,8 +168,12 @@ final class ChannelSync
             return true;
         }
         $this->sites->run($channel, $site);
-        if ($channel->listings_read_at === null || $channel->listings_read_at->lessThan(now()->subDay())) {
+        $daily = $channel->listings_read_at === null || $channel->listings_read_at->lessThan(now()->subDay());
+        if ($daily) {
             $this->sites->import($channel, $site);
+        }
+        if ($daily || $this->prices->on($channel)) {
+            $this->prices->store($channel, $site);
         }
 
         // Only for the reports, so it comes last.
@@ -183,8 +189,9 @@ final class ChannelSync
             return false;
         }
 
-        // Orders first: what was sold there must be off the shared stock before we send the number back.
-        return $channel->status === Channel::REVIEW || ($this->readOrders($channel, $connector, $until) && $this->send($channel, $connector, $until));
+        // Orders first: what was sold there must be off the shared stock before we send the number back. Prices come last.
+        return $channel->status === Channel::REVIEW || ($this->readOrders($channel, $connector, $until) && $this->send($channel, $connector, $until)
+            && $this->prices->run($channel, $connector, $until, fn (): bool => $this->stopped($channel)));
     }
 
     private function readListings(Channel $channel, Connector $connector, float $until): bool
@@ -203,6 +210,7 @@ final class ChannelSync
         $started = CarbonImmutable::parse($reading['at']);
         $channel->listings()->live()->where('updated_at', '<', $started)->update(['gone_at' => now()]);
         $this->remember($channel, 'reading', null, ['listings_read_at' => $started]);
+        $this->priceBook->reckon($channel);
 
         return true;
     }
@@ -223,6 +231,7 @@ final class ChannelSync
             'sku' => mb_substr($row['sku'], 0, 191), 'title' => mb_substr($row['title'], 0, 255), 'quantity' => array_key_exists('quantity', $row) ? $row['quantity'] : $listing->quantity, 'gone_at' => null,
             'fulfilled_by_channel' => $row['fulfilled_by_channel'] ?? false, 'meta' => ($row['meta'] ?? []) + ($keepApart ? ['unlinked' => true] : []),
         ]);
+        array_key_exists('price', $row) ? $this->priceBook->seen($listing, $row['price']) : null;
         $linked = false;
         if ($listing->item_id === null && ! $keepApart && ($item = $this->book->bySku($channel->workspace_id, $listing->sku)) && $item->archived_at === null) {
             $listing->item_id = $item->id;

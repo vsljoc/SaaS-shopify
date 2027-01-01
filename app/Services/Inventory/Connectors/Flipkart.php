@@ -45,8 +45,9 @@ final class Flipkart extends HttpConnector
                 $wanted = (string) ($channel->credentials['location_id'] ?? '');
                 $location = $wanted === '' ? $locations->first() : $locations->firstWhere('id', $wanted);
                 $rows[] = [
-                    'external_id' => (string) $l['sku_id'], 'sku' => (string) $l['sku_id'], 'title' => (string) ($detail['title'] ?? $l['sku_id']), 'quantity' => $location ? (int) ($location['inventory'] ?? 0) : null,
-                    'meta' => ['product_id' => (string) ($l['product_id'] ?? $detail['product_id'] ?? ''), 'location_id' => (string) ($location['id'] ?? $wanted)],
+                    'external_id' => (string) $l['sku_id'], 'sku' => (string) $l['sku_id'], 'title' => (string) ($detail['product_title'] ?? $detail['title'] ?? $l['sku_id']), 'quantity' => $location ? (int) ($location['inventory'] ?? 0) : null,
+                    'meta' => ['product_id' => (string) ($l['product_id'] ?? $detail['product_id'] ?? ''), 'location_id' => (string) ($location['id'] ?? $wanted), 'mrp' => self::minor($detail['price']['mrp'] ?? 0)],
+                    'price' => self::price($detail['price']['selling_price'] ?? $detail['price']['flipkart_selling_price'] ?? 0, 'INR'),
                 ];
             }
         }
@@ -72,11 +73,43 @@ final class Flipkart extends HttpConnector
             $bySku[$listing->external_id] = $listing;
             $body[$listing->external_id] = ['product_id' => $listing->meta['product_id'], 'locations' => [['id' => $listing->meta['location_id'], 'inventory' => $quantity]]];
         }
-        if ($body === []) {
-            return $results;
+
+        return $results + $this->update($channel, 'inventory', $body, $bySku);
+    }
+
+    public function priceBatch(): int
+    {
+        return 10;
+    }
+
+    /** Whole rupees only, and always together with the MRP, which stays as it is. */
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        $results = [];
+        $body = [];
+        $bySku = [];
+        foreach ($updates as [$listing, $minor]) {
+            $mrp = (int) ($listing->meta['mrp'] ?? 0);
+            if ($mrp < 100 || ($listing->meta['product_id'] ?? '') === '') {
+                $results[$listing->id] = 'Flipkart shows no MRP for this listing. Set it once in Flipkart, then read the listings again.';
+                continue;
+            }
+            $bySku[$listing->external_id] = $listing;
+            $body[$listing->external_id] = ['product_id' => $listing->meta['product_id'], 'price' => ['mrp' => intdiv($mrp, 100), 'selling_price' => intdiv($minor, 100), 'currency' => 'INR']];
         }
+
+        return $results + $this->update($channel, 'price', $body, $bySku);
+    }
+
+    /** @param array<string, mixed> $body @param array<string, \App\Models\Inventory\Listing> $bySku @return array<int, ?string> */
+    private function update(Channel $channel, string $what, array $body, array $bySku): array
+    {
+        if ($body === []) {
+            return [];
+        }
+        $results = [];
         // An object, also when every SKU is a number.
-        $answer = $this->post($channel, '/listings/v3/update/inventory', (object) $body)->json();
+        $answer = $this->post($channel, '/listings/v3/update/'.$what, (object) $body)->json();
         foreach ($bySku as $sku => $listing) {
             $line = $answer[$sku] ?? null;
             $reason = $line['errors'][0]['description'] ?? $line['attribute_errors'][0]['description'] ?? 'Flipkart did not confirm this listing.';

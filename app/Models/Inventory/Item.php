@@ -19,6 +19,10 @@ class Item extends InventoryModel
         .'then (part.on_hand - part.buffer) / needs.pieces else 0 end) from inv_item_parts needs join inv_items part on part.id = needs.item_id where needs.bundle_id = inv_items.id), 0) '
         .'when inv_items.on_hand > inv_items.buffer then inv_items.on_hand - inv_items.buffer else 0 end)';
 
+    /** The same as costMinor(), for queries. */
+    public const COST_SQL = '(case when inv_items.is_bundle then (select case when count(*) > 0 and count(*) = count(case when part.currency = inv_items.currency then part.cost_minor end) then sum(part.cost_minor * needs.pieces) end '
+        .'from inv_item_parts needs join inv_items part on part.id = needs.item_id where needs.bundle_id = inv_items.id) else inv_items.cost_minor end)';
+
     protected $table = 'inv_items';
 
     // on_hand is only changed by StockBook, together with a movement.

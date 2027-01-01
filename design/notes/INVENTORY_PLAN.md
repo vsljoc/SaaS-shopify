@@ -14,6 +14,7 @@ use"). These parts have a switch of their own:
 | Bundles and packs | nobody can make or change one; those that exist go on selling |
 | Several warehouses | every screen shows one number; where the pieces are is still kept |
 | Low-stock email | nothing is sent |
+| Prices | no price is sent or taken over, and the screens are gone; every rule stays for later |
 
 ## Phases
 
@@ -26,6 +27,7 @@ use"). These parts have a switch of their own:
 | 5. Analytics | Sales by channel and product, days of stock left, when to reorder and how many, slow and fast sellers, profit | built |
 | 6. More control | Several warehouses, bundles and packs, purchase orders, low-stock emails, XLSX sheets | built |
 | 7. More direct connections | Sellers sign in at eBay, Etsy and Walmart instead of copying keys | built; by file until the platform owner's app is approved there, then a trial |
+| 8. Prices from one place | One price per product here, with a rule for each store and marketplace; compare, then start | built, needs the same trial |
 | Later | Meesho, Myntra and others | once they grant API access |
 
 ## Which marketplaces connect how (checked 31 December 2026)
@@ -180,7 +182,7 @@ working beside it, and a store with keys changes over by installing the app: sam
 | Notice | What happens |
 |---|---|
 | `app/uninstalled` | We ask Shopify first: it may be installed again already. If not, the keys go and the seller is told. |
-| `shop/redact` (48 hours later) | Listings, orders, name and address of the store go, also when it was disconnected here before. The seller's products, stock and its steps stay, without order, price and note. |
+| `shop/redact` (48 hours later) | Listings, orders, name and address of the store go, also when it was disconnected here before. So do the prices sent there and seen there. The seller's products, stock and its steps stay, without order, price and note. |
 | `customers/redact` | We keep nothing about buyers. The number of the named orders becomes "Erased". Shopify's ID of the order stays, or a changed order would be counted twice. |
 | `customers/data_request` | The owners and admins get an email with what we keep about those orders, to answer the buyer. |
 
@@ -194,6 +196,44 @@ app is sent in with paid plans. Also open: a review may ask for an embedded app 
 
 - Shopify: what exactly it sends to the App URL after an installation; whether "Agree" is skipped the second time; whether the command that sends the
   settings file works in a folder with nothing else in it.
+
+## Prices
+
+One price per product here (`inv_items.price_minor`). Every store and marketplace makes its own from it with a rule: a percentage, a fixed
+amount, an exchange rate where the money is another one, and an ending such as 9 or .99. Example: Amazon +12%, ending in 9.
+
+**Rules that keep prices right**
+
+1. **Nothing is sent before the seller compared and pressed Start.** What they saw is signed (`Prices::mark`): when a price changed meanwhile, nothing
+   starts. A changed rule stops the sending, and the seller compares again.
+2. **Unusual prices wait for a yes** to exactly that price: more than double or less than half of the one there, below the cost, or nothing to
+   compare with. The same yes does not count for another price. What a marketplace would refuse (above the MRP, no MRP at Flipkart) is
+   said before the start, not after it.
+3. **A price never stops the stock.** Trouble with prices has its own message and its own retry (`PriceSync`); stock goes on.
+4. **What is special there stays:** a sale price (WooCommerce), the price before a sale (Shopify), the MRP (Flipkart, Amazon India).
+5. **Exceptions are for one listing:** a price of its own, or left alone.
+6. **Every price is a line** in `inv_price_changes`: changed here, sent there, seen there, with time and person. That is for later reports too.
+
+**Own stores** are different in one way: a price somebody changes in the store is meant, so it counts. With the rule "the same price"
+it becomes the price here; with any other rule the listing keeps it as a price of its own.
+
+**By file** (Meesho, Myntra and others): the rule and the money it sells in, a price list to download, and their own sheet back with the price column filled in.
+Nothing is sent there, so nothing waits for a yes; prices below the cost are marked in the list.
+
+| Marketplace | How its price is changed | Good to know |
+|---|---|---|
+| Amazon | the same listing call as stock (`purchasable_offer`) | only the price for everybody; business prices and sales stay |
+| Flipkart | `/listings/v3/update/price`, 10 at a time | whole rupees, never above the MRP, and the MRP must be there |
+| Shopify | `productVariantsBulkUpdate` | the right `write_products`. An app of a seller's own needs it too |
+| WooCommerce | `regular_price`, 100 at a time | products whose variations share one stock line are left alone |
+| eBay | `bulkUpdateInventory`; listings of the Inventory API there | counts as one of the 250 changes a day |
+| Etsy | the listing's inventory, all prices of a listing in one call | only listings that are on sale, or that we paused |
+| Walmart | one call per product | about 100 an hour, and a few minutes until buyers see it |
+
+**To confirm in the first trial** (the official pages do not say)
+
+- Flipkart: `selling_price` or `flipkart_selling_price` in its answer. Shopify: how many variants one call takes. Etsy: its lowest price.
+- Walmart and eBay: what happens to a price change during a promotion. eBay: whether `fixedPrice` is a number or text.
 
 ## Own stores
 
@@ -214,6 +254,7 @@ database transaction, so they talk through a small table in the store, `stock_ch
 | `inv_orders` | one order from any channel, own stores included | sales by channel, day and month |
 | `inv_order_lines` | one product in an order: pieces, cancelled pieces, price | best sellers, cancellation rate |
 | `inv_items` | one product with its cost | profit |
+| `inv_price_changes` | one price: changed here, sent to or seen at a channel, by whom | how sales follow prices |
 | `inv_settings` | how long deliveries take, how long an order should last, who gets the low-stock email | when to reorder |
 | `inv_purchases`, `inv_purchase_lines` | one order at a supplier: pieces, price, when it should and did arrive | how reliable a supplier is, how costs change |
 | `inv_place_stock` | pieces of one product at one place | where stock lies unused |
@@ -265,6 +306,7 @@ the connection, once and in parts, and whether an order was shipped, cancelled o
 | Signing in at a marketplace | `app/Http/Controllers/InventorySignInController.php` |
 | Notices of closed eBay accounts | `app/Services/Inventory/EbayNotices.php` |
 | Installing our Shopify app, and Shopify's notices | `app/Http/Controllers/ShopifySignInController.php`, `app/Services/Inventory/ShopifyNotices.php` |
+| Prices: the rule, what waits for a yes, sending | `app/Services/Inventory/PriceRule.php`, `PriceBook.php`, `PriceSync.php`, `Prices.php` |
 | Stock and order files | `app/Services/Inventory/StockFiles.php`, `app/Support/XlsxFile.php` |
 | Downloads as Excel or CSV | `app/Services/Inventory/SheetDownload.php`, `app/Support/XlsxWriter.php` |
 | Places, bundles, purchase orders | `app/Services/Inventory/Places.php`, `Bundles.php`, `Purchases.php` |

@@ -211,7 +211,7 @@ final class XlsxFile
     }
 
     /** One row with its cell set. The look of the cell stays. */
-    private function put(string $cells, string $p, string $name, int $column, int $number): string
+    private function put(string $cells, string $p, string $name, int $column, int|float $number): string
     {
         $at = -1;
         $before = null;
@@ -220,7 +220,7 @@ final class XlsxFile
             $at = preg_match('/\br="([A-Z]+)\d+"/', $c[1][0], $r) === 1 ? self::column($r[1]) : $at + 1;
             if ($at === $column) {
                 if (preg_match('~<'.$p.'f\b~', $c[2][0] ?? '') === 1) {
-                    throw new RuntimeException('The stock column of this sheet has formulas. In Excel, copy the column and paste it as values, then upload it again.');
+                    throw new RuntimeException('The column we fill in has formulas. In Excel, copy the column and paste it as values, then upload it again.');
                 }
                 $keep = preg_replace('/\st="[^"]*"/', '', $c[1][0]);
 

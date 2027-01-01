@@ -100,7 +100,8 @@ final class Walmart extends SignInConnector
     {
         $answer = $this->call($channel, fn (PendingRequest $http, string $base): Response => $http->get($base.'/v3/items', ['lifecycleStatus' => 'ACTIVE', 'limit' => 200, 'nextCursor' => $after]));
         $found = $answer->json('ItemResponse') ?? [];
-        $rows = array_map(static fn (array $i): array => ['external_id' => (string) $i['sku'], 'sku' => (string) $i['sku'], 'title' => (string) ($i['productName'] ?? $i['sku'])], $found);
+        $rows = array_map(static fn (array $i): array => ['external_id' => (string) $i['sku'], 'sku' => (string) $i['sku'], 'title' => (string) ($i['productName'] ?? $i['sku']),
+            'price' => self::price($i['price']['amount'] ?? 0, $i['price']['currency'] ?? 'USD')], $found);
         $next = (string) $answer->json('nextCursor');
 
         return [$rows, $found !== [] && $next !== '' ? 'items|'.$next : 'wfs|0'];
@@ -172,6 +173,32 @@ final class Walmart extends SignInConnector
             } catch (ConnectorFailed $e) {
                 if ($e->why !== ConnectorFailed::REFUSED) {
                     // What went through is kept; the rest waits for the next run.
+                    return $results !== [] && $e->why === ConnectorFailed::LATER ? $results : throw $e;
+                }
+                $results[$listing->id] = $e->getMessage();
+            }
+        }
+
+        return $results;
+    }
+
+    public function priceBatch(): int
+    {
+        return 10;
+    }
+
+    /** One request per item, and Walmart takes about a hundred an hour. It shows a new price within five minutes. */
+    public function sendPrices(Channel $channel, array $updates): array
+    {
+        $results = [];
+        foreach ($updates as [$listing, $minor, $currency]) {
+            try {
+                $answer = $this->call($channel, fn (PendingRequest $http, string $base): Response => $http->asJson()->put($base.'/v3/price',
+                    ['sku' => $listing->external_id, 'pricing' => [['currentPriceType' => 'BASE', 'currentPrice' => ['currency' => $currency, 'amount' => $minor / 100]]]]));
+                $no = $answer->json('errors.0') ?? $answer->json('error.0');
+                $results[$listing->id] = $no === null ? null : Str::limit((string) ($no['description'] ?? $no['info'] ?? 'Walmart did not accept the price.'), 200);
+            } catch (ConnectorFailed $e) {
+                if ($e->why !== ConnectorFailed::REFUSED) {
                     return $results !== [] && $e->why === ConnectorFailed::LATER ? $results : throw $e;
                 }
                 $results[$listing->id] = $e->getMessage();

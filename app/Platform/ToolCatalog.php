@@ -62,6 +62,10 @@ final class ToolCatalog
             'parent' => 'inventory', 'label' => 'Several warehouses', 'routes' => ['inventory.places.*', 'inventory.items.carry', 'inventory.channels.place'], 'features' => ['inventory.places'],
             'about' => 'Stock at more than one place. While off, the screens show one number for all places, and the pieces stay counted where they are.',
         ],
+        'inventory.prices' => [
+            'parent' => 'inventory', 'label' => 'Prices', 'routes' => ['inventory.prices', 'inventory.prices.*'],
+            'about' => 'One price for each product, and a rule for each store and marketplace. While off, no price is sent: they keep the prices they show, and the rules stay for later.',
+        ],
         'inventory.alerts' => [
             'parent' => 'inventory', 'label' => 'Low-stock emails', 'routes' => ['inventory.low-mail'],
             'about' => 'An email in the morning when products run low, for those who asked for it. While off, none is sent. The warnings inside the tool stay.',

@@ -10,6 +10,7 @@ use App\Models\Inventory\Channel;
 use App\Models\Inventory\Movement;
 use App\Models\Inventory\Order;
 use App\Models\Inventory\OrderLine;
+use App\Models\Inventory\PriceChange;
 use App\Services\Inventory\Connectors\ConnectorFailed;
 use App\Services\Inventory\Connectors\Shopify;
 use Illuminate\Database\Eloquent\Builder;
@@ -105,12 +106,14 @@ final class ShopifyNotices
 
     /**
      * Everything that came from the store goes: its listings, its orders, its name and address. The seller's own products
-     * and their stock stay, and so does every step of the stock, but without order and price: otherwise it would not add up.
+     * and their stock and prices stay, and so does every step of the stock, but without order and price: otherwise it would not add up.
      */
     private function erase(Channel $channel): void
     {
         $channel->removed_at === null ? $this->channels->disconnect($channel) : $channel->listings()->delete();
         Movement::query()->where('channel_id', $channel->id)->update(['order_id' => null, 'unit_price_minor' => null, 'note' => null]);
+        // What was sent there and seen there. A price changed here is the seller's own.
+        PriceChange::query()->where('channel_id', $channel->id)->whereIn('what', [PriceChange::SENT, PriceChange::THERE])->delete();
         do {
             $some = Order::query()->where('channel_id', $channel->id)->limit(500)->pluck('id');
             OrderLine::query()->whereIn('order_id', $some)->delete();

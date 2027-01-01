@@ -245,6 +245,7 @@ final class MarketplacesTest extends InventoryTestCase
             }
 
             return match ($path) {
+                'data/currencies/current' => Http::response(['code' => 'INR']),
                 'products' => Http::response([['id' => 7, 'name' => 'Shirt', 'sku' => '', 'type' => 'variable', 'manage_stock' => false, 'stock_quantity' => null],
                     ['id' => 8, 'name' => 'Mug', 'sku' => 'MUG', 'type' => 'simple', 'manage_stock' => true, 'stock_quantity' => 5], ['id' => 9, 'name' => 'Gift set', 'sku' => 'SET', 'type' => 'grouped', 'manage_stock' => false, 'stock_quantity' => null]], 200, ['X-WP-TotalPages' => '1']),
                 'products/7/variations' => Http::response([['id' => 71, 'sku' => 'SHIRT-M', 'manage_stock' => true, 'stock_quantity' => 9, 'attributes' => [['option' => 'M']]]], 200, ['X-WP-TotalPages' => '1']),

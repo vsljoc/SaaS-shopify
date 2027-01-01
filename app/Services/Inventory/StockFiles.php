@@ -28,6 +28,7 @@ final class StockFiles
 
     private const SKU = ['sku', 'seller sku', 'seller sku code', 'sku id', 'sku code', 'seller sku id', 'supplier sku', 'style id', 'product sku', 'item sku', 'skuid', 'vendor sku', 'custom label', 'custom label sku'];
     private const STOCK = ['stock', 'inventory', 'quantity', 'qty', 'available stock', 'your stock count', 'stock count', 'stock quantity', 'available quantity', 'inventory count', 'new stock', 'updated stock', 'inventory quantity'];
+    private const PRICE = ['selling price', 'your selling price', 'price', 'sale price', 'your price', 'meesho price', 'discounted price', 'offer price', 'item price', 'standard price', 'new price', 'start price'];
     private const ORDER = [
         'id' => ['order id', 'sub order no', 'sub order number', 'suborder number', 'suborder id', 'order number', 'order no', 'order release id', 'order item id', 'orderid', 'po', 'purchase order id'],
         'quantity' => ['quantity', 'qty', 'item quantity', 'units', 'ordered quantity'],
@@ -56,13 +57,54 @@ final class StockFiles
      */
     public function fill(Channel $channel, string $path, ?string $skuColumn = null, ?string $stockColumn = null): array
     {
-        $names = ['sku' => $skuColumn ? [$skuColumn] : self::SKU, 'stock' => $stockColumn ? [$stockColumn] : self::STOCK];
-        $stock = $this->offered($channel);
+        return $this->fillIn($path, ['sku' => $skuColumn ? [$skuColumn] : self::SKU, 'stock' => $stockColumn ? [$stockColumn] : self::STOCK], $this->offered($channel));
+    }
+
+    /** The same with our prices in its price column. Products without a price stay as they are. */
+    public function fillPrices(Channel $channel, string $path, ?string $skuColumn = null, ?string $priceColumn = null): array
+    {
+        return $this->fillIn($path, ['sku' => $skuColumn ? [$skuColumn] : self::SKU, 'price' => $priceColumn ? [$priceColumn] : self::PRICE], $this->asked($channel));
+    }
+
+    /** Every product with a price there: SKU, name, price. @return iterable<array{0: string, 1: string, 2: int}> */
+    public function priceRows(Channel $channel): iterable
+    {
+        $names = $this->skuNames($channel);
+        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->whereNotNull('price_minor')->orderBy('name')->orderBy('id')->lazy(500) as $item) {
+            $price = Prices::there($channel, $item);
+            if ($price !== null) {
+                yield [$names[$item->id] ?? $item->sku, $item->name, $price];
+            }
+        }
+    }
+
+    /** What this channel asks for each product, by the SKU in lower case. @return array<string, int|float> */
+    private function asked(Channel $channel): array
+    {
+        $prices = [];
+        foreach (Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->whereNotNull('price_minor')->lazyById(500) as $item) {
+            $prices[mb_strtolower($item->sku)] = Prices::there($channel, $item);
+        }
+        foreach ($channel->listings()->live()->whereNotNull('item_id')->with('item')->get() as $listing) {
+            $prices[mb_strtolower($listing->sku)] = Prices::there($channel, $listing->item);
+        }
+
+        return array_map(static fn (int $minor): int|float => $minor % 100 === 0 ? intdiv($minor, 100) : $minor / 100, array_filter($prices));
+    }
+
+    /**
+     * @param  array<string, list<string>>  $names  the SKU column and the one to fill
+     * @param  array<string, int|float>  $stock  what to write, by SKU in lower case
+     */
+    private function fillIn(string $path, array $names, array $stock): array
+    {
+        $needed = array_keys($names);
+        $to = $needed[1];
         $filled = 0;
         $unknown = [];
         if ($excel = $this->excel($path)) {
-            return $this->reading(function () use ($excel, $names, $stock): array {
-                [$part, $rows, , $at] = $this->sheet($excel, $names, ['sku', 'stock']);
+            return $this->reading(function () use ($excel, $names, $stock, $needed, $to): array {
+                [$part, $rows, , $at] = $this->sheet($excel, $names, $needed);
                 $numbers = $unknown = [];
                 foreach ($rows as $n => $row) {
                     $sku = $row[$at['sku']] ?? '';
@@ -73,19 +115,19 @@ final class StockFiles
                     }
                 }
 
-                return ['file' => $numbers === [] ? '' : $excel->withNumbers($part, $at['stock'], $numbers), 'type' => $excel->hasMacros() ? 'xlsm' : 'xlsx', 'filled' => count($numbers), 'unknown' => array_values(array_unique($unknown))];
+                return ['file' => $numbers === [] ? '' : $excel->withNumbers($part, $at[$to], $numbers), 'type' => $excel->hasMacros() ? 'xlsm' : 'xlsx', 'filled' => count($numbers), 'unknown' => array_values(array_unique($unknown))];
             });
         }
         [$rows, $delimiter] = $this->read((string) file_get_contents($path));
-        [$head, $at] = $this->header($rows, $names, ['sku', 'stock']);
+        [$head, $at] = $this->header($rows, $names, $needed);
         foreach ($rows as $i => $row) {
             $sku = trim($row[$at['sku']] ?? '');
             if ($i <= $head || $sku === '') {
                 continue;
             }
             if (isset($stock[mb_strtolower($sku)])) {
-                $rows[$i] = array_pad($row, $at['stock'] + 1, '');
-                $rows[$i][$at['stock']] = (string) $stock[mb_strtolower($sku)];
+                $rows[$i] = array_pad($row, $at[$to] + 1, '');
+                $rows[$i][$at[$to]] = (string) $stock[mb_strtolower($sku)];
                 $filled++;
             } else {
                 $unknown[] = $sku;
@@ -315,7 +357,7 @@ final class StockFiles
     /** @param list<string> $needed */
     private function missing(array $needed): never
     {
-        $words = ['sku' => 'SKU', 'stock' => 'stock', 'id' => 'order number', 'quantity' => 'quantity'];
+        $words = ['sku' => 'SKU', 'stock' => 'stock', 'price' => 'price', 'id' => 'order number', 'quantity' => 'quantity'];
         throw ValidationException::withMessages(['file' => 'We need columns for '.implode(', ', array_map(static fn (string $n): string => $words[$n], $needed)).' and could not find them all in this file. Check the column names in its first rows.']);
     }
 

@@ -22,10 +22,14 @@ use App\Platform\ToolCatalog;
 use App\Repositories\SiteProductRepository;
 use App\Repositories\StockChangeRepository;
 use App\Repositories\StoreOrderRepository;
+use App\Repositories\VariantPriceRepository;
 use App\Repositories\VariantStockRepository;
 use App\Services\CheckoutService;
 use App\Services\Inventory\Channels;
 use App\Services\Inventory\ChannelSync;
+use App\Services\Inventory\PriceBook;
+use App\Services\Inventory\PriceRule;
+use App\Services\Inventory\Prices;
 use App\Services\Inventory\ReorderReport;
 use App\Services\Inventory\SalesReport;
 use App\Services\Inventory\StockBook;
@@ -79,7 +83,7 @@ final class SiteStockTest extends TestCase
         DB::statement('set search_path to '.self::$schemas[0]);
         $this->owner = User::query()->findOrFail(self::$ownerId);
         // Every test starts with no inventory and empty, live stores.
-        DB::statement('truncate inv_purchase_lines, inv_purchases, inv_suppliers, inv_line_parts, inv_item_parts, inv_place_stock, inv_places, inv_settings, inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
+        DB::statement('truncate inv_price_changes, inv_purchase_lines, inv_purchases, inv_suppliers, inv_line_parts, inv_item_parts, inv_place_stock, inv_places, inv_settings, inv_absorbed, inv_order_lines, inv_orders, inv_movements, inv_listings, inv_channels, inv_items, jobs, failed_jobs');
         DB::table('tenants')->update(['status' => 'active']);
         foreach (self::$stores as $id) {
             TenantScope::run(Tenant::query()->findOrFail($id), fn () => DB::connection('tenant')->statement('truncate site_products, carts, orders, customers, stock_changes cascade'));
@@ -142,6 +146,85 @@ final class SiteStockTest extends TestCase
     private function inStore(Tenant $site, string $sku): int
     {
         return TenantScope::run($site, fn () => (int) SiteProductVariant::query()->where('sku', $sku)->sole()->stock_quantity);
+    }
+
+    /** What shoppers pay: product price, and the price of each variant that differs. */
+    private function pricesIn(Tenant $site, string $name): array
+    {
+        return TenantScope::run($site, function () use ($name): array {
+            $product = SiteProduct::query()->where('name', $name)->sole();
+
+            return [$product->price_minor, $product->compare_at_minor, SiteProductVariant::query()->where('product_id', $product->id)->orderBy('id')->pluck('price_minor', 'sku')->all()];
+        });
+    }
+
+    private function price(Tenant $site, string $sku, int $minor): void
+    {
+        TenantScope::run($site, fn () => SiteProductVariant::query()->where('sku', $sku)->update(['price_minor' => $minor]));
+    }
+
+    /** Runs the store's job now, whether or not something waits. */
+    private function runs(Channel $channel): Channel
+    {
+        app()->forgetScopedInstances();
+        $this->assertTrue(app(ChannelSync::class)->run($channel->id));
+
+        return $channel->refresh();
+    }
+
+    public function test_prices_go_to_the_store_and_what_is_changed_there_counts(): void
+    {
+        $store = $this->store('Varnam');
+        $this->product($store, 'Kurta', ['KUR-S' => 5, 'KUR-M' => 7]);
+        $this->product($store, 'Mug', ['MUG' => 10], 25000);
+        TenantScope::run($store, fn () => SiteProduct::query()->where('name', 'Kurta')->update(['compare_at_minor' => 60000]));
+        $channel = $this->connect($store);
+        $this->work();
+        $book = app(PriceBook::class);
+        $prices = app(Prices::class);
+        $this->assertSame([50000, 50000, 25000], [$this->item('KUR-S')->price_minor, $this->item('KUR-M')->price_minor, $this->item('MUG')->price_minor]);
+
+        // Nothing reaches the store before the seller started.
+        $book->set($this->item('KUR-S'), 52000);
+        $this->runs($channel);
+        $this->assertSame([50000, 60000, ['KUR-S' => null, 'KUR-M' => null]], $this->pricesIn($store, 'Kurta'));
+        $prices->saveRule($channel, new PriceRule);
+        $prices->look($channel);
+        $this->assertSame(['KUR-S'], $prices->differences($channel)->pluck('sku')->all());
+        $prices->start($channel, $prices->mark($prices->differences($channel)));
+        $this->runs($channel);
+        $this->assertNull($channel->refresh()->price_error);
+        $this->assertSame([50000, 60000, ['KUR-S' => 52000, 'KUR-M' => null]], $this->pricesIn($store, 'Kurta'));
+
+        // Both sizes cost the same again: one price at the product. A crossed-out price that is not higher goes.
+        $book->set($this->item('KUR-S'), 61000);
+        $book->set($this->item('KUR-M'), 61000);
+        $this->runs($channel);
+        $this->assertSame([61000, null, ['KUR-S' => null, 'KUR-M' => null]], $this->pricesIn($store, 'Kurta'));
+
+        // Somebody changes a price in the store: it is the price here from now on.
+        $this->price($store, 'MUG', 27000);
+        $this->runs($channel);
+        $this->assertSame([27000, null], [$this->item('MUG')->price_minor, Listing::query()->where('sku', 'MUG')->sole()->own_price_minor]);
+        $this->runs($channel);
+        $this->assertSame(['MUG' => 27000], $this->pricesIn($store, 'Mug')[2], 'and it is not sent back and forth');
+
+        // With a rule of its own the store keeps that price for itself.
+        $prices->saveRule($channel->refresh(), new PriceRule(10.0));
+        $prices->look($channel);
+        $prices->agreeAll($channel, $prices->mark($prices->held($channel, $prices->agreeable())));
+        $prices->start($channel, $prices->mark($prices->differences($channel)));
+        $this->runs($channel);
+        $this->assertSame([67100, 29700], [$this->pricesIn($store, 'Kurta')[0], $this->pricesIn($store, 'Mug')[0]]);
+        TenantScope::run($store, fn () => SiteProduct::query()->where('name', 'Mug')->update(['price_minor' => 24000]));
+        $this->runs($channel);
+        $this->assertSame([27000, 24000, 24000], [$this->item('MUG')->price_minor, Listing::query()->where('sku', 'MUG')->sole()->own_price_minor, $this->pricesIn($store, 'Mug')[0]]);
+
+        // Changed there a moment before we write: theirs wins, and the next look takes it over.
+        $variant = TenantScope::run($store, fn () => (int) SiteProductVariant::query()->where('sku', 'KUR-S')->sole()->id);
+        $this->assertSame([], TenantScope::run($store, fn () => DB::connection('tenant')->transaction(fn () => app(VariantPriceRepository::class)->set([$variant => ['to' => 1000, 'was' => 50000]]))));
+        $this->assertSame(67100, $this->pricesIn($store, 'Kurta')[0]);
+        $this->assertSame(['here', 'sent', 'there'], DB::table('inv_price_changes')->distinct()->orderBy('what')->pluck('what')->all());
     }
 
     private function item(string $sku): Item

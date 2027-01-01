@@ -241,7 +241,7 @@ final class Channels
     {
         $channel->listings()->delete();
         // Shopify tells us later to erase what we know about a store, so its address stays until then (ShopifyNotices).
-        $channel->update(['removed_at' => now(), 'credentials' => null, 'access_token' => null, 'token_expires_at' => null, 'status' => Channel::PAUSED, 'last_error' => null,
+        $channel->update(['removed_at' => now(), 'credentials' => null, 'access_token' => null, 'token_expires_at' => null, 'status' => Channel::PAUSED, 'last_error' => null, 'prices_on_at' => null, 'price_error' => null,
             'settings' => $channel->setting('by_app') === true ? ['account' => $channel->setting('account'), 'by_app' => true] : null]);
     }
 
@@ -253,12 +253,13 @@ final class Channels
         $listing->fill(['item_id' => $item->id, 'meta' => array_diff_key($listing->meta ?? [], ['unlinked' => true]), 'error' => null, 'retry_at' => null])->save();
         $this->orders->adopt($listing->loadMissing('channel')->channel, $listing);
         $this->book->touch($item->id);
+        app(PriceBook::class)->follow([$item->id]);
         $this->sync->announce();
     }
 
     public function unlink(Listing $listing): void
     {
-        $listing->update(['item_id' => null, 'meta' => ['unlinked' => true] + ($listing->meta ?? [])]);
+        $listing->update(['item_id' => null, 'meta' => ['unlinked' => true] + ($listing->meta ?? []), 'own_price_minor' => null, 'price_kept' => false, 'price_target_minor' => null, 'price_hold' => null, 'price_ok_minor' => null, 'price_error' => null]);
     }
 
     /** Makes products of listings that have none, with the stock the channel shows. @return int how many */
@@ -272,7 +273,9 @@ final class Channels
                 $this->link($listing, $item); // Another listing of this list had the same SKU.
                 continue;
             }
-            $item = $this->book->create($channel->workspace_id, ['sku' => $listing->sku, 'name' => $listing->title ?: $listing->sku, 'currency' => (string) $channel->setting('currency', 'INR')],
+            $currency = PriceBook::currency($channel, $listing);
+            $price = $listing->price_minor === null ? null : PriceRule::of($channel)->undo($listing->price_minor, PriceRule::wholeOnly($channel->kind, $currency));
+            $item = $this->book->create($channel->workspace_id, ['sku' => $listing->sku, 'name' => $listing->title ?: $listing->sku, 'currency' => $currency, 'price_minor' => $price],
                 $listing->lastShown(), ['channel_id' => $channel->id, 'user_id' => $user->id]);
             $listing->fill(['item_id' => $item->id, 'meta' => array_diff_key($listing->meta ?? [], ['unlinked' => true])])->save();
             $this->orders->adopt($channel, $listing, $channel->isByFile() ? null : $channel->listings_read_at);

@@ -10,10 +10,12 @@ use App\Models\Inventory\Listing;
 use App\Models\Inventory\Movement;
 use App\Models\Inventory\Order;
 use App\Models\Inventory\Place;
+use App\Models\Inventory\PriceChange;
 use App\Services\Inventory\ChannelSync;
 use App\Services\Inventory\InventoryAccess;
 use App\Services\Inventory\LowStock;
 use App\Services\Inventory\Places;
+use App\Services\Inventory\PriceBook;
 use App\Services\Inventory\ReorderReport;
 use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockBook;
@@ -35,7 +37,7 @@ final class InventoryController extends Controller
     /** What a line of the history tells. */
     private const TOLD = ['channel:id,name,kind', 'user:id,name', 'order:id,number', 'place:id,name', 'toPlace:id,name', 'purchase:id,seq'];
 
-    public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly ChannelSync $sync, private readonly Places $places) {}
+    public function __construct(private readonly InventoryAccess $access, private readonly StockBook $book, private readonly ChannelSync $sync, private readonly Places $places, private readonly PriceBook $prices) {}
 
     public function index(Request $r, LowStock $alerts): View
     {
@@ -68,6 +70,8 @@ final class InventoryController extends Controller
         $workspace = $this->access->workspace($r);
         $d = $r->validate($this->rules($workspace->id) + ['on_hand' => ['required', 'integer', 'min:0', 'max:'.self::MAX], 'place' => ['nullable', 'integer']], [], $this->names());
         $item = $this->book->create($workspace->id, $this->fields($d), (int) $d['on_hand'], ['user_id' => $r->user()->id, 'place_id' => $this->place($workspace->id, $d['place'] ?? null)?->id]);
+        $this->prices->changed($item, null, $r->user()->id);
+        $this->sync->announce();
 
         return redirect()->route('inventory.items.show', $item->id)->with('status', $item->name.' added.');
     }
@@ -81,6 +85,7 @@ final class InventoryController extends Controller
             'item' => $item->load(['parts', 'bundles']), 'places' => $places, 'there' => $places->isEmpty() ? [] : $this->book->stockAt($item),
             'plan' => $this->shows('inventory.analytics') ? $report->rows($workspace->id, 30, $item->id)->first() : null,
             'listings' => $item->listings()->live()->with('channel')->orderBy('channel_id')->orderBy('id')->get(),
+            'changes' => $this->shows('inventory.prices') ? PriceChange::query()->where('item_id', $item->id)->with(['channel:id,name,kind', 'user:id,name'])->orderByDesc('id')->limit(12)->get() : null,
             'movements' => $item->movements()->with(self::TOLD)->orderByDesc('id')->paginate(25),
         ]);
     }
@@ -89,9 +94,11 @@ final class InventoryController extends Controller
     {
         $this->access->managed($r->user(), $item->workspace_id);
         $d = $r->validate($this->rules($item->workspace_id, $item->id), [], $this->names());
+        $price = $item->price_minor;
         // A bundle keeps nothing back and costs what its parts cost.
         $item->update(($item->is_bundle ? ['buffer' => 0, 'cost_minor' => null] : []) + $this->fields($d));
         $this->book->touch($item->id); // The buffer may have changed.
+        $this->prices->changed($item, $price, $r->user()->id);
         $this->sync->announce();
 
         return back()->with('status', 'Product saved.');
@@ -104,6 +111,7 @@ final class InventoryController extends Controller
         abort_if($item->is_bundle, 404);
         $d = $r->validate(['cost' => ['required', 'numeric', 'min:0', 'max:100000000']], [], ['cost' => 'cost price']);
         $item->update(['cost_minor' => (int) round((float) $d['cost'] * 100)]);
+        $this->prices->follow([$item->id]);
 
         return back()->with('status', 'Cost of '.$item->name.' saved. Its profit is counted now, for older sales too.');
     }
@@ -175,6 +183,7 @@ final class InventoryController extends Controller
         $archive = $item->archived_at === null;
         $item->update(['archived_at' => $archive ? now() : null]);
         $this->book->touch($item->id);
+        $this->prices->follow([$item->id]);
         $this->sync->announce();
 
         return back()->with('status', $archive ? 'Product archived. Its channels show it as sold out.' : 'Product is back in your stock.');
