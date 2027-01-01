@@ -65,9 +65,12 @@ final class McpClients
             'grant_types' => ['authorization_code', 'refresh_token'], 'response_types' => ['code'], 'token_endpoint_auth_method' => 'none'];
     }
 
-    /** Somebody connected it, so it is kept. */
+    /** Somebody connected it, so it is kept. Apps that publish their details have no row here, and PostgreSQL refuses their address as an id. */
     public function connected(McpClient $client): void
     {
+        if (! Str::isUuid($client->id)) {
+            return;
+        }
         $this->db()->table('mcp_clients')->where('id', $client->id)->whereNull('connected_at')->update(['connected_at' => now()]);
     }
 
