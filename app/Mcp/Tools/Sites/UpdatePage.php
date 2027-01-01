@@ -48,7 +48,7 @@ final class UpdatePage extends AccountTool
         $id = (int) $input['page_id'];
         $fields = array_intersect_key($input, ['title' => 1, 'slug' => 1, 'visible' => 1, 'seo_title' => 1, 'seo_description' => 1]);
         $page = $this->pages->show($user, $site, $id);
-        if ($fields !== [] && $page['page']['published_at'] !== null && ! $this->session()->can('sites:publish')) {
+        if ($fields !== [] && $page['page']['published_at'] !== null && ! $this->session()->mayPublish($site)) {
             // These have no draft of their own: on a live page they count at once.
             throw new ToolProblem('This page is live, and its title, address, visibility and search text change for visitors at once. This key may not publish, so only its sections can be changed here.');
         }

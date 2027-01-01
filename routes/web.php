@@ -461,6 +461,13 @@ Route::middleware('central')->group(function () {
         Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');
         Route::put('/platform/shipping', [PlatformShippingController::class, 'update'])->name('platform.shipping.update');
     });
+    // The platform's own sales and landing pages (App\Services\OwnSite): drafts are looked at and put live here.
+    Route::middleware(['auth', 'verified', 'can:manage-templates'])->prefix('platform/website')->group(function () {
+        Route::get('/', [\App\Http\Controllers\PlatformWebsiteController::class, 'show'])->name('platform.website');
+        Route::post('/', [\App\Http\Controllers\PlatformWebsiteController::class, 'store'])->middleware('throttle:5,1')->name('platform.website.store');
+        Route::put('/home', [\App\Http\Controllers\PlatformWebsiteController::class, 'home'])->middleware('throttle:20,1')->name('platform.website.home');
+        Route::post('/publish', [\App\Http\Controllers\PlatformWebsiteController::class, 'publish'])->middleware('throttle:20,1')->name('platform.website.publish');
+    });
     // Site templates: authored in a workspace with the editor, released to the gallery.
     Route::middleware(['auth', 'verified', 'can:manage-templates'])
         ->prefix('platform/templates')->name('platform.templates.')->group(function () {

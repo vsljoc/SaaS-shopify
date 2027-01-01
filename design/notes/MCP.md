@@ -18,7 +18,7 @@ A key or connected app belongs to one person and never does more than that perso
 | Only SHA-256 hashes of keys, codes and tokens are stored; a key is shown once; making a key and approving an app need the password | `Services/Mcp/McpKeys.php`, `McpSignIn.php`, `Controllers/Concerns/ChecksMcpRights.php` |
 | Access ends after 7 to 365 days, when removed, when the password changes, or without a verified email address | `McpKeys::session()` |
 | Every site comes from `McpSession::site()`: own workspaces as owner or admin, and only the chosen sites of a limited key. "Not yours" and "does not exist" get the same answer | `Services/Mcp/McpSession.php` |
-| Super admins reach only their own sites. Template workspaces of the platform are out of reach | `McpSession` |
+| Super admins reach only their own sites. The platform's own website and template workspaces open only with the right `platform:design`, and only for drafts (design/notes/OWN_SITE.md) | `McpSession` |
 | Tools without the right, or of a switched off platform tool, are not listed and cannot be called | `Mcp/Tools/AccountTool.php` |
 | Buyers' names, contact details, addresses and notes need their own right (`orders:customers`) | `Mcp/Tools/Records/*Order*.php` |
 | Payout details, payment keys, marketplace keys and custom code are not reachable by any tool | – |

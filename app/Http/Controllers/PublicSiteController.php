@@ -8,6 +8,7 @@ use App\Http\Middleware\InitializeActiveTenant;
 use App\Repositories\SitePageRepository;
 use App\Repositories\SiteProductRepository;
 use App\Repositories\SiteProjectRepository;
+use App\Services\OwnSite;
 use App\Services\SitePreviewService;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontReviewService;
@@ -17,6 +18,7 @@ use App\Site\Catalogue\StoreCatalogue;
 use App\Site\Projects\ProjectLinks;
 use App\Site\Sections\Renderer;
 use App\Site\SiteRenderContextFactory;
+use Closure;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
@@ -29,6 +31,9 @@ use Throwable;
  * sections with the published theme; product and project pages use the same theme. Every view
  * gets $ctx (App\Site\Sections\RenderContext) plus the keys site, content (brand, contact email…
  * read from the theme) and template. Nothing is public until the owner publishes from the editor.
+ *
+ * On the platform's own address the pages of its own website answer (App\Services\OwnSite): /{slug} always, and /
+ * while its home page is switched on. Whatever goes wrong there, the hand-written home page still opens.
  */
 class PublicSiteController extends Controller
 {
@@ -41,9 +46,26 @@ class PublicSiteController extends Controller
         private readonly StorefrontContext $storefront,
     ) {}
 
+    /** Asked at every request: a controller can outlive one, and the setting is remembered per request. */
+    private function own(): OwnSite
+    {
+        return app(OwnSite::class);
+    }
+
     public function home(Request $request, InitializeActiveTenant $initialize): Response
     {
         if ($this->isCentral($request)) {
+            $own = $this->own()->homeIsOn() ? $this->own()->live() : null;
+            if ($own) {
+                try {
+                    return $this->onOwnSite($own, fn (): Response => $this->publishedPage($request, ''));
+                } catch (NotFoundHttpException|ModelNotFoundException) {
+                    // Not published yet.
+                } catch (Throwable $failure) {
+                    report($failure);
+                }
+            }
+
             return response()->view('home');
         }
 
@@ -52,7 +74,12 @@ class PublicSiteController extends Controller
 
     public function page(Request $request, InitializeActiveTenant $initialize, string $slug): Response
     {
-        abort_if($this->isCentral($request), 404);
+        if ($this->isCentral($request)) {
+            $own = $this->own()->live();
+            abort_unless($own, 404);
+
+            return $this->onOwnSite($own, fn (): Response => $this->publishedPage($request, $slug));
+        }
 
         // Render a missing page while the tenant is still initialised, so the store-styled 404 applies.
         return $initialize->handle($request, function () use ($request, $slug): Response {
@@ -141,6 +168,17 @@ class PublicSiteController extends Controller
         $links = ProjectLinks::for($branding['ctx'], $this->hasPageBuilder() ? $this->pages->publishedSectionsForCurrentTenant() : [], (string) $project->title);
 
         return response()->view('sites.project-detail', $branding + compact('project', 'nextProject', 'moreProjects', 'links'));
+    }
+
+    /** Inside the platform's own website, for a request on the platform's own address. */
+    private function onOwnSite(\App\Models\Tenant $site, Closure $render): Response
+    {
+        tenancy()->initialize($site);
+        try {
+            return $render();
+        } finally {
+            tenancy()->end();
+        }
     }
 
     private function isCentral(Request $request): bool

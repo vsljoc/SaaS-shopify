@@ -4,7 +4,7 @@
 --}}
 @php($ticked = old('scopes', $errors->any() ? [] : \App\Services\Mcp\McpKeys::SUGGESTED))
 <fieldset class="cal-fieldset"><legend class="label">What it may do</legend>
-    @foreach (array_intersect_key(\App\Services\Mcp\McpKeys::SCOPES, array_flip($scopes)) as $s => [$label, $about])
+    @foreach (array_intersect_key(\App\Services\Mcp\McpKeys::SCOPES, array_flip(array_intersect($scopes, \App\Services\Mcp\McpKeys::offeredTo(auth()->user())))) as $s => [$label, $about])
         <label class="check"><input type="checkbox" name="scopes[]" value="{{ $s }}" @checked(in_array($s, (array) $ticked, true))> <span><strong>{{ $label }}</strong><br><span class="hint">{{ $about }}</span></span></label>
     @endforeach
     @error('scopes')<p class="error">{{ $message }}</p>@enderror

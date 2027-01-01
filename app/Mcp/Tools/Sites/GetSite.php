@@ -40,7 +40,7 @@ final class GetSite extends AccountTool
 
     protected function run(array $input): array
     {
-        $new = collect($this->session()->sites())->first(static fn (Tenant $site): bool => $site->id === $input['site_id'] && $site->status !== 'active');
+        $new = collect([...$this->session()->sites(), ...array_column($this->session()->platformSites(), 'site')])->first(static fn (Tenant $site): bool => $site->id === $input['site_id'] && $site->status !== 'active');
         if ($new) {
             return ['site' => ['id' => $new->id, 'name' => $new->store_name, 'status' => $new->status], 'note' => $new->status === 'provisioning'
                 ? 'This site is still being set up. Try again in half a minute.' : 'This site could not be set up. The person can look at it on the "Your sites" page.'];

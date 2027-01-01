@@ -31,13 +31,17 @@ final class McpKeys
         'orders:customers' => ['Read customer details', 'Also names, phone numbers, email and addresses of the people who ordered.'],
         'inventory:read' => ['Read inventory', 'Stock of your products and what changed it.'],
         'wallet:read' => ['Read wallet', 'Balance and history. Never payout details.'],
+        self::PLATFORM => ['Design the platform\'s own pages and gallery templates', 'Super admins only. Drafts only: nothing goes live until you publish or release it yourself.'],
     ];
+
+    /** Reaches the platform's own website and the workspaces of gallery templates, and can never publish there. */
+    public const PLATFORM = 'platform:design';
 
     /** Ticked on a new key: enough to make a site, nothing about customers or money. */
     public const SUGGESTED = ['sites:read', 'sites:write', 'templates:read', 'templates:write'];
 
     /** Rights that only add to another one. */
-    public const NEEDS = ['sites:write' => 'sites:read', 'sites:publish' => 'sites:read', 'templates:write' => 'templates:read', 'orders:customers' => 'orders:read'];
+    public const NEEDS = [self::PLATFORM => 'sites:write', 'sites:write' => 'sites:read', 'sites:publish' => 'sites:read', 'templates:write' => 'templates:read', 'orders:customers' => 'orders:read'];
 
     public const DAYS = [7 => '7 days', 30 => '30 days', 90 => '90 days', 365 => '1 year'];
 
@@ -96,7 +100,7 @@ final class McpKeys
      */
     public function check(User $user, array $scopes, ?array $siteIds, int $days): array
     {
-        $scopes = array_values(array_intersect(array_keys(self::SCOPES), $scopes));
+        $scopes = array_values(array_intersect(self::offeredTo($user), $scopes));
         if ($scopes === []) {
             throw ValidationException::withMessages(['scopes' => 'Choose at least one thing it may do.']);
         }
@@ -118,6 +122,18 @@ final class McpKeys
         }
 
         return [$scopes, $siteIds];
+    }
+
+    /** The rights this person can give at all. @return list<string> */
+    public static function offeredTo(User $user): array
+    {
+        return array_values(array_filter(array_keys(self::SCOPES), static fn (string $scope): bool => $scope !== self::PLATFORM || self::designsPlatform($user)));
+    }
+
+    /** Asked again at every use: a person can stop being a super admin. */
+    public static function designsPlatform(User $user): bool
+    {
+        return $user->isSuperAdmin() && $user->hasVerifiedEmail();
     }
 
     /** The session of a presented key or token, or null when it is unknown, removed, over, or older than the password. */

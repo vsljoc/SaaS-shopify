@@ -93,6 +93,9 @@
 <title>{{ $docTitle }}</title>
 @if ($description !== '')<meta name="description" content="{{ $description }}">@endif
 @if ($private)<meta name="robots" content="noindex,nofollow">@elseif ($noindex ?? false)<meta name="robots" content="noindex,follow">@endif
+@if (! $private && ! ($noindex ?? false))
+@include('partials.site-seo', ['docTitle' => $docTitle, 'description' => $description, 'brand' => $brand, 'isHome' => ($page['kind'] ?? null) === 'home', 'pageHtml' => $__env->yieldContent('content')])
+@endif
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{{ $manifest['fonts'] }}" rel="stylesheet">
 @if ($styleFontsUrl)<link href="{{ $styleFontsUrl }}" rel="stylesheet">

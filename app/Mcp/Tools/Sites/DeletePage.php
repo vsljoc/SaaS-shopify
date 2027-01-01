@@ -44,7 +44,7 @@ final class DeletePage extends AccountTool
         $site = $this->site($input);
         $page = $this->pages->show($user, $site, (int) $input['page_id'])['page'];
         // A live page goes offline at once.
-        if ($page['published_at'] !== null && ! $this->session()->can('sites:publish')) {
+        if ($page['published_at'] !== null && ! $this->session()->mayPublish($site)) {
             throw new ToolProblem('This page is live, and you may not change what visitors see. The person can delete it in the editor.');
         }
         $this->pages->delete($user, $site, (int) $page['id']);

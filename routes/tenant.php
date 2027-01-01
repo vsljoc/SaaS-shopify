@@ -106,10 +106,14 @@ Route::middleware(['web', 'tenant.runtime'])->group(function () {
 
 // Site forms (Contact, Sign-up, Stay enquiry): design/notes/LEADS.md. The page and section ids name
 // the form; LeadService reads everything else from that published section.
+// Also on the platform's own address, for the forms of its own website (App\Services\OwnSite).
 Route::post('/forms/{pageId}/{sectionId}', [LeadController::class, 'store'])
-    ->middleware(['web', 'tenant.runtime', 'throttle:5,1'])
+    ->middleware(['web', \App\Http\Middleware\InitializeSiteOrOwn::class, \App\Http\Middleware\StorefrontSessionGuard::class, 'throttle:5,1'])
     ->whereNumber('pageId')->where('sectionId', '[A-Za-z0-9_-]{1,40}')
     ->name('tenant.leads.store');
+
+// Every page visitors can open, for search engines. Answers on every host.
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->middleware('throttle:60,1')->name('public.sitemap');
 
 // Page-builder pages. Keep this last: every fixed path above (and every central route, which is
 // registered earlier) wins over a page slug; App\Site\PageSlugs reserves those words.

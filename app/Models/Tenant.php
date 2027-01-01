@@ -26,6 +26,11 @@ class Tenant extends BaseTenant implements TenantWithDatabase
      */
     public function publicUrl(string $path = '/'): string
     {
+        // The platform's own website answers on the platform's own address.
+        $own = app(\App\Services\OwnSite::class);
+        if ($own->is($this)) {
+            return $own->url($path);
+        }
         $request = request();
         $scheme = $request?->getScheme() ?? 'https';
         $port = $request?->getPort();

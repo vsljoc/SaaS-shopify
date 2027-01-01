@@ -168,7 +168,8 @@ class McpSignInTest extends InventoryTestCase
         // Without a wish of the app all are offered, but publishing, customers and money are not ticked.
         $page = $this->actingAs($this->owner)->get($this->ask(['scope' => null]))->assertOk()->getContent();
         preg_match_all('/name="scopes\[\]" value="([^"]+)"([^>]*)>/', $page, $m, PREG_SET_ORDER);
-        $this->assertSame(array_keys(McpKeys::SCOPES), array_column($m, 1));
+        $this->assertSame(McpKeys::offeredTo($this->owner), array_column($m, 1));
+        $this->assertNotContains(McpKeys::PLATFORM, array_column($m, 1));
         $this->assertSame(McpKeys::SUGGESTED, array_values(array_column(array_filter($m, static fn (array $box): bool => str_contains($box[2], 'checked')), 1)));
 
         $theirs = $this->site($this->other, 'Ben Studio');

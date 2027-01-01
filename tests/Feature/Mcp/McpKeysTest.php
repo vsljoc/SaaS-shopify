@@ -127,7 +127,8 @@ class McpKeysTest extends InventoryTestCase
             $this->assertNotSame([], $scopes($class), $class.' needs a right');
             $this->assertSame($readOnly, array_filter($scopes($class), static fn (string $s): bool => ! str_ends_with($s, ':read')) === [] || $class === \App\Mcp\Tools\Templates\ListGalleryTemplates::class, $class.' has the right of its kind');
         }
-        $this->assertSame(['orders:read', 'orders:customers', 'inventory:read', 'wallet:read'], array_values(array_filter(array_keys(McpKeys::SCOPES), static fn (string $s): bool => ! preg_match('/^(sites|templates):/', $s))));
+        // The last one is for super admins and saves drafts only (McpPlatformDesignTest).
+        $this->assertSame(['orders:read', 'orders:customers', 'inventory:read', 'wallet:read', McpKeys::PLATFORM], array_values(array_filter(array_keys(McpKeys::SCOPES), static fn (string $s): bool => ! preg_match('/^(sites|templates):/', $s))));
 
         // What the record tools ask of the database, whatever they are sent: reads.
         $item = $this->item('MUG', 5);
@@ -173,7 +174,8 @@ class McpKeysTest extends InventoryTestCase
     {
         $boss = $this->user('Root', 'root@example.test', 'super_admin');
         $workspace = $this->site($boss, 'Gallery workspace');
-        $key = $this->key($boss);
+        // Without the right to design the platform's own pages, which opens template workspaces for drafts (McpPlatformDesignTest).
+        $key = $this->key($boss, array_values(array_diff(array_keys(McpKeys::SCOPES), [McpKeys::PLATFORM])));
         $this->assertCount(1, $this->tool($key, 'list_sites')['sites']);
         $this->refused($key, 'publish_site', ['site_id' => $this->mine->id]);
         DB::table('site_templates')->insert(['key' => 'noir', 'workspace_tenant_id' => $workspace->id]);

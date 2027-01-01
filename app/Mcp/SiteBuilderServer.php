@@ -27,6 +27,11 @@ final class SiteBuilderServer extends Server
         - Pictures: use what list_pictures shows, or add_picture with the address of a picture the person may use.
         - Templates: the person can copy a gallery template, one of their sites or one of their own templates with create_my_template, change the copy, and use it for new or existing sites. Only they can see it.
 
+        The platform's own pages (only if get_studio_website is among your tools)
+        - get_studio_website gives the site of the platform's own sales and landing pages; list_platform_templates gives the workspaces of the gallery templates. Use their site_id with the same page and design tools.
+        - There you can only save drafts. Never say something is live: give the person the preview address. They publish it themselves under Platform → Website, or release the template under Platform → Templates.
+        - For search engines: a seo_title and seo_description on every page, one main heading, real text about what is offered and for whom, a description on every picture, and links between the pages.
+
         Limits
         - Orders, inventory and wallet can only be read. No tool changes them; do not offer to.
         - Tools that are missing here are not allowed for you or are switched off. The person can connect you again with more rights; the "Connect AI" page shows how.
@@ -69,5 +74,10 @@ final class SiteBuilderServer extends Server
         Tools\Records\ListInventory::class,
         Tools\Records\GetInventoryItem::class,
         Tools\Records\GetWallet::class,
+        Tools\Platform\GetStudioWebsite::class,
+        Tools\Platform\SetUpStudioWebsite::class,
+        Tools\Platform\ListPlatformTemplates::class,
+        Tools\Platform\CreatePlatformTemplate::class,
+        Tools\Platform\OpenPlatformTemplate::class,
     ];
 }
