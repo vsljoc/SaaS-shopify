@@ -1,0 +1,830 @@
+{
+  "format": 1,
+  "key": "milan",
+  "kind": "dynamic_website",
+  "name": "Milan",
+  "description": "A matchmaking astrologer in rose and plum: all eight points explained with their marks out of 36, open prices and a form for two people.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffafb",
+    "surface": "#fbe3ea",
+    "ink": "#35122b",
+    "accent": "#a61e5a"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 44,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Milan | Kundli matching in Pune",
+        "seo_description": "The eight points, what they count, and what they leave out.",
+        "sections": [
+          {
+            "id": "milan-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Thirty-six points. And then the two of you",
+              "text": "Matching counts to thirty-six. We count with you, and after that we talk about the things it cannot count.",
+              "image": "asset:two",
+              "layout": "split",
+              "button_label": "Send two dates",
+              "button_link": {
+                "kind": "page",
+                "page": "two",
+                "url": null
+              },
+              "button2_label": "See the eight points",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#points"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 22
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#fff1f5",
+                  "to": "#fbd5e1",
+                  "angle": 120,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "milan-02",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The eight points",
+              "text": "Each one has a question inside it. Together they make 36.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Eighteen or more is usually called enough. Many happy couples have less. Many lawyers’ clients had more.",
+              "background": "surface",
+              "anchor": "points"
+            },
+            "blocks": [
+              {
+                "id": "milan-02-1",
+                "type": "dish",
+                "settings": {
+                  "part": "The small ones",
+                  "name": "Varna",
+                  "text": "How each of you sees work and duty",
+                  "price": "1",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-2",
+                "type": "dish",
+                "settings": {
+                  "part": "The small ones",
+                  "name": "Vashya",
+                  "text": "Who leads, and whether the other minds",
+                  "price": "2",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-3",
+                "type": "dish",
+                "settings": {
+                  "part": "The small ones",
+                  "name": "Tara",
+                  "text": "Health and luck around each other",
+                  "price": "3",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-4",
+                "type": "dish",
+                "settings": {
+                  "part": "The small ones",
+                  "name": "Yoni",
+                  "text": "Closeness",
+                  "price": "4",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-5",
+                "type": "dish",
+                "settings": {
+                  "part": "The large ones",
+                  "name": "Graha Maitri",
+                  "text": "Whether your minds are friends",
+                  "price": "5",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-6",
+                "type": "dish",
+                "settings": {
+                  "part": "The large ones",
+                  "name": "Gana",
+                  "text": "Temper: how you are when you are tired",
+                  "price": "6",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-7",
+                "type": "dish",
+                "settings": {
+                  "part": "The large ones",
+                  "name": "Bhakoot",
+                  "text": "Money, family and the long road",
+                  "price": "7",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-02-8",
+                "type": "dish",
+                "settings": {
+                  "part": "The large ones",
+                  "name": "Nadi",
+                  "text": "Constitution, and children",
+                  "price": "8",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "milan-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:cups",
+              "heading": "What the points leave out",
+              "body": "<p>Who washes up. Whether your mother will live with you. What happens when one of you loses a job.</p><p>So every reading here ends with five questions for the two of you to answer at home, without us.</p>",
+              "button_label": "How it goes",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#how"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "milan-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "milan-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "First",
+                  "title": "You send two dates",
+                  "text": "Time and place of birth too, if you have them.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "milan-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Two days later",
+                  "title": "We send the count",
+                  "text": "All eight, with a line for each.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "milan-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Then",
+                  "title": "We meet, all of us",
+                  "text": "The two of you first. Parents after, if you want them there.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "milan-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "At the end",
+                  "title": "Five questions",
+                  "text": "On paper, for the kitchen table.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "milan-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prices",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "milan-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Before",
+                  "name": "The count, in writing",
+                  "text": "Eight points, two pages",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Before",
+                  "name": "The count and a talk",
+                  "text": "Ninety minutes with the two of you",
+                  "price": "₹4,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Before",
+                  "name": "A talk with the parents",
+                  "text": "An hour. We have had practice",
+                  "price": "₹2,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "milan-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "After",
+                  "name": "Married already",
+                  "text": "No points. Only the talk",
+                  "price": "₹3,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#35122b"
+              },
+              "text": {
+                "color": "#fff1f5",
+                "heading": "#fff1f5",
+                "accent": "#f7b9cd"
+              }
+            }
+          },
+          {
+            "id": "milan-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "People whisper these",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "milan-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "We only got fourteen. Is it over?",
+                  "answer": "No. Look at which points are missing, not at the sum. And please talk to each other before you talk to an aunt."
+                }
+              },
+              {
+                "id": "milan-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "One of us is manglik",
+                  "answer": "It is common, and there are many exceptions in the old books themselves. We will look at both charts calmly."
+                }
+              },
+              {
+                "id": "milan-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "We are two men, or two women",
+                  "answer": "Welcome. The sky does not ask."
+                }
+              },
+              {
+                "id": "milan-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "He does not know I am asking",
+                  "answer": "Then we would like to wait until he does."
+                }
+              }
+            ]
+          },
+          {
+            "id": "milan-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:rings",
+              "heading": "You have already met. That was the hard part",
+              "text": "Send us two dates.",
+              "button_label": "Send two dates",
+              "button_link": {
+                "kind": "page",
+                "page": "two",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "two",
+        "title": "Send two dates",
+        "seo_title": "Send two dates | Milan",
+        "seo_description": "Your date of birth, and the other person’s in the message.",
+        "sections": [
+          {
+            "id": "milan-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send two dates",
+              "text": "Put your own date of birth in the box. In the message, write the other person’s date, and both times and places. Please ask them first.",
+              "email": "hello@milan.example",
+              "phone": "+91 98765 43210",
+              "address": "Milan\nKoregaon Park\nPune 411001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The count, in writing\nThe count and a talk\nA talk with the parents\nMarried already",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "Only the two of us\nWith parents\nNot decided",
+              "form_choice2_label": "Who will be there?",
+              "form_date": true,
+              "form_date_label": "Your date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send both",
+              "success_text": "Thank you, both of you. The count comes in two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "milan-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Milan",
+        "seo_description": "Married for thirty-one years with sixteen points.",
+        "sections": [
+          {
+            "id": "milan-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:rings",
+              "heading": "We got sixteen out of thirty-six",
+              "body": "<p>We are Leela and Mohan Apte (sample names). Our own charts did not match. Our parents were told so, twice.</p><p>That was thirty-one years ago. We know what the numbers are good for, and we know where they stop.</p>",
+              "button_label": "Send two dates",
+              "button_link": {
+                "kind": "page",
+                "page": "two",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "milan-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "We say no to",
+              "body": "<p>Changing a birth time so that the count improves. People ask. We do not.</p><p>Reading a chart in secret.</p><p>Telling anyone whom to marry.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Milan",
+        "description": "Two charts, read side by side. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffafb",
+          "surface": "#fbe3ea",
+          "ink": "#35122b",
+          "accent": "#a61e5a"
+        },
+        "heading_font": "playfair-display",
+        "body_font": "nunito",
+        "base_size": 17,
+        "radius": 22,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The eight points",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#points"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How it goes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send two dates",
+            "link": {
+              "kind": "page",
+              "page": "two",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Milan",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send two dates",
+            "cta_link": {
+              "kind": "page",
+              "page": "two",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Milan",
+            "text": "Two charts, read side by side. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@milan.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Koregaon Park\nPune 411001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The eight points",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#points"
+                },
+                "label_2": "Prices",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prices"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "two": {
+        "path": "assets/two-1600.webp",
+        "widths": {
+          "400": "assets/two-400.webp",
+          "800": "assets/two-800.webp",
+          "1200": "assets/two-1200.webp",
+          "1600": "assets/two-1600.webp"
+        },
+        "alt": "A couple in wedding clothes, hand in hand",
+        "mime": "image/webp",
+        "name": "two.webp",
+        "bytes": 148978,
+        "width": 1600,
+        "height": 1400
+      },
+      "rings": {
+        "path": "assets/rings-1600.webp",
+        "widths": {
+          "400": "assets/rings-400.webp",
+          "800": "assets/rings-800.webp",
+          "1200": "assets/rings-1200.webp",
+          "1600": "assets/rings-1600.webp"
+        },
+        "alt": "Two wedding rings in a hand",
+        "mime": "image/webp",
+        "name": "rings.webp",
+        "bytes": 33006,
+        "width": 1600,
+        "height": 1100
+      },
+      "cups": {
+        "path": "assets/cups-1600.webp",
+        "widths": {
+          "400": "assets/cups-400.webp",
+          "800": "assets/cups-800.webp",
+          "1200": "assets/cups-1200.webp",
+          "1600": "assets/cups-1600.webp"
+        },
+        "alt": "Friends talking over tea",
+        "mime": "image/webp",
+        "name": "cups.webp",
+        "bytes": 138626,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
