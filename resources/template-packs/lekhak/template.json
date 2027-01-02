@@ -1,0 +1,786 @@
+{
+  "format": 1,
+  "key": "lekhak",
+  "kind": "dynamic_website",
+  "name": "Lekhak",
+  "description": "An author’s own site on paper white with oxblood: books with their own pages, a first page to read, readings by city, a letter to readers and a form for schools, press and invitations.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbf7f0",
+    "surface": "#efe6d8",
+    "ink": "#26201b",
+    "accent": "#7d1f2b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 58,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Leela Menon | Novelist",
+        "seo_description": "Three books, a page to read and a letter.",
+        "sections": [
+          {
+            "id": "lekha-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "I write slowly so that you can read it fast",
+              "text": "Leela Menon. Two novels, one book of stories, and a fourth that is late.",
+              "image": "asset:desk",
+              "layout": "split",
+              "button_label": "See the books",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#books"
+              },
+              "button2_label": "Read a page",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#page"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#efe6d8"
+              }
+            }
+          },
+          {
+            "id": "lekha-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Books",
+              "text": "Each has its own page.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Open the book",
+              "columns": "3",
+              "ratio": "portrait",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "books"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-03",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "The first page",
+              "body": "<p><em>The ferry was late, and because it was late my sister told me.</em></p><p>She told me the way she peels an orange, in one long piece, looking at something else. Behind us a man was selling tea out of a bucket. He had stopped pouring.</p><p>I said, “Since when?” and she said, “Since the last time it was late.”</p>",
+              "layout": "beside",
+              "width": "wide",
+              "align": "left",
+              "background": "surface",
+              "anchor": "page"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:type",
+              "heading": "Between five and eight in the morning",
+              "body": "<p>That is when I work. Afterwards I am a person who buys fish.</p><p>I write by hand, type it badly, and throw away about half. The half that stays is usually the part I was embarrassed by.</p>",
+              "button_label": "About me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Readings",
+              "text": "I read for twenty minutes. Then we talk about your family.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "readings"
+            },
+            "blocks": [
+              {
+                "id": "lekha-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "12 February",
+                  "title": "Kochi",
+                  "text": "A bookshop in Mattancherry, 6 pm",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lekha-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "27 February",
+                  "title": "Bengaluru",
+                  "text": "In conversation, 7 pm",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lekha-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "9 March",
+                  "title": "Delhi",
+                  "text": "A school library, mornings only",
+                  "tag": "For schools",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/write?about=A%20school%20visit"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "lekha-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Letters from readers",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lekha-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I missed my stop twice. Thank you, I think.",
+                  "name": "Sample reader",
+                  "role": "Thrissur",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "lekha-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My mother says the aunt is her. Is it her?",
+                  "name": "Sample reader",
+                  "role": "Muscat",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "lekha-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I read it aloud to my grandfather. He corrected the ferry times.",
+                  "name": "Sample reader",
+                  "role": "Vypin",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "lekha-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "A letter, four times a year",
+              "text": "What I am reading, what I have thrown away, and where I will be.",
+              "ask_name": true,
+              "submit_label": "Send me the letter",
+              "note": "Four a year. I am not organised enough for more.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-08",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:window",
+              "heading": "The fourth book is nearly finished",
+              "text": "It has been nearly finished since March.",
+              "button_label": "Ask me about it",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write to me",
+        "seo_title": "Write to me | Leela Menon",
+        "seo_description": "For readers, schools, press and festivals.",
+        "sections": [
+          {
+            "id": "lekha-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "I answer readers first, then schools, then everybody else.",
+              "email": "hello@lekhak.example",
+              "phone": "+91 98765 43210",
+              "address": "Leela Menon\nFort Kochi\nKochi 682001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kochi+682001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "I am a reader\nA school visit\nA festival or a reading\nPress\nRights and translation",
+              "form_choice_label": "Who is writing?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send the letter",
+              "success_text": "Thank you. I answer on Fridays, by hand if you leave an address.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Leela Menon",
+        "seo_description": "Born near a jetty.",
+        "sections": [
+          {
+            "id": "lekha-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:old",
+              "heading": "Born near a jetty",
+              "body": "<p>I was a proofreader for a railway timetable for nine years (this is a sample story). It taught me that a comma can make people miss things.</p><p>I live in Fort Kochi with a dog who dislikes poets.</p>",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "For the programme",
+              "body": "<p>Leela Menon is the author of three books. She lives in Kochi.</p><p>That is the short one. Please use the short one.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "lekha-12",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The room",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lekha-12-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:window",
+                  "caption": "The window",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lekha-12-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:heap",
+                  "caption": "The floor",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lekha-12-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:type",
+                  "caption": "The noise",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Leela Menon",
+        "description": "Novels, slowly. Names, books and prizes here are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbf7f0",
+          "surface": "#efe6d8",
+          "ink": "#26201b",
+          "accent": "#7d1f2b"
+        },
+        "heading_font": "lora",
+        "body_font": "source-serif-4",
+        "base_size": 19,
+        "radius": 2,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Books",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#books"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Read a page",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#page"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Readings",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#readings"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Leela Menon",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Leela Menon",
+            "text": "Novels, slowly. Names, books and prizes here are samples.",
+            "email": "hello@lekhak.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Fort Kochi\nKochi 682001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question about a book",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Books",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#books"
+                },
+                "label_2": "Readings",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#readings"
+                },
+                "label_3": "The letter",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letter"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "b1": {
+        "path": "assets/b1-800.webp",
+        "widths": {
+          "400": "assets/b1-400.webp",
+          "800": "assets/b1-800.webp"
+        },
+        "alt": "The cover of the book The Ferry Is Late",
+        "mime": "image/webp",
+        "name": "b1.webp",
+        "bytes": 8606,
+        "width": 800,
+        "height": 1040
+      },
+      "b2": {
+        "path": "assets/b2-800.webp",
+        "widths": {
+          "400": "assets/b2-400.webp",
+          "800": "assets/b2-800.webp"
+        },
+        "alt": "The cover of the book Salt on the Stairs",
+        "mime": "image/webp",
+        "name": "b2.webp",
+        "bytes": 7794,
+        "width": 800,
+        "height": 1040
+      },
+      "b3": {
+        "path": "assets/b3-800.webp",
+        "widths": {
+          "400": "assets/b3-400.webp",
+          "800": "assets/b3-800.webp"
+        },
+        "alt": "The cover of the book My Uncle the Weather",
+        "mime": "image/webp",
+        "name": "b3.webp",
+        "bytes": 12406,
+        "width": 800,
+        "height": 1040
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "Books and a lamp by a window",
+        "mime": "image/webp",
+        "name": "desk.webp",
+        "bytes": 100296,
+        "width": 1600,
+        "height": 1400
+      },
+      "type": {
+        "path": "assets/type-1600.webp",
+        "widths": {
+          "400": "assets/type-400.webp",
+          "800": "assets/type-800.webp",
+          "1200": "assets/type-1200.webp",
+          "1600": "assets/type-1600.webp"
+        },
+        "alt": "The type bars of a typewriter",
+        "mime": "image/webp",
+        "name": "type.webp",
+        "bytes": 196798,
+        "width": 1600,
+        "height": 1100
+      },
+      "old": {
+        "path": "assets/old-1600.webp",
+        "widths": {
+          "400": "assets/old-400.webp",
+          "800": "assets/old-800.webp",
+          "1200": "assets/old-1200.webp",
+          "1600": "assets/old-1600.webp"
+        },
+        "alt": "Old leather-bound books",
+        "mime": "image/webp",
+        "name": "old.webp",
+        "bytes": 131332,
+        "width": 1600,
+        "height": 1100
+      },
+      "window": {
+        "path": "assets/window-1600.webp",
+        "widths": {
+          "400": "assets/window-400.webp",
+          "800": "assets/window-800.webp",
+          "1200": "assets/window-1200.webp",
+          "1600": "assets/window-1600.webp"
+        },
+        "alt": "Books on a window ledge",
+        "mime": "image/webp",
+        "name": "window.webp",
+        "bytes": 100080,
+        "width": 1600,
+        "height": 1100
+      },
+      "heap": {
+        "path": "assets/heap-1600.webp",
+        "widths": {
+          "400": "assets/heap-400.webp",
+          "800": "assets/heap-800.webp",
+          "1200": "assets/heap-1200.webp",
+          "1600": "assets/heap-1600.webp"
+        },
+        "alt": "Heaps of books",
+        "mime": "image/webp",
+        "name": "heap.webp",
+        "bytes": 229524,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "The Ferry Is Late",
+          "summary": "A novel, 2024. Two sisters, one jetty, eleven hours.",
+          "image": "asset:b1",
+          "body": "The last ferry to Vypin does not come. By midnight everybody on the jetty knows everybody else’s secret, except for the two women who came together.\n\n“A book in which nothing happens, beautifully.” (a sample review)\n\n212 pages. In English, and in Malayalam from June."
+        },
+        {
+          "title": "Salt on the Stairs",
+          "summary": "A novel, 2019. A house by the sea and the people who will not sell it.",
+          "image": "asset:b2",
+          "body": "Every monsoon the sea comes up three steps. Every year the family votes. Every year it is a tie.\n\n304 pages. Out in paperback."
+        },
+        {
+          "title": "My Uncle the Weather",
+          "summary": "Stories, 2015. The first one.",
+          "image": "asset:b3",
+          "body": "Nine stories about one family and its barometer.\n\nI would write it differently now. Please read it anyway.\n\n160 pages."
+        }
+      ],
+      "products": []
+    }
+  }
+}
