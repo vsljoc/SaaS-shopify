@@ -20,7 +20,7 @@
         "kind": "home",
         "slug": "",
         "title": "Home",
-        "seo_title": "आचार्य देवदत्त शास्त्री | ज्योतिष, वाराणसी",
+        "seo_title": "आचार्य सोमदत्त पाठक | ज्योतिष, वाराणसी",
         "seo_description": "Kundli, puja and anushthan at Assi Ghat, in Hindi and English.",
         "sections": [
           {
@@ -44,7 +44,7 @@
                 "type": "slide",
                 "settings": {
                   "image": "asset:ghat",
-                  "eyebrow": "आचार्य देवदत्त शास्त्री",
+                  "eyebrow": "आचार्य सोमदत्त पाठक",
                   "heading": "आइए, बैठिए। पहले आप बोलिए",
                   "subline": "",
                   "text": "Assi Ghat, Varanasi. Thirty-eight years in the same room.",
@@ -288,7 +288,7 @@
                 "type": "entry",
                 "settings": {
                   "date": "1921",
-                  "title": "पंडित रामेश्वर शास्त्री",
+                  "title": "पंडित रामेश्वर पाठक",
                   "text": "तुलसी घाट पर पहली पाठशाला, नौ विद्यार्थी।",
                   "tag": "",
                   "image": "asset:ghat",
@@ -304,7 +304,7 @@
                 "type": "entry",
                 "settings": {
                   "date": "1954",
-                  "title": "पंडित केशव शास्त्री",
+                  "title": "पंडित केशव पाठक",
                   "text": "हाथ से लिखे पंचांग, चालीस वर्ष तक।",
                   "tag": "",
                   "image": "asset:leaf",
@@ -320,7 +320,7 @@
                 "type": "entry",
                 "settings": {
                   "date": "1989",
-                  "title": "आचार्य देवदत्त",
+                  "title": "आचार्य सोमदत्त",
                   "text": "दादा जी की चौकी, वही दीपक, नई चटाई।",
                   "tag": "",
                   "image": "asset:diya",
@@ -547,7 +547,7 @@
         "kind": "page",
         "slug": "milen",
         "title": "मिलने का समय",
-        "seo_title": "मिलने का समय | आचार्य देवदत्त शास्त्री",
+        "seo_title": "मिलने का समय | आचार्य सोमदत्त पाठक",
         "seo_description": "Ask for a time, in Hindi or English.",
         "sections": [
           {
@@ -559,7 +559,7 @@
               "text": "Write in Hindi or English. जन्म समय और स्थान संदेश में लिख दें।",
               "email": "hello@acharya.example",
               "phone": "+91 98765 43210",
-              "address": "आचार्य देवदत्त शास्त्री\nAssi Ghat\nVaranasi 221005",
+              "address": "आचार्य सोमदत्त पाठक\nAssi Ghat\nVaranasi 221005",
               "map_link": {
                 "kind": "url",
                 "page": null,
@@ -609,7 +609,7 @@
         "kind": "page",
         "slug": "parichay",
         "title": "परिचय",
-        "seo_title": "परिचय | आचार्य देवदत्त शास्त्री",
+        "seo_title": "परिचय | आचार्य सोमदत्त पाठक",
         "seo_description": "A family of teachers at Assi Ghat.",
         "sections": [
           {
@@ -709,7 +709,7 @@
     "theme": {
       "accent_token": "template",
       "seo": {
-        "title": "आचार्य देवदत्त शास्त्री",
+        "title": "आचार्य सोमदत्त पाठक",
         "description": "नाम, अनुभव और दक्षिणा नमूने के हैं। A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
       },
       "style": {
@@ -815,7 +815,7 @@
           "settings": {
             "logo": null,
             "logo_height": 40,
-            "brand": "आचार्य देवदत्त शास्त्री",
+            "brand": "आचार्य सोमदत्त पाठक",
             "layout": "centered",
             "sticky": true,
             "hide_on_scroll": false,
@@ -841,7 +841,7 @@
           "type": "footer",
           "hidden": false,
           "settings": {
-            "heading": "आचार्य देवदत्त शास्त्री",
+            "heading": "आचार्य सोमदत्त पाठक",
             "text": "नाम, अनुभव और दक्षिणा नमूने के हैं। A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
             "email": "hello@acharya.example",
             "phone": "+91 98765 43210",

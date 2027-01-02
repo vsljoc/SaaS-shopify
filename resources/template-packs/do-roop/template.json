@@ -1,0 +1,855 @@
+{
+  "format": 1,
+  "key": "do-roop",
+  "kind": "dynamic_website",
+  "name": "Do Roop",
+  "description": "For a person with two working lives, in paper, black and plum: one front page with two doors, a page for the speaker, a page for the writer, the same name on both and one form that sorts the post.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#f7f5f2",
+    "surface": "#e7e2dc",
+    "ink": "#1a1618",
+    "accent": "#7f1d4b"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 70,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Anirudh Sabnavis | Speaker and writer",
+        "seo_description": "Two doors: one for the speaker, one for the writer.",
+        "sections": [
+          {
+            "id": "doroo-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "By day I speak. By night I take it back",
+              "text": "Anirudh Sabnavis. Two working lives, one name, and a shared calendar that is always wrong.",
+              "image": "asset:bridge",
+              "layout": "split",
+              "button_label": "The speaker",
+              "button_link": {
+                "kind": "page",
+                "page": "speaker",
+                "url": null
+              },
+              "button2_label": "The writer",
+              "button2_link": {
+                "kind": "page",
+                "page": "writer",
+                "url": null
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "doroo-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Two doors",
+              "text": "Whom are you looking for?",
+              "layout": "overlay",
+              "columns": 2,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "doors"
+            },
+            "blocks": [
+              {
+                "id": "doroo-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mic",
+                  "title": "The one who speaks",
+                  "subtitle": "Halls, offices, colleges",
+                  "text": "He wears a jacket and arrives early.",
+                  "points": "",
+                  "button_label": "This way",
+                  "link": {
+                    "kind": "page",
+                    "page": "speaker",
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "doroo-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pen",
+                  "title": "The one who writes",
+                  "subtitle": "Novels, essays, letters",
+                  "text": "He does not pick up the phone.",
+                  "points": "",
+                  "button_label": "This way",
+                  "link": {
+                    "kind": "page",
+                    "page": "writer",
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "doroo-03",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "On the shelf",
+              "text": "The writer wrote them. The speaker carries them around.",
+              "limit": 2,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Open the book",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "books"
+            },
+            "blocks": []
+          },
+          {
+            "id": "doroo-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Dates",
+              "text": "Where either of us will be.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "dates"
+            },
+            "blocks": [
+              {
+                "id": "doroo-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "12 February",
+                  "title": "The speaker, Hyderabad",
+                  "text": "An evening on saying no",
+                  "tag": "Open",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "doroo-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "20 February",
+                  "title": "The writer, Pune",
+                  "text": "Reading the chapter he nearly cut",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "doroo-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "6 March",
+                  "title": "Both, Nashik",
+                  "text": "They disagree on stage",
+                  "tag": "Open",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "doroo-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "About each of us",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "doroo-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He spoke for thirty minutes and nobody coughed.",
+                  "name": "Sample organiser",
+                  "role": "On the speaker",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "doroo-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I finished it on a night bus and stayed in my seat.",
+                  "name": "Sample reader",
+                  "role": "On the writer",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "doroo-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "doroo-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Are they the same person?",
+                  "answer": "On most days."
+                }
+              },
+              {
+                "id": "doroo-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Who answers the letters?",
+                  "answer": "The writer. Slowly."
+                }
+              },
+              {
+                "id": "doroo-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can we book both?",
+                  "answer": "Yes. One will read and the other will explain."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "speaker",
+        "title": "The speaker",
+        "seo_title": "The speaker | Anirudh Sabnavis",
+        "seo_description": "Talks for halls, offices and colleges.",
+        "sections": [
+          {
+            "id": "doroo-07",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The one who speaks",
+              "text": "Three talks, no slides, and a clear end.",
+              "image": "asset:seats",
+              "layout": "split",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "post",
+                "url": null
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 480,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "doroo-08",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Talks",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "doroo-08-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "How to say no and stay friends",
+                  "subtitle": "",
+                  "text": "For teams that agree to everything.",
+                  "points": "35 minutes\nWith questions",
+                  "button_label": "Ask for it",
+                  "link": {
+                    "kind": "page",
+                    "page": "post",
+                    "url": null
+                  },
+                  "about": "How to say no and stay friends",
+                  "price": ""
+                }
+              },
+              {
+                "id": "doroo-08-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The courage of a short email",
+                  "subtitle": "",
+                  "text": "For people who write long ones.",
+                  "points": "30 minutes\nWith a pencil",
+                  "button_label": "Ask for it",
+                  "link": {
+                    "kind": "page",
+                    "page": "post",
+                    "url": null
+                  },
+                  "about": "The courage of a short email",
+                  "price": ""
+                }
+              },
+              {
+                "id": "doroo-08-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Afraid of the microphone",
+                  "subtitle": "",
+                  "text": "For students. He was, too.",
+                  "points": "45 minutes\nFree for schools",
+                  "button_label": "Ask for it",
+                  "link": {
+                    "kind": "page",
+                    "page": "post",
+                    "url": null
+                  },
+                  "about": "Afraid of the microphone",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "writer",
+        "title": "The writer",
+        "seo_title": "The writer | Anirudh Sabnavis",
+        "seo_description": "Books and letters.",
+        "sections": [
+          {
+            "id": "doroo-09",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The one who writes",
+              "text": "Two books, and a drawer.",
+              "image": "asset:lake",
+              "layout": "split",
+              "button_label": "Write to him",
+              "button_link": {
+                "kind": "page",
+                "page": "post",
+                "url": null
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 480,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "doroo-10",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Books",
+              "text": "",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Open the book",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "doroo-11",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "A letter from the drawer",
+              "text": "One page that did not fit in a book. Once a month.",
+              "ask_name": true,
+              "submit_label": "Send me a page",
+              "note": "He writes it by hand. Somebody types it.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "post",
+        "title": "Write to me",
+        "seo_title": "Write to me | Anirudh Sabnavis",
+        "seo_description": "One form for both.",
+        "sections": [
+          {
+            "id": "doroo-12",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "Say whom it is for. It saves an argument.",
+              "email": "hello@do-roop.example",
+              "phone": "+91 98765 43210",
+              "address": "Anirudh Sabnavis\nModel Colony\nPune 411016",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411016"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "How to say no and stay friends\nThe courage of a short email\nAfraid of the microphone\nA reading or a festival\nOnly a letter",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "For the speaker\nFor the writer",
+              "form_choice2_label": "Who should read it?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it",
+              "success_text": "Thank you. One of us will answer this week.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Anirudh Sabnavis",
+        "description": "One person, two kinds of work. Names, books and dates here are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f7f5f2",
+          "surface": "#e7e2dc",
+          "ink": "#1a1618",
+          "accent": "#7f1d4b"
+        },
+        "heading_font": "abril-fatface",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The speaker",
+            "link": {
+              "kind": "page",
+              "page": "speaker",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "The writer",
+            "link": {
+              "kind": "page",
+              "page": "writer",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Dates",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#dates"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "The speaker",
+            "link": {
+              "kind": "page",
+              "page": "speaker",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The writer",
+            "link": {
+              "kind": "page",
+              "page": "writer",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "post",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Anirudh Sabnavis",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Write to me",
+            "cta_link": {
+              "kind": "page",
+              "page": "post",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Anirudh Sabnavis",
+            "text": "One person, two kinds of work. Names, books and dates here are samples.",
+            "email": "hello@do-roop.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Model Colony\nPune 411016",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "More",
+                "label_1": "Dates",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#dates"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "linkedin",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.linkedin.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "bridge": {
+        "path": "assets/bridge-1600.webp",
+        "widths": {
+          "400": "assets/bridge-400.webp",
+          "800": "assets/bridge-800.webp",
+          "1200": "assets/bridge-1200.webp",
+          "1600": "assets/bridge-1600.webp"
+        },
+        "alt": "A person on a bridge, in silhouette",
+        "mime": "image/webp",
+        "name": "bridge.webp",
+        "bytes": 65706,
+        "width": 1600,
+        "height": 1200
+      },
+      "mic": {
+        "path": "assets/mic-1600.webp",
+        "widths": {
+          "400": "assets/mic-400.webp",
+          "800": "assets/mic-800.webp",
+          "1200": "assets/mic-1200.webp",
+          "1600": "assets/mic-1600.webp"
+        },
+        "alt": "A microphone in a hall",
+        "mime": "image/webp",
+        "name": "mic.webp",
+        "bytes": 97638,
+        "width": 1600,
+        "height": 1100
+      },
+      "pen": {
+        "path": "assets/pen-1600.webp",
+        "widths": {
+          "400": "assets/pen-400.webp",
+          "800": "assets/pen-800.webp",
+          "1200": "assets/pen-1200.webp",
+          "1600": "assets/pen-1600.webp"
+        },
+        "alt": "A fountain pen on a journal",
+        "mime": "image/webp",
+        "name": "pen.webp",
+        "bytes": 44768,
+        "width": 1600,
+        "height": 1100
+      },
+      "seats": {
+        "path": "assets/seats-1600.webp",
+        "widths": {
+          "400": "assets/seats-400.webp",
+          "800": "assets/seats-800.webp",
+          "1200": "assets/seats-1200.webp",
+          "1600": "assets/seats-1600.webp"
+        },
+        "alt": "Empty seats in a hall",
+        "mime": "image/webp",
+        "name": "seats.webp",
+        "bytes": 190904,
+        "width": 1600,
+        "height": 1100
+      },
+      "type": {
+        "path": "assets/type-1600.webp",
+        "widths": {
+          "400": "assets/type-400.webp",
+          "800": "assets/type-800.webp",
+          "1200": "assets/type-1200.webp",
+          "1600": "assets/type-1600.webp"
+        },
+        "alt": "The type bars of a typewriter",
+        "mime": "image/webp",
+        "name": "type.webp",
+        "bytes": 196798,
+        "width": 1600,
+        "height": 1100
+      },
+      "lake": {
+        "path": "assets/lake-1600.webp",
+        "widths": {
+          "400": "assets/lake-400.webp",
+          "800": "assets/lake-800.webp",
+          "1200": "assets/lake-1200.webp",
+          "1600": "assets/lake-1600.webp"
+        },
+        "alt": "A person sitting by a lake",
+        "mime": "image/webp",
+        "name": "lake.webp",
+        "bytes": 64784,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "The Long Corridor",
+          "summary": "A novel about an office that forgets to close.",
+          "image": "asset:pen",
+          "body": "Forty people go to work in a building that nobody remembers renting. They are paid on time.\n\n260 pages. A sample book."
+        },
+        {
+          "title": "Small Talk, Large Rooms",
+          "summary": "Essays on speaking, for people who would rather not.",
+          "image": "asset:type",
+          "body": "Twelve essays. The shortest one is about water.\n\n140 pages. A sample book."
+        }
+      ],
+      "products": []
+    }
+  }
+}

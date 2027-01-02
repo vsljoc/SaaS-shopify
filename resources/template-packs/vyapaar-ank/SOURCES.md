@@ -8,4 +8,4 @@ Photos are from Wikimedia Commons, CC0 or public domain. "Drawn" means made for 
 | name | Drawn | Studio | |
 | date | [Astronomical clock unsplash](https://commons.wikimedia.org/wiki/File:Astronomical_clock_unsplash.jpg) | Photo by Fabrizio Verrecchia on Unsplash | CC0 |
 | partners | Drawn | Studio | |
-| desk | [Crunching the numbers (Unsplash)](https://commons.wikimedia.org/wiki/File:Crunching_the_numbers_(Unsplash).png) | William Iven firmbee | CC0 |
+| desk | [Man writing on paper (Unsplash)](https://commons.wikimedia.org/wiki/File:Man_writing_on_paper_(Unsplash).jpg) | Olu Eletu flenjoore | CC0 |

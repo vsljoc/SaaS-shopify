@@ -1,0 +1,878 @@
+{
+  "format": 1,
+  "key": "baatcheet",
+  "kind": "dynamic_website",
+  "name": "Baatcheet",
+  "description": "A podcaster’s own site in deep violet and lime: the newest episodes first, where to listen, the next live recording, a letter, notes from listeners and a form for guests and sponsors.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#190f2e",
+    "surface": "#261846",
+    "ink": "#f6f1ff",
+    "accent": "#c3ee55"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 69,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Zoya Mistriwala | Baatcheet, the podcast",
+        "seo_description": "Long talks with people who are not famous yet.",
+        "sections": [
+          {
+            "id": "baatc-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Everyone is interesting after forty minutes",
+              "text": "I am Zoya Mistriwala. I sit with a lift mechanic, a judge, a beekeeper, and I do not hurry them.",
+              "image": "asset:mic",
+              "layout": "split",
+              "button_label": "Hear the newest one",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#episodes"
+              },
+              "button2_label": "Be a guest",
+              "button2_link": {
+                "kind": "page",
+                "page": "guest",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "baatc-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Episodes",
+              "text": "New ones on Thursdays. Put your own links behind them.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "episodes"
+            },
+            "blocks": [
+              {
+                "id": "baatc-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Number 118",
+                  "title": "The woman who repairs clocks nobody wants",
+                  "text": "52 minutes. She has an opinion about Mondays.",
+                  "tag": "New",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "baatc-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Number 117",
+                  "title": "A judge on being wrong",
+                  "text": "61 minutes. He asked for no music.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "baatc-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Number 116",
+                  "title": "Night shift at a toll gate",
+                  "text": "44 minutes. Somebody once paid in mangoes.",
+                  "tag": "Most heard",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "baatc-02-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Number 115",
+                  "title": "My own mother, finally",
+                  "text": "70 minutes. She interrupted twelve times.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "baatc-03",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Listen",
+              "subheading": "Wherever your ears already are.",
+              "text": "",
+              "columns": 3,
+              "background": "",
+              "anchor": "listen"
+            },
+            "blocks": [
+              {
+                "id": "baatc-03-1",
+                "type": "entry",
+                "settings": {
+                  "title": "Watch it",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "baatc-03-2",
+                "type": "entry",
+                "settings": {
+                  "title": "Hear it in the browser",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "baatc-03-3",
+                "type": "entry",
+                "settings": {
+                  "title": "Short pieces",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.instagram.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "baatc-04",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "baatc-04-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "118",
+                  "text": "long talks",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "baatc-04-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "44",
+                  "text": "towns",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "baatc-04-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "0",
+                  "text": "celebrities, so far",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "baatc-04-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "biscuit tin, always open",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "baatc-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tea",
+              "heading": "The second question is the real one",
+              "body": "<p>The first answer is the one people have given before. So I wait.</p><p>Silence is free and I never edit it out.</p>",
+              "button_label": "About me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#c3ee55"
+              },
+              "text": {
+                "color": "#190f2e",
+                "heading": "#190f2e",
+                "accent": "#190f2e"
+              }
+            }
+          },
+          {
+            "id": "baatc-06",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Live recordings",
+              "text": "Sixty chairs. You may hear yourself laugh in it later.",
+              "layout": "overlay",
+              "columns": 2,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "live"
+            },
+            "blocks": [
+              {
+                "id": "baatc-06-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:kara",
+                  "title": "With a beekeeper",
+                  "subtitle": "15 February, Bengaluru",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Keep me a chair",
+                  "link": {
+                    "kind": "page",
+                    "page": "guest",
+                    "url": null
+                  },
+                  "about": "A chair at a live recording",
+                  "price": ""
+                }
+              },
+              {
+                "id": "baatc-06-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hall",
+                  "title": "With two sisters who do not speak",
+                  "subtitle": "8 March, Mysuru",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Keep me a chair",
+                  "link": {
+                    "kind": "page",
+                    "page": "guest",
+                    "url": null
+                  },
+                  "about": "A chair at a live recording",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "baatc-07",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Voice notes",
+              "layout": "slider",
+              "image": "asset:seats",
+              "overlay": 70,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "baatc-07-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I missed my stop for the toll gate man.",
+                  "name": "Sample listener",
+                  "role": "Number 116",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "baatc-07-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I called my mother after yours.",
+                  "name": "Sample listener",
+                  "role": "Number 115",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "baatc-07-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "It is the only thing my husband and I agree on.",
+                  "name": "Sample listener",
+                  "role": "Hubballi",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "baatc-08",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The leftovers",
+              "text": "What did not fit in the episode, every second Friday.",
+              "ask_name": true,
+              "submit_label": "Send me leftovers",
+              "note": "One letter a month. Leave whenever you like.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "baatc-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "baatc-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "I know someone you should meet",
+                  "answer": "Please tell me. That is how most guests arrive."
+                }
+              },
+              {
+                "id": "baatc-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will I hear it before it goes out?",
+                  "answer": "Yes. You can take out anything that is yours."
+                }
+              },
+              {
+                "id": "baatc-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take sponsors?",
+                  "answer": "One per episode, read by me, and said to be a sponsor."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "guest",
+        "title": "Be a guest",
+        "seo_title": "Be a guest | Zoya Mistriwala",
+        "seo_description": "For guests, sponsors and live evenings.",
+        "sections": [
+          {
+            "id": "baatc-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me about them, or about you",
+              "text": "What do they do all day, and what do they never get asked?",
+              "email": "hello@baatcheet.example",
+              "phone": "+91 98765 43210",
+              "address": "Zoya Mistriwala\nKoramangala\nBengaluru 560034",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560034"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "I want to be a guest\nI know someone\nA chair at a live recording\nWe would like to sponsor",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it to Zoya",
+              "success_text": "Thank you! I read these on the train, every Monday.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Zoya Mistriwala",
+        "seo_description": "Eleven years at a help desk.",
+        "sections": [
+          {
+            "id": "baatc-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:note",
+              "heading": "I worked at a help desk",
+              "body": "<p>For eleven years strangers told me their troubles and then their lives (this is a sample story).</p><p>One day I asked a caller if I could record it. He said, “At last.”</p>",
+              "button_label": "Be a guest",
+              "button_link": {
+                "kind": "page",
+                "page": "guest",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "baatc-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "How I work",
+              "body": "<p>I send the questions first, and then I ignore them.</p><p>Nobody is made to look foolish.</p><p>Tea before, not after.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Zoya Mistriwala",
+        "description": "Long talks with people who are not famous yet. Names and numbers here are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#190f2e",
+          "surface": "#261846",
+          "ink": "#f6f1ff",
+          "accent": "#c3ee55"
+        },
+        "heading_font": "rubik",
+        "body_font": "dm-sans",
+        "base_size": 18,
+        "radius": 22,
+        "button": "pill",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Episodes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#episodes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Listen",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#listen"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Live",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#live"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Be a guest",
+            "link": {
+              "kind": "page",
+              "page": "guest",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Zoya Mistriwala",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Be a guest",
+            "cta_link": {
+              "kind": "page",
+              "page": "guest",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Zoya Mistriwala",
+            "text": "Long talks with people who are not famous yet. Names and numbers here are samples.",
+            "email": "hello@baatcheet.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Koramangala\nBengaluru 560034",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Zoya, I have an idea for a guest",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Episodes",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#episodes"
+                },
+                "label_2": "Live",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#live"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "mic": {
+        "path": "assets/mic-1600.webp",
+        "widths": {
+          "400": "assets/mic-400.webp",
+          "800": "assets/mic-800.webp",
+          "1200": "assets/mic-1200.webp",
+          "1600": "assets/mic-1600.webp"
+        },
+        "alt": "A studio microphone with headphones",
+        "mime": "image/webp",
+        "name": "mic.webp",
+        "bytes": 214678,
+        "width": 1600,
+        "height": 1400
+      },
+      "note": {
+        "path": "assets/note-1600.webp",
+        "widths": {
+          "400": "assets/note-400.webp",
+          "800": "assets/note-800.webp",
+          "1200": "assets/note-1200.webp",
+          "1600": "assets/note-1600.webp"
+        },
+        "alt": "Coffee, a notebook and a pen",
+        "mime": "image/webp",
+        "name": "note.webp",
+        "bytes": 359486,
+        "width": 1600,
+        "height": 1100
+      },
+      "seats": {
+        "path": "assets/seats-1600.webp",
+        "widths": {
+          "400": "assets/seats-400.webp",
+          "800": "assets/seats-800.webp",
+          "1200": "assets/seats-1200.webp",
+          "1600": "assets/seats-1600.webp"
+        },
+        "alt": "Empty seats in a hall",
+        "mime": "image/webp",
+        "name": "seats.webp",
+        "bytes": 190904,
+        "width": 1600,
+        "height": 1100
+      },
+      "tea": {
+        "path": "assets/tea-1600.webp",
+        "widths": {
+          "400": "assets/tea-400.webp",
+          "800": "assets/tea-800.webp",
+          "1200": "assets/tea-1200.webp",
+          "1600": "assets/tea-1600.webp"
+        },
+        "alt": "Two people talking over tea",
+        "mime": "image/webp",
+        "name": "tea.webp",
+        "bytes": 138626,
+        "width": 1600,
+        "height": 1100
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "An empty auditorium",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 129118,
+        "width": 1600,
+        "height": 1100
+      },
+      "kara": {
+        "path": "assets/kara-1600.webp",
+        "widths": {
+          "400": "assets/kara-400.webp",
+          "800": "assets/kara-800.webp",
+          "1200": "assets/kara-1200.webp",
+          "1600": "assets/kara-1600.webp"
+        },
+        "alt": "A microphone in coloured light",
+        "mime": "image/webp",
+        "name": "kara.webp",
+        "bytes": 207740,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
