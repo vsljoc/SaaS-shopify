@@ -40,7 +40,7 @@
         @include('sales.partials.order')
         <button class="btn btn--action btn--lg btn--block" type="submit" name="checkout" value="1">Go to checkout</button>
         <button class="btn btn--secondary btn--block" type="submit" data-cart-update>Update the total</button>
-        <ul class="buy-says"><li><x-icon name="check" />Renews on {{ $cart['until'] }} for {{ Money::format($cart['renews']) }} from your wallet, unless you stop it</li><li><x-icon name="check" />Your card is never charged by itself</li><li><x-icon name="check" />No fee on your orders</li></ul>
+        <ul class="buy-says">@if ($trial = app(\App\Services\Billing\Trials::class)->days())<li><x-icon name="check" />New here? Try the plan free for {{ $trial }} days first: you choose that on the payment page</li>@endif<li><x-icon name="check" />Renews on {{ $cart['until'] }} for {{ Money::format($cart['renews']) }} from your wallet, unless you stop it</li><li><x-icon name="check" />Your card is never charged by itself</li><li><x-icon name="check" />No fee on your orders</li></ul>
     </aside>
 </form>
 @endif

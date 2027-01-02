@@ -15,7 +15,8 @@ What a limit does is in PLAN_LIMITS.md. This is about selling: Platform → Plan
   because receipts name it.
 - `FeatureCatalog::WORKS` lists the features the tool really checks. Only those are shown to buyers and sold as
   add-ons. Add a key there in the same change that starts checking it.
-- "Add the suggested ones" (`SuggestedPlans`) adds six plans and seven add-ons, switched off.
+- "Add the suggested ones" (`SuggestedPlans`) adds twelve plans and eight add-ons, switched off.
+- What would lose money cannot go on sale: TRIALS_AND_MAIL.md.
 
 ## Add-ons
 

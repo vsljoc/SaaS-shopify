@@ -57,6 +57,10 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Vite::createAssetPathsUsing(static fn (string $path, ?bool $secure = null): string => global_asset($path));
         // @tool('calendar') … @endtool: only while the tool is on (Platform → Sidebar & tools).
         \Illuminate\Support\Facades\Blade::if('tool', static fn (string $key): bool => app(\App\Services\ToolSwitches::class)->on($key));
+        // The mail server the platform owner entered (Platform → Mail) replaces the one in the settings file.
+        $this->app->resolving('mail.manager', static function (): void {
+            app(\App\Services\Platform\MailServer::class)->apply();
+        });
         View::composer('layouts.admin', AdminShellComposer::class);
         View::composer('layouts.storefront', StorefrontComposer::class);
 

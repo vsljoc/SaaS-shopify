@@ -130,10 +130,8 @@ final class BillingWalletTest extends TestCase
         $this->buy($this->basic)->assertOk();
         $billing = app(WalletBilling::class);
 
-        Carbon::setTestNow('2027-02-01 12:00:00'); // Three days before the end, wallet is empty above the hold.
-        $this->assertSame(1, $billing->renewDue()['reminded']);
-        $this->assertSame(0, $billing->renewDue()['reminded']);
-        Mail::assertQueued(BillingRenewalMail::class, fn ($m) => $m->kind === 'reminder');
+        Carbon::setTestNow('2027-02-01 12:00:00'); // Days before the end the reminders are for DripMails.
+        $this->assertSame(['renewed' => 0, 'short' => 0], $billing->renewDue());
 
         Carbon::setTestNow('2027-02-03 06:00:00'); // Inside the renewal window, still short.
         $this->assertSame(1, $billing->renewDue()['short']);
@@ -159,7 +157,7 @@ final class BillingWalletTest extends TestCase
         $this->buy($this->basic)->assertOk();
         $this->actingAs($this->owner)->patch('/billing/renewal?workspace='.$this->workspace->id, ['auto_renew' => 0])->assertRedirect();
         Carbon::setTestNow('2027-02-03 12:00:00');
-        $this->assertSame(['renewed' => 0, 'short' => 0, 'reminded' => 0], app(WalletBilling::class)->renewDue());
+        $this->assertSame(['renewed' => 0, 'short' => 0], app(WalletBilling::class)->renewDue());
         $this->assertSame(250000, $this->balance());
         $this->actingAs($this->owner)->patch('/billing/renewal?workspace='.$this->workspace->id, ['auto_renew' => 1])->assertRedirect();
         $this->assertSame(1, app(WalletBilling::class)->renewDue()['renewed']);

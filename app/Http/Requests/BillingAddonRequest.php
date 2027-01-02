@@ -53,6 +53,15 @@ class BillingAddonRequest extends FormRequest
         ];
     }
 
+    public function after(): array
+    {
+        return [function ($validator): void {
+            if ($validator->errors()->isEmpty() && $this->boolean('active') && ($why = app(\App\Services\Billing\PlanCosts::class)->addon($this->addon()))) {
+                $validator->errors()->add('active', $why.' Or save it switched off.');
+            }
+        }];
+    }
+
     public function messages(): array
     {
         $messages = [

@@ -128,14 +128,14 @@ final class PlanShelfTest extends TestCase
     public function test_add_ons_are_made_changed_copied_switched_and_deleted(): void
     {
         $url = route('platform.plans.addons.store');
-        $add = ['name' => '10 GB more', 'gives' => 'storage.media_bytes', 'amount' => '10 GB', 'monthly' => '99', 'annual' => '990', 'most' => '5', 'category' => '', 'active' => '1'];
+        $add = ['name' => '10 GB more', 'gives' => 'storage.media_bytes', 'amount' => '10 GB', 'monthly' => '249', 'annual' => '2490', 'most' => '5', 'category' => '', 'active' => '1'];
         $this->actingAs($this->admin)->get(route('platform.plans.addons.create'))->assertOk();
         $this->post($url, ['amount' => '', 'monthly' => '0'] + $add)->assertSessionHasErrors(['amount', 'monthly']);
         $this->post($url, ['gives' => 'seo.advanced'] + $add)->assertSessionHasErrors('gives');
         $this->post($url, $add)->assertSessionHasNoErrors();
         $this->post($url, $add)->assertSessionHasErrors('name');
         $addon = BillingAddon::query()->sole();
-        $this->assertSame([10 * 1024 ** 3, 9900, 99000, true, true], [$addon->amount, $addon->monthly_minor, $addon->annual_minor, $addon->repeats, $addon->active]);
+        $this->assertSame([10 * 1024 ** 3, 24900, 249000, true, true], [$addon->amount, $addon->monthly_minor, $addon->annual_minor, $addon->repeats, $addon->active]);
         $this->post($url, ['name' => 'Setup', 'gives' => 'service', 'pay' => 'once', 'once' => '4,999', 'most' => '1', 'active' => '0'])->assertSessionHasNoErrors();
         $this->assertSame([499900, null, false, null], BillingAddon::query()->where('name', 'Setup')->get()->map(fn ($a) => [$a->once_minor, $a->monthly_minor, $a->repeats, $a->feature_key])->first());
 
@@ -143,8 +143,8 @@ final class PlanShelfTest extends TestCase
         $this->get(route('platform.plans.addons.edit', $addon->id))->assertOk()->assertSee('value="10 GB"', false);
         $this->fund(100000, hold: 0);
         $this->buy($this->basic, addons: [$addon->id => 1])->assertOk();
-        $this->actingAs($this->admin)->put(route('platform.plans.addons.update', $addon->id), ['monthly' => '149'] + $add)->assertSessionHasNoErrors();
-        $this->assertSame([14900, 9900], [$addon->refresh()->monthly_minor, (int) DB::table('billing_workspace_addons')->value('monthly_minor')]);
+        $this->actingAs($this->admin)->put(route('platform.plans.addons.update', $addon->id), ['monthly' => '299'] + $add)->assertSessionHasNoErrors();
+        $this->assertSame([29900, 24900], [$addon->refresh()->monthly_minor, (int) DB::table('billing_workspace_addons')->value('monthly_minor')]);
         $this->patch(route('platform.plans.addons.active', $addon->id), ['active' => '0']);
         $this->assertFalse($addon->refresh()->active);
         $this->post(route('platform.plans.addons.copy', $addon->id));

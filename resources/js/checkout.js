@@ -181,6 +181,8 @@ if (form) {
   };
 
   form.addEventListener('submit', async (e) => {
+    // The free trial is an ordinary form: nothing is paid.
+    if (e.submitter?.hasAttribute('data-trial')) return;
     e.preventDefault();
     if (busy || !order || order.lines.length === 0) return;
     fail('');

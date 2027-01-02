@@ -198,6 +198,9 @@ class PlatformAiController extends Controller
     {
         $this->authorizeAdmin($r);
         $data = $r->validate(['enabled' => 'nullable|boolean', 'credits_per_rupee' => 'required|integer|min:1|max:100000'], ['credits_per_rupee.*' => 'Write a whole number from 1 to 100000.']);
+        if ($r->boolean('enabled') && ($why = app(\App\Services\Billing\PlanCosts::class)->creditSale((int) $data['credits_per_rupee']))) {
+            throw ValidationException::withMessages(['credits_per_rupee' => $why]);
+        }
         $settings->write('ai_purchase', ['enabled' => $r->boolean('enabled'), 'credits_per_rupee' => (int) $data['credits_per_rupee']], $r->user()->id);
         $this->audit($r, 'purchase.settings', 'platform', $data);
 

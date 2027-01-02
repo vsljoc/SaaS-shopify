@@ -21,6 +21,7 @@
     @can('manage-billing-catalog')<a class="btn" href="{{ route('platform.plans.index') }}">Make plans</a>@endcan</div>
 @else
 <form class="co" method="POST" action="{{ route('billing.checkout.pay', ['workspace' => $workspace->id]) }}" data-checkout data-interval="{{ $interval }}" data-reference="{{ $reference }}">
+    @csrf
     @if ($errors->any())<p class="co-alert" role="alert">{{ $errors->first() }}</p>@elseif (session('status'))<p class="co-alert co-alert--info" role="status">{{ session('status') }}</p>@endif
     <script type="application/json" data-state>@json($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE)</script>
     <div class="co-main">
@@ -110,6 +111,10 @@
         <p class="co-alert" data-error role="alert" hidden></p>
         @include('billing.partials.ways')
         <button class="btn btn--action btn--lg btn--block" data-pay disabled><span>Pay</span></button>
+        @if ($trial)
+        <button class="btn btn--secondary btn--lg btn--block" type="submit" data-trial formaction="{{ route('billing.checkout.trial', ['workspace' => $workspace->id]) }}" formnovalidate><span>Try it free for {{ $trial }} days</span></button>
+        <p class="co-say">No card, and it ends by itself. The trial has up to {{ $caps['ai.monthly_credits'] }} AI credits, {{ FeatureCatalog::bytes($caps['storage.media_bytes']) }} for pictures and {{ $caps['staff.seats'] }} people. Add-ons start when you pay.</p>
+        @endif
         <noscript><p class="co-alert">Switch on JavaScript in your browser to pay.</p></noscript>
         <p class="co-say" data-say role="status"></p>
         <ul class="co-notes" data-notes></ul>

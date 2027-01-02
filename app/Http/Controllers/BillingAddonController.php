@@ -49,6 +49,9 @@ final class BillingAddonController extends Controller
 
     public function active(Request $request, BillingAddon $addon): RedirectResponse
     {
+        if ($request->boolean('active') && ($why = app(\App\Services\Billing\PlanCosts::class)->addon($addon))) {
+            return redirect()->to(route('platform.plans.index').'#addon-'.$addon->id)->withErrors(['addon' => $addon->name.' is not on sale. '.$why]);
+        }
         $addon->update(['active' => $request->boolean('active')]);
 
         return $this->back($addon->name.($addon->active ? ' is on sale now.' : ' is not sold any more. Who has it keeps it, and it still renews.'), $addon);

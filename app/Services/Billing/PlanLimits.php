@@ -314,6 +314,7 @@ final class PlanLimits
         $plans = $this->subscriptions($workspaces);
         $rules = $plans === [] ? collect() : $this->db()->table('billing_plan_features')->whereIn('plan_id', array_values($plans))->where('feature_key', $key)->get()->keyBy('plan_id');
         $extra = $this->addons->extra(array_keys($plans), $key);
+        $trials = $plans === [] ? [] : $this->db()->table('billing_subscriptions')->whereIn('workspace_id', array_keys($plans))->where('status', 'trialing')->where('period_ends_at', '>', now())->pluck('workspace_id')->flip()->all();
         if ($plans === [] && $overrides->isEmpty()) {
             return $free;
         }
@@ -333,6 +334,9 @@ final class PlanLimits
                 ! $rule->enabled => 0,
                 default => $rule->limit_quantity === null ? null : (int) $rule->limit_quantity,
             };
+            if (isset($trials[$workspace]) && ! isset($overrides[$workspace])) {
+                $limit = app(Trials::class)->capped($key, $limit);
+            }
             if ($limit === null) {
                 return null;
             }

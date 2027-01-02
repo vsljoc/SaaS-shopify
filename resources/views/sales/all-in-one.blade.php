@@ -3,12 +3,12 @@
 @php($name = config('platform.name'))
 @php($stock = $markets !== [])
 @section('title', $stock ? 'Sell everywhere, count once' : 'Shop, bookings and chat in one place')
-@section('description', 'An online store, one stock for your marketplaces, a booking page and a chatbot in one account. Start free, without a card.')
+@section('description', 'An online store, '.($stock ? 'one stock for your marketplaces, ' : '').'a booking page and a chatbot in one account. Start free, without a card.')
 @push('head')@vite('resources/js/sales.js')@endpush
 @section('content')
 <section class="sale-hero fun-hero"><div class="wrap">
     <div class="sale-hero__say"><h1>{{ $stock ? 'Sell everywhere. Count once.' : 'Your whole shop in one place.' }}</h1>
-        <p class="sale-lead">{{ $name }} is an online store, one stock for your marketplaces, a booking page and a chatbot in one account. Start free, without a card.</p>
+        <p class="sale-lead">{{ $name }} is an online store, {{ $stock ? 'one stock for your marketplaces, ' : '' }}a booking page and a chatbot in one account. Start free, without a card.</p>
         <div class="sale-actions"><a class="btn btn--action btn--lg" href="#plans">Choose a plan</a><a class="btn btn--lg sale-btn--light" href="{{ route('auth.register.show') }}">Start free</a></div>
         @if ($from)<p class="fun-from">Plans from <strong>{{ $from }}</strong>. No fee on your orders.</p>@endif</div>
     <div class="sale-hero__pics">@include('sales.partials.shot', ['pic' => ['dashboard', 'The '.$name.' home screen: orders to send, products sold out and a visitor waiting for an answer'], 'first' => true])<div>@include('sales.partials.shot', ['pic' => ['store-phone', 'A store built on '.$name.', on a phone'], 'phone' => true])</div></div>

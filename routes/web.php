@@ -479,6 +479,7 @@ Route::middleware('central')->group(function () {
         Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
         // Plans, add-ons and paying on one page.
         Route::prefix('/billing/checkout')->name('billing.checkout')->group(function () {
+            Route::post('/trial', [\App\Http\Controllers\BillingCheckoutController::class, 'trial'])->middleware('throttle:10,1,billing-trial')->name('.trial');
             Route::get('/', [\App\Http\Controllers\BillingCheckoutController::class, 'show']);
             Route::post('/', [\App\Http\Controllers\BillingCheckoutController::class, 'pay'])->middleware('throttle:15,1,billing-pay')->name('.pay');
             Route::get('/done/{invoice}', [\App\Http\Controllers\BillingCheckoutController::class, 'done'])->whereUuid('invoice')->name('.done');
@@ -529,6 +530,9 @@ Route::middleware('central')->group(function () {
             Route::get('/create', [BillingPlanController::class, 'create'])->name('create');
             Route::post('/', [BillingPlanController::class, 'store'])->name('store');
             Route::post('/suggested', [BillingPlanController::class, 'suggested'])->name('suggested');
+            Route::get('/costs', [\App\Http\Controllers\PlatformCostsController::class, 'edit'])->name('costs');
+            Route::put('/costs', [\App\Http\Controllers\PlatformCostsController::class, 'costs'])->middleware('throttle:20,1,platform-costs')->name('costs.update');
+            Route::put('/trial', [\App\Http\Controllers\PlatformCostsController::class, 'trial'])->middleware('throttle:20,1,platform-trial')->name('trial.update');
             Route::patch('/to-do/{held}', [\App\Http\Controllers\BillingAddonController::class, 'done'])->whereUuid('held')->name('done');
             Route::prefix('/add-ons')->name('addons.')->whereUuid('addon')->group(function () {
                 Route::get('/create', [\App\Http\Controllers\BillingAddonController::class, 'create'])->name('create');
@@ -551,6 +555,14 @@ Route::middleware('central')->group(function () {
         Route::get('/', [PlatformWalletController::class, 'index'])->name('index');
         Route::put('/users/{userId}/fee', [PlatformWalletController::class, 'fee'])->whereNumber('userId')->name('fee');
         Route::post('/withdrawals/{withdrawalId}', [PlatformWalletController::class, 'review'])->whereUuid('withdrawalId')->name('review');
+    });
+    // Reminders that go out by themselves, and the mail server.
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/mail')->name('platform.mail')->controller(\App\Http\Controllers\PlatformMailController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::put('/reminders/{rule}', 'rule')->whereIn('rule', array_keys(\App\Services\Platform\DripMails::RULES))->middleware('throttle:30,1,platform-mail-rule')->name('.rule');
+        Route::post('/reminders/{rule}/example', 'example')->whereIn('rule', array_keys(\App\Services\Platform\DripMails::RULES))->middleware('throttle:10,1,platform-mail-example')->name('.example');
+        Route::put('/server', 'server')->middleware('throttle:10,1,platform-mail-server')->name('.server');
+        Route::post('/test', 'test')->middleware('throttle:5,1,platform-mail-test')->name('.test');
     });
     // Every menu item and its options, on or off for everybody (App\Platform\ToolCatalog).
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {

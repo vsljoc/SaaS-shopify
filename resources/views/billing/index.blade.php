@@ -26,6 +26,8 @@
                 <input type="hidden" name="auto_renew" value="{{ $sub->auto_renew && ! $sub->cancelled_at ? 0 : 1 }}">
                 <button class="btn btn--secondary">{{ $sub->auto_renew && ! $sub->cancelled_at ? 'Stop renewing' : 'Renew from my wallet' }}</button>
             </form>
+        @elseif ($sub->status === 'trialing')
+            <p class="hint">This is your free trial. It ends by itself and nothing is charged.{{ $owner ? ' Choose the plan to keep it; the paid month then starts at once.' : '' }}</p>
         @elseif ($owner)
             <p class="hint">This plan was set up by the platform. Choose a plan to pay for it yourself.</p>
         @endif
@@ -33,7 +35,7 @@
         <p class="bill-big">No plan</p>
         <p class="hint">You can use what is free, listed below. Features that need a plan are off.{{ $owner ? '' : ' Ask the account owner to choose a plan.' }}</p>
     @endif
-    @if ($owner)<a class="btn{{ $sub ? ' btn--secondary' : '' }}" href="{{ route('billing.checkout', ['workspace' => $workspace->id]) }}">{{ $sub ? 'Change plan or add more' : 'See plans' }}</a>@endif
+    @if ($owner)<a class="btn{{ $sub ? ' btn--secondary' : '' }}" href="{{ route('billing.checkout', ['workspace' => $workspace->id]) }}">{{ $sub ? ($sub->status === 'trialing' ? 'Choose a plan' : 'Change plan or add more') : 'See plans' }}</a>@endif
 </section>
 
 @if ($owner)

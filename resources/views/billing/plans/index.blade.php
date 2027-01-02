@@ -12,9 +12,11 @@
 @section('content')
 <div class="page-head">
     <div><h1>Plans &amp; add-ons</h1><p>What people can buy. Who bought something keeps its price and limits, whatever you change here.</p></div>
-    @unless ($nothing)<div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('platform.plans.addons.create') }}" data-job-link="New add-on">New add-on</a><a class="btn" href="{{ route('platform.plans.create') }}" data-job-link="New plan">New plan</a></div>@endunless
+    @unless ($nothing)<div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('platform.plans.costs') }}">Costs &amp; free trial</a><a class="btn btn--secondary" href="{{ route('platform.plans.addons.create') }}" data-job-link="New add-on">New add-on</a><a class="btn" href="{{ route('platform.plans.create') }}" data-job-link="New plan">New plan</a></div>@endunless
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert" style="margin-bottom:20px">{{ $errors->first() }}</div>@endif
+
+@include('billing.plans.losses')
 
 @if ($nothing)
 <div class="empty">
@@ -65,7 +67,9 @@
                     @if ($open->isNotEmpty())<p class="hint">Older than these, so it does not limit them: {{ $open->map(fn ($key) => FeatureCatalog::label($key))->implode(', ') }}. Edit the plan to set them.</p>@endif
                 </details>
             </div>
-            <p class="pl-row__price"><span><b>{{ Money::format($plan->priceFor('INR', 'monthly') ?? 0) }}</b> a month</span><span>{{ Money::format($plan->priceFor('INR', 'annual') ?? 0) }} a year</span><span class="hint">{{ Money::format($plan->priceFor('USD', 'monthly') ?? 0, 'USD') }} / {{ Money::format($plan->priceFor('USD', 'annual') ?? 0, 'USD') }}</span></p>
+            <p class="pl-row__price"><span><b>{{ Money::format($plan->priceFor('INR', 'monthly') ?? 0) }}</b> a month</span><span>{{ Money::format($plan->priceFor('INR', 'annual') ?? 0) }} a year</span><span class="hint">{{ Money::format($plan->priceFor('USD', 'monthly') ?? 0, 'USD') }} / {{ Money::format($plan->priceFor('USD', 'annual') ?? 0, 'USD') }}</span>
+                @php($keep = $costs->left(\App\Services\Billing\PlanCosts::of($plan), $plan->priceFor('INR', 'annual'), 'annual'))
+                <span class="{{ $keep === null || $keep < 0 ? 'error' : 'hint' }}">{{ $keep === null ? 'No limit, so the cost is not known' : ($keep < 0 ? 'Loses '.Money::format(-$keep).' a month at worst' : 'You keep '.Money::format($keep).' a month at worst') }}</span></p>
             <div class="pl-row__do">
                 <form class="pl-sale" method="POST" action="{{ route('platform.plans.active', $plan->id) }}">@csrf @method('PATCH')<input type="hidden" name="active" value="0"><label><span class="switch"><input type="checkbox" name="active" value="1" data-autosubmit @checked($plan->active)><span></span></span>{{ $plan->active ? 'On sale' : 'Off' }}<span class="sr-only">: {{ $plan->name }}</span></label><noscript><button class="btn btn--secondary btn--sm">Save</button></noscript></form>
                 <div class="cal-row__do">

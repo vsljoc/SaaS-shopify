@@ -18,12 +18,18 @@ Artisan::command('billing:expire-subscriptions', function (SubscriptionService $
 
 Artisan::command('billing:renew-subscriptions', function (\App\Services\Billing\WalletBilling $billing): void {
     $s = $billing->renewDue();
-    $this->info("Renewed {$s['renewed']}, short of money {$s['short']}, reminded {$s['reminded']}.");
-})->purpose('Renew plans from the owner wallet before they end, and warn owners who need to add money');
+    $this->info("Renewed {$s['renewed']}, short of money {$s['short']}.");
+})->purpose('Renew plans from the owner wallet before they end');
+
+Artisan::command('mail:reminders', function (\App\Services\Platform\DripMails $mails): void {
+    $sent = $mails->run();
+    $this->info($sent === [] ? 'Nobody needs a reminder.' : collect($sent)->map(fn (int $n, string $rule): string => $rule.': '.$n)->implode(', '));
+})->purpose('Send the reminders for free trials, renewals and low wallets (Platform → Mail)');
 
 // Renew first, so a plan paid from the wallet never lapses for an hour.
 Schedule::command('billing:renew-subscriptions')->hourlyAt(5)->withoutOverlapping();
 Schedule::command('billing:expire-subscriptions')->hourlyAt(15)->withoutOverlapping();
+Schedule::command('mail:reminders')->hourlyAt(25)->withoutOverlapping();
 
 Artisan::command('mail:check', function (): void {
     ProductionMailConfiguration::assertReady();

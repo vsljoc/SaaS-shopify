@@ -4,7 +4,7 @@
 @section('description', 'Start free without a card, or choose a plan for a store, a website, a chatbot, a booking page or all of them. Monthly or yearly, in rupees.')
 @section('content')
 <section class="sale-sec fun-prices"><div class="wrap sale-stack">
-    <div><h1>Plans and prices</h1><p class="sale-lead">Start free and add a plan when you need more room. {{ config('platform.name') }} takes no fee on your orders.</p></div>
+    <div><h1>Plans and prices</h1>@php($trial = app(\App\Services\Billing\Trials::class)->days())<p class="sale-lead">{{ $trial ? 'Try any plan free for '.$trial.' days, without a card.' : 'Start free and add a plan when you need more room.' }} {{ config('platform.name') }} takes no fee on your orders.</p></div>
     @include('sales.partials.plans')
 </div></section>
 @if ($addons)

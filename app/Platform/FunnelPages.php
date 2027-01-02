@@ -47,10 +47,13 @@ final class FunnelPages
     public static function questions(): array
     {
         $name = (string) config('platform.name');
+        $days = app(\App\Services\Billing\Trials::class)->days();
 
         return [
             ['Do you take a part of my sales?', 'No. Your buyers pay into your own payment account, and '.$name.' adds no fee to an order. Your payment provider has its own charges.'],
-            ['Can I try it before I pay?', 'Yes. An account is free and asks for no card. Design your site in private first, and choose a plan when you need more.'],
+            ['Can I try it before I pay?', $days > 0
+                ? 'Yes. Every plan can be tried for '.$days.' days without a card. The trial ends by itself and nothing is charged. It has less AI, storage and team room than the full plan.'
+                : 'Yes. An account is free and asks for no card. Design your site in private first, and choose a plan when you need more.'],
             ['Will you charge my card again by yourselves?', 'No. A plan renews from the money in your '.$name.' wallet. If there is not enough in it, the plan ends. You can stop the renewal at any time.'],
             ['Can I change my plan later?', 'Yes. The time you have not used on your old plan is taken off the price of the new one.'],
             ['What happens to my work in a smaller plan?', 'Nothing is deleted. You only can’t add more than the smaller plan has.'],

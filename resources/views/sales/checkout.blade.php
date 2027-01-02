@@ -17,7 +17,7 @@
     <aside class="buy-order" aria-labelledby="the-order"><h2 id="the-order">Your order</h2>
         @include('sales.partials.order')
         <p><a class="link" href="{{ url('/cart') }}">Change the order</a></p>
-        <ul class="buy-says"><li><x-icon name="check" />Nothing is charged on this page</li><li><x-icon name="check" />Renews on {{ $cart['until'] }} for {{ Money::format($cart['renews']) }} from your wallet, unless you stop it</li><li><x-icon name="check" />Your card is never charged by itself</li></ul>
+        <ul class="buy-says">@if ($trial = app(\App\Services\Billing\Trials::class)->days())<li><x-icon name="check" />New here? Try the plan free for {{ $trial }} days first: you choose that on the payment page</li>@endif<li><x-icon name="check" />Nothing is charged on this page</li><li><x-icon name="check" />Renews on {{ $cart['until'] }} for {{ Money::format($cart['renews']) }} from your wallet, unless you stop it</li><li><x-icon name="check" />Your card is never charged by itself</li></ul>
     </aside>
 </div>
 @endsection

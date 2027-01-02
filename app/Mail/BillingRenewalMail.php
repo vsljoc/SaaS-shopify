@@ -8,7 +8,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 
-/** Plan renewal from the wallet: a reminder to add money, a failed or stopped renewal, or a receipt. */
+/** Plan renewal from the wallet: a failed or stopped renewal, or a receipt. */
 class BillingRenewalMail extends Mailable implements ShouldQueue
 {
     use Queueable;
@@ -21,7 +21,6 @@ class BillingRenewalMail extends Mailable implements ShouldQueue
     public function build(): self
     {
         $subject = match ($this->kind) {
-            'reminder' => 'Add money to renew your '.$this->plan.' plan',
             'failed' => 'Your '.$this->plan.' plan could not renew',
             'stopped' => 'Your '.$this->plan.' plan will not renew',
             default => 'Receipt: '.$this->plan.' plan renewed',

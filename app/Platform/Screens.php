@@ -121,7 +121,9 @@ final class Screens
 
         'tools' => ['area' => 'owner', 'label' => 'Sidebar & tools', 'icon' => 'switches', 'route' => 'platform.tools', 'on' => ['platform.tools', 'platform.tools.*'], 'can' => 'manage-billing-catalog',
             'rule' => 'Switching a tool off deletes nothing', 'words' => 'switch on off features'],
-        'plans' => ['area' => 'owner', 'icon' => 'plans', 'route' => 'platform.plans.index', 'on' => ['platform.plans.*'], 'can' => 'manage-billing-catalog', 'label' => 'Plans & add-ons', 'words' => 'price limits addons extras', 'jobs' => ['Add a plan' => 'platform.plans.create', 'Add an add-on' => 'platform.plans.addons.create']],
+        'plans' => ['area' => 'owner', 'icon' => 'plans', 'route' => 'platform.plans.index', 'on' => ['platform.plans.*'], 'can' => 'manage-billing-catalog', 'label' => 'Plans & add-ons', 'words' => 'price limits addons extras', 'jobs' => ['Add a plan' => 'platform.plans.create', 'Add an add-on' => 'platform.plans.addons.create', 'Set your costs and the free trial' => 'platform.plans.costs']],
+        'platform-mail' => ['area' => 'owner', 'label' => 'Mail', 'icon' => 'mail', 'route' => 'platform.mail', 'on' => ['platform.mail', 'platform.mail.*'], 'can' => 'manage-billing-catalog',
+            'rule' => 'Nobody gets the same reminder twice', 'words' => 'email smtp sender reminders drip trial renewal low wallet minimum balance'],
         'payouts' => ['area' => 'owner', 'label' => 'Wallet review', 'icon' => 'payments', 'route' => 'platform.wallet.index', 'on' => ['platform.wallet.*'], 'nav' => 'wallet', 'can' => 'manage-billing-catalog', 'words' => 'withdrawals payouts approve'],
         'gateways' => ['area' => 'owner', 'label' => 'Payment gateways', 'icon' => 'payments', 'route' => 'platform.gateways', 'on' => ['platform.gateways', 'platform.gateways.*'], 'can' => 'manage-billing-catalog',
             'rule' => 'Nobody can read saved keys again, and test money can’t reach a customer’s wallet on the live site', 'words' => 'razorpay phonepe paytm stripe keys approval company legal terms privacy refund gstin'],

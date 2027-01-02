@@ -43,8 +43,6 @@ final class WalletBilling
     /** Renewal is tried this long before the period ends, then every hour until it does. */
     public const RENEW_AHEAD_HOURS = 24;
 
-    public const REMIND_DAYS = 3;
-
     private const LIVE = ['trialing', 'active', 'past_due'];
 
     public function __construct(private readonly WalletService $wallet, private readonly AiPlans $plans, private readonly Addons $addons) {}
@@ -98,8 +96,28 @@ final class WalletBilling
             return 0;
         }
 
-        return $this->addons->held($sub->workspace_id)->reduce(fn (int $sum, object $held): int => $sum + self::share((int) Addons::price($held, $sub->interval), $sub, $at),
-            self::share((int) $sub->price_minor, $sub, $at));
+        $held = $this->addons->held($sub->workspace_id);
+        $left = $held->reduce(fn (int $sum, object $h): int => $sum + self::share((int) Addons::price($h, $sub->interval), $sub, $at), self::share((int) $sub->price_minor, $sub, $at));
+        $paid = (int) $sub->price_minor + $held->sum(fn (object $h): int => (int) Addons::price($h, $sub->interval));
+
+        // Who used a month of AI credits on the first day does not get the whole price back.
+        return min($left, max(0, $paid - $this->spent($sub)));
+    }
+
+    /** What the AI credits and video minutes used in this cycle cost the platform, in paise. */
+    private function spent(object $sub): int
+    {
+        $features = $this->db()->table('billing_plan_features')->where('plan_id', $sub->plan_id)->where('enabled', true)->whereIn('feature_key', ['ai.monthly_credits', 'calendar.video'])->pluck('feature_key')->all();
+        if ($features === []) {
+            return 0;
+        }
+        $costs = app(PlanCosts::class)->costs();
+        $used = in_array('ai.monthly_credits', $features, true) ? (int) $this->db()->table('ai_credit_allocations as a')->join('ai_requests as r', 'r.id', '=', 'a.request_id')->join('ai_credit_grants as g', 'g.id', '=', 'a.grant_id')
+            ->join('ai_accounts as c', 'c.id', '=', 'g.account_id')->where('c.workspace_id', $sub->workspace_id)->where('g.kind', 'included')->where('g.source', 'not like', AiPlans::TRIAL.'%')->where('g.expires_at', '>', now())
+            ->where('r.status', 'completed')->selectRaw('sum(case when r.charged < a.amount then r.charged else a.amount end) as used')->value('used') : 0;
+        $minutes = in_array('calendar.video', $features, true) ? (int) $this->db()->table('cal_video_usage')->where('workspace_id', $sub->workspace_id)->where('month', now()->startOfMonth()->toDateString())->sum('minutes') : 0;
+
+        return (int) ceil($used / 1000000 * $costs['credit']) + $minutes * $costs['video_minute'];
     }
 
     /**
@@ -340,16 +358,14 @@ final class WalletBilling
 
     // ---- Renewing -----------------------------------------------------------------------------
 
-    /** Hourly: renew plans that end soon from the owner's wallet, and warn owners who need to add money. */
+    /** Hourly: renew plans that end soon from the owner's wallet. Owners who need to add money hear about it days before (DripMails). */
     public function renewDue(): array
     {
-        $stats = ['renewed' => 0, 'short' => 0, 'reminded' => 0];
+        $stats = ['renewed' => 0, 'short' => 0];
         $due = $this->db()->table('billing_subscriptions')->where('status', 'active')->where('auto_renew', true)->whereNull('cancelled_at')
-            ->where('period_ends_at', '>', now())->where('period_ends_at', '<=', now()->addDays(self::REMIND_DAYS))->orderBy('period_ends_at')->limit(500)->get();
+            ->where('period_ends_at', '>', now())->where('period_ends_at', '<=', now()->addHours(self::RENEW_AHEAD_HOURS))->orderBy('period_ends_at')->limit(500)->get();
         foreach ($due as $sub) {
-            $soon = CarbonImmutable::parse($sub->period_ends_at)->lte(now()->addHours(self::RENEW_AHEAD_HOURS));
-            $result = $soon ? $this->renew($sub->id) : $this->remind($sub->id);
-            if ($result) {
+            if ($result = $this->renew($sub->id)) {
                 $stats[$result]++;
             }
         }
@@ -430,31 +446,6 @@ final class WalletBilling
         [, $price] = $this->sold($sub);
 
         return $price === null ? null : $price + $this->renewing($sub)->sum(fn (object $h): int => (int) Addons::price($h, $sub->interval));
-    }
-
-    private function remind(string $subId): ?string
-    {
-        $sub = $this->db()->table('billing_subscriptions')->where('id', $subId)->first();
-        if (! $sub || $sub->reminded_for_period_end === $sub->period_ends_at) {
-            return null;
-        }
-        $ws = $this->db()->table('workspaces')->where('id', $sub->workspace_id)->first();
-        $owner = $ws ? User::on(config('tenancy.database.central_connection'))->find($ws->owner_id) : null;
-        $price = $this->nextPrice($sub);
-        if (! $owner || $price === null) {
-            return null;
-        }
-        $account = $this->db()->table('wallet_accounts')->where('user_id', $owner->id)->first();
-        $spendable = $account ? max(0, (int) $account->balance_minor - (int) $account->security_fee_minor) : 0;
-        // Only warn when the money is not there; a renewal that will work needs no email.
-        $claimed = $this->db()->table('billing_subscriptions')->where('id', $sub->id)->where(fn ($q) => $q->whereNull('reminded_for_period_end')->orWhere('reminded_for_period_end', '!=', $sub->period_ends_at))
-            ->update(['reminded_for_period_end' => $sub->period_ends_at]);
-        if (! $claimed || $spendable >= $price) {
-            return null;
-        }
-        $this->mail($owner, 'reminder', $sub, $this->sold($sub)[0], $price);
-
-        return 'reminded';
     }
 
     private function mail(User $owner, string $kind, object $sub, ?string $planName, int $price, ?CarbonImmutable $until = null): void

@@ -11,6 +11,9 @@ class AiPlans
 {
     use AiDatabase;
 
+    /** How the source of credits given for a trial starts. */
+    public const TRIAL = 'trial:';
+
     public function subscription(string $workspace): ?object
     {
         return $this->db()->table('billing_subscriptions')->where('workspace_id', $workspace)
@@ -51,6 +54,12 @@ class AiPlans
         $rule = $override ?? $this->db()->table('billing_plan_features')->where('plan_id', $subscription->plan_id)->where('feature_key', $feature)->first();
         if (! $rule || ! $rule->enabled) {
             return $extra;
+        }
+
+        if ($override === null && $subscription->status === 'trialing') {
+            $capped = app(\App\Services\Billing\Trials::class)->capped($feature, $rule->limit_quantity === null ? null : (int) $rule->limit_quantity);
+
+            return $capped === null ? PHP_INT_MAX : $capped + $extra;
         }
 
         // Credit grants must be finite even when other resource limits are unlimited.
@@ -103,9 +112,15 @@ class AiPlans
         }
         $end = $anchor->addMonthsNoOverflow($months + 1)->min(CarbonImmutable::parse($subscription->period_ends_at));
         $account = app(AiCredits::class)->account($into);
-        $source = 'cycle:'.$start->format('Y-m-d H:i:s').$mark;
         $given = fn () => $this->db()->table('ai_credit_grants')->where('account_id', $account->id);
-        if ($given()->where('kind', 'included')->where('source', $mark === '' ? 'not like' : 'like', $mark === '' ? '%|%' : '%'.$mark)->where('expires_at', '>', now())->exists()) {
+        if ($subscription->status === 'trialing') {
+            // Once for the whole trial, and it does not stand in the way of the credits of the plan that is paid later.
+            app(AiCredits::class)->grant($into, AiCredits::units((string) $amount), $owner, (string) Str::uuid(), 'Free trial', CarbonImmutable::parse($subscription->period_ends_at)->toDateTimeString(), self::TRIAL.$subscription->id.$mark);
+
+            return;
+        }
+        $source = 'cycle:'.$start->format('Y-m-d H:i:s').$mark;
+        if ($given()->where('kind', 'included')->where('source', 'not like', self::TRIAL.'%')->where('source', $mark === '' ? 'not like' : 'like', $mark === '' ? '%|%' : '%'.$mark)->where('expires_at', '>', now())->exists()) {
             return;
         }
         // Workspace/cycle identity prevents a mid-cycle plan change issuing a second allowance.

@@ -8,6 +8,7 @@ use App\Billing\FeatureCatalog;
 use App\Http\Requests\BillingPlanRequest;
 use App\Models\BillingPlan;
 use App\Services\Billing\AddonShelf;
+use App\Services\Billing\PlanCosts;
 use App\Services\Billing\SuggestedPlans;
 use App\Services\BillingPlanService;
 use Illuminate\Http\RedirectResponse;
@@ -19,13 +20,13 @@ class BillingPlanController extends Controller
 {
     public function __construct(private readonly BillingPlanService $plans) {}
 
-    public function index(Request $request, AddonShelf $shelf, SuggestedPlans $suggested): View
+    public function index(Request $request, AddonShelf $shelf, SuggestedPlans $suggested, PlanCosts $costs): View
     {
         return view('billing.plans.index', [
             'plans' => $this->plans->list($request->user())->groupBy(fn (BillingPlan $p): string => $p->category.'/'.$p->code)->sortBy(fn ($versions): int => (int) $versions->first()->priceFor('INR', 'monthly'))->groupBy(fn ($versions): string => $versions->first()->category),
             'customers' => $this->plans->customers($request->user()),
             'addons' => $shelf->list(), 'buyers' => $shelf->buyers(), 'todo' => $shelf->toDo(),
-            'suggested' => $suggested->missing(),
+            'suggested' => $suggested->missing(), 'costs' => $costs, 'losses' => $costs->losses(),
         ]);
     }
 
@@ -67,6 +68,9 @@ class BillingPlanController extends Controller
     {
         abort_if($plan->deleted_at !== null, 404);
         $on = $request->boolean('active');
+        if ($on && ($why = app(PlanCosts::class)->plan($plan))) {
+            return redirect()->to(route('platform.plans.index').'#plan-'.$plan->id)->withErrors(['plan' => $plan->name.' is not on sale. '.$why]);
+        }
         $this->plans->setActive($request->user(), $plan, $on);
 
         return $this->back($plan->name.($on ? ' is on sale now.' : ' is not sold any more. Who has it keeps it, and it still renews.'), $plan);

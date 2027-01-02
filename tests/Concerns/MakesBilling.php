@@ -69,7 +69,7 @@ trait MakesBilling
         $this->createSitesTable();
         foreach (['2026_11_30_000003_create_workspace_invitations', '2027_01_24_000002_invite_people_to_one_site', '2026_12_22_000001_create_ai_platform_tables', '2026_12_20_000002_create_wallet_tables', '2026_11_30_000005_create_billing_foundation',
             '2026_11_30_000006_create_subscription_events', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground',
-            '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_31_000001_add_wallet_subscription_billing', '2027_01_13_000001_create_billing_addons', '2027_01_13_000002_create_billing_checkouts', '2027_01_17_000001_create_platform_gateways', '2026_11_30_000007_create_platform_webhook_events'] as $m) {
+            '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_31_000001_add_wallet_subscription_billing', '2027_01_13_000001_create_billing_addons', '2027_01_13_000002_create_billing_checkouts', '2027_01_17_000001_create_platform_gateways', '2026_11_30_000007_create_platform_webhook_events', '2027_01_28_000001_create_trials_and_platform_mails'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         // The menu around the screens asks for tables of its own.

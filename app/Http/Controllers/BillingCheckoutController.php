@@ -8,7 +8,9 @@ use App\Billing\FeatureCatalog;
 use App\Services\Ai\AiCredits;
 use App\Services\Billing\Addons;
 use App\Services\Billing\PlanCheckout;
+use App\Services\Billing\Trials;
 use App\Services\Billing\WalletBilling;
+use App\Services\Platform\DripMails;
 use App\Services\ToolSwitches;
 use App\Services\WalletService;
 use Illuminate\Http\JsonResponse;
@@ -34,6 +36,7 @@ final class BillingCheckoutController extends Controller
         private readonly PlanCheckout $checkout,
         private readonly WalletService $wallet,
         private readonly ToolSwitches $tools,
+        private readonly Trials $trials,
     ) {}
 
     private function workspace(Request $r): object
@@ -71,6 +74,7 @@ final class BillingCheckoutController extends Controller
                 // Chosen in the cart, before there was an account (App\Services\SalesCart).
                 $a->start = max((int) $a->have, min((int) $r->input('addons.'.$a->id, 0), (int) ($a->most ?? 1000)));
             }), 'ways' => $this->wallet->waysToPay($r->user()),
+            'trial' => $plans->isNotEmpty() && ($days = $this->trials->days()) > 0 && $this->trials->refusal($r->user(), $workspace->id) === null ? $days : 0, 'caps' => $this->trials->terms()['caps'],
             'state' => $this->state($r, $workspace->id, $shown, $sub), 'reference' => (string) Str::uuid(),
         ])->header('Cache-Control', 'no-store, private');
     }
@@ -103,6 +107,18 @@ final class BillingCheckoutController extends Controller
             'key' => $result['pay']['key'], 'order_id' => $result['pay']['order_id'], 'amount' => $result['pay']['amount'], 'currency' => WalletBilling::CURRENCY,
             'name' => config('platform.name'), 'prefill' => ['name' => $r->user()->name, 'email' => $r->user()->email],
         ], 'paid' => route('billing.checkout.paid', $d['reference']), 'status' => route('billing.checkout.status', $d['reference'])]);
+    }
+
+    /** The chosen plan for some days, without paying. */
+    public function trial(Request $r, DripMails $mails): RedirectResponse
+    {
+        $workspace = $this->workspace($r);
+        $d = $r->validate(['plan' => ['required', 'uuid']], ['plan.*' => 'Choose a plan first.']);
+        $sub = $this->trials->start($r->user(), $workspace->id, $d['plan']);
+        app(\App\Services\SalesCart::class)->clear($r, $r->user());
+        rescue(fn () => $mails->trialStarted($r->user(), $sub));
+
+        return redirect()->route('billing.index', ['workspace' => $workspace->id])->with('status', 'Your free trial runs until '.\Illuminate\Support\Carbon::parse($sub->period_ends_at)->format('j M Y').'. Nothing is charged when it ends.');
     }
 
     /** The payment window says the buyer paid. */

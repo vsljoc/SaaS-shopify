@@ -165,6 +165,16 @@ class BillingPlanRequest extends FormRequest
                     $validator->errors()->add("features.$index.limit", 'Monthly AI credits require a finite allowance from 0 to 9,999,999.');
                 }
             }
+            if ($validator->errors()->isNotEmpty() || ! $this->boolean('active')) {
+                return;
+            }
+            // Nothing that would lose money goes on sale. Switched off it can be saved and worked on.
+            $on = collect($this->input('features'))->filter(fn ($f): bool => filter_var($f['enabled'] ?? false, FILTER_VALIDATE_BOOL))->mapWithKeys(fn ($f): array => [$f['key'] => isset($f['limit']) && $f['limit'] !== '' ? (int) $f['limit'] : null])->all();
+            $typed = is_array($this->input('amounts'));
+            $price = fn (string $interval): int => $typed ? Rupees::toMinor((string) $this->input("amounts.INR.$interval")) : (int) $this->input("prices.INR.$interval");
+            if ($why = app(\App\Services\Billing\PlanCosts::class)->refusal($on, ['monthly' => $price('monthly'), 'annual' => $price('annual')])) {
+                $validator->errors()->add('active', $why.' Or save it switched off.');
+            }
         }];
     }
 }
