@@ -97,6 +97,7 @@ class TemplateFormsTest extends TestCase
         'ek-panna' => ['dynamic_website', 1],
         'saans' => ['dynamic_website', 1],
         'mitti-and-me' => ['ecommerce', 2],
+        'jhaag' => ['dynamic_website', 2],
         'manch' => ['dynamic_website', 1],
         'chaukhat' => ['dynamic_website', 2],
         'lekhak' => ['dynamic_website', 2],
