@@ -200,6 +200,8 @@ Route::middleware('central')->group(function () {
         Route::post('/register', [AuthController::class, 'normalUserRegister'])->middleware('throttle:5,1')->name('auth.register');
         Route::get('/login', [AuthController::class, 'normalUserLoginShow'])->name('login');
         Route::post('/login', [AuthController::class, 'normalUserLogin'])->middleware('throttle:central-login')->name('auth.login');
+        Route::get('/google', [\App\Http\Controllers\Auth\GoogleSignInController::class, 'start'])->middleware('throttle:20,1,google-start')->name('auth.google');
+        Route::get('/google/callback', [\App\Http\Controllers\Auth\GoogleSignInController::class, 'callback'])->middleware('throttle:20,1,google-back')->name('auth.google.callback');
         Route::get('/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'show'])->name('auth.two-step');
         Route::post('/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'signIn'])->middleware('throttle:10,1')->name('auth.two-step.check');
         Route::get('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'request'])->name('password.request');
@@ -563,6 +565,11 @@ Route::middleware('central')->group(function () {
         Route::post('/reminders/{rule}/example', 'example')->whereIn('rule', array_keys(\App\Services\Platform\DripMails::RULES))->middleware('throttle:10,1,platform-mail-example')->name('.example');
         Route::put('/server', 'server')->middleware('throttle:10,1,platform-mail-server')->name('.server');
         Route::post('/test', 'test')->middleware('throttle:5,1,platform-mail-test')->name('.test');
+    });
+    // Our app at Google: signing in with Google, calendars and Meet links.
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/google')->name('platform.google')->controller(\App\Http\Controllers\PlatformGoogleController::class)->group(function () {
+        Route::get('/', 'edit');
+        Route::put('/', 'update')->middleware('throttle:20,1,platform-google')->name('.update');
     });
     // Every menu item and its options, on or off for everybody (App\Platform\ToolCatalog).
     Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->group(function () {

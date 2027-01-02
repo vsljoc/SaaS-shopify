@@ -207,7 +207,7 @@ final class BookingService
                 default => Booking::CONFIRMED,
             },
             'source' => $byUser ? 'manual' : 'booking_page',
-            'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location_details,
+            'title' => $type->title, 'location' => $type->location, 'location_details' => $type->location === EventType::LOCATION_MEET ? null : $type->location_details,
             'buffer_before' => $type->buffer_before, 'buffer_after' => $type->buffer_after,
         ] + ($type->location === EventType::LOCATION_VIDEO ? [
             // Random room and host key: never guessable from booking numbers.
@@ -376,8 +376,13 @@ final class BookingService
                 if (! $this->finder->isHostFree($view, ['maxAdvanceDays' => 3650] + $type->rules(true), $start, $end)) {
                     throw new CalendarException($to->name.' has another meeting or a day off at this time.', 409);
                 }
+                $meet = $booking->location === EventType::LOCATION_MEET;
+                if ($meet && ! app(Video\GoogleMeet::class)->connected($booking->workspace_id, (int) $to->id)) {
+                    throw new CalendarException($to->name.' has to connect a Google account first, because this meeting is on Google Meet.', 409);
+                }
                 $from = (int) $booking->host_id;
-                $booking->update(['host_id' => $to->id, 'sequence' => $booking->sequence + 1] + ($booking->room_name ? ['host_join_key' => VideoMeetings::newKey(), 'host_joined_at' => null] : []));
+                // The Meet link belongs to the old host's Google account; the new host gets a new one.
+                $booking->update(($meet ? ['location_details' => null] : []) + ['host_id' => $to->id, 'sequence' => $booking->sequence + 1] + ($booking->room_name ? ['host_join_key' => VideoMeetings::newKey(), 'host_joined_at' => null] : []));
                 $this->record($booking, 'reassigned', 'user:'.$actor->id, ['from_host' => $from, 'to_host' => (int) $to->id]);
                 $this->notify($booking, 'reassigned');
                 if ($from) {

@@ -44,6 +44,10 @@
 /* Feedback inside the forms */
 .auth__body form .auth-flash { margin: 0 0 20px; }
 .auth__body > .auth-flash { margin-top: 24px; }
+.auth-google { margin-top: 24px; }
+.auth-google .btn { gap: 12px; }
+.auth-google .auth-flash { margin-bottom: 16px; }
+.auth-google__or { margin: 20px 0 0; text-align: center; color: var(--muted); }
 .auth .errors-summary, .wizard .errors-summary { margin-bottom: 24px; }
 .auth .errors-summary h2, .wizard .errors-summary h2 { font: 700 15px/1.35 var(--font-ui); }
 .auth .errors-summary a, .wizard .errors-summary a { color: inherit; font-weight: 600; text-decoration-thickness: 1px; }

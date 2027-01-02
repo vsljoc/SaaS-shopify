@@ -298,6 +298,9 @@ final class CalendarSyncTest extends CalendarTestCase
         $this->assertSame(0, Connection::query()->count());
         Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'oauth2.googleapis.com/revoke'));
 
+        // Google Meet lets everybody connect Google (GoogleMeetTest); without it the plan decides.
+        app(\App\Repositories\PlatformSettingsRepository::class)->write('tools', ['off' => ['calendar.meet']], null);
+        $this->app->forgetScopedInstances();
         DB::table('billing_plan_features')->where('feature_key', CalendarSync::FEATURE)->update(['enabled' => false]);
         $this->actingAs($this->owner)->get(route('calendar.connect', ['provider' => 'google', 'workspace' => $this->workspace->id]))->assertSessionHasErrors('calendar');
         $this->actingAs($this->owner)->get(route('calendar.availability'))->assertSee('Calendar sync appears here once your plan includes it.')->assertDontSee('Connect Google Calendar');

@@ -9,6 +9,7 @@ use App\Models\Calendar\Connection;
 use App\Services\Calendar\CalendarAccess;
 use App\Services\Calendar\Sync\CalendarSync;
 use App\Services\Calendar\Sync\ProviderFailed;
+use App\Services\Calendar\Video\GoogleMeet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -19,11 +20,17 @@ final class CalendarConnectionController extends Controller
 {
     private const SESSION = 'calendar_oauth';
 
-    public function __construct(private readonly CalendarAccess $access, private readonly CalendarSync $sync) {}
+    public function __construct(private readonly CalendarAccess $access, private readonly CalendarSync $sync, private readonly GoogleMeet $meet) {}
 
     private function back(string $workspaceId): RedirectResponse
     {
         return redirect()->to(route('calendar.availability', ['workspace' => $workspaceId]).'#connected-calendars');
+    }
+
+    /** With Meet, a Google account can be connected in every plan; reading busy times and copying bookings needs the plan. */
+    private function allowed(string $workspaceId, string $provider): bool
+    {
+        return $this->sync->availableFor($workspaceId) || ($provider === 'google' && $this->meet->on());
     }
 
     private function callbackUrl(string $provider): string
@@ -37,7 +44,7 @@ final class CalendarConnectionController extends Controller
         $r->validate(['workspace' => ['nullable', 'uuid']]);
         $workspace = $this->access->workspace($r->user(), $r->input('workspace'));
         abort_unless(in_array($provider, $this->sync->configured(), true), 404);
-        if (! $this->sync->availableFor($workspace->id)) {
+        if (! $this->allowed($workspace->id, $provider)) {
             return $this->back($workspace->id)->withErrors(['calendar' => 'Calendar sync is not included in your plan. Ask the platform administrator to enable "Google and Outlook calendar sync".']);
         }
         $state = Str::random(48);
@@ -59,13 +66,17 @@ final class CalendarConnectionController extends Controller
         if ($r->query('error') || ! is_string($r->query('code'))) {
             return $this->back($workspace->id)->withErrors(['calendar' => 'The calendar was not connected: access was not granted.']);
         }
-        abort_unless(in_array($provider, $this->sync->configured(), true) && $this->sync->availableFor($workspace->id), 404);
+        abort_unless(in_array($provider, $this->sync->configured(), true) && $this->allowed($workspace->id, $provider), 404);
 
         try {
             $t = $this->sync->provider($provider)->exchange($r->query('code'), $this->callbackUrl($provider));
         } catch (Throwable) {
             return $this->back($workspace->id)->withErrors(['calendar' => 'The calendar service did not accept the sign-in. Please try again.']);
         }
+        if (! empty($t['partial'])) {
+            return $this->back($workspace->id)->withErrors(['calendar' => 'Google did not give us the calendar. Connect again and leave the box for your calendar ticked.']);
+        }
+        $syncs = $this->sync->availableFor($workspace->id);
         $connection = Connection::query()->firstOrNew(['workspace_id' => $workspace->id, 'user_id' => $r->user()->id, 'provider' => $provider]);
         $connection->forceFill([
             'account_email' => $t['email'] ? mb_substr($t['email'], 0, 255) : $connection->account_email,
@@ -73,10 +84,12 @@ final class CalendarConnectionController extends Controller
             'token_expires_at' => now()->addSeconds(max(60, $t['expires_in'] - 30)),
             // A fresh start: everything is read again.
             'status' => Connection::ACTIVE, 'last_error' => null, 'sync_token' => null, 'full_synced_at' => null,
-        ])->save();
-        SyncCalendarBusy::dispatch($connection->id);
+        ] + ($syncs || $connection->exists ? [] : ['check_busy' => false, 'add_bookings' => false]))->save();
+        if ($syncs) {
+            SyncCalendarBusy::dispatch($connection->id);
+        }
 
-        return $this->back($workspace->id)->with('status', $connection->label().' connected. Your busy times are being read now.');
+        return $this->back($workspace->id)->with('status', $connection->label().' connected.'.($syncs ? ' Your busy times are being read now.' : '').($provider === 'google' && $this->meet->on() ? ' You can choose Google Meet in your meeting types.' : ''));
     }
 
     private function mine(Request $r, int $id): Connection
@@ -88,7 +101,9 @@ final class CalendarConnectionController extends Controller
     {
         $c = $this->mine($r, $connection);
         $data = $r->validate(['check_busy' => ['nullable', 'boolean'], 'add_bookings' => ['nullable', 'boolean']]);
-        $c->forceFill(['check_busy' => (bool) ($data['check_busy'] ?? false), 'add_bookings' => (bool) ($data['add_bookings'] ?? false)])->save();
+        // What was on may stay; switching something on needs the plan.
+        $may = $this->sync->availableFor($c->workspace_id);
+        $c->forceFill(['check_busy' => ! empty($data['check_busy']) && ($may || $c->check_busy), 'add_bookings' => ! empty($data['add_bookings']) && ($may || $c->add_bookings)])->save();
         if ($c->check_busy) {
             SyncCalendarBusy::dispatch($c->id);
         }

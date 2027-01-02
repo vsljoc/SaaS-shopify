@@ -98,6 +98,10 @@ final class ToolCatalog
             'parent' => 'calendar', 'label' => 'Video meetings', 'features' => ['calendar.video'],
             'about' => 'Meetings in the built-in video room. Rooms of bookings already made keep working.',
         ],
+        'calendar.meet' => [
+            'parent' => 'calendar', 'label' => 'Google Meet',
+            'about' => 'A Google Meet link for every booking, made in the Google account of the host. Needs your keys under Google. Meeting types that use it already keep working.',
+        ],
         'calendar.payments' => [
             'parent' => 'calendar', 'label' => 'Paid bookings', 'features' => ['calendar.payments'],
             'about' => 'Charging for meetings. While off, meeting types with a price take no new bookings. Refunds still go out.',
@@ -106,7 +110,8 @@ final class ToolCatalog
         'calendar.sync' => [
             'parent' => 'calendar', 'label' => 'Google and Outlook sync', 'features' => ['calendar.sync'],
             'about' => 'Connecting an outside calendar. Calendars already connected can still be disconnected.',
-            'routes' => ['calendar.connect', 'calendar.connect.*', 'calendar.connections.*'], 'except' => ['calendar.connections.destroy'],
+            // Connecting is not here: Google Meet needs it too, and the controller asks which of the two is on.
+            'routes' => ['calendar.connections.*'], 'except' => ['calendar.connections.destroy'],
         ],
         'calendar.contacts' => [
             'parent' => 'calendar', 'label' => 'Contacts', 'routes' => ['calendar.contacts.*'],

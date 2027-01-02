@@ -11,6 +11,7 @@ use App\Models\Calendar\Connection;
 use App\Models\Calendar\Schedule;
 use App\Services\Ai\AiPlans;
 use App\Services\Calendar\Ics;
+use App\Services\Calendar\Video\GoogleMeet;
 use App\Services\ToolSwitches;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -159,7 +160,8 @@ class CalendarSync
         $connections = Connection::query()->with('user:id,name,email')
             ->where(fn ($q) => $q->where(['workspace_id' => $booking->workspace_id, 'user_id' => $booking->host_id])
                 ->orWhereIn('id', $mappings->keys()))
-            ->get();
+            // Google first: a guest may be waiting for the Meet link.
+            ->orderBy('provider')->get();
 
         foreach ($connections as $c) {
             $mapping = $mappings[$c->id] ?? null;
@@ -169,7 +171,9 @@ class CalendarSync
             if (! $c->isActive() || $keep || (! $wanted && ! $mapping)) {
                 continue;
             }
-            if ($wanted && ! $c->add_bookings && ! $mapping) {
+            // A Meet link lives in an event, so that one is made even when bookings are not copied to this calendar.
+            $meet = $wanted && $c->provider === 'google' && GoogleMeet::waits($booking);
+            if ($wanted && ! $c->add_bookings && ! $mapping && ! $meet) {
                 continue;
             }
             try {
@@ -180,7 +184,7 @@ class CalendarSync
 
                     continue;
                 }
-                if ($mapping && (int) $mapping->synced_sequence === (int) $booking->sequence) {
+                if ($mapping && (int) $mapping->synced_sequence === (int) $booking->sequence && ! $meet) {
                     continue;
                 }
                 $id = $this->provider($c->provider)->upsertEvent($access, $mapping?->external_id, $booking->uid.':'.$c->id, $this->eventFor($booking));
@@ -191,6 +195,9 @@ class CalendarSync
                 );
                 // The event now stands for a booking; it must not also count as outside busy time.
                 $this->db()->table('cal_busy_times')->where(['connection_id' => $c->id, 'external_id' => $id])->delete();
+                if ($meet) {
+                    $this->addMeetLink($booking, $c, $access, $id);
+                }
             } catch (AuthRevoked $e) {
                 $this->needsReconnect($c, $e->getMessage());
             } catch (ProviderFailed $e) {
@@ -199,6 +206,18 @@ class CalendarSync
                 throw $e; // the job tries again later
             }
         }
+    }
+
+    private function addMeetLink(Booking $booking, Connection $c, string $access, string $eventId): void
+    {
+        $google = $this->provider('google');
+        $link = $google instanceof GoogleCalendar ? $google->meetLink($access, $eventId, $booking->uid.':'.$c->id) : null;
+        if ($link === null) {
+            throw new ProviderFailed('Google has not made the Meet link yet.');
+        }
+        // Not when it was handed to somebody else in the meantime: then the link is not theirs.
+        Booking::query()->whereKey($booking->id)->where('host_id', $c->user_id)->whereNull('location_details')->update(['location_details' => $link]);
+        $booking->refresh();
     }
 
     /** What the host sees in their own calendar. No guest emails or phone numbers. */

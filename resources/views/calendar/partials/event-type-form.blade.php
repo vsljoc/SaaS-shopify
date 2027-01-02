@@ -43,8 +43,10 @@
 <div data-step="Where, and reminders">
 <div class="field-row">
     <div class="field"><label class="label" for="et-location">Where</label>
-        <select class="select" id="et-location" name="location" data-cal-location>@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)@continue($key === \App\Models\Calendar\EventType::LOCATION_VIDEO && ! $videoAvailable && $v('location') !== $key)<option value="{{ $key }}" @selected($v('location', $videoAvailable ? \App\Models\Calendar\EventType::LOCATION_VIDEO : 'custom_url') === $key)>{{ $label }}</option>@endforeach</select>
-        @if (! $videoAvailable && app(\App\Services\ToolSwitches::class)->on('calendar.video'))<span class="hint">Built-in video appears here once your plan includes it.</span>@endif</div>
+        <select class="select" id="et-location" name="location" data-cal-location>@foreach (\App\Models\Calendar\EventType::LOCATIONS as $key => $label)@continue($v('location') !== $key && (($key === \App\Models\Calendar\EventType::LOCATION_VIDEO && ! $videoAvailable) || ($key === \App\Models\Calendar\EventType::LOCATION_MEET && ! $meetOn)))<option value="{{ $key }}" @selected($v('location', $videoAvailable ? \App\Models\Calendar\EventType::LOCATION_VIDEO : ($meetOn && $meetMine ? \App\Models\Calendar\EventType::LOCATION_MEET : 'custom_url')) === $key)>{{ $label }}</option>@endforeach</select>
+        @error('location')<p class="error">{{ $message }}</p>@enderror
+        @if ($meetOn && ! $meetMine)<span class="hint">For Google Meet, <a class="link" href="{{ route('calendar.availability', ['workspace' => $workspace->id]) }}#connected-calendars">connect your Google account</a> first. Every booking then gets its own link.</span>@endif
+        @if (! $videoAvailable && ! $meetOn && app(\App\Services\ToolSwitches::class)->on('calendar.video'))<span class="hint">Built-in video appears here once your plan includes it.</span>@endif</div>
     <div class="field" data-cal-locdet><label class="label" for="et-locdet">Meeting link, phone note or address</label><input class="input" id="et-locdet" name="location_details" value="{{ $v('location_details') }}" maxlength="500" placeholder="https://…" data-need-if="location=custom_url,in_person" data-miss="Add the meeting link or the address"><span class="hint">Sent only to people whose booking is confirmed.</span></div>
 </div>
 

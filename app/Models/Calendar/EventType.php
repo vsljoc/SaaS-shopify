@@ -23,8 +23,14 @@ class EventType extends CalendarModel
 
     public const LOCATION_VIDEO = 'built_in_video';
 
+    public const LOCATION_MEET = 'google_meet';
+
+    /** Their link is made for every booking, so nobody types one. */
+    public const OWN_LINKS = [self::LOCATION_VIDEO, self::LOCATION_MEET];
+
     public const LOCATIONS = [
         self::LOCATION_VIDEO => 'Video meeting here (no app needed)',
+        self::LOCATION_MEET => 'Google Meet',
         'custom_url' => 'Online meeting link',
         'phone' => 'Phone call',
         'in_person' => 'In person',

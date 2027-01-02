@@ -31,6 +31,7 @@
     @if (session('status'))
         <div class="alert alert--ok auth-flash" role="status"><x-icon name="check" /><span>{{ session('status') }}</span></div>
     @endif
+    @include('auth.partials.google')
     <form method="POST" action="{{ route('auth.login') }}">
         @csrf
         @if ($throttled)

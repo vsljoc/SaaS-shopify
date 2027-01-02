@@ -43,6 +43,7 @@
                 <br><a class="btn btn--action bk-join" href="{{ route('meet.show', $attendee->join_key) }}" rel="noreferrer">Join the meeting</a>
                 <br><span class="hint">Opens {{ config('livekit.early_minutes') }} minutes before the start. Nothing to install.</span>
             @elseif ($booking->status === 'confirmed' && $live && $booking->location_details && ! $booking->room_name)<br><span class="cal-wrap">@if(str_starts_with($booking->location_details, 'https://'))<a class="link" href="{{ $booking->location_details }}" rel="noopener noreferrer" target="_blank">{{ $booking->location_details }}</a>@else{{ $booking->location_details }}@endif</span>
+            @elseif ($live && \App\Services\Calendar\Video\GoogleMeet::waits($booking))<br><span class="hint">The link is being made. Open this page again in a few minutes.</span>
             @elseif ($booking->status === 'pending')<br><span class="hint">Shared once the host confirms.</span>@endif</dd>
         @if ($payment && in_array($payment->status, \App\Models\Calendar\BookingPayment::COLLECTED, true))
             <dt>Payment</dt><dd>{{ $payment->amount() }} · {{ \App\Models\Calendar\BookingPayment::LABELS[$payment->status] }}</dd>

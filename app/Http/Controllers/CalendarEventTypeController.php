@@ -90,6 +90,7 @@ final class CalendarEventTypeController extends Controller
             'takenSlugs' => $all->where('id', '!=', $type->id)->pluck('slug')->values()->all(),
             'members' => $this->access->members($workspace),
             'videoAvailable' => app(\App\Services\Calendar\Video\VideoMeetings::class)->availableFor($workspace->id),
+            'meetOn' => ($meet = app(\App\Services\Calendar\Video\GoogleMeet::class))->on(), 'meetMine' => $meet->connected($workspace->id, (int) auth()->id()),
             'paymentsReady' => app(\App\Services\Calendar\Payments\PaidBookings::class)->ready($workspace->id),
             'schedules' => Schedule::query()->where('workspace_id', $workspace->id)->with('user:id,name')->get(),
             'selectedHosts' => $type->exists ? $type->hosts->pluck('id')->all() : [],

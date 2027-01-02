@@ -21,7 +21,9 @@ final class GoogleCalendar implements CalendarProvider
 
     public static function fromConfig(): self
     {
-        return new self(config('calendar_sync.google.client_id') ?: null, config('calendar_sync.google.client_secret') ?: null);
+        $keys = app(\App\Services\GoogleApp::class)->keys();
+
+        return new self($keys['id'], $keys['secret']);
     }
 
     public function enabled(): bool
@@ -70,7 +72,9 @@ final class GoogleCalendar implements CalendarProvider
             throw new ProviderFailed('Google refused the sign-in ('.$r->status().').');
         }
 
-        return ['access' => (string) $r->json('access_token'), 'refresh' => $r->json('refresh_token') ?: null, 'expires_in' => (int) ($r->json('expires_in') ?? 3600)];
+        return ['access' => (string) $r->json('access_token'), 'refresh' => $r->json('refresh_token') ?: null, 'expires_in' => (int) ($r->json('expires_in') ?? 3600),
+            // People can untick the calendar at Google and still say yes to the rest.
+            'partial' => is_string($r->json('scope')) && ! str_contains($r->json('scope'), 'auth/calendar.events')];
     }
 
     public function changes(string $access, ?string $token, int $from, int $to, string $zone): array
@@ -153,6 +157,21 @@ final class GoogleCalendar implements CalendarProvider
         $this->fail($r);
 
         return (string) $r->json('id', $id);
+    }
+
+    /**
+     * The Meet link of an event we made, added when it has none. The same request again gives the same link, so a retry
+     * never makes a second one. Null while Google is still making it.
+     */
+    public function meetLink(string $access, string $externalId, string $stableKey): ?string
+    {
+        $r = $this->call('patch', self::API.'/'.rawurlencode($externalId).'?conferenceDataVersion=1&sendUpdates=none', $access, [
+            'conferenceData' => ['createRequest' => ['requestId' => substr(hash('sha256', 'meet:'.$stableKey), 0, 40), 'conferenceSolutionKey' => ['type' => 'hangoutsMeet']]],
+        ]);
+        $this->fail($r);
+        $link = $r->json('hangoutLink');
+
+        return is_string($link) && str_starts_with($link, 'https://meet.google.com/') ? $link : null;
     }
 
     public function deleteEvent(string $access, string $externalId): void

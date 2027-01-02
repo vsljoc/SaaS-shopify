@@ -75,7 +75,7 @@ abstract class CalendarTestCase extends TestCase
         foreach (['2026_12_22_000001_create_ai_platform_tables', '2026_12_23_000001_create_ai_assistants_and_grants', '2026_12_23_000003_add_ai_playground',
             '2026_12_23_000004_create_ai_deployments', '2026_12_23_000002_create_ai_knowledge', '2026_12_28_000001_create_ai_web_chats', '2027_01_01_000001_add_chat_teams_hours_alerts',
             '2027_01_02_000001_add_chat_booking_and_presence', '2027_01_03_000001_add_chat_cost_control',
-            '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings', '2027_01_06_000001_add_calendar_looks_and_contacts', '2027_01_14_000001_add_chat_to_booking_pages', '2027_01_16_000001_count_video_minutes', '2027_01_26_000001_prepare_one_account_per_user'] as $m) {
+            '2027_01_04_000001_add_booking_page_hours_and_sites', '2027_01_04_000002_add_chat_site_and_schedule', '2027_01_05_000001_add_chatbot_settings', '2027_01_06_000001_add_calendar_looks_and_contacts', '2027_01_14_000001_add_chat_to_booking_pages', '2027_01_16_000001_count_video_minutes', '2027_01_26_000001_prepare_one_account_per_user', '2027_01_30_000001_add_google_meet_and_sign_in'] as $m) {
             (require database_path('migrations/'.$m.'.php'))->up();
         }
         $this->createSitesTable();

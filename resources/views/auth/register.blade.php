@@ -20,6 +20,7 @@
 @section('content')
     <h1>Create your account</h1>
     <p>It takes two minutes. Next you confirm your email, then name your first site.</p>
+    @include('auth.partials.google', ['new' => true])
     <form method="POST" action="{{ route('auth.register') }}">
         @include('auth.partials.register-fields')
         <div class="form-actions"><button class="btn btn--action btn--lg btn--block" type="submit">Create account</button></div>

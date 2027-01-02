@@ -556,3 +556,10 @@ Not tried yet, because it needs accounts, keys or the server: a real payment wit
 ## One account per person, Connect and setups (2027-01-02)
 
 Written on `vishal`, not pushed. To put it live: back up the database, `php artisan migrate`, look at `php artisan accounts:report` and `php artisan accounts:merge` (a trial), then in maintenance mode `php artisan accounts:merge --really`. Undo per person with `--undo`. Since 2027-01-02 the release runs it by itself, and no screen offers a choice among one’s own places any more.
+
+## Google: sign-in and Meet links (2027-01-02)
+
+- **Platform → Google** holds one client ID and secret (encrypted, `App\Services\GoogleApp`). Until they are saved, nothing of Google shows. `GOOGLE_CALENDAR_CLIENT_ID/SECRET` still work and are used when nothing is saved there.
+- **Continue with Google** is on login, signup and the public checkout once it is switched on. `users.google_id` holds who it is. An account with the same confirmed address is used; one that was never confirmed is handed to the real owner and its old password ends. Two-step sign-in and locks still count.
+- **Google Meet** is a place for meetings (`google_meet`), in every plan. Each host connects Google under Business hours; the link is made in an event in their calendar (`GoogleCalendar::meetLink`) and saved on the booking. The confirmation waits up to about 40 seconds for it and then goes out without it; the booking page shows it later. A new host gets a new link. The switch is "Google Meet" under Sidebar & tools.
+- Not tried with a real Google account yet: it needs real keys. Google has to verify the app before people who are not test users can connect a calendar.

@@ -36,12 +36,13 @@
             <p>Your meeting <strong>{{ $booking->title }}</strong> moved to a new time. Your links stay the same.</p>
             @break
         @case('reassigned')
-            <p>{{ $booking->host->name ?? 'Someone else' }} now hosts your meeting <strong>{{ $booking->title }}</strong>. The time and your links stay the same.</p>
+            <p>{{ $booking->host->name ?? 'Someone else' }} now hosts your meeting <strong>{{ $booking->title }}</strong>. {{ $booking->location === 'google_meet' ? 'The time stays the same. The Google Meet link is new: please use the one below.' : 'The time and your links stay the same.' }}</p>
             @break
     @endswitch
 @endif
 <p><strong>{{ $start->format('l j F Y') }}, {{ $start->format('H:i') }}–{{ $end->format('H:i') }}</strong> ({{ $timezone }})<br>
 {{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? '' }}@if ($booking->location_details && $booking->location !== 'built_in_video' && ($recipient === 'host' || $booking->status === 'confirmed')): {{ $booking->location_details }}@endif</p>
+@if (\App\Services\Calendar\Video\GoogleMeet::waits($booking))<p>{{ $recipient === 'host' ? 'This meeting has no Google Meet link yet. Check your Google account under Business hours.' : 'The Google Meet link follows. You find it on the page of your booking, behind the link below.' }}</p>@endif
 @if ($joinUrl)
     <p><a href="{{ $joinUrl }}"><strong>{{ $recipient === 'host' ? 'Start the meeting' : 'Join the meeting' }}</strong></a><br>Opens {{ config('livekit.early_minutes') }} minutes before the start. {{ $recipient === 'host' ? 'This is your host link; do not share it.' : 'This link is just for you.' }}</p>
 @endif

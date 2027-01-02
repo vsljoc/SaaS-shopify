@@ -16,7 +16,8 @@
     <h2>Details</h2>
     <dl class="cal-dl">
         <dt>Host</dt><dd>{{ $booking->host?->name ?? '—' }}</dd>
-        <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}@if($booking->location_details && ! $booking->room_name)<br><span class="cal-wrap">{{ $booking->location_details }}</span>@endif
+        <dt>Where</dt><dd>{{ \App\Models\Calendar\EventType::LOCATIONS[$booking->location] ?? $booking->location }}@if($booking->location_details && ! $booking->room_name)<br><span class="cal-wrap">@if (str_starts_with($booking->location_details, 'https://'))<a class="link" href="{{ $booking->location_details }}" target="_blank" rel="noopener noreferrer">{{ $booking->location_details }}</a>@else{{ $booking->location_details }}@endif</span>@endif
+            @if ($booking->ends_at->isFuture() && \App\Services\Calendar\Video\GoogleMeet::waits($booking))<br><span class="hint">{{ app(\App\Services\Calendar\Video\GoogleMeet::class)->connected($booking->workspace_id, (int) $booking->host_id) ? 'Google is making the link. Open this page again in a minute.' : 'No link yet: the host has to connect a Google account under Business hours.' }}</span>@endif
             @if ($booking->room_name && $booking->host_join_key && $booking->status === 'confirmed' && ! $booking->room_closed_at && ($canHost ?? false))
                 <br><a class="btn btn--secondary cal-join" href="{{ route('meet.show', $booking->host_join_key) }}" target="_blank" rel="noreferrer">Start the meeting</a>
             @elseif ($booking->room_name && $booking->room_closed_at)<br><span class="hint">Video room closed {{ $booking->room_closed_at->setTimezone($timezone)->format('j M, H:i') }}</span>@endif

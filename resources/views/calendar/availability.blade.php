@@ -124,10 +124,11 @@
 </section>
 
 @php($syncOn = app(\App\Services\ToolSwitches::class)->on('calendar.sync'))
-@if ($syncOn || $connections->isNotEmpty())
+@if ($syncOn || $meetOn || $connections->isNotEmpty())
 <section class="sheet cal-sheet cal-feed" id="connected-calendars">
     <h2>Connected calendars</h2>
-    <p class="hint">Connect your Google or Outlook calendar. Other appointments there block those times on your booking pages (we only read when you are busy, never the titles), and new bookings are added to it. Moves and cancellations update it too.</p>
+    @if ($syncAvailable || ! $meetOn)<p class="hint">Connect your Google or Outlook calendar. Other appointments there block those times on your booking pages (we only read when you are busy, never the titles), and new bookings are added to it. Moves and cancellations update it too.</p>@endif
+    @if ($meetOn)<p class="hint">With a Google account connected, you can choose Google Meet in your meeting types: every booking gets its own Meet link, and the guest gets it in the confirmation.{{ $syncAvailable ? '' : ' Blocking the times you are busy there is part of higher plans.' }}</p>@endif
     @error('calendar')<div class="alert alert--bad" role="alert">{{ $message }}</div>@enderror
     @foreach ($connections as $c)
         <div class="cal-conn">
@@ -135,14 +136,18 @@
                 <strong>{{ $c->label() }}</strong>@if ($c->account_email)<span class="hint">{{ $c->account_email }}</span>@endif
                 @if ($c->isActive())<span class="badge badge--ok">Connected</span>@else<span class="badge badge--bad">Needs reconnecting</span>@endif
             </div>
-            @if (! $syncOn)
+            @if (! $c->isActive() && $meetOn && ! $syncAvailable && $c->provider === 'google')
+                <p class="hint">We can no longer reach this account, so new bookings get no Meet link. <a class="link" href="{{ route('calendar.connect', ['provider' => 'google', 'workspace' => $workspace->id]) }}">Connect it again</a></p>
+            @elseif ($meetOn && ! $syncAvailable && $c->provider === 'google' && ! $c->check_busy)
+                <p class="hint">Used for Google Meet links.</p>
+            @elseif (! $syncOn)
                 <p class="hint">Calendar sync is switched off, so this calendar is not checked any more. The busy times we already know still block your booking pages until you disconnect it.</p>
             @elseif (! $c->isActive())
                 <p class="hint">We can no longer reach this calendar. The busy times we already know still block your booking pages. @if ($syncAvailable && in_array($c->provider, $syncProviders, true))<a class="link" href="{{ route('calendar.connect', ['provider' => $c->provider, 'workspace' => $workspace->id]) }}">Connect it again</a>@endif</p>
             @else
                 <p class="hint">{{ $c->last_synced_at ? 'Checked '.$c->last_synced_at->diffForHumans().'.' : 'Reading your busy times…' }}@if ($c->last_error) <span class="cal-warn">Last try failed: {{ $c->last_error }} We will try again.</span>@endif</p>
             @endif
-            @if ($syncOn)
+            @if ($syncOn && ($syncAvailable || $c->check_busy || $c->add_bookings))
             <form method="POST" action="{{ route('calendar.connections.update', $c->id) }}" class="cal-checks cal-checks-inline">@csrf @method('PATCH')
                 <label class="check"><input type="hidden" name="check_busy" value="0"><input type="checkbox" name="check_busy" value="1" @checked($c->check_busy) data-autosubmit> <span>Block times when I am busy there</span></label>
                 <label class="check"><input type="hidden" name="add_bookings" value="0"><input type="checkbox" name="add_bookings" value="1" @checked($c->add_bookings) data-autosubmit> <span>Add new bookings to it</span></label>
@@ -150,16 +155,17 @@
             </form>
             @endif
             <div class="cal-feed-apps">
-                @if ($syncOn && $c->isActive())<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
-                <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm-title="Disconnect this calendar?" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay." data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
+                @if ($syncOn && $c->isActive() && $c->check_busy)<form method="POST" action="{{ route('calendar.connections.sync', $c->id) }}">@csrf<button class="btn btn--ghost">Check now</button></form>@endif
+                <form method="POST" action="{{ route('calendar.connections.destroy', $c->id) }}" data-confirm-title="Disconnect this calendar?" data-confirm="Disconnect {{ $c->label() }}? Its busy times stop blocking your booking pages. Events already added there stay.{{ $c->provider === 'google' ? ' New bookings get no Google Meet link from you any more.' : '' }}" data-confirm-ok-label="Disconnect">@csrf @method('DELETE')<button class="btn btn--ghost">Disconnect</button></form>
             </div>
         </div>
     @endforeach
     @php($missing = array_values(array_diff($syncProviders, $connections->pluck('provider')->all())))
-    @if ($syncAvailable && $missing)
+    @php($missing = $syncAvailable ? $missing : ($meetOn ? array_values(array_intersect($missing, ['google'])) : []))
+    @if ($missing)
         <div class="cal-feed-apps">
             @foreach ($missing as $p)
-                <a class="btn btn--primary" href="{{ route('calendar.connect', ['provider' => $p, 'workspace' => $workspace->id]) }}">Connect {{ \App\Models\Calendar\Connection::PROVIDERS[$p] }}</a>
+                <a class="btn btn--primary" href="{{ route('calendar.connect', ['provider' => $p, 'workspace' => $workspace->id]) }}">Connect {{ $p === 'google' && $meetOn ? ($syncAvailable ? 'Google Calendar and Meet' : 'your Google account') : \App\Models\Calendar\Connection::PROVIDERS[$p] }}</a>
             @endforeach
         </div>
     @elseif (! $syncAvailable && $connections->isEmpty())

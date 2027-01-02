@@ -9,6 +9,7 @@
         <h1>Create your account</h1>
         <p class="sale-lead">You confirm your email next and then pay. Your order waits for you.</p>
         <p class="buy-have">Have an account? <a class="link" href="{{ route('login') }}">Log in and go on with this order</a></p>
+        @include('auth.partials.google', ['from' => 'checkout', 'new' => true])
         <form class="buy-box buy-form" method="POST" action="{{ route('auth.register') }}">
             @include('auth.partials.register-fields')
             <div class="form-actions"><button class="btn btn--action btn--lg btn--block" type="submit">Create account and go on</button></div>

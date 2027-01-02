@@ -11,7 +11,7 @@
     $cards = $settings['layout'] !== 'list';
     $times = $settings['layout'] === 'times';
     $several = $data['pages']->count() > 1;
-    $places = ['built_in_video' => 'Video call', 'custom_url' => 'Online', 'phone' => 'Phone call', 'in_person' => 'In person'];
+    $places = ['built_in_video' => 'Video call', 'google_meet' => 'Google Meet', 'custom_url' => 'Online', 'phone' => 'Phone call', 'in_person' => 'In person'];
 @endphp
 <section class="sf-section sf-sec-booking {{ V::background($settings['background']) }}" id="{{ $id }}"@if ($heading !== '') aria-labelledby="{{ $id }}-title"@else aria-label="Booking"@endif>
     <div class="wrap">

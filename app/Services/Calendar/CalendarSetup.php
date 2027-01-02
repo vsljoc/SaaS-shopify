@@ -71,6 +71,17 @@ final class CalendarSetup
             if ($data['location'] === EventType::LOCATION_VIDEO && $type?->location !== EventType::LOCATION_VIDEO && ! $this->video->availableFor($workspace->id)) {
                 throw ValidationException::withMessages(['location' => 'Built-in video is not part of your plan. Ask the platform administrator to enable "Built-in video meetings".']);
             }
+            if ($data['location'] === EventType::LOCATION_MEET && ($type?->location !== EventType::LOCATION_MEET || (bool) ($data['is_active'] ?? false))) {
+                $meet = app(Video\GoogleMeet::class);
+                if ($type?->location !== EventType::LOCATION_MEET && ! $meet->on()) {
+                    throw ValidationException::withMessages(['location' => 'Google Meet is not available right now.']);
+                }
+                if ($names = $meet->missing($workspace->id, $hosts)) {
+                    throw ValidationException::withMessages(['location' => in_array((int) $user->id, $hosts, true) && count($names) === 1 && $names[0] === $user->name
+                        ? 'Connect your Google account first, under Business hours. Then every booking gets its own Meet link.'
+                        : 'Still to connect a Google account, under Business hours: '.implode(', ', $names).'.']);
+                }
+            }
             [$priceMinor, $currency] = $this->price($workspace, $data, $type);
             $active = (bool) ($data['is_active'] ?? false);
             if ($active && (! $type || ! $type->is_active)) {
@@ -86,7 +97,7 @@ final class CalendarSetup
             $values = [
                 'title' => $data['title'], 'description' => $data['description'] ?? null, 'kind' => $data['kind'],
                 'durations' => self::durations((string) $data['durations']), 'slot_interval' => $data['slot_interval'] ?? null,
-                'schedule_id' => $scheduleId, 'location' => $data['location'], 'location_details' => $data['location'] === EventType::LOCATION_VIDEO ? null : ($data['location_details'] ?? null),
+                'schedule_id' => $scheduleId, 'location' => $data['location'], 'location_details' => in_array($data['location'], EventType::OWN_LINKS, true) ? null : ($data['location_details'] ?? null),
                 'min_notice_minutes' => (int) $data['min_notice_minutes'], 'max_advance_days' => (int) $data['max_advance_days'],
                 'buffer_before' => (int) $data['buffer_before'], 'buffer_after' => (int) $data['buffer_after'],
                 'max_per_day' => $data['max_per_day'] ?? null, 'max_per_week' => $data['max_per_week'] ?? null,
