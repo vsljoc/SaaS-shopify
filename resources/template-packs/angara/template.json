@@ -2,6 +2,7 @@
   "format": 1,
   "key": "angara",
   "kind": "dynamic_website",
+  "category": "food",
   "name": "Angara",
   "description": "A dark green and brass restaurant site: a printed menu card with prices, veg marks and lunch or dinner buttons, the story of the fire and a table request form.",
   "style": "dynamic-business-professional",

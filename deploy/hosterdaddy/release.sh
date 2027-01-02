@@ -38,6 +38,13 @@ fi
 if [[ ! -L public/storage ]]; then
     php8.3 artisan storage:link
 fi
+# Template packs that came with this release go into the gallery. Templates already here stay as they are, hidden
+# ones too. A pack that cannot be added does not stop the release.
+if php8.3 artisan templates:import --missing >storage/logs/templates-import.log 2>&1; then
+    echo "::notice::Templates: $(tail -n 1 storage/logs/templates-import.log)"
+else
+    echo "::warning::Not every template was added: $(tail -n 1 storage/logs/templates-import.log). See storage/logs/templates-import.log on the server."
+fi
 php8.3 artisan config:cache
 php8.3 artisan view:cache
 # Intentionally do not route:cache: this application has closure-based routes.

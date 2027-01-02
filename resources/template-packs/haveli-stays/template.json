@@ -2,6 +2,7 @@
     "format": 1,
     "key": "haveli-stays",
     "kind": "dynamic_website",
+    "category": "travel-stays",
     "name": "Haveli",
     "description": "A heritage hotel site: full-screen slideshow with an optional video, offer cards, an experiences carousel, rooms, dining, wellness and events.",
     "style": "dynamic-business-professional",

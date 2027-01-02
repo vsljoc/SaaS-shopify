@@ -48,7 +48,8 @@ final class Contact extends SectionType implements CollectsLeads
             Field::toggle('form_date_past', 'The date may be in the past', false)->help('Switch this on when you ask for a date of birth.'),
             Field::text('submit_label', 'Send button label', 40),
             Field::text('success_text', 'Thank-you line after sending', 200),
-            Field::text('notify_email', 'Send new messages to (optional)', 254)->help('Leave it empty to get them at your account email. Every message is also kept under Leads.'),
+            LeadForm::deliverField(),
+            Field::text('notify_email', 'Send new messages to (optional)', 254)->help('Leave it empty to get them at your account email.'),
             Field::color('background', 'Background'),
             Field::text('anchor', 'Section link name (optional)', 40),
         ];
@@ -71,7 +72,7 @@ final class Contact extends SectionType implements CollectsLeads
         return [];
     }
 
-    public function leadForm(array $settings): ?LeadForm
+    public function leadForm(array $settings, array $blocks = []): ?LeadForm
     {
         if (empty($settings['form'])) {
             return null;
@@ -89,6 +90,7 @@ final class Contact extends SectionType implements CollectsLeads
             title: trim((string) ($settings['heading'] ?? '')) ?: 'Contact',
             fields: $fields,
             notifyEmail: SectionView::email((string) ($settings['notify_email'] ?? '')),
+            deliver: LeadForm::deliverFrom($settings),
             successText: trim((string) ($settings['success_text'] ?? '')) ?: 'Thank you! We got your message and will reply soon.',
             choices: LeadForm::choicesFrom($settings['form_choices'] ?? ''),
             choiceLabel: trim((string) ($settings['form_choice_label'] ?? '')) ?: 'What are you looking for?',

@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 /**
- * A visitor sends a site form (Contact, Sign-up, Stay enquiry): design/notes/LEADS.md.
+ * A visitor sends a site form (Contact, Sign-up, Stay enquiry, Custom form): design/notes/LEADS.md.
  * Without script the browser goes back to the page, at the form, with a thank-you or the errors
  * (error bag "lead_<section id>"). storefront.js sends it with fetch and gets JSON instead.
  */
@@ -37,7 +37,7 @@ class LeadController extends Controller
 
             return redirect()->to($back.'#'.SectionView::anchor($section, $settings))
                 ->withErrors($e->errors(), 'lead_'.$sectionId)
-                ->withInput($request->only(['name', 'email', 'phone', 'message', 'service', 'date']));
+                ->withInput($request->only(['name', 'email', 'phone', 'message', 'service', 'date', ...array_map(static fn ($q) => $q->name(), array_filter($form->questions, static fn ($q) => $q->type !== 'photo'))]));
         }
 
         $thanks = $form->successText;

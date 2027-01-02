@@ -129,6 +129,47 @@ class SiteTemplateTest extends TestCase
         $this->assertNull(SiteTemplate::query()->where('key', 'sample-store-14')->value('template_category_id'));
     }
 
+    public function test_the_new_site_page_filters_by_category_and_words_and_keeps_the_chosen_template(): void
+    {
+        $food = TemplateCategory::query()->where('slug', 'food')->firstOrFail();
+        for ($n = 1; $n <= 14; $n++) {
+            SiteTemplate::query()->create([
+                'key' => 'sample-site-'.$n, 'kind' => 'dynamic_website', 'name' => sprintf('Sample Site %02d', $n),
+                'description' => $n === 14 ? 'A violet menu' : 'A plain page', 'template_category_id' => $n > 12 ? $food->id : null,
+                'style' => 'dynamic-business-professional', 'status' => 'published', 'version' => 1, 'sort_order' => 500 + $n,
+            ]);
+        }
+        $this->actingAs($this->owner);
+        $keys = fn (array $query): array => array_keys($this->get(route('makewebsite', $query))->assertOk()->viewData('templates'));
+
+        $this->get(route('makewebsite'))->assertOk()->assertSee('Food and restaurants (2)')->assertDontSee('Fashion and jewellery')
+            ->assertSeeInOrder(['<optgroup label="Online store">', 'value="ecommerce.online-stores"', '<optgroup label="Business websites">', 'value="dynamic_website.food"'], false);
+        // The list holds both kinds: a category of the other kind opens that kind's page, with the words kept.
+        $this->assertSame(['sample-site-13', 'sample-site-14'], $keys(['category' => 'dynamic_website.food']));
+        $this->get(route('makewebsite', ['category' => 'ecommerce.online-stores', 'search' => 'crisp', 'template' => 'sample-site-1']))->assertRedirect(route('makecommerce', ['category' => 'online-stores', 'search' => 'crisp']));
+        $this->get(route('makecommerce', ['category' => 'dynamic_website.']))->assertRedirect(route('makewebsite'));
+        $this->assertSame(['sample-site-13', 'sample-site-14'], $keys(['category' => 'food']));
+        // Words may come in any order and from the category; the shared style is not searched.
+        $this->assertSame(['sample-site-14'], $keys(['search' => 'violet restaurants']));
+        $this->assertSame(['dynamic-business-professional'], $keys(['search' => 'business']));
+        $this->assertSame([], $keys(['search' => 'violet plain']));
+
+        // A template from a later page, or outside the filter, stays chosen.
+        $this->assertNotContains('sample-site-14', $keys([]));
+        foreach ([[], ['search' => 'plain'], ['category' => 'websites']] as $filter) {
+            $page = $this->get(route('makewebsite', ['template' => 'sample-site-14'] + $filter))->assertOk();
+            $this->assertSame('sample-site-14', $page->viewData('chosen'));
+            $this->assertSame('sample-site-14', array_key_first($page->viewData('templates')));
+        }
+        // A form that came back with a mistake keeps it too; one of another kind or not in the gallery does not count.
+        $this->from(route('makewebsite'))->post(route('buildwebsite'), ['template_key' => 'sample-site-14'])->assertRedirect(route('makewebsite'));
+        $this->assertSame('sample-site-14', $this->get(route('makewebsite'))->viewData('chosen'));
+        SiteTemplate::query()->where('key', 'sample-site-14')->update(['status' => 'hidden']);
+        foreach (['sample-site-14', 'ecommerce-modern-store', 'nothing'] as $key) {
+            $this->assertNull($this->get(route('makewebsite', ['template' => $key]))->assertOk()->viewData('chosen'));
+        }
+    }
+
     public function test_owners_cannot_use_the_console_or_templates_outside_the_gallery(): void
     {
         SiteTemplate::query()->create(['key' => 'secret-shop', 'kind' => 'ecommerce', 'name' => 'Secret Shop', 'style' => 'ecommerce-modern-store', 'status' => 'draft', 'based_on' => 'ecommerce-modern-store']);

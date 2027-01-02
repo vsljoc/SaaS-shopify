@@ -2,6 +2,7 @@
     "format": 1,
     "key": "tadka-kitchen",
     "kind": "ecommerce",
+    "category": "food",
     "name": "Tadka",
     "description": "A bright food delivery store: store bar with search, round menu categories, offers, a weekly deal countdown and WhatsApp ordering.",
     "style": "ecommerce-modern-store",

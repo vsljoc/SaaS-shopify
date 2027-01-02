@@ -657,9 +657,15 @@ Alpine.data('editor', () => {
     },
     blockSub(sec, b) {
       const bd = blockDefs(this.defs[sec.type])[b.type];
+      if (this.defs[sec.type]?.block_list && bd) return bd.name;
       const link = bd?.fields.find((f) => f.type === 'link');
       if (link && b.settings[link.key]?.kind !== 'none') return this.linkText(b.settings[link.key]);
       return '';
+    },
+    /* The lists of items in the panel: one per kind, or one for all kinds (SectionType::blockList). */
+    blockGroups(def) {
+      const types = this.blockTypes(def);
+      return def?.block_list && types.length ? [{ key: '*', mixed: true, heading: def.block_list, types }] : types.map((t) => ({ ...t, heading: plural(t.name) }));
     },
     blockTypes(def) { return Object.entries(blockDefs(def)).map(([key, d]) => ({ key, ...d })); },
     blockCount(sec, type) { return sec ? sec.blocks.filter((b) => b.type === type).length : 0; },

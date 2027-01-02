@@ -126,6 +126,64 @@ class TemplatePackTest extends TestCase
         $this->assertTrue(Storage::disk('public')->exists('templates/trail-notes/v2/m1-400.webp'));
     }
 
+    public function test_missing_packs_are_added_and_templates_already_here_are_left_alone(): void
+    {
+        $this->released();
+        app(TemplatePackService::class)->export('trail-notes', $this->packs);
+        $pack = json_decode((string) file_get_contents($this->packs.'/trail-notes/template.json'), true);
+        $add = function (string $key, array $changes) use ($pack): void {
+            File::copyDirectory($this->packs.'/trail-notes', $this->packs.'/'.$key);
+            File::put($this->packs.'/'.$key.'/template.json', json_encode(['key' => $key] + $changes + $pack));
+        };
+        $add('hill-notes', []);
+        $add('food-notes', ['category' => 'food']);
+        $add('broken-notes', ['style' => 'no-such-style']);
+        SiteTemplate::query()->where('key', 'trail-notes')->update(['status' => 'hidden', 'name' => 'Renamed here']);
+
+        // One pack that cannot be added is reported and does not stop the others.
+        $this->assertSame(1, Artisan::call('templates:import', ['--missing' => true, '--path' => $this->packs]));
+        $this->assertStringContainsString('2 of 3 template packs imported.', Artisan::output());
+        $added = SiteTemplate::query()->where('key', 'hill-notes')->firstOrFail();
+        $this->assertSame(['published', 1, 'websites'], [$added->status, $added->version, $added->templateCategory?->slug]);
+        $this->assertSame('food', SiteTemplate::query()->where('key', 'food-notes')->firstOrFail()->templateCategory?->slug);
+        $this->assertFalse(SiteTemplate::query()->where('key', 'broken-notes')->exists());
+        $kept = SiteTemplate::query()->where('key', 'trail-notes')->firstOrFail();
+        $this->assertSame(['hidden', 3, 'Renamed here'], [$kept->status, $kept->version, $kept->name]);
+
+        // The next release finds nothing to do.
+        File::deleteDirectory($this->packs.'/broken-notes');
+        $this->assertSame(0, Artisan::call('templates:import', ['--missing' => true, '--path' => $this->packs]));
+        $this->assertStringContainsString('already here', Artisan::output());
+        $this->assertSame(1, $added->fresh()->version);
+
+        // Without names or --missing nothing is imported, and the two options do not go together.
+        $this->assertSame(1, Artisan::call('templates:import', ['--path' => $this->packs]));
+        $this->assertSame(1, Artisan::call('templates:import', ['--missing' => true, '--replace' => true, '--path' => $this->packs]));
+        $this->assertSame(1, $added->fresh()->version);
+    }
+
+    public function test_templates_imported_before_get_a_category_once(): void
+    {
+        $own = $this->released(); // made in the console: no category by choice
+        app(TemplatePackService::class)->export('trail-notes', $this->packs);
+        $own->delete();
+        app(TemplatePackService::class)->import($this->packs.'/trail-notes');
+        $imported = SiteTemplate::query()->where('key', 'trail-notes')->firstOrFail();
+        $imported->forceFill(['template_category_id' => null])->save();
+        $own = SiteTemplate::query()->create(['key' => 'own-notes', 'kind' => 'dynamic_website', 'name' => 'Own', 'style' => 'dynamic-business-professional', 'status' => 'published']);
+
+        (require database_path('migrations/2027_02_01_000001_give_imported_templates_a_category.php'))->up();
+
+        $this->assertSame('websites', $imported->fresh()->templateCategory?->slug);
+        $this->assertNull($own->fresh()->template_category_id);
+
+        // Every pack in the repo names a category that exists.
+        $slugs = DB::table('template_categories')->pluck('slug')->all();
+        foreach (File::glob(resource_path('template-packs/*/template.json')) as $file) {
+            $this->assertContains(json_decode((string) file_get_contents($file), true)['category'] ?? null, $slugs, $file);
+        }
+    }
+
     public function test_a_pack_cannot_reach_outside_its_folder_or_replace_built_in_templates(): void
     {
         $this->released();

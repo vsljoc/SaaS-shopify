@@ -246,7 +246,8 @@ sudo -u studio -H bash /srv/studio/app/deploy/hosterdaddy/release.sh
 ```
 
 The script installs locked dependencies, checks SMTP configuration, migrates the
-central database **and existing active tenant schemas**, links uploads and caches
+central database **and existing active tenant schemas**, links uploads, adds template
+packs that are not in the gallery yet (`templates:import --missing`) and caches
 configuration/views. It deliberately leaves maintenance mode on. It does not seed
 development users or overwrite your production environment. If it fails, fix the
 reported error and rerun before starting services.

@@ -11,9 +11,10 @@
     $nameLabel = $commerce ? 'Store name' : 'Website name';
     $suffix = '.'.config('tenancy.platform_domain');
     $fallback = $commerce ? 'your-store' : 'your-website';
-    // A template chosen on its preview page arrives as ?template=; only keys of this kind count.
-    $requested = request()->query('template');
-    $selected = old('template_key', is_string($requested) && array_key_exists($requested, $templates) ? $requested : array_key_first($templates));
+    // What was chosen before (on a preview page, or before filtering) is in $templates, see TenantController::galleryPage.
+    $selected = $chosen ?? array_key_first($templates);
+    $here = $commerce ? 'makecommerce' : 'makewebsite';
+    $filtered = $selectedCategory || $search !== '';
     $labels = ['template_key' => 'Template', 'store_name' => $nameLabel, 'domain' => 'Address'];
     $failed = array_values(array_filter(array_keys($labels), fn ($field) => $errors->has($field)));
     $nameError = $errors->first('store_name');
@@ -39,19 +40,31 @@
     @endif
 
     <section class="wizard__card" aria-label="Find templates">
-        <nav class="template-categories" aria-label="Template categories">
-            <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['search' => $search])) }}" @if (!$selectedCategory) aria-current="page" @endif>All</a>
-            @foreach ($categories as $category)
-                <a class="btn btn--secondary" href="{{ route($commerce ? 'makecommerce' : 'makewebsite', array_filter(['category' => $category->slug, 'search' => $search])) }}" @if ($selectedCategory === $category->slug) aria-current="page" @endif>{{ $category->name }}</a>
-            @endforeach
-        </nav>
-        <form method="GET" action="{{ route($commerce ? 'makecommerce' : 'makewebsite') }}" role="search" style="display:flex;gap:10px;flex-wrap:wrap">
-            @if ($selectedCategory)<input type="hidden" name="category" value="{{ $selectedCategory }}">@endif
-            <label for="template-search" class="sr-only">Search templates</label>
-            <input class="input" id="template-search" name="search" type="search" value="{{ $search }}" maxlength="100" placeholder="Search name, description or colour" style="flex:1;min-width:220px">
+        <form method="GET" action="{{ route($here) }}" role="search" class="tpl-find">
+            <input type="hidden" name="template" value="{{ $chosen }}" data-template-choice @disabled(! $chosen)>
+            <div class="field">
+                <label class="label" for="template-category">Category</label>
+                <select class="select" id="template-category" name="category" data-autosubmit>
+                    @foreach (['ecommerce' => ['Online store', 'All online stores', 'new.store'], 'dynamic_website' => ['Business websites', 'All business websites', 'new.website']] as $kind => [$head, $all, $switch])
+                        @continue (! $tools->on($switch))
+                        @php $mine = $kind === ($commerce ? 'ecommerce' : 'dynamic_website'); @endphp
+                        <optgroup label="{{ $head }}">
+                            <option value="{{ $kind }}." @selected($mine && ! $selectedCategory)>{{ $all }}</option>
+                            @foreach ($groups[$kind] ?? [] as $category)
+                                <option value="{{ $kind.'.'.$category->slug }}" @selected($mine && $selectedCategory === $category->slug)>{{ $category->name }} ({{ $category->templates_count }})</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+            </div>
+            <div class="field tpl-find__words">
+                <label class="label" for="template-search">Search</label>
+                <input class="input" id="template-search" name="search" type="search" value="{{ $search }}" maxlength="100" placeholder="Name, kind of work or colour">
+            </div>
             <button class="btn btn--secondary" type="submit">Search</button>
         </form>
-        <p class="hint">{{ number_format($templatePage->total()) }} matching {{ $templatePage->total() === 1 ? 'template' : 'templates' }}. Search checks the full gallery before results are paged.</p>
+        <p class="hint" role="status">{{ number_format($templatePage->total()) }} {{ $templatePage->total() === 1 ? 'template' : 'templates' }}{{ $filtered ? ' found.' : '.' }}
+            @if ($filtered)<a class="link" href="{{ route($here, array_filter(['template' => $chosen])) }}" data-template-link>Show all</a>@endif</p>
     </section>
 
     <form method="POST" action="{{ route($method) }}" class="create-form">
@@ -77,7 +90,7 @@
                 <p class="wizard__sub">Preview each one first. You can switch later in the editor without losing your {{ $commerce ? 'products' : 'projects' }}.</p>
                 @error('template_key')<p class="error" id="template_key-error">{{ $message }}</p>@enderror
                 <div class="tpl-pick">
-                    @if ($templatePage->isEmpty())<p>No templates match. Try All or another search.</p>@endif
+                    @if ($templatePage->isEmpty())<p>No templates match. Choose another category or try other words.</p>@endif
                     @foreach ($templates as $key => $template)
                         <div class="tpl-card">
                             <label>
@@ -89,7 +102,7 @@
                         </div>
                     @endforeach
                 </div>
-                {{ $templatePage->links() }}
+                <div data-template-pages>{{ $templatePage->links() }}</div>
             </fieldset>
         </section>
 

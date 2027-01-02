@@ -37,13 +37,15 @@ class SiteTemplateRepository
         if ($category !== null && $category !== '') {
             $query->whereHas('templateCategory', fn ($q) => $q->where('slug', $category));
         }
-        $term = mb_strtolower(trim($search));
-        if ($term !== '') {
-            $query->where(function ($q) use ($term): void {
-                foreach (['name', 'description', 'color_tags', 'style'] as $column) {
-                    $q->orWhereRaw("position(? in lower({$column})) > 0", [$term]);
+        // Every word must be found somewhere. The style is left out: most templates share one, so a word such as
+        // "business" would match nearly all of them.
+        foreach (preg_split('/\s+/u', mb_strtolower($search), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+            $query->where(function ($q) use ($word): void {
+                foreach (['name', 'description', 'color_tags'] as $column) {
+                    $q->orWhereRaw("position(? in lower({$column})) > 0", [$word]);
                 }
-                $q->orWhereRaw('position(? in lower(coalesce(palette::text, \'\'))) > 0', [$term]);
+                $q->orWhereRaw('position(? in lower(coalesce(palette::text, \'\'))) > 0', [$word])
+                    ->orWhereHas('templateCategory', fn ($c) => $c->whereRaw('position(? in lower(name)) > 0', [$word]));
             });
         }
 
@@ -65,6 +67,15 @@ class SiteTemplateRepository
     public function keyExists(string $key): bool
     {
         return SiteTemplate::query()->where('key', $key)->exists();
+    }
+
+    /**
+     * @param  list<string>  $keys
+     * @return list<string> those a template has, whatever its status
+     */
+    public function existingKeys(array $keys): array
+    {
+        return SiteTemplate::query()->whereIn('key', $keys)->pluck('key')->all();
     }
 
     public function create(array $attributes): SiteTemplate

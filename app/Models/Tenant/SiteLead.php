@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * (design/notes/LEADS.md).
  *
  * @property int $id
- * @property string $kind contact, signup or enquiry
+ * @property string $kind contact, signup, enquiry or form (a custom form)
  * @property ?int $page_id
  * @property string $section_id
  * @property string $form_title
@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class SiteLead extends Model
 {
-    public const KINDS = ['contact', 'signup', 'enquiry'];
+    public const KINDS = ['contact', 'signup', 'enquiry', 'form'];
     public const STATUSES = ['new', 'read', 'archived'];
 
     protected $connection = 'tenant';
@@ -53,9 +53,15 @@ class SiteLead extends Model
     {
         return [
             'page_id' => 'integer',
-            'fields' => 'array',
+            'fields' => 'json:unicode',
             'read_at' => 'datetime',
         ];
+    }
+
+    /** Who it is from; a custom form need not ask. */
+    public function who(): string
+    {
+        return $this->name ?: ($this->email ?: ($this->phone ?: 'A visitor'));
     }
 
     public static function kindLabel(string $kind): string
@@ -63,6 +69,7 @@ class SiteLead extends Model
         return match ($kind) {
             'signup' => 'Sign-up',
             'enquiry' => 'Enquiry',
+            'form' => 'Custom form',
             default => 'Contact',
         };
     }

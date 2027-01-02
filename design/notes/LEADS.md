@@ -1,6 +1,6 @@
 # Site forms and Leads
 
-Visitors reach a site's owner through three kinds of form. Each message is kept in the site's own
+Visitors reach a site's owner through four kinds of form. Each message is kept in the site's own
 schema and emailed to the owner, who reads it under **Leads** in the dashboard.
 
 | Section | Kind | Asks for | Turned on by |
@@ -8,6 +8,7 @@ schema and emailed to the owner, who reads it under **Leads** in the dashboard.
 | Contact | `contact` | name, email, phone (optional, `form_phone`), message (`form_message`) | `form` |
 | Sign-up | `signup` | email, name (optional, `ask_name`) | always |
 | Stay enquiry | `enquiry` | name, email, phone and message (both optional), plus the searched stay | `form`, once a stay was searched |
+| Custom form | `form` | the owner's own questions (the section's items) | always |
 
 `form` defaults to **off** on Contact and Stay enquiry, so sections saved before forms existed keep their
 look. A new section from the builder and every template switch it on.
@@ -43,6 +44,24 @@ look. A new section from the builder and every template switch it on.
      - `{ok, message}` on success;
      - `422 {errors}` shown under each field;
      - 419, 429 and network errors as one line.
+
+## Where messages go
+
+Every form has `deliver` ("Where messages go", `LeadForm::DELIVER`):
+- `both` (default): kept under Leads and emailed.
+- `inbox`: kept under Leads, no email. While the Leads tool is switched off they are emailed too, or nobody would see them.
+- `email`: emailed and not kept; a photo is attached to the email and then deleted. When the email cannot be sent
+  (mail switched off for the site, a broken mail server) the message is kept under Leads after all.
+
+## Custom forms
+
+The section `custom-form` can stand anywhere on a page, more than once. Its items are the questions (`App\Site\Leads\Question`):
+name, email, phone, short and long answer, number, date, pick one (list or buttons), pick several, tick box and photo. Each
+has its words, "Must be answered", a small text and most a width. Answers arrive as `f_<item id>` and are checked against the
+published section. Name, email and phone fill the lead's own columns; the rest go to `fields` under the question's words, in
+the form's order (`fields` is `json`, not `jsonb`, which would sort them). A custom form need not ask for an email or phone.
+The editor shows the questions in one list in the form's order, with a button per kind (`SectionType::blockList`); other
+sections keep one list per kind of item.
 
 ## The inbox
 

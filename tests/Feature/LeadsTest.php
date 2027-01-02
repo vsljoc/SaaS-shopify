@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\LeadService;
 use App\Site\Leads\FormToken;
 use App\Site\Sections\Registry;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -155,6 +156,101 @@ class LeadsTest extends TestCase
         }
         $this->assertSame(3, $this->leads($site));
         $this->assertSame(['Corner plot', 'Garden flat, Baner'], $this->inTenant($site, fn () => SiteLead::query()->get()->pluck('fields')->map(fn ($f) => $f['Asked about'] ?? null)->filter()->sort()->values()->all()));
+    }
+
+    /** @return array{0: array, 1: array<string, string>, 2: string} the section, question type => input name, the address it posts to */
+    private function customForm(Tenant $site, array $settings = []): array
+    {
+        $section = app(Registry::class)->make('custom-form');
+        $section['settings'] = ['heading' => 'Apply to join'] + $settings + $section['settings'];
+        $section['blocks'] = [];
+        foreach ([
+            ['name', ['label' => 'Your name', 'required' => true]], ['email', ['label' => 'Email', 'required' => false]],
+            ['choice', ['label' => 'Which batch?', 'options' => "Morning\nEvening", 'show' => 'buttons', 'required' => true]],
+            ['several', ['label' => 'Topics', 'options' => "Yoga\nDiet\nSleep"]], ['number', ['label' => 'Age']],
+            ['date', ['label' => 'Start on']], ['long', ['label' => 'अपने बारे में बताइए']], ['short', ['label' => 'Age']],
+            ['agree', ['label' => 'I agree to the rules', 'required' => true]], ['photo', ['label' => 'Your photo']],
+        ] as [$type, $s]) {
+            $section['blocks'][] = ['id' => Registry::newId(), 'type' => $type, 'settings' => $s];
+        }
+        $home = $this->inTenant($site, fn () => SitePage::query()->where('kind', 'home')->sole());
+        // In the middle of the page, not only at its end.
+        $this->editor($site, $home->id, [$home->published[0], $section, ...array_slice($home->published, 1)]);
+
+        return [$section, collect($section['blocks'])->mapWithKeys(fn ($b) => [$b['type'] => 'f_'.$b['id']])->all(), 'http://'.$site->platform_host.'/forms/'.$home->id.'/'.$section['id']];
+    }
+
+    private function answers(array $f, array $over = []): array
+    {
+        $answers = ['name' => 'Asha Rao', 'email' => 'asha@client.test', 'choice' => 'Evening', 'several' => ['Sleep', 'Yoga'], 'number' => '31',
+            'date' => '2027-03-04', 'long' => "Line one\nनमस्ते | <b>two</b>", 'short' => 'again', 'agree' => '1'];
+        $out = ['_t' => FormToken::issue()];
+        foreach (array_replace($answers, $over) as $type => $value) {
+            $out[$f[$type]] = $value;
+        }
+
+        return $out;
+    }
+
+    public function test_a_custom_form_asks_the_owners_questions_and_keeps_the_answers_in_order(): void
+    {
+        $site = $this->published('lead-custom');
+        $this->assertSame('Questions', app(Registry::class)->get('custom-form')->toArray()['block_list'], 'one list in the editor, in the form\'s order');
+        $this->assertNull(app(Registry::class)->get('contact')->toArray()['block_list']);
+        [$section, $f, $action] = $this->customForm($site);
+        $page = $this->get('http://'.$site->platform_host.'/')->assertOk()->assertSee('Apply to join')->assertSee('Which batch?')->assertSee('अपने बारे में बताइए')
+            ->assertSee('enctype="multipart/form-data"', false);
+        foreach ($f as $name) {
+            $page->assertSee('name="'.$name, false);
+        }
+        $good = $this->answers($f);
+        $this->travel(5)->seconds();
+
+        $wrong = ['name' => '', 'email' => 'bad', 'choice' => 'Night', 'number' => 'many', 'agree' => null];
+        $bad = ['_t' => $good['_t']] + $this->answers($f, $wrong + ['several' => ['Money']]);
+        $this->postJson($action, $bad)->assertStatus(422)->assertJsonValidationErrors([$f['name'], $f['email'], $f['choice'], $f['several'].'.0', $f['number'], $f['agree']]);
+        // Without script the page comes back with the errors and what was typed.
+        $url = 'http://'.$site->platform_host.'/';
+        $this->from($url)->post($action, $bad)->assertSessionHasErrors([$f['email']], null, 'lead_'.$section['id'])->assertSessionHasInput($f['email'], 'bad');
+
+        $this->travel(61)->seconds();
+        $this->postJson($action, $good)->assertOk()->assertJson(['ok' => true]);
+        $this->postJson($action, $good)->assertOk();
+        $lead = $this->inTenant($site, fn () => SiteLead::query()->sole());
+        $this->assertSame(['form', 'Apply to join', 'Asha Rao', 'asha@client.test'], [$lead->kind, $lead->form_title, $lead->name, $lead->email]);
+        $this->assertSame(['Which batch?' => 'Evening', 'Topics' => 'Yoga, Sleep', 'Age' => '31', 'Start on' => '4 Mar 2027', 'अपने बारे में बताइए' => "Line one\nनमस्ते | two", 'Age (2)' => 'again', 'I agree to the rules' => 'Yes'], $lead->fields);
+        Mail::assertSent(NewLead::class, fn (NewLead $mail) => $mail->hasTo('owner@studio.test') && str_contains($mail->render(), 'Yoga, Sleep'));
+
+        $this->actingAs($this->owner);
+        $this->get('http://127.0.0.1'.route('sites.leads.show', [$site->id, $lead->id], false))->assertOk()->assertSee('Answers')->assertSeeInOrder(['Which batch?', 'Topics', 'Start on', 'नमस्ते']);
+        $this->get('http://127.0.0.1'.route('sites.leads', [$site->id, 'kind' => 'form', 'q' => 'नमस्ते'], false))->assertOk()->assertSee('Asha Rao');
+        $this->get('http://127.0.0.1'.route('sites.leads', [$site->id, 'q' => 'apply to'], false))->assertOk()->assertSee('Asha Rao');
+    }
+
+    public function test_the_owner_chooses_where_messages_go(): void
+    {
+        $site = $this->published('lead-where');
+        [, $f, $action] = $this->customForm($site, ['deliver' => 'inbox']);
+        $good = $this->answers($f);
+        $this->travel(5)->seconds();
+        $this->postJson($action, $good)->assertOk();
+        $this->assertSame(1, $this->leads($site));
+        Mail::assertNothingSent();
+
+        // Only email: sent once, with the picture, and nothing is kept, not even the file.
+        [, $f, $action] = $this->customForm($site, ['deliver' => 'email', 'notify_email' => 'team@studio.test']);
+        $good = ['_t' => $good['_t'], $f['photo'] => UploadedFile::fake()->image('me.jpg', 400, 400)] + $this->answers($f);
+        $this->post($action, $good, ['Accept' => 'application/json'])->assertOk();
+        $this->post($action, $good, ['Accept' => 'application/json'])->assertOk();
+        $this->assertSame(1, $this->leads($site));
+        Mail::assertSentCount(1);
+        Mail::assertSent(NewLead::class, fn (NewLead $mail) => $mail->hasTo('team@studio.test') && $mail->inboxUrl === null && count($mail->attachments()) === 1 && ! is_file($mail->photoPath));
+
+        // The email cannot be sent: the message is kept instead of lost.
+        \App\Models\SiteEmailSetting::query()->updateOrCreate(['tenant_id' => $site->id], ['enabled' => false, 'mailer' => 'platform']);
+        $this->postJson($action, ['_t' => $good['_t']] + $this->answers($f, ['name' => 'Second person']))->assertOk();
+        $this->assertSame(2, $this->leads($site));
+        Mail::assertSentCount(1);
     }
 
     public function test_only_a_published_form_section_takes_messages(): void

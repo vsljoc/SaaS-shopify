@@ -2,6 +2,7 @@
     "format": 1,
     "key": "hotel-2",
     "kind": "dynamic_website",
+    "category": "travel-stays",
     "name": "Hotel 2",
     "description": "A stays search site: a search panel with dates and guests, a photo collage, trust cards, deal cards, a destination directory and an enquiry page ready for a booking backend.",
     "style": "dynamic-business-professional",

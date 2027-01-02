@@ -25,26 +25,45 @@ class TenantController extends Controller
 {
     public function __construct(private TenantServiceInterface $tenantService, private TemplateRegistry $templates, private TemplateGalleryService $gallery, private PlanLimits $limits) {}
 
-    public function makeCommerce(Request $request): View
+    public function makeCommerce(Request $request): View|RedirectResponse
     {
         return $this->galleryPage($request, 'ecommerce', 'E-commerce', 'buildecommerce');
     }
 
-    public function makeWebsite(Request $request): View
+    public function makeWebsite(Request $request): View|RedirectResponse
     {
         return $this->galleryPage($request, 'dynamic_website', 'Dynamic Website', 'buildwebsite');
     }
 
-    private function galleryPage(Request $request, string $kind, string $slot, string $method): View
+    private function galleryPage(Request $request, string $kind, string $slot, string $method): View|RedirectResponse
     {
         $search = mb_substr(trim((string) $request->query('search', '')), 0, 100);
         $category = (string) $request->query('category', '');
+        // The category list holds both kinds of site; one of the other kind ("ecommerce.food") opens that kind's page.
+        foreach (['ecommerce' => 'makecommerce', 'dynamic_website' => 'makewebsite'] as $other => $route) {
+            if (str_starts_with($category, $other.'.')) {
+                $category = substr($category, strlen($other) + 1);
+                if ($other !== $kind) {
+                    return redirect()->route($route, array_filter(['category' => $category, 'search' => $search], static fn (string $v): bool => $v !== ''));
+                }
+            }
+        }
         $data = $this->gallery->page($kind, $category, $search);
         $page = $data['templates'];
+        $templates = $page->getCollection()->keyBy('key')->all();
+        // Chosen on a preview page, before filtering, or in a form that came back: shown first when this page of
+        // the gallery does not have it, so the choice is not lost.
+        $wanted = $request->old('template_key') ?? $request->query('template');
+        $wanted = is_string($wanted) && $wanted !== '' ? $wanted : null;
+        if ($wanted !== null && ! isset($templates[$wanted])) {
+            $chosen = $this->gallery->chosen($kind, $wanted);
+            $templates = $chosen ? [$wanted => $chosen] + $templates : $templates;
+            $wanted = $chosen ? $wanted : null;
+        }
 
         return view('tanent::tenant.make-store', array_merge($data, [
             'slot' => $slot, 'method' => $method, 'templatePage' => $page,
-            'templates' => $page->getCollection()->keyBy('key')->all(),
+            'templates' => $templates, 'chosen' => $wanted,
             'room' => $this->limits->missingForSite($request->user()),
         ]));
     }

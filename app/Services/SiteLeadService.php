@@ -141,7 +141,8 @@ final class SiteLeadService
         if ($search !== '') {
             $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_strtolower($search)).'%';
             $query->where(fn ($q) => $q->whereRaw('lower(name) like ?', [$like])->orWhereRaw('lower(email) like ?', [$like])
-                ->orWhere('phone', 'like', $like)->orWhereRaw('lower(coalesce(message, \'\')) like ?', [$like]));
+                ->orWhere('phone', 'like', $like)->orWhereRaw('lower(coalesce(message, \'\')) like ?', [$like])
+                ->orWhereRaw('lower(form_title) like ?', [$like])->orWhereRaw('lower(fields::text) like ?', [$like]));
         }
 
         return $query;

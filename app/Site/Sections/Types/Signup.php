@@ -35,7 +35,8 @@ final class Signup extends SectionType implements CollectsLeads
             Field::text('submit_label', 'Button label', 40),
             Field::text('note', 'Small line under the form (optional)', 160),
             Field::text('success_text', 'Thank-you line after signing up', 200),
-            Field::text('notify_email', 'Send new sign-ups to (optional)', 254)->help('Leave it empty to get them at your account email. Every sign-up is also kept under Leads.'),
+            LeadForm::deliverField(),
+            Field::text('notify_email', 'Send new sign-ups to (optional)', 254)->help('Leave it empty to get them at your account email.'),
             Field::select('align', 'Layout', ['center' => 'Centred', 'split' => 'Text left, form right'], 'center'),
             Field::color('background', 'Background'),
             Field::text('anchor', 'Section link name (optional)', 40),
@@ -64,7 +65,7 @@ final class Signup extends SectionType implements CollectsLeads
         return [];
     }
 
-    public function leadForm(array $settings): ?LeadForm
+    public function leadForm(array $settings, array $blocks = []): ?LeadForm
     {
         $fields = ['email' => 'required'];
         if (! empty($settings['ask_name'])) {
@@ -76,6 +77,7 @@ final class Signup extends SectionType implements CollectsLeads
             title: trim((string) ($settings['heading'] ?? '')) ?: 'Sign-up',
             fields: $fields,
             notifyEmail: SectionView::email((string) ($settings['notify_email'] ?? '')),
+            deliver: LeadForm::deliverFrom($settings),
             successText: trim((string) ($settings['success_text'] ?? '')) ?: 'You are on the list. Thank you!',
         );
     }

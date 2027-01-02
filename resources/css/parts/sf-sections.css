@@ -1190,6 +1190,17 @@ body.is-editing .sf-appbanner__pic { opacity: 1; transform: none; }
 /* Contact with the form */
 .sf-contact-form__grid { display: grid; gap: 32px; }
 @media (min-width: 990px) { .sf-contact-form__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } }
+.sf-contact-form__grid--stacked { max-width: 820px; }
+@media (min-width: 990px) { .sf-contact-form__grid--stacked { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+/* Custom form: questions with help, lists of answers and tick boxes. */
+.sf-lead__group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.sf-lead__group legend { padding: 0; margin-bottom: 4px; }
+.sf-lead__picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-lead__picks label, .sf-lead__tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer; }
+.sf-lead__picks label { padding: 8px 14px; border: 1px solid var(--line); border-radius: min(var(--radius, 10px), 12px); }
+.sf-lead__picks label:has(input:checked) { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+.sf-lead__field :is(input[type="checkbox"], input[type="radio"]) { flex: none; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; accent-color: currentColor; }
+.sf-lead__help { line-height: 1.45; }
 .sf-contact-form__intro { display: grid; gap: 14px; align-content: start; }
 .sf-contact-form__intro .sf-h2 { margin: 0; }
 .sf-contact-form__intro .sf-contact__text { margin: 0; color: var(--muted); }

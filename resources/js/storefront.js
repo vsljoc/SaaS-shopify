@@ -327,7 +327,7 @@
     sync();
   });
 
-  // Site forms ([data-sf-lead-form]: Contact, Sign-up, Stay enquiry; design/notes/LEADS.md). Sent
+  // Site forms ([data-sf-lead-form]: Contact, Sign-up, Stay enquiry, Custom form; design/notes/LEADS.md). Sent
   // with fetch: errors show under their fields and the form gives way to its thank-you line. Without
   // script it posts and the server sends the visitor back with the same states. In the editor,
   // previews and template demos (data-sf-inert) it sends nothing.
@@ -344,10 +344,11 @@
     };
     const show = (errors) => {
       let first = null;
-      Object.entries(errors || {}).forEach(([name, list]) => {
+      Object.entries(errors || {}).forEach(([key, list]) => {
+        const name = key.split('.')[0];
         const text = Array.isArray(list) ? list[0] : String(list);
         const slot = form.querySelector('[data-sf-lead-err="' + name + '"]');
-        const field = form.querySelector('[name="' + name + '"]');
+        const field = form.querySelector('[name="' + name + '"], [name="' + name + '[]"]');
         if (slot && field) {
           slot.textContent = text; slot.hidden = false;
           field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', slot.id);
@@ -376,7 +377,7 @@
           if (res.status === 422) { show(body.errors); return; }
           if (res.status === 419) { show({ form: 'This page was open a long time. Please reload it and send again.' }); return; }
           if (res.status === 429) { show({ form: 'Too many messages in a short time. Please wait a minute and try again.' }); return; }
-          if (res.status === 413) { show({ photo: 'The photo is too large. Send a smaller one.' }); return; }
+          if (res.status === 413) { show({ [photo ? photo.name : 'photo']: 'The photo is too large. Send a smaller one.' }); return; }
           show({ form: 'Something went wrong. Please try again in a moment.' });
         })
         .catch(() => show({ form: 'We could not reach the site. Check your connection and try again.' }))
@@ -387,14 +388,14 @@
     const preview = form.querySelector('[data-sf-lead-preview]');
     if (photo) photo.addEventListener('change', () => {
       const file = photo.files && photo.files[0];
-      const slot = form.querySelector('[data-sf-lead-err="photo"]');
+      const slot = form.querySelector('[data-sf-lead-err="' + photo.name + '"]');
       if (slot) { slot.hidden = true; slot.textContent = ''; }
       photo.removeAttribute('aria-invalid');
       if (preview) { if (preview.src) URL.revokeObjectURL(preview.src); preview.hidden = true; preview.removeAttribute('src'); }
       if (!file) return;
       if (file.size > Number(photo.dataset.maxKb || 8192) * 1024) {
         photo.value = '';
-        show({ photo: 'The photo is too large. Send one up to ' + (photo.dataset.maxLabel || '8 MB') + '.' });
+        show({ [photo.name]: 'The photo is too large. Send one up to ' + (photo.dataset.maxLabel || '8 MB') + '.' });
         return;
       }
       if (preview && /^image\//.test(file.type)) { preview.src = URL.createObjectURL(file); preview.hidden = false; }

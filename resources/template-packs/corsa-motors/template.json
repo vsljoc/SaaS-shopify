@@ -2,6 +2,7 @@
     "format": 1,
     "key": "corsa-motors",
     "kind": "dynamic_website",
+    "category": "business-events",
     "name": "Corsa",
     "description": "A dark, cinematic showroom for cars or bikes: full-screen slideshow, model carousel, film, parallax banners and test-drive bookings.",
     "style": "dynamic-business-professional",

@@ -49,6 +49,7 @@ final class Registry
         Types\FeaturedProject::class,
         Types\Proof::class,
         Types\Contact::class,
+        Types\CustomForm::class,
         Types\BookingTypes::class,
         Types\Signup::class,
         Types\StayEnquiry::class,

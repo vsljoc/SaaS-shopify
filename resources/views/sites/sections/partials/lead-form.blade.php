@@ -2,6 +2,7 @@
     A site form that sends a message to the owner (design/notes/LEADS.md).
     Needs: $ctx, $section, $form (App\Site\Leads\LeadForm), $submit (button label).
     Optional: $hidden (name => value, sent with the form), $labels (field => label), $class, $inline.
+    A custom form ($form->questions) asks its own questions (partials.form-question) instead.
     A form with choices ($form->choices) shows them as a list ("service"), choices2 as a
     second one ("option"); with askDate a date field.
 
@@ -37,7 +38,7 @@
         <span{!! $ctx->edit('success_text') !!}>{{ $form->successText }}</span>
     </p>
     @unless ($sent)
-        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" @if ($form->askPhoto) enctype="multipart/form-data" @endif data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif @if ($asked !== '') data-sf-asked @endif>
+        <form class="sf-lead__form {{ $class ?? '' }}" method="post" action="{{ $action ?? '#' }}" @if ($form->askPhoto || collect($form->questions)->contains('type', 'photo')) enctype="multipart/form-data" @endif data-sf-lead-form @unless ($action) data-sf-inert @endunless @if ($bag->any()) data-sf-lead-errors @endif @if ($asked !== '') data-sf-asked @endif>
             @csrf
             <input type="hidden" name="{{ FormToken::FIELD }}" value="{{ FormToken::issue() }}">
             @foreach ($hidden ?? [] as $name => $v)<input type="hidden" name="{{ $name }}" value="{{ $v }}">@endforeach
@@ -45,7 +46,8 @@
             @if ($about !== '')
                 <p class="sf-lead__about" data-sf-about><span>About</span> <b>{{ $about }}</b><input type="hidden" name="about" value="{{ $about }}"><button type="button" hidden data-sf-about-off>Remove<span class="sr-only"> {{ $about }}</span></button></p>
             @endif
-            @foreach (App\Site\Leads\LeadForm::FIELDS as $field)
+            @foreach ($form->questions as $q) @include('sites.sections.partials.form-question') @endforeach
+            @foreach ($form->questions ? [] : App\Site\Leads\LeadForm::FIELDS as $field)
                 @if ($field === 'message')
                     @foreach ([['service', $form->choices, $form->choiceLabel, 'form_choice_label'], ['option', $form->choices2, $form->choice2Label, 'form_choice2_label']] as [$pick, $options, $pickLabel, $pickField])
                         @continue ($options === [])

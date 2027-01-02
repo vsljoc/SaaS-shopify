@@ -2,6 +2,7 @@
   "format": 1,
   "key": "chaukhat",
   "kind": "dynamic_website",
+  "category": "home-property",
   "name": "Chaukhat",
   "description": "A real estate site built around old painted doors: homes to buy or rent with filters by budget, bedrooms and area, a visit button on every home, and a page for owners who want to sell.",
   "style": "dynamic-business-professional",

@@ -133,6 +133,12 @@ picture). `App\Services\TemplatePackService` does both directions:
   palette. Pictures are copied to `templates/<key>/v<n>/`, the preset is validated like a release,
   and on any failure the copied files are removed and nothing is stored. Picture paths must be
   plain file names inside `assets/`; anything else is dropped. Built-in keys are never replaced.
+  A new template goes into the gallery category its pack names (`category`, a slug such as `food`),
+  or into the one of its kind (Online stores or Websites) when that category is not here.
+- `php artisan templates:import --missing` adds every pack that has no template here yet and leaves
+  the others, hidden ones too, as they are. `deploy/hosterdaddy/release.sh` runs it on every
+  release, so a pack merged to `main` shows in the live gallery. A pack that **changed** is not
+  picked up by this: release it with `templates:import <key> --replace`.
 
 Packs in this repo: one branch per template (`template/<name>`), each adding its pack.
 

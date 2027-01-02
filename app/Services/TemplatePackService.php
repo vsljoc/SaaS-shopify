@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\SiteTemplate;
 use App\Models\User;
 use App\Repositories\SiteTemplateRepository;
+use App\Repositories\TemplateCategoryRepository;
 use App\Site\NoAppViews;
 use App\Site\SitePresets;
 use App\Site\TemplateRegistry;
@@ -38,15 +39,36 @@ class TemplatePackService
     /** Largest thumbnail a pack may carry, in bytes. */
     private const THUMBNAIL_MAX = 2_000_000;
 
+    /** Gallery category (slug) a new template gets when its pack names none that exists here; the console can change it. */
+    private const CATEGORIES = ['ecommerce' => 'online-stores', 'dynamic_website' => 'websites'];
+
     public function __construct(
         private readonly SiteTemplateRepository $templates,
         private readonly SitePresets $presets,
         private readonly TemplateRegistry $registry,
+        private readonly TemplateCategoryRepository $categories,
     ) {}
 
     public static function defaultDirectory(): string
     {
         return resource_path('template-packs');
+    }
+
+    /** @return list<string> the packs in a folder, by name */
+    public function keys(string $directory): array
+    {
+        return array_map(static fn (string $file): string => basename(dirname($file)), File::glob(rtrim($directory, '/').'/*/template.json'));
+    }
+
+    /**
+     * The keys no template here has yet, whatever the template's status.
+     *
+     * @param  list<string>  $keys
+     * @return list<string>
+     */
+    public function missing(array $keys): array
+    {
+        return array_values(array_diff($keys, $this->templates->existingKeys($keys)));
     }
 
     /**
@@ -111,6 +133,7 @@ class TemplatePackService
             'format' => self::FORMAT,
             'key' => $template->key,
             'kind' => $template->kind,
+            'category' => $template->templateCategory?->slug,
             'name' => $template->name,
             'description' => (string) $template->description,
             'style' => $template->style,
@@ -169,7 +192,8 @@ class TemplatePackService
                     'sort_order' => $pack['sort_order'],
                 ];
                 if ($created) {
-                    $template = $this->templates->create(['key' => $key, 'status' => 'published', 'version' => 0, 'builtin' => false, 'created_by' => $actor?->getKey()] + $details);
+                    $template = $this->templates->create(['key' => $key, 'status' => 'published', 'version' => 0, 'builtin' => false, 'created_by' => $actor?->getKey(),
+                        'template_category_id' => $this->categories->idBySlug($pack['category']) ?? $this->categories->idBySlug(self::CATEGORIES[$pack['kind']] ?? '')] + $details);
                 } else {
                     if ($template->kind !== $pack['kind']) {
                         throw new InvalidArgumentException("\"$key\" here is a {$template->kind} template; the pack is {$pack['kind']}.");
@@ -266,6 +290,7 @@ class TemplatePackService
         return [
             'key' => $key,
             'kind' => $pack['kind'],
+            'category' => is_string($pack['category'] ?? null) ? $pack['category'] : '',
             'name' => mb_substr(trim((string) ($pack['name'] ?? $key)), 0, 80) ?: $key,
             'description' => mb_substr(trim((string) ($pack['description'] ?? '')), 0, 300),
             'style' => (string) $pack['style'],

@@ -44,7 +44,8 @@ final class StayEnquiry extends SectionType implements CollectsLeads
             Field::toggle('form', 'Show an enquiry form', false),
             Field::text('send_label', 'Send button label', 40),
             Field::text('success_text', 'Thank-you line after sending', 200),
-            Field::text('notify_email', 'Send new enquiries to (optional)', 254)->help('Leave it empty to use the email above, or your account email. Every enquiry is also kept under Leads.'),
+            LeadForm::deliverField(),
+            Field::text('notify_email', 'Send new enquiries to (optional)', 254)->help('Leave it empty to use the email above, or your account email.'),
             Field::text('change_label', 'Change search link label', 40),
             Field::link('change_link', 'Change search opens'),
             Field::color('background', 'Background'),
@@ -84,7 +85,7 @@ final class StayEnquiry extends SectionType implements CollectsLeads
         return $errors;
     }
 
-    public function leadForm(array $settings): ?LeadForm
+    public function leadForm(array $settings, array $blocks = []): ?LeadForm
     {
         if (empty($settings['form'])) {
             return null;
@@ -95,6 +96,7 @@ final class StayEnquiry extends SectionType implements CollectsLeads
             title: trim((string) ($settings['heading'] ?? '')) ?: 'Stay enquiry',
             fields: ['name' => 'required', 'email' => 'required', 'phone' => 'optional', 'message' => 'optional'],
             notifyEmail: V::email((string) ($settings['notify_email'] ?? '')) ?? V::email((string) ($settings['email'] ?? '')),
+            deliver: LeadForm::deliverFrom($settings),
             successText: trim((string) ($settings['success_text'] ?? '')) ?: 'Thank you! We got your enquiry and will reply soon.',
             extras: static function (array $input): array {
                 $search = Search::fromQuery($input);

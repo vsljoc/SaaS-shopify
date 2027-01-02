@@ -2,6 +2,7 @@
   "format": 1,
   "key": "ek-panna",
   "kind": "dynamic_website",
+  "category": "creators-personal",
   "name": "Ek Panna",
   "description": "A one-page portfolio in two colours: the projects are a list of huge titles whose pictures follow your pointer, then who you are, past jobs, prices and a project form.",
   "style": "dynamic-creative-portfolio",

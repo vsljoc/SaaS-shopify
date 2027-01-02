@@ -58,6 +58,15 @@ abstract class SectionType
         return [];
     }
 
+    /**
+     * The heading of one list with every kind of item in page order ("Questions"), for a section whose
+     * kinds are mixed freely. Null gives each kind its own list in the editor.
+     */
+    public function blockList(): ?string
+    {
+        return null;
+    }
+
     /** Settings for a newly added section (falls back to each field's default). */
     public function defaults(): array
     {
@@ -117,6 +126,7 @@ abstract class SectionType
                 'max' => $b['max'],
                 'fields' => array_map(static fn (Field $f) => $f->toArray(), $b['fields']),
             ], $this->blocks()),
+            'block_list' => $this->blockList(),
         ];
     }
 }

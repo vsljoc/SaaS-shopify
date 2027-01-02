@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Site\Leads;
 
+use App\Site\Sections\Field;
 use Closure;
 
 /**
@@ -12,7 +13,8 @@ use Closure;
  *
  * $fields maps name, email, phone and message to 'required' or 'optional'; a field that is not
  * listed is not on the form. $extras turns the request input into the form's own extra values
- * (a stay enquiry's place, dates and guests), stored in the lead's `fields`.
+ * (a stay enquiry's place, dates and guests), stored in the lead's `fields`. A custom form has
+ * $questions instead of all of these. $deliver says where messages go: both, inbox or email.
  */
 final class LeadForm
 {
@@ -22,6 +24,7 @@ final class LeadForm
      * @param  array<string, 'required'|'optional'>  $fields
      * @param  (Closure(array<string, mixed>): array<string, string>)|null  $extras
      * @param  list<string>  $choices2  options of a second list (guests, a class, a budget)
+     * @param  list<Question>  $questions  what a custom form asks
      * @param  list<string>  $choices  options of the "what are you looking for" list (none: no list)
      */
     public function __construct(
@@ -41,7 +44,25 @@ final class LeadForm
         public readonly string $choice2Label = 'Choose one',
         public readonly bool $takesAbout = false,
         public readonly bool $pastDates = false,
+        public readonly string $deliver = 'both',
+        public readonly array $questions = [],
     ) {}
+
+    /** Where messages go, as the owner chooses it in the editor. */
+    public const DELIVER = ['both' => 'Leads in your admin panel, and email', 'inbox' => 'Only Leads in your admin panel', 'email' => 'Only email'];
+
+    public static function deliverField(): Field
+    {
+        return Field::select('deliver', 'Where messages go', self::DELIVER)
+            ->help('With only email nothing is kept in your admin panel, unless the email cannot be sent: then it is saved under Leads so it is not lost.');
+    }
+
+    public static function deliverFrom(array $settings): string
+    {
+        $value = $settings['deliver'] ?? null;
+
+        return is_string($value) && isset(self::DELIVER[$value]) ? $value : 'both';
+    }
 
     /** The lead field that holds what the visitor was looking at. */
     public const ABOUT = 'Asked about';
@@ -70,6 +91,9 @@ final class LeadForm
 
     /** Largest picture a visitor may attach, in kilobytes (lower when the server takes less). */
     public const PHOTO_MAX_KB = 8192;
+
+    /** What an attached picture must be, besides its size. */
+    public const PHOTO_RULES = ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
 
     public static function photoMaxKb(): int
     {
@@ -131,6 +155,9 @@ final class LeadForm
             }
         }
 
+        foreach ($this->questions as $question) {
+            $rules += $question->rules();
+        }
         if ($this->choices !== []) {
             $rules['service'] = ['nullable', 'string', \Illuminate\Validation\Rule::in($this->choices)];
         }
@@ -141,13 +168,49 @@ final class LeadForm
             $rules['about'] = ['nullable', 'string', 'max:400'];
         }
         if ($this->askPhoto) {
-            $rules['photo'] = ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::photoMaxKb(), 'dimensions:min_width=200,min_height=200,max_width=9000,max_height=9000'];
+            $rules['photo'] = ['nullable', ...self::PHOTO_RULES, 'max:'.self::photoMaxKb()];
         }
         if ($this->askDate) {
             $rules['date'] = ['nullable', 'date_format:Y-m-d', 'after_or_equal:1920-01-01', 'before:2100-01-01'];
         }
 
         return $rules;
+    }
+
+    /**
+     * The checked answers of a custom form: the lead's own columns, the other answers under their
+     * question's words in the form's order, and the picture with the field it came in.
+     *
+     * @return array{0: array<string, string>, 1: array<string, string>, 2: ?\Illuminate\Http\UploadedFile, 3: string}
+     */
+    public function answers(array $values): array
+    {
+        $own = $extras = [];
+        $photo = null;
+        $photoField = 'photo';
+        foreach ($this->questions as $question) {
+            $value = $values[$question->name()] ?? null;
+            if ($question->type === 'photo') {
+                $photo = $value instanceof \Illuminate\Http\UploadedFile ? $value : null;
+                $photoField = $question->name();
+                continue;
+            }
+            $answer = $question->answer($value);
+            if ($answer === '') {
+                continue;
+            }
+            if (in_array($question->type, ['name', 'email', 'phone'], true)) {
+                $own[$question->type] = $answer;
+                continue;
+            }
+            $label = $question->label;
+            for ($n = 2; isset($extras[$label]); $n++) {
+                $label = $question->label.' ('.$n.')';
+            }
+            $extras[$label] = $answer;
+        }
+
+        return [$own, $extras, $photo, $photoField];
     }
 
     /** @return array<string, string> */

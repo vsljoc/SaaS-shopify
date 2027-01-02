@@ -2,6 +2,7 @@
     "format": 1,
     "key": "food-2",
     "kind": "dynamic_website",
+    "category": "food",
     "name": "Food 2",
     "description": "A restaurant directory for food delivery: restaurant cards with ratings, cuisines and offer tags, cuisine buttons and search, and a menu page, ready for a restaurants backend.",
     "style": "dynamic-business-professional",

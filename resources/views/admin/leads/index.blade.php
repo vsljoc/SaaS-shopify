@@ -16,7 +16,7 @@
     <div class="page-head">
         <div>
             <h1>Leads</h1>
-            <p>Messages, enquiries and sign-ups visitors send through the forms on <span class="nowrap">{{ $tenant->platform_host }}</span>, newest first. Each one is also emailed to you.</p>
+            <p>Messages, enquiries and sign-ups visitors send through the forms on <span class="nowrap">{{ $tenant->platform_host }}</span>, newest first. In Design, each form has a setting for where its messages go: here, your email or both.</p>
         </div>
         @if ($total > 0)
             <div class="page-head__actions">
@@ -33,7 +33,7 @@
     @elseif ($total === 0)
         <div class="empty">
             <h2>No messages yet</h2>
-            <p>When a visitor sends a Contact form, signs up or asks about a stay, it lands here and in your email. Add a Contact or Sign-up section in Design, and switch on “Show a form visitors can send”.</p>
+            <p>When a visitor sends a Contact form, signs up or asks about a stay, it lands here. Add a Contact, Sign-up or Custom form section in Design.</p>
             @tool('design') <a class="btn btn--secondary" href="{{ route('sites.design', $tenant->id) }}">Open design</a> @endtool
         </div>
     @else
@@ -48,7 +48,7 @@
             @if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif
             <div class="field cat-filters__search">
                 <label class="sr-only" for="q">Search</label>
-                <div class="cat-filters__box"><x-icon name="search" /><input class="input" type="search" id="q" name="q" value="{{ $search }}" maxlength="80" placeholder="Name, email, phone or words" autocomplete="off"></div>
+                <div class="cat-filters__box"><x-icon name="search" /><input class="input" type="search" id="q" name="q" value="{{ $search }}" maxlength="80" placeholder="Name, email, form or words" autocomplete="off"></div>
             </div>
             <div class="field">
                 <label class="sr-only" for="kind">Form</label>
@@ -76,7 +76,7 @@
                     <tbody>
                         @foreach ($leads as $lead)
                             @php
-                                $who = $lead->name !== '' ? $lead->name : ($lead->email !== '' ? $lead->email : $lead->phone);
+                                $who = $lead->who();
                                 $initials = collect(preg_split('/[\s@.]+/', trim($who)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
                                 $preview = $lead->message ?: collect($lead->fields)->map(fn ($v, $k) => $k.': '.$v)->implode(' · ');
                             @endphp

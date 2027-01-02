@@ -2,6 +2,7 @@
   "format": 1,
   "key": "pixel-production",
   "kind": "dynamic_website",
+  "category": "photography-film",
   "name": "Pixel Production",
   "description": "A dark and orange site for a production studio: a floating header, facts in tiles, services and packages, filtered work with a showreel, studio rental and a project brief form.",
   "style": "dynamic-business-professional",

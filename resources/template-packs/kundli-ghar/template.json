@@ -2,6 +2,7 @@
   "format": 1,
   "key": "kundli-ghar",
   "kind": "dynamic_website",
+  "category": "astrology-spiritual",
   "name": "Kundli Ghar",
   "description": "An astrologer’s site built like a birth chart: twelve houses to choose your question from, what to bring, open fees and a form that asks for your birth date.",
   "style": "dynamic-business-professional",

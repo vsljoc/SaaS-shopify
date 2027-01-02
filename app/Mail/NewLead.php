@@ -7,6 +7,7 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -32,6 +33,7 @@ class NewLead extends Mailable
         public readonly string $sourceUrl,
         public readonly ?string $inboxUrl,
         public readonly bool $hasPhoto = false,
+        public readonly ?string $photoPath = null,
     ) {}
 
     public function envelope(): Envelope
@@ -39,6 +41,7 @@ class NewLead extends Mailable
         $what = match ($this->kind) {
             'signup' => 'New sign-up',
             'enquiry' => 'New enquiry',
+            'form' => 'New form answers',
             default => 'New message',
         };
         $from = $this->name !== '' ? $this->name : ($this->email !== '' ? $this->email : $this->phone);
@@ -52,6 +55,12 @@ class NewLead extends Mailable
     public function content(): Content
     {
         return new Content(markdown: 'emails.new-lead', with: ['md' => self::plain(...)]);
+    }
+
+    /** The picture itself, when the message is only emailed and not kept. @return list<Attachment> */
+    public function attachments(): array
+    {
+        return $this->photoPath !== null ? [Attachment::fromPath($this->photoPath)->as('photo.'.pathinfo($this->photoPath, PATHINFO_EXTENSION))] : [];
     }
 
     /**

@@ -2,6 +2,7 @@
     "format": 1,
     "key": "handloom-boutique",
     "kind": "ecommerce",
+    "category": "fashion-jewellery",
     "name": "Handloom Boutique",
     "description": "A rich, editorial store for sarees, stoles and home linen.",
     "style": "ecommerce-editorial-boutique",

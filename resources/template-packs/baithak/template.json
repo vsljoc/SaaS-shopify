@@ -2,6 +2,7 @@
   "format": 1,
   "key": "baithak",
   "kind": "dynamic_website",
+  "category": "business-events",
   "name": "Baithak",
   "description": "An event site in night blue and lime: a clock to the opening, a schedule that switches by day, speakers, three kinds of seat that fill in the form, and a call for talks.",
   "style": "dynamic-business-professional",

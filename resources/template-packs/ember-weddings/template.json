@@ -2,6 +2,7 @@
   "format": 1,
   "key": "ember-weddings",
   "kind": "dynamic_website",
+  "category": "photography-film",
   "name": "Ember Weddings",
   "description": "A dark, cinematic wedding photography site: full-screen stories with numbered slides, packages with checklists, films, couples' quotes over a picture, and a form that asks for the wedding date.",
   "style": "dynamic-business-professional",

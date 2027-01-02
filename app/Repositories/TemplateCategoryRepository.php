@@ -16,14 +16,20 @@ class TemplateCategoryRepository
 
     public function galleryForKind(string $kind): Collection
     {
-        return TemplateCategory::query()
-            ->whereHas('templates', fn ($q) => $q->where('kind', $kind)->where('status', 'published'))
+        $shown = fn ($q) => $q->where('kind', $kind)->where('status', 'published');
+
+        return TemplateCategory::query()->whereHas('templates', $shown)->withCount(['templates' => $shown])
             ->orderBy('sort_order')->orderBy('name')->get();
     }
 
     public function create(array $attributes): TemplateCategory
     {
         return TemplateCategory::query()->create($attributes);
+    }
+
+    public function idBySlug(string $slug): ?int
+    {
+        return TemplateCategory::query()->where('slug', $slug)->value('id');
     }
 
     public function find(int $id): ?TemplateCategory

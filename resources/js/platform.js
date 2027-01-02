@@ -217,6 +217,21 @@
     source.addEventListener('input', () => { if (!touched) { slugInput.value = slugify(source.value); slugInput.dispatchEvent(new Event('input')); touched = false; } });
   });
 
+  // New site: the chosen template stays chosen when the gallery is filtered or another page of it is opened.
+  const templateChoice = $('[data-template-choice]');
+  if (templateChoice) {
+    const keep = (key) => {
+      templateChoice.value = key;
+      templateChoice.disabled = false;
+      $$('[data-template-pages] a[href], a[data-template-link]').forEach((a) => {
+        const url = new URL(a.href);
+        url.searchParams.set('template', key);
+        a.href = url.href;
+      });
+    };
+    $$('input[name="template_key"]').forEach((radio) => radio.addEventListener('change', () => { if (radio.checked) keep(radio.value); }));
+  }
+
   /* ---------- Editor: viewport, focal point, section order, range readouts ---------- */
   $$('[data-viewport]').forEach((btn) => btn.addEventListener('click', () => {
     const frame = $(btn.dataset.target || '.canvas-frame');

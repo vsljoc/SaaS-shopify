@@ -91,7 +91,7 @@ final class FindController extends Controller
         }
         if ($this->tools->on('leads')) {
             foreach ($db->table('site_leads')->where(fn ($q) => $q->whereRaw("lower(name) like ? escape '!'", [$like])->orWhereRaw("lower(email) like ? escape '!'", [$like]))->orderByDesc('id')->limit(self::EACH)->get(['id', 'name', 'email', 'created_at']) as $l) {
-                $found[] = ['kind' => 'Lead', 'title' => (string) ($l->name ?: $l->email), 'about' => 'Wrote on '.Carbon::parse($l->created_at)->format('j M'), 'url' => route('sites.leads.show', [$site->id, $l->id])];
+                $found[] = ['kind' => 'Lead', 'title' => (string) ($l->name ?: $l->email ?: 'A visitor'), 'about' => 'Wrote on '.Carbon::parse($l->created_at)->format('j M'), 'url' => route('sites.leads.show', [$site->id, $l->id])];
             }
         }
 

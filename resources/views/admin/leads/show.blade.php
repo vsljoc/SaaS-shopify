@@ -4,7 +4,7 @@
 @section('top', $tenant->store_name)
 
 @php
-    $who = $lead->name !== '' ? $lead->name : ($lead->email !== '' ? $lead->email : $lead->phone);
+    $who = $lead->who();
     $tel = preg_replace('/[^0-9+]/', '', $lead->phone);
     $wa = preg_replace('/\D/', '', $lead->phone);
     $subject = 'Re: '.($lead->form_title !== '' ? $lead->form_title : 'your message').' · '.$tenant->store_name;
@@ -30,21 +30,21 @@
     <div class="grid-rail">
         <div class="stack">
             <section class="panel" aria-labelledby="msg-h">
-                <div class="panel__head"><h2 id="msg-h">Message</h2></div>
+                <div class="panel__head"><h2 id="msg-h">{{ $lead->kind === 'form' ? 'Answers' : 'Message' }}</h2></div>
                 <div class="panel__body">
                     @if (filled($lead->message))
                         <p class="lead-message">{{ $lead->message }}</p>
-                    @else
+                    @elseif ($lead->kind !== 'form')
                         <p class="muted">No message: {{ $lead->kind === 'signup' ? 'they signed up with their email.' : 'only the details below.' }}</p>
                     @endif
                     @if ($lead->attachment)
                         <figure class="lead-photo">
-                            <a href="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" target="_blank" rel="noopener"><img src="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" alt="The photo {{ $who }} attached" loading="lazy"></a>
+                            <a href="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" target="_blank" rel="noopener"><img src="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}" alt="The photo {{ $who }} attached"></a>
                             <figcaption><a class="btn btn--secondary btn--sm" href="{{ route('sites.leads.attachment', [$tenant->id, $lead->id]) }}?download=1">Download the photo</a></figcaption>
                         </figure>
                     @endif
                     @if ($lead->fields)
-                        <dl class="totals lead-details">
+                        <dl class="totals lead-details{{ $lead->kind === 'form' ? ' lead-answers' : '' }}">
                             @foreach ($lead->fields as $label => $value)<div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>@endforeach
                         </dl>
                     @endif

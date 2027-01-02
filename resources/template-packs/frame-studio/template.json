@@ -2,6 +2,7 @@
   "format": 1,
   "key": "frame-studio",
   "kind": "dynamic_website",
+  "category": "photography-film",
   "name": "Frame Studio",
   "description": "A bright photography studio site: a strip of portraits, services with prices, full-width rows of recent work, a portfolio with category buttons, films, and a booking form with session types and dates.",
   "style": "dynamic-business-professional",

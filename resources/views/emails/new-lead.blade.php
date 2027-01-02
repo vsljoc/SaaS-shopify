@@ -1,6 +1,6 @@
 {{-- Markdown email. Every visitor value goes through $md() (Markdown signs escaped) and {{ }} (HTML escaped). --}}
 <x-mail::message>
-# {{ $kind === 'signup' ? 'Someone signed up' : ($kind === 'enquiry' ? 'A new enquiry' : 'A new message') }}
+# {{ $kind === 'signup' ? 'Someone signed up' : ($kind === 'enquiry' ? 'A new enquiry' : ($kind === 'form' ? 'New answers to your form' : 'A new message')) }}
 
 Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on {{ $md($siteName) }}.
 
@@ -13,7 +13,7 @@ Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on
 @endif
 @if ($phone !== '')| Phone | {{ $md($phone) }} |
 @endif
-@foreach ($fields as $label => $value)| {{ $md((string) $label) }} | {{ $md((string) $value) }} |
+@foreach ($fields as $label => $value)| {{ $md((string) $label) }} | {!! str_replace("\n", '<br>', e($md((string) $value))) !!} |
 @endforeach
 </x-mail::table>
 
@@ -24,7 +24,7 @@ Someone used {{ $formTitle !== '' ? '“'.$md($formTitle).'”' : 'a form' }} on
 @endif
 
 @if ($hasPhoto)
-They attached a photo{{ $inboxUrl ? ': open the message in your inbox to see and download it.' : '. It is saved with the message.' }}
+They attached a photo{{ $photoPath ? '; it is attached to this email.' : ($inboxUrl ? ': open the message in your inbox to see and download it.' : '. It is saved with the message.') }}
 
 @endif
 @if ($email !== '')

@@ -2,6 +2,7 @@
   "format": 1,
   "key": "lumiere-photo",
   "kind": "dynamic_website",
+  "category": "photography-film",
   "name": "Lumière",
   "description": "A light, romantic site for a destination portrait photographer: full-screen stories, sessions with prices, a portfolio by category, facts in tiles, moving reviews and a date request form.",
   "style": "dynamic-business-professional",

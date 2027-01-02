@@ -282,6 +282,10 @@
 .lead-preview { color: var(--ink-2, inherit); }
 .lead-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 .lead-details { margin-top: 16px; }
+.totals.lead-answers { margin-top: 0; }
+.totals.lead-answers > div { display: grid; gap: 2px; justify-content: stretch; }
+.totals.lead-answers dt { font-size: 13px; }
+.totals.lead-answers dd { margin: 0; text-align: left; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* Sample products or projects a new site started with (StarterContent) */
 .sample-note { justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }

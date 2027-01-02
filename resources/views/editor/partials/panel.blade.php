@@ -53,13 +53,13 @@
                     </template>
                 </div>
 
-                <template x-for="bt in blockTypes(currentDef)" :key="bt.key">
+                <template x-for="bt in blockGroups(currentDef)" :key="bt.key">
                     <div class="ed-sub">
-                        <div class="ed-items__head"><h3 x-text="plural(bt.name)"></h3><span x-text="blockCount(current, bt.key) + ' of ' + bt.max"></span></div>
+                        <div class="ed-items__head"><h3 x-text="bt.heading"></h3><span x-text="bt.mixed ? current.blocks.length : blockCount(current, bt.key) + ' of ' + bt.max"></span></div>
                         <p class="error" x-show="err(curKey + ':blocks')" x-text="err(curKey + ':blocks')" style="margin-bottom:8px"></p>
-                        <ol class="ed-items" :aria-label="plural(bt.name)">
+                        <ol class="ed-items" :aria-label="bt.heading">
                             <template x-for="(b, bi) in current.blocks" :key="b.id">
-                                <li x-show="b.type === bt.key" :data-item="b.id">
+                                <li x-show="bt.mixed || b.type === bt.key" :data-item="b.id">
                                     <div class="ed-item" :class="{ 'has-error': hasErrorPrefix(curKey + ':blocks.' + bi + '.') }">
                                         <div class="ed-item__head">
                                             <button class="ed-item__toggle" type="button" :aria-expanded="openItem === b.id" :aria-controls="'it-' + b.id" x-on:click="openItem = openItem === b.id ? null : b.id">
@@ -80,10 +80,22 @@
                                 </li>
                             </template>
                         </ol>
-                        <button class="ed-add-item" type="button" x-on:click="addBlock(bt.key)" :disabled="blockCount(current, bt.key) >= bt.max">
-                            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
-                            <span x-text="blockCount(current, bt.key) >= bt.max ? 'Holds up to ' + bt.max + ' ' + plural(bt.name).toLowerCase() : 'Add ' + bt.name.toLowerCase()"></span>
-                        </button>
+                        <template x-if="bt.mixed">
+                            <div class="ed-add-kinds" role="group" aria-label="Add one">
+                                <p class="hint">Click one to add it at the end:</p>
+                                <template x-for="t in bt.types" :key="t.key">
+                                    <button class="ed-add-item" type="button" x-on:click="addBlock(t.key)" :disabled="blockCount(current, t.key) >= t.max" :aria-label="'Add ' + t.name.toLowerCase()" :title="blockCount(current, t.key) >= t.max ? 'Holds up to ' + t.max : null">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span x-text="t.name"></span>
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                        <template x-if="!bt.mixed">
+                            <button class="ed-add-item" type="button" x-on:click="addBlock(bt.key)" :disabled="blockCount(current, bt.key) >= bt.max">
+                                <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                                <span x-text="blockCount(current, bt.key) >= bt.max ? 'Holds up to ' + bt.max + ' ' + plural(bt.name).toLowerCase() : 'Add ' + bt.name.toLowerCase()"></span>
+                            </button>
+                        </template>
                     </div>
                 </template>
                 </div>
