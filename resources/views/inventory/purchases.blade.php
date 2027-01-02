@@ -6,6 +6,8 @@
 <div class="page-head"><div><h1>Inventory</h1><p>What you order from your suppliers. It joins your stock when you book it in.</p></div>@if ($products)<a class="btn" href="{{ route('inventory.purchases.create', ['workspace' => $workspace->id]) }}" data-job-link>New purchase order</a>@endif</div>
 @include('inventory.partials.nav', ['tab' => 'purchases'])
 
+<x-pages :of="['orders' => 'Purchase orders', 'suppliers' => 'Suppliers']" />
+<div data-page="orders" class="inv-orders">
 @if (! $products)
     <div class="empty">
         <h2>No products to order yet</h2>
@@ -35,7 +37,7 @@
             @php([$colour, $words] = $p->state())
             @php([$ordered, $here] = [(int) $p->lines->sum('pieces'), (int) $p->lines->sum('received')])
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.purchases.show', $p->id) }}">{{ $p->number() }}</a><span>{{ $p->supplier->name }}</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.purchases.show', $p->id) }}">{{ $p->number() }}</x-open><span>{{ $p->supplier->name }}</span></div></div></td>
                 <td data-label="State"><span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></td>
                 <td data-label="{{ $show === 'open' ? 'Arrives' : 'Finished' }}">{{ $show === 'open' ? ($p->expected_on?->format('j M Y') ?? 'Not known') : $p->closed_at?->local()->format('j M Y') }}</td>
                 <td class="r" data-label="Pieces">{{ number_format($ordered) }}@if ($here)<div class="hint">{{ number_format($here) }} arrived</div>@endif</td>
@@ -47,11 +49,12 @@
     @include('inventory.partials.pages', ['rows' => $purchases])
     @endif
 @endif
+</div>
 
 @if ($suppliers->isNotEmpty())
-<section class="sheet cal-sheet" style="margin-top:20px">
+<section data-page="suppliers" class="sheet cal-sheet" style="margin-top:20px">
     <h2>Suppliers</h2>
-    <ul class="cal-list">
+    <ul class="cal-list" data-short="Find a supplier">
         @foreach ($suppliers as $s)
             <li class="cal-row"><div class="cal-row__what"><a class="cal-row__title" href="#supplier-{{ $s->id }}">{{ $s->name }}</a><span class="hint cal-wrap">{{ collect([$s->email, $s->phone])->filter()->implode(' · ') ?: 'No contact details' }}</span></div>
                 <span class="hint">{{ number_format($s->purchases_count) }} {{ Str::plural('order', $s->purchases_count) }}</span></li>

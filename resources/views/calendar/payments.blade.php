@@ -8,8 +8,9 @@
     <div class="alert" role="note">Paid bookings are not part of your plan. Ask the platform administrator to enable "Paid bookings".</div>
 @endif
 
+<x-pages :of="['refunds' => 'Refunds that need you', 'account' => 'Payment account', 'recent' => 'Recent payments']" />
 @if ($failed->isNotEmpty())
-<section class="sheet cal-sheet">
+<section data-page="refunds" class="sheet cal-sheet">
     <h2>Refunds that need you</h2>
     <ul class="cal-list">
     @foreach ($failed as $p)
@@ -20,7 +21,7 @@
 </section>
 @endif
 
-<section class="sheet cal-sheet">
+<section data-page="account" class="sheet cal-sheet">
     <div class="cal-head">
         <h2>Payment account</h2>
         @if ($account)<span @class(['badge', 'badge--ok' => $account->active])>{{ $account->active ? 'Taking payments' : 'Off' }}</span>@endif
@@ -80,7 +81,7 @@
     @endif
 </section>
 
-<section class="sheet cal-sheet">
+<section data-page="recent" class="sheet cal-sheet">
     <h2>Recent payments</h2>
     @if ($recent->isEmpty())
         <p class="hint">No payments yet. Set a price on a meeting type to start taking payments.</p>

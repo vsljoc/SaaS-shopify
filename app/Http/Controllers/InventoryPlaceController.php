@@ -60,7 +60,7 @@ final class InventoryPlaceController extends Controller
 
         return view('inventory.place', $this->shell($r, $workspace) + [
             'place' => $place, 'q' => $q, 'sums' => $this->places->sums($place), 'places' => $this->places->all($workspace->id),
-            'items' => $this->places->products($place)->when($q !== '', fn ($items) => $items->search($q))->orderBy('inv_items.name')->orderBy('inv_items.id')->paginate(40)->withQueryString(),
+            'items' => $this->places->products($place)->when($q !== '', fn ($items) => $items->search($q))->orderBy('inv_items.name')->orderBy('inv_items.id')->paginate(10)->withQueryString(),
         ]);
     }
 

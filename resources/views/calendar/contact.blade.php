@@ -19,7 +19,7 @@
             @php($left = $b->attendees->every(fn ($a) => $a->status === 'cancelled'))
             <li class="cal-row">
                 <div class="cal-row__when"><strong>{{ $at->format('j M Y') }}</strong><span>{{ $at->format('H:i') }}</span></div>
-                <div class="cal-row__what"><a class="cal-row__title" href="{{ route('calendar.bookings.show', ['booking' => $b->id]) }}">{{ $b->title }}</a><span class="hint">Host: {{ $b->host?->name ?? '—' }}</span></div>
+                <div class="cal-row__what"><x-open class="cal-row__title" href="{{ route('calendar.bookings.show', ['booking' => $b->id]) }}">{{ $b->title }}</x-open><span class="hint">Host: {{ $b->host?->name ?? '—' }}</span></div>
                 @include('calendar.partials.status', ['status' => $left ? 'cancelled' : $b->status])
             </li>
         @endforeach

@@ -32,7 +32,7 @@
             <p class="count-line"><span class="num">{{ count($tree) }}</span> {{ \Illuminate\Support\Str::plural('category', count($tree)) }}, <span class="num">{{ $roots }}</span> at the top level · product counts include sub-categories</p>
         </div>
         <div class="catalog-wrap">
-            <table class="table cat-tree">
+            <table class="table cat-tree" data-short="Find a category">
                 <caption class="sr-only">Categories of {{ $site->store_name }} in menu order, sub-categories under their parent</caption>
                 <thead><tr><th scope="col">Category</th><th scope="col" class="r">Products</th><th scope="col">Shown</th><th scope="col" class="r"><span class="sr-only">Order and actions</span></th></tr></thead>
                 <tbody>
@@ -45,7 +45,7 @@
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
                                 <div>
-                                    <a class="row-link" href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}" data-job-link="{{ $category['name'] }}">{{ $category['name'] }}</a>
+                                    <x-open href="{{ route('sites.categories.edit', [$site->id, $category['id']]) }}">{{ $category['name'] }}</x-open>
                                     <span class="cat-sub">/shop/{{ $category['path'] }}@if ($category['tagline'] !== '') · {{ $category['tagline'] }}@endif</span>
                                 </div>
                             </div></td>

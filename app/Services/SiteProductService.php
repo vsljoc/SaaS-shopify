@@ -36,11 +36,11 @@ class SiteProductService
     }
 
     /** @param array{q?: string, status?: string, category?: int, stock?: string} $filters */
-    public function list(User $actor, Tenant $site, array $filters, int $page): array
+    public function list(User $actor, Tenant $site, array $filters, int $page, int $perPage = SiteProductRepository::PER_PAGE): array
     {
         $this->authorize($actor, $site);
 
-        return $this->products->paginate($site, $filters, $page);
+        return $this->products->paginate($site, $filters, $page, $perPage);
     }
 
     /** @param list<int> $mediaIds pictures in the old input of a form that came back with errors */

@@ -23,21 +23,38 @@ class StoreOrderRepository
     ) {}
 
     /**
-     * One page of orders (optionally one status), the count per status and the time the oldest
+     * One page of orders (optionally of some statuses, and filtered), the count per status and the time the oldest
      * order still waiting to be packed was placed.
      *
+     * @param  string|list<string>|null  $status
+     * @param  array{q?: string, payment?: string, method?: string, days?: int}  $filters  q: order number, name, phone, city or email
      * @return array{orders: \Illuminate\Contracts\Pagination\LengthAwarePaginator, counts: array<string, int>, oldestToPack: ?string}
      */
-    public function overview(Tenant $site, ?string $status, int $perPage = 20, ?int $page = null): array
+    public function overview(Tenant $site, string|array|null $status, int $perPage = 20, ?int $page = null, array $filters = []): array
     {
-        return $this->within($site, function () use ($status, $perPage, $page): array {
+        return $this->within($site, function () use ($status, $perPage, $page, $filters): array {
             $query = Order::query()
                 ->with(['customer:id,name,email', 'firstItem'])
                 ->withSum('items as units', 'quantity')
                 ->orderByDesc('created_at')
                 ->orderByDesc('id');
             if ($status !== null) {
-                $query->where('status', $status);
+                $query->whereIn('status', (array) $status);
+            }
+            $q = trim((string) ($filters['q'] ?? ''));
+            if ($q !== '') {
+                $like = '%'.addcslashes($q, '\\%_').'%';
+                $query->where(fn ($w) => $w->whereAny(['order_number', 'shipping_name', 'shipping_phone', 'shipping_city'], 'ilike', $like)
+                    ->orWhereHas('customer', fn ($c) => $c->whereAny(['name', 'email', 'phone'], 'ilike', $like)));
+            }
+            if (filled($filters['payment'] ?? null)) {
+                $query->where('payment_status', $filters['payment']);
+            }
+            if (filled($filters['method'] ?? null)) {
+                $query->where('payment_method', $filters['method']);
+            }
+            if (($filters['days'] ?? 0) > 0) {
+                $query->where('created_at', '>=', now()->subDays($filters['days']));
             }
 
             return [

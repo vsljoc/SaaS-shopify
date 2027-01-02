@@ -43,7 +43,7 @@ final class AuditLog
             ->when($words !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(summary) like ? escape '!'", [$like])->orWhereRaw("lower(who) like ? escape '!'", [$like])->orWhereRaw("lower(site) like ? escape '!'", [$like])))
             ->when($find['from'] ?? null, fn (Builder $q, string $day) => $q->where('at', '>=', \Illuminate\Support\Carbon::parse($day, $zone)->startOfDay()->utc()))
             ->when($find['to'] ?? null, fn (Builder $q, string $day) => $q->where('at', '<=', \Illuminate\Support\Carbon::parse($day, $zone)->endOfDay()->utc()))
-            ->orderByDesc('id')->paginate(50)->withQueryString();
+            ->orderByDesc('id')->paginate(10)->withQueryString();
     }
 
     public function prune(): int

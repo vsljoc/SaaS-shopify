@@ -25,7 +25,10 @@ use Illuminate\Validation\ValidationException;
 /** The people who shop in one store: who they are, what they bought, and the carts they left. */
 final class StoreCustomers
 {
-    public const PER_PAGE = 30;
+    public const PER_PAGE = 10;
+
+    /** The answers to "How many orders?" in the list of customers. */
+    public const ORDERED = ['none' => 'No order yet', 'once' => 'One order', 'more' => 'Two orders or more'];
 
     public const REMINDERS = 'cart_reminders';
 
@@ -34,14 +37,16 @@ final class StoreCustomers
 
     public function __construct(private readonly StoreSettingsRepository $settings, private readonly SiteMailService $mail) {}
 
-    public function customers(User $actor, Tenant $site, string $search): LengthAwarePaginator
+    /** @param array{orders?: string, emails?: string} $only */
+    public function customers(User $actor, Tenant $site, string $search, array $only = []): LengthAwarePaginator
     {
-        return $this->in($actor, $site, fn (): LengthAwarePaginator => $this->query($search)->orderByDesc('id')->paginate(self::PER_PAGE)->withQueryString());
+        return $this->in($actor, $site, fn (): LengthAwarePaginator => $this->query($search, $only)->orderByDesc('id')->paginate(self::PER_PAGE)->withQueryString());
     }
 
-    public function each(User $actor, Tenant $site, string $search, callable $do): void
+    /** @param array{orders?: string, emails?: string} $only */
+    public function each(User $actor, Tenant $site, string $search, callable $do, array $only = []): void
     {
-        $this->in($actor, $site, fn () => $this->query($search)->lazyById(500)->each($do));
+        $this->in($actor, $site, fn () => $this->query($search, $only)->lazyById(500)->each($do));
     }
 
     /** @return array{customer: Customer, orders: \Illuminate\Support\Collection, saved: \Illuminate\Support\Collection} */
@@ -54,13 +59,16 @@ final class StoreCustomers
         ]);
     }
 
-    private function query(string $search): Builder
+    /** @param array{orders?: string, emails?: string} $only */
+    private function query(string $search, array $only = []): Builder
     {
         $like = Like::has(mb_strtolower($search));
         $orders = fn () => Order::query()->whereColumn('orders.customer_id', 'customers.id')->whereNotIn('status', [Order::STATUS_CANCELLED, Order::STATUS_RETURNED]);
 
         return Customer::query()->whereNull('deleted_at')->select('customers.*')
             ->addSelect(['orders_count' => $orders()->selectRaw('count(*)'), 'spent_minor' => $orders()->selectRaw('coalesce(sum(total_minor), 0)'), 'last_order_at' => $orders()->selectRaw('max(created_at)')])
+            ->when(isset(self::ORDERED[$only['orders'] ?? '']), fn (Builder $q) => $q->where($orders()->selectRaw('count(*)'), ['none' => '=', 'once' => '=', 'more' => '>'][$only['orders']], $only['orders'] === 'none' ? 0 : 1))
+            ->when(in_array($only['emails'] ?? '', ['yes', 'no'], true), fn (Builder $q) => $q->where('marketing_opt_in', $only['emails'] === 'yes'))
             ->when($search !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(name) like ? escape '!'", [$like])->orWhereRaw("lower(email) like ? escape '!'", [$like])->orWhereRaw("phone like ? escape '!'", [$like])));
     }
 

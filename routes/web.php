@@ -213,6 +213,8 @@ Route::middleware('central')->group(function () {
     // Home sends people who did not confirm their email yet to that step, so it has no 'verified' here.
     Route::get('/dashboard', [\App\Http\Controllers\HomeController::class, 'home'])->middleware('auth')->name('dashboard');
     Route::get('/sites', [\App\Http\Controllers\HomeController::class, 'sites'])->middleware(['auth', 'verified'])->name('sites.index');
+    Route::get('/guides', [\App\Http\Controllers\SetupGuideController::class, 'index'])->middleware(['auth', 'verified'])->name('guides.index');
+    Route::get('/guides/{guide}', [\App\Http\Controllers\SetupGuideController::class, 'show'])->middleware(['auth', 'verified'])->where('guide', '[a-z-]+')->name('guides.show');
     Route::get('/find', \App\Http\Controllers\FindController::class)->middleware(['auth', 'verified', 'throttle:120,1', 'session.readonly'])->name('find');
     Route::get('/templates/{key}/preview', TemplatePreviewController::class)
         ->middleware(['auth', 'verified'])->where('key', '[a-z0-9-]+')->name('templates.preview');

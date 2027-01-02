@@ -26,7 +26,7 @@
 @foreach ([['Most opened pages', $pages, 'views', 'Page'], ['Where they came from', $sources, 'visitors', 'From'], ['What they used', $devices, 'visitors', 'Device']] as $n => [$title, $rows, $by, $word])
 @if ($rows !== [])
 @php($most = max(1, ...array_map(static fn ($r) => (int) $r->{$by}, $rows)))
-<section class="sheet cal-sheet" aria-labelledby="v-{{ $n }}"><h2 id="v-{{ $n }}">{{ $title }}</h2><table class="table"><thead><tr><th scope="col">{{ $word }}</th><th scope="col" class="r">{{ $by === 'views' ? 'Opened' : 'Visitors' }}</th></tr></thead><tbody>@foreach ($rows as $r)<tr><td>{{ $r->name !== '' ? $r->name : 'Typed the address, or not known' }}<span class="inv-bar" aria-hidden="true"><i style="width:{{ round($r->{$by} / $most * 100, 1) }}%"></i></span></td><td class="r">{{ number_format((int) $r->{$by}) }}</td></tr>@endforeach</tbody></table></section>
+<section class="sheet cal-sheet" aria-labelledby="v-{{ $n }}"><h2 id="v-{{ $n }}">{{ $title }}</h2><table class="table" data-short="Find in this list"><thead><tr><th scope="col">{{ $word }}</th><th scope="col" class="r">{{ $by === 'views' ? 'Opened' : 'Visitors' }}</th></tr></thead><tbody>@foreach ($rows as $r)<tr><td>{{ $r->name !== '' ? $r->name : 'Typed the address, or not known' }}<span class="inv-bar" aria-hidden="true"><i style="width:{{ round($r->{$by} / $most * 100, 1) }}%"></i></span></td><td class="r">{{ number_format((int) $r->{$by}) }}</td></tr>@endforeach</tbody></table></section>
 @endif @endforeach
 @endif
 @endsection

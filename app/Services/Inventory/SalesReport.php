@@ -86,7 +86,7 @@ final class SalesReport
     }
 
     /** One page of products, with how many pieces each channel sold of them. */
-    public function products(string $sort, int $perPage = 25): LengthAwarePaginator
+    public function products(string $sort, int $perPage = 10): LengthAwarePaginator
     {
         $page = $this->byProduct($sort)->paginate($perPage)->withQueryString();
         $where = $this->sold($this->from, $this->to)->whereIn('item_id', $page->getCollection()->pluck('item_id'))->groupBy('item_id', 'channel_id')->havingRaw('sum(sold) > 0')

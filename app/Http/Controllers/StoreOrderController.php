@@ -20,6 +20,18 @@ use Illuminate\View\View;
  */
 class StoreOrderController extends Controller
 {
+    /** The tabs of the list: what the merchant does next, over the statuses an order has. */
+    private const STAGES = [
+        'to-confirm' => ['To confirm', [Order::STATUS_PENDING]],
+        'to-pack' => ['To pack', [Order::STATUS_CONFIRMED]],
+        'to-ship' => ['To ship', [Order::STATUS_PROCESSING]],
+        'on-the-way' => ['On the way', [Order::STATUS_SHIPPED, Order::STATUS_OUT_FOR_DELIVERY]],
+        'delivered' => ['Delivered', [Order::STATUS_DELIVERED]],
+        'stopped' => ['Cancelled or returned', [Order::STATUS_CANCELLED, Order::STATUS_RETURNED]],
+    ];
+
+    private const ROWS = 10;
+
     public function __construct(private readonly StoreOrderService $orders) {}
 
     public function index(Request $request, string $tenantId): View
@@ -27,11 +39,18 @@ class StoreOrderController extends Controller
         $tenant = Tenant::findOrFail($tenantId);
         Gate::authorize('manage', $tenant);
 
-        $status = $request->query('status');
-        $status = is_string($status) && in_array($status, Order::statuses(), true) ? $status : null;
+        // A tab, or one plain status as older links have it.
+        $status = $request->string('status')->toString();
+        $stage = isset(self::STAGES[$status]) ? $status : collect(self::STAGES)->search(fn (array $s): bool => in_array($status, $s[1], true));
+        $filters = [
+            'q' => mb_substr($request->string('q')->trim()->toString(), 0, 100),
+            'payment' => in_array($request->query('payment'), [Order::PAYMENT_PAID, Order::PAYMENT_UNPAID, Order::PAYMENT_FAILED, Order::PAYMENT_REFUNDED], true) ? $request->query('payment') : '',
+            'method' => in_array($request->query('method'), ['cod', ...Order::ONLINE_METHODS], true) ? $request->query('method') : '',
+            'days' => in_array($request->query('days'), ['1', '7', '30', '90'], true) ? (int) $request->query('days') : 0,
+        ];
 
-        return view('admin.orders.index', ['tenant' => $tenant, 'status' => $status]
-            + $this->orders->overview($request->user(), $tenant, $status));
+        return view('admin.orders.index', ['tenant' => $tenant, 'stage' => $stage ?: null, 'stages' => self::STAGES, 'filters' => $filters]
+            + $this->orders->overview($request->user(), $tenant, $stage ? self::STAGES[$stage][1] : null, filters: $filters, perPage: self::ROWS));
     }
 
     public function show(Request $request, string $tenantId, int $orderId): View

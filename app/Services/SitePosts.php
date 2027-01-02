@@ -12,6 +12,7 @@ use App\Support\TenantScope;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
+use App\Support\Like;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -19,11 +20,18 @@ use Illuminate\Validation\ValidationException;
 /** The blog of a site, for its owner. */
 final class SitePosts
 {
-    public const PER_PAGE = 20;
+    public const PER_PAGE = 10;
 
-    public function list(User $actor, Tenant $site): LengthAwarePaginator
+    /** @param string $state live, waiting, draft or '' for all */
+    public function list(User $actor, Tenant $site, string $search = '', string $state = ''): LengthAwarePaginator
     {
-        return $this->in($actor, $site, static fn (): LengthAwarePaginator => SitePost::query()->orderByRaw('published_at desc nulls first')->orderByDesc('id')->paginate(self::PER_PAGE));
+        return $this->in($actor, $site, static fn (): LengthAwarePaginator => SitePost::query()
+            ->when($search !== '', static fn ($q) => $q->whereRaw("lower(title) like ? escape '!'", [Like::has(mb_strtolower($search))]))
+            ->when($state !== '', static fn ($q) => match ($state) {
+                'live' => $q->where('status', 'published')->where('published_at', '<=', now()),
+                'waiting' => $q->where('status', 'published')->where('published_at', '>', now()),
+                default => $q->where('status', '!=', 'published'),
+            })->orderByRaw('published_at desc nulls first')->orderByDesc('id')->paginate(self::PER_PAGE)->withQueryString());
     }
 
     public function find(User $actor, Tenant $site, int $id): SitePost

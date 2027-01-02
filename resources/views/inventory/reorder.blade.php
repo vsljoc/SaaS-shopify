@@ -22,9 +22,9 @@
         <a class="btn" href="{{ route($archived ? 'inventory.stock' : 'inventory.channels.index', ['workspace' => $workspace->id]) }}">{{ $archived ? 'Go to your stock' : 'Connect a store or marketplace' }}</a>
     </div>
 @else
-<form method="GET" class="inv-filters" role="search" aria-label="Choose what to show">
+<form method="GET" class="inv-filters" role="search" aria-label="Choose what to show" data-filters>
     <input type="hidden" name="workspace" value="{{ $workspace->id }}">@if ($filters['show'])<input type="hidden" name="show" value="{{ $filters['show'] }}">@endif
-    <div class="field field--short"><label class="label" for="re-days">Worked out from</label><select class="select" id="re-days" name="days" data-autosubmit>@foreach (ReorderReport::BASES as $key => $label)<option value="{{ $key }}" @selected((int) $filters['days'] === $key)>{{ Str::ucfirst(Str::after($label, 'the ')) }}</option>@endforeach</select></div>
+    <div class="field field--short"><label class="label" for="re-days">Worked out from</label><select class="select" id="re-days" name="days">@foreach (ReorderReport::BASES as $key => $label)<option value="{{ $key }}" @selected((int) $filters['days'] === $key)>{{ Str::ucfirst(Str::after($label, 'the ')) }}</option>@endforeach</select></div>
     <div class="field"><label class="label" for="re-q">Find a product</label><input class="input" type="search" id="re-q" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Name or SKU"></div>
     <button class="btn btn--secondary">Search</button>
     @if ($rows->total())@include('inventory.partials.downloads', ['to' => 'inventory.reorder.export', 'with' => ['show' => $show] + $base])@endif
@@ -52,7 +52,7 @@
 <form class="inv-buy" id="to-buy" method="GET" action="{{ route('inventory.purchases.create') }}"><input type="hidden" name="workspace" value="{{ $workspace->id }}">
     <button class="btn">Make a purchase order</button><span class="hint">Tick what you order from one supplier. The numbers below are filled in for you.</span></form>
 @endif
-<table class="table table--stack inv-table">
+<table class="table table--stack inv-table" data-short="Find a product">
     <caption class="sr-only">{{ $show === 'order' ? 'Products to order again, most urgent first' : ($show === 'coming' ? 'Products that run low, but more is on its way' : 'Products with enough stock, the first to run out on top') }}</caption>
     <thead><tr>@if ($buy)<th scope="col" class="inv-tick"><span class="sr-only">Order it</span></th>@endif<th scope="col">Product</th><th scope="col">State</th><th scope="col" class="r">Offered now</th><th scope="col" class="r">Sold a day</th><th scope="col" class="r">Runs out</th><th scope="col" class="r">{{ $show === 'coming' ? 'More arrives' : 'Order by' }}</th>@if ($show === 'order')<th scope="col" class="r">How many</th>@endif</tr></thead>
     <tbody>
@@ -60,7 +60,7 @@
         @php([$colour, $words] = ReorderReport::LABELS[$row->state])
         <tr>
             @if ($buy)<td class="inv-tick"><label class="check"><input type="checkbox" name="products[]" value="{{ $row->id }}" form="to-buy"><span class="sr-only">Order {{ $row->name }}</span></label></td>@endif
-            <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</a><span>{{ $row->sku }}</span></div></div></td>
+            <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</x-open><span>{{ $row->sku }}</span></div></div></td>
             <td data-label="State"><span @class(['badge', 'badge--'.$colour => $colour])>{{ $words }}</span></td>
             <td class="r" data-label="Offered now">{{ number_format($row->offered) }}@if ($row->on_hand < 0)<div class="hint">{{ number_format(-$row->on_hand) }} owed to buyers</div>@endif @if ($row->coming)<div class="hint">+{{ number_format($row->coming) }} on the way</div>@endif</td>
             <td class="r" data-label="Sold a day">@if ($row->a_day === null)<span class="hint">{{ $row->why }}</span>@else{{ $rate($row->a_day) }}<div class="hint">{{ $row->why ?: number_format($row->sold).' in '.$filters['days'].' days' }}</div>@endif</td>
@@ -73,13 +73,13 @@
     </tbody>
 </table>
 @elseif ($show === 'still')
-<table class="table table--stack inv-table">
+<table class="table table--stack inv-table" data-short="Find a product">
     <caption class="sr-only">Products in stock that nobody bought in {{ $time }}</caption>
     <thead><tr><th scope="col">Product</th><th scope="col" class="r">You have</th><th scope="col" class="r">Last sold</th><th scope="col" class="r">Money in it</th></tr></thead>
     <tbody>
     @foreach ($rows as $row)
         <tr>
-            <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</a><span>{{ $row->sku }}</span></div></div></td>
+            <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</x-open><span>{{ $row->sku }}</span></div></div></td>
             <td class="r" data-label="You have">{{ number_format($row->on_hand) }}<div class="hint">{{ $row->why }}</div></td>
             <td class="r" data-label="Last sold">@isset($last[$row->id]){{ $last[$row->id]->format('j M Y') }}@else<span class="hint">Never, as far as we know</span>@endisset</td>
             <td class="r" data-label="Money in it">@if ($row->cost_minor === null)@include('inventory.partials.cost', ['id' => $row->id, 'name' => $row->name, 'currency' => $row->currency])@else{{ Money::format($row->on_hand * $row->cost_minor, $row->currency) }}@endif</td>
@@ -88,13 +88,13 @@
     </tbody>
 </table>
 @else
-<table class="table table--stack inv-table">
+<table class="table table--stack inv-table" data-short="Find a product">
     <caption class="sr-only">Products without an estimate yet</caption>
     <thead><tr><th scope="col">Product</th><th scope="col" class="r">Offered now</th><th scope="col">Why there is no estimate</th></tr></thead>
     <tbody>
     @foreach ($rows as $row)
         <tr>
-            <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</a><span>{{ $row->sku }}</span></div></div></td>
+            <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $row->id) }}">{{ $row->name }}</x-open><span>{{ $row->sku }}</span></div></div></td>
             <td class="r" data-label="Offered now">{{ number_format($row->offered) }}</td>
             <td data-label="Why">{{ $row->why }}</td>
         </tr>

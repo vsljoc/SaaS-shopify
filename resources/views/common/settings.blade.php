@@ -25,8 +25,9 @@
         </div>
     </div>
 
+    <x-pages :of="['profile' => 'Profile', 'password' => 'Password', 'two-step' => 'Two-step sign-in']" />
     <div class="settings">
-        <section class="settings__row" aria-labelledby="s-profile">
+        <section data-page="profile" class="settings__row" aria-labelledby="s-profile">
             <div class="settings__label">
                 <h2 id="s-profile">Profile</h2>
                 <p>Your name shows on the Team page of every site you belong to.</p>
@@ -51,7 +52,7 @@
             </form>
         </section>
 
-        <section class="settings__row" aria-labelledby="s-password">
+        <section data-page="password" class="settings__row" aria-labelledby="s-password">
             <div class="settings__label">
                 <h2 id="s-password">Password</h2>
                 <p>You stay signed in on this device after changing it.</p>
@@ -87,6 +88,6 @@
                 </form>
             </div>
         </section>
-        @include('common.partials.two-step')
+        <div data-page="two-step" class="settings-two-step">@include('common.partials.two-step')</div>
     </div>
 @endsection

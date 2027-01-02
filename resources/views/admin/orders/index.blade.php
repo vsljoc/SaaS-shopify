@@ -8,19 +8,18 @@
 
 @php
     $total = array_sum($counts);
-    $count = fn (string $s): int => $counts[$s] ?? 0;
     $ordersWord = fn (int $n): string => $n === 1 ? 'order' : 'orders';
-    $statusUrl = fn (?string $s): string => route('admin.orders.index', array_filter([$tenant->id, 'status' => $s]));
+    $inStage = fn (string $s): int => array_sum(array_intersect_key($counts, array_flip($stages[$s][1])));
+    $stageUrl = fn (?string $s): string => route('admin.orders.index', array_filter([$tenant->id, 'status' => $s]));
+    $filtered = array_filter($filters) !== [];
     $oldest = $oldestToPack ? Carbon::parse($oldestToPack) : null;
     $emptyText = [
-        'pending' => 'Cash on delivery orders wait here until you confirm them. Orders paid online skip this step and arrive as Confirmed.',
-        'confirmed' => 'Nothing is waiting to be packed.',
-        'processing' => 'No orders are being packed right now.',
-        'shipped' => 'No orders are with the courier.',
-        'out_for_delivery' => 'No orders are out for delivery.',
+        'to-confirm' => 'Cash on delivery orders wait here until you confirm them. Orders paid online skip this step.',
+        'to-pack' => 'Nothing is waiting to be packed.',
+        'to-ship' => 'No packed order is waiting for a courier.',
+        'on-the-way' => 'No orders are with the courier.',
         'delivered' => 'No orders have been delivered yet.',
-        'cancelled' => 'No orders have been cancelled.',
-        'returned' => 'No orders have been returned.',
+        'stopped' => 'No orders have been cancelled or returned.',
     ];
 @endphp
 
@@ -29,7 +28,7 @@
         <div>
             <h1>Orders</h1>
             @if ($total > 0)
-                <p>Every order placed on <span class="nowrap">{{ $tenant->platform_host }}</span>, newest first.</p>
+                <p>{{ $oldest ? 'The oldest order to pack was placed '.$oldest->local()->format('j M, H:i').'.' : 'Newest first. Open an order to confirm, pack or ship it.' }}</p>
             @else
                 <p>Orders placed on <span class="nowrap">{{ $tenant->platform_host }}</span> will show up here, newest first.</p>
             @endif
@@ -77,45 +76,28 @@
             </section>
         @endif
     @else
-        {{-- The question this screen answers first: which orders need me now? --}}
-        <section aria-labelledby="needs-h">
-            <h2 class="sr-only" id="needs-h">Waiting on you</h2>
-            <div class="kpis needs">
-                <div>
-                    <a href="{{ $statusUrl('pending') }}" class="kpi__label">To confirm<x-icon name="arrow-right" /></a>
-                    <div class="kpi__value {{ $count('pending') > 0 ? 'is-due' : '' }}">{{ $count('pending') }} <small>{{ $ordersWord($count('pending')) }}</small></div>
-                    <div class="kpi__note">Cash on delivery orders start here.</div>
-                </div>
-                <div>
-                    <a href="{{ $statusUrl('confirmed') }}" class="kpi__label">To pack<x-icon name="arrow-right" /></a>
-                    <div class="kpi__value {{ $count('confirmed') > 0 ? 'is-due' : '' }}">{{ $count('confirmed') }} <small>{{ $ordersWord($count('confirmed')) }}</small></div>
-                    <div class="kpi__note">{{ $oldest ? 'Confirmed. Oldest placed '.$oldest->local()->format('j M, H:i').'.' : 'Confirmed orders wait here to be packed.' }}</div>
-                </div>
-                <div>
-                    <a href="{{ $statusUrl('processing') }}" class="kpi__label">To ship<x-icon name="arrow-right" /></a>
-                    <div class="kpi__value">{{ $count('processing') }} <small>{{ $ordersWord($count('processing')) }}</small></div>
-                    <div class="kpi__note">Processing. Mark them shipped when they leave.</div>
-                </div>
-            </div>
-        </section>
-
-        <nav class="tabs" aria-label="Filter orders by status" style="margin-bottom:8px">
-            <a href="{{ $statusUrl(null) }}" @if ($status === null) aria-current="page" @endif>All <span class="count">{{ $total }}</span></a>
-            @foreach (Order::statuses() as $s)
-                <a href="{{ $statusUrl($s) }}" @if ($status === $s) aria-current="page" @endif>{{ OrderLabels::status($s) }} <span class="count {{ in_array($s, ['pending', 'confirmed'], true) && $count($s) > 0 ? 'count--due' : '' }}">{{ $count($s) }}</span></a>
+        <nav class="tabs" aria-label="Orders by stage">
+            <a href="{{ $stageUrl(null) }}" @if ($stage === null) aria-current="page" @endif>All <span class="count">{{ $total }}</span></a>
+            @foreach ($stages as $key => [$words])
+                <a href="{{ $stageUrl($key) }}" @if ($stage === $key) aria-current="page" @endif>{{ $words }} <span class="count {{ in_array($key, ['to-confirm', 'to-pack'], true) && $inStage($key) > 0 ? 'count--due' : '' }}">{{ $inStage($key) }}</span></a>
             @endforeach
         </nav>
+        <x-filters :action="route('admin.orders.index', $tenant->id)" search="q" :value="$filters['q']" placeholder="Order, name, phone or city" :keep="['status' => $stage]" label="Filter orders" :selects="[
+            ['name' => 'payment', 'label' => 'Payment', 'any' => 'Paid or not', 'value' => $filters['payment'], 'options' => ['paid' => 'Paid', 'unpaid' => 'Unpaid', 'failed' => 'Payment failed', 'refunded' => 'Refunded']],
+            ['name' => 'method', 'label' => 'Paid with', 'any' => 'Any way to pay', 'value' => $filters['method'], 'options' => collect(['cod', ...Order::ONLINE_METHODS])->mapWithKeys(fn ($m) => [$m => OrderLabels::method($m)])->all()],
+            ['name' => 'days', 'label' => 'Placed', 'any' => 'Any day', 'value' => $filters['days'] ?: '', 'options' => [1 => 'Last 24 hours', 7 => 'Last 7 days', 30 => 'Last 30 days', 90 => 'Last 90 days']],
+        ]" />
 
         @if ($orders->isEmpty())
-            <div class="empty" style="margin-top:16px">
-                <h2>No {{ $status ? mb_strtolower(OrderLabels::status($status)) : '' }} orders</h2>
-                <p>{{ $emptyText[$status] ?? 'No orders on this page.' }}</p>
-                <a class="btn btn--secondary" href="{{ $statusUrl(null) }}">See all {{ $total }} {{ $ordersWord($total) }}</a>
+            <div class="empty">
+                <h2>{{ $filtered ? 'No orders match' : 'No orders here' }}</h2>
+                <p>{{ $filtered ? 'Try fewer words or clear the filters.' : ($emptyText[$stage] ?? 'No orders on this page.') }}</p>
+                <a class="btn btn--secondary" href="{{ $stageUrl(null) }}">See all {{ $total }} {{ $ordersWord($total) }}</a>
             </div>
         @else
             <div class="table-wrap">
                 <table class="table table--stack orders-table">
-                    <caption class="sr-only">{{ $status ? OrderLabels::status($status).' orders' : 'All orders' }}, page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}, newest first</caption>
+                    <caption class="sr-only">{{ $stage ? $stages[$stage][0] : 'All orders' }}, page {{ $orders->currentPage() }} of {{ $orders->lastPage() }}, newest first</caption>
                     <thead>
                         <tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Customer</th><th scope="col">Items</th><th scope="col">Payment</th><th scope="col">Status</th><th scope="col" class="r">Total</th></tr>
                     </thead>
@@ -128,7 +110,7 @@
                                 $first = $order->firstItem;
                             @endphp
                             <tr @class(['is-due' => in_array($order->status, ['pending', 'confirmed'], true)])>
-                                <td class="o-num" data-label="Order"><a class="row-link" href="{{ route('admin.orders.show', [$tenant->id, $order->id]) }}">{{ $order->order_number }}</a></td>
+                                <td class="o-num" data-label="Order"><x-open :href="route('admin.orders.show', [$tenant->id, $order->id])">{{ $order->order_number }}</x-open></td>
                                 <td class="o-date" data-label="Placed">{{ $order->created_at->local()->format('j M, H:i') }}<span>{{ $order->created_at->diffForHumans() }}</span></td>
                                 <td class="o-cust" data-label="Customer"><div class="who-cell"><span class="avatar tint-{{ crc32($name) % 6 }}" aria-hidden="true">{{ $initials }}</span><div><strong>{{ $name }}</strong><span>{{ $order->shipping_city ?: '—' }}</span></div></div></td>
                                 <td class="o-items" data-label="Items"><div class="items-cell">@if ($first?->product_image_path)<img src="{{ global_asset('storage/'.$first->product_image_path) }}" alt="" width="32" height="32" loading="lazy">@else<span class="items-ph" aria-hidden="true">{{ mb_strtoupper(mb_substr($first?->product_name ?? '?', 0, 1)) }}</span>@endif<span class="items-cell__text"><span class="num">{{ $units }} {{ $units === 1 ? 'item' : 'items' }}</span>@if ($first)<small>{{ $first->product_name }}{{ $first->variantLabel() !== null ? ', '.$first->variantLabel() : '' }}</small>@endif</span></div></td>
@@ -141,23 +123,7 @@
                 </table>
             </div>
 
-            <div class="pagination">
-                <p>Showing <span class="num">{{ $orders->firstItem() }}</span> to <span class="num">{{ $orders->lastItem() }}</span> of <span class="num">{{ $orders->total() }}</span> {{ $ordersWord($orders->total()) }}</p>
-                @if ($orders->hasPages())
-                    <nav class="pager" aria-label="Pages">
-                        @if ($orders->onFirstPage())
-                            <span class="btn btn--secondary btn--sm" aria-disabled="true">Previous</span>
-                        @else
-                            <a class="btn btn--secondary btn--sm" href="{{ $orders->previousPageUrl() }}" rel="prev">Previous</a>
-                        @endif
-                        @if ($orders->hasMorePages())
-                            <a class="btn btn--secondary btn--sm" href="{{ $orders->nextPageUrl() }}" rel="next">Next</a>
-                        @else
-                            <span class="btn btn--secondary btn--sm" aria-disabled="true">Next</span>
-                        @endif
-                    </nav>
-                @endif
-            </div>
+            {{ $orders->links() }}
         @endif
     @endif
 @endsection

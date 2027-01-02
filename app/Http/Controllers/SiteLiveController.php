@@ -28,7 +28,7 @@ final class SiteLiveController extends Controller
         $site = $this->site($tenantId);
 
         return view('sites.live', ['site' => $site, 'domains' => $domains = $this->domains->of($site), 'servers' => $domains->isEmpty() ? [] : $this->domains->servers(),
-            'redirects' => TenantScope::run($site, static fn () => DB::connection('tenant')->table('site_redirects')->orderByDesc('id')->paginate(50))]);
+            'redirects' => TenantScope::run($site, static fn () => DB::connection('tenant')->table('site_redirects')->orderByDesc('id')->paginate(10))]);
     }
 
     public function visits(Request $request, string $tenantId, SiteTraffic $traffic): View

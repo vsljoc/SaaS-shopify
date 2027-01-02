@@ -56,7 +56,7 @@ final class InventoryController extends Controller
         ];
         $items = ($f['show'] === 'archived' ? (clone $all)->whereNotNull('archived_at') : (clone $active)->when($f['show'], fn ($q) => $show[$f['show']]($q)))
             ->when($f['q'], fn ($q) => $q->search($f['q']))
-            ->with(['parts', 'listings' => fn ($q) => $q->live()->with('channel:id,name,kind')])->orderBy('name')->orderBy('id')->paginate(40)->withQueryString();
+            ->with(['parts', 'listings' => fn ($q) => $q->live()->with('channel:id,name,kind')])->orderBy('name')->orderBy('id')->paginate(10)->withQueryString();
 
         return view('inventory.stock', $this->shell($r, $workspace) + [
             'items' => $items, 'filters' => $f,
@@ -87,7 +87,7 @@ final class InventoryController extends Controller
             'plan' => $this->shows('inventory.analytics') ? $report->rows($workspace->id, 30, $item->id)->first() : null,
             'listings' => $item->listings()->live()->with('channel')->orderBy('channel_id')->orderBy('id')->get(),
             'changes' => $this->shows('inventory.prices') ? PriceChange::query()->where('item_id', $item->id)->with(['channel:id,name,kind', 'user:id,name'])->orderByDesc('id')->limit(12)->get() : null,
-            'movements' => $item->movements()->with(self::TOLD)->orderByDesc('id')->paginate(25),
+            'movements' => $item->movements()->with(self::TOLD)->orderByDesc('id')->paginate(10),
         ]);
     }
 
@@ -196,7 +196,7 @@ final class InventoryController extends Controller
         $f = $r->validate(['channel' => ['nullable', 'integer'], 'q' => ['nullable', 'string', 'max:100']]) + ['channel' => null, 'q' => ''];
         $orders = Order::query()->where('workspace_id', $workspace->id)->when($f['channel'], fn ($q) => $q->where('channel_id', $f['channel']))
             ->when($f['q'], fn ($q) => $q->whereRaw("lower(number) like ? escape '!'", [Like::has(mb_strtolower($f['q']))]))
-            ->with(['channel', 'lines.item:id,name'])->orderByDesc('ordered_at')->orderByDesc('id')->paginate(30)->withQueryString();
+            ->with(['channel', 'lines.item:id,name'])->orderByDesc('ordered_at')->orderByDesc('id')->paginate(10)->withQueryString();
 
         return view('inventory.orders', $this->shell($r, $workspace) + ['orders' => $orders, 'filters' => $f, 'channels' => $this->channelNames($workspace->id)]);
     }
@@ -207,7 +207,7 @@ final class InventoryController extends Controller
         $f = $this->historyFilters($r);
 
         return view('inventory.history', $this->shell($r, $workspace) + [
-            'movements' => $this->movements($workspace->id, $f)->with(['item:id,name,sku', ...self::TOLD])->orderByDesc('id')->paginate(50)->withQueryString(),
+            'movements' => $this->movements($workspace->id, $f)->with(['item:id,name,sku', ...self::TOLD])->orderByDesc('id')->paginate(10)->withQueryString(),
             'filters' => $f, 'channels' => $this->channelNames($workspace->id),
         ]);
     }

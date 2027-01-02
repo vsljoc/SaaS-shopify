@@ -22,7 +22,7 @@ final class StoreCustomerController extends Controller
     {
         $site = Tenant::query()->findOrFail($tenantId);
 
-        return view('admin.customers.index', ['site' => $site, 'search' => $q = $this->words($request), 'customers' => $this->customers->customers($request->user(), $site, $q)]);
+        return view('admin.customers.index', ['site' => $site, 'search' => $q = $this->words($request), 'only' => $only = $this->only($request), 'customers' => $this->customers->customers($request->user(), $site, $q, $only)]);
     }
 
     public function show(Request $request, string $tenantId, int $customer): View
@@ -36,9 +36,9 @@ final class StoreCustomerController extends Controller
     {
         $site = Tenant::query()->findOrFail($tenantId);
         $this->authorize($request, $site);
-        [$user, $q] = [$request->user(), $this->words($request)];
+        [$user, $q, $only] = [$request->user(), $this->words($request), $this->only($request)];
 
-        return response()->streamDownload(function () use ($user, $site, $q): void {
+        return response()->streamDownload(function () use ($user, $site, $q, $only): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Name', 'Email', 'Phone', 'Wants emails', 'Orders', 'Spent', 'Last order', 'Since'], escape: '');
@@ -46,7 +46,7 @@ final class StoreCustomerController extends Controller
             $day = static fn ($at): string => $at === null ? '' : Carbon::parse($at)->setTimezone($zone)->format('Y-m-d');
             $this->customers->each($user, $site, $q, static fn (Customer $c) => fputcsv($out, array_map(SiteLeadController::cell(...), [
                 (string) $c->name, (string) $c->email, (string) $c->phone, $c->marketing_opt_in ? 'yes' : 'no', (string) $c->orders_count, number_format($c->spent_minor / 100, 2, '.', ''), $day($c->last_order_at), $day($c->created_at),
-            ]), escape: ''));
+            ]), escape: ''), $only);
             fclose($out);
         }, 'customers-'.$site->slug.'-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
@@ -79,6 +79,15 @@ final class StoreCustomerController extends Controller
     {
         \Illuminate\Support\Facades\Gate::authorize('manage', $site);
         abort_unless($site->site_type === 'ecommerce', 404);
+    }
+
+    /** @return array{orders?: string, emails?: string} the filters of the list, without anything unknown */
+    private function only(Request $request): array
+    {
+        return array_filter([
+            'orders' => isset(StoreCustomers::ORDERED[(string) $request->string('orders')]) ? (string) $request->string('orders') : null,
+            'emails' => in_array($request->query('emails'), ['yes', 'no'], true) ? $request->query('emails') : null,
+        ]);
     }
 
     private function words(Request $request): string

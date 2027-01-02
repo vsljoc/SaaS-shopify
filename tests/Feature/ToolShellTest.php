@@ -8,10 +8,13 @@ use App\Http\Middleware\CheckBeforeSaving;
 use App\Http\Middleware\ThrottlePerRoute;
 use App\Models\Inventory\Channel;
 use App\Models\Inventory\Item;
+use App\Platform\Guides;
 use App\Platform\Screens;
 use App\Services\Attention;
 use App\View\Composers\AdminShellComposer;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -76,6 +79,50 @@ final class ToolShellTest extends InventoryTestCase
 
         $this->actingAs($this->user('Boss', 'boss@example.test', 'super_admin'));
         $this->assertArrayHasKey('owner', $this->menu());
+    }
+
+    public function test_every_feature_has_a_guide_whose_steps_lead_to_a_screen(): void
+    {
+        $screens = (new ReflectionClassConstant(Screens::class, 'SCREENS'))->getValue();
+        foreach (Guides::ALL as $key => $guide) {
+            $this->assertArrayHasKey($key, $screens);
+            foreach ($guide['steps'] as [$title, , $target]) {
+                $this->assertTrue(Route::has(explode('#', $target)[0]), $key.': '.$title);
+            }
+        }
+
+        $this->get(route('guides.index'))->assertOk()->assertSee('Setup guide')->assertSee(route('guides.show', 'inventory'));
+        $this->get(route('guides.show', 'inventory'))->assertOk()->assertSee(Guides::ALL['inventory']['title'])->assertSee('Have this ready');
+        $this->get(route('guides.show', 'nothing'))->assertNotFound();
+    }
+
+    public function test_every_small_page_named_above_a_screen_is_on_that_screen(): void
+    {
+        $seen = 0;
+        foreach (File::allFiles(resource_path('views')) as $file) {
+            $html = $file->getContents();
+            if ($file->getRelativePath() === 'components' || ! preg_match('/<x-pages[^\n]*:of="(.*)" \/>/', $html, $tabs)) {
+                continue;
+            }
+            $seen++;
+            preg_match_all("/'([a-z-]+)' => /", $tabs[1], $names);
+            preg_match_all("/@include\('([a-z.-]+)'/", $html, $parts);
+            foreach ($parts[1] as $part) {
+                $html .= File::get(resource_path('views/'.str_replace('.', '/', $part).'.blade.php'));
+            }
+            preg_match_all('/data-page="([a-z-]+)"/', $html, $pages);
+            $this->assertSame([], array_values(array_diff($names[1], $pages[1])), $file->getRelativePathname());
+            $this->assertSame([], array_values(array_diff($pages[1], $names[1])), $file->getRelativePathname());
+        }
+        $this->assertGreaterThan(20, $seen);
+    }
+
+    public function test_a_list_says_where_it_is_and_has_numbered_pages(): void
+    {
+        $rows = new LengthAwarePaginator(range(11, 20), 95, 10, 2, ['path' => 'http://127.0.0.1/list']);
+        $this->assertStringContainsString('<span class="num">11</span> to <span class="num">20</span> of <span class="num">95</span>', (string) $rows->links());
+        $this->assertStringContainsString('http://127.0.0.1/list?page=10', (string) $rows->links());
+        $this->assertStringNotContainsString('class="pager"', (string) (new LengthAwarePaginator([1], 1, 10))->links());
     }
 
     public function test_a_route_belongs_to_the_screen_that_names_it_most_exactly(): void

@@ -107,7 +107,7 @@
             <div class="form-actions"><button class="btn" type="submit">Add category</button></div>
         </form>
         @if ($categories->isEmpty())<p class="cal-empty">No categories yet, so all templates are in one list.</p>@else
-        <ul class="cal-list">
+        <ul class="cal-list" data-short="Find a template">
             @foreach ($categories as $category)
                 <li class="cal-row"><div class="cal-row__what"><span class="cal-row__title">{{ $category->name }}</span></div>
                 <div class="cal-row__do"><form method="POST" action="{{ route('platform.templates.categories.destroy', $category->id) }}" data-confirm="Templates in it stay, without a category, until you give them another one." data-confirm-title="Delete “{{ $category->name }}”?" data-confirm-ok-label="Delete category" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--secondary btn--sm" type="submit">Delete<span class="sr-only"> {{ $category->name }}</span></button></form></div></li>

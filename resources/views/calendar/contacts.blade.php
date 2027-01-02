@@ -17,7 +17,7 @@
         <ul class="cal-list">
         @foreach ($contacts as $c)
             <li class="cal-row">
-                <div class="cal-row__what"><a class="cal-row__title" href="{{ route('calendar.contacts.show', $c->id) }}">{{ $c->name ?: $c->email }}</a><span class="hint cal-wrap">{{ $c->email }}@if ($c->phone) · {{ $c->phone }}@endif</span></div>
+                <div class="cal-row__what"><x-open class="cal-row__title" href="{{ route('calendar.contacts.show', $c->id) }}">{{ $c->name ?: $c->email }}</x-open><span class="hint cal-wrap">{{ $c->email }}@if ($c->phone) · {{ $c->phone }}@endif</span></div>
                 <span class="hint">{{ $c->attendances_count }} {{ \Illuminate\Support\Str::plural('meeting', $c->attendances_count) }}@if ($c->last_booked) · last booked {{ \Illuminate\Support\Carbon::parse($c->last_booked)->setTimezone($timezone)->format('j M Y') }}@endif</span>
             </li>
         @endforeach

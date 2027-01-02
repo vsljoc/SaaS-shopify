@@ -50,7 +50,7 @@ final class InventoryPriceController extends Controller
         return view('inventory.prices', $this->shell($r, $workspace) + [
             'channels' => $channels, 'filters' => $f,
             'items' => (clone $active)->when($f['show'], fn ($q) => $show[$f['show']]($q))->when($f['q'], fn ($q) => $q->search($f['q']))
-                ->with(['parts', 'listings' => fn ($q) => $q->live()->whereIn('channel_id', $channels->pluck('id'))->orderBy('channel_id')])->orderBy('name')->orderBy('id')->paginate(40)->withQueryString(),
+                ->with(['parts', 'listings' => fn ($q) => $q->live()->whereIn('channel_id', $channels->pluck('id'))->orderBy('channel_id')])->orderBy('name')->orderBy('id')->paginate(10)->withQueryString(),
             'counts' => ['all' => (clone $active)->count()] + array_map(static fn ($only) => $only(clone $active)->count(), $show),
         ]);
     }
@@ -107,7 +107,7 @@ final class InventoryPriceController extends Controller
             'channel' => $channel, 'rule' => $rule, 'pairs' => $pairs, 'currency' => PriceBook::currency($channel), 'q' => $q, 'note' => Prices::NOTES[$channel->kind] ?? null];
         if ($channel->isByFile()) {
             return view('inventory.channel-prices', $with + ['show' => 'all', 'counts' => ['all' => 0], 'reading' => false, 'missing' => 0,
-                'items' => Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->when($q !== '', fn ($x) => $x->search($q))->with('parts')->orderBy('name')->orderBy('id')->paginate(40)->withQueryString(), 'prices' => $this->prices]);
+                'items' => Item::query()->where('workspace_id', $channel->workspace_id)->whereNull('archived_at')->when($q !== '', fn ($x) => $x->search($q))->with('parts')->orderBy('name')->orderBy('id')->paginate(10)->withQueryString(), 'prices' => $this->prices]);
         }
         if (! isset($f['page'])) {
             $channel->isSite() ? rescue(fn () => $this->prices->look($channel)) : $this->book->reckon($channel);
@@ -129,7 +129,7 @@ final class InventoryPriceController extends Controller
         return view('inventory.channel-prices', $with + [
             'show' => $show, 'counts' => $counts, 'fresh' => $this->prices->isFresh($channel), 'mark' => $this->prices->mark($this->prices->differences($channel)),
             'agreeable' => (clone $agreeable)->count(), 'agreeMark' => $this->prices->mark($agreeable), 'missing' => $this->prices->missing($channel)->count(),
-            'listings' => $listings->with('item.parts')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(40)->withQueryString(),
+            'listings' => $listings->with('item.parts')->orderBy('inv_listings.title')->orderBy('inv_listings.id')->paginate(10)->withQueryString(),
             'reading' => ! $channel->isSite() && $channel->status !== Channel::PROBLEM && ! $channel->last_error && ($channel->listings_read_at === null || $channel->setting('reading')),
         ]);
     }

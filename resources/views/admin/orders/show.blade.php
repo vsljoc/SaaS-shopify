@@ -95,8 +95,10 @@
         @endif
     </div>
 
-    <div class="grid-rail">
-        <div class="stack">
+    <x-pages label="Parts of this order" :of="['summary' => 'Summary', 'payment' => 'Payment', 'delivery' => 'Delivery', 'history' => 'History']" />
+
+    <div data-page="summary" id="summary">
+        <div class="grid-rail">
             <section class="panel" aria-labelledby="items-h">
                 <div class="panel__head"><h2 id="items-h">{{ $unitsText }}</h2></div>
                 <div class="panel__body">
@@ -125,42 +127,7 @@
                     </dl>
                 </div>
             </section>
-
-            @include('admin.orders.partials.shipping')
-
-            <div class="grid-2 order-people">
-                <section class="panel" aria-labelledby="cust-h">
-                    <div class="panel__head"><h2 id="cust-h">Customer</h2></div>
-                    <div class="panel__body">
-                        <div class="who-cell" style="margin-bottom:12px"><span class="avatar tint-{{ crc32($name) % 6 }}" aria-hidden="true">{{ $initials }}</span><div><strong>{{ $name }}</strong><span>{{ $order->customer ? 'Signed in at checkout' : 'Account removed' }}</span></div></div>
-                        <div class="contact-lines">
-                            @if ($order->customer?->email)<a href="mailto:{{ $order->customer->email }}">{{ $order->customer->email }}</a>@endif
-                            @if ($order->customer?->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->customer->phone) }}">{{ $order->customer->phone }}</a>@endif
-                        </div>
-                        @if (filled($order->notes))
-                            <div class="cust-note">
-                                <strong>Note from {{ $firstName }} at checkout</strong>
-                                <p>{{ $order->notes }}</p>
-                            </div>
-                        @endif
-                    </div>
-                </section>
-                <section class="panel" aria-labelledby="ship-h">
-                    <div class="panel__head"><h2 id="ship-h">Ship to</h2></div>
-                    <div class="panel__body">
-                        <address class="address">
-                            {{ $order->shipping_name ?: '—' }}<br>
-                            @if (filled($order->shipping_address))<span class="lines">{{ $order->shipping_address }}</span><br>@endif
-                            {{ collect([$order->shipping_city, trim(($order->shipping_state ?? '').' '.($order->shipping_postal_code ?? ''))])->filter()->implode(', ') ?: '—' }}<br>
-                            {{ $countries[$order->shipping_country] ?? $order->shipping_country }}
-                            @if (filled($order->shipping_phone))<br><a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->shipping_phone) }}">{{ $order->shipping_phone }}</a>@endif
-                        </address>
-                    </div>
-                </section>
-            </div>
-        </div>
-
-        <aside class="stack rail" aria-label="Status, payment and history">
+            <aside class="stack rail" aria-label="Status and customer">
             <section class="panel" aria-labelledby="status-h">
                 <div class="panel__head"><h2 id="status-h">Status</h2></div>
                 <div class="panel__body">
@@ -215,7 +182,27 @@
                     @endif
                 </div>
             </section>
-
+            <section class="panel" aria-labelledby="cust-h">
+                    <div class="panel__head"><h2 id="cust-h">Customer</h2></div>
+                    <div class="panel__body">
+                        <div class="who-cell" style="margin-bottom:12px"><span class="avatar tint-{{ crc32($name) % 6 }}" aria-hidden="true">{{ $initials }}</span><div><strong>{{ $name }}</strong><span>{{ $order->customer ? 'Signed in at checkout' : 'Account removed' }}</span></div></div>
+                        <div class="contact-lines">
+                            @if ($order->customer?->email)<a href="mailto:{{ $order->customer->email }}">{{ $order->customer->email }}</a>@endif
+                            @if ($order->customer?->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->customer->phone) }}">{{ $order->customer->phone }}</a>@endif
+                        </div>
+                        @if (filled($order->notes))
+                            <div class="cust-note">
+                                <strong>Note from {{ $firstName }} at checkout</strong>
+                                <p>{{ $order->notes }}</p>
+                            </div>
+                        @endif
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+    <div data-page="payment" id="payment">
+        <div class="record">
             <section class="panel" aria-labelledby="pay-h">
                 <div class="panel__head"><h2 id="pay-h">Payment</h2></div>
                 <div class="panel__body">
@@ -272,7 +259,29 @@
                     @error('payment')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
                 </div>
             </section>
-
+        </div>
+    </div>
+    <div data-page="delivery" id="delivery">
+        <div class="grid-rail">
+            <div class="stack">@include('admin.orders.partials.shipping')</div>
+            <aside class="stack rail" aria-label="Address">
+            <section class="panel" aria-labelledby="ship-h">
+                    <div class="panel__head"><h2 id="ship-h">Ship to</h2></div>
+                    <div class="panel__body">
+                        <address class="address">
+                            {{ $order->shipping_name ?: '—' }}<br>
+                            @if (filled($order->shipping_address))<span class="lines">{{ $order->shipping_address }}</span><br>@endif
+                            {{ collect([$order->shipping_city, trim(($order->shipping_state ?? '').' '.($order->shipping_postal_code ?? ''))])->filter()->implode(', ') ?: '—' }}<br>
+                            {{ $countries[$order->shipping_country] ?? $order->shipping_country }}
+                            @if (filled($order->shipping_phone))<br><a href="tel:{{ preg_replace('/[^0-9+]/', '', $order->shipping_phone) }}">{{ $order->shipping_phone }}</a>@endif
+                        </address>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+    <div data-page="history" id="history">
+        <div class="record">
             <section class="panel" aria-labelledby="hist-h">
                 <div class="panel__head"><h2 id="hist-h">History</h2></div>
                 <div class="panel__body">
@@ -288,7 +297,7 @@
                     @endif
                 </div>
             </section>
-        </aside>
+        </div>
     </div>
 @endsection
 

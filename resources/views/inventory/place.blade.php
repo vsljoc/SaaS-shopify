@@ -10,7 +10,7 @@
 @if ($sums['products'] === 0)
     <p class="cal-empty">Nothing here yet. Move pieces here, or choose this place when new stock arrives.</p>
 @else
-<form method="GET" class="inv-filters" role="search" aria-label="Find a product">
+<form method="GET" class="inv-filters" role="search" aria-label="Find a product" data-filters>
     <div class="field"><label class="sr-only" for="pl-q">Search</label><input class="input" type="search" id="pl-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button>
     @if ($q !== '')<a class="btn btn--ghost" href="{{ route('inventory.places.show', $place->id) }}">Clear</a>@endif
 </form>
@@ -23,7 +23,7 @@
     <tbody>
     @foreach ($items as $item)
         <tr>
-            <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</a><span>{{ $item->sku }}@if ($item->archived_at) · archived @endif</span></div></div></td>
+            <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</x-open><span>{{ $item->sku }}@if ($item->archived_at) · archived @endif</span></div></div></td>
             <td class="r" data-label="Here">
                 <form class="inv-count" method="POST" action="{{ route('inventory.items.move', $item->id) }}">@csrf
                     <input type="hidden" name="reason" value="count"><input type="hidden" name="place" value="{{ $place->id }}"><input type="hidden" name="known[{{ $place->id }}]" value="{{ (int) $item->here }}">

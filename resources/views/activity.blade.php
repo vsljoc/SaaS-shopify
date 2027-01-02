@@ -7,7 +7,7 @@
 <section class="sheet cal-sheet" aria-labelledby="a-backup"><div class="cal-head"><h2 id="a-backup">Backups</h2><span class="badge {{ $backup['good'] ? 'badge--ok' : 'badge--bad' }}">{{ $backup['good'] ? 'Fine' : 'Look at this' }}</span></div>
 <p><strong>{{ $backup['text'] }}.</strong> {{ implode(' ', $backup['more']) }}</p></section>
 @endisset
-<form class="toolbar act-find" method="GET">
+<form class="toolbar act-find" method="GET" data-filters>
     <div class="field"><label class="label" for="q">Find</label><input class="input" id="q" name="q" type="search" maxlength="100" value="{{ $find['q'] ?? '' }}" placeholder="{{ $site ? 'A name or what was done' : 'A name, a site or what was done' }}"></div>
     <div class="field"><label class="label" for="from">From</label><input class="input" id="from" name="from" type="date" value="{{ $find['from'] ?? '' }}"></div>
     <div class="field"><label class="label" for="to">To</label><input class="input" id="to" name="to" type="date" value="{{ $find['to'] ?? '' }}"></div>

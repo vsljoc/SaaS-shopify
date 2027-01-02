@@ -31,7 +31,7 @@ use Illuminate\Validation\ValidationException;
  */
 class SiteProductRepository
 {
-    public const PER_PAGE = 25;
+    public const PER_PAGE = 10;
 
     public function __construct(
         private readonly SiteMediaRepository $media,
@@ -100,13 +100,13 @@ class SiteProductRepository
 
     /**
      * The admin product list: search (name, address, SKU, tag), status, category (with its
-     * sub-categories) and stock filters, newest first, PER_PAGE a page.
+     * sub-categories) and stock filters, newest first, $perPage a page.
      *
      * @param  array{q?: string, status?: string, category?: int, stock?: string}  $filters
      */
-    public function paginate(Tenant $site, array $filters, int $page): array
+    public function paginate(Tenant $site, array $filters, int $page, int $perPage = self::PER_PAGE): array
     {
-        return TenantScope::run($site, function () use ($filters, $page): array {
+        return TenantScope::run($site, function () use ($filters, $page, $perPage): array {
             $tree = $this->categories->treeForCurrentTenant(false);
             $byId = array_column($tree, null, 'id');
             $query = SiteProduct::query();
@@ -143,9 +143,9 @@ class SiteProductRepository
                 'variants as low_variants_count' => fn ($v) => $v->where('is_active', true)->whereBetween('stock_quantity', [1, Stock::LOW]),
             ])->with(['images' => fn ($i) => $i->with('media'), 'categories'])->orderByDesc('id');
 
-            $paginator = $counted(clone $query)->paginate(self::PER_PAGE, ['*'], 'page', max(1, $page));
+            $paginator = $counted(clone $query)->paginate($perPage, ['*'], 'page', max(1, $page));
             if ($paginator->isEmpty() && $paginator->currentPage() > 1 && $paginator->total() > 0) {
-                $paginator = $counted(clone $query)->paginate(self::PER_PAGE, ['*'], 'page', $paginator->lastPage());
+                $paginator = $counted(clone $query)->paginate($perPage, ['*'], 'page', $paginator->lastPage());
             }
             $rows = [];
             foreach ($paginator->items() as $p) {
@@ -173,6 +173,7 @@ class SiteProductRepository
 
             return [
                 'rows' => $rows,
+                'pager' => $paginator->withQueryString(),
                 'total' => $paginator->total(),
                 'page' => $paginator->currentPage(),
                 'last_page' => $paginator->lastPage(),

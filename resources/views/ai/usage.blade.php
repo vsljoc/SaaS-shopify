@@ -4,7 +4,8 @@
 @php($credit = fn ($value) => \App\Services\Ai\AiCredits::display((int) $value))
 <div class="page-head"><div><h1>AI credits &amp; usage</h1><p>What is left, and what used it.</p></div><a class="btn" href="#buy">Buy AI credits</a></div>
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
-<section class="sheet ai-settings">
+<x-pages :of="['now' => 'Credits left', 'requests' => 'Request history'] + ($manager ? ['balance' => 'Balance history'] : [])" />
+<section data-page="now" class="sheet ai-settings">
     <x-account-switch :accounts="$workspaces" :current="$workspace" />
     <div class="ai-stats"><div><span>Available credits</span><strong>{{ $credit($account->balance - $account->reserved) }}</strong></div><div><span>Reserved for requests</span><strong>{{ $credit($account->reserved) }}</strong></div><div><span>Total balance</span><strong>{{ $credit($account->balance) }}</strong></div></div>
     <p class="hint">Everything in the account shares these credits. {{ $manager ? 'You can see everybody’s use.' : 'You can see your own requests.' }} Times below use {{ config('app.timezone') }}. Credits are not a fixed number of messages.</p>
@@ -29,12 +30,12 @@
     <x-needs :items="[['ok' => false, 'text' => $owns ? 'Buying credits is not switched on. The platform administrator can give you credits.' : 'Only the owner of the account can buy credits.']]" />
     @endif
 </section>
-<section class="sheet ai-settings"><h2>Request history</h2>
+<section data-page="requests" class="sheet ai-settings"><h2>Request history</h2>
 <p><a href="{{ route('ai.usage', array_merge(request()->only(['workspace','status','from','to']), ['workspace' => $workspace->id, 'export' => 1])) }}">Export filtered CSV (up to 5,000 requests)</a></p>
 <form method="GET" class="ai-form-grid"><input type="hidden" name="workspace" value="{{ $workspace->id }}"><label>From<input class="input" type="date" name="from" value="{{ request('from') }}"></label><label>To<input class="input" type="date" name="to" value="{{ request('to') }}"></label><label>Status<select class="input" name="status"><option value="">All</option>@foreach(['completed','failed','running','reserved'] as $status)<option @selected(request('status') === $status)>{{ $status }}</option>@endforeach</select></label><button class="btn btn--secondary">Filter</button></form>
 <div class="ai-table-wrap"><table class="ai-table"><thead><tr><th>When / who</th><th>Action / site / assistant</th><th>Model / status</th><th>Tokens in / cached / out</th><th>Credits</th><th>Details</th></tr></thead><tbody>
 @forelse($requests as $item)<tr><td>{{ $item->created_at }}<br>{{ $item->action === 'chat.visitor' ? 'Website visitor' : $item->actor_name }}</td><td>{{ $item->action }}<br><small>{{ $item->deployment_id ?? $item->site_id ?? $item->assistant_id }}</small></td><td>{{ $item->model ?? '—' }}<br>{{ $item->status }}</td><td>{{ $item->input_tokens }} / {{ $item->cached_tokens }} / {{ $item->output_tokens }}</td><td>{{ $credit($item->charged) }} charged<br><small>{{ $credit($item->reserved) }} initially reserved</small></td><td><details><summary>Price &amp; reference</summary><code>{{ $item->id }}</code>@php($rates = json_decode($item->rates ?? '{}', true))@if(isset($rates['input_rate']))<p>Credits / million tokens: input {{ $credit($rates['input_rate']) }}, cached {{ $credit($rates['cached_rate']) }}, output {{ $credit($rates['output_rate']) }}. {{ $rates['scope'] }} price version {{ $rates['version'] }}.</p>@endif</details></td></tr>
 @empty<tr><td colspan="6">No AI requests yet.</td></tr>@endforelse
 </tbody></table></div>{{ $requests->links() }}</section>
-@if($manager)<section class="sheet ai-settings"><h2>Balance history</h2><div class="ai-table-wrap"><table class="ai-table"><thead><tr><th>When</th><th>Type / reason</th><th>Change</th><th>Balance after</th></tr></thead><tbody>@forelse($ledger as $entry)<tr><td>{{ $entry->created_at }}</td><td>{{ $entry->kind }}<br>{{ $entry->reason }}</td><td>{{ $entry->delta < 0 ? '−' : '+' }}{{ $credit(abs($entry->delta)) }}</td><td>{{ $credit($entry->balance_after) }}</td></tr>@empty<tr><td colspan="4">No balance changes yet.</td></tr>@endforelse</tbody></table></div>{{ $ledger->links() }}</section>@endif
+@if($manager)<section data-page="balance" class="sheet ai-settings"><h2>Balance history</h2><div class="ai-table-wrap"><table class="ai-table"><thead><tr><th>When</th><th>Type / reason</th><th>Change</th><th>Balance after</th></tr></thead><tbody>@forelse($ledger as $entry)<tr><td>{{ $entry->created_at }}</td><td>{{ $entry->kind }}<br>{{ $entry->reason }}</td><td>{{ $entry->delta < 0 ? '−' : '+' }}{{ $credit(abs($entry->delta)) }}</td><td>{{ $credit($entry->balance_after) }}</td></tr>@empty<tr><td colspan="4">No balance changes yet.</td></tr>@endforelse</tbody></table></div>{{ $ledger->links() }}</section>@endif
 @endsection

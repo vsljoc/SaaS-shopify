@@ -8,7 +8,8 @@
     <div class="alert" role="note">The booking API and webhooks are not part of your plan. Existing keys and webhooks stay paused until the plan includes them.</div>
 @endif
 
-<section class="sheet cal-sheet" id="api-keys">
+<x-pages :of="['keys' => 'API keys', 'webhooks' => 'Webhooks', 'deliveries' => 'Recent deliveries']" />
+<section data-page="keys" class="sheet cal-sheet" id="api-keys">
     <h2>API keys</h2>
     @if ($newKey)
         <div class="alert alert--ok" role="status">
@@ -47,7 +48,7 @@
     @endif
 </section>
 
-<section class="sheet cal-sheet" id="webhooks">
+<section data-page="webhooks" class="sheet cal-sheet" id="webhooks">
     <h2>Webhooks</h2>
     <p class="hint">We send a signed POST to your address when a booking changes. Check the <code>X-Signature</code> header: <code>t=&lt;unix time&gt;,v1=&lt;HMAC-SHA256 of "time.body" with your signing secret&gt;</code>, and refuse times more than 5 minutes old. Failed sends are tried again after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours. Then the webhook is switched off and the owner gets an email.</p>
     @foreach ($endpoints as $e)
@@ -89,7 +90,7 @@
 </section>
 
 @if ($recent->isNotEmpty())
-<section class="sheet cal-sheet">
+<section data-page="deliveries" class="sheet cal-sheet">
     <h2>Recent deliveries</h2>
     <div class="ai-table-wrap"><table class="ai-table">
         <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Address</th><th scope="col">Result</th></tr></thead>

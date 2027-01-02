@@ -15,12 +15,12 @@
     @if ($types->isEmpty())
         <p class="cal-empty">No meeting types yet. <a class="link" href="#new-type">Create your first one</a>.</p>
     @else
-        <ul class="cal-list">
+        <ul class="cal-list" data-short="Find a meeting type">
         @foreach ($types as $t)
             <li class="cal-row">
                 <span class="cal-dot" aria-hidden="true"></span>
                 <div class="cal-row__what">
-                    <a class="cal-row__title" href="{{ route('calendar.event-types.edit', $t->id) }}" data-job-link>{{ $t->title }}</a>
+                    <x-open class="cal-row__title" href="{{ route('calendar.event-types.edit', $t->id) }}">{{ $t->title }}</x-open>
                     <span class="hint">{{ \App\Models\Calendar\EventType::KINDS[$t->kind] }} · {{ implode(' / ', $t->durations) }} min{{ $t->isGroup() ? ' · '.$t->seats.' seats' : '' }} · {{ $t->hosts->pluck('name')->join(', ') ?: 'No host' }}</span>
                     @if (! empty($warnings[$t->id]))<span class="error">No working hours for {{ implode(', ', $warnings[$t->id]) }} — nobody can book {{ count($warnings[$t->id]) === 1 ? 'them' : 'these hosts' }}.</span>@endif
                     @if ($t->is_active && $firstPage)

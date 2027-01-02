@@ -74,7 +74,7 @@ final class InventoryScreensTest extends InventoryTestCase
         $this->post('/inventory/products/'.$item->id.'/archive')->assertRedirect();
         $this->assertSame(0, (int) Listing::query()->outOfStep()->sole()->target);
         $this->get('/inventory')->assertOk()->assertDontSee('Product MUG');
-        $this->get('/inventory?show=archived')->assertOk()->assertSee('>Mug</a>', false);
+        $this->get('/inventory?show=archived')->assertOk()->assertSee('>Mug<', false);
         $this->post('/inventory/products/'.$item->id.'/archive');
         $this->assertNull($item->refresh()->archived_at);
     }
@@ -87,7 +87,7 @@ final class InventoryScreensTest extends InventoryTestCase
         $minus = $this->item('MINUS', 0);
         $this->book->move($minus->id, Movement::DAMAGED, -3);
         foreach (['low' => 'LOW', 'out' => 'OUT', 'oversold' => 'MINUS'] as $show => $sku) {
-            $page = $this->get('/inventory?show='.$show)->assertOk()->assertSee('Product '.$sku.'</a>', false);
+            $page = $this->get('/inventory?show='.$show)->assertOk()->assertSee('>Product '.$sku.'<', false);
             $this->assertSame($show === 'out' ? 2 : 1, substr_count((string) $page->getContent(), 'class="id-cell"'), $show);
         }
         $this->get('/inventory?q='.urlencode('100% tea'))->assertOk()->assertSee('Tea 100%')->assertDontSee('Product LOW');

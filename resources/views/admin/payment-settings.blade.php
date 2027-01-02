@@ -44,8 +44,9 @@
         </div>
     @endunless
 
+    <x-pages :of="['checkout' => 'At checkout now', 'cod' => 'Cash on delivery', 'online' => 'Online payments']" />
     <div class="settings">
-        <section class="settings__row" aria-labelledby="checkout-h">
+        <section data-page="checkout" class="settings__row" aria-labelledby="checkout-h">
             <div class="settings__label">
                 <h2 id="checkout-h">At checkout now</h2>
                 <p>What shoppers can pick when they place an order. Online orders wait as Unpaid until the gateway confirms the payment.</p>
@@ -97,7 +98,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="cod-h">
+        <section data-page="cod" class="settings__row" aria-labelledby="cod-h">
             <div class="settings__label">
                 <h2 id="cod-h">Cash on delivery</h2>
                 <p>The shopper pays the courier in cash. Orders arrive as Pending and Unpaid; you mark them paid when the cash is in.</p>
@@ -139,9 +140,11 @@
             </div>
         </section>
 
+        <div data-page="online" class="settings pay-gateways">
         @foreach ($providers as $provider => $p)
             @include('partials.gateway-form', ['action' => route('admin.payment-settings.update', $tenant->id), 'check' => route('admin.payment-settings.check', [$tenant->id, $provider]), 'first' => $loop->first, 'payers' => 'Shoppers'])
         @endforeach
+        </div>
     </div>
 @endsection
 

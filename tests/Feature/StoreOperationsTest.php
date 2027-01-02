@@ -65,6 +65,23 @@ class StoreOperationsTest extends TestCase
         }
     }
 
+    public function test_orders_are_found_by_stage_words_payment_and_day(): void
+    {
+        $store = $this->store('ops-find');
+        ['order' => $id] = $this->seedOrder($store, 'cod', Order::PAYMENT_UNPAID, Order::STATUS_PENDING, stock: 5, quantity: 1);
+        $number = $this->read($store, fn () => Order::find($id)->order_number);
+        $base = 'http://127.0.0.1/sites/'.$store->id.'/orders';
+
+        $this->get($base.'?status=to-confirm')->assertOk()->assertSee($number);
+        $this->get($base.'?status=delivered')->assertOk()->assertDontSee($number);
+        $this->get($base.'?q='.urlencode(mb_strtolower($number)))->assertOk()->assertSee($number);
+        $this->get($base.'?q=nobody-at-all')->assertOk()->assertDontSee($number);
+        $this->get($base.'?method=cod&payment=unpaid&days=7')->assertOk()->assertSee($number);
+        $this->get($base.'?payment=paid')->assertOk()->assertDontSee($number);
+        $this->read($store, fn () => Order::query()->whereKey($id)->update(['created_at' => now()->subDays(40)]));
+        $this->get($base.'?days=30')->assertOk()->assertDontSee($number);
+    }
+
     public function test_orders_list_and_status_moves_follow_the_allowed_steps_and_cancel_restocks(): void
     {
         $store = $this->store('ops-orders');

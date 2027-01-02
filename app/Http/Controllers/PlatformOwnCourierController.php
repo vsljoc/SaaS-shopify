@@ -58,7 +58,7 @@ final class PlatformOwnCourierController extends Controller
         $show = $r->query('show') === 'paid' ? 'paid' : 'due';
         $of = static fn () => Parcel::query()->where('courier', CourierCatalog::OURS);
 
-        return view('platform.parcels.cash', ['show' => $show, 'due' => (int) $of()->where('cash_state', Parcel::CASH_DUE)->sum('cod_minor'), 'parcels' => $of()->with('site')->where('cash_state', $show)->orderBy($show === 'paid' ? 'cash_paid_at' : 'closed_at', $show === 'paid' ? 'desc' : 'asc')->orderBy('id')->paginate(100)->withQueryString()]);
+        return view('platform.parcels.cash', ['show' => $show, 'due' => (int) $of()->where('cash_state', Parcel::CASH_DUE)->sum('cod_minor'), 'parcels' => $of()->with('site')->where('cash_state', $show)->orderBy($show === 'paid' ? 'cash_paid_at' : 'closed_at', $show === 'paid' ? 'desc' : 'asc')->orderBy('id')->paginate(25)->withQueryString()]);
     }
 
     public function payCash(Request $r): RedirectResponse

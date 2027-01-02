@@ -45,7 +45,7 @@ final class InventoryPurchaseController extends Controller
         $rows = $f['show'] === 'done' ? $all()->whereNotIn('status', $open)->orderByDesc('closed_at') : $all()->whereIn('status', $open)->orderByRaw('case when expected_on is null then 1 else 0 end')->orderBy('expected_on');
 
         return view('inventory.purchases', $this->shell($r, $workspace) + [
-            'show' => $f['show'], 'counts' => $counts, 'purchases' => $rows->orderByDesc('seq')->with(['lines', 'supplier'])->paginate(30)->withQueryString(),
+            'show' => $f['show'], 'counts' => $counts, 'purchases' => $rows->orderByDesc('seq')->with(['lines', 'supplier'])->paginate(10)->withQueryString(),
             'suppliers' => Supplier::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->withCount('purchases')->orderBy('name')->orderBy('id')->get(),
             'products' => Item::query()->where('workspace_id', $workspace->id)->whereNull('archived_at')->where('is_bundle', false)->exists(),
         ]);

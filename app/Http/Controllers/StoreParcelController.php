@@ -42,7 +42,7 @@ final class StoreParcelController extends Controller
 
         return view('admin.parcels.index', [
             'tenant' => $site, 'find' => $find, 'counts' => ParcelFinder::groups(ParcelFinder::apply($mine(), $find, false)), 'accounts' => $this->desk->of($site), 'any' => $mine()->exists(),
-            'parcels' => ParcelFinder::apply($mine()->with('account:id,name'), $find)->orderByDesc('id')->paginate(30)->withQueryString(),
+            'parcels' => ParcelFinder::apply($mine()->with('account:id,name'), $find)->orderByDesc('id')->paginate(10)->withQueryString(),
         ]);
     }
 

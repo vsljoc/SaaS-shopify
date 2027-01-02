@@ -54,10 +54,11 @@
 @endif
 
 <div data-job-page="{{ $title }}" data-job-note="What it costs and what is included" data-then="{{ $then }}" @if ($plan) data-job-edit @endif>
+<x-pages :of="['name' => 'Name', 'prices' => 'Prices', 'features' => 'What is included', 'sale' => 'On sale']" />
 <form class="plan-form" method="POST" action="{{ $plan ? route('platform.plans.update', $plan->id) : route('platform.plans.store') }}" data-dirty-guard novalidate>
     @csrf @if ($plan) @method('PUT') @endif
     <div class="settings">
-        <section class="settings__row" aria-labelledby="plan-h" data-step="Name">
+        <section data-page="name" class="settings__row" aria-labelledby="plan-h" data-step="Name">
             <div class="settings__label"><h2 id="plan-h">Name</h2><p>What buyers read on the plans page.</p></div>
             <div class="settings__panel">
                 @unless ($plan)
@@ -94,7 +95,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="prices-h" data-step="Prices">
+        <section data-page="prices" class="settings__row" aria-labelledby="prices-h" data-step="Prices">
             <div class="settings__label"><h2 id="prices-h">Prices</h2><p>Rupees and dollars are never converted. 0 means free.</p></div>
             <div class="settings__panel">
                 @foreach ($prices as $currency => [$legend, $sign])
@@ -117,7 +118,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="features-h" data-step="What is included">
+        <section data-page="features" class="settings__row" aria-labelledby="features-h" data-step="What is included">
             <div class="settings__label"><h2 id="features-h">What is included</h2><p>Tick what this plan has. An empty limit means no limit.</p></div>
             <div class="settings__panel">
                 <table class="feature-table">
@@ -174,7 +175,7 @@
             </div>
         </section>
 
-        <section class="settings__row" aria-labelledby="avail-h" data-step="On sale">
+        <section data-page="sale" class="settings__row" aria-labelledby="avail-h" data-step="On sale">
             <div class="settings__label"><h2 id="avail-h">On sale</h2><p>You can switch it on and off in the list at any time.</p></div>
             <div class="settings__panel">
                 <input type="hidden" name="active" value="0"><input type="hidden" name="highlighted" value="0">

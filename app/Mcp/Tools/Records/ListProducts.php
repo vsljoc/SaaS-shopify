@@ -55,7 +55,7 @@ final class ListProducts extends AccountTool
         if (isset($input['stock']) && ! $stock) {
             throw new ToolProblem('This key may not read inventory.');
         }
-        $list = $this->products->list($this->session()->user, $site, ['q' => $input['search'] ?? '', 'status' => $input['status'] ?? '', 'stock' => $input['stock'] ?? ''], (int) ($input['page'] ?? 1));
+        $list = $this->products->list($this->session()->user, $site, ['q' => $input['search'] ?? '', 'status' => $input['status'] ?? '', 'stock' => $input['stock'] ?? ''], (int) ($input['page'] ?? 1), 25);
 
         return [
             'products' => array_map(static fn (array $p): array => [

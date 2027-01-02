@@ -48,7 +48,7 @@ final class CalendarContactController extends Controller
         return view('calendar.contacts', [
             'workspace' => $workspace, 'workspaces' => $this->access->workspaces($r->user()), 'q' => $q, 'timezone' => $this->timezone($r, $workspace),
             'contacts' => $this->search($workspace, $q)->withCount('attendances')
-                ->withMax('attendances as last_booked', 'created_at')->orderByDesc('last_booked')->orderBy('name')->paginate(30)->withQueryString(),
+                ->withMax('attendances as last_booked', 'created_at')->orderByDesc('last_booked')->orderBy('name')->paginate(10)->withQueryString(),
         ]);
     }
 
@@ -59,7 +59,7 @@ final class CalendarContactController extends Controller
         return view('calendar.contact', [
             'workspace' => $workspace, 'contact' => $contact, 'timezone' => $this->timezone($r, $workspace),
             'bookings' => Booking::query()->where('workspace_id', $workspace->id)->whereHas('attendees', fn ($a) => $a->where('contact_id', $contact->id))
-                ->with(['host:id,name', 'attendees' => fn ($a) => $a->where('contact_id', $contact->id)])->orderByDesc('starts_at')->paginate(25),
+                ->with(['host:id,name', 'attendees' => fn ($a) => $a->where('contact_id', $contact->id)])->orderByDesc('starts_at')->paginate(10),
         ]);
     }
 

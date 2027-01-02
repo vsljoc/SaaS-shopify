@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\View\Composers;
 
-use App\Models\Tenant;
 use App\Platform\Screens;
 use App\Services\Attention;
+use App\Services\LastSite;
+use App\Services\SetupGuides;
 use App\Services\SiteOverviewService;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 use Modules\Tanent\Services\TenantServiceInterface;
 
@@ -23,8 +25,6 @@ use Modules\Tanent\Services\TenantServiceInterface;
  */
 final class AdminShellComposer
 {
-    private const LAST_SITE = 'shell.site';
-
     private ?Collection $sites = null;
 
     public function __construct(
@@ -32,6 +32,8 @@ final class AdminShellComposer
         private readonly SiteOverviewService $overview,
         private readonly Attention $attention,
         private readonly Screens $screens,
+        private readonly LastSite $last,
+        private readonly SetupGuides $guides,
     ) {}
 
     public function compose(View $view): void
@@ -42,18 +44,21 @@ final class AdminShellComposer
         }
         $data = $view->getData();
         $site = $data['shellSite'] ?? null;
-        $here = $site ?? $this->siteOpenedLast();
+        $here = $site ?? $this->last->of($this->sites);
         if ($site !== null && $this->sites->contains('id', $site->id)) {
-            session([self::LAST_SITE => $site->id]);
+            $this->last->remember($site);
         }
         $seen = $user ? $this->attention->for($user, $this->sites) : ['items' => [], 'counts' => [], 'sites' => []];
         $facts = $here ? ($seen['sites'][$here->id] ?? []) : [];
+
+        $menu = $this->screens->menu($user, $here);
 
         $view->with([
             'shellUser' => $user,
             'shellSites' => $this->sites,
             'shellHere' => $here,
-            'shellMenu' => $this->screens->menu($user, $here),
+            'shellMenu' => $menu,
+            'shellGuide' => $this->guide($menu, $here),
             'shellAlerts' => $seen['items'],
             'shellCounts' => ['inbox' => $seen['counts']['inbox'] ?? 0, 'orders' => $facts['orders'] ?? 0, 'leads' => $facts['leads'] ?? 0, 'hotels' => $facts['requests'] ?? 0],
         ]);
@@ -71,12 +76,21 @@ final class AdminShellComposer
         }
     }
 
-    /** Whole records only: the list of sites has a few columns, and a hotel is told by its template. */
-    private function siteOpenedLast(): ?Tenant
+    /**
+     * The setup guide of the screen on show, while something in it is still to do. Only on the first page of a screen.
+     *
+     * @param  array<string, array{label: string, items: list<array<string, mixed>>}>  $menu
+     * @return ?array<string, mixed>
+     */
+    private function guide(array $menu, ?\App\Models\Tenant $here): ?array
     {
-        $active = $this->sites->where('status', 'active');
-        $id = $active->firstWhere('id', session(self::LAST_SITE))?->id ?? $active->first()?->id;
+        $route = Route::currentRouteName();
+        $screen = Screens::current($route);
+        if ($screen === null || Screens::route($screen) !== $route || tenancy()->initialized || ($user = auth()->user()) === null) {
+            return null;
+        }
+        $guide = $this->guides->one($screen, $user, $here, $menu);
 
-        return $id === null ? null : Tenant::query()->find($id);
+        return $guide === null || $guide['works'] ? null : $guide;
     }
 }

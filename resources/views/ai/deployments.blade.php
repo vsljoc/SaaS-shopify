@@ -11,7 +11,7 @@
 @if ($deployments->isEmpty())
 <p class="cal-empty">Not on a website yet. @if (! $full)<a class="link" href="#new-chatbot">Add it to one</a>. @endif On a site or booking page you made here it appears by itself.</p>
 @else
-<ul class="cal-list">
+<ul class="cal-list" data-short="Find a chatbot">
 @foreach ($deployments as $d)
 @php($ownSite = $d->tenant_id ? $sites->firstWhere('id', $d->tenant_id) : null)
 @php($onPages = $shownOn[$d->id] ?? collect())

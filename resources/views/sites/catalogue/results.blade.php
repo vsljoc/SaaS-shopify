@@ -25,7 +25,7 @@
         <div class="cat-side" id="cat-filters" data-cat-sheet>
             <a class="cat-side__scrim" href="#" data-cat-close tabindex="-1" aria-hidden="true"></a>
             <section class="cat-side__panel" data-cat-panel aria-labelledby="cat-filters-title">
-                <form class="cat-filters" method="get" action="{{ $listing['path'] }}" data-cat-filters>
+                <form class="cat-filters" method="get" action="{{ $listing['path'] }}" data-cat-filters data-filters>
                     @foreach ($listing['hidden']['filters'] as [$name, $value])<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
                     <div class="cat-side__head"><h2 id="cat-filters-title">Filter</h2><a class="cat-x cat-side__close" href="#" data-cat-close data-cat-focus aria-label="Close filters">@include('sites.catalogue.glyph', ['name' => 'close'])</a></div>
                     <div class="cat-side__body">

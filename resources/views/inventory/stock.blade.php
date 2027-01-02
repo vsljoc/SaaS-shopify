@@ -18,7 +18,7 @@
             <a href="{{ $url($key) }}" @if ($filters['show'] === $key) aria-current="true" @endif>{{ $label }} <span>{{ number_format($counts[$key ?: 'all']) }}</span></a>
         @endforeach
     </nav>
-    <form method="GET" class="inv-filters" role="search" aria-label="Find a product">
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a product" data-filters>
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">@if ($filters['show'])<input type="hidden" name="show" value="{{ $filters['show'] }}">@endif
         <div class="field"><label class="sr-only" for="inv-q">Search</label><input class="input" type="search" id="inv-q" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Name or SKU"></div>
         <button class="btn btn--secondary">Search</button>
@@ -35,7 +35,7 @@
         @foreach ($items as $item)
             @php([$colour, $words] = $item->level())
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</a><span>{{ $item->sku }}@if ($item->is_bundle) · bundle @endif</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</x-open><span>{{ $item->sku }}@if ($item->is_bundle) · bundle @endif</span></div></div></td>
                 <td data-label="Sold on"><span class="inv-where">
                     @forelse ($item->listings->pluck('channel')->filter()->unique('id') as $channel)<a href="{{ route('inventory.channels.show', $channel->id) }}">{{ $channel->name }}</a>@empty<span class="hint">Nowhere yet</span>@endforelse
                 </span></td>

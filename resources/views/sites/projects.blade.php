@@ -49,7 +49,7 @@
     @endif
 
     <div class="catalog-wrap">
-        <table class="table table--catalog table--projects{{ $total === 0 ? ' table--empty' : '' }}">
+        <table class="table table--catalog table--projects{{ $total === 0 ? ' table--empty' : '' }}" data-short="Find a project">
             <caption class="sr-only">All projects in {{ $site->store_name }}, newest first</caption>
             <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" class="r">Updated</th></tr></thead>
             <tbody>
@@ -61,7 +61,7 @@
                             @else
                                 <span class="thumb thumb--wide thumb--empty" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-9 8.5"/></svg></span>
                             @endif
-                            <div><a class="row-link" href="{{ route('sites.projects.edit', [$site->id, $project->id]) }}" data-job-link>{{ $project->title }}</a><span class="clamp">{{ $project->summary }}</span><span>/work/{{ $project->slug }}</span></div>
+                            <div><x-open href="{{ route('sites.projects.edit', [$site->id, $project->id]) }}">{{ $project->title }}</x-open><span class="clamp">{{ $project->summary }}</span><span>/work/{{ $project->slug }}</span></div>
                         </div></td>
                         <td class="c-status" data-label="Status">
                             @if ($project->status === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif

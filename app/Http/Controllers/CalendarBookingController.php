@@ -57,7 +57,7 @@ final class CalendarBookingController extends Controller
             'cancelled' => $query->whereIn('status', [Booking::CANCELLED, Booking::EXPIRED])->orderByDesc('starts_at'),
         };
 
-        return view('calendar.bookings', $shared() + ['bookings' => $query->paginate(25)->withQueryString()]);
+        return view('calendar.bookings', $shared() + ['bookings' => $query->paginate(10)->withQueryString()]);
     }
 
     /** Search by guest, title or booking number; every word has to match somewhere. */

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  */
 final class SiteLeadService
 {
-    public const PER_PAGE = 25;
+    public const PER_PAGE = 10;
 
     /**
      * @return array{leads: LengthAwarePaginator, counts: array<string, int>, ready: bool}

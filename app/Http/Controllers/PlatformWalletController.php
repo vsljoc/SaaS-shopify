@@ -27,7 +27,7 @@ final class PlatformWalletController extends Controller
         abort_unless($request->user()->isSuperAdmin(), 403);
         return view('platform.wallet', [
             'accounts' => $this->db()->table('wallet_accounts')->join('users', 'users.id', '=', 'wallet_accounts.user_id')
-                ->select('wallet_accounts.*', 'users.name', 'users.email')->orderBy('users.name')->paginate(30),
+                ->select('wallet_accounts.*', 'users.name', 'users.email')->orderBy('users.name')->paginate(10),
             'withdrawals' => $this->db()->table('wallet_withdrawals')->join('users', 'users.id', '=', 'wallet_withdrawals.user_id')
                 ->select('wallet_withdrawals.*', 'users.email')->whereIn('wallet_withdrawals.status', ['requested', 'approved'])
                 ->orderBy('wallet_withdrawals.created_at')->limit(100)->get()

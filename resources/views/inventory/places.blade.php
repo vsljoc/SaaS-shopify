@@ -14,13 +14,13 @@
         <a class="btn" href="#new-place">Add a second place</a>
     </div>
 @else
-<table class="table table--stack inv-table">
+<table class="table table--stack inv-table" data-short="Find a place">
     <caption class="sr-only">Your places and what is there</caption>
     <thead><tr><th scope="col">Place</th><th scope="col" class="r">Products</th><th scope="col" class="r">Pieces</th></tr></thead>
     <tbody>
     @foreach ($places as $place)
         <tr>
-            <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.places.show', $place->id) }}">{{ $place->name }}</a>@if ($place->is_main) <span class="badge badge--info">Main place</span>@endif @if ($place->note)<span>{{ $place->note }}</span>@endif</div></div></td>
+            <td><div class="id-cell"><div><x-open href="{{ route('inventory.places.show', $place->id) }}">{{ $place->name }}</x-open>@if ($place->is_main) <span class="badge badge--info">Main place</span>@endif @if ($place->note)<span>{{ $place->note }}</span>@endif</div></div></td>
             <td class="r" data-label="Products">{{ number_format($sums[$place->id]['products']) }}</td>
             <td class="r" data-label="Pieces">{{ number_format($sums[$place->id]['pieces']) }}</td>
         </tr>

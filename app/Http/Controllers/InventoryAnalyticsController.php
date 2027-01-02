@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** What sells where, what runs out and when to order again. Reads only, except for the delivery times. */
 final class InventoryAnalyticsController extends Controller
 {
-    private const PER_PAGE = 40;
+    private const PER_PAGE = 10;
 
     /** What each list of the reorder screen holds. */
     private const LISTS = [

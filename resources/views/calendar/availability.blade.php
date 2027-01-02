@@ -4,7 +4,8 @@
 <div class="page-head"><div><h1>Calendar &amp; bookings</h1><p>When people can book you. Meetings you host for other people block these hours too.</p></div><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
 @include('calendar.partials.nav', ['tab' => 'availability'])
 
-<section class="sheet cal-sheet" id="hours">
+<x-pages :of="['hours' => 'Working hours', 'dates' => 'Special dates', 'days-off' => 'Days off'] + (app(\App\Services\ToolSwitches::class)->on('calendar.sync') || $meetOn || $connections->isNotEmpty() ? ['calendars' => 'Connected calendars'] : []) + ['feed' => 'Your own calendar app']" />
+<section data-page="hours" class="sheet cal-sheet" id="hours">
     <div class="cal-head"><h2>Working hours</h2>@if ($schedules->count() > 1)<span class="hint">{{ $schedules->count() }} sets of hours</span>@endif</div>
     <p class="hint">Keep several sets of hours, such as "Working hours", "Evenings" or "Saturday clinic". Choose one for a meeting type, a booking page or a chatbot. Where none is chosen, your default applies.</p>
     @if ($schedules->isNotEmpty())
@@ -72,11 +73,11 @@
 </section>
 
 @if ($schedule->exists)
-<section class="sheet cal-sheet" id="dates">
+<section data-page="dates" class="sheet cal-sheet" id="dates">
     <h2>Special dates @if ($schedules->count() > 1)for {{ $schedule->name }}@endif</h2>
     <p class="hint">Give one date its own hours, or close it. That day's weekly hours are ignored. This applies only to this set of hours; to block a date everywhere, add a day off.</p>
     @if ($dates->isNotEmpty())
-        <ul class="cal-list">
+        <ul class="cal-list" data-short="Find in this list">
         @foreach ($dates as $date => $value)
             <li class="cal-row"><div class="cal-row__what"><strong>{{ \Illuminate\Support\Carbon::parse($date)->format('l j F Y') }}</strong><span class="hint">@if (! empty($value['closed']))Closed @else{{ collect($value['ranges'] ?? [])->map(fn ($r) => $r['start'].'–'.$r['end'])->implode(', ') }}@endif</span></div>
                 <form method="POST" action="{{ route('calendar.schedules.dates.destroy', ['schedule' => $schedule->id, 'date' => $date, 'workspace' => $workspace->id]) }}" data-confirm="{{ \Illuminate\Support\Carbon::parse($date)->format('l j F') }} follows your weekly hours again, and people can book it like any other day." data-confirm-title="Remove this special date?" data-confirm-ok-label="Remove date">@csrf @method('DELETE')<button class="btn btn--ghost">Remove<span class="sr-only"> {{ $date }}</span></button></form></li>
@@ -99,7 +100,7 @@
 </section>
 @endif
 
-<section class="sheet cal-sheet">
+<section data-page="days-off" class="sheet cal-sheet">
     <h2>Days off</h2>
     <p class="hint">Nobody can book you on these dates, whichever hours a page uses.</p>
     <div id="new-day-off" data-job="Day off" data-job-note="Nobody can book you on this date" @if ($errors->has('day')) data-job-open @endif>
@@ -112,7 +113,7 @@
     </div>
     <div class="cal-hook__actions"><a class="btn btn--secondary" href="#new-day-off">Add a day off</a></div>
     @if ($holidays->isNotEmpty())
-        <ul class="cal-list">
+        <ul class="cal-list" data-short="Find in this list">
         @foreach ($holidays as $h)
             <li class="cal-row"><div class="cal-row__what"><strong>{{ \Illuminate\Support\Carbon::parse($h->day)->format('l j F Y') }}</strong><span class="hint">{{ $h->name }}</span></div>
                 <form method="POST" action="{{ route('calendar.holidays.destroy', ['holiday' => $h->id, 'workspace' => $workspace->id]) }}" data-confirm="People can book you again on {{ \Illuminate\Support\Carbon::parse($h->day)->format('l j F') }}." data-confirm-title="Remove this day off?" data-confirm-ok-label="Remove day off">@csrf @method('DELETE')<button class="btn btn--ghost">Remove</button></form></li>
@@ -125,7 +126,7 @@
 
 @php($syncOn = app(\App\Services\ToolSwitches::class)->on('calendar.sync'))
 @if ($syncOn || $meetOn || $connections->isNotEmpty())
-<section class="sheet cal-sheet cal-feed" id="connected-calendars">
+<section data-page="calendars" class="sheet cal-sheet cal-feed" id="connected-calendars">
     <h2>Connected calendars</h2>
     @if ($syncAvailable || ! $meetOn)<p class="hint">Connect your Google or Outlook calendar. Other appointments there block those times on your booking pages (we only read when you are busy, never the titles), and new bookings are added to it. Moves and cancellations update it too.</p>@endif
     @if ($meetOn)<p class="hint">With a Google account connected, you can choose Google Meet in your meeting types: every booking gets its own Meet link, and the guest gets it in the confirmation.{{ $syncAvailable ? '' : ' Blocking the times you are busy there is part of higher plans.' }}</p>@endif
@@ -174,7 +175,7 @@
 </section>
 @endif
 
-<section class="sheet cal-sheet cal-feed" id="calendar-feed">
+<section data-page="feed" class="sheet cal-sheet cal-feed" id="calendar-feed">
     <h2>See your bookings in your own calendar</h2>
     <p class="hint">Add this private link once to Google Calendar, Outlook or Apple Calendar. New, moved and cancelled bookings show up there by themselves (calendar apps check every few hours). Anyone with the link can see your bookings, so keep it to yourself.</p>
     @if ($feed)

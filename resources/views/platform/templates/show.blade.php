@@ -144,9 +144,10 @@
         </div>
     @endif
 
+    <x-pages :of="['release' => 'Release', 'gallery' => 'Gallery', 'versions' => 'Versions', 'details' => 'Name, look and picture']" />
     <div class="settings tc-settings">
         {{-- Release: from the workspace's published state, or create the workspace first --}}
-        <section class="settings__row" aria-labelledby="release-h">
+        <section data-page="release" class="settings__row" aria-labelledby="release-h">
             <div class="settings__label">
                 <h2 id="release-h" tabindex="-1">Release</h2>
                 <p>A release copies the draft site's published pages, header, footer, menus, theme and pictures into a new version. New sites start from the latest version; sites already made keep their pages.</p>
@@ -216,7 +217,7 @@
         </section>
 
         {{-- Gallery visibility --}}
-        <section class="settings__row" aria-labelledby="gallery-h">
+        <section data-page="gallery" class="settings__row" aria-labelledby="gallery-h">
             <div class="settings__label">
                 <h2 id="gallery-h" tabindex="-1">Gallery</h2>
                 <p>Templates in the gallery are offered to new {{ $kindPlural }}: in the setup picker, the editor's template switcher and the template previews.</p>
@@ -253,7 +254,7 @@
         </section>
 
         {{-- Versions, newest first as given --}}
-        <section class="settings__row" aria-labelledby="versions-h">
+        <section data-page="versions" class="settings__row" aria-labelledby="versions-h">
             <div class="settings__label">
                 <h2 id="versions-h">Versions</h2>
                 <p>Every release is kept. Restoring an older version releases it again as {{ $versions->isEmpty() ? "a new version" : "version ".$nextVersion }}, so nothing is overwritten.</p>
@@ -300,7 +301,7 @@
         </section>
     </div>
 
-    <section class="sheet cal-sheet"><ul class="cal-list"><li class="cal-row"><div class="cal-row__what"><a class="cal-row__title" href="#details">Name, look and picture</a><span class="hint">How it appears in the gallery: {{ $styleName }} style, place {{ $template['sort_order'] }}</span></div><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="#details">Change<span class="sr-only"> name, look and picture</span></a></div></li></ul></section>
+    <section data-page="details" class="sheet cal-sheet"><ul class="cal-list"><li class="cal-row"><div class="cal-row__what"><a class="cal-row__title" href="#details">Name, look and picture</a><span class="hint">How it appears in the gallery: {{ $styleName }} style, place {{ $template['sort_order'] }}</span></div><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="#details">Change<span class="sr-only"> name, look and picture</span></a></div></li></ul></section>
 
     {{-- Details: name, description, order, style, palette, picture --}}
     <div id="details" data-job="Name, look and picture" data-job-note="{{ $template['name'] }}" data-job-edit @if ($detailErrors) data-job-open @endif>

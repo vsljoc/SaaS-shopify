@@ -76,8 +76,8 @@ class AiUsageController extends Controller
 
         return response()->view('ai.usage', ['workspace' => $workspace, 'account' => $account,
             'workspaces' => $this->credits->workspaces($r->user()), 'manager' => $manager,
-            'requests' => $query->orderByDesc('r.created_at')->paginate(25, ['*'], 'requests_page')->withQueryString(),
-            'ledger' => $manager ? $this->db()->table('ai_ledger')->where('account_id', $account->id)->orderByDesc('id')->paginate(25, ['*'], 'ledger_page')->withQueryString() : collect(),
+            'requests' => $query->orderByDesc('r.created_at')->paginate(10, ['*'], 'requests_page')->withQueryString(),
+            'ledger' => $manager ? $this->db()->table('ai_ledger')->where('account_id', $account->id)->orderByDesc('id')->paginate(10, ['*'], 'ledger_page')->withQueryString() : collect(),
             'purchase' => $settings->read('ai_purchase'),
             'spendable' => (int) $workspace->owner_id === (int) $r->user()->id ? app(WalletService::class)->spendable(app(WalletService::class)->account($r->user())) : 0,
             'grants' => $this->db()->table('ai_credit_grants')->where('account_id', $account->id)->where('remaining', '>', 0)->orderBy('expires_at')->get(),

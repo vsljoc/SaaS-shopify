@@ -18,6 +18,8 @@ final class ToolCatalogTest extends TestCase
         'dashboard', 'start', 'start.*', 'sites.index', 'settings.*', 'logout', 'verification.*', 'invitations.*', 'platform.*', 'templates.preview',
         // "Find anything" leaves out what is switched off by itself (ToolShellTest).
         'find',
+        // Setup guides leave out the features that are switched off.
+        'guides.*',
         // Refunds, disconnecting a calendar and calendar links of bookings already made keep working.
         'calendar.payments.webhook', 'calendar.payments.retry-refund', 'calendar.feed', 'calendar.connections.destroy',
         // Parts used by several screens of a site.

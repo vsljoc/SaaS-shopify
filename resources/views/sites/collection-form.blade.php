@@ -51,6 +51,7 @@
     @endif
 
     <div data-job-page="{{ $editing ? $collection['name'] : 'Add a collection' }}" data-job-note="{{ $editing ? '/collections/'.$collection['slug'] : 'Products you pick by hand, in the order you like' }}" @if ($editing) data-job-edit @else data-then="It joins your collections|Published collections open at their address at once, drafts stay private" @endif>
+    <x-pages :of="['basics' => 'Name and address', 'products' => 'Products', 'search' => 'Search engines', 'shown' => 'Visibility and picture']" />
     <form class="cat-form" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
           action="{{ $editing ? route('sites.collections.update', [$site->id, $collection['id']]) : route('sites.collections.store', $site->id) }}">
         @csrf
@@ -58,7 +59,7 @@
         <input type="hidden" name="products_sent" value="1">
         <div class="form-split">
             <div class="form-split__main">
-                <section class="panel" aria-labelledby="k-basics" data-step="Name and address">
+                <section data-page="basics" class="panel" aria-labelledby="k-basics" data-step="Name and address">
                     <div class="panel__head" data-job-hide><h2 id="k-basics">Details</h2></div>
                     <div class="panel__body">
                         <div class="field">
@@ -81,7 +82,7 @@
                         </div>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="k-products" id="k-products-panel" data-step="Products">
+                <section data-page="products" class="panel" aria-labelledby="k-products" id="k-products-panel" data-step="Products">
                     <div class="panel__head"><h2 id="k-products" data-job-hide>Products</h2><span class="cat-note" data-picker-count>{{ count($products) }} {{ \Illuminate\Support\Str::plural('product', count($products)) }}</span></div>
                     <div class="panel__body" data-product-picker data-search-url="{{ route('sites.editor.products', $site->id) }}" data-max="{{ \App\Http\Requests\Catalogue\SiteCollectionRequest::MAX_PRODUCTS }}">
                         @if ($productErrors)<p class="error">{{ $productErrors[0] }}</p>@endif
@@ -120,7 +121,7 @@
                         </template>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="k-seo" data-step="Search engines (optional)">
+                <section data-page="search" class="panel" aria-labelledby="k-seo" data-step="Search engines (optional)">
                     <div class="panel__head" data-job-hide><h2 id="k-seo">Search engines</h2></div>
                     <div class="panel__body">
                         <p class="hint">How the page shows in Google. Leave empty to use the name and description.</p>
@@ -139,7 +140,7 @@
                     </div>
                 </section>
             </div>
-            <div class="form-split__side stack" data-step="Visibility and picture">
+            <div data-page="shown" class="form-split__side stack" data-step="Visibility and picture">
                 <section class="panel" aria-labelledby="k-status">
                     <div class="panel__head" data-job-hide><h2 id="k-status">Visibility</h2></div>
                     <div class="panel__body">
@@ -173,7 +174,7 @@
     </form>
 
     @if ($editing)
-        <form class="cat-danger" method="POST" action="{{ route('sites.collections.destroy', [$site->id, $collection['id']]) }}"
+        <form data-page="shown" class="cat-danger" method="POST" action="{{ route('sites.collections.destroy', [$site->id, $collection['id']]) }}"
               data-confirm="Its page stops working. Its products stay in your shop." data-confirm-danger data-confirm-title="Delete {{ $collection['name'] }}?" data-confirm-ok-label="Delete collection">
             @csrf
             @method('DELETE')

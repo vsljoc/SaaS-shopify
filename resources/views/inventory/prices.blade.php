@@ -26,7 +26,7 @@
             @php([$colour, $words] = $c->priceState())
             <li class="cal-row">
                 <div class="cal-row__what">
-                    <a class="cal-row__title" href="{{ route('inventory.prices.show', $c->id) }}">{{ $c->name }}</a>
+                    <x-open class="cal-row__title" href="{{ route('inventory.prices.show', $c->id) }}">{{ $c->name }}</x-open>
                     <span class="hint">{{ $c->price_rule === null ? 'It keeps the prices it has.' : \App\Services\Inventory\PriceRule::of($c)->words(\App\Services\Inventory\PriceBook::currency($c)) }}</span>
                     @if ($c->price_error)<span class="error">{{ $c->price_error }}</span>@endif
                 </div>
@@ -50,7 +50,7 @@
             <a href="{{ $url($key) }}" @if ($filters['show'] === $key) aria-current="true" @endif>{{ $label }} <span>{{ number_format($counts[$key ?: 'all']) }}</span></a>
         @endforeach
     </nav>
-    <form method="GET" class="inv-filters" role="search" aria-label="Find a product">
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a product" data-filters>
         <input type="hidden" name="workspace" value="{{ $workspace->id }}">@if ($filters['show'])<input type="hidden" name="show" value="{{ $filters['show'] }}">@endif
         <div class="field"><label class="sr-only" for="pr-q">Search</label><input class="input" type="search" id="pr-q" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Name or SKU"></div>
         <button class="btn btn--secondary">Search</button>
@@ -66,7 +66,7 @@
         @foreach ($items as $item)
             @php($cost = $item->costMinor())
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</a><span>{{ $item->sku }}@if ($item->is_bundle) · bundle @endif</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</x-open><span>{{ $item->sku }}@if ($item->is_bundle) · bundle @endif</span></div></div></td>
                 <td class="r" data-label="Costs you">{{ $cost === null ? '—' : $money($cost, $item->currency) }}</td>
                 <td class="r" data-label="Your price">
                     <form class="inv-count" method="POST" action="{{ route('inventory.prices.item', $item->id) }}">@csrf

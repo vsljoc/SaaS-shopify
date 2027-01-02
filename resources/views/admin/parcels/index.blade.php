@@ -21,7 +21,7 @@
 <thead><tr><th scope="col">Order</th><th scope="col">Sent</th><th scope="col">Courier</th><th scope="col">To</th><th scope="col">Status</th><th scope="col" class="r">Collect</th><th scope="col"><span class="sr-only">Refresh</span></th></tr></thead><tbody>
 @foreach ($parcels as $p)
 @php([$colour, $words] = $p->badge())
-<tr id="parcel-{{ $p->id }}"><td data-label="Order"><a class="row-link nowrap" href="{{ route('admin.parcels.show', [$tenant->id, $p->uid]) }}">{{ $p->order_number }}</a></td>
+<tr id="parcel-{{ $p->id }}"><td data-label="Order"><x-open class="nowrap" href="{{ route('admin.parcels.show', [$tenant->id, $p->uid]) }}">{{ $p->order_number }}</x-open></td>
 <td data-label="Sent">{{ $p->created_at->local()->format('j M, H:i') }}</td>
 <td data-label="Courier">{{ $p->courierLabel() }}<div class="hint num">{{ $p->awb ?: 'No number yet' }}</div></td>
 <td data-label="To">{{ $p->city }}<div class="hint num">{{ $p->pincode }}</div></td>

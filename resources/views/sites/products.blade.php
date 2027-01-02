@@ -47,7 +47,7 @@
     @endif
 
     @if ($all > 0)
-        <form class="cat-filters" method="get" action="{{ route('sites.products', $site->id) }}" role="search" aria-label="Find products">
+        <form class="cat-filters" method="get" action="{{ route('sites.products', $site->id) }}" role="search" aria-label="Find products" data-filters>
             <div class="field cat-filters__search">
                 <label class="label" for="q">Search</label>
                 <div class="cat-filters__box"><x-icon name="search" /><input class="input" type="search" id="q" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Name, SKU or tag" autocomplete="off"></div>
@@ -114,7 +114,7 @@
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
                                 <div>
-                                    <a class="row-link" href="{{ route('sites.products.edit', [$site->id, $product['id']]) }}" data-job-link>{{ $product['name'] }}</a>
+                                    <x-open href="{{ route('sites.products.edit', [$site->id, $product['id']]) }}">{{ $product['name'] }}</x-open>
                                     <span>/products/{{ $product['slug'] }}@unless($product['thumb']) · no picture @endunless</span>
                                     @if ($product['category'])<span class="cat-path">{{ $product['category'] }}</span>@endif
                                 </div>
@@ -147,30 +147,7 @@
             </table>
         </div>
 
-        @if ($list['last_page'] > 1)
-            <nav class="cat-pages" aria-label="Pages">
-                <span>Page {{ $list['page'] }} of {{ $list['last_page'] }}</span>
-                <div>
-                    @if ($list['page'] > 1)
-                        <a href="{{ $pageUrl($list['page'] - 1) }}" rel="prev"><x-catalogue-icon name="left" /><span class="sr-only">Previous page</span></a>
-                    @endif
-                    @foreach (range(1, $list['last_page']) as $n)
-                        @if ($n === 1 || $n === $list['last_page'] || abs($n - $list['page']) <= 2)
-                            @if ($n === $list['page'])
-                                <span aria-current="page"><span class="sr-only">Page </span>{{ $n }}</span>
-                            @else
-                                <a class="cat-pages__num" href="{{ $pageUrl($n) }}"><span class="sr-only">Page </span>{{ $n }}</a>
-                            @endif
-                        @elseif (abs($n - $list['page']) === 3)
-                            <span class="cat-pages__gap cat-pages__num" aria-hidden="true">…</span>
-                        @endif
-                    @endforeach
-                    @if ($list['page'] < $list['last_page'])
-                        <a href="{{ $pageUrl($list['page'] + 1) }}" rel="next"><x-catalogue-icon name="right" /><span class="sr-only">Next page</span></a>
-                    @endif
-                </div>
-            </nav>
-        @endif
+        {{ $list['pager']->links() }}
     @elseif ($all > 0)
         <div class="empty empty--row">
             <h2>No products match</h2>

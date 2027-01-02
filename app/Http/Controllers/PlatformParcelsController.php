@@ -70,7 +70,7 @@ final class PlatformParcelsController extends Controller
             ->when(ctype_digit((string) $r->query('person')), fn ($q) => $q->where('payer_id', (int) $r->query('person')));
 
         return view('platform.parcels.index', ['find' => $find, 'store' => $store, 'person' => ctype_digit((string) $r->query('person')) ? User::query()->find((int) $r->query('person')) : null,
-            'counts' => ParcelFinder::groups(ParcelFinder::apply($within(), $find, false)), 'parcels' => ParcelFinder::apply($within()->with('site'), $find)->orderByDesc('id')->paginate(40)->withQueryString()]);
+            'counts' => ParcelFinder::groups(ParcelFinder::apply($within(), $find, false)), 'parcels' => ParcelFinder::apply($within()->with('site'), $find)->orderByDesc('id')->paginate(10)->withQueryString()]);
     }
 
     /** One parcel with its whole log, also the days its seller no longer sees. */
@@ -90,7 +90,7 @@ final class PlatformParcelsController extends Controller
             ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->whereRaw("lower(name) like ? escape '!'", [Like::has(mb_strtolower($q))])->orWhereRaw("lower(email) like ? escape '!'", [Like::has(mb_strtolower($q))])))
             ->when($show === 'own', fn ($w) => $w->whereIn('id', $db->table('ship_terms')->where(fn ($t) => $t->whereNotNull('prepaid_minor')->orWhereNotNull('cod_minor')->orWhereNotNull('ours_percent')->orWhereNotNull('ours_fixed_minor')->orWhere('credit_minor', '>', 0))->select('user_id')))
             ->when($show === 'blocked', fn ($w) => $w->whereIn('id', $db->table('ship_terms')->where('blocked', true)->select('user_id')))
-            ->orderByDesc('id')->paginate(30)->withQueryString();
+            ->orderByDesc('id')->paginate(10)->withQueryString();
         $ids = $users->pluck('id');
 
         return view('platform.parcels.people', ['people' => $users, 'q' => $q, 'show' => $show, 'terms' => $ids->mapWithKeys(fn (int $id): array => [$id => $this->fees->of($id)]),

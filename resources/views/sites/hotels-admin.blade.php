@@ -22,7 +22,8 @@
         <div class="alert alert--bad" role="alert"><x-icon name="alert" /><span><strong>Not saved.</strong> {{ implode(' ', $errors->all()) }}</span></div>
     @endif
 
-    <section class="sheet cal-sheet" aria-labelledby="booking-title">
+    <x-pages :of="['requests' => 'Booking requests', 'rooms' => 'Locations and rooms', 'home' => 'Home page', 'colours' => 'Colours']" />
+    <section data-page="requests" class="sheet cal-sheet" aria-labelledby="booking-title">
         <div class="cal-head"><h2 id="booking-title">Booking requests</h2><span class="hint">{{ $waiting->count() }} waiting for you</span></div>
         @if ($bookings->isEmpty())
             <p class="cal-empty">No booking requests yet. A guest's request waits here until you approve it.</p>
@@ -54,7 +55,7 @@
         @endif
     </section>
 
-    <section class="sheet cal-sheet" aria-labelledby="home-title">
+    <section data-page="home" class="sheet cal-sheet" aria-labelledby="home-title">
         <div class="cal-head"><h2 id="home-title">Home page</h2><span class="hint">{{ $ownHome ? 'Your own page' : 'Ready-made' }}</span></div>
         <p class="hint">The ready-made page lists your locations and rooms with a booking form. With your own page you decide what is on it, in Design; link to <strong>/stays</strong>, where your rooms and the booking form always are.</p>
         <form method="POST" action="{{ route('sites.hotels.home', $site->id) }}">@csrf @method('PUT')
@@ -65,7 +66,7 @@
 
 
     @foreach ($locations as $location)
-        <section class="sheet cal-sheet" aria-labelledby="location-title-{{ $location->id }}">
+        <section data-page="rooms" class="sheet cal-sheet" aria-labelledby="location-title-{{ $location->id }}">
             <div class="cal-head">
                 <h2 id="location-title-{{ $location->id }}">{{ $location->name }} · {{ $location->city }}</h2>
                 <span class="cal-tags">@unless ($location->active)<span class="badge badge--plain">Hidden</span>@endunless<a class="btn btn--secondary btn--sm" href="#location-{{ $location->id }}">Edit location</a></span>
@@ -120,10 +121,10 @@
         @endforeach
     @endforeach
     @if ($locations->isEmpty())
-        <section class="sheet cal-sheet"><p class="cal-empty">No location yet. <a class="link" href="#new-location">Add your first one</a>, then its room types.</p></section>
+        <section data-page="rooms" class="sheet cal-sheet"><p class="cal-empty">No location yet. <a class="link" href="#new-location">Add your first one</a>, then its room types.</p></section>
     @endif
 
-    <section class="sheet cal-sheet" aria-labelledby="palette-title">
+    <section data-page="colours" class="sheet cal-sheet" aria-labelledby="palette-title">
         <h2 id="palette-title">Hotel colours</h2>
         <form class="cal-inline" method="POST" action="{{ route('sites.hotels.palette', $site->id) }}">
             @csrf @method('PUT')

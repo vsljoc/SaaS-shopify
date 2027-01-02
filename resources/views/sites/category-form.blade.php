@@ -60,13 +60,14 @@
     @endif
 
     <div data-job-page="{{ $editing ? $category['name'] : 'Add a category' }}" data-job-note="{{ $editing ? 'Its page, its place and its pictures' : 'A page of its own in your shop' }}" @if ($editing) data-job-edit @else data-then="Its page opens in your shop|You tick it on the products that belong in it" @endif>
+    <x-pages :of="['basics' => 'Name and place', 'pictures' => 'Pictures', 'search' => 'Search engines', 'shown' => 'Where it shows']" />
     <form class="cat-form" method="POST" enctype="multipart/form-data" novalidate data-dirty-guard
           action="{{ $editing ? route('sites.categories.update', [$site->id, $category['id']]) : route('sites.categories.store', $site->id) }}">
         @csrf
         @if ($editing) @method('PUT') @endif
         <div class="form-split">
             <div class="form-split__main">
-                <div class="stack" data-step="Name and place">
+                <div data-page="basics" class="stack" data-step="Name and place">
                 <section class="panel" aria-labelledby="c-basics">
                     <div class="panel__head" data-job-hide><h2 id="c-basics">Details</h2></div>
                     <div class="panel__body">
@@ -114,7 +115,7 @@
                     </div>
                 </section>
                 </div>
-                <section class="panel" aria-labelledby="c-pics" data-step="Pictures (optional)">
+                <section data-page="pictures" class="panel" aria-labelledby="c-pics" data-step="Pictures (optional)">
                     <div class="panel__head" data-job-hide><h2 id="c-pics">Pictures</h2></div>
                     <div class="panel__body">
                         <div class="field">
@@ -131,7 +132,7 @@
                         </div>
                     </div>
                 </section>
-                <section class="panel" aria-labelledby="c-seo" data-step="Search engines (optional)">
+                <section data-page="search" class="panel" aria-labelledby="c-seo" data-step="Search engines (optional)">
                     <div class="panel__head" data-job-hide><h2 id="c-seo">Search engines</h2></div>
                     <div class="panel__body">
                         <p class="hint">How the page shows in Google. Leave empty to use the name and tagline.</p>
@@ -151,7 +152,7 @@
                 </section>
             </div>
             <div class="form-split__side">
-                <section class="panel" aria-labelledby="c-show" data-step="Where it shows">
+                <section data-page="shown" class="panel" aria-labelledby="c-show" data-step="Where it shows">
                     <div class="panel__head" data-job-hide><h2 id="c-show">Visibility</h2></div>
                     <div class="panel__body">
                         <div class="switch-row">
@@ -181,13 +182,13 @@
 
     @if ($editing)
         @if ($found['children'] > 0)
-            <div class="cat-danger" id="delete-zone">
+            <div data-page="shown" class="cat-danger" id="delete-zone">
                 <h2>Delete this category</h2>
                 <p>{{ $category['name'] }} has {{ $found['children'] }} {{ \Illuminate\Support\Str::plural('sub-category', $found['children']) }}. Move {{ $found['children'] === 1 ? 'it' : 'them' }} under another parent or delete {{ $found['children'] === 1 ? 'it' : 'them' }} first.</p>
                 <div class="form-actions" data-job-keep><button class="btn btn--danger" type="button" disabled><x-icon name="trash" />Delete category</button></div>
             </div>
         @else
-            <form class="cat-danger" id="delete-zone" method="POST" action="{{ route('sites.categories.destroy', [$site->id, $category['id']]) }}"
+            <form data-page="shown" class="cat-danger" id="delete-zone" method="POST" action="{{ route('sites.categories.destroy', [$site->id, $category['id']]) }}"
                   data-confirm="Its page stops working.{{ $found['products'] > 0 ? ' Its '.$found['products'].' '.\Illuminate\Support\Str::plural('product', $found['products']).' stay in your shop.' : '' }}" data-confirm-danger data-confirm-title="Delete {{ $category['name'] }}?" data-confirm-ok-label="Delete category">
                 @csrf
                 @method('DELETE')

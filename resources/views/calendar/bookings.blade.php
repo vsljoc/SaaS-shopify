@@ -21,7 +21,7 @@
             <li class="cal-row">
                 <div class="cal-row__when"><strong>{{ $start->format('D j M') }}</strong><span>{{ $start->format('H:i') }}–{{ $b->ends_at->setTimezone($timezone)->format('H:i') }}</span></div>
                 <div class="cal-row__what">
-                    <a class="cal-row__title" href="{{ route('calendar.bookings.show', ['booking' => $b->id]) }}">{{ $b->title }}</a>
+                    <x-open class="cal-row__title" href="{{ route('calendar.bookings.show', ['booking' => $b->id]) }}">{{ $b->title }}</x-open>
                     <span class="hint">
                         @if ($b->activeAttendees->count() === 1){{ $b->activeAttendees->first()->name }} · {{ $b->activeAttendees->first()->email }}
                         @else{{ $b->activeAttendees->count() }} people booked @endif

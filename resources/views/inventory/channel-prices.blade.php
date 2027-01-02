@@ -79,7 +79,7 @@
 </section>
 <section class="sheet cal-sheet" style="margin-top:20px">
     <h2>Your prices there</h2>
-    <form method="GET" class="inv-filters" role="search" aria-label="Find a product"><div class="field"><label class="sr-only" for="pf-q">Search</label><input class="input" type="search" id="pf-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button></form>
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a product" data-filters><div class="field"><label class="sr-only" for="pf-q">Search</label><input class="input" type="search" id="pf-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button></form>
     @if ($items->isEmpty())<p class="cal-empty">No product matches.</p>@else
     <table class="table table--stack inv-table">
         <caption class="sr-only">Your products and their prices at {{ $channel->name }}</caption>
@@ -90,7 +90,7 @@
                 $there = Prices::there($channel, $item);
                 $cost = $item->costMinor();
             @endphp
-            <tr><td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</a><span>{{ $item->sku }}</span></div></div></td>
+            <tr><td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $item->id) }}">{{ $item->name }}</x-open><span>{{ $item->sku }}</span></div></div></td>
                 <td class="r" data-label="Costs you">{{ $cost === null ? '—' : $money($cost, $item->currency) }}</td>
                 <td class="r" data-label="Your price">{{ $item->price_minor === null ? 'None yet' : $money($item->price_minor, $item->currency) }}</td>
                 <td class="r" data-label="At {{ $channel->name }}"><strong>{{ $there === null ? '—' : $money($there, $currency) }}</strong>@if ($there !== null && $cost !== null && $there < $rule->convert($cost, $item->currency, $currency))<div class="error">Below your cost</div>@endif</td></tr>
@@ -114,7 +114,7 @@
         @endforeach
     </nav>
     @endif
-    <form method="GET" class="inv-filters" role="search" aria-label="Find a listing"><input type="hidden" name="show" value="{{ $show }}"><div class="field"><label class="sr-only" for="pl-q">Search</label><input class="input" type="search" id="pl-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button></form>
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a listing" data-filters><input type="hidden" name="show" value="{{ $show }}"><div class="field"><label class="sr-only" for="pl-q">Search</label><input class="input" type="search" id="pl-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button></form>
     @if ($listings->isEmpty())
         <p class="cal-empty">Nothing here.</p>
     @else
@@ -136,7 +136,7 @@
                 $named = $l->title ?: $l->sku;
             @endphp
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $l->item_id) }}">{{ $named }}</a><span>{{ $l->sku ?: 'No SKU' }}@if ($cost !== null) · costs you {{ $money($cost, $l->item->currency) }}@endif</span>@if ($l->price_error)<span class="error">{{ $l->price_error }}</span>@endif</div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $l->item_id) }}">{{ $named }}</x-open><span>{{ $l->sku ?: 'No SKU' }}@if ($cost !== null) · costs you {{ $money($cost, $l->item->currency) }}@endif</span>@if ($l->price_error)<span class="error">{{ $l->price_error }}</span>@endif</div></div></td>
                 <td class="r" data-label="Your price">{{ $l->item?->price_minor === null ? '—' : $money($l->item->price_minor, $l->item->currency) }}</td>
                 <td class="r" data-label="Shown there">{{ $l->price_minor === null ? '—' : $money($l->price_minor, $in) }}@if (($l->meta['sale'] ?? 0) > 0)<div class="hint">on sale for {{ $money((int) $l->meta['sale'], $in) }}</div>@endif @if (($l->meta['mrp'] ?? 0) > 0)<div class="hint">MRP {{ $money((int) $l->meta['mrp'], $in) }}</div>@endif</td>
                 @if ($ruled)

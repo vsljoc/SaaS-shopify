@@ -21,10 +21,10 @@ class StoreOrderService
     public function __construct(private readonly StoreOrderRepository $orders) {}
 
     /** $page null: the one in the address of this request. */
-    public function overview(User $actor, Tenant $site, ?string $status, ?int $page = null): array
+    public function overview(User $actor, Tenant $site, string|array|null $status, ?int $page = null, array $filters = [], int $perPage = 20): array
     {
         $this->authorize($actor, $site);
-        $overview = $this->orders->overview($site, $status, page: $page);
+        $overview = $this->orders->overview($site, $status, $perPage, $page, $filters);
         $overview['openOrders'] = array_sum(array_intersect_key($overview['counts'], array_flip(Order::openStatuses())));
         $overview['setup'] = $overview['counts'] === [] ? $this->orders->setup($site) : null;
 

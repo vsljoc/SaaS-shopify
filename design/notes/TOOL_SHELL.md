@@ -20,6 +20,14 @@ server is asked before anything is saved.
 ## Adding something
 
 - **A screen:** add it to `Screens`. With a tool of `ToolCatalog` it leaves the menu when that tool is off.
+- **A setup guide:** an entry in `app/Platform/Guides.php` under the key of its screen: title, what to have ready, and
+  steps with a link and a fact. `app/Services/SetupGuides.php` reads the facts from the real data, so a step ticks itself.
+- **A list:** ten rows, `<x-filters>` on top, `{{ $rows->links() }}` below, and `<x-open>` for the name of a record: its
+  page opens in a new tab, and the list reads itself again after something was saved there. A short list that is not
+  paged by the server gets `data-short="Find a …"`: the browser then shows ten rows with a search.
+- **A long screen:** `<x-pages :of="['who' => 'Who delivers', …]" />` and `data-page="who"` on each part. One form may
+  reach over all of them. A tab without a part on the screen leaves by itself; one that depends on a right must still
+  be left out in Blade. `<x-overview>` as first page says what is set now.
 - **A job:** `<section id="new-room" data-job="Add a room"><form>…</form></section>` and a link to `#new-room`.
   A page of its own opens from the side with `data-job-link` on the link and `data-job-page` on that page. Parts with
   `data-step="Name"` open one after the other and end with "Check and confirm". Without scripts it is a normal page.

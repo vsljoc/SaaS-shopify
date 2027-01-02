@@ -63,10 +63,11 @@
         </div>
     @endif
 
+    <x-pages :of="['rates' => 'Rates per order', 'cod' => 'Cash on delivery', 'time' => 'Delivery estimate']" />
     <form method="POST" action="{{ route('platform.shipping') }}" data-dirty-guard novalidate>
         @csrf @method('PUT')
         <div class="settings">
-            <section class="settings__row" aria-labelledby="rates-h">
+            <section data-page="rates" class="settings__row" aria-labelledby="rates-h">
                 <div class="settings__label">
                     <h2 id="rates-h">Rates per order</h2>
                     <p>In rupees. The store's own state comes from its shipping settings.</p>
@@ -87,7 +88,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="cod-h">
+            <section data-page="cod" class="settings__row" aria-labelledby="cod-h">
                 <div class="settings__label">
                     <h2 id="cod-h">Cash on delivery</h2>
                     <p>What the courier charges to collect cash, passed on to the shopper on Studio shipping.</p>
@@ -102,7 +103,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="eta-h">
+            <section data-page="time" class="settings__row" aria-labelledby="eta-h">
                 <div class="settings__label">
                     <h2 id="eta-h">Delivery estimate</h2>
                     <p>Shown to shoppers at checkout and on their order page.</p>

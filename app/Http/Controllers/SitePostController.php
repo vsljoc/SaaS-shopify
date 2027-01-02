@@ -21,7 +21,10 @@ final class SitePostController extends Controller
     {
         $site = Tenant::query()->findOrFail($tenantId);
 
-        return view('sites.posts', ['site' => $site, 'posts' => $this->posts->list($request->user(), $site)]);
+        $search = mb_substr(trim($request->string('q')->toString()), 0, 100);
+        $state = in_array($request->query('state'), ['live', 'waiting', 'draft'], true) ? $request->query('state') : '';
+
+        return view('sites.posts', ['site' => $site, 'search' => $search, 'state' => $state, 'posts' => $this->posts->list($request->user(), $site, $search, $state)]);
     }
 
     public function create(Request $request, string $tenantId): View

@@ -22,11 +22,11 @@
         <a class="btn" href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Connect a store or marketplace</a>
     </div>
 @else
-<form method="GET" class="inv-filters" aria-label="Choose what to show">
+<form method="GET" class="inv-filters" aria-label="Choose what to show" data-filters>
     <input type="hidden" name="workspace" value="{{ $workspace->id }}">@if ($filters['sort'] !== 'value')<input type="hidden" name="sort" value="{{ $filters['sort'] }}">@endif
-    <div class="field field--short"><label class="label" for="an-period">Period</label><select class="select" id="an-period" name="period" data-autosubmit>@foreach (SalesReport::PERIODS as $key => $label)<option value="{{ $key }}" @selected($filters['period'] === $key)>{{ $label }}</option>@endforeach</select></div>
-    <div class="field field--short"><label class="label" for="an-channel">Store or marketplace</label><select class="select" id="an-channel" name="channel" data-autosubmit><option value="">All of them</option>@foreach ($channels as $id => $name)<option value="{{ $id }}" @selected((int) $filters['channel'] === $id)>{{ $name }}</option>@endforeach</select></div>
-    @if (count($currencies) > 1)<div class="field field--short"><label class="label" for="an-currency">Orders in</label><select class="select" id="an-currency" name="currency" data-autosubmit>@foreach ($currencies as $currency)<option @selected($filters['currency'] === $currency)>{{ $currency }}</option>@endforeach</select></div>@endif
+    <div class="field field--short"><label class="label" for="an-period">Period</label><select class="select" id="an-period" name="period">@foreach (SalesReport::PERIODS as $key => $label)<option value="{{ $key }}" @selected($filters['period'] === $key)>{{ $label }}</option>@endforeach</select></div>
+    <div class="field field--short"><label class="label" for="an-channel">Store or marketplace</label><select class="select" id="an-channel" name="channel"><option value="">All of them</option>@foreach ($channels as $id => $name)<option value="{{ $id }}" @selected((int) $filters['channel'] === $id)>{{ $name }}</option>@endforeach</select></div>
+    @if (count($currencies) > 1)<div class="field field--short"><label class="label" for="an-currency">Orders in</label><select class="select" id="an-currency" name="currency">@foreach ($currencies as $currency)<option @selected($filters['currency'] === $currency)>{{ $currency }}</option>@endforeach</select></div>@endif
     <noscript><button class="btn btn--secondary">Show</button></noscript>
     @if ($totals->pieces + $totals->back + $totals->undone > 0)@include('inventory.partials.downloads', ['to' => 'inventory.analytics.export', 'with' => $base])@endif
 </form>
@@ -34,7 +34,8 @@
 @if ($totals->pieces + $totals->back + $totals->undone === 0)
     <p class="cal-empty">Nothing was sold in the {{ $period }}{{ $filters['channel'] ? ' here' : '' }}. @if ($filters['period'] !== '12m')<a href="{{ route('inventory.analytics', ['period' => '12m'] + $base) }}">Look at the last 12 months</a>@endif</p>
 @else
-<section class="cal-stats" aria-label="Totals of the {{ $period }}">
+<x-pages :of="['overview' => 'Overview', 'where' => 'Where it sells', 'products' => 'What sells']" />
+<section data-page="overview" class="cal-stats" aria-label="Totals of the {{ $period }}">
     <div class="sheet cal-stat"><span>Sales</span><strong>{{ $round($totals->value) }}</strong>@if ($before)<small>{{ $change(SalesReport::change($totals->value, $before->value)) ?: 'Nothing before that' }}</small>@endif</div>
     <div class="sheet cal-stat"><span>Pieces sold</span><strong>{{ number_format($totals->pieces) }}</strong><small>in {{ number_format($totals->orders) }} {{ Str::plural('order', $totals->orders) }}</small></div>
     <div class="sheet cal-stat"><span>Profit</span>
@@ -51,7 +52,7 @@
 @php($top = \App\Support\ChartScale::top(max(array_column($days, $measure)), $measure === 'value' ? 100 : 1))
 @php($say = static fn (int $n): string => $measure === 'value' ? Money::short($n, $filters['currency']) : number_format($n))
 @php($step = ['7d' => 1, '30d' => 7, '13w' => 3, '12m' => 1][$filters['period']])
-<section class="sheet cal-sheet">
+<section data-page="overview" class="sheet cal-sheet">
     <h2>{{ $measure === 'value' ? 'Sales' : 'Pieces sold' }} {{ ['7d' => 'by day', '30d' => 'by day', '13w' => 'by week', '12m' => 'by month'][$filters['period']] }}</h2>
     <figure class="inv-chart">
         <div class="inv-chart__plot">
@@ -74,7 +75,7 @@
     </details>
 </section>
 
-<section class="sheet cal-sheet">
+<section data-page="where" class="sheet cal-sheet">
     <h2>Where it sells</h2>
     <table class="table table--stack inv-table inv-where-table">
         <caption class="sr-only">Sales of each store and marketplace in the {{ $period }}</caption>
@@ -97,7 +98,7 @@
     </table>
 </section>
 
-<section class="sheet cal-sheet" id="products">
+<section data-page="products" class="sheet cal-sheet" id="products">
     <h2>What sells</h2>
     <nav class="inv-pills" aria-label="Order the products by">
         @foreach (SalesReport::SORTS as $key => $label)<a href="{{ route('inventory.analytics', $base + array_filter(['sort' => $key === 'value' ? null : $key])) }}#products" @if ($filters['sort'] === $key) aria-current="true" @endif>{{ $label }}</a>@endforeach
@@ -111,7 +112,7 @@
         <tbody>
         @foreach ($products as $row)
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $row->item_id) }}">{{ $row->name }}</a><span>{{ $row->sku }}@if ($row->archived_at) · archived @endif</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $row->item_id) }}">{{ $row->name }}</x-open><span>{{ $row->sku }}@if ($row->archived_at) · archived @endif</span></div></div></td>
                 <td data-label="Where"><span class="inv-where">@forelse ($row->where as $w)<a href="{{ route('inventory.analytics', ['channel' => $w['id']] + $base) }}">{{ $w['name'] }}&nbsp;<strong>{{ number_format($w['pieces']) }}</strong></a>@empty<span class="hint">All sent back</span>@endforelse</span></td>
                 <td class="r" data-label="Pieces">{{ number_format($row->pieces) }}</td>
                 <td class="r" data-label="Sales">{{ $round($row->value) }}</td>

@@ -12,8 +12,9 @@
     };
 @endphp
 <div class="page-head"><div><h1>Business details</h1><p>Who runs this {{ $store ? 'store' : 'site' }}. Buyers, payment gateways and the law want to know.</p></div></div>
+<x-pages :of="['who' => 'Who you are', 'zone' => 'Time zone', 'gst' => 'GST', 'returns' => 'Returns and delivery', 'legal' => 'Legal pages']" />
 <form class="settings" method="POST" action="{{ route('sites.business.update', $site->id) }}" data-dirty-guard novalidate>@csrf @method('PUT')
-    <section class="settings__row" aria-labelledby="who-h">
+    <section data-page="who" class="settings__row" aria-labelledby="who-h">
         <div class="settings__label"><h2 id="who-h">Who you are</h2><p>Shown on your legal pages{{ $store ? ' and invoices' : '' }}.</p></div>
         <div class="settings__panel">
             @foreach ([
@@ -29,14 +30,14 @@
         </div>
     </section>
 
-    <section class="settings__row" aria-labelledby="zone-h">
+    <section data-page="zone" class="settings__row" aria-labelledby="zone-h">
         <div class="settings__label"><h2 id="zone-h">Time zone</h2><p>Times of orders, messages and changes are shown in it.</p></div>
         <div class="settings__panel"><div class="field"><label class="label" for="b-zone">Time zone</label>
             <select class="select" id="b-zone" name="timezone">@foreach (\DateTimeZone::listIdentifiers() as $z)<option @selected(old('timezone', $zone) === $z)>{{ $z }}</option>@endforeach</select>@error('timezone')<p class="error">{{ $message }}</p>@enderror</div></div>
     </section>
 
     @if ($store)
-    <section class="settings__row" aria-labelledby="gst-h">
+    <section data-page="gst" class="settings__row" aria-labelledby="gst-h">
         <div class="settings__label"><h2 id="gst-h">GST</h2><p>Your prices include GST. When it is on, orders show how much of the price is tax and you get GST invoices. Ask your accountant which rate each product has.</p></div>
         <div class="settings__panel">
             <label class="check"><input type="hidden" name="gst_on" value="0"><input type="checkbox" name="gst_on" value="1" @checked(old('gst_on', $who['gst_on']))> <span>I am registered for GST</span></label>
@@ -45,7 +46,7 @@
         </div>
     </section>
 
-    <section class="settings__row" aria-labelledby="ret-h">
+    <section data-page="returns" class="settings__row" aria-labelledby="ret-h">
         <div class="settings__label"><h2 id="ret-h">Returns and delivery</h2><p>Your refund and delivery pages promise this.</p></div>
         <div class="settings__panel">
             <div class="field-row">
@@ -59,7 +60,7 @@
     </section>
     @endif
 
-    <section class="settings__row" aria-labelledby="legal-h">
+    <section data-page="legal" class="settings__row" aria-labelledby="legal-h">
         <div class="settings__label"><h2 id="legal-h">Legal pages</h2><p>Payment gateways look for these before they approve {{ $store ? 'a store' : 'a website' }}. They are linked in your footer. A page you publish in Design at the same address is shown instead. Read them, and have a lawyer check them if you can.</p></div>
         <div class="settings__panel"><ul class="list-rows" role="list">
             @foreach ($pages as $slug => $title)

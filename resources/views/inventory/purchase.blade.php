@@ -48,7 +48,7 @@
         <tbody>
         @foreach ($purchase->lines as $l)
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</a><span>{{ $l->item->sku }}</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</x-open><span>{{ $l->item->sku }}</span></div></div></td>
                 <td class="r" data-label="Ordered">{{ number_format($l->pieces) }}</td>
                 <td class="r" data-label="Arrived">{{ number_format($l->received) }}@if ($l->left() > 0 && $l->received > 0)<div class="hint">{{ number_format($l->left()) }} to come</div>@endif</td>
                 <td class="r" data-label="Price of one">{{ $l->unit_cost_minor === null ? '–' : Money::format($l->unit_cost_minor, $purchase->currency) }}</td>

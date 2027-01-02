@@ -7,13 +7,13 @@
 @if ($channels->isNotEmpty())
 <section class="sheet cal-sheet">
     <h2>Connected</h2>
-    <ul class="cal-list">
+    <ul class="cal-list" data-short="Find a store or marketplace">
     @foreach ($channels as $channel)
         @php($on = $sync->allowed($channel->kind, auth()->user()))
         @php([$colour, $words] = $on && $sync->runs($channel) ? $channel->state() : ['', 'Not available right now'])
         <li class="cal-row">
             <div class="cal-row__what">
-                @if ($on)<a class="cal-row__title" href="{{ route('inventory.channels.show', $channel->id) }}">{{ $channel->name }}</a>@else<strong>{{ $channel->name }}</strong>@endif
+                @if ($on)<x-open class="cal-row__title" href="{{ route('inventory.channels.show', $channel->id) }}">{{ $channel->name }}</x-open>@else<strong>{{ $channel->name }}</strong>@endif
                 <span class="hint">{{ $channel->kindLabel() }} · {{ number_format($channel->linked_count) }} of {{ number_format($channel->listings_count) }} {{ \Illuminate\Support\Str::plural('listing', $channel->listings_count) }} linked @if ($channel->error_count) · <span class="inv-minus">{{ number_format($channel->error_count) }} with a problem</span>@endif</span>
                 @if ($on && $channel->last_error)<span class="error">{{ $channel->last_error }}</span>@endif
             </div>

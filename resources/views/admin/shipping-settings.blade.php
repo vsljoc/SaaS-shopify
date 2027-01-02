@@ -108,6 +108,26 @@
         };
     };
     $trash = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg>';
+
+    // Overview: what is saved now, one line for each small page.
+    $own = ($shipping['mode'] ?? 'own') !== 'platform';
+    $from = trim(($shipping['origin_state'] ?? '').' '.($shipping['origin_pincode'] ?? ''));
+    $slabCount = count((array) ($rates['slabs'] ?? []));
+    $extraCount = count((array) ($rates['state_extra'] ?? []));
+    $pinCount = count((array) ($shipping['pincodes']['list'] ?? []));
+    $charge = match (true) {
+        ! $own => 'Studio’s rates',
+        ($rates['type'] ?? 'flat') === 'weight' => 'By weight, '.$slabCount.' '.($slabCount === 1 ? 'slab' : 'slabs'),
+        (int) ($rates['flat_minor'] ?? 0) === 0 => 'Free for every order',
+        default => Money::format((int) $rates['flat_minor']).' an order',
+    };
+    $overview = [
+        ['who', 'Who delivers', $own ? 'My own shipping' : 'Studio shipping', 'ok', 'Set'],
+        ['from', 'Ships from', $from !== '' ? $from : 'Not entered', $from !== '' ? 'ok' : 'open', $from !== '' ? 'Set' : 'To do'],
+        ['charges', 'Charges', $charge.($own && filled($rates['free_over_minor'] ?? null) ? ', free over '.Money::format((int) $rates['free_over_minor']) : ''), 'ok', 'Set'],
+        ['extra', 'Extra by state', $own && $extraCount > 0 ? $extraCount.' '.($extraCount === 1 ? 'state' : 'states') : 'None', 'free', 'Optional'],
+        ['area', 'Delivery area and time', match ($shipping['pincodes']['mode'] ?? 'all') { 'only' => 'Only '.$pinCount.' PIN codes', 'except' => 'All of India except '.$pinCount.' PIN codes', default => 'All of India' }.(filled($shipping['eta'] ?? null) ? ', '.$shipping['eta'] : ''), 'ok', 'Set'],
+    ];
 @endphp
 
 @section('content')
@@ -132,10 +152,13 @@
         </div>
     @endif
 
+    <x-pages label="Shipping settings" :of="['overview' => 'Overview', 'who' => 'Who delivers', 'from' => 'Ships from', 'charges' => 'Charges', 'extra' => 'Extra by state', 'area' => 'Delivery area and time']" />
+    <section data-page="overview" id="overview" aria-label="Overview"><x-overview :rows="$overview" /></section>
+
     <form class="ship-form" method="POST" action="{{ route('admin.shipping-settings', $tenant->id) }}" data-dirty-guard novalidate>
         @csrf @method('PUT')
         <div class="settings">
-            <section class="settings__row" aria-labelledby="mode-h">
+            <section class="settings__row" aria-labelledby="mode-h" data-page="who" id="who">
                 <div class="settings__label">
                     <h2 id="mode-h">Who delivers</h2>
                     <p>Studio shipping uses Studio's rates and Studio arranges the courier. With your own shipping you send parcels with your courier and set the charges.</p>
@@ -152,29 +175,7 @@
                 </div>
             </section>
 
-            <section class="settings__row ship-studio" aria-labelledby="studio-h">
-                <div class="settings__label">
-                    <h2 id="studio-h">Studio rates</h2>
-                    <p>Set by Studio for every store on Studio shipping. Shoppers see the charge at checkout before they pay.</p>
-                </div>
-                <div class="settings__panel">
-                    <dl class="rate-card">
-                        @foreach ([
-                            [$within, $card('within_state_minor'), ' an order'],
-                            ['Rest of India', $card('rest_of_india_minor'), ' an order'],
-                            ['Each extra 500 g over the first 500 g', $card('extra_per_500g_minor'), ''],
-                            ['Free shipping over', $card('free_over_minor'), ''],
-                            ['Cash on delivery fee', $card('cod_fee_minor'), ''],
-                        ] as [$label, $minor, $suffix])
-                            <div><dt>{{ $label }}</dt><dd>@if ($minor === null)<span class="dash">—</span>@else{{ $cardMoney($minor) }}{{ $suffix }}@endif</dd></div>
-                        @endforeach
-                        <div><dt>Delivery estimate</dt><dd>@if (filled($card('eta'))){{ $card('eta') }}@else<span class="dash">—</span>@endif</dd></div>
-                    </dl>
-                    <p class="hint">Orders to an address in your own state pay the within-state rate.</p>
-                </div>
-            </section>
-
-            <section class="settings__row" aria-labelledby="origin-h">
+            <section class="settings__row" aria-labelledby="origin-h" data-page="from" id="from">
                 <div class="settings__label">
                     <h2 id="origin-h">Ships from</h2>
                     <p>Where parcels start. Studio shipping charges the within-state rate for orders to this state.</p>
@@ -196,7 +197,29 @@
                 </div>
             </section>
 
-            <section class="settings__row ship-own" aria-labelledby="rate-h">
+            <section class="settings__row ship-studio" aria-labelledby="studio-h" data-page="charges">
+                <div class="settings__label">
+                    <h2 id="studio-h">Studio rates</h2>
+                    <p>Set by Studio for every store on Studio shipping. Shoppers see the charge at checkout before they pay.</p>
+                </div>
+                <div class="settings__panel">
+                    <dl class="rate-card">
+                        @foreach ([
+                            [$within, $card('within_state_minor'), ' an order'],
+                            ['Rest of India', $card('rest_of_india_minor'), ' an order'],
+                            ['Each extra 500 g over the first 500 g', $card('extra_per_500g_minor'), ''],
+                            ['Free shipping over', $card('free_over_minor'), ''],
+                            ['Cash on delivery fee', $card('cod_fee_minor'), ''],
+                        ] as [$label, $minor, $suffix])
+                            <div><dt>{{ $label }}</dt><dd>@if ($minor === null)<span class="dash">—</span>@else{{ $cardMoney($minor) }}{{ $suffix }}@endif</dd></div>
+                        @endforeach
+                        <div><dt>Delivery estimate</dt><dd>@if (filled($card('eta'))){{ $card('eta') }}@else<span class="dash">—</span>@endif</dd></div>
+                    </dl>
+                    <p class="hint">Orders to an address in your own state pay the within-state rate.</p>
+                </div>
+            </section>
+
+            <section class="settings__row ship-own" aria-labelledby="rate-h" data-page="charges" id="charges">
                 <div class="settings__label">
                     <h2 id="rate-h">Shipping charge</h2>
                     <p>One price for every order, or a price by parcel weight. Order weight is the total of the products' shipping weights; a product without a weight counts as 500 g.</p>
@@ -262,7 +285,8 @@
                 </div>
             </section>
 
-            <section class="settings__row ship-own" aria-labelledby="sx-h">
+            <div class="empty ship-studio" data-page="extra"><h2>Not used with Studio shipping</h2><p>Studio charges one rate within your state and one for the rest of India.</p><a class="btn btn--secondary" href="#charges">See Studio’s rates</a></div>
+            <section class="settings__row ship-own" aria-labelledby="sx-h" data-page="extra" id="extra">
                 <div class="settings__label">
                     <h2 id="sx-h">Extra by state</h2>
                     <p>Added on top of the charge for addresses in these states, for example where couriers charge more. Clear a row to remove it.</p>
@@ -295,7 +319,7 @@
                 </div>
             </section>
 
-            <section class="settings__row ship-own" aria-labelledby="eta-h">
+            <section class="settings__row ship-own" aria-labelledby="eta-h" data-page="area">
                 <div class="settings__label">
                     <h2 id="eta-h">Delivery estimate</h2>
                     <p>Shown at checkout and on the shopper's order page.</p>
@@ -310,7 +334,7 @@
                 </div>
             </section>
 
-            <section class="settings__row" aria-labelledby="pin-h">
+            <section class="settings__row" aria-labelledby="pin-h" data-page="area" id="area">
                 <div class="settings__label">
                     <h2 id="pin-h">Where you deliver</h2>
                     <p>Shoppers outside this area see "We don't deliver to this PIN code yet" at checkout and can't place the order.</p>

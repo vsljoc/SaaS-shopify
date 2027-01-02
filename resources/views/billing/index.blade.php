@@ -6,7 +6,8 @@
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 
-<div class="bill-top">
+<x-pages :of="['plan' => 'Plan and balance', 'included' => 'What is included', 'add-ons' => 'Add-ons', 'payments' => 'Plan payments'] + ($owner ? ['activity' => 'Wallet activity'] : [])" />
+<div data-page="plan" class="bill-top">
 <section class="sheet bill-card" aria-labelledby="bill-plan">
     <h2 id="bill-plan">Plan</h2>
     @if ($sub && $plan)
@@ -58,7 +59,7 @@
 </section>
 </div>
 
-<section class="sheet cal-sheet" aria-labelledby="bill-usage">
+<section data-page="included" class="sheet cal-sheet" aria-labelledby="bill-usage">
     <h2 id="bill-usage">{{ $sub ? 'What your plan includes' : 'What is free' }}</h2>
     @forelse ($usage as $group => $rows)
         <h3 class="cal-sub">{{ $group }}</h3>
@@ -80,7 +81,7 @@
 </section>
 
 @if ($addons->isNotEmpty())
-<section class="sheet cal-sheet" id="add-ons" aria-labelledby="bill-addons">
+<section data-page="add-ons" class="sheet cal-sheet" id="add-ons" aria-labelledby="bill-addons">
     <h2 id="bill-addons">Add-ons</h2>
     @foreach ($addons as $a)
     <div class="cal-row"><div class="cal-row__what"><strong>{{ $a->quantity > 1 ? $a->quantity.' × ' : '' }}{{ $a->name }}</strong>
@@ -90,7 +91,7 @@
 </section>
 @endif
 
-<section class="sheet cal-sheet" aria-labelledby="bill-history">
+<section data-page="payments" class="sheet cal-sheet" aria-labelledby="bill-history">
     <h2 id="bill-history">Plan payments</h2>
     @if ($invoices->isEmpty())
         <p class="hint">No plan payments yet.</p>
@@ -111,7 +112,7 @@
 </section>
 
 @if ($owner)
-<section class="sheet cal-sheet" aria-labelledby="bill-ledger">
+<section data-page="activity" class="sheet cal-sheet" aria-labelledby="bill-ledger">
     <h2 id="bill-ledger">Wallet activity</h2>
     @if ($ledger->isEmpty())
         <p class="hint">No wallet activity yet.</p>

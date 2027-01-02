@@ -29,8 +29,9 @@
 @if ($byFile && $twins->contains(fn ($c) => $c->isActive()))<div class="alert alert--warn" role="note" style="margin-bottom:20px"><x-icon name="alert" /><span>{{ $twins->pluck('name')->join(', ', ' and ') }} is connected directly now. Is it the same {{ $channel->kindLabel() }} account? Then disconnect this one: its orders come in by themselves.</span></div>
 @elseif ($byFile && $direct && $twins->isEmpty() && $market['by'] === 'signin')<div class="alert" role="note" style="margin-bottom:20px"><x-icon name="info" /><span>{{ $channel->kindLabel() }} can be connected directly now, without files. <a class="link" href="{{ route('inventory.channels.create', ['kind' => $channel->kind, 'workspace' => $workspace->id]) }}" data-job-link data-job-size="small">Connect it directly</a></span></div>@endif
 
+<x-pages :of="array_filter(['start' => 'Compare, then start', 'files' => 'Stock and order files', 'listings' => 'Listings', 'prices' => app(\App\Services\ToolSwitches::class)->on('inventory.prices') ? 'Prices' : null, 'ships-from' => $places->count() > 1 ? 'Ships from' : null, 'connection' => 'Connection'])" />
 @if ($review && ! $reading && $channel->listings_read_at)
-<section class="sheet cal-sheet">
+<section data-page="start" class="sheet cal-sheet">
     <h2>Compare, then start</h2>
     <p>{{ number_format($counts['all'] - $counts['unlinked']) }} of {{ number_format($counts['all']) }} listings belong to a product of yours. @if ($counts['differ']) In {{ number_format($counts['differ']) }} of them the numbers differ (listed below). @else All their numbers agree. @endif Nothing is sent before you start.</p>
     @if (! $byFile && $twins->isNotEmpty())<p class="inv-foot"><strong>You also keep {{ $twins->pluck('name')->join(', ', ' and ') }} by file.</strong> If it is the same account, upload its last order file now, start here, and then disconnect it.</p>@endif
@@ -49,7 +50,7 @@
 @endif
 
 @if ($byFile && $channel->isActive())
-<div class="inv-two" style="margin-bottom:20px">
+<div data-page="files" class="inv-two" style="margin-bottom:20px">
     <section class="sheet cal-sheet">
         <h2>Send your stock</h2>
         <form class="inv-form" method="POST" action="{{ route('inventory.channels.stock-sheet', $channel->id) }}" enctype="multipart/form-data">@csrf
@@ -71,7 +72,7 @@
 @endif
 
 @if ($counts['all'] > 0)
-<section class="sheet cal-sheet">
+<section data-page="listings" class="sheet cal-sheet">
     <div class="cal-head"><h2>Listings</h2>
         @if ($counts['unlinked'] && ! $reading)<form method="POST" action="{{ route('inventory.channels.listings.add', $channel->id) }}" data-confirm="They join your stock with the number {{ $channel->name }} shows. Link the ones you already have first, or you get them twice." data-confirm-title="Add {{ number_format($counts['unlinked']) }} {{ \Illuminate\Support\Str::plural('listing', $counts['unlinked']) }} as new products?" data-confirm-ok-label="Add them">@csrf<button class="btn btn--secondary btn--sm">Add all {{ number_format($counts['unlinked']) }} unlinked as products</button></form>@endif
     </div>
@@ -81,7 +82,7 @@
             <a href="{{ $url($key) }}" @if ($show === $key) aria-current="true" @endif>{{ $label }} <span>{{ number_format($counts[$key]) }}</span></a>
         @endforeach
     </nav>
-    <form method="GET" class="inv-filters" role="search" aria-label="Find a listing"><input type="hidden" name="show" value="{{ $show }}">
+    <form method="GET" class="inv-filters" role="search" aria-label="Find a listing" data-filters><input type="hidden" name="show" value="{{ $show }}">
         <div class="field"><label class="sr-only" for="ls-q">Search</label><input class="input" type="search" id="ls-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Name or SKU"></div><button class="btn btn--secondary">Search</button>
     </form>
     @if ($skus->isNotEmpty())<datalist id="inv-skus">@foreach ($skus as $s)<option value="{{ $s->sku }}">{{ $s->name }}</option>@endforeach</datalist>@endif
@@ -101,7 +102,7 @@
                     @if ($l->fulfilled_by_channel)
                         <span class="hint">Shipped by {{ $channel->kindLabel() }}: we leave its stock alone</span>
                     @elseif ($l->item)
-                        <div class="inv-link"><a class="row-link" href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</a>
+                        <div class="inv-link"><x-open href="{{ route('inventory.items.show', $l->item_id) }}">{{ $l->item->name }}</x-open>
                             <form method="POST" action="{{ route('inventory.channels.listings.link', [$channel->id, $l->id]) }}" data-confirm="{{ $channel->name }} keeps the number it shows, and its sales no longer change your stock." data-confirm-title="Unlink this listing?" data-confirm-danger data-confirm-ok-label="Unlink">@csrf<input type="hidden" name="do" value="unlink"><button class="btn btn--ghost btn--sm">Unlink<span class="sr-only"> {{ $l->title }}</span></button></form></div>
                     @else
                         <div class="inv-link">
@@ -124,14 +125,14 @@
 @tool('inventory.prices')
 @if ($counts['all'] > 0)
 @php([$priceColour, $priceWords] = $channel->priceState())
-<section class="sheet cal-sheet" id="prices">
+<section data-page="prices" class="sheet cal-sheet" id="prices">
     <div class="cal-head"><h2>Prices</h2><a class="btn btn--secondary btn--sm" href="{{ route('inventory.prices.show', $channel->id) }}">{{ $channel->price_rule === null ? 'Set up' : 'Open prices' }}</a></div>
     <p><span @class(['badge', 'badge--'.$priceColour => $priceColour])>{{ $priceWords }}</span> {{ $channel->price_rule === null ? $channel->name.' keeps the prices it has. It can follow yours, for example with 12% on top.' : \App\Services\Inventory\PriceRule::of($channel)->words(\App\Services\Inventory\PriceBook::currency($channel)).'.' }}</p>
 </section>
 @endif
 @endtool
 @if ($places->count() > 1)
-<section class="sheet cal-sheet" id="ships-from">
+<section data-page="ships-from" class="sheet cal-sheet" id="ships-from">
     <h2>Ships from</h2>
     <form class="inv-filters" style="margin-bottom:0" method="POST" action="{{ route('inventory.channels.place', $channel->id) }}">@csrf @method('PUT')
         <div class="field"><label class="sr-only" for="ch-place">Place</label><select class="select" id="ch-place" name="place">@foreach ($places as $place)<option value="{{ $place->id }}" @selected($place->id === ($channel->place_id ?? $places->first()->id))>{{ $place->name }}</option>@endforeach</select></div>
@@ -141,6 +142,7 @@
 </section>
 @endif
 
+<div data-page="connection" class="inv-connection">
 @if ($channel->isSignedIn())
 @if ($channel->credentials !== null)<div class="cal-hook__actions"><a class="btn btn--secondary" href="{{ route('inventory.channels.sign-in.again', $channel->id) }}">Sign in at {{ $channel->kindLabel() }} again</a></div>@endif
 @isset($market['notice'])<p class="hint inv-foot">{{ $market['notice'] }}</p>@endisset
@@ -158,4 +160,5 @@
 <form class="cal-delete" method="POST" action="{{ route('inventory.channels.destroy', $channel->id) }}" data-confirm="It keeps the stock it shows now, and its sales no longer change yours. Your products, its past sales and the history stay. To use it again you connect it anew." data-confirm-title="Disconnect {{ $channel->name }}?" data-confirm-danger data-confirm-ok-label="Disconnect">@csrf @method('DELETE')
     <button class="btn btn--danger">Disconnect {{ $channel->name }}</button>
 </form>
+</div>
 @endsection

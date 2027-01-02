@@ -7,12 +7,13 @@
     <div class="page-head__actions"><a class="btn btn--secondary" href="#details">Edit details</a>@if ($item->is_bundle)@tool('inventory.bundles')@unless ($item->archived_at)<a class="btn" href="{{ route('inventory.bundles.edit', $item->id) }}" data-job-link>Change what is in it</a>@endunless @endtool @elseif (! $item->archived_at)<a class="btn" href="#change-stock">Change the stock</a>@endif</div></div>
 @include('inventory.partials.nav', ['tab' => 'stock'])
 
+<x-pages :of="array_filter(['parts' => $item->is_bundle ? 'What is in it' : null, 'places' => $several ? 'Where they are' : null, 'sold' => 'Where it is sold', 'prices' => $changes?->isNotEmpty() ? 'Price changes' : null, 'bundles' => $item->bundles->isNotEmpty() ? 'In bundles' : null, 'history' => 'History'])" />
 @if ($item->is_bundle)
 <dl class="inv-numbers">
     <div><dt>You can sell</dt><dd>{{ number_format($item->available()) }}</dd></div>
     @if ($item->costMinor() !== null)<div><dt>Its products cost</dt><dd>{{ \App\Support\Money::format($item->costMinor(), $item->currency) }}</dd></div>@endif
 </dl>
-<section class="sheet cal-sheet" id="parts">
+<section data-page="parts" class="sheet cal-sheet" id="parts">
     <h2>What is in it</h2>
     <table class="table table--stack inv-table">
         <caption class="sr-only">The products of this bundle</caption>
@@ -21,7 +22,7 @@
         @foreach ($item->parts as $part)
             @php($for = intdiv($part->available(), max(1, $part->pivot->pieces)))
             <tr>
-                <td><div class="id-cell"><div><a class="row-link" href="{{ route('inventory.items.show', $part->id) }}">{{ $part->name }}</a><span>{{ $part->sku }}@if ($part->archived_at) · archived, so the bundle cannot be sold @endif</span></div></div></td>
+                <td><div class="id-cell"><div><x-open href="{{ route('inventory.items.show', $part->id) }}">{{ $part->name }}</x-open><span>{{ $part->sku }}@if ($part->archived_at) · archived, so the bundle cannot be sold @endif</span></div></div></td>
                 <td class="r" data-label="In one bundle">{{ number_format($part->pivot->pieces) }}</td>
                 <td class="r" data-label="Offered">{{ number_format($part->available()) }}</td>
                 <td class="r" data-label="Enough for">{{ number_format($for) }} {{ \Illuminate\Support\Str::plural('bundle', $for) }}</td>
@@ -53,14 +54,14 @@
 @endif
 
 @if ($several)
-<section class="sheet cal-sheet" id="places">
+<section data-page="places" class="sheet cal-sheet" id="places">
     <div class="cal-head"><h2>Where they are</h2>@if (! $item->archived_at && count(array_filter($there, fn ($n) => $n > 0)))<a class="btn btn--secondary btn--sm" href="#move">Move some</a>@endif</div>
     <table class="table table--stack inv-table">
         <caption class="sr-only">Pieces of {{ $item->name }} at each place</caption>
         <thead><tr><th scope="col">Place</th><th scope="col" class="r">Pieces</th></tr></thead>
         <tbody>
         @foreach ($places as $place)
-            <tr><td><a class="row-link" href="{{ route('inventory.places.show', $place->id) }}">{{ $place->name }}</a>@if ($place->is_main) <span class="hint">Main place</span>@endif</td><td class="r" data-label="Pieces">{{ number_format($there[$place->id] ?? 0) }}</td></tr>
+            <tr><td><x-open href="{{ route('inventory.places.show', $place->id) }}">{{ $place->name }}</x-open>@if ($place->is_main) <span class="hint">Main place</span>@endif</td><td class="r" data-label="Pieces">{{ number_format($there[$place->id] ?? 0) }}</td></tr>
         @endforeach
         </tbody>
     </table>
@@ -106,7 +107,7 @@
     </section>
 @endunless
 
-    <section class="sheet cal-sheet" style="margin-top:20px">
+    <section data-page="sold" class="sheet cal-sheet" style="margin-top:20px">
         <h2>Where it is sold</h2>
         @if ($listings->isEmpty())
             <p class="hint">Nowhere yet. A listing with the SKU {{ $item->sku }} links itself. You can also link one by hand under <a href="{{ route('inventory.channels.index', ['workspace' => $workspace->id]) }}">Stores &amp; marketplaces</a>.</p>
@@ -115,7 +116,7 @@
             @foreach ($listings as $listing)
                 <li class="cal-row">
                     <div class="cal-row__what">
-                        <a class="cal-row__title" href="{{ route('inventory.channels.show', $listing->channel_id) }}">{{ $listing->channel->name }}</a>
+                        <x-open class="cal-row__title" href="{{ route('inventory.channels.show', $listing->channel_id) }}">{{ $listing->channel->name }}</x-open>
                         <span class="hint cal-wrap">{{ $listing->title ?: $listing->sku }}@if ($listing->sku !== '' && $listing->sku !== $item->sku) · {{ $listing->sku }}@endif</span>
                         @if ($listing->error)<span class="error">{{ $listing->error }}</span>@endif
                     </div>
@@ -133,7 +134,7 @@
     </section>
 
 @if ($changes?->isNotEmpty())
-<section class="sheet cal-sheet" style="margin-top:20px">
+<section data-page="prices" class="sheet cal-sheet" style="margin-top:20px">
     <h2>Price changes</h2>
     <ul class="cal-list">
         @foreach ($changes as $change)
@@ -144,17 +145,17 @@
 @endif
 
 @if ($item->bundles->isNotEmpty())
-<section class="sheet cal-sheet" style="margin-top:20px">
+<section data-page="bundles" class="sheet cal-sheet" style="margin-top:20px">
     <h2>Part of these bundles</h2>
     <ul class="cal-list">
         @foreach ($item->bundles as $bundle)
-            <li class="cal-row"><div class="cal-row__what"><a class="cal-row__title" href="{{ route('inventory.items.show', $bundle->id) }}">{{ $bundle->name }}</a><span class="hint">{{ $bundle->sku }}@if ($bundle->archived_at) · archived @endif</span></div><span class="hint">{{ number_format($bundle->pivot->pieces) }} in one bundle</span></li>
+            <li class="cal-row"><div class="cal-row__what"><x-open class="cal-row__title" href="{{ route('inventory.items.show', $bundle->id) }}">{{ $bundle->name }}</x-open><span class="hint">{{ $bundle->sku }}@if ($bundle->archived_at) · archived @endif</span></div><span class="hint">{{ number_format($bundle->pivot->pieces) }} in one bundle</span></li>
         @endforeach
     </ul>
 </section>
 @endif
 
-<section class="sheet cal-sheet" style="margin-top:20px">
+<section data-page="history" class="sheet cal-sheet" style="margin-top:20px">
     <h2>History</h2>
     @if ($item->is_bundle)<p class="hint">Sales of the bundle stand in the history of its products.</p>@endif
     @if ($movements->isNotEmpty())@include('inventory.partials.movements', ['movements' => $movements])@endif

@@ -7,7 +7,7 @@
 @if ($coupons->isEmpty())
     <div class="empty"><h2>No codes yet</h2><p>Give new customers a discount, or free delivery for a weekend. The checkout asks for a code only while you have one that is on.</p><a class="btn" href="#new-coupon">Add your first code</a></div>
 @else
-<table class="table table--stack"><caption class="sr-only">Your codes</caption>
+<table class="table table--stack" data-short="Find a code"><caption class="sr-only">Your codes</caption>
     <thead><tr><th scope="col">Code</th><th scope="col">Gives</th><th scope="col">Valid</th><th scope="col" class="r">Used</th><th scope="col">State</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>@foreach ($coupons as $c)
         <tr><td><a class="row-link" href="#coupon-{{ $c->id }}">{{ $c->code }}</a></td>

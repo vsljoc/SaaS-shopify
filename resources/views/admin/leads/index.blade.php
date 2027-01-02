@@ -44,7 +44,7 @@
             @endforeach
         </nav>
 
-        <form class="cat-filters leads-filters" method="get" action="{{ route('sites.leads', $tenant->id) }}" role="search" aria-label="Find messages">
+        <form class="cat-filters leads-filters" method="get" action="{{ route('sites.leads', $tenant->id) }}" role="search" aria-label="Find messages" data-filters>
             @if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif
             <div class="field cat-filters__search">
                 <label class="sr-only" for="q">Search</label>
@@ -81,7 +81,7 @@
                                 $preview = $lead->message ?: collect($lead->fields)->map(fn ($v, $k) => $k.': '.$v)->implode(' · ');
                             @endphp
                             <tr @class(['is-due' => $lead->status === 'new'])>
-                                <td data-label="From"><div class="who-cell"><span class="avatar tint-{{ crc32($who) % 6 }}" aria-hidden="true">{{ $initials ?: '?' }}</span><div><a class="row-link" href="{{ route('sites.leads.show', [$tenant->id, $lead->id]) }}"><strong>{{ $who }}</strong></a>@if ($lead->status === 'new')<span class="badge badge--warn">New</span>@endif<span>{{ $lead->name !== '' ? ($lead->email ?: $lead->phone) : '' }}</span></div></div></td>
+                                <td data-label="From"><div class="who-cell"><span class="avatar tint-{{ crc32($who) % 6 }}" aria-hidden="true">{{ $initials ?: '?' }}</span><div><x-open href="{{ route('sites.leads.show', [$tenant->id, $lead->id]) }}"><strong>{{ $who }}</strong></x-open>@if ($lead->status === 'new')<span class="badge badge--warn">New</span>@endif<span>{{ $lead->name !== '' ? ($lead->email ?: $lead->phone) : '' }}</span></div></div></td>
                                 <td data-label="Message"><span class="lead-preview">{{ \Illuminate\Support\Str::limit($preview, 110) }}</span></td>
                                 <td data-label="Form">{{ SiteLead::kindLabel($lead->kind) }}<span class="sub">{{ $lead->form_title }}</span></td>
                                 <td data-label="Received">{{ $lead->created_at->local()->format('j M, H:i') }}<span class="sub">{{ $lead->created_at->diffForHumans() }}</span></td>
@@ -91,15 +91,7 @@
                 </table>
             </div>
 
-            <div class="pagination">
-                <p>Showing <span class="num">{{ $leads->firstItem() }}</span> to <span class="num">{{ $leads->lastItem() }}</span> of <span class="num">{{ $leads->total() }}</span> {{ $word($leads->total()) }}</p>
-                @if ($leads->hasPages())
-                    <nav class="pager" aria-label="Pages">
-                        @if ($leads->onFirstPage())<span class="btn btn--secondary btn--sm" aria-disabled="true">Previous</span>@else<a class="btn btn--secondary btn--sm" href="{{ $leads->previousPageUrl() }}" rel="prev">Previous</a>@endif
-                        @if ($leads->hasMorePages())<a class="btn btn--secondary btn--sm" href="{{ $leads->nextPageUrl() }}" rel="next">Next</a>@else<span class="btn btn--secondary btn--sm" aria-disabled="true">Next</span>@endif
-                    </nav>
-                @endif
-            </div>
+            {{ $leads->links() }}
         @endif
     @endif
 @endsection

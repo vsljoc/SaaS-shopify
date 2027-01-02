@@ -1,5 +1,5 @@
 {{-- The filters above a list of parcels. Needs $find; an optional $storeField. --}}
-<form class="toolbar act-find" method="GET">
+<form class="toolbar act-find" method="GET" data-filters>
     @isset($find['show'])<input type="hidden" name="show" value="{{ $find['show'] }}">@endisset
     <div class="field"><label class="label" for="q">Find</label><input class="input" id="q" name="q" type="search" maxlength="80" value="{{ $find['q'] ?? '' }}" placeholder="Order, tracking number, city or pincode"></div>
     @isset($storeField)<div class="field"><label class="label" for="store">Store</label><input class="input" id="store" name="store" type="search" maxlength="80" value="{{ $storeField }}" placeholder="Name of a store"></div>@endisset

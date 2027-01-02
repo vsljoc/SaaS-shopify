@@ -8,7 +8,7 @@
 <section class="sheet cal-sheet" aria-labelledby="a-h"><h2 id="a-h">Connected</h2><ul class="cal-list">
 @foreach ($accounts as $a)
 @php([$colour, $words] = $a->state())
-<li class="cal-row" id="account-{{ $a->id }}"><div class="cal-row__what"><a class="cal-row__title" href="{{ route('admin.couriers.edit', [$tenant->id, $a->id]) }}">{{ $a->name }}</a><span class="hint">{{ $a->label() }}, picked up in {{ $a->pickup('city') }} {{ $a->pickup('pincode') }}. {{ (int) ($moving[$a->id] ?? 0) }} on their way.</span>@if ($a->last_error)<span class="hint">{{ $a->last_error }}</span>@endif</div>
+<li class="cal-row" id="account-{{ $a->id }}"><div class="cal-row__what"><x-open class="cal-row__title" href="{{ route('admin.couriers.edit', [$tenant->id, $a->id]) }}">{{ $a->name }}</x-open><span class="hint">{{ $a->label() }}, picked up in {{ $a->pickup('city') }} {{ $a->pickup('pincode') }}. {{ (int) ($moving[$a->id] ?? 0) }} on their way.</span>@if ($a->last_error)<span class="hint">{{ $a->last_error }}</span>@endif</div>
 <span class="badge {{ $colour ? 'badge--'.$colour : '' }}">{{ $words }}</span><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="{{ route('admin.couriers.edit', [$tenant->id, $a->id]) }}">{{ $a->status === 'problem' ? 'Fix it' : ($a->status === 'setup' ? 'Choose the place' : 'Open') }}</a></div></li>
 @endforeach</ul></section>
 @endif

@@ -97,8 +97,18 @@
         @endif
 
         @foreach ($shellMenu as $area => $group)
+            {{-- One area is open at a time, the one of this page to begin with. Its mark is the worst of its screens. --}}
+            @php
+                $keys = array_column($group['items'], 'key');
+                $alone = $area === 'home' || count($keys) === 1 && $area !== 'website';
+                $worst = collect($keys)->map(fn ($k) => $marks[$k] ?? null)->filter()->sortBy(fn ($l) => ['bad' => 0, 'warn' => 1, 'info' => 2][$l] ?? 3)->first();
+            @endphp
             <nav class="nav-group" aria-label="{{ $group['label'] }}">
-                @if ($area !== 'home')<p class="nav-group__label">{{ $group['label'] }}</p>@endif
+                @unless ($alone)
+                <details class="nav-area" name="menu" @if (in_array($screen, $keys, true)) open @endif>
+                <summary class="nav-item"><x-icon :name="Screens::AREA_ICONS[$area]" /><span class="nav-item__text">{{ $group['label'] }}</span>@if ($worst && $worst !== 'info')<i class="nav-mark nav-mark--{{ $worst }}"><span class="sr-only">needs a look</span></i>@endif<x-icon name="chevron-down" class="icon nav-area__chev" /></summary>
+                <div class="nav-area__in">
+                @endunless
                 @foreach ($group['items'] as $item)
                     @php($n = (int) ($navCounts[$item['key']] ?? 0))
                     <a class="nav-item" href="{{ $item['url'] }}" @if ($item['key'] === $screen) aria-current="page" @endif><x-shell-icon :name="$item['icon']" /><span class="nav-item__text">{{ $item['label'] }}</span>
@@ -115,13 +125,14 @@
                         @endif
                     </a>
                 @endforeach
-                @if ($area === 'sites' && $shellSite && $tools->on('live_link'))
+                @if ($area === 'website' && $shellSite && $tools->on('live_link'))
                     @if ($isLive === false)
                         <span class="nav-item nav-item--off" aria-disabled="true"><x-icon name="external" /><span class="nav-item__text">View live site</span><span class="nav-note">Not live</span></span>
                     @else
                         <a class="nav-item" href="{{ $shellSite->publicUrl() }}" target="_blank" rel="noopener"><x-icon name="external" /><span class="nav-item__text">View live site<span class="sr-only"> (opens in a new tab)</span></span></a>
                     @endif
                 @endif
+                @unless ($alone)</div></details>@endunless
             </nav>
         @endforeach
 
@@ -139,6 +150,7 @@
         <span class="app-top__title">@hasSection('top')@yield('top')@elseif ($shellSite){{ $shellSite->store_name }}@else @yield('title') @endif</span>
         <div class="app-top__right">
             <button class="find-btn" type="button" data-panel="panel-find" aria-haspopup="dialog"><x-icon name="search" /><span>Find anything</span></button>
+            <a class="top-link" href="{{ route('guides.index') }}"><x-icon name="check" /><span class="top-link__text">Setup guide</span></a>
             @include('partials.ai-balance')
             @if ($shellSite)
                 @if ($isLive === true)
@@ -179,6 +191,7 @@
                     @if (count($own) > 1)<button class="btn btn--ghost btn--sm" type="button" data-panel="panel-bell">{{ count($own) - 1 }} more</button>@endif
                 </div>
             @endif
+            @if (! $say && ($shellGuide ?? null))<x-guide-bar :guide="$shellGuide" />@endif
             @yield('content')
             @if ($rule)<p class="rule-line"><x-icon name="lock" />{{ $rule }}.</p>@endif
         </main>

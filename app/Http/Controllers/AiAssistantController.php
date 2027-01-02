@@ -38,7 +38,7 @@ class AiAssistantController extends Controller
             'used' => $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->where('active', true)->count(),
             // Websites each assistant answers on now.
             'live' => $this->db()->table('ai_deployments')->where('workspace_id', $w->id)->where('enabled', true)->whereNotNull('verified_at')->selectRaw('assistant_id, count(*) as n')->groupBy('assistant_id')->pluck('n', 'assistant_id'),
-            'limit' => $this->plans->limit($w->id, 'ai.assistants'), 'assistants' => $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->orderBy('created_at')->paginate(20)->withQueryString()]);
+            'limit' => $this->plans->limit($w->id, 'ai.assistants'), 'assistants' => $this->db()->table('ai_assistants')->where('workspace_id', $w->id)->orderBy('created_at')->paginate(10)->withQueryString()]);
     }
 
     public function save(Request $r, ?string $id = null)

@@ -33,7 +33,7 @@
     @else
         <div class="toolbar"><p class="count-line"><span class="num">{{ $total }}</span> {{ \Illuminate\Support\Str::plural('collection', $total) }} · <span class="num">{{ $published }}</span> published, <span class="num">{{ $total - $published }}</span> {{ \Illuminate\Support\Str::plural('draft', $total - $published) }}</p></div>
         <div class="catalog-wrap">
-            <table class="table table--catalog table--collections">
+            <table class="table table--catalog table--collections" data-short="Find a collection">
                 <caption class="sr-only">Collections of {{ $site->store_name }}</caption>
                 <thead><tr><th scope="col">Collection</th><th scope="col">Status</th><th scope="col" class="r">Products</th><th scope="col" class="r">Updated</th></tr></thead>
                 <tbody>
@@ -45,7 +45,7 @@
                                 @else
                                     <span class="thumb thumb--empty" aria-hidden="true"><x-catalogue-icon name="image" /></span>
                                 @endif
-                                <div><a class="row-link" href="{{ route('sites.collections.edit', [$site->id, $collection['id']]) }}" data-job-link>{{ $collection['name'] }}</a><span>/collections/{{ $collection['slug'] }}</span></div>
+                                <div><x-open href="{{ route('sites.collections.edit', [$site->id, $collection['id']]) }}">{{ $collection['name'] }}</x-open><span>/collections/{{ $collection['slug'] }}</span></div>
                             </div></td>
                             <td class="c-status" data-label="Status">@if ($collection['status'] === 'published')<span class="badge badge--ok">Published</span>@else<span class="badge">Draft</span>@endif</td>
                             <td class="c-count r" data-label="Products">@if ($collection['products'] === 0)<span class="cat-dash">0 products</span>@else{{ $collection['products'] }} {{ \Illuminate\Support\Str::plural('product', $collection['products']) }}@endif</td>

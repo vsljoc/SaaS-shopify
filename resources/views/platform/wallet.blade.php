@@ -8,7 +8,8 @@
 @section('content')
 <div class="page-head"><div><h1>Wallet review</h1><p>{{ $new->isNotEmpty() ? $new->count().' '.\Illuminate\Support\Str::plural('payout', $new->count()).' to decide on. The money already left the wallet when it was asked for.' : 'Payouts your customers ask for, and the money each wallet keeps back.' }}</p></div></div>
 @if ($errors->any() && ! old('_form'))<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
-<section class="sheet cal-sheet"><div class="cal-head"><h2>Payouts</h2><span class="hint">{{ $withdrawals->count() }} open</span></div>
+<x-pages :of="['payouts' => 'Payouts', 'holds' => 'Security holds']" />
+<section data-page="payouts" class="sheet cal-sheet"><div class="cal-head"><h2>Payouts</h2><span class="hint">{{ $withdrawals->count() }} open</span></div>
 @if ($withdrawals->isEmpty())<p class="cal-empty">Nobody is waiting for a payout.</p>@else
 <ul class="cal-list">
 @foreach ($withdrawals as $w)
@@ -30,7 +31,7 @@
 @endforeach
 </ul>@endif
 </section>
-<section class="sheet cal-sheet"><div class="cal-head"><h2>Security holds</h2></div>
+<section data-page="holds" class="sheet cal-sheet"><div class="cal-head"><h2>Security holds</h2></div>
 <p class="hint">The part of a wallet that its owner can’t spend or pay out.</p>
 @if ($accounts->isEmpty())<p class="cal-empty">Nobody has a wallet yet.</p>@else
 <ul class="cal-list">

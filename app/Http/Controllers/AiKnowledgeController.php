@@ -25,7 +25,7 @@ class AiKnowledgeController extends Controller
     {
         $a = $this->knowledge->assistant($r->user(), $assistant);
         $sources = $this->db()->table('ai_knowledge_sources as s')->join('ai_knowledge_versions as v', 'v.id', '=', 's.latest_version_id')->where('s.assistant_id', $a->id)->whereNull('s.revoked_at')
-            ->select('s.id', 's.title', 's.latest_version_id', 'v.audience', 'v.number', 'v.status', 'v.error', 'v.created_at')->orderByDesc('v.created_at')->paginate(20)->withQueryString();
+            ->select('s.id', 's.title', 's.latest_version_id', 'v.audience', 'v.number', 'v.status', 'v.error', 'v.created_at')->orderByDesc('v.created_at')->paginate(10)->withQueryString();
         $r->validate(['q' => 'nullable|string|max:100']);
         $published = $this->knowledge->published($r->user(), $assistant, $r->boolean('public_only'), (string) $r->input('q', ''));
 

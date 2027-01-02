@@ -49,6 +49,7 @@ const PATHS = {
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/>',
   lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   next: '<path d="M9 6l6 6-6 6"/>',
 };
 const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name]}</svg>`;
@@ -178,7 +179,13 @@ const saves = (form) => form.method === 'post' && !form.hasAttribute('data-unche
 /** The answers a person can give in this part of the page. What is hidden because of another answer does not count. */
 function answers(box) {
   return $$('input, select, textarea', box).filter((el) => el.name && !el.disabled && !['hidden', 'submit', 'button', 'image', 'reset'].includes(el.type)
-    && !el.closest('[data-unchecked], [hidden]') && (el.offsetParent !== null || el.closest('.step:not(.is-now), details:not([open]), [data-job]:not(.is-in-job)')));
+    && !el.closest('[data-unchecked], [hidden]') && (el.offsetParent !== null || el.closest('.step:not(.is-now), details:not([open]), [data-job]:not(.is-in-job)') || shutPage(el)));
+}
+/** In a small page that is not open now, and not hidden there by another answer. */
+function shutPage(el) {
+  const page = el.closest('.has-pages [data-page]:not(.is-now)');
+  for (let d = el; page && d !== page; d = d.parentElement) if (getComputedStyle(d).display === 'none') return false;
+  return page !== null;
 }
 const near = (el, name) => {
   const row = el.closest('[data-range], [data-row]');
@@ -348,6 +355,8 @@ const wrongIn = (box) => {
 function point(bad) {
   bad.forEach((el) => { looked.add(el); look(el); });
   const first = bad[0];
+  pages.lead(first);
+  pages.mark(bad);
   for (let d = first.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])')) d.open = true;
   const part = first.closest('.field, fieldset, label') || first;
   part.classList.remove('nudge');
@@ -563,6 +572,108 @@ function ring() {
   });
   hit[0]?.scrollIntoView({ block: 'center' });
 }
+
+/* ---------- Small pages inside a screen (components/pages.blade.php) ---------- */
+const pages = (() => {
+  const nav = inJob ? null : $('[data-pages]');
+  // A page that has nothing on this screen has no tab; a single page needs none at all.
+  const links = nav ? $$('a', nav).filter((a) => $(`[data-page="${a.hash.slice(1)}"]`) || a.remove()) : [];
+  if (nav && links.length < 2) nav.hidden = true;
+  const names = links.map((a) => a.hash.slice(1));
+  const show = (name) => {
+    if (!names.includes(name)) return false;
+    $$('[data-page]').forEach((p) => p.classList.toggle('is-now', p.dataset.page === name));
+    links.forEach((a) => (a.hash.slice(1) === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    const here = $('[aria-current]', nav);
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += here.getBoundingClientRect().left - nav.getBoundingClientRect().left - 24;
+    return true;
+  };
+  const now = () => $('[aria-current]', nav)?.hash.slice(1);
+  const lead = (el) => { const page = el?.closest('[data-page]'); return nav && page ? show(page.dataset.page) : false; };
+  /** The page an address leads to: its own name, or the one around that part. */
+  const at = (hash) => { const name = decodeURIComponent(hash.slice(1)); return names.includes(name) ? show(name) : Boolean(name) && lead(document.getElementById(name)); };
+  const mark = (bad) => links.forEach((a) => a.classList.toggle('is-bad', bad.some((el) => el.closest('[data-page]')?.dataset.page === a.hash.slice(1))));
+  if (nav) {
+    root.classList.add('has-pages');
+    const wrong = $('[data-page] [aria-invalid="true"], [data-page] .error:not([hidden])');
+    const was = keep.take('page');
+    show(names[0]);
+    if (!(wrong && lead(wrong)) && !at(location.hash) && was?.path === location.pathname) show(was.name);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !a.hash || a.href.split('#')[0] !== location.href.split('#')[0] || jobAt(a.hash) || !at(a.hash)) return;
+      if (!names.includes(a.hash.slice(1))) return;       // a part further down its page: the browser goes there
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start' });
+    });
+    window.addEventListener('popstate', () => { if (!at(location.hash)) show(names[0]); });
+    document.addEventListener('input', () => { if ($('.is-bad', nav)) mark(wrongIn(document)); });
+    // After saving, the same small page is open again.
+    const stay = () => keep.put('page', { path: location.pathname, name: now() });
+    document.addEventListener('submit', stay);
+    // So do the numbered pages of a list that stands on one.
+    document.addEventListener('click', (e) => { if (e.target.closest('.pager a')) stay(); });
+  }
+  return { lead, mark };
+})();
+
+/* ---------- Lists ---------- */
+document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-filters]'); if (form && e.target.tagName === 'SELECT') form.requestSubmit(); });
+// A record opens in a tab of its own. When something was saved there, the list is read again as soon as it is looked at.
+const opened = Date.now();
+const savedAt = (at) => { try { if (at) localStorage.setItem('tool.saved', String(at)); return Number(localStorage.getItem('tool.saved')); } catch { return 0; } };
+if ($('[data-toast]')) savedAt(opened);
+if ($('a[data-opens]')) document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && savedAt() > opened && !unsaved().length && !$('dialog[open]')) location.reload();
+});
+
+// A list that comes whole (<table data-short="Find a code">) shows ten rows, with a search and numbered pages once it is longer.
+const ROWS = 10;
+const shortLists = $$('[data-short]').map((list) => {
+  const all = Array.from((list.tBodies?.[0] || list).children);
+  if (all.length <= ROWS) return null;
+  const tools = make(`<div class="filters"><div class="filters__search">${icon('search')}<input class="input" type="search" autocomplete="off"></div></div>`);
+  const foot = make('<div class="pagination"><p role="status"></p><nav class="pager" aria-label="Pages"></nav></div>');
+  const find = $('input', tools);
+  find.placeholder = list.dataset.short;
+  find.setAttribute('aria-label', list.dataset.short);
+  const box = list.closest('.table-wrap, .catalog-wrap, .panel') || list;
+  box.before(tools);
+  box.after(foot);
+  let page = 1;
+  const draw = () => {
+    const q = find.value.trim().toLowerCase();
+    const rows = all.filter((row) => !q || row.textContent.toLowerCase().includes(q));
+    const last = Math.max(1, Math.ceil(rows.length / ROWS));
+    page = Math.min(page, last);
+    const from = (page - 1) * ROWS;
+    all.forEach((row) => row.classList.add('is-off'));
+    rows.slice(from, from + ROWS).forEach((row) => row.classList.remove('is-off'));
+    $('p', foot).textContent = rows.length ? `${from + 1} to ${Math.min(from + ROWS, rows.length)} of ${rows.length}` : 'Nothing found. Try other words.';
+    const near = Array.from({ length: last }, (_, i) => i + 1).filter((n) => n === 1 || n === last || Math.abs(n - page) <= 1);
+    const button = (words, to, off) => `<button class="btn btn--secondary btn--sm" type="button" data-to="${to}" ${off ? 'disabled' : ''}>${words}</button>`;
+    $('.pager', foot).innerHTML = last === 1 ? '' : button('Previous', page - 1, page === 1)
+      + near.map((n, i) => `${i && n - near[i - 1] > 1 ? '<span class="pager__gap" aria-hidden="true">…</span>' : ''}<button class="pager__num" type="button" data-to="${n}" ${n === page ? 'aria-current="page"' : ''}>${n}</button>`).join('')
+      + button('Next', page + 1, page === last);
+  };
+  find.addEventListener('input', () => { page = 1; draw(); });
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+  foot.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]');
+    if (!b) return;
+    page = Number(b.dataset.to);
+    draw();
+    ($(`[data-to="${page}"][aria-current]`, foot) || foot).focus?.();
+    if (tools.getBoundingClientRect().top < 0) tools.scrollIntoView({ block: 'start' });
+  });
+  draw();
+  /** Opens the page a row is on. */
+  return (el) => { const i = all.findIndex((row) => row.contains(el)); if (i < 0) return; find.value = ''; page = Math.floor(i / ROWS) + 1; draw(); el.scrollIntoView({ block: 'center' }); };
+}).filter(Boolean);
+const toRow = () => { const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) shortLists.forEach((go) => go(el)); };
+toRow();
+window.addEventListener('hashchange', toRow);
 
 /* ---------- Jobs that slide in ---------- */
 const jobs = new Map();

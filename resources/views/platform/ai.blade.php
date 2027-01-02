@@ -20,9 +20,10 @@
 <section class="sheet cal-sheet ai-next"><h2>Nothing answers yet</h2><p>{{ $credentials->isEmpty() ? 'Add a key from OpenAI or Anthropic first, then a model that uses it.' : ($models->isEmpty() ? 'You have a key. Add a model that uses it, then test it.' : 'A model answers only when the model and its key are both on.') }} Until then every assistant and the editor helper stay silent.</p>@if ($credentials->isEmpty())<a class="btn" href="#new-key">Add a key</a>@elseif ($models->isEmpty())<a class="btn" href="#new-model">Add a model</a>@endif</section>
 @endif
 
-<section class="sheet cal-sheet" id="providers"><div class="cal-head"><h2>Keys</h2><a class="btn btn--secondary btn--sm" href="#new-key">Add a key</a></div>
+<x-pages :of="['keys' => 'Keys', 'models' => 'Models', 'pricing' => 'Prices for one person', 'credits' => 'Credits', 'changes' => 'Last changes']" />
+<section data-page="keys" class="sheet cal-sheet" id="providers"><div class="cal-head"><h2>Keys</h2><a class="btn btn--secondary btn--sm" href="#new-key">Add a key</a></div>
 @if ($credentials->isEmpty())<p class="cal-empty">No keys yet.</p>@else
-<ul class="cal-list">
+<ul class="cal-list" data-short="Find in this list">
 @foreach ($credentials as $c)
 <li class="cal-row" id="row-key-{{ $c->id }}"><div class="cal-row__what"><a class="cal-row__title" href="#key-{{ $c->id }}">{{ $c->label }}</a><span class="hint">{{ $providers[$c->provider] ?? $c->provider }}, {{ $c->knowledge_consent ? 'for the editor and chatbots' : 'for the editor only' }}</span>
 @if ($c->health === 'credential_error')<span class="error">The provider refuses this key. Enter a new one.</span>@endif</div>
@@ -32,10 +33,10 @@
 </ul>@endif
 </section>
 
-<section class="sheet cal-sheet" id="models"><div class="cal-head"><h2>Models</h2><a class="btn btn--secondary btn--sm" href="#new-model">Add a model</a></div>
+<section data-page="models" class="sheet cal-sheet" id="models"><div class="cal-head"><h2>Models</h2><a class="btn btn--secondary btn--sm" href="#new-model">Add a model</a></div>
 <p class="hint">The lowest number is asked first. When it fails, the next one is tried, up to three. Prices are credits for one million tokens.</p>
 @if ($models->isEmpty())<p class="cal-empty">No models yet.</p>@else
-<ul class="cal-list">
+<ul class="cal-list" data-short="Find in this list">
 @foreach ($models as $m)
 @php($c = $keys[$m->credential_id] ?? null)
 <li class="cal-row" id="row-model-{{ $m->id }}"><div class="cal-row__what"><a class="cal-row__title" href="#model-{{ $m->id }}">{{ $m->label }}</a><span class="hint">{{ $m->model }}, number {{ $m->priority }}{{ $m->model_group === 'advanced' ? ', advanced plans only' : '' }}. {{ $credit($m->input_rate) }} in, {{ $credit($m->cached_rate) }} cached, {{ $credit($m->output_rate) }} out.</span>
@@ -49,9 +50,9 @@
 </ul>@endif
 </section>
 
-<section class="sheet cal-sheet" id="pricing"><div class="cal-head"><h2>Prices for one person</h2><a class="btn btn--secondary btn--sm" href="#new-price">Set a price</a></div>
+<section data-page="pricing" class="sheet cal-sheet" id="pricing"><div class="cal-head"><h2>Prices for one person</h2><a class="btn btn--secondary btn--sm" href="#new-price">Set a price</a></div>
 @if ($overrides->isEmpty())<p class="cal-empty">Everybody pays the prices of the models.</p>@else
-<ul class="cal-list">
+<ul class="cal-list" data-short="Find in this list">
 @foreach ($overrides as $o)
 <li class="cal-row"><div class="cal-row__what"><span class="cal-row__title">{{ $o->email }}</span><span class="hint">{{ $o->label }}: {{ $credit($o->input_rate) }} in, {{ $credit($o->cached_rate) }} cached, {{ $credit($o->output_rate) }} out</span></div>
 <div class="cal-row__do"><form method="POST" action="{{ route('platform.ai.overrides.destroy', $o->id) }}" data-confirm="{{ $o->email }} pays the normal prices of {{ $o->label }} from the next request. What was charged before stays as it is." data-confirm-title="Remove this price?" data-confirm-ok-label="Remove price" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--secondary btn--sm">Remove<span class="sr-only"> the price of {{ $o->email }}</span></button></form></div></li>
@@ -59,14 +60,14 @@
 </ul>@endif
 </section>
 
-<section class="sheet cal-sheet" id="credits"><div class="cal-head"><h2>Credits</h2><a class="btn btn--secondary btn--sm" href="#give-credits">Give credits</a></div>
-<ul class="cal-list"><li class="cal-row"><div class="cal-row__what"><span class="cal-row__title">Buying credits from the wallet</span><span class="hint">{{ ($purchase['enabled'] ?? false) ? 'Customers get '.($purchase['credits_per_rupee'] ?? 1).' '.\Illuminate\Support\Str::plural('credit', (int) ($purchase['credits_per_rupee'] ?? 1)).' for ₹1 and confirm each purchase.' : 'Customers can’t buy credits. They only have what their plan and you give them.' }}</span></div>
+<section data-page="credits" class="sheet cal-sheet" id="credits"><div class="cal-head"><h2>Credits</h2><a class="btn btn--secondary btn--sm" href="#give-credits">Give credits</a></div>
+<ul class="cal-list" data-short="Find in this list"><li class="cal-row"><div class="cal-row__what"><span class="cal-row__title">Buying credits from the wallet</span><span class="hint">{{ ($purchase['enabled'] ?? false) ? 'Customers get '.($purchase['credits_per_rupee'] ?? 1).' '.\Illuminate\Support\Str::plural('credit', (int) ($purchase['credits_per_rupee'] ?? 1)).' for ₹1 and confirm each purchase.' : 'Customers can’t buy credits. They only have what their plan and you give them.' }}</span></div>
 <span class="cal-tags"><span @class(['badge', 'badge--ok' => $purchase['enabled'] ?? false])>{{ ($purchase['enabled'] ?? false) ? 'On' : 'Off' }}</span></span><div class="cal-row__do"><a class="btn btn--ghost btn--sm" href="#buying">Change<span class="sr-only"> buying credits</span></a></div></li></ul>
 </section>
 
-<section class="sheet cal-sheet" id="audit"><details><summary><h2 style="display:inline">Last changes here</h2></summary>
+<section data-page="changes" class="sheet cal-sheet" id="audit"><details open><summary><h2 style="display:inline">Last changes here</h2></summary>
 @if ($audits->isEmpty())<p class="cal-empty">No changes yet.</p>@else
-<ul class="cal-list">
+<ul class="cal-list" data-short="Find in this list">
 @foreach ($audits as $a)
 <li class="cal-row"><div class="cal-row__what"><span>{{ \App\Http\Controllers\PlatformAiController::AUDIT[$a->action] ?? \Illuminate\Support\Str::headline($a->action) }}</span><span class="hint">{{ $a->name ?? 'Unknown' }}, {{ \Illuminate\Support\Carbon::parse($a->created_at)->format('j M Y, g:i a') }}</span></div></li>
 @endforeach
