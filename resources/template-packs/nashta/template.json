@@ -1,0 +1,1017 @@
+{
+  "format": 1,
+  "key": "nashta",
+  "kind": "dynamic_website",
+  "name": "Nashta",
+  "description": "An all-day breakfast cafe in butter yellow and blue: eggs by how you like them, a plate for every mood, sweet and salty sides of the menu, weekend waiting times and a brunch table form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffbe9",
+    "surface": "#ffedaf",
+    "ink": "#26220f",
+    "accent": "#1b57a0"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 85,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Nashta | Breakfast until six, Chandigarh",
+        "seo_description": "Breakfast from seven in the morning to six in the evening.",
+        "sections": [
+          {
+            "id": "nasht-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "It is always half past nine here",
+              "text": "Breakfast from seven in the morning until six in the evening. We do not serve lunch. Lunch is a late breakfast.",
+              "image": "asset:pancake",
+              "layout": "split",
+              "button_label": "See the menu",
+              "button_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "button2_label": "Get a table",
+              "button2_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "nasht-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How do you like your eggs?",
+              "text": "People have left marriages over this.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "eggs"
+            },
+            "blocks": [
+              {
+                "id": "nasht-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Soft",
+                  "subtitle": "",
+                  "text": "Three and a half minutes. It runs.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "nasht-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Scrambled, slowly",
+                  "subtitle": "",
+                  "text": "Low heat, a lot of butter, no phone.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "nasht-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Bhurji",
+                  "subtitle": "",
+                  "text": "Onion, tomato, green chilli. High heat, a lot of noise.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "nasht-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No eggs at all",
+                  "subtitle": "",
+                  "text": "Tofu, same pan manners. Or besan chilla.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "nasht-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "A plate for the mood",
+              "text": "",
+              "layout": "overlap",
+              "columns": 4,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nasht-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:jar",
+                  "title": "I slept well",
+                  "subtitle": "Curd, berries, seeds",
+                  "text": "You are smiling. It is annoying.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹320"
+                }
+              },
+              {
+                "id": "nasht-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:eggs",
+                  "title": "I did not",
+                  "subtitle": "Eggs, toast, two coffees",
+                  "text": "We will not talk to you until the second.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹290"
+                }
+              },
+              {
+                "id": "nasht-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:kitchen",
+                  "title": "My parents are here",
+                  "subtitle": "Aloo paratha, curd, pickle",
+                  "text": "They will say theirs is better. Agree.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹220"
+                }
+              },
+              {
+                "id": "nasht-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pancake",
+                  "title": "It is my birthday",
+                  "subtitle": "Pancakes, as many as your age",
+                  "text": "Up to twelve. Please be reasonable.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹360"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nasht-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "When to come",
+              "text": "So you do not stand outside being hungry.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "when"
+            },
+            "blocks": [
+              {
+                "id": "nasht-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "7 to 9",
+                  "title": "Empty",
+                  "text": "Newspapers, runners, one baby.",
+                  "tag": "No wait",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nasht-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "10 to 1, weekends",
+                  "title": "Everybody",
+                  "text": "Put your name down and walk round the lake.",
+                  "tag": "40 minutes",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nasht-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2 to 4",
+                  "title": "Sleepy",
+                  "text": "The best light in the room.",
+                  "tag": "No wait",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "nasht-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "5 to 6",
+                  "title": "Last pancakes",
+                  "text": "We turn the chairs up slowly.",
+                  "tag": "No wait",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "nasht-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:coffee",
+              "heading": "The coffee keeps coming",
+              "body": "<p>You pay for the first cup. After that someone walks round with the pot, like a good aunt.</p>",
+              "button_label": "See the menu",
+              "button_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "accent",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "nasht-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Before noon",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "nasht-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I ordered dessert at 8 am. Nobody stopped me.",
+                  "name": "Sample guest",
+                  "role": "I slept well",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "nasht-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My father said the paratha was “all right”. He has never said that.",
+                  "name": "Sample guest",
+                  "role": "My parents are here",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "nasht-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The baby threw an egg. They brought another.",
+                  "name": "Sample guest",
+                  "role": "A Sunday",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "nasht-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "nasht-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is there food without eggs?",
+                  "answer": "Half the menu. It is marked, and it has its own pan."
+                }
+              },
+              {
+                "id": "nasht-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take bookings on Sunday?",
+                  "answer": "Only for six or more. The rest is a queue and a lake."
+                }
+              },
+              {
+                "id": "nasht-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "High chairs?",
+                  "answer": "Four. And crayons."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "menu",
+        "title": "Menu",
+        "seo_title": "Menu | Nashta",
+        "seo_description": "Salty on the left, sweet on the right.",
+        "sections": [
+          {
+            "id": "nasht-08",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Salty or sweet?",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Both",
+              "note": "Sample prices, taxes included.",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "nasht-08-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Eggs on toast",
+                  "text": "Your way, two eggs",
+                  "price": "₹240",
+                  "diet": "egg",
+                  "menus": "Salty",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Masala bhurji, pav",
+                  "text": "With butter on the pav, obviously",
+                  "price": "₹230",
+                  "diet": "egg",
+                  "menus": "Salty",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Avocado, lemon, seeds",
+                  "text": "On thick bread",
+                  "price": "₹340",
+                  "diet": "vegan",
+                  "menus": "Salty",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Aloo paratha",
+                  "text": "Curd, white butter, pickle",
+                  "price": "₹220",
+                  "diet": "veg",
+                  "menus": "Salty",
+                  "label": "For parents",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Besan chilla",
+                  "text": "Green chutney, paneer inside",
+                  "price": "₹210",
+                  "diet": "veg",
+                  "menus": "Salty",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Salty",
+                  "name": "Poha, peanuts",
+                  "text": "Indore style, with sev",
+                  "price": "₹140",
+                  "diet": "vegan",
+                  "menus": "Salty",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Sweet",
+                  "name": "Pancakes",
+                  "text": "Three, with jaggery syrup",
+                  "price": "₹290",
+                  "diet": "egg",
+                  "menus": "Sweet",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Sweet",
+                  "name": "Waffle",
+                  "text": "Berries or banana",
+                  "price": "₹320",
+                  "diet": "egg",
+                  "menus": "Sweet",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Sweet",
+                  "name": "French toast, rabri",
+                  "text": "Too much. Share it",
+                  "price": "₹330",
+                  "diet": "egg",
+                  "menus": "Sweet",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Sweet",
+                  "name": "Fruit, curd, honey",
+                  "text": "For the one who ran here",
+                  "price": "₹240",
+                  "diet": "veg",
+                  "menus": "Sweet",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-11",
+                "type": "dish",
+                "settings": {
+                  "part": "To drink",
+                  "name": "Coffee, and more coffee",
+                  "text": "Refills until you shake",
+                  "price": "₹160",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-12",
+                "type": "dish",
+                "settings": {
+                  "part": "To drink",
+                  "name": "Masala chai",
+                  "text": "A pot for two",
+                  "price": "₹140",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "nasht-08-13",
+                "type": "dish",
+                "settings": {
+                  "part": "To drink",
+                  "name": "Orange juice",
+                  "text": "Only oranges",
+                  "price": "₹180",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "nasht-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:table",
+              "heading": "Six or more on a Sunday?",
+              "body": "<p>Tell us and we will push two tables together.</p><p>Croissants are on the house if you come before nine. Nobody ever does.</p>",
+              "button_label": "Get a table",
+              "button_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "table",
+        "title": "Get a table",
+        "seo_title": "Get a table | Nashta",
+        "seo_description": "For brunch with six or more.",
+        "sections": [
+          {
+            "id": "nasht-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Get a table",
+              "text": "For fewer than six, just come. We will find you a corner.",
+              "email": "hello@nashta.example",
+              "phone": "+91 98765 43210",
+              "address": "Nashta\nShanti Path\nChandigarh 160017",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Chandigarh+160017"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Six to eight\nNine to twelve\nMore than twelve\nThe whole room",
+              "form_choice_label": "How many of you?",
+              "form_choices2": "Morning\nAround noon\nAfternoon",
+              "form_choice2_label": "When?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a table",
+              "success_text": "Thank you. We will write back before the next pancake.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Nashta",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffbe9",
+          "surface": "#ffedaf",
+          "ink": "#26220f",
+          "accent": "#1b57a0"
+        },
+        "heading_font": "nunito",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 20,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Eggs",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#eggs"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "When to come",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#when"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Get a table",
+            "link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Nashta",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Get a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Nashta",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@nashta.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shanti Path\nChandigarh 160017",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, is there a table for brunch?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Eggs",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#eggs"
+                },
+                "label_2": "When to come",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#when"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "pancake": {
+        "path": "assets/pancake-1600.webp",
+        "widths": {
+          "400": "assets/pancake-400.webp",
+          "800": "assets/pancake-800.webp",
+          "1200": "assets/pancake-1200.webp",
+          "1600": "assets/pancake-1600.webp"
+        },
+        "alt": "A stack of pancakes with berries and syrup",
+        "mime": "image/webp",
+        "name": "pancake.webp",
+        "bytes": 57682,
+        "width": 1600,
+        "height": 1200
+      },
+      "table": {
+        "path": "assets/table-1200.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp"
+        },
+        "alt": "Coffee and croissants on a white plate",
+        "mime": "image/webp",
+        "name": "table.webp",
+        "bytes": 89228,
+        "width": 1200,
+        "height": 1371
+      },
+      "eggs": {
+        "path": "assets/eggs-1600.webp",
+        "widths": {
+          "400": "assets/eggs-400.webp",
+          "800": "assets/eggs-800.webp",
+          "1200": "assets/eggs-1200.webp",
+          "1600": "assets/eggs-1600.webp"
+        },
+        "alt": "Eggs, tomatoes and greens on a board",
+        "mime": "image/webp",
+        "name": "eggs.webp",
+        "bytes": 204806,
+        "width": 1600,
+        "height": 1100
+      },
+      "jar": {
+        "path": "assets/jar-1600.webp",
+        "widths": {
+          "400": "assets/jar-400.webp",
+          "800": "assets/jar-800.webp",
+          "1200": "assets/jar-1200.webp",
+          "1600": "assets/jar-1600.webp"
+        },
+        "alt": "Curd, berries and seeds in a glass jar",
+        "mime": "image/webp",
+        "name": "jar.webp",
+        "bytes": 54626,
+        "width": 1600,
+        "height": 1100
+      },
+      "coffee": {
+        "path": "assets/coffee-1600.webp",
+        "widths": {
+          "400": "assets/coffee-400.webp",
+          "800": "assets/coffee-800.webp",
+          "1200": "assets/coffee-1200.webp",
+          "1600": "assets/coffee-1600.webp"
+        },
+        "alt": "Coffee and flowers by a window",
+        "mime": "image/webp",
+        "name": "coffee.webp",
+        "bytes": 238472,
+        "width": 1600,
+        "height": 1100
+      },
+      "kitchen": {
+        "path": "assets/kitchen-1600.webp",
+        "widths": {
+          "400": "assets/kitchen-400.webp",
+          "800": "assets/kitchen-800.webp",
+          "1200": "assets/kitchen-1200.webp",
+          "1600": "assets/kitchen-1600.webp"
+        },
+        "alt": "Jars and bowls on a kitchen table",
+        "mime": "image/webp",
+        "name": "kitchen.webp",
+        "bytes": 176812,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
