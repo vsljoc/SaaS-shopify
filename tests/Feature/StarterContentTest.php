@@ -50,6 +50,7 @@ class StarterContentTest extends TestCase
         'ecommerce-modern-store' => ['ecommerce', 'products'],
         'virasat' => ['dynamic_website', null],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
+        'bhaap' => ['dynamic_website', null],
         'muhurat' => ['dynamic_website', null],
         'handloom-boutique' => ['ecommerce', 'products'],
         'milan' => ['dynamic_website', null],

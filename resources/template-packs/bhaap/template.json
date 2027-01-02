@@ -1,0 +1,921 @@
+{
+  "format": 1,
+  "key": "bhaap",
+  "kind": "dynamic_website",
+  "name": "Bhaap",
+  "description": "A dumpling and noodle house in mist grey and lacquer red: dumplings counted by the basket, bowls with their broth explained, a folding class and a table form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f3f6f6",
+    "surface": "#dde6e8",
+    "ink": "#14252c",
+    "accent": "#b8261c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 77,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Bhaap | Dumplings and noodles, Delhi",
+        "seo_description": "Folded by hand, steamed when you ask.",
+        "sections": [
+          {
+            "id": "bhaap-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Wait for the steam to clear",
+              "text": "Eighteen folds on every dumpling. We counted, and then we hired someone who counts faster.",
+              "image": "asset:basket",
+              "layout": "split",
+              "button_label": "See the baskets",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#dumplings"
+              },
+              "button2_label": "Learn to fold",
+              "button2_link": {
+                "kind": "page",
+                "page": "fold",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "bhaap-02",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "By the basket",
+              "text": "Six in a basket. Say how many baskets, not how many people.",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "The red chutney is hotter than it looks. Sample prices.",
+              "background": "surface",
+              "anchor": "dumplings"
+            },
+            "blocks": [
+              {
+                "id": "bhaap-02-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Steamed",
+                  "name": "Chicken and chive",
+                  "text": "Juicy. Lean forward",
+                  "price": "₹260",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bhaap-02-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Steamed",
+                  "name": "Water chestnut",
+                  "text": "Crunch inside",
+                  "price": "₹230",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bhaap-02-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Steamed",
+                  "name": "Pork and ginger",
+                  "text": "The first one we made",
+                  "price": "₹290",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "Our first",
+                  "image": null
+                }
+              },
+              {
+                "id": "bhaap-02-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Steamed",
+                  "name": "Cabbage and glass noodle",
+                  "text": "Light enough to order again",
+                  "price": "₹210",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bhaap-02-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Fried",
+                  "name": "Mutton, pan-fried",
+                  "text": "Crisp below, soft above",
+                  "price": "₹310",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "bhaap-02-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Fried",
+                  "name": "Paneer and garlic chive",
+                  "text": "Delhi asked. We listened",
+                  "price": "₹250",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "bhaap-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How to eat it",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "bhaap-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Lift it by the top knot",
+                  "subtitle": "",
+                  "text": "The bottom is thin.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "bhaap-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. Bite a small hole",
+                  "subtitle": "",
+                  "text": "Let the soup out into the spoon.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "bhaap-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. Now the chutney",
+                  "subtitle": "",
+                  "text": "Not before.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "bhaap-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. Do not talk",
+                  "subtitle": "",
+                  "text": "It is rude to the dumpling.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "bhaap-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Bowls",
+              "text": "The broth starts at four in the morning.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "bowls"
+            },
+            "blocks": [
+              {
+                "id": "bhaap-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:bowl",
+                  "title": "Long broth",
+                  "subtitle": "Nine hours, chicken",
+                  "text": "Noodles, spring onion, a red bowl.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹420"
+                }
+              },
+              {
+                "id": "bhaap-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:street",
+                  "title": "Smoky wok",
+                  "subtitle": "Ninety seconds, very loud",
+                  "text": "Flat noodles, pak choi, black bean.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹360"
+                }
+              },
+              {
+                "id": "bhaap-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:sticks",
+                  "title": "Quiet bowl",
+                  "subtitle": "Greens and kelp",
+                  "text": "No onion, no garlic. People are surprised.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹380"
+                }
+              }
+            ]
+          },
+          {
+            "id": "bhaap-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:chilli",
+              "heading": "The chutney has a number",
+              "body": "<p>One is for children. Three is normal. Five has a form to sign, and we are only half joking.</p>",
+              "button_label": "Get a table",
+              "button_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "ink",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "bhaap-06",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Evening",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "bhaap-06-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lantern",
+                  "caption": "The lanterns go on at seven",
+                  "category": ""
+                }
+              },
+              {
+                "id": "bhaap-06-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:street",
+                  "caption": "The wok never cools",
+                  "category": ""
+                }
+              },
+              {
+                "id": "bhaap-06-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sticks",
+                  "caption": "Your table, a minute ago",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "bhaap-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "bhaap-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is there MSG?",
+                  "answer": "A little, in two dishes. They are marked at the counter."
+                }
+              },
+              {
+                "id": "bhaap-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Are vegetarian baskets steamed separately?",
+                  "answer": "Yes, in their own steamer."
+                }
+              },
+              {
+                "id": "bhaap-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "How long is the wait?",
+                  "answer": "On Saturdays, one episode of something."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "table",
+        "title": "Get a table",
+        "seo_title": "Get a table | Bhaap",
+        "seo_description": "For two or for a long table.",
+        "sections": [
+          {
+            "id": "bhaap-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Get a table",
+              "text": "For tonight, call. For another day, write here.",
+              "email": "hello@bhaap.example",
+              "phone": "+91 98765 43210",
+              "address": "Bhaap\nHauz Khas Village\nNew Delhi 110016",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=New+Delhi+110016"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Two\nThree or four\nFive to eight\nMore than eight",
+              "form_choice_label": "How many of you?",
+              "form_choices2": "Lunch\nDinner",
+              "form_choice2_label": "When?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a table",
+              "success_text": "Thank you. We will write back before the steamers go on.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "bhaap-09",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Open",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "bhaap-09-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday to Friday",
+                  "title": "12 to 3, 6 to 11",
+                  "text": "Lunch is quicker.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "bhaap-09-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday, Sunday",
+                  "title": "12 to 11",
+                  "text": "No break. Neither for us.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "bhaap-09-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday",
+                  "title": "Closed",
+                  "text": "We sleep and eat toast.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "fold",
+        "title": "Learn to fold",
+        "seo_title": "Learn to fold | Bhaap",
+        "seo_description": "A Sunday morning with flour.",
+        "sections": [
+          {
+            "id": "bhaap-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:basket",
+              "heading": "Two hours, one apron, thirty dumplings",
+              "body": "<p>The first ten will be ugly. You will eat them, so nobody will know.</p><p>Every Sunday at ten. Eight people round one table. ₹1,800 each, lunch included (sample price).</p>",
+              "button_label": "Keep me a place",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/fold?about=A%20Sunday%20class#form"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "bhaap-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Keep me a place",
+              "text": "Children are welcome from eight years, with an adult.",
+              "email": "hello@bhaap.example",
+              "phone": "+91 98765 43210",
+              "address": "Bhaap\nHauz Khas Village\nNew Delhi 110016",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=New+Delhi+110016"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A Sunday class\nA class for my team\nA gift for someone",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "One person\nTwo people\nThree or more",
+              "form_choice2_label": "How many?",
+              "form_date": true,
+              "form_date_label": "Which Sunday?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Keep it",
+              "success_text": "Thank you. We will write with the next free Sunday.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Bhaap",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f3f6f6",
+          "surface": "#dde6e8",
+          "ink": "#14252c",
+          "accent": "#b8261c"
+        },
+        "heading_font": "space-grotesk",
+        "body_font": "inter",
+        "base_size": 17,
+        "radius": 8,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Dumplings",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#dumplings"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Bowls",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#bowls"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Learn to fold",
+            "link": {
+              "kind": "page",
+              "page": "fold",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Learn to fold",
+            "link": {
+              "kind": "page",
+              "page": "fold",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Get a table",
+            "link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Bhaap",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Get a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Bhaap",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@bhaap.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Hauz Khas Village\nNew Delhi 110016",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, how long is the wait?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Dumplings",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#dumplings"
+                },
+                "label_2": "How to eat it",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#how"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "basket": {
+        "path": "assets/basket-1600.webp",
+        "widths": {
+          "400": "assets/basket-400.webp",
+          "800": "assets/basket-800.webp",
+          "1200": "assets/basket-1200.webp",
+          "1600": "assets/basket-1600.webp"
+        },
+        "alt": "Three dumplings on a wooden plate with chopsticks",
+        "mime": "image/webp",
+        "name": "basket.webp",
+        "bytes": 101590,
+        "width": 1600,
+        "height": 1200
+      },
+      "bowl": {
+        "path": "assets/bowl-1600.webp",
+        "widths": {
+          "400": "assets/bowl-400.webp",
+          "800": "assets/bowl-800.webp",
+          "1200": "assets/bowl-1200.webp",
+          "1600": "assets/bowl-1600.webp"
+        },
+        "alt": "Noodle soup in a red bowl",
+        "mime": "image/webp",
+        "name": "bowl.webp",
+        "bytes": 153918,
+        "width": 1600,
+        "height": 1100
+      },
+      "sticks": {
+        "path": "assets/sticks-1200.webp",
+        "widths": {
+          "400": "assets/sticks-400.webp",
+          "800": "assets/sticks-800.webp",
+          "1200": "assets/sticks-1200.webp"
+        },
+        "alt": "A bowl of noodles with greens and red chopsticks",
+        "mime": "image/webp",
+        "name": "sticks.webp",
+        "bytes": 160450,
+        "width": 1200,
+        "height": 1286
+      },
+      "street": {
+        "path": "assets/street-1600.webp",
+        "widths": {
+          "400": "assets/street-400.webp",
+          "800": "assets/street-800.webp",
+          "1200": "assets/street-1200.webp",
+          "1600": "assets/street-1600.webp"
+        },
+        "alt": "A cook behind clouds of steam",
+        "mime": "image/webp",
+        "name": "street.webp",
+        "bytes": 96596,
+        "width": 1600,
+        "height": 1100
+      },
+      "lantern": {
+        "path": "assets/lantern-1600.webp",
+        "widths": {
+          "400": "assets/lantern-400.webp",
+          "800": "assets/lantern-800.webp",
+          "1200": "assets/lantern-1200.webp",
+          "1600": "assets/lantern-1600.webp"
+        },
+        "alt": "Paper lanterns seen from below",
+        "mime": "image/webp",
+        "name": "lantern.webp",
+        "bytes": 365956,
+        "width": 1600,
+        "height": 1100
+      },
+      "chilli": {
+        "path": "assets/chilli-1600.webp",
+        "widths": {
+          "400": "assets/chilli-400.webp",
+          "800": "assets/chilli-800.webp",
+          "1200": "assets/chilli-1200.webp",
+          "1600": "assets/chilli-1600.webp"
+        },
+        "alt": "Red and green chillies in a basket",
+        "mime": "image/webp",
+        "name": "chilli.webp",
+        "bytes": 214718,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
