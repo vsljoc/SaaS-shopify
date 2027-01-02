@@ -34,7 +34,9 @@ trait MakesSites
         (require database_path('migrations/2027_01_24_000001_create_site_members.php'))->up();
         Schema::create('site_domains', function (Blueprint $t) {
             $t->id();
-            $t->string('tenant_id');
+            $t->string('tenant_id')->nullable();
+            $t->unsignedBigInteger('booking_page_id')->nullable();
+            $t->unsignedBigInteger('workspace_domain_id')->nullable();
             $t->string('domain', 253);
             $t->string('token', 64);
             foreach (['verified_at', 'points_at', 'secure_at', 'checked_at'] as $column) {
@@ -42,6 +44,18 @@ trait MakesSites
             }
             $t->timestamps();
         });
+        Schema::create('workspace_domains', function (Blueprint $t) {
+            $t->id();
+            $t->uuid('workspace_id');
+            $t->string('domain', 253);
+            $t->string('token', 64);
+            $t->timestamp('verified_at')->nullable();
+            $t->timestamp('checked_at')->nullable();
+            $t->timestamps();
+        });
+        if (Schema::hasTable('cal_booking_pages')) {
+            Schema::table('cal_booking_pages', fn (Blueprint $t) => $t->string('main_domain')->nullable());
+        }
     }
 
     /** A live site in its own workspace, as every new site gets. */

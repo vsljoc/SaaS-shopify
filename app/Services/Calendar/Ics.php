@@ -27,11 +27,11 @@ final class Ics
 
         $link = null;
         if ($recipient === 'attendee' && $attendee) {
-            $link = $booking->room_name && $attendee->join_key ? route('meet.show', $attendee->join_key) : null;
-            $manage = route('booking.manage', $attendee->manage_key);
+            $link = $booking->room_name && $attendee->join_key ? OwnAddress::link($booking->page, 'meet.show', $attendee->join_key) : null;
+            $manage = OwnAddress::link($booking->page, 'booking.manage', $attendee->manage_key);
         } else {
-            $link = ! $gone && $booking->room_name && $booking->host_join_key ? route('meet.show', $booking->host_join_key) : null;
-            $manage = route('calendar.bookings.show', ['booking' => $booking->id, 'workspace' => $booking->workspace_id]);
+            $link = ! $gone && $booking->room_name && $booking->host_join_key ? OwnAddress::link($booking->page, 'meet.show', $booking->host_join_key) : null;
+            $manage = OwnAddress::platform('calendar.bookings.show', ['booking' => $booking->id, 'workspace' => $booking->workspace_id]);
         }
         $people = $recipient === 'attendee'
             ? ($attendee ? [$attendee] : [])

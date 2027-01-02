@@ -167,7 +167,7 @@ final class PaidBookings
             $made = self::provider($account->provider)->createCheckout($this->credentials($account), $payment, [
                 'booking_uid' => $booking->uid, 'title' => $booking->title, 'name' => $attendee->name, 'email' => $attendee->email,
                 'when' => $booking->starts_at->setTimezone($attendee->timezone)->format('l j F Y, H:i').' ('.$attendee->timezone.')',
-                'return_url' => route('booking.manage', $attendee->manage_key),
+                'return_url' => \App\Services\Calendar\OwnAddress::link($attendee->booking->page, 'booking.manage', $attendee->manage_key),
             ]);
         } catch (\Throwable $e) {
             report($e);

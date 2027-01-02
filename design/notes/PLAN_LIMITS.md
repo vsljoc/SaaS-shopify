@@ -26,6 +26,7 @@ something is added. Assistants, AI credits and the calendar have their own limit
 | `inventory.places` | 1 | places to keep stock | `Inventory\Places::add` |
 | `inventory.purchases` | off | on or off | `Inventory\Purchases::save`, new ones only |
 | `mcp.connect` | on | on or off | `McpKeys::check` and the middleware `McpKey` at every use |
+| `domains.custom` | no limit | connected domains, each once however many addresses it has, and addresses added to one site without their domain | `WorkspaceDomains::connect`, `SiteDomains::add` |
 | `sites` (config only) | 1 | sites of one person without a plan | `TenantService::createTenant` |
 
 Video meeting minutes (`calendar.video`) are the one calendar limit that is counted by month. 0 without a plan, checked in

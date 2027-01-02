@@ -56,7 +56,7 @@ final class CalendarPageController extends Controller
         $workspace = $this->managed($r);
         $page = $this->save($r, $workspace);
 
-        return back()->with('status', 'Booking page created: '.route('book.page', $page->slug));
+        return back()->with('status', 'Booking page created: '.\App\Services\Calendar\OwnAddress::link($page, 'book.page', $page->slug));
     }
 
     public function update(Request $r, BookingPage $page): RedirectResponse

@@ -94,7 +94,9 @@ final class SiteLiveController extends Controller
     {
         $name = $this->domains->add($request->user(), $this->site($tenantId), (string) ($request->validate(['domain' => ['required', 'string', 'max:260']])['domain']));
 
-        return back()->with('status', $name.' is added. Add the two records below where you bought it.');
+        $ready = $this->domains->of($this->site($tenantId))->firstWhere('domain', $name)?->verified_at !== null;
+
+        return back()->with('status', $name.($ready ? ' is added. It is under a domain you proved already, so it needs no new proof.' : ' is added. Add the two records below where you bought it.'));
     }
 
     public function checkDomain(Request $request, string $tenantId, int $domain): RedirectResponse

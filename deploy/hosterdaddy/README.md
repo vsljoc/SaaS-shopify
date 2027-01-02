@@ -537,9 +537,10 @@ your computer, and test with Actions → Deploy to VPS → Run workflow.
 
 ## 11. Customers' own addresses
 
-Customers can bring a domain (*Address and publishing* of a site). Studio asks for a TXT
-record that proves the domain is theirs and for an A record that leads here. The script
-below then gets a certificate and tells Nginx to answer. Set `SITE_SERVER_IPS` in `.env`
+Customers can bring a domain (*Domains*, or *Address and publishing* of a site). They prove
+it once with a TXT record; A records for `*` and `@` lead it here. Each address under it can
+then open a site, a store or a booking page. The script below gets a certificate for every
+address in use and tells Nginx to answer; booking pages need nothing extra. Set `SITE_SERVER_IPS` in `.env`
 to the public IPv4 of this server, and rebuild the config cache. As root:
 
 ```bash

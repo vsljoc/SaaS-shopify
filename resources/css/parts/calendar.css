@@ -90,7 +90,7 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .cal-month__names, .cal-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .cal-month__names span { padding: 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .cal-month { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--edge); border-left: 1px solid var(--edge); }
-.cal-month__day { min-height: 112px; padding: 8px; border-right: 1px solid var(--edge); border-bottom: 1px solid var(--edge); display: grid; gap: 6px; align-content: start; }
+.cal-month__day { min-height: 112px; padding: 8px; border-right: 1px solid var(--edge); border-bottom: 1px solid var(--edge); display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; }
 .cal-month__day.is-other { background: var(--panel); }
 .cal-month__day.is-other .cal-month__date { color: var(--muted); }
 .cal-month__date { margin: 0; font: 600 14px/24px var(--font-ui); }
@@ -98,7 +98,7 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .cal-month__num { display: inline-block; min-width: 24px; text-align: center; border-radius: 12px; }
 .is-today .cal-month__num { background: var(--navy); color: var(--white); }
 .cal-month__off { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-.cal-month__day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cal-month__day ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .cal-month__item { display: block; padding: 4px 7px; border: 1px solid transparent; border-radius: 6px; background: var(--sky-pale); color: var(--ink); font-size: 13px; line-height: 1.35; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-month__item:hover, .cal-month__item:focus-visible { border-color: var(--focus); }
 .cal-month__item.is-pending { background: transparent; border: 1px dashed var(--control); }
@@ -291,3 +291,36 @@ div.cal-empty { display: grid; gap: 10px; justify-items: start; }
 .js .cal-question:has(> input:first-child:placeholder-shown) ~ .cal-question:has(> input:first-child:placeholder-shown),
 .js .cal-question:not(:has(option[value="choice"]:checked)) > input[aria-label$="choices"] { display: none; }
 .is-in-job .cal-question { grid-template-columns: minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--rule); }
+
+/* ---------- Domains: what to enter, and what each address opens ---------- */
+.dns__steps { counter-reset: dns; }
+.dns__step { counter-increment: dns; position: relative; padding: 16px 0 20px 40px; border-top: 1px solid var(--rule); }
+.dns__step > h3 { margin: 0 0 8px; font: 600 15px/1.5 var(--font-ui); }
+.dns__step > h3::before { content: counter(dns); position: absolute; left: 0; top: 14px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--open); font-size: 13px; }
+.dns__steps p { margin: 8px 0; max-width: 68ch; }
+.dns summary { cursor: pointer; width: fit-content; }
+.dns td code { white-space: nowrap; }
+.dns__copy { display: flex; gap: 8px; align-items: center; }
+.dns__copy .input { min-width: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.dns__tips, .dns__how { margin: 12px 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.dns__tips { list-style: disc; }
+.dns__how { list-style: decimal; }
+.dns__where dl { display: grid; gap: 8px; margin: 8px 0 0; }
+.dns__where dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+.dns__where dt { font-weight: 600; }
+.dns__where dd { margin: 0; }
+.dns__kind { display: block; font-size: 13px; color: var(--muted); }
+.dns__do { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.dns__open { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto; gap: 16px; align-items: start; margin-top: 16px; }
+.dns__open .field { margin: 0; }
+.dns__open > .btn { margin-top: 28px; }
+.dns__address { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dns__address .input { flex: 1 1 90px; min-width: 70px; }
+.dns__address span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .dns__step { padding-left: 0; }
+  .dns__step > h3 { padding-left: 36px; }
+  .dns__open { grid-template-columns: minmax(0, 1fr); }
+  .dns__open > .btn { margin-top: 0; }
+  .dns__do { justify-content: flex-start; }
+}

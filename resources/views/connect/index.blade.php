@@ -40,7 +40,7 @@
         @php($shown = collect($on[$p->id] ?? [])->pluck('id')->all())
         <form class="connect-row" id="page-{{ $p->id }}" method="POST" action="{{ route('connect.page', $p->id) }}" data-dirty-guard>@csrf @method('PUT')
             <div class="connect-row__what"><strong>{{ $p->title }}</strong> <span @class(['badge', 'badge--ok' => $p->is_active])>{{ $p->is_active ? 'On' : 'Off' }}</span>
-                <a class="link" href="{{ route('book.page', $p->slug) }}" target="_blank" rel="noopener">Open</a></div>
+                <a class="link" href="{{ \App\Services\Calendar\OwnAddress::link($p, 'book.page', $p->slug) }}" target="_blank" rel="noopener">Open</a></div>
             @if ($sites->isEmpty())
                 <p class="hint">You have no site here yet. Share the address of the page, or put it on any website.</p>
             @else

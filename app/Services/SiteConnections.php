@@ -9,6 +9,7 @@ use App\Models\Calendar\EventType;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\Calendar\CalendarAccess;
+use App\Services\Calendar\OwnAddress;
 use App\Support\SiteMembers;
 use Illuminate\Database\Connection;
 use Illuminate\Http\Request;
@@ -185,7 +186,9 @@ final class SiteConnections
 
     public static function bookingUrl(Tenant $site, BookingPage $page, ?EventType $type = null): string
     {
-        return self::platformUrl(route('book.'.($type ? 'event' : 'page'), array_filter(['page' => $page->slug, 'type' => $type?->slug, 'site' => $site->slug]), false));
+        $path = route('book.'.($type ? 'event' : 'page'), array_filter(['page' => $page->slug, 'type' => $type?->slug, 'site' => $site->slug]), false);
+
+        return $page->main_domain ? 'https://'.$page->main_domain.$path : self::platformUrl($path);
     }
 
     /** The booking page inside a frame: the same free times, without the page around them. */
@@ -252,7 +255,7 @@ final class SiteConnections
         }
         try {
             $link = ! $this->tools->on('calendar') ? null : $this->db()->table('cal_booking_page_sites as l')->join('cal_booking_pages as p', 'p.id', '=', 'l.booking_page_id')
-                ->where('l.tenant_id', $site->getKey())->where('l.show_button', true)->where('p.is_active', true)->first(['p.slug', 'l.button_label', 'l.button_side']);
+                ->where('l.tenant_id', $site->getKey())->where('l.show_button', true)->where('p.is_active', true)->first(['p.slug', 'p.main_domain', 'l.button_label', 'l.button_side']);
             $chat = $this->liveChat('d.tenant_id', (string) $site->getKey());
         } catch (Throwable $e) {
             report($e);
@@ -261,7 +264,7 @@ final class SiteConnections
         }
 
         return [
-            'button' => $link ? ['url' => self::platformUrl(route('book.page', ['page' => $link->slug, 'site' => $site->slug], false)),
+            'button' => $link ? ['url' => self::bookingUrl($site, (new BookingPage)->forceFill(['slug' => $link->slug, 'main_domain' => $link->main_domain])),
                 'label' => $link->button_label, 'side' => $link->button_side] : null,
             'chat' => $chat ? ['id' => $chat->id, 'side' => $chat->position, 'src' => self::platformUrl('/widget/v1.js')] : null,
         ];
@@ -300,7 +303,7 @@ final class SiteConnections
             return null;
         }
 
-        return $chat ? ['id' => $chat->id, 'side' => $chat->position, 'src' => url('/widget/v1.js')] : null;
+        return $chat ? ['id' => $chat->id, 'side' => $chat->position, 'src' => OwnAddress::isPlatform(request()->getHost()) ? url('/widget/v1.js') : self::platformUrl('/widget/v1.js')] : null;
     }
 
     // ---- Back from the booking page -----------------------------------------------------------

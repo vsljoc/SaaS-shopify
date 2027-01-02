@@ -109,7 +109,7 @@ final class ChatBooking
             'name' => $chat->visitor_name, 'email' => $chat->visitor_email, 'expires_at' => now()->addMinutes(self::LINK_MINUTES), 'created_at' => now(),
         ]);
 
-        return $type ? route('book.event', ['page' => $page->slug, 'type' => $type->slug, 'handoff' => $token]) : route('book.page', ['page' => $page->slug, 'handoff' => $token]);
+        return $type ? \App\Services\Calendar\OwnAddress::link($page, 'book.event', ['page' => $page->slug, 'type' => $type->slug, 'handoff' => $token]) : \App\Services\Calendar\OwnAddress::link($page, 'book.page', ['page' => $page->slug, 'handoff' => $token]);
     }
 
     // ---- Booking side -------------------------------------------------------------------------

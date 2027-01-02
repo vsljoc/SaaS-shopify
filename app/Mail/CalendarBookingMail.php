@@ -51,12 +51,12 @@ class CalendarBookingMail extends Mailable
         return $this->subject($subject)->view('emails.calendar-booking', [
             'start' => $this->booking->starts_at->setTimezone($this->timezone),
             'end' => $this->booking->ends_at->setTimezone($this->timezone),
-            'manageUrl' => $this->recipient === 'attendee' && $this->attendee ? route('booking.manage', $this->attendee->manage_key) : null,
-            'adminUrl' => $calendar && $this->recipient === 'host' && $this->kind !== 'unassigned' ? route('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
+            'manageUrl' => $this->recipient === 'attendee' && $this->attendee ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'booking.manage', $this->attendee->manage_key) : null,
+            'adminUrl' => $calendar && $this->recipient === 'host' && $this->kind !== 'unassigned' ? \App\Services\Calendar\OwnAddress::platform('calendar.bookings.show', ['booking' => $this->booking->id, 'workspace' => $this->booking->workspace_id]) : null,
             // Built-in video: each person gets their own join link; shown only while the meeting can happen.
             'joinUrl' => $this->booking->room_name && $this->booking->status === Booking::CONFIRMED && in_array($this->kind, ['created', 'approved', 'rescheduled', 'reassigned'], true)
-                ? route('meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
-            'bookAgainUrl' => $calendar && $this->booking->page ? route('book.page', $this->booking->page->slug) : null,
+                ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'meet.show', $this->recipient === 'host' ? $this->booking->host_join_key : ($this->attendee?->join_key ?? '')) : null,
+            'bookAgainUrl' => $calendar && $this->booking->page ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'book.page', $this->booking->page->slug) : null,
         ]);
     }
 

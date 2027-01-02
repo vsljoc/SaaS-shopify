@@ -48,11 +48,17 @@ final class Guides
             ['Check returns, GST and the time zone', 'They go on invoices and into your legal pages.', 'sites.business#gst', 'business.saved'],
             ['Read your legal pages', 'They are written from these details.', 'sites.business#legal', null],
         ]],
+        'domains' => ['title' => 'Use your own domain', 'ready' => ['A domain you bought, such as your-business.com', 'The sign-in of where you bought it'], 'steps' => [
+            ['Connect your domain', 'Type it once. It is for all your sites and booking pages.', 'domains.index#connect', 'domain.any'],
+            ['Add the records', 'Copy them to the DNS settings where you bought the domain.', 'domains.index', 'domain.proved'],
+            ['Choose what it opens', 'For example www for your site and book for your booking page.', 'domains.index', 'domain.used'],
+            ['Check that it opens', 'The security certificate is made by itself. That can take an hour.', 'domains.index', 'domain.works'],
+        ]],
         'live' => ['title' => 'Bring your site live', 'enough' => 'site.published', 'ready' => ['Your texts and pictures', 'A domain, if you have one', 'Access to where you bought it'], 'steps' => [
             ['Choose a design', 'Pick one and change its texts and pictures.', 'sites.design', 'site.design'],
             ['Publish', 'Until then nobody can see the site.', 'sites.design', 'site.published'],
-            ['Add your own domain', 'Optional. Your free address keeps working.', 'sites.live', 'site.domain'],
-            ['Copy the records to your domain', 'You do this where you bought the domain.', 'sites.live', 'site.verified'],
+            ['Add your own domain', 'Optional. Your free address keeps working.', 'domains.index', 'site.domain'],
+            ['Copy the records to your domain', 'You do this where you bought the domain.', 'domains.index', 'site.verified'],
             ['Check that it opens', 'It can take a few hours after the records are in.', 'sites.live', 'site.secure'],
         ]],
         'email' => ['title' => 'Send emails from your own address', 'ready' => ['The address emails come from', 'Mail server, user name and password'], 'steps' => [

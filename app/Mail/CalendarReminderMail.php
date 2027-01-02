@@ -35,9 +35,9 @@ class CalendarReminderMail extends Mailable
             'start' => $start,
             'end' => $this->booking->ends_at->setTimezone($zone),
             'timezone' => $zone,
-            'joinUrl' => $this->kind === 'reminder' && $this->booking->room_name && $this->attendee->join_key ? route('meet.show', $this->attendee->join_key) : null,
-            'manageUrl' => $this->kind === 'reminder' ? route('booking.manage', $this->attendee->manage_key) : null,
-            'bookAgainUrl' => $this->kind === 'thanks' && $this->booking->page && app(\App\Services\ToolSwitches::class)->on('calendar') ? route('book.page', $this->booking->page->slug) : null,
+            'joinUrl' => $this->kind === 'reminder' && $this->booking->room_name && $this->attendee->join_key ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'meet.show', $this->attendee->join_key) : null,
+            'manageUrl' => $this->kind === 'reminder' ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'booking.manage', $this->attendee->manage_key) : null,
+            'bookAgainUrl' => $this->kind === 'thanks' && $this->booking->page && app(\App\Services\ToolSwitches::class)->on('calendar') ? \App\Services\Calendar\OwnAddress::link($this->booking->page, 'book.page', $this->booking->page->slug) : null,
         ]);
     }
 }

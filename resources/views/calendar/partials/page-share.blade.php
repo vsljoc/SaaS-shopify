@@ -1,5 +1,5 @@
 {{-- Everything that puts a booking page in front of people. Needs $page and $sites. --}}
-@php($link = route('book.page', $page->slug))
+@php($link = \App\Services\Calendar\OwnAddress::link($page, 'book.page', $page->slug))
 @php($script = '<script async src="'.url('/widget/book-v1.js').'" data-page="'.$page->slug.'"')
 <div id="share-{{ $page->id }}" data-job="Share &amp; embed" data-job-note="{{ $page->title }}" data-job-size="wide">
     @if (! $page->is_active)<div class="alert alert--warn" role="note">This page is off, so none of these show free times yet. <a class="link" href="#page-{{ $page->id }}" data-job-close>Edit page</a></div>@endif
@@ -7,6 +7,9 @@
     <div class="ai-copy"><label class="label" for="share-link-{{ $page->id }}">For emails, messages and social media</label>
         <div class="cal-feed-link"><input class="input" id="share-link-{{ $page->id }}" value="{{ $link }}" readonly onclick="this.select()"><button type="button" class="btn btn--secondary" data-copy="#share-link-{{ $page->id }}">Copy link</button></div></div>
     <p class="hint">Want to send one meeting only, or a private one? Each has its own link under <a class="link" href="{{ route('calendar.event-types.index', ['workspace' => $workspace->id]) }}">Meeting types</a>.</p>
+    @tool('domains')
+    <p class="hint">{{ $page->main_domain ? 'This page is on your own domain.' : 'Want it on your own domain, such as book.your-business.com?' }} <a class="link" href="{{ route('domains.index', ['workspace' => $workspace->id]) }}">{{ $page->main_domain ? 'Change it under Domains' : 'Set it up under Domains' }}</a>.</p>
+    @endtool
     @tool('connections')
     @tool('design')
     @if ($sites->isNotEmpty())

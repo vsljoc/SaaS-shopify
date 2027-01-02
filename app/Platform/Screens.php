@@ -75,6 +75,9 @@ final class Screens
 
         'sites' => ['area' => 'website', 'label' => 'Your sites', 'icon' => 'sites', 'route' => 'sites.index', 'on' => ['sites.index', 'makecommerce', 'makewebsite', 'sites.provisioning'], 'words' => 'stores websites',
             'jobs' => ['Start a store' => 'makecommerce', 'Start a website' => 'makewebsite'], 'jobs_can' => 'provision-tenant'],
+        'domains' => ['area' => 'website', 'icon' => 'globe', 'route' => 'domains.index', 'tool' => 'domains', 'on' => ['domains.*'],
+            'rule' => 'A domain works only after you proved it is yours, and you prove it once', 'words' => 'own domain dns www subdomain custom address url connect certificate https',
+            'jobs' => ['Connect your domain' => 'domains.index#connect']],
         'design' => ['area' => 'website', 'icon' => 'design', 'route' => 'sites.design', 'tool' => 'design', 'of' => 'site', 'on' => ['sites.design', 'sites.editor', 'sites.editor.*'],
             'rule' => 'Visitors see a change only after you publish it', 'words' => 'editor pages theme template publish colours'],
         'posts' => ['area' => 'website', 'icon' => 'templates', 'route' => 'sites.posts', 'tool' => 'posts', 'of' => 'site', 'on' => ['sites.posts', 'sites.posts.*'],

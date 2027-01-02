@@ -14,6 +14,8 @@ use App\Services\SitePreviewService;
 use App\Services\StorefrontContext;
 use App\Services\StorefrontReviewService;
 use App\Services\HotelBookingService;
+use App\Services\ToolSwitches;
+use App\Services\Calendar\OwnAddress;
 use App\Site\Catalogue\ProductPage;
 use App\Site\Catalogue\StoreCatalogue;
 use App\Site\Projects\ProjectLinks;
@@ -23,6 +25,7 @@ use Closure;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Router;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
@@ -70,13 +73,17 @@ class PublicSiteController extends Controller
             return response()->view('home', app(SalesSite::class)->home());
         }
 
-        return $initialize->handle($request, fn (): Response => $this->publishedPage($request, ''));
+        return $this->booking($request, '') ?? $initialize->handle($request, fn (): Response => $this->publishedPage($request, ''));
     }
 
     public function page(Request $request, InitializeActiveTenant $initialize, string $slug): Response
     {
         if ($this->isCentral($request)) {
             return $this->centralPage($request, $slug);
+        }
+
+        if ($booking = $this->booking($request, $slug)) {
+            return $booking;
         }
 
         // Render a missing page while the tenant is still initialised, so the store-styled 404 applies.
@@ -87,6 +94,22 @@ class PublicSiteController extends Controller
                 return app(ExceptionHandler::class)->render($request, $e);
             }
         });
+    }
+
+    /** A domain that opens a booking page: the page itself at /, and its meeting types at /{slug}. Null for the domain of a site. */
+    private function booking(Request $request, string $slug): ?Response
+    {
+        $page = OwnAddress::pageAt($request->getHost());
+        if ($page === null) {
+            return null;
+        }
+        // While bookings are switched off, the page's own address says so.
+        if ($slug === '' && app(ToolSwitches::class)->on('calendar')) {
+            return Router::toResponse($request, app(PublicBookingController::class)->page($request, $page->slug));
+        }
+        $type = $slug === '' ? null : ($page->typeAt($slug) ?? abort(404));
+
+        return redirect()->to(route($type ? 'book.event' : 'book.page', array_filter(['page' => $page->slug, 'type' => $type?->slug]) + $request->query()));
     }
 
     /** A page of the platform's own website, or else a hand-written one (App\Platform\SalesPages). */

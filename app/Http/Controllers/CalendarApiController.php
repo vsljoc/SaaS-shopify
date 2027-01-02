@@ -125,7 +125,7 @@ final class CalendarApiController extends Controller
         } catch (CalendarException $e) {
             return response()->json(['message' => $e->getMessage()], $e->status ?? 409);
         }
-        $extra = ['manage_url' => route('booking.manage', $attendee->manage_key)];
+        $extra = ['manage_url' => \App\Services\Calendar\OwnAddress::link($attendee->booking->page, 'booking.manage', $attendee->manage_key)];
         if ($attendee->booking->status === Booking::AWAITING_PAYMENT) {
             // Send the guest to this page; the booking is confirmed by the provider, then booking.paid is sent.
             try {

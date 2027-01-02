@@ -237,6 +237,8 @@ final class SiteLifecycle
         }
         // Who was invited by the old owner was not invited by the new one.
         $this->db()->table('workspace_invitations')->where('tenant_id', $site->getKey())->whereNull('accepted_at')->delete();
+        // Its addresses go with it; the domain they were under stays with who proved it.
+        $this->db()->table('site_domains')->where('tenant_id', $site->getKey())->update(['workspace_domain_id' => null]);
         $site->update(['owner_id' => $to->getKey(), 'workspace_id' => $account]);
         $stays ? SiteMembers::put($site, $from, 'admin') : SiteMembers::of($site)->where('user_id', $from)->delete();
         SiteMembers::put($site, (int) $to->getKey(), 'owner');

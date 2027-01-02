@@ -6,7 +6,8 @@
 @if ($errors->any())<div class="alert alert--bad" role="alert"><x-icon name="alert" /><span>{{ $errors->first() }}</span></div>@endif
 <x-pages :of="['address' => 'Your own address', 'later' => 'Publish later', 'moved' => 'Moved pages']" />
 <div class="settings">
-<section data-page="address" class="settings__row" aria-labelledby="l-own"><div class="settings__label"><h2 id="l-own">Your own address</h2><p>Such as www.your-shop.com. You buy it at a domain seller, and connect it here.</p></div><div class="settings__panel">
+<section data-page="address" class="settings__row" aria-labelledby="l-own"><div class="settings__label"><h2 id="l-own">Your own address</h2><p>Such as www.your-shop.com. You buy it at a domain seller, and connect it once.</p></div><div class="settings__panel">
+@tool('domains')<p>Connect your domain under <a class="link" href="{{ route('domains.index') }}">Domains</a>, with every step shown. After that you can use it here and for your booking pages without proving it again.</p>@endtool
 @foreach ($domains as $d)
 @php($main = $site->main_domain === $d->domain)
 <div class="dom"><div class="cal-head"><h3>{{ $d->domain }}</h3><span class="badge {{ $d->secure_at ? 'badge--ok' : 'badge--warn' }}">{{ $main ? 'Main address' : ($d->secure_at ? 'Works' : ($d->points_at ? 'Certificate is being made' : ($d->verified_at ? 'Does not lead here yet' : 'Not proved yet'))) }}</span></div>

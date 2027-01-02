@@ -480,6 +480,16 @@ Route::middleware('central')->group(function () {
         Route::get('/dashboard/connect', [\App\Http\Controllers\ConnectController::class, 'index'])->name('connect.index');
         Route::put('/dashboard/connect/chatbots/{deployment}', [\App\Http\Controllers\ConnectController::class, 'chatbot'])->whereUuid('deployment')->middleware('throttle:30,1')->name('connect.chatbot');
         Route::put('/dashboard/connect/pages/{page}', [\App\Http\Controllers\ConnectController::class, 'page'])->whereNumber('page')->middleware('throttle:30,1')->name('connect.page');
+        // A domain is connected once and then opens any site or booking page.
+        Route::controller(\App\Http\Controllers\DomainsController::class)->prefix('/dashboard/domains')->name('domains.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->middleware('throttle:20,1')->name('store');
+            Route::post('/{domain}/check', 'check')->whereNumber('domain')->middleware('throttle:20,1')->name('check');
+            Route::delete('/{domain}', 'destroy')->whereNumber('domain')->name('destroy');
+            Route::post('/{domain}/addresses', 'open')->whereNumber('domain')->middleware('throttle:30,1')->name('addresses.store');
+            Route::put('/addresses/{address}/main', 'main')->whereNumber('address')->name('addresses.main');
+            Route::delete('/addresses/{address}', 'close')->whereNumber('address')->name('addresses.destroy');
+        });
         Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
         // Plans, add-ons and paying on one page.
         Route::prefix('/billing/checkout')->name('billing.checkout')->group(function () {

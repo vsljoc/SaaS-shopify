@@ -148,6 +148,10 @@ final class ToolCatalog
             'group' => 'account', 'icon' => 'chat', 'label' => 'Chat inbox', 'routes' => ['ai.inbox.*'],
             'about' => 'Where teams answer website chats. While off, chatbots do not offer a person, and chatbots without AI replies stop.',
         ],
+        'domains' => [
+            'group' => 'account', 'icon' => 'globe', 'label' => 'Domains', 'routes' => ['domains.*'], 'features' => ['domains.custom'],
+            'about' => 'Connecting a domain once and using it for sites, stores and booking pages. Domains that are connected keep working while off.',
+        ],
         'credits' => [
             'group' => 'account', 'icon' => 'design', 'label' => 'AI credits & usage', 'routes' => ['ai.usage', 'ai.balance', 'ai.purchase'],
             'about' => 'The credit balance in the top bar, usage history and buying credits. AI keeps running on the credits a customer has.',

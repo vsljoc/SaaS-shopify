@@ -22,7 +22,7 @@
 <div class="cal-row__what">
 <a class="cal-row__title" href="#chatbot-{{ $d->id }}">{{ $d->name }}</a>
 <span class="hint cal-wrap">@if ($ownSite)On your site <a href="{{ $ownSite->publicUrl() }}" target="_blank" rel="noopener">{{ $ownSite->store_name }}</a>. Nothing to copy. It does not show in the editor or in previews.@elseif (! $pagesOnly) On {{ $d->origin }}@endif
-@if ($onPages->isNotEmpty())On your booking {{ $onPages->count() === 1 ? 'page' : 'pages' }} @foreach ($onPages as $p)<a href="{{ route('book.page', $p->slug) }}" target="_blank" rel="noopener">{{ $p->title }}</a>{{ $p->is_active ? '' : ' (off)' }}{{ $loop->last ? '.' : ', ' }}@endforeach @elseif ($pagesOnly) On no booking page yet, so nobody sees it. Press Change and tick one.@endif</span>
+@if ($onPages->isNotEmpty())On your booking {{ $onPages->count() === 1 ? 'page' : 'pages' }} @foreach ($onPages as $p)<a href="{{ \App\Services\Calendar\OwnAddress::link($p, 'book.page', $p->slug) }}" target="_blank" rel="noopener">{{ $p->title }}</a>{{ $p->is_active ? '' : ' (off)' }}{{ $loop->last ? '.' : ', ' }}@endforeach @elseif ($pagesOnly) On no booking page yet, so nobody sees it. Press Change and tick one.@endif</span>
 @if (! $d->verified_at)<span class="error">Not checked yet: prove that the website is yours, then switch it on.</span>
 @elseif (! $d->enabled)<span class="hint">Switched off, so visitors do not see it.</span>@endif
 <div class="ai-budget">

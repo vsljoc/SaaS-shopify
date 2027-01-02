@@ -45,7 +45,7 @@ final class PlanLimits
         'inventory.places' => ['place to keep stock', 'places to keep stock', 'Remove one'],
         'inventory.purchases' => ['purchase order', 'purchase orders', ''],
         'mcp.connect' => ['Connect AI', 'Connect AI', ''],
-        'domains.custom' => ['address of your own', 'addresses of your own', 'Remove one'],
+        'domains.custom' => ['domain of your own', 'domains of your own', 'Remove one'],
         'storage.media_bytes' => ['', 'pictures', 'Delete pictures you do not use'],
     ];
 
@@ -101,7 +101,8 @@ final class PlanLimits
                 ->where('counted', true)->where('ordered_at', '>=', now()->startOfMonth())->count(),
             // Without any place everything is in one.
             'inventory.places' => max(1, $this->db()->table('inv_places')->whereIn('workspace_id', $this->group($workspace))->whereNull('removed_at')->count()),
-            'domains.custom' => $this->db()->table('site_domains')->whereIn('tenant_id', $this->db()->table('tenants')->whereIn('workspace_id', $this->group($workspace))->select('id'))->count(),
+            // A connected domain counts once, however many addresses it has.
+            'domains.custom' => $this->db()->table('workspace_domains')->whereIn('workspace_id', $this->group($workspace))->count() + $this->db()->table('site_domains')->whereNull('workspace_domain_id')->whereIn('tenant_id', $this->db()->table('tenants')->whereIn('workspace_id', $this->group($workspace))->select('id'))->count(),
             default => 0,
         };
     }

@@ -10,7 +10,7 @@
         <h2>{{ $p->title }}</h2>
         <span @class(['badge', 'badge--ok' => $p->is_active])>{{ $p->is_active ? 'Live' : 'Off' }}</span>
     </div>
-    @if ($p->is_active)<p class="cal-wrap">Share: <a class="link" href="{{ route('book.page', $p->slug) }}" target="_blank" rel="noopener">{{ route('book.page', $p->slug) }}</a></p>@endif
+    @if ($p->is_active)<p class="cal-wrap">Share: <a class="link" href="{{ \App\Services\Calendar\OwnAddress::link($p, 'book.page', $p->slug) }}" target="_blank" rel="noopener">{{ \App\Services\Calendar\OwnAddress::link($p, 'book.page', $p->slug) }}</a></p>@endif
     <p class="hint">Hours: {{ $p->schedule?->name ?? 'as set on each meeting type' }}@if ($p->schedule) ({{ $p->schedule->timezone }})@endif · {{ isset($shownOn[$p->id]) ? 'On '.$shownOn[$p->id]->pluck('store_name')->implode(', ') : 'Not on a website yet' }}</p>
     @if ($p->chat_deployment_id && ($bot = $chatbots->firstWhere('id', $p->chat_deployment_id)))<p class="hint">Chatbot: {{ $bot->name }}{{ $bot->enabled && $bot->verified_at ? '' : ' (off, so visitors do not see it)' }}</p>@endif
     <div class="cal-hook__actions"><a class="btn btn--secondary" href="#page-{{ $p->id }}">Edit page</a><a class="btn btn--secondary" href="#share-{{ $p->id }}">Share &amp; embed</a></div>

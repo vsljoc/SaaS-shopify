@@ -32,6 +32,7 @@ final class AccountMerge
     /** Only one for each of these in an account. When the account has one already, the other stays behind: what it is used for still works. */
     private const ONE_OF = [
         'cal_holidays' => ['user_id', 'day'], 'cal_contacts' => ['email'], 'cal_calendar_feeds' => ['user_id'],
+        'workspace_domains' => ['domain'],
         'cal_connections' => ['user_id', 'provider'], 'cal_payment_accounts' => [], 'inv_settings' => [],
     ];
 

@@ -67,13 +67,9 @@ final class ToolSwitches
         if ($feature === VideoMeetings::FEATURE && ! app(LiveKit::class)->enabled()) {
             return true;
         }
-        foreach (ToolCatalog::all() as $key => $tool) {
-            if (in_array($feature, $tool['features'] ?? [], true)) {
-                return ! $this->on($key);
-            }
-        }
+        $tools = array_keys(array_filter(ToolCatalog::all(), static fn (array $tool): bool => in_array($feature, $tool['features'] ?? [], true)));
 
-        return false;
+        return $tools !== [] && array_filter($tools, $this->on(...)) === [];
     }
 
     /** The first screen of a site that is on: the link from the sidebar, the site switcher and the editor. */

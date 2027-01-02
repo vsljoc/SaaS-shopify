@@ -24,7 +24,7 @@
                     <span class="hint">{{ \App\Models\Calendar\EventType::KINDS[$t->kind] }} · {{ implode(' / ', $t->durations) }} min{{ $t->isGroup() ? ' · '.$t->seats.' seats' : '' }} · {{ $t->hosts->pluck('name')->join(', ') ?: 'No host' }}</span>
                     @if (! empty($warnings[$t->id]))<span class="error">No working hours for {{ implode(', ', $warnings[$t->id]) }} — nobody can book {{ count($warnings[$t->id]) === 1 ? 'them' : 'these hosts' }}.</span>@endif
                     @if ($t->is_active && $firstPage)
-                        @php($address = route('book.event', [$pageOf[$t->id]->slug, $t->slug]))
+                        @php($address = \App\Services\Calendar\OwnAddress::link($pageOf[$t->id], 'book.event', [$pageOf[$t->id]->slug, $t->slug]))
                         <div class="cal-feed-link cal-type-link"><input class="input" id="type-link-{{ $t->id }}" value="{{ $address }}" readonly onclick="this.select()" aria-label="{{ $t->is_hidden ? 'Private link' : 'Link' }} of {{ $t->title }}"><button type="button" class="btn btn--secondary btn--sm" data-copy="#type-link-{{ $t->id }}">Copy link</button><a class="btn btn--ghost btn--sm" href="{{ $address }}" target="_blank" rel="noopener">Open<span class="sr-only"> {{ $t->title }}</span></a></div>
                         @if ($t->is_hidden)<span class="hint">Only people you send this link to can book it.</span>@endif
                     @endif

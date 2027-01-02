@@ -225,8 +225,8 @@ class CalendarSync
     {
         $guests = $booking->attendees->where('status', BookingAttendee::CONFIRMED);
         $names = $guests->pluck('name')->take(3)->implode(', ').($guests->count() > 3 ? ' +'.($guests->count() - 3) : '');
-        $open = route('calendar.bookings.show', ['booking' => $booking->id, 'workspace' => $booking->workspace_id]);
-        $start = $booking->room_name && $booking->host_join_key ? route('meet.show', $booking->host_join_key) : null;
+        $open = \App\Services\Calendar\OwnAddress::platform('calendar.bookings.show', ['booking' => $booking->id, 'workspace' => $booking->workspace_id]);
+        $start = $booking->room_name && $booking->host_join_key ? \App\Services\Calendar\OwnAddress::link($booking->page, 'meet.show', $booking->host_join_key) : null;
 
         return [
             'title' => $booking->title.($names !== '' ? ' with '.$names : ''),

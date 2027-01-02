@@ -34,7 +34,7 @@ class AiDeploymentController extends Controller
             'schedules' => Schedule::query()->where('workspace_id', $a->workspace_id)->with('user:id,name')->orderByDesc('is_default')->orderBy('name')->get(),
             'bookingPages' => $pages = app(\App\Services\Ai\ChatBooking::class)->options($a->workspace_id),
             // The other way round: booking pages that show a chatbot, by chatbot. Switched-off pages stay in the list of the one they have.
-            'shownOn' => BookingPage::query()->where('workspace_id', $a->workspace_id)->whereNotNull('chat_deployment_id')->orderBy('title')->get(['id', 'title', 'slug', 'is_active', 'chat_deployment_id'])->groupBy('chat_deployment_id'),
+            'shownOn' => BookingPage::query()->where('workspace_id', $a->workspace_id)->whereNotNull('chat_deployment_id')->orderBy('title')->get(['id', 'title', 'slug', 'is_active', 'chat_deployment_id', 'main_domain'])->groupBy('chat_deployment_id'),
             'pagesFree' => $pages->whereNull('chat_deployment_id'),
             'costs' => app(\App\Services\Ai\ChatCostGuard::class)])->header('Cache-Control', 'private, no-store');
     }

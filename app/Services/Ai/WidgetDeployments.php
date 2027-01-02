@@ -8,6 +8,7 @@ use App\Models\Calendar\BookingPage;
 use App\Models\Calendar\Schedule;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Calendar\OwnAddress;
 use App\Services\ToolSwitches;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -224,6 +225,12 @@ class WidgetDeployments
     private function onBookingPages(object $d, string $origin): bool
     {
         $here = request()->getHttpHost();
+        // The same pages on a domain of their owner.
+        $page = str_starts_with($origin, 'https://') && $this->tools->on('calendar') && $this->tools->on('connections') ? OwnAddress::pageAt((string) parse_url($origin, PHP_URL_HOST)) : null;
+        if ($page !== null) {
+            return $page->is_active && ($page->chat_deployment_id === $d->id || ($page->chat_deployment_id === null && $page->workspace_id === $d->workspace_id
+                && ($d->tenant_id ?? null) && Tenant::query()->whereKey($d->tenant_id)->where('status', 'active')->exists()));
+        }
         if (! in_array($origin, [rtrim((string) config('app.url'), '/'), request()->getScheme().'://'.$here, 'https://'.$here], true) || ! $this->tools->on('calendar') || ! $this->tools->on('connections')) {
             return false;
         }

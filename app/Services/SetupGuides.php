@@ -172,6 +172,9 @@ final class SetupGuides
             'channels.any' => $any('inv_channels', $market), 'channels.active' => $any('inv_channels', static fn ($q) => $market($q)->where('status', Channel::ACTIVE)),
             'channels.matched' => $any('inv_channels', static fn ($q) => $q->join('inv_listings', 'inv_listings.channel_id', '=', 'inv_channels.id')->where('inv_channels.kind', '<>', Channel::SITE)
                 ->whereNull('inv_channels.removed_at')->whereNotNull('inv_listings.item_id')),
+            'domain.any' => $any('workspace_domains'), 'domain.proved' => $any('workspace_domains', static fn ($q) => $q->whereNotNull('verified_at')),
+            'domain.used' => $any('workspace_domains', static fn ($q) => $q->join('site_domains', 'site_domains.workspace_domain_id', '=', 'workspace_domains.id')),
+            'domain.works' => $any('workspace_domains', static fn ($q) => $q->join('site_domains', 'site_domains.workspace_domain_id', '=', 'workspace_domains.id')->whereNotNull('site_domains.secure_at')),
             'calendar.hours' => $any('cal_schedules'), 'calendar.type' => $any('cal_event_types', static fn ($q) => $q->whereNull('archived_at')), 'calendar.page' => $any('cal_booking_pages'),
             'calendar.connected' => $any('cal_connections', static fn ($q) => $q->where('user_id', $user->id)), 'calendar.booked' => $any('cal_bookings'),
             'bot.any' => $any('ai_assistants'), 'bot.taught' => $any('ai_assistants', static fn ($q) => $q->whereNotNull('active_release_id')),

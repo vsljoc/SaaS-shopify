@@ -15,7 +15,7 @@
 @yield('content')
 </main>
 @unless ($embed)
-<footer class="bk-foot"><span>Scheduling by <a href="{{ url('/') }}">{{ config('platform.name') }}</a></span></footer>
+<footer class="bk-foot"><span>Scheduling by <a href="{{ config('app.url') }}">{{ config('platform.name') }}</a></span></footer>
 @include('partials.confirm-dialog')
 @if ($chat ?? null)<script async src="{{ $chat['src'] }}" data-chatbot="{{ $chat['id'] }}" data-position="{{ $chat['side'] }}"></script>@endif
 @endunless
