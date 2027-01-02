@@ -21,6 +21,8 @@ final class GoogleSignInTest extends CalendarTestCase
 
     private array $me = ['sub' => 'g-1', 'email' => 'New@Example.test', 'email_verified' => true, 'name' => 'Nia New'];
 
+    private bool $refuses = false;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -32,7 +34,7 @@ final class GoogleSignInTest extends CalendarTestCase
             $t->timestamp('two_step_on_at')->nullable();
             $t->unsignedBigInteger('two_step_slot')->nullable();
         });
-        Http::fake(['oauth2.googleapis.com/*' => Http::response(['access_token' => 'access']), 'openidconnect.googleapis.com/*' => fn () => Http::response($this->me)]);
+        Http::fake(['oauth2.googleapis.com/*' => fn () => $this->refuses ? Http::response(['error' => 'invalid_client'], 401) : Http::response(['access_token' => 'access']), 'openidconnect.googleapis.com/*' => fn () => Http::response($this->me)]);
         app(GoogleApp::class)->save(self::ID, 'test-secret', true, $this->owner->id);
     }
 
@@ -108,6 +110,12 @@ final class GoogleSignInTest extends CalendarTestCase
         $this->put('/platform/google', ['client_id' => '9-z.apps.googleusercontent.com', 'sign_in' => 1])->assertSessionHasErrors('client_secret');
         $this->put('/platform/google', ['client_id' => self::ID, 'client_secret' => '', 'sign_in' => 0])->assertSessionHasNoErrors();
         $this->assertSame('test-secret', app(GoogleApp::class)->keys()['secret']);
+        // A secret that Google refuses is said at once and not saved; switching off still works.
+        $this->refuses = true;
+        $this->put('/platform/google', ['client_id' => self::ID, 'client_secret' => 'wrong-one', 'sign_in' => 1])->assertSessionHasErrors('client_secret');
+        $this->put('/platform/google', ['client_id' => self::ID, 'client_secret' => '', 'sign_in' => 1])->assertSessionHasErrors('client_secret');
+        $this->assertSame('test-secret', app(GoogleApp::class)->keys()['secret']);
+        $this->put('/platform/google', ['client_id' => self::ID, 'client_secret' => '', 'sign_in' => 0])->assertSessionHasNoErrors();
         auth()->logout();
         $this->get('/auth/login')->assertOk()->assertDontSee('Continue with Google');
         $this->get('/auth/google')->assertNotFound();

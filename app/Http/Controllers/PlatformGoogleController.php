@@ -28,7 +28,10 @@ final class PlatformGoogleController extends Controller
         $d = $r->validate([
             'client_id' => ['nullable', 'string', 'max:200', 'regex:/\A[a-z0-9-]+\.apps\.googleusercontent\.com\z/i'], 'client_secret' => ['nullable', 'string', 'max:200', 'regex:/\A\S+\z/'], 'sign_in' => ['required', 'boolean'],
         ], ['client_id.*' => 'Copy the whole client ID. It ends in .apps.googleusercontent.com.', 'client_secret.*' => 'Copy the client secret without spaces.']);
-        if ($why = $this->app->save((string) ($d['client_id'] ?? ''), (string) ($d['client_secret'] ?? ''), (bool) $d['sign_in'], (int) $r->user()->id)) {
+        [$id, $secret, $on] = [(string) ($d['client_id'] ?? ''), (string) ($d['client_secret'] ?? ''), (bool) $d['sign_in']];
+        // Switching the button off always works, also with keys that Google refuses.
+        $why = $id !== '' && ($secret !== '' || $on) ? $this->app->refused($id, $secret) : null;
+        if ($why ??= $this->app->save($id, $secret, $on, (int) $r->user()->id)) {
             return back()->withErrors(['client_secret' => $why])->withInput($r->except('client_secret'));
         }
         $audit->add('platform.google', 'Google settings saved, "Continue with Google" is '.($this->app->signIn() ? 'on' : 'off'), user: $r->user());

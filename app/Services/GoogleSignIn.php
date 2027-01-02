@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
@@ -29,11 +30,17 @@ final class GoogleSignIn
     {
         $keys = $this->app->keys();
         try {
-            $token = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
+            $answer = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
                 'grant_type' => 'authorization_code', 'code' => $code, 'redirect_uri' => $back, 'client_id' => $keys['id'], 'client_secret' => $keys['secret'],
-            ])->json('access_token');
+            ]);
+            $token = $answer->json('access_token');
+            if (! is_string($token)) {
+                // Only Google's own word for it, never the keys or the code.
+                Log::warning('Google sign-in refused', ['status' => $answer->status(), 'error' => $answer->json('error')]);
+            }
             $me = is_string($token) ? Http::timeout(10)->withToken($token)->get('https://openidconnect.googleapis.com/v1/userinfo') : null;
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            Log::warning('Google sign-in could not reach Google', ['exception_type' => $e::class]);
             $me = null;
         }
         if (! $me?->successful() || ! is_string($me->json('sub')) || ! is_string($me->json('email'))) {

@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Repositories\PlatformSettingsRepository;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 
 /**
  * Our app at Google: one client ID and secret for signing in with Google, Google Calendar and Google Meet. The platform
@@ -71,6 +72,22 @@ final class GoogleApp
         rescue(static fn () => Artisan::call('queue:restart'));
 
         return null;
+    }
+
+    /** Does Google know this ID with this secret? A made-up code tells: with the right secret only the code is wrong. */
+    public function refused(string $id, string $secret): ?string
+    {
+        // An empty field means the saved secret.
+        $secret = $secret !== '' ? $secret : ($this->shown()['client_id'] === $id ? (string) $this->keys()['secret'] : '');
+        if ($secret === '') {
+            return null;
+        }
+        $error = rescue(static fn () => Http::asForm()->timeout(10)->post('https://oauth2.googleapis.com/token', [
+            'grant_type' => 'authorization_code', 'code' => 'check', 'redirect_uri' => route('auth.google.callback'), 'client_id' => $id, 'client_secret' => $secret,
+        ])->json('error'), null, false);
+
+        // Google not answering is no reason to refuse the keys.
+        return $error === 'invalid_client' ? 'Google does not accept this secret for this client ID. Copy the client secret again; it usually starts with GOCSPX-. A new one can need a few minutes.' : null;
     }
 
     /** @return array<string, mixed> */
