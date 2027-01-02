@@ -62,6 +62,7 @@ class TemplateFormsTest extends TestCase
         'subah' => ['ecommerce', 2],
         'baithak' => ['dynamic_website', 1],
         'gamla' => ['dynamic_website', 1],
+        'vedang' => ['dynamic_website', 2],
         'riyaaz' => ['dynamic_website', 1],
         'nikal-pado' => ['dynamic_website', 1],
         'palang' => ['ecommerce', 2],
@@ -315,6 +316,7 @@ class TemplateFormsTest extends TestCase
             'a course, from its own page' => ['riyaaz', 'Ask about this', 'Which course?', 'Tabla, from the first bol', '/work/tabla-from-the-first-bol'],
             'a trip' => ['nikal-pado', 'Ask for a place: Monsoon by train', 'What is it about?', 'Monsoon by train'],
             'a shopkeeper at the accountant' => ['hisaab', 'This is me: I run a shop', 'Who are you?', 'I run a shop'],
+            'a course seat' => ['vedang', 'Ask for a seat: Reading a chart slowly', 'What is it about?', 'Reading a chart slowly'],
             'one room at the interior designer' => ['naksha', 'Ask about one room: One room', 'What do you need?', 'One room'],
             'a warm switch' => ['mistri', 'Fix this: A switch is warm', 'What kind of trouble?', 'Electrical'],
         ];
