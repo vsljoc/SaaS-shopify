@@ -96,6 +96,7 @@ class StarterContentTest extends TestCase
         'chaukhat' => ['dynamic_website', null],
         'lekhak' => ['dynamic_website', 'projects'],
         'neem-tale' => ['dynamic_website', null],
+        'nashta' => ['dynamic_website', null],
         'parichay' => ['dynamic_website', 'projects'],
         'jooda' => ['dynamic_website', null],
         'sur' => ['dynamic_website', null],
