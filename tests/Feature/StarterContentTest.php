@@ -30,6 +30,7 @@ class StarterContentTest extends TestCase
         'dynamic-creative-portfolio' => ['dynamic_website', 'projects'],
         'teen-patte' => ['dynamic_website', null],
         'corsa-motors' => ['dynamic_website', 'projects'],
+        'disha' => ['dynamic_website', null],
         'pulse-fitness' => ['dynamic_website', 'projects'],
         'haveli-stays' => ['dynamic_website', 'projects'],
         'hotel-2' => ['dynamic_website', null],

@@ -1,0 +1,1088 @@
+{
+  "format": 1,
+  "key": "disha",
+  "kind": "dynamic_website",
+  "name": "Disha",
+  "description": "A vastu consultant in slate and vermilion: eight directions, one per part of the house, corrections without breaking walls, and a form that takes a photo of your floor plan.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f7f8f8",
+    "surface": "#e4eaec",
+    "ink": "#17262d",
+    "accent": "#b8321a"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 36,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Disha | Vastu for homes and shops in Nagpur",
+        "seo_description": "Send a floor plan and get corrections you can do without breaking a wall.",
+        "sections": [
+          {
+            "id": "disha-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Stand in the middle of your house. Which way are you facing?",
+              "text": "Most homes need four or five small changes, not a hammer. Send us the plan and we will mark them.",
+              "image": "asset:compass",
+              "layout": "split",
+              "button_label": "Send your plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "button2_label": "See the directions",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#directions"
+              },
+              "height": 700,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#17262d"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ff7a55"
+              }
+            }
+          },
+          {
+            "id": "disha-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Eight directions, eight jobs",
+              "text": "Press the one that worries you. The form opens with it filled in.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "directions"
+            },
+            "blocks": [
+              {
+                "id": "disha-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d0",
+                  "title": "North",
+                  "subtitle": "Water",
+                  "text": "Keep it open and light. A good place for the desk where money is counted.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "North",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d1",
+                  "title": "North-east",
+                  "subtitle": "Prayer",
+                  "text": "The quietest corner. No shoes, no store room, no toilet if you can help it.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "North-east",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d2",
+                  "title": "East",
+                  "subtitle": "Morning sun",
+                  "text": "Windows, plants, breakfast. Let it in.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "East",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d3",
+                  "title": "South-east",
+                  "subtitle": "Fire",
+                  "text": "The kitchen belongs here. So do the inverter and the gas.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "South-east",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-5",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d4",
+                  "title": "South",
+                  "subtitle": "Rest",
+                  "text": "Heavy walls and the bed’s headboard.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "South",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-6",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d5",
+                  "title": "South-west",
+                  "subtitle": "Weight",
+                  "text": "The elders’ room, the cupboard, the things that should not move.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "South-west",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-7",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d6",
+                  "title": "West",
+                  "subtitle": "Evening",
+                  "text": "Dining and children’s study. Shade it in May.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "West",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-02-8",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:d7",
+                  "title": "North-west",
+                  "subtitle": "Air",
+                  "text": "Guests, the car, and whoever is about to travel.",
+                  "points": "",
+                  "button_label": "Ask this",
+                  "link": {
+                    "kind": "page",
+                    "page": "plan",
+                    "url": null
+                  },
+                  "about": "North-west",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "disha-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:plan",
+              "heading": "Four marks on paper, not forty",
+              "body": "<p>You get your own plan back with numbers on it. Each number has one line: what to move, where to, and how much it matters.</p><p>We start with what costs nothing: a bed turned, a mirror taken down, a corner cleared.</p>",
+              "button_label": "Send your plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "disha-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How it works",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "disha-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 1",
+                  "title": "You send the plan",
+                  "text": "A photo of a hand drawing is fine. Mark north if you know it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "disha-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 2",
+                  "title": "We call you",
+                  "text": "Who lives there, who sleeps where, what has been bothering you.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "disha-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 4",
+                  "title": "The plan comes back",
+                  "text": "Marked, with a list in order of importance.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "disha-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "After a month",
+                  "title": "We ask how it went",
+                  "text": "No charge. We like to know.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "disha-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Fees",
+              "text": "One price for one place, however many questions you have.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices. Travel outside Nagpur is extra and told to you first.",
+              "background": "surface",
+              "anchor": "fees"
+            },
+            "blocks": [
+              {
+                "id": "disha-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Home",
+                  "name": "Flat, up to 3 rooms",
+                  "text": "From the plan, with a call",
+                  "price": "₹3,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "disha-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Home",
+                  "name": "House or villa",
+                  "text": "Each floor, and the plot around it",
+                  "price": "₹7,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "disha-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Home",
+                  "name": "A visit in Nagpur",
+                  "text": "Two hours, compass in hand",
+                  "price": "₹6,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "disha-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Work",
+                  "name": "Shop or clinic",
+                  "text": "Entrance, counter, cash and storage",
+                  "price": "₹5,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "disha-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Work",
+                  "name": "Office or factory",
+                  "text": "After a first call, in writing",
+                  "price": "Ask us",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "disha-05-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Before you buy",
+                  "name": "A plot or a flat",
+                  "text": "Yes, no, or yes with changes",
+                  "price": "₹2,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "disha-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "People ask us",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "disha-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Will you tell me to break a wall?",
+                  "answer": "Almost never. If a wall matters we say so, and we say what you can do instead."
+                }
+              },
+              {
+                "id": "disha-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "I live on rent",
+                  "answer": "Good, then we only move furniture."
+                }
+              },
+              {
+                "id": "disha-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do I have to buy pyramids or crystals?",
+                  "answer": "No. We do not sell anything."
+                }
+              },
+              {
+                "id": "disha-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "I do not know where north is",
+                  "answer": "Stand at the main door, look out, and take a photo of the compass on your phone. That is enough."
+                }
+              }
+            ]
+          },
+          {
+            "id": "disha-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:door",
+              "heading": "Begin at the door",
+              "text": "It is the first thing your house says.",
+              "button_label": "Send your plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "overlay": 60,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "plan",
+        "title": "Send your plan",
+        "seo_title": "Send your plan | Disha",
+        "seo_description": "Attach a photo of your floor plan and tell us who lives there.",
+        "sections": [
+          {
+            "id": "disha-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send your plan",
+              "text": "A photo or a pencil drawing is enough. Tell us who sleeps where and what has been bothering you.",
+              "email": "hello@disha.example",
+              "phone": "+91 98765 43210",
+              "address": "Disha\nCivil Lines\nNagpur 440001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Nagpur+440001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "North\nNorth-east\nEast\nSouth-east\nSouth\nSouth-west\nWest\nNorth-west\nThe whole house\nA shop or office\nA plot I may buy",
+              "form_choice_label": "Which part?",
+              "form_choices2": "We own it\nWe live on rent\nWe are still building",
+              "form_choice2_label": "The place",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "Your floor plan",
+              "submit_label": "Send the plan",
+              "success_text": "Thank you! We will call you within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "disha-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          },
+          {
+            "id": "disha-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three things that help",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "disha-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The main door",
+                  "subtitle": "",
+                  "text": "Mark it with a cross. Everything is read from there.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "North",
+                  "subtitle": "",
+                  "text": "An arrow is enough. If you are not sure, say so.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "disha-10-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The kitchen and toilets",
+                  "subtitle": "",
+                  "text": "These two cause most of the questions.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Disha",
+        "seo_description": "An architect who learned vastu from a mason.",
+        "sections": [
+          {
+            "id": "disha-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:house",
+              "heading": "First the building, then the book",
+              "body": "<p>I am Meenal Deshpande (sample name), and I trained as an architect. An old mason in Wardha showed me why his houses were cool in May. Half of it was vastu and half was good sense.</p><p>I use both, and I tell you which is which.</p>",
+              "button_label": "Send your plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "disha-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What we do not do",
+              "body": "<p>We do not frighten people out of their homes.</p><p>We do not sell remedies.</p><p>We do not read plans we have not seen.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Disha",
+        "description": "Vastu for homes, shops and plots. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f7f8f8",
+          "surface": "#e4eaec",
+          "ink": "#17262d",
+          "accent": "#b8321a"
+        },
+        "heading_font": "oswald",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Eight directions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#directions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How it works",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Fees",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#fees"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send your plan",
+            "link": {
+              "kind": "page",
+              "page": "plan",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Disha",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send your plan",
+            "cta_link": {
+              "kind": "page",
+              "page": "plan",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Disha",
+            "text": "Vastu for homes, shops and plots. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@disha.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Civil Lines\nNagpur 440001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to send my floor plan",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Directions",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#directions"
+                },
+                "label_2": "Fees",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#fees"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "compass": {
+        "path": "assets/compass-1600.webp",
+        "widths": {
+          "400": "assets/compass-400.webp",
+          "800": "assets/compass-800.webp",
+          "1200": "assets/compass-1200.webp",
+          "1600": "assets/compass-1600.webp"
+        },
+        "alt": "An old brass compass",
+        "mime": "image/webp",
+        "name": "compass.webp",
+        "bytes": 424666,
+        "width": 1600,
+        "height": 1400
+      },
+      "d0": {
+        "path": "assets/d0-800.webp",
+        "widths": {
+          "400": "assets/d0-400.webp",
+          "800": "assets/d0-800.webp"
+        },
+        "alt": "A compass needle pointing north",
+        "mime": "image/webp",
+        "name": "d0.webp",
+        "bytes": 13858,
+        "width": 800,
+        "height": 800
+      },
+      "d1": {
+        "path": "assets/d1-800.webp",
+        "widths": {
+          "400": "assets/d1-400.webp",
+          "800": "assets/d1-800.webp"
+        },
+        "alt": "A compass needle pointing north-east",
+        "mime": "image/webp",
+        "name": "d1.webp",
+        "bytes": 14758,
+        "width": 800,
+        "height": 800
+      },
+      "d2": {
+        "path": "assets/d2-800.webp",
+        "widths": {
+          "400": "assets/d2-400.webp",
+          "800": "assets/d2-800.webp"
+        },
+        "alt": "A compass needle pointing east",
+        "mime": "image/webp",
+        "name": "d2.webp",
+        "bytes": 13880,
+        "width": 800,
+        "height": 800
+      },
+      "d3": {
+        "path": "assets/d3-800.webp",
+        "widths": {
+          "400": "assets/d3-400.webp",
+          "800": "assets/d3-800.webp"
+        },
+        "alt": "A compass needle pointing south-east",
+        "mime": "image/webp",
+        "name": "d3.webp",
+        "bytes": 14700,
+        "width": 800,
+        "height": 800
+      },
+      "d4": {
+        "path": "assets/d4-800.webp",
+        "widths": {
+          "400": "assets/d4-400.webp",
+          "800": "assets/d4-800.webp"
+        },
+        "alt": "A compass needle pointing south",
+        "mime": "image/webp",
+        "name": "d4.webp",
+        "bytes": 13856,
+        "width": 800,
+        "height": 800
+      },
+      "d5": {
+        "path": "assets/d5-800.webp",
+        "widths": {
+          "400": "assets/d5-400.webp",
+          "800": "assets/d5-800.webp"
+        },
+        "alt": "A compass needle pointing south-west",
+        "mime": "image/webp",
+        "name": "d5.webp",
+        "bytes": 14748,
+        "width": 800,
+        "height": 800
+      },
+      "d6": {
+        "path": "assets/d6-800.webp",
+        "widths": {
+          "400": "assets/d6-400.webp",
+          "800": "assets/d6-800.webp"
+        },
+        "alt": "A compass needle pointing west",
+        "mime": "image/webp",
+        "name": "d6.webp",
+        "bytes": 13846,
+        "width": 800,
+        "height": 800
+      },
+      "d7": {
+        "path": "assets/d7-800.webp",
+        "widths": {
+          "400": "assets/d7-400.webp",
+          "800": "assets/d7-800.webp"
+        },
+        "alt": "A compass needle pointing north-west",
+        "mime": "image/webp",
+        "name": "d7.webp",
+        "bytes": 14344,
+        "width": 800,
+        "height": 800
+      },
+      "plan": {
+        "path": "assets/plan-1600.webp",
+        "widths": {
+          "400": "assets/plan-400.webp",
+          "800": "assets/plan-800.webp",
+          "1200": "assets/plan-1200.webp",
+          "1600": "assets/plan-1600.webp"
+        },
+        "alt": "Drawings of a house on a table",
+        "mime": "image/webp",
+        "name": "plan.webp",
+        "bytes": 68904,
+        "width": 1600,
+        "height": 1100
+      },
+      "door": {
+        "path": "assets/door-1600.webp",
+        "widths": {
+          "400": "assets/door-400.webp",
+          "800": "assets/door-800.webp",
+          "1200": "assets/door-1200.webp",
+          "1600": "assets/door-1600.webp"
+        },
+        "alt": "A teal front door",
+        "mime": "image/webp",
+        "name": "door.webp",
+        "bytes": 155296,
+        "width": 1600,
+        "height": 1100
+      },
+      "house": {
+        "path": "assets/house-1600.webp",
+        "widths": {
+          "400": "assets/house-400.webp",
+          "800": "assets/house-800.webp",
+          "1200": "assets/house-1200.webp",
+          "1600": "assets/house-1600.webp"
+        },
+        "alt": "A stone house with windows",
+        "mime": "image/webp",
+        "name": "house.webp",
+        "bytes": 604492,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

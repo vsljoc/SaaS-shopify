@@ -36,6 +36,7 @@ class TemplateFormsTest extends TestCase
         'dynamic-creative-portfolio' => ['dynamic_website', 2],
         'teen-patte' => ['dynamic_website', 1],
         'ecommerce-modern-store' => ['ecommerce', 2],
+        'disha' => ['dynamic_website', 1],
         'ecommerce-editorial-boutique' => ['ecommerce', 2],
         'handloom-boutique' => ['ecommerce', 2],
         'noir-reserve' => ['ecommerce', 2],
@@ -304,6 +305,7 @@ class TemplateFormsTest extends TestCase
     {
         return [
             'a home' => ['chaukhat', 'Book a visit: Garden room for one', 'Asked about', 'Garden room for one, C-Scheme, Jaipur'],
+            'disha' => ['disha', 'Ask this: North', 'Which part?', 'North'],
             'a class' => ['neem-tale', 'Ask about a seat: Class 6 to 8', 'Which class?', 'Class 6 to 8'],
             'a notice' => ['neem-tale', 'Open morning', 'What suits you?', 'The open morning'],
             'a stylist' => ['jooda', 'Sit with Zoya: Zoya', 'With whom?', 'With Zoya'],
