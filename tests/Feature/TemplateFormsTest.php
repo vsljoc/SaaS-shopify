@@ -58,6 +58,7 @@ class TemplateFormsTest extends TestCase
         'chaukhat' => ['dynamic_website', 2],
         'neem-tale' => ['dynamic_website', 2],
         'jooda' => ['dynamic_website', 1],
+        'sur' => ['dynamic_website', 2],
         'nabz' => ['dynamic_website', 1],
         'subah' => ['ecommerce', 2],
         'baithak' => ['dynamic_website', 1],

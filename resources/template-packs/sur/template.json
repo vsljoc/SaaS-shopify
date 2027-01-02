@@ -1,0 +1,837 @@
+{
+  "format": 1,
+  "key": "sur",
+  "kind": "dynamic_website",
+  "name": "Sur",
+  "description": "A singer’s own site in near-black and hot coral: full-screen stage pictures, songs to listen to, shows by date, a film, press words, a letter for listeners and a form for bookings.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#0f0d12",
+    "surface": "#1b1820",
+    "ink": "#fff4ef",
+    "accent": "#ff6b4a"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 60,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Rituraj | Singer and songwriter",
+        "seo_description": "Songs, shows and a letter.",
+        "sections": [
+          {
+            "id": "sur-01",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 40,
+              "align": "bottom-left",
+              "pager": "dots",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sur-01-1",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:light",
+                  "eyebrow": "Rituraj",
+                  "heading": "One voice, one guitar, one broken capo",
+                  "subline": "",
+                  "text": "New songs, on the road until April.",
+                  "button_label": "Listen",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#listen"
+                  },
+                  "focus_x": 74,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "sur-01-2",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:crowd",
+                  "eyebrow": "On the road",
+                  "heading": "You know the chorus. I checked",
+                  "subline": "",
+                  "text": "Nine towns this season.",
+                  "button_label": "See the shows",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#shows"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              }
+            ]
+          },
+          {
+            "id": "sur-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Listen",
+              "text": "Put your own links behind these.",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "listen"
+            },
+            "blocks": [
+              {
+                "id": "sur-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:neck",
+                  "title": "Rain on a Tin Roof",
+                  "subtitle": "New single",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Play",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "sur-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:head",
+                  "title": "Platform Four",
+                  "subtitle": "Live, one take",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Play",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "sur-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:red",
+                  "title": "Ma Called",
+                  "subtitle": "From the first record",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Play",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "sur-03",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "The film",
+              "text": "Paste a link to your video from YouTube or Vimeo.",
+              "url": "",
+              "poster": "asset:light",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "sur-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Shows",
+              "text": "Doors open an hour before. I sell the shirts myself.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "shows"
+            },
+            "blocks": [
+              {
+                "id": "sur-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "7 February",
+                  "title": "Guwahati",
+                  "text": "A courtyard, 200 people",
+                  "tag": "Few left",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/book?about=Tickets"
+                  }
+                }
+              },
+              {
+                "id": "sur-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "15 February",
+                  "title": "Kolkata",
+                  "text": "Rooftop, if it does not rain",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/book?about=Tickets"
+                  }
+                }
+              },
+              {
+                "id": "sur-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "1 March",
+                  "title": "Delhi",
+                  "text": "With a full band for once",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/book?about=Tickets"
+                  }
+                }
+              },
+              {
+                "id": "sur-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "22 March",
+                  "title": "Shillong",
+                  "text": "Home crowd, be kind",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/book?about=Tickets"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sur-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mic",
+              "heading": "I learned three chords from a bus driver",
+              "body": "<p>He played at the depot between the 4.10 and the 5.30. The songs are still about that long.</p><p>I write on trains, record in a cupboard, and sing everything a little too low.</p>",
+              "button_label": "The story",
+              "button_link": {
+                "kind": "page",
+                "page": "story",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "sur-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "They wrote",
+              "layout": "slider",
+              "image": "asset:hall",
+              "overlay": 65,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sur-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He sings as if he has just remembered something.",
+                  "name": "Sample paper",
+                  "role": "Sunday pages",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "sur-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The quiet one made everybody else quiet.",
+                  "name": "Sample radio",
+                  "role": "Late show",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "sur-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "Bring a friend you have argued with.",
+                  "name": "Sample listener",
+                  "role": "Kolkata",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "sur-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The van letter",
+              "text": "New songs first, and where the van is.",
+              "ask_name": true,
+              "submit_label": "Get in the van",
+              "note": "About once a month.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "sur-08",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:red",
+              "heading": "You have a room. I have a guitar",
+              "text": "Weddings too, if you let me choose two songs.",
+              "button_label": "Book a show",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book a show",
+        "seo_title": "Book a show | Rituraj",
+        "seo_description": "Shows, weddings, tickets and collaborations.",
+        "sections": [
+          {
+            "id": "sur-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me about the room",
+              "text": "The date, the town, how many people and whether there is a dog.",
+              "email": "hello@sur.example",
+              "phone": "+91 98765 43210",
+              "address": "Rituraj\nShillong Road\nGuwahati 781005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Guwahati+781005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A show\nA wedding or a party\nTickets\nWrite a song together",
+              "form_choice_label": "What is it?",
+              "form_choices2": "Only me\nWith the band",
+              "form_choice2_label": "Who should come?",
+              "form_date": true,
+              "form_date_label": "Date",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it",
+              "success_text": "Thank you! I answer from the van, usually by night.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "story",
+        "title": "Story",
+        "seo_title": "Story | Rituraj",
+        "seo_description": "From a bus depot to a van.",
+        "sections": [
+          {
+            "id": "sur-10",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "So far",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sur-10-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2009",
+                  "title": "The depot",
+                  "text": "Three chords and a great deal of diesel.",
+                  "tag": "",
+                  "image": "asset:neck",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sur-10-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2015",
+                  "title": "The cupboard",
+                  "text": "The first record. You can hear the neighbour’s pressure cooker.",
+                  "tag": "",
+                  "image": "asset:mic",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sur-10-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2022",
+                  "title": "The van",
+                  "text": "It has done more kilometres than the songs have.",
+                  "tag": "",
+                  "image": "asset:head",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sur-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What I need on stage",
+              "body": "<p>Two microphones, one chair, water that is not cold.</p><p>Somebody who knows where the switch is.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Rituraj",
+        "description": "Songs in Assamese, Hindi and whatever the bus driver was humming. Shows and press words are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#0f0d12",
+          "surface": "#1b1820",
+          "ink": "#fff4ef",
+          "accent": "#ff6b4a"
+        },
+        "heading_font": "bebas-neue",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Listen",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#listen"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Shows",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#shows"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Letter",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#letter"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Book a show",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Rituraj",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Book a show",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Rituraj",
+            "text": "Songs in Assamese, Hindi and whatever the bus driver was humming. Shows and press words are samples.",
+            "email": "hello@sur.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shillong Road\nGuwahati 781005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, we would like to book a show",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Listen",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#listen"
+                },
+                "label_2": "Shows",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#shows"
+                },
+                "label_3": "The letter",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letter"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "light": {
+        "path": "assets/light-1600.webp",
+        "widths": {
+          "400": "assets/light-400.webp",
+          "800": "assets/light-800.webp",
+          "1200": "assets/light-1200.webp",
+          "1600": "assets/light-1600.webp"
+        },
+        "alt": "A guitarist in a spotlight",
+        "mime": "image/webp",
+        "name": "light.webp",
+        "bytes": 12014,
+        "width": 1600,
+        "height": 1000
+      },
+      "crowd": {
+        "path": "assets/crowd-1600.webp",
+        "widths": {
+          "400": "assets/crowd-400.webp",
+          "800": "assets/crowd-800.webp",
+          "1200": "assets/crowd-1200.webp",
+          "1600": "assets/crowd-1600.webp"
+        },
+        "alt": "A cheering crowd",
+        "mime": "image/webp",
+        "name": "crowd.webp",
+        "bytes": 177964,
+        "width": 1600,
+        "height": 1000
+      },
+      "neck": {
+        "path": "assets/neck-1600.webp",
+        "widths": {
+          "400": "assets/neck-400.webp",
+          "800": "assets/neck-800.webp",
+          "1200": "assets/neck-1200.webp",
+          "1600": "assets/neck-1600.webp"
+        },
+        "alt": "Hands on the neck of a guitar",
+        "mime": "image/webp",
+        "name": "neck.webp",
+        "bytes": 87080,
+        "width": 1600,
+        "height": 1100
+      },
+      "mic": {
+        "path": "assets/mic-1600.webp",
+        "widths": {
+          "400": "assets/mic-400.webp",
+          "800": "assets/mic-800.webp",
+          "1200": "assets/mic-1200.webp",
+          "1600": "assets/mic-1600.webp"
+        },
+        "alt": "A microphone",
+        "mime": "image/webp",
+        "name": "mic.webp",
+        "bytes": 87332,
+        "width": 1600,
+        "height": 1100
+      },
+      "head": {
+        "path": "assets/head-1600.webp",
+        "widths": {
+          "400": "assets/head-400.webp",
+          "800": "assets/head-800.webp",
+          "1200": "assets/head-1200.webp",
+          "1600": "assets/head-1600.webp"
+        },
+        "alt": "A guitar during a show",
+        "mime": "image/webp",
+        "name": "head.webp",
+        "bytes": 79730,
+        "width": 1600,
+        "height": 1100
+      },
+      "red": {
+        "path": "assets/red-1600.webp",
+        "widths": {
+          "400": "assets/red-400.webp",
+          "800": "assets/red-800.webp",
+          "1200": "assets/red-1200.webp",
+          "1600": "assets/red-1600.webp"
+        },
+        "alt": "A guitarist in red light",
+        "mime": "image/webp",
+        "name": "red.webp",
+        "bytes": 139120,
+        "width": 1600,
+        "height": 1100
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "A concert crowd",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 66260,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
