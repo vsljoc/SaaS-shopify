@@ -68,6 +68,7 @@ class TemplateFormsTest extends TestCase
         'pixel-production' => ['dynamic_website', 1],
         'rudra' => ['ecommerce', 2],
         'maison-portrait' => ['ecommerce', 2],
+        'sitara' => ['dynamic_website', 1],
         'canvas-portraits' => ['ecommerce', 2],
         'angara' => ['dynamic_website', 2],
         'devdaar' => ['dynamic_website', 2],
