@@ -170,6 +170,37 @@ class SiteTemplateTest extends TestCase
         }
     }
 
+    public function test_the_template_an_owner_came_with_stays_chosen_when_it_is_not_on_the_first_page(): void
+    {
+        foreach (range(1, 14) as $n) {
+            SiteTemplate::query()->create([
+                'key' => 'sample-site-'.$n, 'kind' => 'dynamic_website', 'name' => 'Sample Site '.$n, 'description' => 'A simple site',
+                'style' => 'dynamic-business-professional', 'status' => $n === 13 ? 'hidden' : 'published', 'version' => 1, 'sort_order' => 500 + $n,
+            ]);
+        }
+        app(TemplateRegistry::class)->refresh();
+        $this->actingAs($this->owner);
+        $picked = function ($response): array {
+            preg_match_all('/name="template_key" value="([^"]+)"\s+checked/', $response->assertOk()->getContent(), $m);
+
+            return $m[1];
+        };
+
+        $this->get(route('makewebsite'))->assertOk()->assertDontSee('Sample Site 14');
+        $this->assertSame(['sample-site-14'], $picked($this->get(route('makewebsite', ['template' => 'sample-site-14']))));
+        // On its own page it is listed once.
+        $last = $this->get(route('makewebsite', ['template' => 'sample-site-14', 'page' => 2]));
+        $this->assertSame(['sample-site-14'], $picked($last));
+        $this->assertSame(1, substr_count($last->getContent(), 'value="sample-site-14"'));
+        // A form sent back keeps it too.
+        $this->assertSame(['sample-site-14'], $picked($this->withSession(['_old_input' => ['template_key' => 'sample-site-14']])->get(route('makewebsite'))));
+        $this->flushSession();
+        $this->actingAs($this->owner);
+        // Hidden ones and those of the other kind are not offered.
+        $this->get(route('makewebsite', ['template' => 'sample-site-13']))->assertOk()->assertDontSee('value="sample-site-13"', false);
+        $this->get(route('makecommerce', ['template' => 'sample-site-14']))->assertOk()->assertDontSee('value="sample-site-14"', false);
+    }
+
     public function test_owners_cannot_use_the_console_or_templates_outside_the_gallery(): void
     {
         SiteTemplate::query()->create(['key' => 'secret-shop', 'kind' => 'ecommerce', 'name' => 'Secret Shop', 'style' => 'ecommerce-modern-store', 'status' => 'draft', 'based_on' => 'ecommerce-modern-store']);

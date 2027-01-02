@@ -1,0 +1,1170 @@
+{
+  "format": 1,
+  "key": "pattal",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Pattal",
+  "description": "A South Indian canteen in banana-leaf green: one menu that changes with the clock, a leaf explained corner by corner, filter coffee rules and orders for functions.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f8fbf1",
+    "surface": "#dcebc3",
+    "ink": "#16301b",
+    "accent": "#1d6a33"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 73,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Pattal | South Indian canteen, Chennai",
+        "seo_description": "Tiffin from six, meals at noon, dosa until ten.",
+        "sections": [
+          {
+            "id": "patta-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The queue moves. So does the dosa",
+              "text": "Open from six in the morning. Sit where there is a chair, share the sambar, leave when you are happy.",
+              "image": "asset:meal",
+              "layout": "split",
+              "button_label": "What is on now",
+              "button_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "button2_label": "Find us",
+              "button2_link": {
+                "kind": "page",
+                "page": "find-us",
+                "url": null
+              },
+              "height": 600,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "patta-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The day here",
+              "text": "Ask for the wrong thing at the wrong time and we will smile, but the answer is no.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "patta-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "6.00",
+                  "title": "Idli",
+                  "text": "The first batch goes to the people who walk in the park.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "patta-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "8.00",
+                  "title": "Pongal and vada",
+                  "text": "Gone by nine on Sundays.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "patta-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "12.00",
+                  "title": "Meals on a leaf",
+                  "text": "Rice, and then more rice.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "patta-02-4",
+                "type": "entry",
+                "settings": {
+                  "date": "4.00",
+                  "title": "Filter coffee",
+                  "text": "And bajji if it rains.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "patta-02-5",
+                "type": "entry",
+                "settings": {
+                  "date": "7.00",
+                  "title": "Dosa",
+                  "text": "Twelve kinds. The plain one is the test.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "patta-03",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Short menu",
+              "text": "The full one is a page of its own.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "patta-03-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Idli, two",
+                  "text": "Steamed on cloth",
+                  "price": "₹50",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-03-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Morning",
+                  "name": "Ghee pongal",
+                  "text": "Pepper you can see",
+                  "price": "₹90",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-03-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Noon",
+                  "name": "Full meals",
+                  "text": "On a leaf, refills until you fold it",
+                  "price": "₹180",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "Noon to 3",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-03-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Plain dosa",
+                  "text": "Crisp at the edge, soft in the middle",
+                  "price": "₹80",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-03-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Evening",
+                  "name": "Podi dosa",
+                  "text": "Gunpowder and ghee",
+                  "price": "₹110",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-03-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Any time",
+                  "name": "Filter coffee",
+                  "text": "In a tumbler, poured from a height",
+                  "price": "₹35",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "patta-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:coconut",
+              "heading": "How to read a leaf",
+              "body": "<p>Salt and pickle at the top left. Poriyal beside them. Rice in the middle, always. Sweet at the bottom right, and you may eat it first. Nobody is looking.</p><p>Fold the leaf towards you when you are done. It means you will come back.</p>",
+              "button_label": "Order for a function",
+              "button_link": {
+                "kind": "page",
+                "page": "functions",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "leaf"
+            },
+            "blocks": []
+          },
+          {
+            "id": "patta-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Coffee has rules",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "coffee"
+            },
+            "blocks": [
+              {
+                "id": "patta-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Decoction, not powder",
+                  "subtitle": "",
+                  "text": "It drips all night. You cannot hurry it.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "patta-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Milk once boiled",
+                  "subtitle": "",
+                  "text": "Twice boiled is for children.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "patta-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Sugar at the bottom",
+                  "subtitle": "",
+                  "text": "Pour it between the two cups yourself. Further apart is better.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "patta-06",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:spice",
+              "heading": "Two hundred leaves by eleven?",
+              "text": "Weddings, housewarmings, sixtieth birthdays. We bring the leaves, the people and the buckets.",
+              "button_label": "Ask about a function",
+              "button_link": {
+                "kind": "page",
+                "page": "functions",
+                "url": null
+              },
+              "overlay": 60,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "patta-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Asked at the counter",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "patta-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take bookings?",
+                  "answer": "No. The wait is about ten minutes, or twenty on Sunday."
+                }
+              },
+              {
+                "id": "patta-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is it all vegetarian?",
+                  "answer": "Yes, all of it."
+                }
+              },
+              {
+                "id": "patta-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is there a Jain menu?",
+                  "answer": "Tell us at the counter. We will make it without onion and garlic."
+                }
+              },
+              {
+                "id": "patta-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you take cards?",
+                  "answer": "Cards, UPI and exact change."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "menu",
+        "title": "Menu",
+        "seo_title": "Menu | Pattal",
+        "seo_description": "Morning, noon and evening.",
+        "sections": [
+          {
+            "id": "patta-08",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What is on now",
+              "text": "Tap the time of day.",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "All day",
+              "note": "Sample prices, taxes included.",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "patta-08-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Tiffin",
+                  "name": "Idli, two",
+                  "text": "Steamed on cloth",
+                  "price": "₹50",
+                  "diet": "vegan",
+                  "menus": "Morning, Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Tiffin",
+                  "name": "Medu vada",
+                  "text": "One is never enough, so they come in twos",
+                  "price": "₹60",
+                  "diet": "vegan",
+                  "menus": "Morning, Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Tiffin",
+                  "name": "Ghee pongal",
+                  "text": "Rice, moong, pepper",
+                  "price": "₹90",
+                  "diet": "veg",
+                  "menus": "Morning",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Tiffin",
+                  "name": "Poori masala",
+                  "text": "Two pooris, one argument",
+                  "price": "₹95",
+                  "diet": "vegan",
+                  "menus": "Morning",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Dosa",
+                  "name": "Plain",
+                  "text": "The test of a kitchen",
+                  "price": "₹80",
+                  "diet": "vegan",
+                  "menus": "Morning, Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Dosa",
+                  "name": "Masala",
+                  "text": "Potato, turmeric, curry leaf",
+                  "price": "₹105",
+                  "diet": "vegan",
+                  "menus": "Morning, Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Dosa",
+                  "name": "Podi",
+                  "text": "Gunpowder and ghee",
+                  "price": "₹110",
+                  "diet": "veg",
+                  "menus": "Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Dosa",
+                  "name": "Rava onion",
+                  "text": "Takes twelve minutes. Worth it",
+                  "price": "₹120",
+                  "diet": "vegan",
+                  "menus": "Evening",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Dosa",
+                  "name": "Pesarattu",
+                  "text": "Green gram, ginger",
+                  "price": "₹110",
+                  "diet": "vegan",
+                  "menus": "Morning",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Meals",
+                  "name": "Full meals",
+                  "text": "On a leaf, with refills",
+                  "price": "₹180",
+                  "diet": "veg",
+                  "menus": "Noon",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Meals",
+                  "name": "Mini meals",
+                  "text": "For those who must go back to work",
+                  "price": "₹120",
+                  "diet": "veg",
+                  "menus": "Noon",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-12",
+                "type": "dish",
+                "settings": {
+                  "part": "Meals",
+                  "name": "Curd rice",
+                  "text": "With a mango pickle",
+                  "price": "₹80",
+                  "diet": "veg",
+                  "menus": "Noon",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-13",
+                "type": "dish",
+                "settings": {
+                  "part": "To drink",
+                  "name": "Filter coffee",
+                  "text": "In a tumbler",
+                  "price": "₹35",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-14",
+                "type": "dish",
+                "settings": {
+                  "part": "To drink",
+                  "name": "Buttermilk",
+                  "text": "Ginger, curry leaf",
+                  "price": "₹30",
+                  "diet": "veg",
+                  "menus": "Noon",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "patta-08-15",
+                "type": "dish",
+                "settings": {
+                  "part": "Sweet",
+                  "name": "Kesari",
+                  "text": "Orange, warm, gone quickly",
+                  "price": "₹60",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "patta-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dosa",
+              "heading": "Coconut, every morning",
+              "body": "<p>Forty of them, grated before six. The chutney is made four times a day and never kept. The dosa is an excuse for it.</p>",
+              "button_label": "Find us",
+              "button_link": {
+                "kind": "page",
+                "page": "find-us",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "functions",
+        "title": "Functions",
+        "seo_title": "Functions | Pattal",
+        "seo_description": "Meals on a leaf for fifty to five hundred.",
+        "sections": [
+          {
+            "id": "patta-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three ways to do it",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "patta-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Tiffin morning",
+                  "subtitle": "From ₹160 a person",
+                  "text": "Idli, pongal, vada, kesari, coffee.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "functions",
+                    "url": null
+                  },
+                  "about": "Tiffin morning",
+                  "price": ""
+                }
+              },
+              {
+                "id": "patta-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Full leaf",
+                  "subtitle": "From ₹320 a person",
+                  "text": "Eighteen things on a leaf, served by hand.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "functions",
+                    "url": null
+                  },
+                  "about": "Full leaf",
+                  "price": ""
+                }
+              },
+              {
+                "id": "patta-10-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Dosa counter",
+                  "subtitle": "From ₹220 a person",
+                  "text": "Two griddles, two cooks, one long queue.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "functions",
+                    "url": null
+                  },
+                  "about": "Dosa counter",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "patta-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us about the day",
+              "text": "How many people, and where. We come and taste with you first.",
+              "email": "hello@pattal.example",
+              "phone": "+91 98765 43210",
+              "address": "Pattal\nMylapore\nChennai 600004",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Chennai+600004"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Tiffin morning\nFull leaf\nDosa counter\nNot sure yet",
+              "form_choice_label": "Which one?",
+              "form_choices2": "Up to 50\n50 to 150\n150 to 300\nMore",
+              "form_choice2_label": "How many people?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask us",
+              "success_text": "Thank you. We will call you within a day.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "find-us",
+        "title": "Find us",
+        "seo_title": "Find us | Pattal",
+        "seo_description": "Mylapore, two lanes from the tank.",
+        "sections": [
+          {
+            "id": "patta-12",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Find us",
+              "text": "Two lanes from the temple tank. Follow the smell of ghee.",
+              "email": "hello@pattal.example",
+              "phone": "+91 98765 43210",
+              "address": "Pattal\nMylapore\nChennai 600004",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Chennai+600004"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you! We answer between lunch and coffee.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "patta-13",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:coffee",
+              "heading": "One room, nineteen tables",
+              "body": "<p>The fan in the corner is the best seat. Regulars know this.</p><p>Started in 1968 by three cousins (this is a sample story). Two still argue about the sambar.</p>",
+              "button_label": "See the menu",
+              "button_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Pattal",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f8fbf1",
+          "surface": "#dcebc3",
+          "ink": "#16301b",
+          "accent": "#1d6a33"
+        },
+        "heading_font": "oswald",
+        "body_font": "mukta",
+        "base_size": 17,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "The leaf",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#leaf"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Functions",
+            "link": {
+              "kind": "page",
+              "page": "functions",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Functions",
+            "link": {
+              "kind": "page",
+              "page": "functions",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Find us",
+            "link": {
+              "kind": "page",
+              "page": "find-us",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Pattal",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Find us",
+            "cta_link": {
+              "kind": "page",
+              "page": "find-us",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Pattal",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@pattal.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Mylapore\nChennai 600004",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, is there a table now?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The leaf",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#leaf"
+                },
+                "label_2": "Coffee",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#coffee"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "meal": {
+        "path": "assets/meal-1600.webp",
+        "widths": {
+          "400": "assets/meal-400.webp",
+          "800": "assets/meal-800.webp",
+          "1200": "assets/meal-1200.webp",
+          "1600": "assets/meal-1600.webp"
+        },
+        "alt": "Rice and seven small bowls on a banana leaf",
+        "mime": "image/webp",
+        "name": "meal.webp",
+        "bytes": 305700,
+        "width": 1600,
+        "height": 1200
+      },
+      "coconut": {
+        "path": "assets/coconut-1600.webp",
+        "widths": {
+          "400": "assets/coconut-400.webp",
+          "800": "assets/coconut-800.webp",
+          "1200": "assets/coconut-1200.webp",
+          "1600": "assets/coconut-1600.webp"
+        },
+        "alt": "Half a coconut",
+        "mime": "image/webp",
+        "name": "coconut.webp",
+        "bytes": 103296,
+        "width": 1600,
+        "height": 1100
+      },
+      "coffee": {
+        "path": "assets/coffee-1600.webp",
+        "widths": {
+          "400": "assets/coffee-400.webp",
+          "800": "assets/coffee-800.webp",
+          "1200": "assets/coffee-1200.webp",
+          "1600": "assets/coffee-1600.webp"
+        },
+        "alt": "A cup of black coffee from above",
+        "mime": "image/webp",
+        "name": "coffee.webp",
+        "bytes": 22212,
+        "width": 1600,
+        "height": 1100
+      },
+      "dosa": {
+        "path": "assets/dosa-1600.webp",
+        "widths": {
+          "400": "assets/dosa-400.webp",
+          "800": "assets/dosa-800.webp",
+          "1200": "assets/dosa-1200.webp",
+          "1600": "assets/dosa-1600.webp"
+        },
+        "alt": "Two folded dosas on a plate",
+        "mime": "image/webp",
+        "name": "dosa.webp",
+        "bytes": 192692,
+        "width": 1600,
+        "height": 1100
+      },
+      "spice": {
+        "path": "assets/spice-1600.webp",
+        "widths": {
+          "400": "assets/spice-400.webp",
+          "800": "assets/spice-800.webp",
+          "1200": "assets/spice-1200.webp",
+          "1600": "assets/spice-1600.webp"
+        },
+        "alt": "Spices and herbs on a wooden board",
+        "mime": "image/webp",
+        "name": "spice.webp",
+        "bytes": 262146,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

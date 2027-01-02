@@ -1,0 +1,941 @@
+{
+  "format": 1,
+  "key": "lakdi",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Lakdi",
+  "description": "A wood-fired pizza place in cream and tomato: a dough that waits two days, the oven explained in seconds, red and white pizzas on one card, and tables or boxes to order.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffdf7",
+    "surface": "#f2eddf",
+    "ink": "#1f211c",
+    "accent": "#bb2b1c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 75,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Lakdi | Wood-fired pizza, Assagao",
+        "seo_description": "Dough that waits two days, ninety seconds in the fire.",
+        "sections": [
+          {
+            "id": "lakdi-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Two days of waiting. Ninety seconds of fire",
+              "text": "Flour, water, salt and time. Then mango wood, and you.",
+              "image": "asset:pizza",
+              "layout": "split",
+              "button_label": "See the pizzas",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#pizza"
+              },
+              "button2_label": "Take it home",
+              "button2_link": {
+                "kind": "page",
+                "page": "take-home",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "lakdi-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lakdi-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "48",
+                  "text": "hours for the dough",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lakdi-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "430",
+                  "text": "degrees in the oven",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lakdi-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "90",
+                  "text": "seconds to bake",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lakdi-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "burnt tongue, usually yours",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "lakdi-03",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Red and white",
+              "text": "Red has tomato. White does not. That is all you need to know.",
+              "columns": 2,
+              "framed": true,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "One pizza feeds one hungry person. Sample prices, taxes extra.",
+              "background": "",
+              "anchor": "pizza"
+            },
+            "blocks": [
+              {
+                "id": "lakdi-03-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Red",
+                  "name": "Plain",
+                  "text": "Tomato, garlic, oregano. No cheese, no apology",
+                  "price": "₹390",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Red",
+                  "name": "Basil",
+                  "text": "Tomato, mozzarella, basil",
+                  "price": "₹490",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "Start here",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Red",
+                  "name": "Hot honey",
+                  "text": "Spicy pork sausage, chilli, honey",
+                  "price": "₹640",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Red",
+                  "name": "Anchovy",
+                  "text": "For four people in this town. Hello again",
+                  "price": "₹620",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-5",
+                "type": "dish",
+                "settings": {
+                  "part": "White",
+                  "name": "Potato",
+                  "text": "Thin potato, rosemary, smoked cheese",
+                  "price": "₹540",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-6",
+                "type": "dish",
+                "settings": {
+                  "part": "White",
+                  "name": "Mushroom",
+                  "text": "Three kinds, black pepper, cream",
+                  "price": "₹590",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-7",
+                "type": "dish",
+                "settings": {
+                  "part": "White",
+                  "name": "Prawn",
+                  "text": "Garlic butter, lemon, green chilli",
+                  "price": "₹720",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-8",
+                "type": "dish",
+                "settings": {
+                  "part": "After",
+                  "name": "Oven peaches",
+                  "text": "Or pineapple, when there are no peaches",
+                  "price": "₹320",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "lakdi-03-9",
+                "type": "dish",
+                "settings": {
+                  "part": "After",
+                  "name": "Cold coffee cream",
+                  "text": "Eat it with a spoon",
+                  "price": "₹280",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "lakdi-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dough",
+              "heading": "The dough goes to bed on Tuesday",
+              "body": "<p>You eat it on Thursday. In between it does nothing, very slowly, in a cold room.</p><p>That is where the taste comes from, and why it does not sit in your stomach like a brick.</p>",
+              "button_label": "Get a table",
+              "button_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "dough"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lakdi-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:oven",
+              "heading": "The oven is never off",
+              "body": "<p>Mango wood, dried for a year. On Mondays we close, but we do not let it go cold. Somebody sleeps with a phone beside the bed.</p>",
+              "button_label": "How to take it home",
+              "button_link": {
+                "kind": "page",
+                "page": "take-home",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "oven"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lakdi-06",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the counter",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lakdi-06-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tomato",
+                  "caption": "Tomatoes, before",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lakdi-06-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:room",
+                  "caption": "Tables, after",
+                  "category": ""
+                }
+              },
+              {
+                "id": "lakdi-06-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:herb",
+                  "caption": "Garlic, always",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "lakdi-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "lakdi-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I ask for half and half?",
+                  "answer": "Yes, red and white. Not red and regret."
+                }
+              },
+              {
+                "id": "lakdi-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you have gluten-free?",
+                  "answer": "No. The whole room is flour. We would rather tell you."
+                }
+              },
+              {
+                "id": "lakdi-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I bring my dog?",
+                  "answer": "The garden is his."
+                }
+              },
+              {
+                "id": "lakdi-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Pineapple?",
+                  "answer": "Only after dinner."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "table",
+        "title": "Get a table",
+        "seo_title": "Get a table | Lakdi",
+        "seo_description": "The garden or the counter.",
+        "sections": [
+          {
+            "id": "lakdi-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Get a table",
+              "text": "We keep half the tables for people who just walk in.",
+              "email": "hello@lakdi.example",
+              "phone": "+91 98765 43210",
+              "address": "Lakdi\nAssagao\nGoa 403507",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Goa+403507"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Two\nThree or four\nFive to eight\nMore than eight",
+              "form_choice_label": "How many of you?",
+              "form_choices2": "The garden\nThe counter, by the oven\nAnywhere",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Which evening?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a table",
+              "success_text": "Thank you. We will write back before the oven gets busy.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "lakdi-09",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Open",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lakdi-09-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday to Thursday",
+                  "title": "6 pm to 11 pm",
+                  "text": "Quiet. Good for talking.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lakdi-09-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday to Sunday",
+                  "title": "1 pm to midnight",
+                  "text": "Loud. Good for pizza.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "lakdi-09-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday",
+                  "title": "Closed",
+                  "text": "The dough works, we do not.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "take-home",
+        "title": "Take it home",
+        "seo_title": "Take it home | Lakdi",
+        "seo_description": "Hot boxes, or a cold one for your own oven.",
+        "sections": [
+          {
+            "id": "lakdi-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Two ways",
+              "text": "",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "lakdi-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pizza",
+                  "title": "Hot box",
+                  "subtitle": "",
+                  "text": "Twenty minutes. Open the lid a little on the way, or it steams.",
+                  "points": "",
+                  "button_label": "Order this",
+                  "link": {
+                    "kind": "page",
+                    "page": "take-home",
+                    "url": null
+                  },
+                  "about": "Hot box",
+                  "price": ""
+                }
+              },
+              {
+                "id": "lakdi-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:dough",
+                  "title": "Cold kit",
+                  "subtitle": "",
+                  "text": "Two dough balls, sauce, cheese and a card that says what to do.",
+                  "points": "",
+                  "button_label": "Order this",
+                  "link": {
+                    "kind": "page",
+                    "page": "take-home",
+                    "url": null
+                  },
+                  "about": "Cold kit",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "lakdi-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us which",
+              "text": "Write the pizzas in the message. We call to confirm.",
+              "email": "hello@lakdi.example",
+              "phone": "+91 98765 43210",
+              "address": "Lakdi\nAssagao\nGoa 403507",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Goa+403507"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "Hot box\nCold kit",
+              "form_choice_label": "Hot or cold?",
+              "form_choices2": "I will collect\nPlease deliver",
+              "form_choice2_label": "How?",
+              "form_date": true,
+              "form_date_label": "For which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Order",
+              "success_text": "Thank you. We will call you to confirm.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Lakdi",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffdf7",
+          "surface": "#f2eddf",
+          "ink": "#1f211c",
+          "accent": "#bb2b1c"
+        },
+        "heading_font": "instrument-serif",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 4,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Pizza",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#pizza"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "The dough",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#dough"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The oven",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#oven"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Get a table",
+            "link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Take it home",
+            "link": {
+              "kind": "page",
+              "page": "take-home",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Lakdi",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Get a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Lakdi",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@lakdi.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Assagao\nGoa 403507",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to order pizza",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Pizza",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#pizza"
+                },
+                "label_2": "Take it home",
+                "link_2": {
+                  "kind": "page",
+                  "page": "take-home",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "pizza": {
+        "path": "assets/pizza-1600.webp",
+        "widths": {
+          "400": "assets/pizza-400.webp",
+          "800": "assets/pizza-800.webp",
+          "1200": "assets/pizza-1200.webp",
+          "1600": "assets/pizza-1600.webp"
+        },
+        "alt": "A pizza with green leaves on a board",
+        "mime": "image/webp",
+        "name": "pizza.webp",
+        "bytes": 119154,
+        "width": 1600,
+        "height": 1200
+      },
+      "oven": {
+        "path": "assets/oven-1600.webp",
+        "widths": {
+          "400": "assets/oven-400.webp",
+          "800": "assets/oven-800.webp",
+          "1200": "assets/oven-1200.webp",
+          "1600": "assets/oven-1600.webp"
+        },
+        "alt": "Flames on burning wood",
+        "mime": "image/webp",
+        "name": "oven.webp",
+        "bytes": 63130,
+        "width": 1600,
+        "height": 1100
+      },
+      "tomato": {
+        "path": "assets/tomato-1600.webp",
+        "widths": {
+          "400": "assets/tomato-400.webp",
+          "800": "assets/tomato-800.webp",
+          "1200": "assets/tomato-1200.webp",
+          "1600": "assets/tomato-1600.webp"
+        },
+        "alt": "Tomatoes of many colours",
+        "mime": "image/webp",
+        "name": "tomato.webp",
+        "bytes": 123172,
+        "width": 1600,
+        "height": 1100
+      },
+      "dough": {
+        "path": "assets/dough-1600.webp",
+        "widths": {
+          "400": "assets/dough-400.webp",
+          "800": "assets/dough-800.webp",
+          "1200": "assets/dough-1200.webp",
+          "1600": "assets/dough-1600.webp"
+        },
+        "alt": "Hands lifting wet dough from a bowl",
+        "mime": "image/webp",
+        "name": "dough.webp",
+        "bytes": 86630,
+        "width": 1600,
+        "height": 1100
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "A white pizza with leaves, a grater and a lemon",
+        "mime": "image/webp",
+        "name": "room.webp",
+        "bytes": 418364,
+        "width": 1600,
+        "height": 1100
+      },
+      "herb": {
+        "path": "assets/herb-1600.webp",
+        "widths": {
+          "400": "assets/herb-400.webp",
+          "800": "assets/herb-800.webp",
+          "1200": "assets/herb-1200.webp",
+          "1600": "assets/herb-1600.webp"
+        },
+        "alt": "Garlic and basil on a board",
+        "mime": "image/webp",
+        "name": "herb.webp",
+        "bytes": 60436,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -1,0 +1,1044 @@
+{
+  "format": 1,
+  "key": "do-bun",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Do Bun",
+  "description": "A burger joint in loud pink and red: six burgers on one screen, a secret sauce told honestly, a hunger scale to choose by, late hours and a form for office boxes.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffe0e6",
+    "surface": "#ffffff",
+    "ink": "#3b0614",
+    "accent": "#c01040"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 76,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Do Bun | Burgers until 2 am, Bengaluru",
+        "seo_description": "Six burgers, one sauce, open until two.",
+        "sections": [
+          {
+            "id": "dobun-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Two buns. One job",
+              "text": "Six burgers. We tried to add a seventh. It was not good enough.",
+              "image": "asset:burger",
+              "layout": "split",
+              "button_label": "See all six",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#burgers"
+              },
+              "button2_label": "How hungry are you?",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#hungry"
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "dobun-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "All six",
+              "text": "There are no more. That is the point.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "burgers"
+            },
+            "blocks": [
+              {
+                "id": "dobun-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:burger",
+                  "title": "The plain one",
+                  "subtitle": "Lamb",
+                  "text": "Lamb, cheese, sauce, onion.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹290"
+                }
+              },
+              {
+                "id": "dobun-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:double",
+                  "title": "The tall one",
+                  "subtitle": "Lamb",
+                  "text": "Two of everything. Needs both hands.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹390"
+                }
+              },
+              {
+                "id": "dobun-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:chicken",
+                  "title": "The loud one",
+                  "subtitle": "Chicken",
+                  "text": "Fried chicken, chilli oil, pickle.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹310"
+                }
+              },
+              {
+                "id": "dobun-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:veg",
+                  "title": "The green one",
+                  "subtitle": "Veg",
+                  "text": "Beet and bean patty, mint, crisp onion.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹260"
+                }
+              },
+              {
+                "id": "dobun-02-5",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fries",
+                  "title": "The aloo one",
+                  "subtitle": "Veg",
+                  "text": "Your school canteen, with a better bun.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹180"
+                }
+              },
+              {
+                "id": "dobun-02-6",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:shake",
+                  "title": "The cold one",
+                  "subtitle": "Veg",
+                  "text": "Not a burger. Iced coffee, in a jar. We said six.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹190"
+                }
+              }
+            ]
+          },
+          {
+            "id": "dobun-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How hungry?",
+              "text": "Be honest.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "hungry"
+            },
+            "blocks": [
+              {
+                "id": "dobun-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "I had lunch",
+                  "subtitle": "",
+                  "text": "The aloo one.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "dobun-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "I had a bad lunch",
+                  "subtitle": "",
+                  "text": "The plain one, with fries.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "dobun-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "I walked here",
+                  "subtitle": "",
+                  "text": "The loud one, and a cold one.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "dobun-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Nothing since Tuesday",
+                  "subtitle": "",
+                  "text": "The tall one. We will call someone.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "dobun-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:fries",
+              "heading": "The secret sauce is not a secret",
+              "body": "<p>Mayonnaise, mustard, tomato, pickle water, garlic, a little jaggery. There.</p><p>What you cannot copy is Shanthi (sample name), who tastes it at four every day and shakes her head.</p>",
+              "button_label": "Find us",
+              "button_link": {
+                "kind": "page",
+                "page": "find-us",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "accent",
+              "anchor": "sauce"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dobun-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "And beside it",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "",
+              "background": "",
+              "anchor": "sides"
+            },
+            "blocks": [
+              {
+                "id": "dobun-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Fries",
+                  "name": "Salted",
+                  "text": "Thin, twice fried",
+                  "price": "₹110",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dobun-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Fries",
+                  "name": "Gunpowder",
+                  "text": "Podi and curry leaf",
+                  "price": "₹140",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "Yes",
+                  "image": null
+                }
+              },
+              {
+                "id": "dobun-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Fries",
+                  "name": "Under cheese",
+                  "text": "You will need a fork",
+                  "price": "₹190",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dobun-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Cold",
+                  "name": "Masala cola",
+                  "text": "Cumin, lemon, black salt",
+                  "price": "₹90",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dobun-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Cold",
+                  "name": "Filter coffee shake",
+                  "text": "Keeps you up until we close",
+                  "price": "₹190",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dobun-05-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Cold",
+                  "name": "Water",
+                  "text": "Free",
+                  "price": "₹0",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "dobun-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Reviews, 1.40 am",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dobun-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I have no photos because I ate it.",
+                  "name": "Sample guest",
+                  "role": "Table outside",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dobun-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My vegetarian friend stole mine. Hers was better.",
+                  "name": "Sample guest",
+                  "role": "The green one",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dobun-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The bun did not fall apart. I did.",
+                  "name": "Sample guest",
+                  "role": "The tall one",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "dobun-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Quick ones",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "dobun-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Veg and non-veg on the same grill?",
+                  "answer": "No. Two grills, two sets of tools."
+                }
+              },
+              {
+                "id": "dobun-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can you take out the onion?",
+                  "answer": "We can take out anything except the bun."
+                }
+              },
+              {
+                "id": "dobun-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you deliver?",
+                  "answer": "Within four kilometres. After that it is a cold sandwich."
+                }
+              },
+              {
+                "id": "dobun-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Is there parking?",
+                  "answer": "There is Church Street. Good luck."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "find-us",
+        "title": "Find us",
+        "seo_title": "Find us | Do Bun",
+        "seo_description": "Church Street, under the pink light.",
+        "sections": [
+          {
+            "id": "dobun-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Under the pink light",
+              "text": "Noon until 2 am, every day. Write if something was wrong. We fix it.",
+              "email": "hello@do-bun.example",
+              "phone": "+91 98765 43210",
+              "address": "Do Bun\nChurch Street\nBengaluru 560001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Something was wrong\nSomething was very good\nI want to work here\nSomething else",
+              "form_choice_label": "What happened?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Tell us",
+              "success_text": "Thank you. A person will read this, not a robot.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dobun-09",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "When it is quiet",
+              "text": "If you hate queues.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dobun-09-1",
+                "type": "entry",
+                "settings": {
+                  "date": "12 to 1",
+                  "title": "Nobody is hungry yet",
+                  "text": "Best fries of the day, new oil.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dobun-09-2",
+                "type": "entry",
+                "settings": {
+                  "date": "4 to 6",
+                  "title": "Homework hour",
+                  "text": "Students. They share one shake.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dobun-09-3",
+                "type": "entry",
+                "settings": {
+                  "date": "After midnight",
+                  "title": "Loud again",
+                  "text": "Bring your own opinion about music.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "office-box",
+        "title": "Office box",
+        "seo_title": "Office box | Do Bun",
+        "seo_description": "Burgers for ten to a hundred people.",
+        "sections": [
+          {
+            "id": "dobun-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three boxes",
+              "text": "Wrapped one by one, with names on them.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dobun-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Ten",
+                  "subtitle": "",
+                  "text": "Ten burgers, ten fries.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "office-box",
+                    "url": null
+                  },
+                  "about": "Ten",
+                  "price": "₹3,600"
+                }
+              },
+              {
+                "id": "dobun-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Twenty-five",
+                  "subtitle": "",
+                  "text": "And five cold ones for the five who pretend.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "office-box",
+                    "url": null
+                  },
+                  "about": "Twenty-five",
+                  "price": "₹8,800"
+                }
+              },
+              {
+                "id": "dobun-10-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A hundred",
+                  "subtitle": "",
+                  "text": "We bring the grill. Needs a terrace.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "office-box",
+                    "url": null
+                  },
+                  "about": "A hundred",
+                  "price": "Ask us"
+                }
+              }
+            ]
+          },
+          {
+            "id": "dobun-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Feed the office",
+              "text": "Names and choices can come later in a sheet.",
+              "email": "hello@do-bun.example",
+              "phone": "+91 98765 43210",
+              "address": "Do Bun\nChurch Street\nBengaluru 560001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "Ten\nTwenty-five\nA hundred",
+              "form_choice_label": "Which box?",
+              "form_choices2": "All veg\nHalf and half\nMostly chicken",
+              "form_choice2_label": "What kind?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for it",
+              "success_text": "Thank you. We will call before lunch.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Do Bun",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffe0e6",
+          "surface": "#ffffff",
+          "ink": "#3b0614",
+          "accent": "#c01040"
+        },
+        "heading_font": "oswald",
+        "body_font": "rubik",
+        "base_size": 17,
+        "radius": 22,
+        "button": "pill",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Burgers",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#burgers"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How hungry?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#hungry"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The sauce",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sauce"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Find us",
+            "link": {
+              "kind": "page",
+              "page": "find-us",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Office box",
+            "link": {
+              "kind": "page",
+              "page": "office-box",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Open until 2 am. Your friends are already here.",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Do Bun",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Office box",
+            "cta_link": {
+              "kind": "page",
+              "page": "office-box",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Do Bun",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@do-bun.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Church Street\nBengaluru 560001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, one burger please",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Burgers",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#burgers"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "burger": {
+        "path": "assets/burger-1600.webp",
+        "widths": {
+          "400": "assets/burger-400.webp",
+          "800": "assets/burger-800.webp",
+          "1200": "assets/burger-1200.webp",
+          "1600": "assets/burger-1600.webp"
+        },
+        "alt": "Three burgers on a wooden board",
+        "mime": "image/webp",
+        "name": "burger.webp",
+        "bytes": 136908,
+        "width": 1600,
+        "height": 1200
+      },
+      "fries": {
+        "path": "assets/fries-1600.webp",
+        "widths": {
+          "400": "assets/fries-400.webp",
+          "800": "assets/fries-800.webp",
+          "1200": "assets/fries-1200.webp",
+          "1600": "assets/fries-1600.webp"
+        },
+        "alt": "A burger on a plate beside fries",
+        "mime": "image/webp",
+        "name": "fries.webp",
+        "bytes": 152002,
+        "width": 1600,
+        "height": 1100
+      },
+      "double": {
+        "path": "assets/double-1200.webp",
+        "widths": {
+          "400": "assets/double-400.webp",
+          "800": "assets/double-800.webp",
+          "1200": "assets/double-1200.webp"
+        },
+        "alt": "A tall burger with red cabbage",
+        "mime": "image/webp",
+        "name": "double.webp",
+        "bytes": 122486,
+        "width": 1200,
+        "height": 1200
+      },
+      "veg": {
+        "path": "assets/veg-1600.webp",
+        "widths": {
+          "400": "assets/veg-400.webp",
+          "800": "assets/veg-800.webp",
+          "1200": "assets/veg-1200.webp",
+          "1600": "assets/veg-1600.webp"
+        },
+        "alt": "A veggie burger on a blue plate",
+        "mime": "image/webp",
+        "name": "veg.webp",
+        "bytes": 79070,
+        "width": 1600,
+        "height": 1100
+      },
+      "shake": {
+        "path": "assets/shake-1600.webp",
+        "widths": {
+          "400": "assets/shake-400.webp",
+          "800": "assets/shake-800.webp",
+          "1200": "assets/shake-1200.webp",
+          "1600": "assets/shake-1600.webp"
+        },
+        "alt": "Iced coffee in a glass jar",
+        "mime": "image/webp",
+        "name": "shake.webp",
+        "bytes": 42684,
+        "width": 1600,
+        "height": 1100
+      },
+      "chicken": {
+        "path": "assets/chicken-1600.webp",
+        "widths": {
+          "400": "assets/chicken-400.webp",
+          "800": "assets/chicken-800.webp",
+          "1200": "assets/chicken-1200.webp",
+          "1600": "assets/chicken-1600.webp"
+        },
+        "alt": "Fried chicken in paper trays",
+        "mime": "image/webp",
+        "name": "chicken.webp",
+        "bytes": 126812,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

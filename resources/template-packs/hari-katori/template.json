@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "key": "hari-katori",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Hari Katori",
+  "description": "A salad and grain bowl kitchen in white, lime and beet: build a bowl in four steps, what is in season, the same lunch every day for offices, and allergens in plain words.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#eef6da",
+    "ink": "#20301a",
+    "accent": "#8b1a58"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 80,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Hari Katori | Bowls and salads, Pune",
+        "seo_description": "Real lunch, in a bowl, in six minutes.",
+        "sections": [
+          {
+            "id": "harik-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Lunch that lets you work after it",
+              "text": "Grains, greens, something warm, something crunchy. Six minutes at the counter.",
+              "image": "asset:bowl",
+              "layout": "split",
+              "button_label": "Build a bowl",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#build"
+              },
+              "button2_label": "Lunch for the office",
+              "button2_link": {
+                "kind": "page",
+                "page": "office",
+                "url": null
+              },
+              "height": 620,
+              "full_screen": false,
+              "float": true,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "harik-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Build a bowl",
+              "text": "Four steps. You cannot get it wrong. People have tried.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "build"
+            },
+            "blocks": [
+              {
+                "id": "harik-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Start with something that fills",
+                  "subtitle": "",
+                  "text": "Brown rice, millet, or leaves if you had a big breakfast.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. Add something warm",
+                  "subtitle": "",
+                  "text": "Roast pumpkin, rajma, grilled chicken, paneer.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. Something that crunches",
+                  "subtitle": "",
+                  "text": "Peanuts, seeds, fried curry leaf.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. Something to hold it together",
+                  "subtitle": "",
+                  "text": "Mint curd, tamarind, lemon and mustard.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "harik-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Or take one of ours",
+              "text": "",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "bowls"
+            },
+            "blocks": [
+              {
+                "id": "harik-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:bowl",
+                  "title": "Monday",
+                  "subtitle": "Millet, beet, curd",
+                  "text": "For a fresh start, again.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹260"
+                }
+              },
+              {
+                "id": "harik-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:prep",
+                  "title": "The long meeting",
+                  "subtitle": "Rice, rajma, pumpkin",
+                  "text": "Keeps you awake and kind.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹240"
+                }
+              },
+              {
+                "id": "harik-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:tomato",
+                  "title": "Almost a pizza",
+                  "subtitle": "Leaves, tomato, cheese, bread",
+                  "text": "We understand.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹280"
+                }
+              },
+              {
+                "id": "harik-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:jar",
+                  "title": "Breakfast, late",
+                  "subtitle": "Curd, berries, seeds",
+                  "text": "Until noon. All right, until one.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹190"
+                }
+              }
+            ]
+          },
+          {
+            "id": "harik-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:green",
+              "heading": "The board changes with the rain",
+              "body": "<p>Pumpkin in November. Peas in January. Mango in May, in everything, until you ask us to stop.</p><p>We buy from four farms within a hundred kilometres. Their names are on the wall.</p>",
+              "button_label": "Ask us",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "harik-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What is in it",
+              "text": "Allergens, in plain words. Tell the counter too. It is one kitchen.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "allergens"
+            },
+            "blocks": [
+              {
+                "id": "harik-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Nuts",
+                  "subtitle": "",
+                  "text": "Monday has peanuts. Seeds go on most bowls.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Milk",
+                  "subtitle": "",
+                  "text": "Monday, Almost a pizza, and Breakfast, late.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Gluten",
+                  "subtitle": "",
+                  "text": "Almost a pizza has bread in it.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-05-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "None of these",
+                  "subtitle": "",
+                  "text": "The long meeting. Ask for it without seeds.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "harik-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From people with jobs",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "harik-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I did not fall asleep at three. I had to check I was at work.",
+                  "name": "Sample guest",
+                  "role": "The long meeting",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "harik-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My son ate beetroot. He thinks it is jam.",
+                  "name": "Sample guest",
+                  "role": "Monday",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "harik-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The office stopped arguing about lunch.",
+                  "name": "Sample client",
+                  "role": "Twenty bowls a day",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "harik-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What is on the board next week",
+              "text": "One short note on Sundays, with a picture.",
+              "ask_name": true,
+              "submit_label": "Send it",
+              "note": "No diets. No before and after.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "accent",
+              "anchor": "letter"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "office",
+        "title": "For offices",
+        "seo_title": "For offices | Hari Katori",
+        "seo_description": "The same time every day, ten bowls or a hundred.",
+        "sections": [
+          {
+            "id": "harik-08",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "harik-08-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Choose by ten",
+                  "subtitle": "",
+                  "text": "A link goes to your team. They pick before ten.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-08-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We come at one",
+                  "subtitle": "",
+                  "text": "Names on the lids. No spreadsheet.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "harik-08-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. We take the bowls back",
+                  "subtitle": "",
+                  "text": "Steel, washed, used again.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "harik-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Feed the floor",
+              "text": "Try it for a week first.",
+              "email": "hello@hari-katori.example",
+              "phone": "+91 98765 43210",
+              "address": "Hari Katori\nBaner Road\nPune 411045",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411045"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A trial week\nEvery working day\nOne meeting\nNot sure yet",
+              "form_choice_label": "How often?",
+              "form_choices2": "Up to 10\n10 to 30\n30 to 100\nMore",
+              "form_choice2_label": "How many people?",
+              "form_date": true,
+              "form_date_label": "From which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a trial",
+              "success_text": "Thank you. We will call you, not at lunchtime.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "harik-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:prep",
+              "heading": "What it costs",
+              "body": "<p>From ₹220 a bowl for ten or more (sample price). Delivery within eight kilometres is included.</p><p>You get one bill a month.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask us",
+        "seo_title": "Ask us | Hari Katori",
+        "seo_description": "About an allergy, an order or a farm.",
+        "sections": [
+          {
+            "id": "harik-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask us",
+              "text": "An allergy, a lost lunchbox, a field of pumpkins.",
+              "email": "hello@hari-katori.example",
+              "phone": "+91 98765 43210",
+              "address": "Hari Katori\nBaner Road\nPune 411045",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411045"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you! We answer after the lunch rush.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "harik-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:jar",
+              "heading": "We do not promise miracles",
+              "body": "<p>A bowl is lunch. It will not fix your life or your blood tests. For that, please see a doctor.</p><p>It is just good to eat something green in the middle of the day.</p>",
+              "button_label": "Build a bowl",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#build"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Hari Katori",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#eef6da",
+          "ink": "#20301a",
+          "accent": "#8b1a58"
+        },
+        "heading_font": "dm-sans",
+        "body_font": "dm-sans",
+        "base_size": 17,
+        "radius": 24,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Build a bowl",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#build"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Ready bowls",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#bowls"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "For offices",
+            "link": {
+              "kind": "page",
+              "page": "office",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "For offices",
+            "link": {
+              "kind": "page",
+              "page": "office",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Ask us",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Hari Katori",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": true,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "For offices",
+            "cta_link": {
+              "kind": "page",
+              "page": "office",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Hari Katori",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@hari-katori.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Baner Road\nPune 411045",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to order a bowl",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Ready bowls",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#bowls"
+                },
+                "label_2": "Allergens",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#allergens"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "bowl": {
+        "path": "assets/bowl-1600.webp",
+        "widths": {
+          "400": "assets/bowl-400.webp",
+          "800": "assets/bowl-800.webp",
+          "1200": "assets/bowl-1200.webp",
+          "1600": "assets/bowl-1600.webp"
+        },
+        "alt": "A plate of bright salad",
+        "mime": "image/webp",
+        "name": "bowl.webp",
+        "bytes": 82830,
+        "width": 1600,
+        "height": 1200
+      },
+      "tomato": {
+        "path": "assets/tomato-1600.webp",
+        "widths": {
+          "400": "assets/tomato-400.webp",
+          "800": "assets/tomato-800.webp",
+          "1200": "assets/tomato-1200.webp",
+          "1600": "assets/tomato-1600.webp"
+        },
+        "alt": "Tomatoes of many colours",
+        "mime": "image/webp",
+        "name": "tomato.webp",
+        "bytes": 123172,
+        "width": 1600,
+        "height": 1100
+      },
+      "green": {
+        "path": "assets/green-1600.webp",
+        "widths": {
+          "400": "assets/green-400.webp",
+          "800": "assets/green-800.webp",
+          "1200": "assets/green-1200.webp",
+          "1600": "assets/green-1600.webp"
+        },
+        "alt": "Green leaves and herbs",
+        "mime": "image/webp",
+        "name": "green.webp",
+        "bytes": 139224,
+        "width": 1600,
+        "height": 1100
+      },
+      "jar": {
+        "path": "assets/jar-1600.webp",
+        "widths": {
+          "400": "assets/jar-400.webp",
+          "800": "assets/jar-800.webp",
+          "1200": "assets/jar-1200.webp",
+          "1600": "assets/jar-1600.webp"
+        },
+        "alt": "Curd, berries and seeds in a glass jar",
+        "mime": "image/webp",
+        "name": "jar.webp",
+        "bytes": 54626,
+        "width": 1600,
+        "height": 1100
+      },
+      "prep": {
+        "path": "assets/prep-1600.webp",
+        "widths": {
+          "400": "assets/prep-400.webp",
+          "800": "assets/prep-800.webp",
+          "1200": "assets/prep-1200.webp",
+          "1600": "assets/prep-1600.webp"
+        },
+        "alt": "Vegetables and a knife on a chopping board",
+        "mime": "image/webp",
+        "name": "prep.webp",
+        "bytes": 204806,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

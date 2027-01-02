@@ -1,0 +1,845 @@
+{
+  "format": 1,
+  "key": "pahiya",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Pahiya",
+  "description": "A food truck in turquoise and red: where the truck stands each day of the week, a menu short enough to read in a queue, wedding and office bookings, and a board for last-minute changes.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#eafaf7",
+    "surface": "#c2efe7",
+    "ink": "#0c2e33",
+    "accent": "#c8321a"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 83,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Pahiya | A food truck in Kochi",
+        "seo_description": "Parotta rolls on four wheels. See where we stand today.",
+        "sections": [
+          {
+            "id": "pahiy-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "We are parked. For now",
+              "text": "Parotta rolls, hot chips and lime soda from a truck that was once a school bus.",
+              "image": "asset:roll",
+              "layout": "split",
+              "button_label": "Where are you today?",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#where"
+              },
+              "button2_label": "Hire the truck",
+              "button2_link": {
+                "kind": "page",
+                "page": "hire",
+                "url": null
+              },
+              "height": 600,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "pahiy-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Where today",
+              "text": "Until the food is gone, usually by half past nine.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "where"
+            },
+            "blocks": [
+              {
+                "id": "pahiy-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday",
+                  "title": "The mechanic",
+                  "text": "She needs it. So do we.",
+                  "tag": "No food",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "pahiy-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday",
+                  "title": "Outside the IT park, gate 2",
+                  "text": "12 to 3. Bring your badge and your hunger.",
+                  "tag": "Lunch",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "pahiy-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday",
+                  "title": "Marine Drive, by the big tree",
+                  "text": "5 to 9.30",
+                  "tag": "Evening",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "pahiy-02-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Thursday",
+                  "title": "Law college lane",
+                  "text": "4 to 9. Arguments are free.",
+                  "tag": "Evening",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "pahiy-02-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday, Saturday",
+                  "title": "Fort Kochi beach",
+                  "text": "5 until gone. Come early.",
+                  "tag": "Busy",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "pahiy-02-6",
+                "type": "entry",
+                "settings": {
+                  "date": "Sunday",
+                  "title": "Wherever somebody is getting married",
+                  "text": "See “Hire the truck”.",
+                  "tag": "Private",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "pahiy-03",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Short enough to read in a queue",
+              "text": "",
+              "columns": 2,
+              "framed": true,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "Cash, UPI, or a very good joke (sample prices).",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "pahiy-03-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Rolls",
+                  "name": "Egg",
+                  "text": "Two eggs, onion, pepper",
+                  "price": "₹90",
+                  "diet": "egg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pahiy-03-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Rolls",
+                  "name": "Beef-style soya",
+                  "text": "It fools people. We always tell them",
+                  "price": "₹110",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pahiy-03-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Rolls",
+                  "name": "Chicken, black pepper",
+                  "text": "The one in the photos",
+                  "price": "₹140",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "First to go",
+                  "image": null
+                }
+              },
+              {
+                "id": "pahiy-03-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Rolls",
+                  "name": "Paneer and green chilli",
+                  "text": "Mild, says the cook. He lies",
+                  "price": "₹130",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pahiy-03-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Tapioca chips",
+                  "text": "Cut as you watch",
+                  "price": "₹60",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "pahiy-03-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Lime soda",
+                  "text": "Sweet, salt, or both",
+                  "price": "₹40",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "pahiy-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:steam",
+              "heading": "She was a school bus",
+              "body": "<p>Number 14, from 1998 to 2016. If you went to school in Aluva you may have been sick in her.</p><p>We kept the bell. The cook rings it when your roll is ready.</p>",
+              "button_label": "Hire the truck",
+              "button_link": {
+                "kind": "page",
+                "page": "hire",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "accent",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "pahiy-05",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Last week",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "pahiy-05-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:crowd",
+                  "caption": "Friday, the beach",
+                  "category": ""
+                }
+              },
+              {
+                "id": "pahiy-05-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:roll",
+                  "caption": "Number 212 of the evening",
+                  "category": ""
+                }
+              },
+              {
+                "id": "pahiy-05-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:corn",
+                  "caption": "Wednesday, before rain",
+                  "category": ""
+                }
+              },
+              {
+                "id": "pahiy-05-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:grill",
+                  "caption": "Tuesday, gate 2",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "pahiy-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "pahiy-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if you are not there?",
+                  "answer": "Then it rained, or the police asked nicely. Look at the red line at the top of this page."
+                }
+              },
+              {
+                "id": "pahiy-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can I order ahead?",
+                  "answer": "Yes, by WhatsApp, ten minutes before."
+                }
+              },
+              {
+                "id": "pahiy-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is there somewhere to sit?",
+                  "answer": "The sea wall."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "hire",
+        "title": "Hire the truck",
+        "seo_title": "Hire the truck | Pahiya",
+        "seo_description": "Weddings, offices, birthdays.",
+        "sections": [
+          {
+            "id": "pahiy-07",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we do",
+              "text": "We need a flat place, four metres wide.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "pahiy-07-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A wedding, late",
+                  "subtitle": "",
+                  "text": "From ten at night, when everyone is hungry again.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hire",
+                    "url": null
+                  },
+                  "about": "A wedding, late",
+                  "price": "From ₹28,000"
+                }
+              },
+              {
+                "id": "pahiy-07-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "An office lunch",
+                  "subtitle": "",
+                  "text": "Two hours, a hundred rolls.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hire",
+                    "url": null
+                  },
+                  "about": "An office lunch",
+                  "price": "From ₹16,000"
+                }
+              },
+              {
+                "id": "pahiy-07-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A birthday",
+                  "subtitle": "",
+                  "text": "The child may ring the bell.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hire",
+                    "url": null
+                  },
+                  "about": "A birthday",
+                  "price": "From ₹12,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pahiy-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Where shall we park?",
+              "text": "Tell us the place. We come and measure the gate.",
+              "email": "hello@pahiya.example",
+              "phone": "+91 98765 43210",
+              "address": "Pahiya\nSomewhere in Kochi\nKerala 682001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kerala+682001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "A wedding, late\nAn office lunch\nA birthday\nA festival",
+              "form_choice_label": "What is it?",
+              "form_choices2": "Up to 60\n60 to 150\n150 to 300",
+              "form_choice2_label": "How many people?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for the truck",
+              "success_text": "Thank you. We will call you from a parking place.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "hello",
+        "title": "Say hello",
+        "seo_title": "Say hello | Pahiya",
+        "seo_description": "Tell us where to park next.",
+        "sections": [
+          {
+            "id": "pahiy-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Where should we park next?",
+              "text": "If five people ask for the same lane, we go.",
+              "email": "hello@pahiya.example",
+              "phone": "+91 98765 43210",
+              "address": "Pahiya\nSomewhere in Kochi\nKerala 682001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kerala+682001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Tell us",
+              "success_text": "Thank you! We will read this at a red light.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Pahiya",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#eafaf7",
+          "surface": "#c2efe7",
+          "ink": "#0c2e33",
+          "accent": "#c8321a"
+        },
+        "heading_font": "montserrat",
+        "body_font": "nunito",
+        "base_size": 17,
+        "radius": 16,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Where today",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#where"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Menu",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#menu"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Hire the truck",
+            "link": {
+              "kind": "page",
+              "page": "hire",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Hire the truck",
+            "link": {
+              "kind": "page",
+              "page": "hire",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Say hello",
+            "link": {
+              "kind": "page",
+              "page": "hello",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "Raining today? Look at “Where today” before you walk.",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Pahiya",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Hire the truck",
+            "cta_link": {
+              "kind": "page",
+              "page": "hire",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Pahiya",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@pahiya.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Somewhere in Kochi\nKerala 682001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, where are you now?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Where today",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#where"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "roll": {
+        "path": "assets/roll-1600.webp",
+        "widths": {
+          "400": "assets/roll-400.webp",
+          "800": "assets/roll-800.webp",
+          "1200": "assets/roll-1200.webp",
+          "1600": "assets/roll-1600.webp"
+        },
+        "alt": "A hot sandwich in brown paper",
+        "mime": "image/webp",
+        "name": "roll.webp",
+        "bytes": 65142,
+        "width": 1600,
+        "height": 1200
+      },
+      "steam": {
+        "path": "assets/steam-1600.webp",
+        "widths": {
+          "400": "assets/steam-400.webp",
+          "800": "assets/steam-800.webp",
+          "1200": "assets/steam-1200.webp",
+          "1600": "assets/steam-1600.webp"
+        },
+        "alt": "A cook behind clouds of steam",
+        "mime": "image/webp",
+        "name": "steam.webp",
+        "bytes": 96596,
+        "width": 1600,
+        "height": 1100
+      },
+      "grill": {
+        "path": "assets/grill-1600.webp",
+        "widths": {
+          "400": "assets/grill-400.webp",
+          "800": "assets/grill-800.webp",
+          "1200": "assets/grill-1200.webp",
+          "1600": "assets/grill-1600.webp"
+        },
+        "alt": "Meat and spring onions on a grill",
+        "mime": "image/webp",
+        "name": "grill.webp",
+        "bytes": 111652,
+        "width": 1600,
+        "height": 1100
+      },
+      "crowd": {
+        "path": "assets/crowd-1600.webp",
+        "widths": {
+          "400": "assets/crowd-400.webp",
+          "800": "assets/crowd-800.webp",
+          "1200": "assets/crowd-1200.webp",
+          "1600": "assets/crowd-1600.webp"
+        },
+        "alt": "Cooks at a long smoking grill",
+        "mime": "image/webp",
+        "name": "crowd.webp",
+        "bytes": 137698,
+        "width": 1600,
+        "height": 1100
+      },
+      "corn": {
+        "path": "assets/corn-1600.webp",
+        "widths": {
+          "400": "assets/corn-400.webp",
+          "800": "assets/corn-800.webp",
+          "1200": "assets/corn-1200.webp",
+          "1600": "assets/corn-1600.webp"
+        },
+        "alt": "Charred corn",
+        "mime": "image/webp",
+        "name": "corn.webp",
+        "bytes": 191744,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -1,0 +1,1064 @@
+{
+  "format": 1,
+  "key": "dum",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Dum",
+  "description": "A biryani house in saffron and rust: a clock to the next pot, order by the size of the pot, what goes in layer by layer, a full menu with veg marks and a form for party pots.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fff9ec",
+    "surface": "#fbe3b0",
+    "ink": "#35130a",
+    "accent": "#a8360f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 72,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Dum | Biryani by the pot, Hyderabad",
+        "seo_description": "Sealed with dough, opened at noon and at seven.",
+        "sections": [
+          {
+            "id": "dum-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Do not open the lid",
+              "text": "It took four hours. It can wait for you to sit down. Biryani by the pot, sealed with dough and opened at your table.",
+              "image": "asset:pot",
+              "layout": "split",
+              "button_label": "Order a pot",
+              "button_link": {
+                "kind": "page",
+                "page": "pot",
+                "url": null
+              },
+              "button2_label": "See the menu",
+              "button2_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "dum-02",
+            "type": "countdown",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "Today",
+              "heading": "The last pot closes at midnight",
+              "text": "After that we wash the big spoon and start again.",
+              "mode": "day",
+              "ends_at": "",
+              "zone": "Asia/Kolkata",
+              "ended_text": "",
+              "button_label": "Order a pot",
+              "button_link": {
+                "kind": "page",
+                "page": "pot",
+                "url": null
+              },
+              "image": "asset:fire",
+              "image_side": "left",
+              "background": "ink",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "dum-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Choose your pot",
+              "text": "We do not count pieces. We count people.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "pots"
+            },
+            "blocks": [
+              {
+                "id": "dum-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Chhoti",
+                  "subtitle": "One or two people",
+                  "text": "Comes with raita and a salan you will finish first.",
+                  "points": "",
+                  "button_label": "Order this",
+                  "link": {
+                    "kind": "page",
+                    "page": "pot",
+                    "url": null
+                  },
+                  "about": "Chhoti, one or two",
+                  "price": "₹420"
+                }
+              },
+              {
+                "id": "dum-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Ghar wali",
+                  "subtitle": "Three or four people",
+                  "text": "The one most people take home.",
+                  "points": "",
+                  "button_label": "Order this",
+                  "link": {
+                    "kind": "page",
+                    "page": "pot",
+                    "url": null
+                  },
+                  "about": "Ghar wali, three or four",
+                  "price": "₹980"
+                }
+              },
+              {
+                "id": "dum-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Baraat",
+                  "subtitle": "Ten to twelve people",
+                  "text": "Needs a day’s notice and two people to carry it.",
+                  "points": "",
+                  "button_label": "Order this",
+                  "link": {
+                    "kind": "page",
+                    "page": "pot",
+                    "url": null
+                  },
+                  "about": "Baraat, ten to twelve",
+                  "price": "₹3,200"
+                }
+              }
+            ]
+          },
+          {
+            "id": "dum-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "What is under the lid",
+              "text": "From the bottom up.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "layers"
+            },
+            "blocks": [
+              {
+                "id": "dum-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "1",
+                  "title": "The meat",
+                  "text": "A night in curd, green chilli and papaya.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dum-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2",
+                  "title": "The onions",
+                  "text": "Fried until brown. Not black. Somebody watches them.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dum-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "3",
+                  "title": "The rice",
+                  "text": "Seven minutes in salted water, and not one more.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dum-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "4",
+                  "title": "The saffron",
+                  "text": "In warm milk, poured in a circle.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dum-04-5",
+                "type": "entry",
+                "settings": {
+                  "date": "5",
+                  "title": "The dough",
+                  "text": "Round the lid. Nothing gets out, not even the smell.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dum-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Most asked for",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "dum-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Kacchi mutton",
+                  "text": "On the bone, cooked raw under the rice",
+                  "price": "₹460",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "The first one",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Chicken",
+                  "text": "Thigh, because breast goes dry",
+                  "price": "₹380",
+                  "diet": "nonveg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Sunday jackfruit",
+                  "text": "Young jackfruit, same pot, same patience",
+                  "price": "₹340",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Mirchi ka salan",
+                  "text": "Long green chillies, peanut, tamarind",
+                  "price": "₹120",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Burani raita",
+                  "text": "Garlic in the curd",
+                  "price": "₹90",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-05-6",
+                "type": "dish",
+                "settings": {
+                  "part": "After it",
+                  "name": "Double ka meetha",
+                  "text": "Bread, milk, a little too much ghee",
+                  "price": "₹140",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "dum-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Heard at the next table",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dum-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My mother asked for the recipe. My mother never asks.",
+                  "name": "Sample guest",
+                  "role": "Ghar wali pot",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dum-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "We ordered for four. We were two. No regrets.",
+                  "name": "Sample guest",
+                  "role": "Sunday",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dum-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "The rice stood up by itself.",
+                  "name": "Sample guest",
+                  "role": "Baraat pot",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "dum-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "dum-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is it very spicy?",
+                  "answer": "It is warm, not angry. Say “mild” in the message and we will leave the chillies whole."
+                }
+              },
+              {
+                "id": "dum-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you make vegetarian biryani in a separate pot?",
+                  "answer": "Yes. Separate pot, separate spoon, separate stove."
+                }
+              },
+              {
+                "id": "dum-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is the meat halal?",
+                  "answer": "Write your own answer here, and say who certifies it."
+                }
+              },
+              {
+                "id": "dum-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "How long does it stay hot?",
+                  "answer": "About an hour, if you do not open the lid."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "menu",
+        "title": "Menu",
+        "seo_title": "Menu | Dum",
+        "seo_description": "Biryani, kebab, and things to put beside them.",
+        "sections": [
+          {
+            "id": "dum-08",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The menu",
+              "text": "Lunch is from noon. Dinner is from seven.",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "Sample prices in rupees. Tell us about allergies before you order.",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "dum-08-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Kacchi mutton",
+                  "text": "On the bone",
+                  "price": "Half ₹460 / Full ₹860",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "The first one",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Chicken",
+                  "text": "Thigh pieces",
+                  "price": "Half ₹380 / Full ₹700",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Egg",
+                  "text": "Two eggs, fried first",
+                  "price": "₹280",
+                  "diet": "egg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Jackfruit",
+                  "text": "Young jackfruit",
+                  "price": "₹340",
+                  "diet": "vegan",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Biryani",
+                  "name": "Paneer and mint",
+                  "text": "For the one who did not want jackfruit",
+                  "price": "₹340",
+                  "diet": "veg",
+                  "menus": "Lunch",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Kebab",
+                  "name": "Shikampur",
+                  "text": "A soft middle of curd and onion",
+                  "price": "₹320",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-7",
+                "type": "dish",
+                "settings": {
+                  "part": "Kebab",
+                  "name": "Patthar ka gosht",
+                  "text": "Cooked on a hot stone",
+                  "price": "₹420",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-8",
+                "type": "dish",
+                "settings": {
+                  "part": "Kebab",
+                  "name": "Dahi kebab",
+                  "text": "Hung curd, crisp outside",
+                  "price": "₹260",
+                  "diet": "veg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-9",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Mirchi ka salan",
+                  "text": "Chilli, peanut, tamarind",
+                  "price": "₹120",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Burani raita",
+                  "text": "Garlic in the curd",
+                  "price": "₹90",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Beside it",
+                  "name": "Onion, lemon, mint",
+                  "text": "Free. Ask twice if you like",
+                  "price": "₹0",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-12",
+                "type": "dish",
+                "settings": {
+                  "part": "After it",
+                  "name": "Double ka meetha",
+                  "text": "Bread pudding in saffron milk",
+                  "price": "₹140",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "dum-08-13",
+                "type": "dish",
+                "settings": {
+                  "part": "After it",
+                  "name": "Qubani",
+                  "text": "Apricots, cooked until they give up",
+                  "price": "₹160",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "dum-09",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:onion",
+              "heading": "Feeding more than twelve?",
+              "text": "We bring the pot, the stove and someone who knows when to open it.",
+              "button_label": "Order a pot",
+              "button_link": {
+                "kind": "page",
+                "page": "pot",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "pot",
+        "title": "Order a pot",
+        "seo_title": "Order a pot | Dum",
+        "seo_description": "For tonight or for two hundred people.",
+        "sections": [
+          {
+            "id": "dum-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Order a pot",
+              "text": "We call back to confirm. Payment is on delivery or at the counter.",
+              "email": "hello@dum.example",
+              "phone": "+91 98765 43210",
+              "address": "Dum\nCharminar Road\nHyderabad 500002",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Hyderabad+500002"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "Chhoti, one or two\nGhar wali, three or four\nBaraat, ten to twelve\nA party, more than twelve",
+              "form_choice_label": "Which pot?",
+              "form_choices2": "Mutton\nChicken\nJackfruit\nA little of each",
+              "form_choice2_label": "What should be in it?",
+              "form_date": true,
+              "form_date_label": "For which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Order it",
+              "success_text": "Thank you. We will call you to confirm the pot and the time.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dum-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:spice",
+              "heading": "Spices we do not hide",
+              "body": "<p>There are eleven. They are written on a board in the shop, and here: cardamom two ways, clove, cinnamon, mace, nutmeg, bay, shahi jeera, pepper, star anise and a stone flower most people have never seen.</p>",
+              "button_label": "See the menu",
+              "button_link": {
+                "kind": "page",
+                "page": "menu",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "dum-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:pepper",
+              "heading": "The pepper",
+              "body": "<p>We crack it in the morning, not the month before. You will notice, and then you will reach for the raita.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Dum",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fff9ec",
+          "surface": "#fbe3b0",
+          "ink": "#35130a",
+          "accent": "#a8360f"
+        },
+        "heading_font": "playfair-display",
+        "body_font": "hind",
+        "base_size": 17,
+        "radius": 14,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The pots",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#pots"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "How it is made",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#layers"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Order a pot",
+            "link": {
+              "kind": "page",
+              "page": "pot",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "One pot at noon, one at seven. When it is empty, it is empty.",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Dum",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Order a pot",
+            "cta_link": {
+              "kind": "page",
+              "page": "pot",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Dum",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@dum.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Charminar Road\nHyderabad 500002",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to order a pot of biryani",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The pots",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#pots"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "pot": {
+        "path": "assets/pot-1600.webp",
+        "widths": {
+          "400": "assets/pot-400.webp",
+          "800": "assets/pot-800.webp",
+          "1200": "assets/pot-1200.webp",
+          "1600": "assets/pot-1600.webp"
+        },
+        "alt": "A plate of biryani with a large spoon",
+        "mime": "image/webp",
+        "name": "pot.webp",
+        "bytes": 353946,
+        "width": 1600,
+        "height": 1300
+      },
+      "spice": {
+        "path": "assets/spice-1600.webp",
+        "widths": {
+          "400": "assets/spice-400.webp",
+          "800": "assets/spice-800.webp",
+          "1200": "assets/spice-1200.webp",
+          "1600": "assets/spice-1600.webp"
+        },
+        "alt": "Sacks of spices and lentils",
+        "mime": "image/webp",
+        "name": "spice.webp",
+        "bytes": 269322,
+        "width": 1600,
+        "height": 1100
+      },
+      "fire": {
+        "path": "assets/fire-1600.webp",
+        "widths": {
+          "400": "assets/fire-400.webp",
+          "800": "assets/fire-800.webp",
+          "1200": "assets/fire-1200.webp",
+          "1600": "assets/fire-1600.webp"
+        },
+        "alt": "Flames on burning wood",
+        "mime": "image/webp",
+        "name": "fire.webp",
+        "bytes": 63130,
+        "width": 1600,
+        "height": 1100
+      },
+      "onion": {
+        "path": "assets/onion-1600.webp",
+        "widths": {
+          "400": "assets/onion-400.webp",
+          "800": "assets/onion-800.webp",
+          "1200": "assets/onion-1200.webp",
+          "1600": "assets/onion-1600.webp"
+        },
+        "alt": "A cook at a hot griddle",
+        "mime": "image/webp",
+        "name": "onion.webp",
+        "bytes": 234160,
+        "width": 1600,
+        "height": 1100
+      },
+      "pepper": {
+        "path": "assets/pepper-1600.webp",
+        "widths": {
+          "400": "assets/pepper-400.webp",
+          "800": "assets/pepper-800.webp",
+          "1200": "assets/pepper-1200.webp",
+          "1600": "assets/pepper-1600.webp"
+        },
+        "alt": "Mixed whole peppercorns",
+        "mime": "image/webp",
+        "name": "pepper.webp",
+        "bytes": 47150,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

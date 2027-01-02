@@ -96,7 +96,7 @@
                             <label>
                                 <input type="radio" name="template_key" value="{{ $key }}" @checked($selected === $key) required>
                                 <span class="tpl-card__shot"><img src="{{ asset($template['thumbnail']) }}" alt="" width="640" height="440" loading="lazy"></span>
-                                <span class="tpl-card__body"><strong>{{ $template['name'] }}<span class="tpl-card__tick">Selected</span></strong><span>{{ $template['description'] }}</span><small>{{ $template['category_name'] }}@if ($template['color_tags']) · {{ $template['color_tags'] }}@endif</small></span>
+                                <span class="tpl-card__body"><strong>{{ $template['name'] }}<span class="tpl-card__tick">Selected</span></strong><span>{{ $template['description'] }}</span>@isset($template['category_name'])<small>{{ $template['category_name'] }}@if ($template['color_tags']) · {{ $template['color_tags'] }}@endif</small>@endisset</span>
                             </label>
                             <a class="link tpl-card__preview" href="{{ route('templates.preview', ['key' => $key, 'from' => 'onboarding']) }}">Preview {{ $template['name'] }}<span class="sr-only"></span></a>
                         </div>

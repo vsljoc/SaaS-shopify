@@ -1,0 +1,998 @@
+{
+  "format": 1,
+  "key": "koyla",
+  "kind": "dynamic_website",
+  "category": "food",
+  "name": "Koyla",
+  "description": "A charcoal grill house in black and ember orange: meat by the kilo, a fire you can sit beside, marinades by the hour, a full card with lunch and dinner and a table form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#12100e",
+    "surface": "#201b17",
+    "ink": "#f5ece1",
+    "accent": "#ff7a33"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 79,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Koyla | Charcoal grill, Ludhiana",
+        "seo_description": "Meat by the kilo, beside the fire.",
+        "sections": [
+          {
+            "id": "koyla-01",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 45,
+              "align": "center",
+              "pager": "dots",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "koyla-01-1",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:grill",
+                  "eyebrow": "Charcoal. Nothing else",
+                  "heading": "Sit close. You will smell of it tomorrow",
+                  "subline": "",
+                  "text": "",
+                  "button_label": "Sit by the fire",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "koyla-01-2",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:skewer",
+                  "eyebrow": "Four to midnight",
+                  "heading": "Order by the kilo",
+                  "subline": "",
+                  "text": "A quarter is a snack. Two is a family.",
+                  "button_label": "See the kilo card",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#kilo"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "koyla-01-3",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:flame",
+                  "eyebrow": "Since four o’clock",
+                  "heading": "The fire does not take bookings. We do",
+                  "subline": "",
+                  "text": "",
+                  "button_label": "Book",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "By the kilo",
+              "text": "On the bone, on a tray, with bread to hold it.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "kilo"
+            },
+            "blocks": [
+              {
+                "id": "koyla-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A quarter",
+                  "subtitle": "One person, polite",
+                  "text": "₹380 chicken / ₹620 mutton",
+                  "points": "",
+                  "button_label": "Keep it for me",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "A quarter kilo",
+                  "price": ""
+                }
+              },
+              {
+                "id": "koyla-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One kilo",
+                  "subtitle": "Three people, less polite",
+                  "text": "₹1,400 chicken / ₹2,300 mutton",
+                  "points": "",
+                  "button_label": "Keep it for me",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "One kilo",
+                  "price": ""
+                }
+              },
+              {
+                "id": "koyla-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The whole leg",
+                  "subtitle": "Six people, no talking",
+                  "text": "₹5,200. Tell us a day before",
+                  "points": "",
+                  "button_label": "Keep it for me",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "The whole leg",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:flame",
+              "heading": "The fire has a seat number",
+              "body": "<p>Twelve stools around an open pit. Your face gets warm, your back stays cold, and the cook hands it to you with tongs.</p><p>It is the best seat and the worst shirt.</p>",
+              "button_label": "Sit by the fire",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "fire"
+            },
+            "blocks": []
+          },
+          {
+            "id": "koyla-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Hours before you",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "koyla-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "18 hours",
+                  "title": "Mutton",
+                  "text": "Raw papaya, curd, black pepper.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "koyla-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "12 hours",
+                  "title": "Chicken",
+                  "text": "Mustard oil first. Then everything else.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "koyla-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "3 hours",
+                  "title": "Paneer",
+                  "text": "It learns quickly.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "koyla-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "10 minutes",
+                  "title": "Corn",
+                  "text": "Lemon, salt, chilli. Do not overthink corn.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-05",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "On the coals",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "koyla-05-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:skewer",
+                  "caption": "Skewers",
+                  "category": ""
+                }
+              },
+              {
+                "id": "koyla-05-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:plate",
+                  "caption": "Chicken, done",
+                  "category": ""
+                }
+              },
+              {
+                "id": "koyla-05-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:corn",
+                  "caption": "Corn, from July",
+                  "category": ""
+                }
+              },
+              {
+                "id": "koyla-05-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tray",
+                  "caption": "What is left",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "With full mouths",
+              "layout": "slider",
+              "image": "asset:flame",
+              "overlay": 70,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "koyla-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "Nobody spoke for eleven minutes. We are a loud family.",
+                  "name": "Sample guest",
+                  "role": "One kilo",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "koyla-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The paneer made my uncle angry. He likes meat. He had three plates.",
+                  "name": "Sample guest",
+                  "role": "A Sunday",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "koyla-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I washed the shirt twice. It is a good memory.",
+                  "name": "Sample guest",
+                  "role": "Stool seven",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "koyla-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is there food for vegetarians?",
+                  "answer": "A whole page, on its own grill."
+                }
+              },
+              {
+                "id": "koyla-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Does the smoke come inside?",
+                  "answer": "Ask for the back room. Or do not, and live a little."
+                }
+              },
+              {
+                "id": "koyla-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is there parking?",
+                  "answer": "Yes, and a man who remembers your car."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "menu",
+        "title": "Menu",
+        "seo_title": "Menu | Koyla",
+        "seo_description": "From the coals, from the pot and something cold.",
+        "sections": [
+          {
+            "id": "koyla-08",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The card",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "Sample prices. Bread and onions keep coming.",
+              "background": "",
+              "anchor": "menu"
+            },
+            "blocks": [
+              {
+                "id": "koyla-08-1",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Chicken tikka",
+                  "text": "Mustard oil, twelve hours",
+                  "price": "₹420",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-2",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Burra",
+                  "text": "Mutton chops, charred edges",
+                  "price": "₹690",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "Use your hands",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-3",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Seekh",
+                  "text": "Two long ones",
+                  "price": "₹460",
+                  "diet": "nonveg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-4",
+                "type": "dish",
+                "settings": {
+                  "part": "From the coals",
+                  "name": "Fish, ajwain",
+                  "text": "Whole, on a wire",
+                  "price": "₹620",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-5",
+                "type": "dish",
+                "settings": {
+                  "part": "From the other coals",
+                  "name": "Paneer tikka",
+                  "text": "Thick, and a little burnt",
+                  "price": "₹380",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-6",
+                "type": "dish",
+                "settings": {
+                  "part": "From the other coals",
+                  "name": "Broccoli, cream",
+                  "text": "Even children",
+                  "price": "₹340",
+                  "diet": "veg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-7",
+                "type": "dish",
+                "settings": {
+                  "part": "From the other coals",
+                  "name": "Smoked corn",
+                  "text": "July to October",
+                  "price": "₹160",
+                  "diet": "vegan",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-8",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Dal, overnight",
+                  "text": "On the last of the fire",
+                  "price": "₹320",
+                  "diet": "veg",
+                  "menus": "Lunch, Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-9",
+                "type": "dish",
+                "settings": {
+                  "part": "From the pot",
+                  "name": "Rara gosht",
+                  "text": "Mince and pieces",
+                  "price": "₹580",
+                  "diet": "nonveg",
+                  "menus": "Dinner",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-10",
+                "type": "dish",
+                "settings": {
+                  "part": "Bread",
+                  "name": "Khamiri roti",
+                  "text": "From the wall of the tandoor",
+                  "price": "₹40",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-11",
+                "type": "dish",
+                "settings": {
+                  "part": "Bread",
+                  "name": "Garlic naan",
+                  "text": "For those with no meetings tomorrow",
+                  "price": "₹80",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "koyla-08-12",
+                "type": "dish",
+                "settings": {
+                  "part": "Cold",
+                  "name": "Lassi, salted",
+                  "text": "In a glass you hold with two hands",
+                  "price": "₹120",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "koyla-09",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:grill",
+              "heading": "Come hungry, leave slowly",
+              "text": "",
+              "button_label": "Sit by the fire",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 50,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Sit by the fire",
+        "seo_title": "Book | Koyla",
+        "seo_description": "Stools by the pit or a table behind.",
+        "sections": [
+          {
+            "id": "koyla-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Sit by the fire",
+              "text": "Stools go first. Ask early in winter.",
+              "email": "hello@koyla.example",
+              "phone": "+91 98765 43210",
+              "address": "Koyla\nModel Town\nLudhiana 141002",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Ludhiana+141002"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "A quarter kilo\nOne kilo\nThe whole leg\nWe will decide there",
+              "form_choice_label": "What shall we keep for you?",
+              "form_choices2": "By the fire\nAt a table\nThe back room, no smoke",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Which evening?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Keep it for us",
+              "success_text": "Thank you. We will call to confirm before the coals are lit.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Koyla",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#12100e",
+          "surface": "#201b17",
+          "ink": "#f5ece1",
+          "accent": "#ff7a33"
+        },
+        "heading_font": "bebas-neue",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 3,
+        "button": "square",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "By the kilo",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#kilo"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The fire",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#fire"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Menu",
+            "link": {
+              "kind": "page",
+              "page": "menu",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Book",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Koyla",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Sit by the fire",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Koyla",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@koyla.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Model Town\nLudhiana 141002",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, keep me a place by the fire",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "By the kilo",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#kilo"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "grill": {
+        "path": "assets/grill-1600.webp",
+        "widths": {
+          "400": "assets/grill-400.webp",
+          "800": "assets/grill-800.webp",
+          "1200": "assets/grill-1200.webp",
+          "1600": "assets/grill-1600.webp"
+        },
+        "alt": "Skewers over charcoal",
+        "mime": "image/webp",
+        "name": "grill.webp",
+        "bytes": 104964,
+        "width": 1600,
+        "height": 1000
+      },
+      "skewer": {
+        "path": "assets/skewer-1600.webp",
+        "widths": {
+          "400": "assets/skewer-400.webp",
+          "800": "assets/skewer-800.webp",
+          "1200": "assets/skewer-1200.webp",
+          "1600": "assets/skewer-1600.webp"
+        },
+        "alt": "Cooks at a long smoking grill",
+        "mime": "image/webp",
+        "name": "skewer.webp",
+        "bytes": 135450,
+        "width": 1600,
+        "height": 1000
+      },
+      "flame": {
+        "path": "assets/flame-1600.webp",
+        "widths": {
+          "400": "assets/flame-400.webp",
+          "800": "assets/flame-800.webp",
+          "1200": "assets/flame-1200.webp",
+          "1600": "assets/flame-1600.webp"
+        },
+        "alt": "Flames on burning wood",
+        "mime": "image/webp",
+        "name": "flame.webp",
+        "bytes": 60334,
+        "width": 1600,
+        "height": 1000
+      },
+      "plate": {
+        "path": "assets/plate-1600.webp",
+        "widths": {
+          "400": "assets/plate-400.webp",
+          "800": "assets/plate-800.webp",
+          "1200": "assets/plate-1200.webp",
+          "1600": "assets/plate-1600.webp"
+        },
+        "alt": "Grilled chicken on a plate",
+        "mime": "image/webp",
+        "name": "plate.webp",
+        "bytes": 129300,
+        "width": 1600,
+        "height": 1100
+      },
+      "corn": {
+        "path": "assets/corn-1600.webp",
+        "widths": {
+          "400": "assets/corn-400.webp",
+          "800": "assets/corn-800.webp",
+          "1200": "assets/corn-1200.webp",
+          "1600": "assets/corn-1600.webp"
+        },
+        "alt": "Charred corn",
+        "mime": "image/webp",
+        "name": "corn.webp",
+        "bytes": 191744,
+        "width": 1600,
+        "height": 1100
+      },
+      "tray": {
+        "path": "assets/tray-1600.webp",
+        "widths": {
+          "400": "assets/tray-400.webp",
+          "800": "assets/tray-800.webp",
+          "1200": "assets/tray-1200.webp",
+          "1600": "assets/tray-1600.webp"
+        },
+        "alt": "Meat and spring onions on a grill",
+        "mime": "image/webp",
+        "name": "tray.webp",
+        "bytes": 111652,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
