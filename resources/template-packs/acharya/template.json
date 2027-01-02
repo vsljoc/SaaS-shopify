@@ -1,0 +1,1041 @@
+{
+  "format": 1,
+  "key": "acharya",
+  "kind": "dynamic_website",
+  "name": "Acharya",
+  "description": "A traditional acharya’s own site in saffron, cream and maroon, in Hindi and English: a welcome from the ghat, kundli, puja and anushthan, the teacher’s lineage, his students, dakshina and a form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fff8ea",
+    "surface": "#fbe6c2",
+    "ink": "#3d120c",
+    "accent": "#a8330c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 62,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "आचार्य देवदत्त शास्त्री | ज्योतिष, वाराणसी",
+        "seo_description": "Kundli, puja and anushthan at Assi Ghat, in Hindi and English.",
+        "sections": [
+          {
+            "id": "achar-01",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 45,
+              "align": "bottom-left",
+              "pager": "dots",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "achar-01-1",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:ghat",
+                  "eyebrow": "आचार्य देवदत्त शास्त्री",
+                  "heading": "आइए, बैठिए। पहले आप बोलिए",
+                  "subline": "",
+                  "text": "Assi Ghat, Varanasi. Thirty-eight years in the same room.",
+                  "button_label": "मिलने का समय",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "milen",
+                    "url": null
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "achar-01-2",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:lamps",
+                  "eyebrow": "हर शाम, छह बजे",
+                  "heading": "दीप जलता है, फिर कुंडली खुलती है",
+                  "subline": "",
+                  "text": "The lamp first, then the chart.",
+                  "button_label": "सेवाएँ देखें",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#seva"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:kalash",
+              "heading": "ग्रह दिशा दिखाते हैं। चलना आपको है",
+              "body": "<p>मैं डराता नहीं। जो दिखता है, सीधे शब्दों में कहता हूँ। जो नहीं दिखता, वह भी कह देता हूँ।</p><p>I read the chart in Hindi and explain it again in English for the grandchildren.</p>",
+              "button_label": "मेरा परिचय",
+              "button_link": {
+                "kind": "page",
+                "page": "parichay",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "achar-03",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "achar-03-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "38",
+                  "text": "वर्ष का अनुभव",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "achar-03-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "4",
+                  "text": "पीढ़ियाँ, एक ही परंपरा",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "achar-03-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "27",
+                  "text": "शिष्य जो अब स्वयं पढ़ाते हैं",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "achar-03-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "बैठक, बिना जल्दी के",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "सेवाएँ",
+              "text": "Choose one. The form opens with it already filled in.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "seva"
+            },
+            "blocks": [
+              {
+                "id": "achar-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:leaf",
+                  "title": "जन्म कुंडली",
+                  "subtitle": "Birth chart",
+                  "text": "एक घंटा। जन्म तिथि, समय और स्थान साथ लाएँ।",
+                  "points": "",
+                  "button_label": "यह चाहिए",
+                  "link": {
+                    "kind": "page",
+                    "page": "milen",
+                    "url": null
+                  },
+                  "about": "जन्म कुंडली",
+                  "price": "₹2,100"
+                }
+              },
+              {
+                "id": "achar-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:thali",
+                  "title": "पूजा और अनुष्ठान",
+                  "subtitle": "Puja at home or at the ghat",
+                  "text": "सामग्री की सूची पहले मिलेगी। कुछ भी बाद में नहीं जोड़ा जाता।",
+                  "points": "",
+                  "button_label": "यह चाहिए",
+                  "link": {
+                    "kind": "page",
+                    "page": "milen",
+                    "url": null
+                  },
+                  "about": "पूजा और अनुष्ठान",
+                  "price": "₹5,100 से"
+                }
+              },
+              {
+                "id": "achar-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:flowers",
+                  "title": "विवाह मिलान",
+                  "subtitle": "Two charts, two families",
+                  "text": "गुण गिनते हैं, फिर दोनों को सुनते हैं।",
+                  "points": "",
+                  "button_label": "यह चाहिए",
+                  "link": {
+                    "kind": "page",
+                    "page": "milen",
+                    "url": null
+                  },
+                  "about": "विवाह मिलान",
+                  "price": "₹3,100"
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "गुरु परंपरा",
+              "text": "Who taught whom. Sample names.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "parampara"
+            },
+            "blocks": [
+              {
+                "id": "achar-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "1921",
+                  "title": "पंडित रामेश्वर शास्त्री",
+                  "text": "तुलसी घाट पर पहली पाठशाला, नौ विद्यार्थी।",
+                  "tag": "",
+                  "image": "asset:ghat",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "achar-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "1954",
+                  "title": "पंडित केशव शास्त्री",
+                  "text": "हाथ से लिखे पंचांग, चालीस वर्ष तक।",
+                  "tag": "",
+                  "image": "asset:leaf",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "achar-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "1989",
+                  "title": "आचार्य देवदत्त",
+                  "text": "दादा जी की चौकी, वही दीपक, नई चटाई।",
+                  "tag": "",
+                  "image": "asset:diya",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "जो लोग लौटकर आए",
+              "layout": "slider",
+              "image": "asset:lamps",
+              "overlay": 65,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "achar-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "उन्होंने कहा, पहले बेटी से पूछो। हमने पूछा।",
+                  "name": "नमूना परिवार",
+                  "role": "विवाह मिलान",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "achar-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He told my son the chart was fine and the revision was not.",
+                  "name": "Sample parent",
+                  "role": "Birth chart",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "achar-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "सामग्री की सूची एक पन्ने की थी, और उतना ही लगा।",
+                  "name": "नमूना यजमान",
+                  "role": "गृह प्रवेश",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-07",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:aarti",
+              "heading": "शिष्य बनना चाहें तो",
+              "body": "<p>हर गुरु पूर्णिमा पर नौ विद्यार्थी। दो वर्ष, सप्ताह में तीन सुबह।</p><p>There is no fee. There is a great deal of homework.</p>",
+              "button_label": "शिष्य के लिए लिखें",
+              "button_link": {
+                "kind": "page",
+                "page": "milen",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "shishya"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#3d120c"
+              },
+              "text": {
+                "color": "#fff8ea",
+                "heading": "#fff8ea",
+                "accent": "#f3b35a"
+              }
+            }
+          },
+          {
+            "id": "achar-08",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "दक्षिणा",
+              "text": "पहले से लिखी हुई, ताकि पूछना न पड़े।",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "नमूना दक्षिणा। जो न दे सकें, वे भी आएँ।",
+              "background": "",
+              "anchor": "dakshina"
+            },
+            "blocks": [
+              {
+                "id": "achar-08-1",
+                "type": "dish",
+                "settings": {
+                  "part": "परामर्श",
+                  "name": "जन्म कुंडली",
+                  "text": "एक घंटा, आमने-सामने या फ़ोन पर",
+                  "price": "₹2,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "achar-08-2",
+                "type": "dish",
+                "settings": {
+                  "part": "परामर्श",
+                  "name": "विवाह मिलान",
+                  "text": "दोनों परिवार साथ",
+                  "price": "₹3,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "achar-08-3",
+                "type": "dish",
+                "settings": {
+                  "part": "पूजा",
+                  "name": "सत्यनारायण कथा",
+                  "text": "घर पर, दो घंटे",
+                  "price": "₹5,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "achar-08-4",
+                "type": "dish",
+                "settings": {
+                  "part": "पूजा",
+                  "name": "गृह प्रवेश",
+                  "text": "मुहूर्त के साथ",
+                  "price": "₹11,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "achar-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "प्रश्न",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "achar-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "जन्म समय पता नहीं है?",
+                  "answer": "लगभग का समय लिखिए। मैं बता दूँगा कि कितना कहा जा सकता है।"
+                }
+              },
+              {
+                "id": "achar-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "क्या आप रत्न बेचते हैं?",
+                  "answer": "नहीं।"
+                }
+              },
+              {
+                "id": "achar-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you speak English?",
+                  "answer": "Yes. Slowly, and with examples from cricket."
+                }
+              },
+              {
+                "id": "achar-09-4",
+                "type": "question",
+                "settings": {
+                  "question": "क्या पूजा से बीमारी ठीक होगी?",
+                  "answer": "बीमारी के लिए डॉक्टर के पास जाइए। पूजा मन के लिए है।"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "milen",
+        "title": "मिलने का समय",
+        "seo_title": "मिलने का समय | आचार्य देवदत्त शास्त्री",
+        "seo_description": "Ask for a time, in Hindi or English.",
+        "sections": [
+          {
+            "id": "achar-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "मिलने का समय",
+              "text": "Write in Hindi or English. जन्म समय और स्थान संदेश में लिख दें।",
+              "email": "hello@acharya.example",
+              "phone": "+91 98765 43210",
+              "address": "आचार्य देवदत्त शास्त्री\nAssi Ghat\nVaranasi 221005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Varanasi+221005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "जन्म कुंडली\nपूजा और अनुष्ठान\nविवाह मिलान\nशिष्य बनना है",
+              "form_choice_label": "किसके लिए?",
+              "form_choices2": "अस्सी घाट पर\nफ़ोन पर\nमेरे घर पर",
+              "form_choice2_label": "कहाँ?",
+              "form_date": true,
+              "form_date_label": "जन्म तिथि",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "भेज दें",
+              "success_text": "धन्यवाद। आचार्य जी शाम की आरती के बाद उत्तर देंगे।",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "achar-11",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "parichay",
+        "title": "परिचय",
+        "seo_title": "परिचय | आचार्य देवदत्त शास्त्री",
+        "seo_description": "A family of teachers at Assi Ghat.",
+        "sections": [
+          {
+            "id": "achar-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:aarti",
+              "heading": "दादा जी की चौकी",
+              "body": "<p>मैं सात वर्ष का था जब दादा जी ने पंचांग थमाया और कहा, ग़लती ढूँढो। (यह नमूना कहानी है।)</p><p>तीन दिन बाद एक मिली। उसी दिन पढ़ाई शुरू हुई।</p>",
+              "button_label": "मिलने का समय",
+              "button_link": {
+                "kind": "page",
+                "page": "milen",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "achar-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "तीन वचन",
+              "body": "<p>डर नहीं दिखाऊँगा।</p><p>जो नहीं जानता, वह कह दूँगा।</p><p>जीवन और मृत्यु का समय नहीं बताऊँगा।</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "achar-14",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "घाट की शामें",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "achar-14-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:aarti",
+                  "caption": "आरती",
+                  "category": ""
+                }
+              },
+              {
+                "id": "achar-14-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lamps",
+                  "caption": "दीप",
+                  "category": ""
+                }
+              },
+              {
+                "id": "achar-14-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:ghat",
+                  "caption": "घाट",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "आचार्य देवदत्त शास्त्री",
+        "description": "नाम, अनुभव और दक्षिणा नमूने के हैं। A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fff8ea",
+          "surface": "#fbe6c2",
+          "ink": "#3d120c",
+          "accent": "#a8330c"
+        },
+        "heading_font": "tiro-devanagari-hindi",
+        "body_font": "mukta",
+        "base_size": 19,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "परिचय",
+            "link": {
+              "kind": "page",
+              "page": "parichay",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "सेवाएँ",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#seva"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "परंपरा",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#parampara"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "शिष्य",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#shishya"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "मिलने का समय",
+            "link": {
+              "kind": "page",
+              "page": "milen",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "परिचय",
+            "link": {
+              "kind": "page",
+              "page": "parichay",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "आचार्य देवदत्त शास्त्री",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "मिलने का समय",
+            "cta_link": {
+              "kind": "page",
+              "page": "milen",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "आचार्य देवदत्त शास्त्री",
+            "text": "नाम, अनुभव और दक्षिणा नमूने के हैं। A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@acharya.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Assi Ghat\nVaranasi 221005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "प्रणाम आचार्य जी, मुझे मिलने का समय चाहिए",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "और",
+                "label_1": "सेवाएँ",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#seva"
+                },
+                "label_2": "दक्षिणा",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#dakshina"
+                },
+                "label_3": "प्रश्न",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "aarti": {
+        "path": "assets/aarti-1600.webp",
+        "widths": {
+          "400": "assets/aarti-400.webp",
+          "800": "assets/aarti-800.webp",
+          "1200": "assets/aarti-1200.webp",
+          "1600": "assets/aarti-1600.webp"
+        },
+        "alt": "Evening aarti on the bank of the Ganga",
+        "mime": "image/webp",
+        "name": "aarti.webp",
+        "bytes": 201176,
+        "width": 1600,
+        "height": 1100
+      },
+      "ghat": {
+        "path": "assets/ghat-1600.webp",
+        "widths": {
+          "400": "assets/ghat-400.webp",
+          "800": "assets/ghat-800.webp",
+          "1200": "assets/ghat-1200.webp",
+          "1600": "assets/ghat-1600.webp"
+        },
+        "alt": "A ghat on the Ganga in the evening",
+        "mime": "image/webp",
+        "name": "ghat.webp",
+        "bytes": 295036,
+        "width": 1600,
+        "height": 1000
+      },
+      "lamps": {
+        "path": "assets/lamps-1600.webp",
+        "widths": {
+          "400": "assets/lamps-400.webp",
+          "800": "assets/lamps-800.webp",
+          "1200": "assets/lamps-1200.webp",
+          "1600": "assets/lamps-1600.webp"
+        },
+        "alt": "Lamps at the evening aarti",
+        "mime": "image/webp",
+        "name": "lamps.webp",
+        "bytes": 135708,
+        "width": 1600,
+        "height": 1100
+      },
+      "kalash": {
+        "path": "assets/kalash-1600.webp",
+        "widths": {
+          "400": "assets/kalash-400.webp",
+          "800": "assets/kalash-800.webp",
+          "1200": "assets/kalash-1200.webp",
+          "1600": "assets/kalash-1600.webp"
+        },
+        "alt": "A kalash set for puja",
+        "mime": "image/webp",
+        "name": "kalash.webp",
+        "bytes": 148044,
+        "width": 1600,
+        "height": 1400
+      },
+      "diya": {
+        "path": "assets/diya-1600.webp",
+        "widths": {
+          "400": "assets/diya-400.webp",
+          "800": "assets/diya-800.webp",
+          "1200": "assets/diya-1200.webp",
+          "1600": "assets/diya-1600.webp"
+        },
+        "alt": "Lit oil lamps on a tray",
+        "mime": "image/webp",
+        "name": "diya.webp",
+        "bytes": 68694,
+        "width": 1600,
+        "height": 1100
+      },
+      "thali": {
+        "path": "assets/thali-1600.webp",
+        "widths": {
+          "400": "assets/thali-400.webp",
+          "800": "assets/thali-800.webp",
+          "1200": "assets/thali-1200.webp",
+          "1600": "assets/thali-1600.webp"
+        },
+        "alt": "A puja thali",
+        "mime": "image/webp",
+        "name": "thali.webp",
+        "bytes": 138684,
+        "width": 1600,
+        "height": 1100
+      },
+      "flowers": {
+        "path": "assets/flowers-1600.webp",
+        "widths": {
+          "400": "assets/flowers-400.webp",
+          "800": "assets/flowers-800.webp",
+          "1200": "assets/flowers-1200.webp",
+          "1600": "assets/flowers-1600.webp"
+        },
+        "alt": "Orange marigolds",
+        "mime": "image/webp",
+        "name": "flowers.webp",
+        "bytes": 74480,
+        "width": 1600,
+        "height": 1100
+      },
+      "leaf": {
+        "path": "assets/leaf-1600.webp",
+        "widths": {
+          "400": "assets/leaf-400.webp",
+          "800": "assets/leaf-800.webp",
+          "1200": "assets/leaf-1200.webp",
+          "1600": "assets/leaf-1600.webp"
+        },
+        "alt": "A page of an old Devanagari manuscript",
+        "mime": "image/webp",
+        "name": "leaf.webp",
+        "bytes": 259130,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
