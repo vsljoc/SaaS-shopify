@@ -1,0 +1,1044 @@
+{
+  "format": 1,
+  "key": "kulhad",
+  "kind": "dynamic_website",
+  "name": "Kulhad",
+  "description": "A chai corner in clay and cream: what to drink at which hour, a counter menu, rules of the bench, evening gatherings and a form to bring the chai stall to an office or wedding.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f8ebde",
+    "surface": "#edd3b9",
+    "ink": "#34190f",
+    "accent": "#96391b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 74,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Kulhad | Chai and a bench, Varanasi",
+        "seo_description": "Chai in clay cups, from five in the morning.",
+        "sections": [
+          {
+            "id": "kulha-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Sit. It is still hot",
+              "text": "Chai in clay cups from five in the morning until the last person stops talking.",
+              "image": "asset:cup",
+              "layout": "overlay",
+              "button_label": "See the counter",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#counter"
+              },
+              "button2_label": "Bring it to your office",
+              "button2_link": {
+                "kind": "page",
+                "page": "stall",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "kulha-02",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What o’clock is it?",
+              "text": "Different hours need different chai.",
+              "columns": 3,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "kulha-02-1",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "wide",
+                  "image": null,
+                  "figure": "",
+                  "title": "5 am",
+                  "text": "Black, lemon, no talking. For rowers and students.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-2",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "11 am",
+                  "text": "Ginger. Strong. Somebody has opened a file.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-3",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "1 pm",
+                  "text": "No. Eat something first. We also sell poha.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-4",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "4 pm",
+                  "text": "Cardamom, and a biscuit that falls in.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-5",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "When it rains",
+                  "text": "Masala chai and pakora. This is the law.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-6",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "7 pm",
+                  "text": "Ginger again. Now with everyone who finished work.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-02-7",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "wide",
+                  "image": null,
+                  "figure": "",
+                  "title": "11 pm",
+                  "text": "Half a cup. You have said “last one” twice already.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "kulha-03",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The counter",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": true,
+              "all_label": "Everything",
+              "note": "The cup is included. Keep it, or break it in the bin like everyone else.",
+              "background": "surface",
+              "anchor": "counter"
+            },
+            "blocks": [
+              {
+                "id": "kulha-03-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Chai",
+                  "name": "Adrak",
+                  "text": "Crushed, not sliced",
+                  "price": "₹25",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Chai",
+                  "name": "Elaichi",
+                  "text": "Three pods a cup",
+                  "price": "₹30",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Chai",
+                  "name": "Masala",
+                  "text": "Nine things. We will tell you seven",
+                  "price": "₹35",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Chai",
+                  "name": "Lemon and black salt",
+                  "text": "No milk",
+                  "price": "₹20",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Chai",
+                  "name": "Gur wali",
+                  "text": "With jaggery, never boiled after",
+                  "price": "₹30",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-6",
+                "type": "dish",
+                "settings": {
+                  "part": "With it",
+                  "name": "Bun maskar",
+                  "text": "Butter on both sides",
+                  "price": "₹45",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-7",
+                "type": "dish",
+                "settings": {
+                  "part": "With it",
+                  "name": "Samosa",
+                  "text": "Two o’clock and six o’clock only",
+                  "price": "₹20",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-8",
+                "type": "dish",
+                "settings": {
+                  "part": "With it",
+                  "name": "Nankhatai",
+                  "text": "Breaks when you look at it",
+                  "price": "₹15",
+                  "diet": "veg",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kulha-03-9",
+                "type": "dish",
+                "settings": {
+                  "part": "With it",
+                  "name": "Poha",
+                  "text": "Until eleven",
+                  "price": "₹40",
+                  "diet": "vegan",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "kulha-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Rules of the bench",
+              "text": "There is one bench. It is long.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "bench"
+            },
+            "blocks": [
+              {
+                "id": "kulha-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Move up",
+                  "subtitle": "",
+                  "text": "There is always room for one more.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kulha-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. No politics before the second cup",
+                  "subtitle": "",
+                  "text": "After it, we cannot stop you.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kulha-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. The dog sits where he likes",
+                  "subtitle": "",
+                  "text": "His name is Malai.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kulha-04-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "4. Pay when you leave",
+                  "subtitle": "",
+                  "text": "We have been counting.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "kulha-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Evenings",
+              "text": "Free. Buy a chai.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "evenings"
+            },
+            "blocks": [
+              {
+                "id": "kulha-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Every Tuesday",
+                  "title": "Letters nobody sent",
+                  "text": "Read one aloud. Yours or someone else’s.",
+                  "tag": "",
+                  "image": "asset:friends",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "First Friday",
+                  "title": "Old songs, no microphone",
+                  "text": "Bring a voice or a spoon.",
+                  "tag": "",
+                  "image": "asset:kettle",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "kulha-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Last Sunday",
+                  "title": "Chess on the bench",
+                  "text": "The winner washes the cups.",
+                  "tag": "",
+                  "image": "asset:snack",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "kulha-06",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:leaf",
+              "heading": "Bring the bench to you",
+              "body": "<p>A cart, a stove, four hundred clay cups and one man who talks too much. Offices, weddings, book fairs, sad Mondays.</p>",
+              "button_label": "Ask for the stall",
+              "button_link": {
+                "kind": "page",
+                "page": "stall",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "kulha-07",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Overheard",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "kulha-07-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came for directions in 2016.",
+                  "name": "Sample regular",
+                  "role": "Still here",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "kulha-07-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The only meeting I have never been late for.",
+                  "name": "Sample regular",
+                  "role": "4 pm",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "kulha-07-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "My cup broke. They gave me another and a biscuit.",
+                  "name": "Sample visitor",
+                  "role": "First time",
+                  "stars": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "stall",
+        "title": "Bring the stall",
+        "seo_title": "Bring the stall | Kulhad",
+        "seo_description": "Chai for offices, weddings and fairs.",
+        "sections": [
+          {
+            "id": "kulha-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Where shall we put the kettle?",
+              "text": "We need two metres, a table and a wall to lean on.",
+              "email": "hello@kulhad.example",
+              "phone": "+91 98765 43210",
+              "address": "Kulhad\nAssi Ghat Road\nVaranasi 221005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Varanasi+221005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "An office afternoon\nA wedding\nA fair or a festival\nSomething else",
+              "form_choice_label": "What is it for?",
+              "form_choices2": "Under 100 cups\n100 to 300 cups\nMore than 300 cups",
+              "form_choice2_label": "How many cups?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for the stall",
+              "success_text": "Thank you. We will call you between two kettles.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "kulha-09",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What comes with it",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "kulha-09-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:kettle",
+                  "title": "Two kettles",
+                  "subtitle": "",
+                  "text": "One is always full.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kulha-09-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:leaf",
+                  "title": "Three kinds of chai",
+                  "subtitle": "",
+                  "text": "And one without milk.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kulha-09-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:snack",
+                  "title": "Something to dip",
+                  "subtitle": "",
+                  "text": "Samosa until they are gone.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "who",
+        "title": "Who we are",
+        "seo_title": "Who we are | Kulhad",
+        "seo_description": "A kettle, a bench and three people.",
+        "sections": [
+          {
+            "id": "kulha-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:kettle",
+              "heading": "It started with a broken scooter",
+              "body": "<p>Ratan Majhi (sample name) sold chai from the back of it for a month while it was being repaired. It was never repaired.</p><p>The kettle is the same one. The bench came from a school that closed.</p>",
+              "button_label": "See the counter",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#counter"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "kulha-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "The cups",
+              "body": "<p>A potter in Ramnagar makes six hundred a day. We pay him every evening, in cash, over chai.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Kulhad",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f8ebde",
+          "surface": "#edd3b9",
+          "ink": "#34190f",
+          "accent": "#96391b"
+        },
+        "heading_font": "fraunces",
+        "body_font": "dm-sans",
+        "base_size": 18,
+        "radius": 18,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The counter",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#counter"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Evenings",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#evenings"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Bring it to us",
+            "link": {
+              "kind": "page",
+              "page": "stall",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Bring the stall",
+            "link": {
+              "kind": "page",
+              "page": "stall",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Who we are",
+            "link": {
+              "kind": "page",
+              "page": "who",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Kulhad",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Bring the stall",
+            "cta_link": {
+              "kind": "page",
+              "page": "stall",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Kulhad",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@kulhad.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Assi Ghat Road\nVaranasi 221005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, is the kettle on?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The counter",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#counter"
+                },
+                "label_2": "The bench",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#bench"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "cup": {
+        "path": "assets/cup-1600.webp",
+        "widths": {
+          "400": "assets/cup-400.webp",
+          "800": "assets/cup-800.webp",
+          "1200": "assets/cup-1200.webp",
+          "1600": "assets/cup-1600.webp"
+        },
+        "alt": "A hand holding an enamel cup of milky tea",
+        "mime": "image/webp",
+        "name": "cup.webp",
+        "bytes": 39722,
+        "width": 1600,
+        "height": 1000
+      },
+      "kettle": {
+        "path": "assets/kettle-1600.webp",
+        "widths": {
+          "400": "assets/kettle-400.webp",
+          "800": "assets/kettle-800.webp",
+          "1200": "assets/kettle-1200.webp",
+          "1600": "assets/kettle-1600.webp"
+        },
+        "alt": "A copper kettle on a wooden table",
+        "mime": "image/webp",
+        "name": "kettle.webp",
+        "bytes": 129360,
+        "width": 1600,
+        "height": 1100
+      },
+      "friends": {
+        "path": "assets/friends-1600.webp",
+        "widths": {
+          "400": "assets/friends-400.webp",
+          "800": "assets/friends-800.webp",
+          "1200": "assets/friends-1200.webp",
+          "1600": "assets/friends-1600.webp"
+        },
+        "alt": "Friends with glasses in their hands",
+        "mime": "image/webp",
+        "name": "friends.webp",
+        "bytes": 138626,
+        "width": 1600,
+        "height": 1100
+      },
+      "snack": {
+        "path": "assets/snack-1600.webp",
+        "widths": {
+          "400": "assets/snack-400.webp",
+          "800": "assets/snack-800.webp",
+          "1200": "assets/snack-1200.webp",
+          "1600": "assets/snack-1600.webp"
+        },
+        "alt": "Samosas with red chutney",
+        "mime": "image/webp",
+        "name": "snack.webp",
+        "bytes": 87426,
+        "width": 1600,
+        "height": 1100
+      },
+      "leaf": {
+        "path": "assets/leaf-1600.webp",
+        "widths": {
+          "400": "assets/leaf-400.webp",
+          "800": "assets/leaf-800.webp",
+          "1200": "assets/leaf-1200.webp",
+          "1600": "assets/leaf-1600.webp"
+        },
+        "alt": "Tea, honey and lemon from above",
+        "mime": "image/webp",
+        "name": "leaf.webp",
+        "bytes": 285496,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

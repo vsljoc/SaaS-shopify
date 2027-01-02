@@ -47,6 +47,7 @@ class TemplateFormsTest extends TestCase
         'naam-ank' => ['dynamic_website', 1],
         'handloom-boutique' => ['ecommerce', 2],
         'lo-shu' => ['dynamic_website', 1],
+        'kulhad' => ['dynamic_website', 1],
         'dhadkan' => ['dynamic_website', 2],
         'noir-reserve' => ['ecommerce', 2],
         'vyapaar-ank' => ['dynamic_website', 1],
