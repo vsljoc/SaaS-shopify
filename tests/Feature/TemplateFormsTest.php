@@ -46,6 +46,7 @@ class TemplateFormsTest extends TestCase
         'food-2' => ['dynamic_website', 1],
         'frame-studio' => ['dynamic_website', 2],
         'ember-weddings' => ['dynamic_website', 2],
+        'hatheli' => ['dynamic_website', 1],
         'meadow-weddings' => ['dynamic_website', 2],
         'lumiere-photo' => ['dynamic_website', 1],
         'pixel-production' => ['dynamic_website', 1],
