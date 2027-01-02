@@ -1,0 +1,1116 @@
+{
+  "format": 1,
+  "key": "sitara",
+  "kind": "dynamic_website",
+  "name": "Sitara",
+  "description": "A celebrity astrologer’s own site in black and gold: full-screen portraits, numbers that count up, press and television, videos, live evenings by city and private consultations.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#0c0b0e",
+    "surface": "#17151b",
+    "ink": "#f5ecd7",
+    "accent": "#d9b25f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 52,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Vikram Sitara | Astrologer",
+        "seo_description": "Television, live evenings and private consultations.",
+        "sections": [
+          {
+            "id": "sitar-01",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 45,
+              "align": "bottom-left",
+              "pager": "dots",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sitar-01-1",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:night",
+                  "eyebrow": "Vikram Sitara, astrologer",
+                  "heading": "The sky has no favourites. Ask me how I know",
+                  "subline": "",
+                  "text": "Twenty-two years, eleven cities, one old notebook.",
+                  "button_label": "Sit with me",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "consult",
+                    "url": null
+                  },
+                  "focus_x": 66,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "sitar-01-2",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:stars",
+                  "eyebrow": "On television",
+                  "heading": "Every morning at 6.40, before the tea",
+                  "subline": "",
+                  "text": "Twelve signs in nine minutes.",
+                  "button_label": "Watch",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#watch"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "sitar-01-3",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:hall",
+                  "eyebrow": "On stage",
+                  "heading": "Two hours, no script",
+                  "subline": "",
+                  "text": "You ask. I answer. Sometimes I say I do not know.",
+                  "button_label": "See the cities",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#live"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sitar-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "22",
+                  "text": "years of reading charts",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1400",
+                  "text": "mornings on television",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "11",
+                  "text": "cities on this tour",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "notebook, never lost",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:me",
+              "heading": "I was born on a night nobody wrote down",
+              "body": "<p>My own birth time is a guess. My mother says “before the milk came”. That is why I am careful with yours.</p><p>I read for actors, bus drivers and one very nervous cricketer. The chart does not know who is famous.</p>",
+              "button_label": "My story",
+              "button_link": {
+                "kind": "page",
+                "page": "story",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "sitar-04",
+            "type": "logo-strip",
+            "hidden": false,
+            "settings": {
+              "heading": "Seen and heard in",
+              "background": "",
+              "anchor": "press"
+            },
+            "blocks": [
+              {
+                "id": "sitar-04-1",
+                "type": "logo",
+                "settings": {
+                  "name": "Morning Paper",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-04-2",
+                "type": "logo",
+                "settings": {
+                  "name": "City Radio",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-04-3",
+                "type": "logo",
+                "settings": {
+                  "name": "Channel Nine",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-04-4",
+                "type": "logo",
+                "settings": {
+                  "name": "The Weekly",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-04-5",
+                "type": "logo",
+                "settings": {
+                  "name": "Star Talk",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Watch",
+              "text": "Short ones first.",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "watch"
+            },
+            "blocks": [
+              {
+                "id": "sitar-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:room",
+                  "title": "Why Saturn is not your enemy",
+                  "subtitle": "9 minutes",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "sitar-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mic",
+                  "title": "Ask me anything, Pune",
+                  "subtitle": "41 minutes",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "sitar-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lamp",
+                  "title": "The year ahead, sign by sign",
+                  "subtitle": "22 minutes",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Watch",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-06",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "The long interview",
+              "text": "Paste a link to your own interview from YouTube or Vimeo.",
+              "url": "",
+              "poster": "asset:night",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "sitar-07",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Live evenings",
+              "text": "Doors at six. Questions on paper slips, pulled from a hat.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "live"
+            },
+            "blocks": [
+              {
+                "id": "sitar-07-1",
+                "type": "entry",
+                "settings": {
+                  "date": "14 February",
+                  "title": "Mumbai",
+                  "text": "A small theatre in Dadar",
+                  "tag": "Few seats",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/consult?about=A%20live%20evening"
+                  }
+                }
+              },
+              {
+                "id": "sitar-07-2",
+                "type": "entry",
+                "settings": {
+                  "date": "28 February",
+                  "title": "Jaipur",
+                  "text": "Open air, bring a shawl",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/consult?about=A%20live%20evening"
+                  }
+                }
+              },
+              {
+                "id": "sitar-07-3",
+                "type": "entry",
+                "settings": {
+                  "date": "15 March",
+                  "title": "Bengaluru",
+                  "text": "With a sign language interpreter",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/consult?about=A%20live%20evening"
+                  }
+                }
+              },
+              {
+                "id": "sitar-07-4",
+                "type": "entry",
+                "settings": {
+                  "date": "5 April",
+                  "title": "Kolkata",
+                  "text": "In Bengali and Hindi",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/consult?about=A%20live%20evening"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "After the reading",
+              "layout": "slider",
+              "image": "asset:stars",
+              "overlay": 65,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sitar-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He told me to call my brother. That was the whole reading.",
+                  "name": "Sample client",
+                  "role": "Private consultation",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "sitar-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came to laugh. I took notes.",
+                  "name": "Sample guest",
+                  "role": "Live, Delhi",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "sitar-08-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "He said “not this year” and he was kind about it.",
+                  "name": "Sample client",
+                  "role": "Private consultation",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you write",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "sitar-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you read in person?",
+                  "answer": "Yes, in Mumbai. Everyone else gets a video call and the same hour."
+                }
+              },
+              {
+                "id": "sitar-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will people know I came?",
+                  "answer": "Not from us. There is a back door, and no photos on the wall."
+                }
+              },
+              {
+                "id": "sitar-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can you come to our event?",
+                  "answer": "Yes. Choose “A talk or an event” in the form."
+                }
+              },
+              {
+                "id": "sitar-09-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you sell stones?",
+                  "answer": "No."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "consult",
+        "title": "Consult",
+        "seo_title": "Consult | Vikram Sitara",
+        "seo_description": "A private hour, a live evening or an event.",
+        "sections": [
+          {
+            "id": "sitar-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Sit with me",
+              "text": "One hour. Bring one real question.",
+              "email": "hello@sitara.example",
+              "phone": "+91 98765 43210",
+              "address": "Vikram Sitara\nBandra West\nMumbai 400050",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Mumbai+400050"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A private hour\nA live evening\nA talk or an event\nPress",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "In Mumbai\nOn video",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you. My office writes back within two days.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "sitar-11",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What it costs",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sitar-11-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Private",
+                  "name": "One hour, in person",
+                  "text": "Mumbai, by appointment",
+                  "price": "₹15,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "sitar-11-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Private",
+                  "name": "One hour, on video",
+                  "text": "Recorded for you",
+                  "price": "₹11,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "sitar-11-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Public",
+                  "name": "A live evening",
+                  "text": "Per seat",
+                  "price": "₹799",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "sitar-11-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Public",
+                  "name": "A talk at your event",
+                  "text": "Travel is extra",
+                  "price": "Ask us",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-12",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "story",
+        "title": "My story",
+        "seo_title": "My story | Vikram Sitara",
+        "seo_description": "From a railway colony to a television studio.",
+        "sections": [
+          {
+            "id": "sitar-13",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How I got here",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "sitar-13-1",
+                "type": "entry",
+                "settings": {
+                  "date": "1986",
+                  "title": "A railway colony in Ajmer",
+                  "text": "My uncle read charts for ticket collectors. I held the lamp.",
+                  "tag": "",
+                  "image": "asset:lamp",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-13-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2003",
+                  "title": "The first stranger",
+                  "text": "She paid me in mangoes. I was right about the house and wrong about the year.",
+                  "tag": "",
+                  "image": "asset:me",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-13-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2014",
+                  "title": "A camera",
+                  "text": "They wanted someone who would not shout. I did not.",
+                  "tag": "",
+                  "image": "asset:mic",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "sitar-13-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Now",
+                  "title": "Still the same notebook",
+                  "text": "It has been rebound four times.",
+                  "tag": "",
+                  "image": "asset:room",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "sitar-14",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What I will not do",
+              "body": "<p>I will not frighten you.</p><p>I will not sell you a cure.</p><p>I will not guess a death, a lottery or an election.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Vikram Sitara",
+        "description": "Names, numbers and press mentions on this page are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#0c0b0e",
+          "surface": "#17151b",
+          "ink": "#f5ecd7",
+          "accent": "#d9b25f"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 2,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Watch",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#watch"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Live",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#live"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Consult",
+            "link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Vikram Sitara",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Consult",
+            "cta_link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Vikram Sitara",
+            "text": "Names, numbers and press mentions on this page are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@sitara.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Bandra West\nMumbai 400050",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like a private consultation",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Watch",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#watch"
+                },
+                "label_2": "Live evenings",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#live"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "night": {
+        "path": "assets/night-1600.webp",
+        "widths": {
+          "400": "assets/night-400.webp",
+          "800": "assets/night-800.webp",
+          "1200": "assets/night-1200.webp",
+          "1600": "assets/night-1600.webp"
+        },
+        "alt": "A person standing on a beach at dusk",
+        "mime": "image/webp",
+        "name": "night.webp",
+        "bytes": 114654,
+        "width": 1600,
+        "height": 1000
+      },
+      "stars": {
+        "path": "assets/stars-1600.webp",
+        "widths": {
+          "400": "assets/stars-400.webp",
+          "800": "assets/stars-800.webp",
+          "1200": "assets/stars-1200.webp",
+          "1600": "assets/stars-1600.webp"
+        },
+        "alt": "The Milky Way over a forest",
+        "mime": "image/webp",
+        "name": "stars.webp",
+        "bytes": 234762,
+        "width": 1600,
+        "height": 1000
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "An audience seen from the front row",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 180510,
+        "width": 1600,
+        "height": 1000
+      },
+      "me": {
+        "path": "assets/me-1200.webp",
+        "widths": {
+          "400": "assets/me-400.webp",
+          "800": "assets/me-800.webp",
+          "1200": "assets/me-1200.webp"
+        },
+        "alt": "A person in a hat, seen from behind",
+        "mime": "image/webp",
+        "name": "me.webp",
+        "bytes": 50942,
+        "width": 1200,
+        "height": 1400
+      },
+      "mic": {
+        "path": "assets/mic-1600.webp",
+        "widths": {
+          "400": "assets/mic-400.webp",
+          "800": "assets/mic-800.webp",
+          "1200": "assets/mic-1200.webp",
+          "1600": "assets/mic-1600.webp"
+        },
+        "alt": "A steel microphone",
+        "mime": "image/webp",
+        "name": "mic.webp",
+        "bytes": 30074,
+        "width": 1600,
+        "height": 1100
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "The dial of an old clock",
+        "mime": "image/webp",
+        "name": "room.webp",
+        "bytes": 296992,
+        "width": 1600,
+        "height": 1100
+      },
+      "lamp": {
+        "path": "assets/lamp-1600.webp",
+        "widths": {
+          "400": "assets/lamp-400.webp",
+          "800": "assets/lamp-800.webp",
+          "1200": "assets/lamp-1200.webp",
+          "1600": "assets/lamp-1600.webp"
+        },
+        "alt": "Oil lamps on a tray",
+        "mime": "image/webp",
+        "name": "lamp.webp",
+        "bytes": 68694,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
