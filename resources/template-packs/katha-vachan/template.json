@@ -1,0 +1,847 @@
+{
+  "format": 1,
+  "key": "katha-vachan",
+  "kind": "dynamic_website",
+  "name": "Katha Vachan",
+  "description": "A katha teller’s own site in peacock blue, cream and copper, in Hindi and English: the next kathas by town, bhajan evenings, stories for children, what an organiser needs and an invitation form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fdf9ef",
+    "surface": "#e4ecea",
+    "ink": "#0f2f38",
+    "accent": "#9a4d12"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 66,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "वसुधा त्रिवेदी | कथा और भजन",
+        "seo_description": "Katha, bhajan and stories for children, in Hindi and English.",
+        "sections": [
+          {
+            "id": "katha-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "कथा वही है। सुनने वाले आज के हैं",
+              "text": "मैं वसुधा त्रिवेदी हूँ। I tell old stories to people who came straight from the office.",
+              "image": "asset:flowers",
+              "layout": "overlay",
+              "button_label": "आगामी कथा",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#katha"
+              },
+              "button2_label": "निमंत्रण भेजें",
+              "button2_link": {
+                "kind": "page",
+                "page": "nimantran",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "katha-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "आगामी कथा",
+              "text": "Everyone is welcome. Come late, sit anywhere.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "katha"
+            },
+            "blocks": [
+              {
+                "id": "katha-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "8 से 14 फ़रवरी",
+                  "title": "जबलपुर",
+                  "text": "रामकथा, सात शाम, छह बजे",
+                  "tag": "निःशुल्क",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "katha-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "1 से 3 मार्च",
+                  "title": "नागपुर",
+                  "text": "तीन शाम, तीन स्त्रियों की कथा",
+                  "tag": "निःशुल्क",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "katha-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "22 मार्च",
+                  "title": "Pune, in English",
+                  "text": "One evening, for people who forgot the ending",
+                  "tag": "Seats kept",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/nimantran?about=%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "katha-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tree",
+              "heading": "मैं समझाती कम हूँ, सुनाती ज़्यादा",
+              "body": "<p>दादी रोज़ एक कथा अधूरी छोड़ देती थीं। अगले दिन स्कूल से भागकर आते थे।</p><p>I still stop one sentence early. People come back.</p>",
+              "button_label": "मेरा परिचय",
+              "button_link": {
+                "kind": "page",
+                "page": "parichay",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "katha-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "तीन तरह की शाम",
+              "text": "Choose one and the invitation opens with it.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "bhajan"
+            },
+            "blocks": [
+              {
+                "id": "katha-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lamps",
+                  "title": "कथा",
+                  "subtitle": "Three or seven evenings",
+                  "text": "एक प्रसंग, रोज़ दो घंटे, बीच में चाय।",
+                  "points": "",
+                  "button_label": "यह बुलाएँ",
+                  "link": {
+                    "kind": "page",
+                    "page": "nimantran",
+                    "url": null
+                  },
+                  "about": "कथा",
+                  "price": ""
+                }
+              },
+              {
+                "id": "katha-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:harmonium",
+                  "title": "भजन संध्या",
+                  "subtitle": "One evening",
+                  "text": "हारमोनियम, ढोलक और आप सब। सुर की चिंता न करें।",
+                  "points": "",
+                  "button_label": "यह बुलाएँ",
+                  "link": {
+                    "kind": "page",
+                    "page": "nimantran",
+                    "url": null
+                  },
+                  "about": "भजन संध्या",
+                  "price": ""
+                }
+              },
+              {
+                "id": "katha-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:lotus",
+                  "title": "बच्चों की कथा",
+                  "subtitle": "45 minutes, schools",
+                  "text": "प्रश्न बच्चे पूछते हैं। उत्तर कठिन होते हैं।",
+                  "points": "",
+                  "button_label": "यह बुलाएँ",
+                  "link": {
+                    "kind": "page",
+                    "page": "nimantran",
+                    "url": null
+                  },
+                  "about": "बच्चों की कथा",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "katha-05",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "एक प्रसंग सुनिए",
+              "text": "Paste a link to a katha from your own channel.",
+              "url": "",
+              "poster": "asset:lamps",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "katha-06",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "katha-06-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "19",
+                  "text": "वर्ष से कथा",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "katha-06-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "240",
+                  "text": "गाँव और शहर",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "katha-06-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "3",
+                  "text": "भाषाएँ",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "katha-06-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "अधूरा वाक्य, हर शाम",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "katha-07",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tools",
+              "heading": "आयोजकों के लिए",
+              "body": "<p>एक चौकी, दो माइक, पीने का पानी, और बच्चों को आगे बैठने दीजिए।</p><p>No fixed fee for villages and schools. For the rest we talk openly, before the date is fixed.</p>",
+              "button_label": "निमंत्रण भेजें",
+              "button_link": {
+                "kind": "page",
+                "page": "nimantran",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "aayojak"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0f2f38"
+              },
+              "text": {
+                "color": "#fdf9ef",
+                "heading": "#fdf9ef",
+                "accent": "#f0b679"
+              }
+            }
+          },
+          {
+            "id": "katha-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "सुनने वालों से",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "katha-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "मैं माँ को छोड़ने आया था। सात दिन रुक गया।",
+                  "name": "नमूना श्रोता",
+                  "role": "जबलपुर",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "katha-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My daughter now tells me where I got the story wrong.",
+                  "name": "Sample listener",
+                  "role": "Pune",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "katha-08-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "कथा के बाद किसी ने फ़ोन नहीं देखा।",
+                  "name": "नमूना आयोजक",
+                  "role": "नागपुर",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "katha-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "प्रश्न",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "katha-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "क्या कथा के लिए टिकट है?",
+                  "answer": "नहीं। जहाँ स्थान कम हो, वहाँ नाम लिखवा लें।"
+                }
+              },
+              {
+                "id": "katha-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "क्या रिकॉर्ड कर सकते हैं?",
+                  "answer": "पहला आधा घंटा। उसके बाद सुनिए।"
+                }
+              },
+              {
+                "id": "katha-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is it in simple language?",
+                  "answer": "Yes. If a word is hard, I say it again in an easier one."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "nimantran",
+        "title": "निमंत्रण",
+        "seo_title": "निमंत्रण | वसुधा त्रिवेदी",
+        "seo_description": "Invite a katha, a bhajan evening or a story for children.",
+        "sections": [
+          {
+            "id": "katha-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "निमंत्रण भेजें",
+              "text": "Write in Hindi or English: town, place and how many people.",
+              "email": "hello@katha-vachan.example",
+              "phone": "+91 98765 43210",
+              "address": "वसुधा त्रिवेदी\nVijay Nagar\nJabalpur 482002",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Jabalpur+482002"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "कथा\nभजन संध्या\nबच्चों की कथा\nमेरे लिए स्थान",
+              "form_choice_label": "किसके लिए?",
+              "form_choices2": "गाँव\nशहर\nविद्यालय\nपरिवार",
+              "form_choice2_label": "कहाँ?",
+              "form_date": true,
+              "form_date_label": "किस तारीख से?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "निमंत्रण भेजें",
+              "success_text": "धन्यवाद। हम तीन दिन में उत्तर देंगे।",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "parichay",
+        "title": "परिचय",
+        "seo_title": "परिचय | वसुधा त्रिवेदी",
+        "seo_description": "A school teacher who kept telling stories.",
+        "sections": [
+          {
+            "id": "katha-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:harmonium",
+              "heading": "मैं गणित पढ़ाती थी",
+              "body": "<p>आख़िरी पीरियड में कोई नहीं सुनता था, तो मैं कथा सुनाने लगी। (यह नमूना कहानी है।)</p><p>गणित में सब पास हुए। कथा मेरे साथ रह गई।</p>",
+              "button_label": "निमंत्रण भेजें",
+              "button_link": {
+                "kind": "page",
+                "page": "nimantran",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "katha-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "मेरे तीन नियम",
+              "body": "<p>किसी का अपमान हँसी के लिए नहीं।</p><p>चढ़ावे की घोषणा मंच से नहीं।</p><p>समय पर समाप्त।</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "वसुधा त्रिवेदी",
+        "description": "कथा, भजन और थोड़ी हँसी। नाम और तारीखें नमूने की हैं।"
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fdf9ef",
+          "surface": "#e4ecea",
+          "ink": "#0f2f38",
+          "accent": "#9a4d12"
+        },
+        "heading_font": "tiro-devanagari-hindi",
+        "body_font": "mukta",
+        "base_size": 19,
+        "radius": 10,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "आगामी कथा",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#katha"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "भजन",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#bhajan"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "आयोजक",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#aayojak"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "परिचय",
+            "link": {
+              "kind": "page",
+              "page": "parichay",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "निमंत्रण भेजें",
+            "link": {
+              "kind": "page",
+              "page": "nimantran",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "परिचय",
+            "link": {
+              "kind": "page",
+              "page": "parichay",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "वसुधा त्रिवेदी",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "निमंत्रण भेजें",
+            "cta_link": {
+              "kind": "page",
+              "page": "nimantran",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "वसुधा त्रिवेदी",
+            "text": "कथा, भजन और थोड़ी हँसी। नाम और तारीखें नमूने की हैं।",
+            "email": "hello@katha-vachan.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Vijay Nagar\nJabalpur 482002",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "प्रणाम, हम कथा का आयोजन करना चाहते हैं",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "और",
+                "label_1": "आगामी कथा",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#katha"
+                },
+                "label_2": "आयोजकों के लिए",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#aayojak"
+                },
+                "label_3": "प्रश्न",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "flowers": {
+        "path": "assets/flowers-1600.webp",
+        "widths": {
+          "400": "assets/flowers-400.webp",
+          "800": "assets/flowers-800.webp",
+          "1200": "assets/flowers-1200.webp",
+          "1600": "assets/flowers-1600.webp"
+        },
+        "alt": "Orange marigold petals",
+        "mime": "image/webp",
+        "name": "flowers.webp",
+        "bytes": 103926,
+        "width": 1600,
+        "height": 1000
+      },
+      "harmonium": {
+        "path": "assets/harmonium-1600.webp",
+        "widths": {
+          "400": "assets/harmonium-400.webp",
+          "800": "assets/harmonium-800.webp",
+          "1200": "assets/harmonium-1200.webp",
+          "1600": "assets/harmonium-1600.webp"
+        },
+        "alt": "A harmonium being played",
+        "mime": "image/webp",
+        "name": "harmonium.webp",
+        "bytes": 136300,
+        "width": 1600,
+        "height": 1100
+      },
+      "tools": {
+        "path": "assets/tools-1600.webp",
+        "widths": {
+          "400": "assets/tools-400.webp",
+          "800": "assets/tools-800.webp",
+          "1200": "assets/tools-1200.webp",
+          "1600": "assets/tools-1600.webp"
+        },
+        "alt": "Instruments for a bhajan",
+        "mime": "image/webp",
+        "name": "tools.webp",
+        "bytes": 298478,
+        "width": 1600,
+        "height": 1100
+      },
+      "lotus": {
+        "path": "assets/lotus-1600.webp",
+        "widths": {
+          "400": "assets/lotus-400.webp",
+          "800": "assets/lotus-800.webp",
+          "1200": "assets/lotus-1200.webp",
+          "1600": "assets/lotus-1600.webp"
+        },
+        "alt": "A lotus pond",
+        "mime": "image/webp",
+        "name": "lotus.webp",
+        "bytes": 90972,
+        "width": 1600,
+        "height": 1100
+      },
+      "lamps": {
+        "path": "assets/lamps-1600.webp",
+        "widths": {
+          "400": "assets/lamps-400.webp",
+          "800": "assets/lamps-800.webp",
+          "1200": "assets/lamps-1200.webp",
+          "1600": "assets/lamps-1600.webp"
+        },
+        "alt": "Oil lamps on a tray",
+        "mime": "image/webp",
+        "name": "lamps.webp",
+        "bytes": 68694,
+        "width": 1600,
+        "height": 1100
+      },
+      "tree": {
+        "path": "assets/tree-1600.webp",
+        "widths": {
+          "400": "assets/tree-400.webp",
+          "800": "assets/tree-800.webp",
+          "1200": "assets/tree-1200.webp",
+          "1600": "assets/tree-1600.webp"
+        },
+        "alt": "A large tree in a field",
+        "mime": "image/webp",
+        "name": "tree.webp",
+        "bytes": 279014,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
