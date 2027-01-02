@@ -37,6 +37,7 @@ class TemplateFormsTest extends TestCase
         'moolank' => ['dynamic_website', 1],
         'dynamic-creative-portfolio' => ['dynamic_website', 2],
         'teen-patte' => ['dynamic_website', 1],
+        'dum' => ['dynamic_website', 1],
         'katha-vachan' => ['dynamic_website', 1],
         'ecommerce-modern-store' => ['ecommerce', 2],
         'disha' => ['dynamic_website', 1],
@@ -340,6 +341,7 @@ class TemplateFormsTest extends TestCase
     {
         return [
             'a home' => ['chaukhat', 'Book a visit: Garden room for one', 'Asked about', 'Garden room for one, C-Scheme, Jaipur'],
+            'a pot of biryani' => ['dum', 'Order this: Ghar wali', 'Which pot?', 'Ghar wali, three or four'],
             'a small course' => ['khulasa', 'Ask for a seat: Before you sign', 'What is it about?', 'Before you sign'],
             'disha' => ['disha', 'Ask this: North', 'Which part?', 'North'],
             'a class' => ['neem-tale', 'Ask about a seat: Class 6 to 8', 'Which class?', 'Class 6 to 8'],

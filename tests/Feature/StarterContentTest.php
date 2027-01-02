@@ -31,6 +31,7 @@ class StarterContentTest extends TestCase
         'moolank' => ['dynamic_website', null],
         'dynamic-creative-portfolio' => ['dynamic_website', 'projects'],
         'teen-patte' => ['dynamic_website', null],
+        'dum' => ['dynamic_website', null],
         'katha-vachan' => ['dynamic_website', null],
         'corsa-motors' => ['dynamic_website', 'projects'],
         'disha' => ['dynamic_website', null],
