@@ -71,6 +71,7 @@ class StoreOperationsTest extends TestCase
         ['order' => $id] = $this->seedOrder($store, 'cod', Order::PAYMENT_UNPAID, Order::STATUS_PENDING, stock: 5, quantity: 1);
         $number = $this->read($store, fn () => Order::find($id)->order_number);
         $base = 'http://127.0.0.1/sites/'.$store->id.'/orders';
+        $this->actingAs($this->owner);
 
         $this->get($base.'?status=to-confirm')->assertOk()->assertSee($number);
         $this->get($base.'?status=delivered')->assertOk()->assertDontSee($number);
@@ -90,8 +91,8 @@ class StoreOperationsTest extends TestCase
         $this->actingAs($this->owner);
 
         $this->get($base)->assertOk()
-            ->assertSee('ORD-TEST0001')->assertSee('To confirm')->assertSee('Returned')->assertSee('2 items')->assertSee('₹2,900');
-        $this->get($base.'?status=returned')->assertOk()->assertSee('No returned orders');
+            ->assertSee('ORD-TEST0001')->assertSee('To confirm')->assertSee('Cancelled or returned')->assertSee('2 items')->assertSee('₹2,900');
+        $this->get($base.'?status=returned')->assertOk()->assertSee('No orders have been cancelled or returned.');
         $this->get($base.'/'.$orderId)->assertOk()->assertSee('Mark as confirmed')->assertSee('Cancel order');
 
         $this->patch($base.'/'.$orderId.'/status', ['status' => 'processing', 'note' => 'Packed today'])

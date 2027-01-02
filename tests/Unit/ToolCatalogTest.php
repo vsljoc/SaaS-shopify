@@ -58,6 +58,17 @@ final class ToolCatalogTest extends TestCase
         }
     }
 
+    /** An address of the tool hides the same page on every customer's site, so none may take one a template uses. */
+    public function test_no_address_of_the_tool_takes_a_page_of_a_template(): void
+    {
+        foreach ([...glob(resource_path('templates/*.json')), ...glob(resource_path('template-packs/*/template.json'))] as $file) {
+            $template = json_decode((string) file_get_contents($file), true);
+            foreach (($template['preset'] ?? $template)['pages'] ?? [] as $page) {
+                $this->assertFalse(\App\Site\PageSlugs::isReserved((string) $page['slug']), $file.': '.$page['slug']);
+            }
+        }
+    }
+
     public function test_every_signed_in_screen_can_be_switched_off_or_is_always_on_by_choice(): void
     {
         $patterns = array_merge(self::ALWAYS_ON, ...array_values(array_map(fn ($tool) => $tool['routes'] ?? [], ToolCatalog::all())));
