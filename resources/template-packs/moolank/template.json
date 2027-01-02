@@ -1,0 +1,1008 @@
+{
+  "format": 1,
+  "key": "moolank",
+  "kind": "dynamic_website",
+  "name": "Moolank",
+  "description": "A numerologist in violet and saffron: nine tiles for the nine birth numbers, how to find yours on your fingers, open prices and a form that asks for your date of birth.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffaf2",
+    "surface": "#f3e8ff",
+    "ink": "#1e1240",
+    "accent": "#5b21b6"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 34,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Moolank | Numerology readings in Pune",
+        "seo_description": "Find your birth number, read what it says, and book a reading.",
+        "sections": [
+          {
+            "id": "moola-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "You were born on a number. Meet it",
+              "text": "Take the day you were born and add its digits until one is left. That is your moolank. We start every reading there.",
+              "image": "asset:wheel",
+              "layout": "split",
+              "button_label": "Find mine",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#how"
+              },
+              "button2_label": "Book a reading",
+              "button2_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#3b1285"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffb02e"
+              }
+            }
+          },
+          {
+            "id": "moola-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Find it on your fingers",
+              "text": "It takes ten seconds. No form, no email.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "moola-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Born on the 7th",
+                  "title": "Your number is 7",
+                  "text": "One digit already. You are done.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Born on the 23rd",
+                  "title": "2 + 3 = 5",
+                  "text": "Add the two digits.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Born on the 29th",
+                  "title": "2 + 9 = 11, then 1 + 1 = 2",
+                  "text": "Still two digits? Add once more.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "moola-03",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The nine numbers",
+              "text": "What each one is known for. Read yours, then read your mother’s.",
+              "columns": 3,
+              "background": "",
+              "anchor": "numbers"
+            },
+            "blocks": [
+              {
+                "id": "moola-03-1",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "1",
+                  "title": "Sun",
+                  "text": "Likes to go first. Learns, slowly, to ask for help.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-2",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "2",
+                  "title": "Moon",
+                  "text": "Feels the room before anyone speaks. Needs quiet after it.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-3",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "3",
+                  "title": "Jupiter",
+                  "text": "Teaches without meaning to. Says yes too often.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-4",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "4",
+                  "title": "Rahu",
+                  "text": "Does it another way, and is often right too early.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-5",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "5",
+                  "title": "Mercury",
+                  "text": "Quick, curious, already packing. Gets bored before the end.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-6",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "6",
+                  "title": "Venus",
+                  "text": "Makes a house a home. Forgets to sit down in it.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-7",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "7",
+                  "title": "Ketu",
+                  "text": "Asks the question under the question. Likes an empty road.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-8",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "8",
+                  "title": "Saturn",
+                  "text": "Late starts, long roads, things that last.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "moola-03-9",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "9",
+                  "title": "Mars",
+                  "text": "Jumps in. Comes back to apologise, and means it.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "moola-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:dates",
+              "heading": "The day is only the first number",
+              "body": "<p>Your full date gives a second one, the bhagyank. Your name gives a third. They do not always agree, and that is usually the interesting part.</p><p>In a reading we put the three side by side and talk about the question you came with.</p>",
+              "button_label": "Book a reading",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1e1240"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffb02e"
+              }
+            }
+          },
+          {
+            "id": "moola-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What it costs",
+              "text": "The price is for the whole reading, not by the minute.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices. You pay only after we have agreed on a time.",
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "moola-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Talk",
+                  "name": "One question",
+                  "text": "Twenty minutes on the phone",
+                  "price": "₹900",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "moola-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Talk",
+                  "name": "Full reading",
+                  "text": "An hour, with a page of notes afterwards",
+                  "price": "₹2,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "moola-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Talk",
+                  "name": "Two people",
+                  "text": "A couple, or a parent and child, together",
+                  "price": "₹3,800",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "moola-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "In writing",
+                  "name": "Your year ahead",
+                  "text": "Twelve months, one page for each",
+                  "price": "₹1,800",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "moola-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "In writing",
+                  "name": "A name for the baby",
+                  "text": "Five names that suit the date, and why",
+                  "price": "₹2,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "moola-05-6",
+                "type": "dish",
+                "settings": {
+                  "part": "In writing",
+                  "name": "Mobile number check",
+                  "text": "Keep it or change it, with the reason",
+                  "price": "₹600",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "moola-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you ask",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "moola-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is this a prediction?",
+                  "answer": "No. It is a way to look at yourself from another side. What you do with it is yours."
+                }
+              },
+              {
+                "id": "moola-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "I do not know my time of birth",
+                  "answer": "You do not need it. Numerology uses only the date and the name."
+                }
+              },
+              {
+                "id": "moola-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Will you tell me to change my name?",
+                  "answer": "Only if you ask, and we never say that something bad will happen if you do not."
+                }
+              },
+              {
+                "id": "moola-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "Do you sell stones or rings?",
+                  "answer": "No. You leave with notes, not with a bill for something else."
+                }
+              },
+              {
+                "id": "moola-06-5",
+                "type": "question",
+                "settings": {
+                  "question": "What happens to my date of birth?",
+                  "answer": "We use it for your reading and delete it when you ask."
+                }
+              }
+            ]
+          },
+          {
+            "id": "moola-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:row",
+              "heading": "What is your number?",
+              "text": "Tell us the date. We will bring the rest.",
+              "button_label": "Book a reading",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book a reading",
+        "seo_title": "Book a reading | Moolank",
+        "seo_description": "Send your date of birth and your question.",
+        "sections": [
+          {
+            "id": "moola-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Book a reading",
+              "text": "Your date of birth, and what is on your mind. We write back with two or three times to choose from.",
+              "email": "hello@moolank.example",
+              "phone": "+91 98765 43210",
+              "address": "Moolank\n14, MG Road\nPune 411001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "One question\nFull reading\nTwo people\nYour year ahead\nA name for the baby\nMobile number check",
+              "form_choice_label": "Which reading?",
+              "form_choices2": "Phone\nVideo call\nIn Pune, in person",
+              "form_choice2_label": "How shall we meet?",
+              "form_date": true,
+              "form_date_label": "Your date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a time",
+              "success_text": "Thank you! We will write back within a day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "moola-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          },
+          {
+            "id": "moola-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What happens next",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "moola-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. We write back",
+                  "subtitle": "",
+                  "text": "Within a day, with times and the exact price.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "moola-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We do the sums",
+                  "subtitle": "",
+                  "text": "Before we meet, so that the hour is for talking.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "moola-10-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. You get the page",
+                  "subtitle": "",
+                  "text": "Your numbers and what we said, in writing.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Moolank",
+        "seo_description": "One numerologist, one notebook, no fear.",
+        "sections": [
+          {
+            "id": "moola-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:add",
+              "heading": "I was the boy who counted stairs",
+              "body": "<p>I am Aniket Joshi (sample name). My grandmother kept the whole village’s birthdays in a school notebook and could tell you who would argue at a wedding.</p><p>I learned the sums from her and the listening much later.</p>",
+              "button_label": "Book a reading",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "moola-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three promises",
+              "body": "<p>I will not frighten you.</p><p>I will not sell you a remedy.</p><p>I will say “I do not know” when I do not know.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Moolank",
+        "description": "Numerology in Pune, in plain words. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf2",
+          "surface": "#f3e8ff",
+          "ink": "#1e1240",
+          "accent": "#5b21b6"
+        },
+        "heading_font": "abril-fatface",
+        "body_font": "dm-sans",
+        "base_size": 17,
+        "radius": 16,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Your number",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#numbers"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How to find it",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Book a reading",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Moolank",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Book a reading",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Moolank",
+            "text": "Numerology in Pune, in plain words. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@moolank.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "14, MG Road\nPune 411001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The nine numbers",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#numbers"
+                },
+                "label_2": "Prices",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prices"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "wheel": {
+        "path": "assets/wheel-1600.webp",
+        "widths": {
+          "400": "assets/wheel-400.webp",
+          "800": "assets/wheel-800.webp",
+          "1200": "assets/wheel-1200.webp",
+          "1600": "assets/wheel-1600.webp"
+        },
+        "alt": "Painted numbers and letters",
+        "mime": "image/webp",
+        "name": "wheel.webp",
+        "bytes": 105464,
+        "width": 1600,
+        "height": 1400
+      },
+      "add": {
+        "path": "assets/add-1600.webp",
+        "widths": {
+          "400": "assets/add-400.webp",
+          "800": "assets/add-800.webp",
+          "1200": "assets/add-1200.webp",
+          "1600": "assets/add-1600.webp"
+        },
+        "alt": "Two plus three makes five",
+        "mime": "image/webp",
+        "name": "add.webp",
+        "bytes": 12068,
+        "width": 1600,
+        "height": 1000
+      },
+      "dates": {
+        "path": "assets/dates-1600.webp",
+        "widths": {
+          "400": "assets/dates-400.webp",
+          "800": "assets/dates-800.webp",
+          "1200": "assets/dates-1200.webp",
+          "1600": "assets/dates-1600.webp"
+        },
+        "alt": "A fountain pen on an open journal",
+        "mime": "image/webp",
+        "name": "dates.webp",
+        "bytes": 43408,
+        "width": 1600,
+        "height": 1000
+      },
+      "row": {
+        "path": "assets/row-1600.webp",
+        "widths": {
+          "400": "assets/row-400.webp",
+          "800": "assets/row-800.webp",
+          "1200": "assets/row-1200.webp",
+          "1600": "assets/row-1600.webp"
+        },
+        "alt": "The Milky Way over a dark horizon",
+        "mime": "image/webp",
+        "name": "row.webp",
+        "bytes": 325284,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
