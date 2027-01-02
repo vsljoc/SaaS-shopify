@@ -89,6 +89,12 @@ final class SiteDomains
         $safe = $here && $this->probe->secure($row->domain);
         $this->table()->where('id', $row->id)->update($set + ['points_at' => $here ? ($row->points_at ?? $now) : null, 'secure_at' => $safe ? ($row->secure_at ?? $now) : null]);
 
+        if ($safe && ! $row->secure_at) {
+            \App\Services\Push\Alerts::site($site, 'sites', $row->domain.' works', 'Visitors reach '.$site->store_name.' at your own address now.', \App\Services\Push\Alerts::path('sites.index'), 'domain-'.$row->id);
+        } elseif ($row->secure_at && ! $safe) {
+            \App\Services\Push\Alerts::site($site, 'sites', $row->domain.' does not work any more', 'The address no longer leads to '.$site->store_name.'. Look at its DNS settings.', \App\Services\Push\Alerts::path('sites.index'), 'domain-'.$row->id);
+        }
+
         return match (true) {
             $safe => $row->domain.' works.',
             $here => $row->domain.' leads here. Its security certificate is being made; that can take up to an hour.',

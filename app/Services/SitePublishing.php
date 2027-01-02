@@ -43,10 +43,12 @@ final class SitePublishing
             try {
                 $this->pages->publish($person ?? throw ValidationException::withMessages(['by' => 'The person who planned this has no account any more.']), $site->refresh());
                 $this->log->add('site.published', 'Published '.$site->store_name.' at the planned time', $site, $person);
+                \App\Services\Push\Alerts::site($site, 'sites', $site->store_name.' is published', 'Your changes went live at the time you planned.', \App\Services\Push\Alerts::path('sites.index'), 'publish-'.$site->getKey());
                 $done++;
             } catch (Throwable $failure) {
                 $failure instanceof ValidationException ?: report($failure);
                 $why = $failure instanceof ValidationException ? collect($failure->errors())->flatten()->first() : 'Something went wrong on our side.';
+                \App\Services\Push\Alerts::site($site, 'sites', $site->store_name.' was not published', (string) $why, \App\Services\Push\Alerts::path('sites.index'), 'publish-'.$site->getKey());
                 rescue(fn () => ($person ?? User::query()->find($site->owner_id))?->notify(new SiteNews($site->store_name.' was not published', ['You planned to publish your changes now, and it did not work.', 'Why: '.$why, 'Open the editor and press Publish to do it yourself.'])));
             }
         }

@@ -504,6 +504,25 @@ final class BookingService
         app(Webhooks::class)->record($booking, $action, $details);
     }
 
+    /** The host's own notification, in the time zone of their calendar. */
+    private function push(Booking $booking, string $kind, ?BookingAttendee $who): void
+    {
+        $title = match ($kind) {
+            'created' => $booking->status === Booking::CONFIRMED ? 'New booking' : 'Booking request: say yes or no',
+            'cancelled' => $who !== null && $booking->status !== 'cancelled' ? 'A guest cancelled' : 'Booking cancelled',
+            'rescheduled' => 'Booking moved',
+            'reassigned' => 'A booking is yours now',
+            default => null,
+        };
+        // What the host did is no news to them; a booking always is.
+        if ($title === null || ($kind !== 'created' && (int) auth('web')->id() === (int) $booking->host_id)) {
+            return;
+        }
+        $zone = rescue(fn () => \App\Models\Calendar\Schedule::query()->where(['workspace_id' => $booking->workspace_id, 'user_id' => $booking->host_id, 'is_default' => true])->value('timezone'), null, false) ?? 'UTC';
+        \App\Services\Push\Alerts::people([(int) $booking->host_id], 'bookings', $title, $booking->title.', '.$booking->starts_at->copy()->setTimezone($zone)->format('D j M, H:i').($who !== null ? ', '.$who->name : ''),
+            \App\Services\Push\Alerts::path('calendar.bookings.show', $booking->id), 'booking-'.$booking->id);
+    }
+
     /**
      * Queue emails for after commit. A visitor's own change only emails that visitor; a meeting-wide
      * change emails every attendee separately, so nobody sees another attendee's address.
@@ -518,6 +537,7 @@ final class BookingService
         foreach ($attendees as $a) {
             SendCalendarBookingNotice::dispatch($booking->id, $kind, 'attendee', $a->id, $booking->sequence)->afterCommit();
         }
+        $this->push($booking, $kind, $only);
         if (in_array($kind, ['created', 'cancelled', 'rescheduled', 'reassigned'], true)) {
             SendCalendarBookingNotice::dispatch($booking->id, $kind, 'host', $only?->id, $booking->sequence)->afterCommit();
         }

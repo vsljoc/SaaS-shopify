@@ -28,6 +28,9 @@ final class AuditLog
             'tenant_id' => $site?->getKey(), 'site' => $site === null ? null : Str::limit((string) $site->store_name, 250),
             'action' => Str::limit($action, 95, ''), 'summary' => Str::limit(trim($summary), 490), 'ip' => app()->runningInConsole() && ! app()->runningUnitTests() ? null : request()->ip(),
         ]));
+        if ($user !== null && in_array($action, ['account.sign-in.failed', 'account.two-step.on', 'account.two-step.off', 'account.two-step.recovery'], true)) {
+            \App\Services\Push\Alerts::people([(int) $user->getKey()], 'security', 'Your sign-in', $summary, \App\Services\Push\Alerts::path('settings.edit'), $action);
+        }
     }
 
     /** @param array{q?: ?string, from?: ?string, to?: ?string} $find */

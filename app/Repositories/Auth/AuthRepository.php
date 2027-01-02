@@ -15,6 +15,7 @@ class AuthRepository implements AuthInterface
     {
         $data['role'] = 'customer_owner';
         $user = User::create($data);
+        \App\Services\Push\Alerts::platform('New customer', $user->name.' made an account.', '/dashboard', 'signup-'.$user->id);
         $user->sendEmailVerificationNotification();
         Auth::login($user, true);
         $request->session()->regenerate();

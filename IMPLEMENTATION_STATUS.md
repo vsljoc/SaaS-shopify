@@ -563,3 +563,12 @@ Written on `vishal`, not pushed. To put it live: back up the database, `php arti
 - **Continue with Google** is on login, signup and the public checkout once it is switched on. `users.google_id` holds who it is. An account with the same confirmed address is used; one that was never confirmed is handed to the real owner and its old password ends. Two-step sign-in and locks still count.
 - **Google Meet** is a place for meetings (`google_meet`), in every plan. Each host connects Google under Business hours; the link is made in an event in their calendar (`GoogleCalendar::meetLink`) and saved on the booking. The confirmation waits up to about 40 seconds for it and then goes out without it; the booking page shows it later. A new host gets a new link. The switch is "Google Meet" under Sidebar & tools.
 - Not tried with a real Google account yet: it needs real keys. Google has to verify the app before people who are not test users can connect a calendar.
+
+## Push notifications for the whole tool (2027-01-02)
+
+- **One service**: `App\Services\Push\Alerts` (`site`, `account`, `people`, `platform`) queues `TellPeople` after the database commit; that finds who may know, follows their choices and hands each device to `SendWebPush`. It never throws: a failed notification never stops an order or a booking.
+- **Told at once**: orders (own store and marketplaces), bookings and hotel requests, visitors who ask the chatbot, form messages, new customers and reviews, parcels delivered/returned/lost, plan and wallet, websites and addresses, team changes, sign-in safety, and the platform's own sales for super admins.
+- **Everything else on the Home list** (low stock, a courier, calendar or marketplace that stopped) is compared every 10 minutes by `push:needs` (`App\Services\Push\NewNeeds`). The first look only learns what is already there.
+- **Limits**: a chat notifies once in 3 minutes; after 30 notifications in 10 minutes a person gets one "A lot is happening". Nobody is told about their own change.
+- **Turning it on**: a card on Home and Account settings → Notifications, once per device. Choices are in `push_choices`. An iPhone needs Studio on its Home Screen first (`public/studio.webmanifest`).
+- Needs the migration `2027_01_31_000001_create_push_choices`, the queue worker and the scheduler. Not tried yet with a real phone.

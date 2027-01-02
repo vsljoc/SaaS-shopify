@@ -8,6 +8,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Platform\Screens;
 use App\Services\AuditLog;
+use App\Services\Push\Alerts;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -17,7 +18,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class AuditTrail
 {
     /** Work in progress, or already listed elsewhere: the editor saves by itself, chats have their own history. */
-    private const QUIET = ['sites.editor.pages.update', 'sites.editor.theme', 'sites.editor.ai.*', 'sites.preview*', 'ai.playground.*', 'ai.inbox.*', 'verification.*', 'auth.*', 'logout', 'settings.two-step*', 'mcp.token', '*.check', '*.preview', '*.quote'];
+    private const QUIET = ['sites.editor.pages.update', 'sites.editor.theme', 'sites.editor.ai.*', 'sites.preview*', 'ai.playground.*', 'ai.inbox.*', 'verification.*', 'auth.*', 'logout', 'settings.two-step*', 'settings.push*', 'mcp.token', '*.check', '*.preview', '*.quote'];
 
     public function __construct(private readonly AuditLog $log) {}
 
@@ -39,7 +40,13 @@ final class AuditTrail
         $part = Str::headline(Str::afterLast($route, '.'));
         $what = is_string($status) && $status !== '' ? $status : ['Store' => 'Added', 'Update' => 'Changed', 'Destroy' => 'Deleted', 'Publish' => 'Published'][$part] ?? $part;
         $id = $request->route('tenantId');
-        $this->log->add($route, ($screen === null ? '' : Screens::label($screen).': ').$what, is_string($id) ? rescue(fn () => Tenant::query()->find($id), null, false) : null, $user);
+        $site = is_string($id) ? rescue(fn () => Tenant::query()->find($id), null, false) : null;
+        $this->log->add($route, ($screen === null ? '' : Screens::label($screen).': ').$what, $site, $user);
+        if ($site !== null) {
+            // The others who manage this site; whoever did it knows.
+            $path = $screen !== null && str_starts_with((string) Screens::route($screen), 'sites.') ? rescue(fn () => Alerts::path((string) Screens::route($screen), ['tenantId' => $site->getKey()]), null, false) : null;
+            Alerts::site($site, 'team', $user->name.' at '.$site->store_name, ($screen === null ? '' : Screens::label($screen).': ').$what, $path ?? Alerts::path('sites.index'), 'team-'.$site->getKey().'-'.$user->id, (int) $user->getKey());
+        }
 
         return $response;
     }

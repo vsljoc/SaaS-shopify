@@ -206,6 +206,8 @@ final class DripMails
         if (! (clone $log)->insertOrIgnore($row + ['email' => $user->email, 'subject' => mb_substr($this->fill($this->rules()['rules'][$rule]['subject'], $user, $words), 0, 250), 'created_at' => now()])) {
             return false;
         }
+        \App\Services\Push\Alerts::people([(int) $user->id], 'money', $this->fill($this->rules()['rules'][$rule]['subject'], $user, $words), 'Tap to see it.',
+            \App\Services\Push\Alerts::path(['home' => 'dashboard', 'wallet' => 'wallet.index'][self::RULES[$rule]['to']] ?? 'billing.index'), 'drip-'.$rule);
         try {
             $this->mail($user, $rule, $words, $mark);
         } catch (\Throwable $failure) {

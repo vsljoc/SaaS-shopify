@@ -23,6 +23,7 @@
     </div>
 
     <div class="stack">
+        @include('common.partials.push', ['ask' => true])
         @if ($needs !== [])
             <section class="panel" aria-label="What needs you">
                 <ul role="list" class="todo" data-more="{{ $show }}">

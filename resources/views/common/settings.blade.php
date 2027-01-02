@@ -25,7 +25,7 @@
         </div>
     </div>
 
-    <x-pages :of="['profile' => 'Profile', 'password' => 'Password', 'two-step' => 'Two-step sign-in']" />
+    <x-pages :of="['profile' => 'Profile', 'password' => 'Password', 'notifications' => 'Notifications', 'two-step' => 'Two-step sign-in']" />
     <div class="settings">
         <section data-page="profile" class="settings__row" aria-labelledby="s-profile">
             <div class="settings__label">
@@ -88,6 +88,7 @@
                 </form>
             </div>
         </section>
+        @include('common.partials.notifications')
         <div data-page="two-step" class="settings-two-step">@include('common.partials.two-step')</div>
     </div>
 @endsection

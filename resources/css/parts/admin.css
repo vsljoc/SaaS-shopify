@@ -309,3 +309,18 @@
 .make-form > * { margin: 0; }
 .make-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .connect-row .field, .connect-row .cal-fieldset { margin: 0; }
+
+/* Notifications: the card on Home and the choices in Account settings */
+.push-ask { display: grid; gap: 14px; padding: 20px; }
+.push-ask[hidden] { display: none; }
+.push-ask h2 { margin: 0 0 4px; font-size: 17px; }
+.push-ask p { margin: 0; }
+.push-ask [data-push-state]:empty { display: none; }
+.push-do { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.push-here { display: grid; gap: 12px; }
+.push-here p { margin: 0; }
+.push-kinds { margin-top: 24px; }
+.push-kinds fieldset { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
+.push-kinds legend { margin-bottom: 12px; }
+.push-kinds small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.push-kinds b { font-weight: 600; }

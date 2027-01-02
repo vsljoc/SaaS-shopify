@@ -82,6 +82,9 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
             'phone' => $validated['phone'] ?? null,
         ]);
+        if (($store = tenancy()->tenant) !== null) {
+            \App\Services\Push\Alerts::site((string) $store->getTenantKey(), 'customers', 'New customer at '.$store->store_name, $customer->name.' made an account.', \App\Services\Push\Alerts::path('sites.customers', ['tenantId' => $store->getTenantKey()]), 'customer-'.$store->getTenantKey().'-'.$customer->id);
+        }
 
         Auth::guard('storefront')->login($customer);
         $request->session()->regenerate();

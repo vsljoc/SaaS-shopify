@@ -155,6 +155,8 @@ final class LeadService
         ]);
 
         $this->notify($site, $form, $lead);
+        \App\Services\Push\Alerts::site($site, 'leads', 'New message at '.$site->store_name, trim(($lead->name ?: $lead->email).': '.($lead->message ?: $lead->form_title), ': '),
+            \App\Services\Push\Alerts::path('sites.leads.show', ['tenantId' => $site->getKey(), 'leadId' => $lead->id]), 'lead-'.$site->getKey().'-'.$lead->id);
 
         return $lead;
     }

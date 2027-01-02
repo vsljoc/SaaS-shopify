@@ -522,6 +522,11 @@ Route::middleware('central')->group(function () {
         });
         Route::get('/settings', [AccountSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings/profile', [AccountSettingsController::class, 'update'])->name('settings.profile');
+        // Notifications on this person's devices (App\Services\Push\Alerts).
+        Route::put('/settings/notifications', [\App\Http\Controllers\PushController::class, 'update'])->name('settings.notifications');
+        Route::post('/settings/push', [\App\Http\Controllers\PushController::class, 'store'])->middleware('throttle:20,1,push-on')->name('settings.push');
+        Route::delete('/settings/push', [\App\Http\Controllers\PushController::class, 'destroy'])->middleware('throttle:20,1,push-off')->name('settings.push.off');
+        Route::post('/settings/push/test', [\App\Http\Controllers\PushController::class, 'test'])->middleware('throttle:5,1,push-test')->name('settings.push.test');
         Route::put('/settings/password', [AccountSettingsController::class, 'password'])->name('settings.password');
         Route::post('/settings/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'begin'])->middleware('throttle:10,1')->name('settings.two-step');
         Route::put('/settings/two-step', [\App\Http\Controllers\Auth\TwoStepController::class, 'confirm'])->middleware('throttle:10,1')->name('settings.two-step.confirm');

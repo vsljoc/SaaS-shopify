@@ -271,6 +271,9 @@ final class WalletBilling
         // Assistants, monthly credits and other limits follow the new plan at once.
         $this->plans->sync($workspace);
         if ($new) {
+            $what = implode(', ', array_map(static fn (array $l): string => ($l['quantity'] > 1 ? $l['quantity'].' × ' : '').$l['name'], $quote['lines'])) ?: $quote['plan_name'];
+            \App\Services\Push\Alerts::people([(int) $owner->id], 'money', 'You bought '.$what, self::money($quote['total']).' from your wallet.', \App\Services\Push\Alerts::path('billing.index'), 'bought-'.$invoice->id);
+            \App\Services\Push\Alerts::platform('New sale: '.self::money($quote['total']), $owner->name.': '.$what, \App\Services\Push\Alerts::path('platform.plans.index'), 'sale-'.$invoice->id);
             $this->tellAboutServices($owner, $workspace, $quote['lines']);
         }
 
@@ -451,6 +454,12 @@ final class WalletBilling
     private function mail(User $owner, string $kind, object $sub, ?string $planName, int $price, ?CarbonImmutable $until = null): void
     {
         $name = (string) $this->db()->table('workspaces')->where('id', $sub->workspace_id)->value('name');
+        [$title, $body] = match ($kind) {
+            'renewed' => ['Your '.$planName.' plan is renewed', self::money($price).' from your wallet.'],
+            'failed' => ['Your '.$planName.' plan could not renew', 'Your wallet needs '.self::money($price).'. Add money to keep your plan.'],
+            default => ['Your '.$planName.' plan will not renew', 'It ends with the time you paid for. Choose a plan to go on.'],
+        };
+        \App\Services\Push\Alerts::people([(int) $owner->id], 'money', $title, $body, \App\Services\Push\Alerts::path($kind === 'failed' ? 'wallet.index' : 'billing.index'), 'renewal-'.$sub->id);
         Mail::to($owner->email)->queue(new BillingRenewalMail($kind, $name, (string) $planName, self::money($price),
             ($until ?? CarbonImmutable::parse($sub->period_ends_at))->toFormattedDateString(), app(ToolSwitches::class)->on('billing') ? route('billing.index', ['workspace' => $sub->workspace_id]) : null));
     }

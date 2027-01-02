@@ -208,6 +208,11 @@ class WebChats
                     $values['ai_typing_at'] = now();
                     AnswerWebChat::dispatch($id)->afterCommit();
                 }
+                // The first question of a chat, and later ones at most once in a while. A handover rings by itself.
+                if ($after === [] && Cache::add('push.question.'.$chat->id, 1, self::ALERT_GAP_MINUTES * 60)) {
+                    $after = [fn () => \App\Services\Push\Alerts::account($chat->workspace_id, 'questions', ($chat->visitor_name ?: 'A visitor').' asks your chatbot'.($d->name ? ' · '.$d->name : ''), $text,
+                        $this->hasPeople() ? \App\Services\Push\Alerts::path('ai.inbox.index', ['workspace' => $chat->workspace_id, 'chat' => $chat->id]) : '/dashboard', 'chat-'.$chat->id)];
+                }
             } else {
                 $this->offlineNote($d, $chat, $values);
                 if ($chat->status === 'closed') {

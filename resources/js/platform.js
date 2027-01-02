@@ -467,25 +467,43 @@
     showFields();
   }
 
-  /* ---------- Chat inbox: push notifications in this browser ---------- */
-  const pushBox = document.querySelector('[data-push]');
-  if (pushBox) {
+  /* ---------- Push notifications in this browser: settings, chat inbox, and the card on Home ---------- */
+  document.querySelectorAll('[data-push]').forEach((pushBox) => {
+    const ask = 'pushAsk' in pushBox.dataset, test = pushBox.querySelector('[data-push-test]'), later = pushBox.querySelector('[data-push-later]');
+    const keep = { get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* private window */ } } };
+    const putAway = 'push.later.' + pushBox.dataset.user;
     const stateText = pushBox.querySelector('[data-push-state]'), on = pushBox.querySelector('[data-push-on]'), off = pushBox.querySelector('[data-push-off]');
     const token = pushBox.dataset.csrf || '';
     const send = (method, body) => fetch(pushBox.dataset.subscribe, { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(body) });
     const keyBytes = (b64) => { const s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - b64.length % 4) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
-    const show = (text, sub) => { stateText.textContent = text; on.hidden = sub !== false; off.hidden = sub !== true; };
+    const show = (text, sub) => { stateText.textContent = text; on.hidden = sub !== false; off.hidden = sub !== true; if (test) test.hidden = sub !== true; };
     async function current() {
       const reg = await navigator.serviceWorker.getRegistration(pushBox.dataset.sw);
       return reg ? reg.pushManager.getSubscription() : null;
     }
     (async () => {
       if (!pushBox.dataset.key) { show('Notifications cannot be sent at the moment. Emails still work.', null); return; }
-      if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { show('This browser cannot show notifications from this address. Open the site over HTTPS to use them.', null); return; }
+      if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+        const phone = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
+        show(phone ? 'On an iPhone or iPad: tap Share, then “Add to Home Screen”. Open it from there and turn notifications on.' : 'This browser cannot show notifications from this address. Open the site over HTTPS to use them.', null);
+        if (ask && phone) pushBox.hidden = Number(keep.get(putAway) || 0) > Date.now();
+        return;
+      }
       if (Notification.permission === 'denied') { show('Notifications are blocked for this site in your browser settings.', null); return; }
       const sub = await current().catch(() => null);
+      // Somebody else may have signed in on this browser since: it belongs to whoever uses it now.
+      const mine = 'push.user', me = pushBox.dataset.user;
+      if (sub && me && keep.get(mine) !== me) { const r = await send('POST', sub.toJSON()).catch(() => null); if (r && r.ok) keep.set(mine, me); }
+      if (ask) { show('', !!sub); pushBox.hidden = !!sub || Number(keep.get(putAway) || 0) > Date.now(); return; }
       show(sub ? 'Notifications are on in this browser.' : 'Notifications are off in this browser.', !!sub);
     })();
+    if (later) later.addEventListener('click', () => { keep.set(putAway, String(Date.now() + 14 * 864e5)); pushBox.hidden = true; });
+    if (test) test.addEventListener('click', async () => {
+      test.disabled = true;
+      const r = await fetch(pushBox.dataset.test, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token } }).catch(() => null);
+      stateText.textContent = r && r.ok ? 'Sent. It shows up within a minute. If not, look at the notification settings of your phone or computer.' : 'The test could not be sent. Try again in a minute.';
+      test.disabled = false;
+    });
     on.addEventListener('click', async () => {
       on.disabled = true;
       try {
@@ -495,7 +513,9 @@
         const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(pushBox.dataset.key) });
         const response = await send('POST', sub.toJSON());
         if (!response.ok) { await sub.unsubscribe(); throw new Error('rejected'); }
+        if (pushBox.dataset.user) keep.set("push.user", pushBox.dataset.user);
         show('Notifications are on in this browser.', true);
+        if (later) later.hidden = true;
       } catch (_) { show('Notifications could not be turned on. Try again, or use another browser.', false); }
       finally { on.disabled = false; }
     });
@@ -508,7 +528,7 @@
       } catch (_) { show('Notifications could not be turned off. Try again.', true); }
       finally { off.disabled = false; }
     });
-  }
+  });
 
   /* ---------- Chat inbox ---------- */
   // New messages appear within a few seconds without a reload, and a half-written reply stays.

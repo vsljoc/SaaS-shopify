@@ -9,6 +9,7 @@ use App\Models\Tenant;
 use App\Models\Tenant\Order;
 use App\Models\User;
 use App\Support\Money;
+use App\Services\Push\Alerts;
 use App\Site\Sections\SectionView;
 use Throwable;
 
@@ -24,6 +25,9 @@ final class OrderNotices
     {
         try {
             $store = tenancy()->tenant;
+            if ($store instanceof Tenant) {
+                $this->push($store, $order);
+            }
             $to = $store instanceof Tenant ? $this->ownerEmail($store) : null;
             if ($to === null) {
                 return;
@@ -33,6 +37,19 @@ final class OrderNotices
         } catch (Throwable $e) {
             report($e);
         }
+    }
+
+    private function push(Tenant $store, Order $order): void
+    {
+        $total = Money::format($order->total_minor, (string) ($order->currency ?: 'INR'));
+        $name = (string) $store->store_name;
+        [$title, $body] = match (true) {
+            $order->status === Order::STATUS_CANCELLED => ['Paid after it was cancelled: '.$order->order_number, $total.' at '.$name.'. Please refund it.'],
+            $order->payment_status === Order::PAYMENT_PAID => ['New order at '.$name.': '.$total, $order->order_number.', paid'],
+            $order->payment_method === 'cod' => ['New order at '.$name.': '.$total, $order->order_number.', cash on delivery'],
+            default => ['New order at '.$name.': '.$total, $order->order_number.', not paid yet'],
+        };
+        Alerts::site($store, 'orders', $title, $body, Alerts::path('admin.orders.show', ['tenantId' => $store->getKey(), 'orderId' => $order->id]), 'order-'.$store->getKey().'-'.$order->id);
     }
 
     private function notice(Tenant $store, Order $order): NewOrder

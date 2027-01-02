@@ -65,6 +65,7 @@ final class GoogleSignIn
             }
             if ($user === null) {
                 $user = User::create(['name' => $who['name'], 'email' => $who['email'], 'password' => Str::password(40), 'role' => 'customer_owner']);
+                \App\Services\Push\Alerts::platform('New customer', $user->name.' made an account.', '/dashboard', 'signup-'.$user->id);
                 $user->forceFill(['google_id' => $who['sub'], 'email_verified_at' => now()])->save();
                 event(new Verified($user));
             }

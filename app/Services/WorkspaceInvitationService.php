@@ -99,7 +99,12 @@ class WorkspaceInvitationService
             throw ValidationException::withMessages(['invitation' => 'The team of '.$review['site']->store_name.' has no room for another person. Ask the owner to make room, then open this link again.']);
         }
 
-        return $this->invitations->accept($user, $token);
+        $joined = $this->invitations->accept($user, $token);
+        if ($joined && $review['site'] !== null) {
+            \App\Services\Push\Alerts::site($review['site'], 'team', $user->name.' joined your team', 'At '.$review['site']->store_name.'.', \App\Services\Push\Alerts::path('sites.team', ['tenantId' => $review['site']->getKey()]), 'joined-'.$user->id, (int) $user->id);
+        }
+
+        return $joined;
     }
 
     /**

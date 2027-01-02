@@ -194,6 +194,8 @@ Artisan::command('sites:publish-planned', fn () => $this->info(app(\App\Services
 Schedule::command('sites:publish-planned')->everyMinute()->withoutOverlapping();
 Artisan::command('domains:check', fn () => $this->info(app(\App\Services\SiteDomains::class)->checkAll().' addresses checked.'))->purpose('Look again at the addresses customers brought');
 Schedule::command('domains:check')->everyTenMinutes()->withoutOverlapping();
+Artisan::command('push:needs', fn () => $this->info(app(\App\Services\Push\NewNeeds::class)->run().' new things told.'))->purpose('Notify people of new things on their Home list');
+Schedule::command('push:needs')->everyTenMinutes()->withoutOverlapping();
 // Read by deploy/hosterdaddy/site-domains.sh, which makes the certificates.
 Artisan::command('domains:leading-here', function (): void {
     foreach (app(\App\Services\SiteDomains::class)->leadingHere() as $name) {

@@ -299,6 +299,7 @@ final class SiteLifecycle
 
     private function tell(Tenant $site, string $subject, array $lines, ?array $action = null): void
     {
+        \App\Services\Push\Alerts::people([(int) $site->owner_id], 'sites', $subject, (string) ($lines[0] ?? ''), \App\Services\Push\Alerts::path('sites.index'), 'site-'.$site->getKey());
         rescue(fn () => User::query()->find($site->owner_id)?->notify(new SiteNews($subject, $lines, $action)));
     }
 

@@ -92,7 +92,7 @@ final class ChatBookingTest extends CalendarTestCase
         Queue::fake();
         $chats = app(WebChats::class);
         $chats->send($this->deployment, $this->chat(), 'Can I book a call with you next week?', (string) Str::uuid());
-        Queue::assertNothingPushed();
+        Queue::assertNotPushed(\App\Jobs\AnswerWebChat::class);
         $offer = DB::table('ai_chat_messages')->where('chat_id', $this->chatId)->where('action', 'booking')->first();
         $this->assertSame(ChatBooking::OFFER, $offer->body);
         $state = $chats->state($this->deployment, $this->chat(), 0);

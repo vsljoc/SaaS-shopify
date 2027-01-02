@@ -275,6 +275,10 @@ final class ParcelWork
             'next_at' => $closed ? null : now()->addMinutes(S::every($state)), 'closed_at' => $closed ? ($parcel->closed_at ?? now()) : null, 'live' => in_array($state, [S::CANCELLED, S::LOST], true) ? null : $parcel->live])->save();
         if ($state !== $before) {
             $this->log->add($parcel, ParcelLog::ASKED, 'Now: '.S::label($state), $news->words, in_array($state, [S::UNDELIVERED, S::RETURNING, S::RETURNED, S::LOST], true) ? 'warn' : 'ok');
+            if (in_array($state, [S::DELIVERED, S::RETURNED, S::LOST], true)) {
+                \App\Services\Push\Alerts::site((string) $parcel->tenant_id, 'parcels', 'Parcel '.mb_strtolower(S::label($state)).': '.$parcel->reference, $parcel->courierLabel().($news->words !== '' ? ': '.$news->words : ''),
+                    \App\Services\Push\Alerts::path('admin.parcels.show', ['tenantId' => $parcel->tenant_id, 'parcel' => $parcel->id]), 'parcel-'.$parcel->id);
+            }
             $state === S::CANCELLED && $before === S::BOOKED && $this->feeBack($parcel);
             // What can't be settled now is done by the next run of parcels:follow.
             $closed && $parcel->isOurs() && rescue(fn () => $this->own->settle($parcel));

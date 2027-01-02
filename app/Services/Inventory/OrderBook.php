@@ -40,6 +40,11 @@ final class OrderBook
                 'number' => mb_substr($o['number'], 0, 100), 'status' => $o['status'], 'currency' => $o['currency'] ?: 'INR', 'ordered_at' => $o['ordered_at'],
                 'counted' => $channel->counting_from === null || $o['ordered_at']->greaterThanOrEqualTo($channel->counting_from),
             ]);
+            // The first look at a marketplace brings old orders; those are no news.
+            if ($new && $o['status'] === Order::OPEN && $o['ordered_at']->greaterThan(now()->subDay())) {
+                \App\Services\Push\Alerts::account($channel->workspace_id, 'orders', 'New order on '.$channel->name, $order->number.': '.implode(', ', array_slice(array_map(static fn (array $l): string => $l['quantity'].' × '.$l['title'], $o['lines']), 0, 3)),
+                    \App\Services\Push\Alerts::path('inventory.channels.show', $channel->id), 'market-'.$order->id);
+            }
             $lines = $order->lines()->get()->keyBy('external_id');
             // Lines this answer does not mention keep the state they had.
             $states = $lines->map(static fn (OrderLine $l): string => $l->cancelled >= $l->quantity ? Order::CANCELLED : $order->status)->all();

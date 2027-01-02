@@ -64,7 +64,7 @@ class StorefrontReviewService
         }
 
         try {
-            return $this->reviews->create([
+            $review = $this->reviews->create([
                 'product_id' => $productId,
                 'customer_id' => $customer->id,
                 'order_id' => $order->id,
@@ -73,6 +73,12 @@ class StorefrontReviewService
                 'body' => $data['body'] ?? null,
                 'is_verified_purchase' => true,
             ]);
+            if (($store = tenancy()->tenant) !== null) {
+                \App\Services\Push\Alerts::site((string) $store->getTenantKey(), 'customers', $data['rating'].' of 5 stars at '.$store->store_name, trim($customer->name.': '.(($data['title'] ?? null) ?: ($data['body'] ?? '')), ': '),
+                    \App\Services\Push\Alerts::path('admin.orders.show', ['tenantId' => $store->getTenantKey(), 'orderId' => $order->id]), 'review-'.$store->getTenantKey().'-'.$review->id);
+            }
+
+            return $review;
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages(['review' => "You've already reviewed this piece. Each piece can be reviewed once."]);
         }

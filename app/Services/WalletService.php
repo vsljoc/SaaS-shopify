@@ -155,6 +155,9 @@ final class WalletService
             $this->db()->table('wallet_deposits')->where('id', $deposit->id)->update(['status' => 'paid', 'provider_payment_id' => $result->paymentId, 'go' => null, 'updated_at' => now()]);
             $this->db()->table('wallet_ledger')->insert(['user_id' => $deposit->user_id, 'delta_minor' => $deposit->amount_minor,
                 'balance_after_minor' => $balance, 'source_type' => 'deposit', 'source_id' => $deposit->id, 'created_at' => now()]);
+            $money = \App\Support\Money::format((int) $deposit->amount_minor);
+            \App\Services\Push\Alerts::people([(int) $deposit->user_id], 'money', $money.' added to your wallet', 'You have '.\App\Support\Money::format($balance).' now.', \App\Services\Push\Alerts::path('wallet.index'), 'deposit-'.$deposit->id);
+            \App\Services\Push\Alerts::platform($money.' paid into a wallet', 'By a customer, with '.ucfirst($provider).'.', \App\Services\Push\Alerts::path('platform.wallet.index'), 'platform-deposit-'.$deposit->id);
         });
     }
 

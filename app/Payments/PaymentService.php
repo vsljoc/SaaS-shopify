@@ -231,16 +231,22 @@ class PaymentService
     /** The shopper gives up on paying: the order is cancelled and its stock goes back. */
     public function cancelUnpaid(Order $order, string $note = 'Cancelled before payment'): void
     {
-        DB::connection('tenant')->transaction(function () use ($order, $note): void {
+        $gone = DB::connection('tenant')->transaction(function () use ($order, $note): ?Order {
             $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
             if (! $locked->awaitsPayment() || $locked->status !== Order::STATUS_PENDING) {
-                return;
+                return null;
             }
             $locked->update(['status' => Order::STATUS_CANCELLED]);
             $locked->addStatusEntry(Order::STATUS_CANCELLED, $note);
             OrderPayment::query()->where('order_id', $locked->id)->where('status', OrderPayment::STATUS_CREATED)->update(['status' => OrderPayment::STATUS_CANCELLED]);
             $this->orders->restock($locked);
+
+            return $locked;
         });
+        if ($gone !== null && ($store = tenancy()->tenant) !== null) {
+            \App\Services\Push\Alerts::site((string) $store->getTenantKey(), 'orders', 'Order not paid: '.$gone->order_number, $note.', at '.$store->store_name.'. Its products are back in stock.',
+                \App\Services\Push\Alerts::path('admin.orders.show', ['tenantId' => $store->getTenantKey(), 'orderId' => $gone->id]), 'order-'.$store->getTenantKey().'-'.$gone->id);
+        }
     }
 
     /** Switches an unpaid online order to cash on delivery (when the store offers it). */

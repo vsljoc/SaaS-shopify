@@ -139,7 +139,7 @@ class HotelBookingService
     {
         abort_unless(self::isHotelSite($site) && $this->themes->isLive($site), 404);
 
-        return TenantScope::run($site, function () use ($data): HotelBooking {
+        $booking = TenantScope::run($site, function () use ($data): HotelBooking {
             $room = $this->hotels->room((int) $data['hotel_room_type_id']);
             abort_unless($room->active && $room->location->active, 404);
             $dates = $this->dates($data['check_in'], $data['check_out']);
@@ -159,6 +159,10 @@ class HotelBookingService
                 'status' => 'pending',
             ]);
         });
+        \App\Services\Push\Alerts::site($site, 'bookings', 'Booking request for '.$site->store_name, $booking->guest_name.', '.$data['check_in'].' to '.$data['check_out'].', '.$data['guests'].' '.Str::plural('guest', (int) $data['guests']),
+            \App\Services\Push\Alerts::path('sites.hotels.index', ['tenantId' => $site->getKey()]), 'hotel-'.$site->getKey().'-'.$booking->id);
+
+        return $booking;
     }
 
     /** Search is scoped to the active tenant and checks every stay night. */

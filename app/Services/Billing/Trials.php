@@ -115,6 +115,7 @@ final class Trials
             return $this->db()->table('billing_subscriptions')->where('id', $id)->first();
         });
         app(AiPlans::class)->sync($workspace);
+        \App\Services\Push\Alerts::platform('Free trial started', $user->name.' tries a plan until '.\Illuminate\Support\Carbon::parse($sub->period_ends_at)->format('j M').'.', \App\Services\Push\Alerts::path('platform.plans.index'), 'trial-'.$sub->id);
 
         return $sub;
     }
