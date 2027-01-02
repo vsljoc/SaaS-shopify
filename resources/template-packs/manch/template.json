@@ -1,0 +1,870 @@
+{
+  "format": 1,
+  "key": "manch",
+  "kind": "dynamic_website",
+  "name": "Manch",
+  "description": "A keynote speaker and coach in white, black and signal orange: one big sentence, talks to choose from, numbers that count up, a film, dates on the road and a form for your event.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#f2f2f0",
+    "ink": "#111111",
+    "accent": "#d63c00"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 57,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Farhan Ali | Speaker and coach",
+        "seo_description": "Talks about work, for people who have to go back to it on Monday.",
+        "sections": [
+          {
+            "id": "manch-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your team has heard enough slides",
+              "text": "I am Farhan Ali. I talk for forty minutes about work, without one. Then I stay and answer.",
+              "image": "asset:stage",
+              "layout": "split",
+              "button_label": "Book me for an event",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "button2_label": "See the talks",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#talks"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "manch-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "manch-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "310",
+                  "text": "talks given",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "manch-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "19",
+                  "text": "cities last year",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "manch-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "40",
+                  "text": "minutes, and not one more",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "manch-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "0",
+                  "text": "slides",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "manch-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three talks",
+              "text": "Choose one. I change a third of it for your room.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "talks"
+            },
+            "blocks": [
+              {
+                "id": "manch-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The meeting that could not end",
+                  "subtitle": "",
+                  "text": "How teams decide, and why they pretend they have not.",
+                  "points": "40 minutes\nFor managers\nWith one exercise",
+                  "button_label": "Ask for this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "The meeting that could not end",
+                  "price": ""
+                }
+              },
+              {
+                "id": "manch-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Say it on Tuesday",
+                  "subtitle": "",
+                  "text": "Bad news early, in plain words.",
+                  "points": "40 minutes\nFor everybody\nNo role play, I promise",
+                  "button_label": "Ask for this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "Say it on Tuesday",
+                  "price": ""
+                }
+              },
+              {
+                "id": "manch-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Nobody reads the handbook",
+                  "subtitle": "",
+                  "text": "What people copy is what you do at 6 pm.",
+                  "points": "30 minutes\nFor founders\nA little uncomfortable",
+                  "button_label": "Ask for this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "Nobody reads the handbook",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "manch-04",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "See one before you ask",
+              "text": "Paste a link to one of your talks.",
+              "url": "",
+              "poster": "asset:crowd",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "manch-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:bridge",
+              "heading": "I was the worst speaker in my company",
+              "body": "<p>They gave me the microphone as a punishment. I read nineteen slides with my back to the room.</p><p>A cleaner told me afterwards, “You know it, so why do you read it?” That is my whole method.</p>",
+              "button_label": "About me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#111111"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ff8a5c"
+              }
+            }
+          },
+          {
+            "id": "manch-06",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:notes",
+              "heading": "Coaching, for one person at a time",
+              "body": "<p>Six meetings over three months. We rehearse the conversation you are avoiding.</p><p>I take four people a season. I will say so if I am not the right one.</p>",
+              "button_label": "Ask about coaching",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "coaching"
+            },
+            "blocks": []
+          },
+          {
+            "id": "manch-07",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "On the road",
+              "text": "Open evenings. The rest are for companies.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "road"
+            },
+            "blocks": [
+              {
+                "id": "manch-07-1",
+                "type": "entry",
+                "settings": {
+                  "date": "20 February",
+                  "title": "Pune",
+                  "text": "A college hall, free",
+                  "tag": "Open",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "manch-07-2",
+                "type": "entry",
+                "settings": {
+                  "date": "6 March",
+                  "title": "Chennai",
+                  "text": "With a Tamil interpreter",
+                  "tag": "Open",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "manch-07-3",
+                "type": "entry",
+                "settings": {
+                  "date": "21 March",
+                  "title": "Guwahati",
+                  "text": "First time there. Tell me where to eat.",
+                  "tag": "Open",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "manch-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the back row",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "manch-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He finished two minutes early. I have never seen that.",
+                  "name": "Sample organiser",
+                  "role": "Annual day",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "manch-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "We had the difficult meeting the next morning.",
+                  "name": "Sample manager",
+                  "role": "Say it on Tuesday",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "manch-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "For organisers",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "manch-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "What do you need?",
+                  "answer": "A microphone, water, and people sitting close."
+                }
+              },
+              {
+                "id": "manch-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "What does it cost?",
+                  "answer": "From ₹80,000 and travel. Schools pay what they can."
+                }
+              },
+              {
+                "id": "manch-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Hindi or English?",
+                  "answer": "Either, or the mixture we all speak."
+                }
+              },
+              {
+                "id": "manch-09-4",
+                "type": "question",
+                "settings": {
+                  "question": "How early should we ask?",
+                  "answer": "Two months. Sometimes two weeks is fine."
+                }
+              }
+            ]
+          },
+          {
+            "id": "manch-10",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hallmic",
+              "heading": "The microphone is already on",
+              "text": "Tell me the date and the room.",
+              "button_label": "Book me",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book me",
+        "seo_title": "Book me | Farhan Ali",
+        "seo_description": "For an event or for coaching.",
+        "sections": [
+          {
+            "id": "manch-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me about the room",
+              "text": "The date, the city, and what you wish people would say to each other.",
+              "email": "hello@manch.example",
+              "phone": "+91 98765 43210",
+              "address": "Farhan Ali\nIndiranagar\nBengaluru 560038",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560038"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The meeting that could not end\nSay it on Tuesday\nNobody reads the handbook\nCoaching for one person\nI am not sure",
+              "form_choice_label": "Which talk?",
+              "form_choices2": "Under 50 people\n50 to 300\nMore than 300",
+              "form_choice2_label": "How many people?",
+              "form_date": true,
+              "form_date_label": "Date of the event",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it",
+              "success_text": "Thank you. I answer within two days, with a yes, a no or a question.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Farhan Ali",
+        "seo_description": "Fourteen years in a company that made lifts.",
+        "sections": [
+          {
+            "id": "manch-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:stairs",
+              "heading": "I sold lifts",
+              "body": "<p>Fourteen years of going up and down with strangers (this is a sample story). You learn to say something useful in twenty seconds.</p><p>Now I have forty minutes. It still feels generous.</p>",
+              "button_label": "Book me",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "manch-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "House style",
+              "body": "<p>No slides.</p><p>No shouting “good morning” twice.</p><p>I stay until the chairs are stacked.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Farhan Ali",
+        "description": "Names, numbers and press mentions on this page are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#f2f2f0",
+          "ink": "#111111",
+          "accent": "#d63c00"
+        },
+        "heading_font": "montserrat",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 4,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Talks",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#talks"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Coaching",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#coaching"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "On the road",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#road"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Book me",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Farhan Ali",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Book me",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Farhan Ali",
+            "text": "Names, numbers and press mentions on this page are samples.",
+            "email": "hello@manch.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Indiranagar\nBengaluru 560038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, we are planning an event",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Talks",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#talks"
+                },
+                "label_2": "On the road",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#road"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "stage": {
+        "path": "assets/stage-1600.webp",
+        "widths": {
+          "400": "assets/stage-400.webp",
+          "800": "assets/stage-800.webp",
+          "1200": "assets/stage-1200.webp",
+          "1600": "assets/stage-1600.webp"
+        },
+        "alt": "A microphone in a hall full of people",
+        "mime": "image/webp",
+        "name": "stage.webp",
+        "bytes": 113632,
+        "width": 1600,
+        "height": 1400
+      },
+      "crowd": {
+        "path": "assets/crowd-1600.webp",
+        "widths": {
+          "400": "assets/crowd-400.webp",
+          "800": "assets/crowd-800.webp",
+          "1200": "assets/crowd-1200.webp",
+          "1600": "assets/crowd-1600.webp"
+        },
+        "alt": "The audience from the front row",
+        "mime": "image/webp",
+        "name": "crowd.webp",
+        "bytes": 204130,
+        "width": 1600,
+        "height": 1100
+      },
+      "stairs": {
+        "path": "assets/stairs-1600.webp",
+        "widths": {
+          "400": "assets/stairs-400.webp",
+          "800": "assets/stairs-800.webp",
+          "1200": "assets/stairs-1200.webp",
+          "1600": "assets/stairs-1600.webp"
+        },
+        "alt": "A lecture hall",
+        "mime": "image/webp",
+        "name": "stairs.webp",
+        "bytes": 414084,
+        "width": 1600,
+        "height": 1100
+      },
+      "bridge": {
+        "path": "assets/bridge-1600.webp",
+        "widths": {
+          "400": "assets/bridge-400.webp",
+          "800": "assets/bridge-800.webp",
+          "1200": "assets/bridge-1200.webp",
+          "1600": "assets/bridge-1600.webp"
+        },
+        "alt": "A person walking, in silhouette",
+        "mime": "image/webp",
+        "name": "bridge.webp",
+        "bytes": 62090,
+        "width": 1600,
+        "height": 1100
+      },
+      "hallmic": {
+        "path": "assets/hallmic-1600.webp",
+        "widths": {
+          "400": "assets/hallmic-400.webp",
+          "800": "assets/hallmic-800.webp",
+          "1200": "assets/hallmic-1200.webp",
+          "1600": "assets/hallmic-1600.webp"
+        },
+        "alt": "A steel microphone in the dark",
+        "mime": "image/webp",
+        "name": "hallmic.webp",
+        "bytes": 30074,
+        "width": 1600,
+        "height": 1100
+      },
+      "notes": {
+        "path": "assets/notes-1600.webp",
+        "widths": {
+          "400": "assets/notes-400.webp",
+          "800": "assets/notes-800.webp",
+          "1200": "assets/notes-1200.webp",
+          "1600": "assets/notes-1600.webp"
+        },
+        "alt": "A person writing notes at a table",
+        "mime": "image/webp",
+        "name": "notes.webp",
+        "bytes": 90034,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
