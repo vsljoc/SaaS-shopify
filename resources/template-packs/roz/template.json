@@ -1,0 +1,972 @@
+{
+  "format": 1,
+  "key": "roz",
+  "kind": "dynamic_website",
+  "name": "Roz",
+  "description": "A home-style tiffin service in steel blue: this week’s lunches day by day, plans by the week or month, how to pause, who cooks, the areas covered and a form to start on Monday.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f4f8fc",
+    "surface": "#dde8f4",
+    "ink": "#14243a",
+    "accent": "#1c53ab"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 81,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Roz | Home-style tiffin, Pune",
+        "seo_description": "Lunch like home, at your door by 12.45.",
+        "sections": [
+          {
+            "id": "roz-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your mother would ask if you ate",
+              "text": "Two sabzi, dal, rice, four rotis. At your door by 12.45, every working day.",
+              "image": "asset:veg",
+              "layout": "split",
+              "button_label": "See this week",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#week"
+              },
+              "button2_label": "See the plans",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#plans"
+              },
+              "height": 560,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "roz-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:palak",
+              "heading": "It smells like Thursday",
+              "body": "<p>Spinach, washed four times. Cooked at nine, packed at eleven, at your gate before one.</p><p>If you hate spinach, tell us. Thursday will be different for you.</p>",
+              "button_label": "See the plans",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#plans"
+              },
+              "image_side": "left",
+              "ratio": "square",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "roz-03",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "This week",
+              "text": "Change it every Sunday night. People plan their week around it.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "week"
+            },
+            "blocks": [
+              {
+                "id": "roz-03-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday",
+                  "title": "Bhindi, dal, rice, roti",
+                  "text": "Carrot koshimbir",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "roz-03-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday",
+                  "title": "Rajma, jeera rice",
+                  "text": "Curd, and roti if you insist",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "roz-03-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday",
+                  "title": "Aloo gobi, kadhi",
+                  "text": "The quiet favourite",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "roz-03-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Thursday",
+                  "title": "Palak paneer, dal",
+                  "text": "A sweet, because it is nearly Friday",
+                  "tag": "Sweet day",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "roz-03-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday",
+                  "title": "Chole, rice, roti",
+                  "text": "Egg curry if you said yes to eggs",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "roz-03-6",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday",
+                  "title": "Khichdi, papad, pickle",
+                  "text": "For half a day’s work",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "roz-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Plans",
+              "text": "Pause any day before 9 pm. We add it at the end.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "plans"
+            },
+            "blocks": [
+              {
+                "id": "roz-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A week",
+                  "subtitle": "6 lunches",
+                  "text": "",
+                  "points": "One tiffin a day\nVeg or with egg\nDelivery included",
+                  "button_label": "Start with this",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "A week",
+                  "price": "₹720"
+                }
+              },
+              {
+                "id": "roz-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "A month",
+                  "subtitle": "26 lunches",
+                  "text": "",
+                  "points": "₹110 a day\nPause up to 8 days\nA sweet on Thursdays",
+                  "button_label": "Start with this",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "A month",
+                  "price": "₹2,860"
+                }
+              },
+              {
+                "id": "roz-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Lunch and dinner",
+                  "subtitle": "26 days, two tiffins",
+                  "text": "",
+                  "points": "Dinner by 8.15\nPause either one\nFor people who cannot cook",
+                  "button_label": "Start with this",
+                  "link": {
+                    "kind": "page",
+                    "page": "start",
+                    "url": null
+                  },
+                  "about": "Lunch and dinner",
+                  "price": "₹5,200"
+                }
+              }
+            ]
+          },
+          {
+            "id": "roz-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it works",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "roz-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. Tell us where",
+                  "subtitle": "",
+                  "text": "And which gate the watchman opens.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "roz-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. Try one tiffin",
+                  "subtitle": "",
+                  "text": "₹130. If you do not like it, we part as friends.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "roz-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. Steel in, steel out",
+                  "subtitle": "",
+                  "text": "Leave yesterday’s box at the door. We bring today’s.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "roz-06",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Where we come",
+              "text": "Before 12.45. Write to us if you are one lane outside.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "areas"
+            },
+            "blocks": [
+              {
+                "id": "roz-06-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "West",
+                  "subtitle": "",
+                  "text": "Kothrud, Karve Nagar, Warje.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "roz-06-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Centre",
+                  "subtitle": "",
+                  "text": "Deccan, Shivajinagar, Sadashiv Peth.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "roz-06-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "IT side",
+                  "subtitle": "",
+                  "text": "Baner, Balewadi, Hinjewadi phase 1.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "roz-07",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the other side of the door",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "roz-07-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I stopped ordering pizza on Wednesdays. I did not plan to.",
+                  "name": "Sample customer",
+                  "role": "A month",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "roz-07-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My roommate eats half. We now order two.",
+                  "name": "Sample customer",
+                  "role": "Lunch and dinner",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "roz-07-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I paused for my sister’s wedding. They did not forget, and did not charge.",
+                  "name": "Sample customer",
+                  "role": "A month",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "roz-08",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "roz-08-1",
+                "type": "question",
+                "settings": {
+                  "question": "How do I pause?",
+                  "answer": "Send a message before 9 pm. Say the date. That is all."
+                }
+              },
+              {
+                "id": "roz-08-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is it very oily?",
+                  "answer": "No. It is cooked for people who eat it every day."
+                }
+              },
+              {
+                "id": "roz-08-3",
+                "type": "question",
+                "settings": {
+                  "question": "Jain food?",
+                  "answer": "Yes, tell us when you start."
+                }
+              },
+              {
+                "id": "roz-08-4",
+                "type": "question",
+                "settings": {
+                  "question": "What if I do not like something?",
+                  "answer": "Tell us three things you hate. You will get something else on those days."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "start",
+        "title": "Start",
+        "seo_title": "Start | Roz",
+        "seo_description": "One tiffin to try, or straight to a plan.",
+        "sections": [
+          {
+            "id": "roz-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Start on Monday",
+              "text": "We call once, to ask about the gate and the chilli.",
+              "email": "hello@roz.example",
+              "phone": "+91 98765 43210",
+              "address": "Roz\nKothrud\nPune 411038",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411038"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "One to try\nA week\nA month\nLunch and dinner",
+              "form_choice_label": "Which plan?",
+              "form_choices2": "Only veg\nVeg and egg\nJain",
+              "form_choice2_label": "What do you eat?",
+              "form_date": true,
+              "form_date_label": "From which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Start",
+              "success_text": "Thank you. We will call you this evening.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "roz-10",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three things to put in the message",
+              "body": "<p>Your address and the nearest landmark.</p><p>How spicy: child, normal, or Kolhapur.</p><p>Three things you do not eat.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "kitchen",
+        "title": "The kitchen",
+        "seo_title": "The kitchen | Roz",
+        "seo_description": "Three women, two stoves, one list.",
+        "sections": [
+          {
+            "id": "roz-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:board",
+              "heading": "Three sisters-in-law and a list",
+              "body": "<p>Sunanda, Meera and Asha (sample names) cook for two hundred people before eleven. The list on the wall says who hates brinjal.</p><p>They eat the same food, at the same time as you.</p>",
+              "button_label": "See this week",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#week"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "roz-12",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "Before eleven",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "roz-12-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dal",
+                  "caption": "Lentils, by the sack",
+                  "category": ""
+                }
+              },
+              {
+                "id": "roz-12-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:spice",
+                  "caption": "Haldi, ground here",
+                  "category": ""
+                }
+              },
+              {
+                "id": "roz-12-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:table",
+                  "caption": "The shelf, at five",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Roz",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f4f8fc",
+          "surface": "#dde8f4",
+          "ink": "#14243a",
+          "accent": "#1c53ab"
+        },
+        "heading_font": "poppins",
+        "body_font": "mukta",
+        "base_size": 17,
+        "radius": 12,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "This week",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#week"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Plans",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#plans"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "How it works",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Start",
+            "link": {
+              "kind": "page",
+              "page": "start",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The kitchen",
+            "link": {
+              "kind": "page",
+              "page": "kitchen",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Roz",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Start on Monday",
+            "cta_link": {
+              "kind": "page",
+              "page": "start",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Roz",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@roz.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Kothrud\nPune 411038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to start the tiffin",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "This week",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#week"
+                },
+                "label_2": "Areas",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#areas"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "veg": {
+        "path": "assets/veg-1600.webp",
+        "widths": {
+          "400": "assets/veg-400.webp",
+          "800": "assets/veg-800.webp",
+          "1200": "assets/veg-1200.webp",
+          "1600": "assets/veg-1600.webp"
+        },
+        "alt": "Vegetables and a knife on a chopping board",
+        "mime": "image/webp",
+        "name": "veg.webp",
+        "bytes": 219308,
+        "width": 1600,
+        "height": 1200
+      },
+      "palak": {
+        "path": "assets/palak-1200.webp",
+        "widths": {
+          "400": "assets/palak-400.webp",
+          "800": "assets/palak-800.webp",
+          "1200": "assets/palak-1200.webp"
+        },
+        "alt": "Spinach cooking in a pan",
+        "mime": "image/webp",
+        "name": "palak.webp",
+        "bytes": 190416,
+        "width": 1200,
+        "height": 1200
+      },
+      "spice": {
+        "path": "assets/spice-1600.webp",
+        "widths": {
+          "400": "assets/spice-400.webp",
+          "800": "assets/spice-800.webp",
+          "1200": "assets/spice-1200.webp",
+          "1600": "assets/spice-1600.webp"
+        },
+        "alt": "Turmeric being ground",
+        "mime": "image/webp",
+        "name": "spice.webp",
+        "bytes": 232644,
+        "width": 1600,
+        "height": 1100
+      },
+      "board": {
+        "path": "assets/board-1600.webp",
+        "widths": {
+          "400": "assets/board-400.webp",
+          "800": "assets/board-800.webp",
+          "1200": "assets/board-1200.webp",
+          "1600": "assets/board-1600.webp"
+        },
+        "alt": "Spices and a wooden spoon",
+        "mime": "image/webp",
+        "name": "board.webp",
+        "bytes": 262146,
+        "width": 1600,
+        "height": 1100
+      },
+      "dal": {
+        "path": "assets/dal-1600.webp",
+        "widths": {
+          "400": "assets/dal-400.webp",
+          "800": "assets/dal-800.webp",
+          "1200": "assets/dal-1200.webp",
+          "1600": "assets/dal-1600.webp"
+        },
+        "alt": "Sacks of lentils and spices",
+        "mime": "image/webp",
+        "name": "dal.webp",
+        "bytes": 269322,
+        "width": 1600,
+        "height": 1100
+      },
+      "table": {
+        "path": "assets/table-1600.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp",
+          "1600": "assets/table-1600.webp"
+        },
+        "alt": "Jars and bowls on a kitchen table",
+        "mime": "image/webp",
+        "name": "table.webp",
+        "bytes": 176812,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
