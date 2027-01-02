@@ -1,0 +1,858 @@
+{
+  "format": 1,
+  "key": "vyapaar-ank",
+  "kind": "dynamic_website",
+  "name": "Vyapaar Ank",
+  "description": "A business numerologist in navy and lime: company and brand names, launch dates and partners, three open packages, a clear process and a form that asks what you are starting.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#eef2f7",
+    "ink": "#0c1b33",
+    "accent": "#1d4ed8"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 39,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Vyapaar Ank | Business numerology in Mumbai",
+        "seo_description": "Company names, launch dates and partnerships, explained on one page.",
+        "sections": [
+          {
+            "id": "vyapa-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "You will say this name ten thousand times. Check it once",
+              "text": "We look at company names, launch dates and partners, and give you one clear page before you print the cards.",
+              "image": "asset:card",
+              "layout": "split",
+              "button_label": "Tell us what you are starting",
+              "button_link": {
+                "kind": "page",
+                "page": "brief",
+                "url": null
+              },
+              "button2_label": "See the packages",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#packages"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0c1b33"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#c8f04a"
+              }
+            }
+          },
+          {
+            "id": "vyapa-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three questions founders bring",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "services"
+            },
+            "blocks": [
+              {
+                "id": "vyapa-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:name",
+                  "title": "Is this the right name?",
+                  "subtitle": "",
+                  "text": "We add it up, say it aloud, and read it in three Indian languages.",
+                  "points": "",
+                  "button_label": "Check a name",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "A company or brand name",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vyapa-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:date",
+                  "title": "When do we open?",
+                  "subtitle": "",
+                  "text": "Three dates that suit you, your partner and your landlord.",
+                  "points": "",
+                  "button_label": "Find a date",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "A date to open or launch",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vyapa-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:partners",
+                  "title": "Are we good together?",
+                  "subtitle": "",
+                  "text": "Where two partners agree, and where you need it in writing.",
+                  "points": "",
+                  "button_label": "Look at us two",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "A partnership",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "vyapa-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Packages",
+              "text": "GST is extra. No monthly plans.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "packages"
+            },
+            "blocks": [
+              {
+                "id": "vyapa-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Name check",
+                  "subtitle": "One name, two days",
+                  "text": "",
+                  "points": "Number of the name\nHow it sounds in three languages\nKeep, change or drop, with the reason",
+                  "button_label": "Start here",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "Name check",
+                  "price": "₹5,000"
+                }
+              },
+              {
+                "id": "vyapa-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "New business",
+                  "subtitle": "Ten days",
+                  "text": "",
+                  "points": "Eight names, then three\nA launch date and two spare ones\nA call with all partners",
+                  "button_label": "Start here",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "New business",
+                  "price": "₹18,000"
+                }
+              },
+              {
+                "id": "vyapa-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "New brand",
+                  "subtitle": "Three weeks",
+                  "text": "",
+                  "points": "Everything in New business\nProduct names, up to five\nNotes for your designer on colour",
+                  "button_label": "Start here",
+                  "link": {
+                    "kind": "page",
+                    "page": "brief",
+                    "url": null
+                  },
+                  "about": "New brand",
+                  "price": "₹45,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "vyapa-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Process",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "process"
+            },
+            "blocks": [
+              {
+                "id": "vyapa-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Step 1",
+                  "title": "A call, twenty minutes, free",
+                  "text": "You talk. We ask who the customer is.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vyapa-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Step 2",
+                  "title": "A price and a date, in writing",
+                  "text": "Before any work begins.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vyapa-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Step 3",
+                  "title": "The page",
+                  "text": "One page, in words your accountant could read.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vyapa-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Step 4",
+                  "title": "The call after",
+                  "text": "For the partner who was not convinced.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "vyapa-05",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What this is not",
+              "body": "<p>It is not market research, and it is not legal advice. Please also search the trademark register and the company register before you fall in love with a name.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0c1b33"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#c8f04a"
+              }
+            }
+          },
+          {
+            "id": "vyapa-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you call",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "vyapa-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you guarantee sales?",
+                  "answer": "No. Nobody can. A good product and a clear name help."
+                }
+              },
+              {
+                "id": "vyapa-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "We already have a name on the door",
+                  "answer": "Then we begin with what it does well. Most names stay."
+                }
+              },
+              {
+                "id": "vyapa-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Will you keep it secret?",
+                  "answer": "Yes. We sign your agreement if you have one."
+                }
+              }
+            ]
+          },
+          {
+            "id": "vyapa-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "Before the cards are printed",
+              "text": "Twenty minutes on the phone. It costs nothing.",
+              "button_label": "Talk to us",
+              "button_link": {
+                "kind": "page",
+                "page": "brief",
+                "url": null
+              },
+              "overlay": 40,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "left",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "brief",
+        "title": "Talk to us",
+        "seo_title": "Talk to us | Vyapaar Ank",
+        "seo_description": "Tell us what you are starting.",
+        "sections": [
+          {
+            "id": "vyapa-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell us what you are starting",
+              "text": "The name or names you have in mind, who the partners are, and when you hope to open.",
+              "email": "hello@vyapaar-ank.example",
+              "phone": "+91 98765 43210",
+              "address": "Vyapaar Ank\nBandra Kurla Complex\nMumbai 400051",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Mumbai+400051"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "A company or brand name\nA date to open or launch\nA partnership\nName check\nNew business\nNew brand",
+              "form_choice_label": "What do you need?",
+              "form_choices2": "This month\nIn three months\nJust thinking",
+              "form_choice2_label": "When?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a call",
+              "success_text": "Thank you. We will call on the next working day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "vyapa-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Vyapaar Ank",
+        "seo_description": "Two people, one from a bank.",
+        "sections": [
+          {
+            "id": "vyapa-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "One of us read balance sheets for a living",
+              "body": "<p>Sample names: Farah Contractor lent money to small companies for fourteen years. Dinesh Rao has read numbers of the other kind since school.</p><p>Together we are hard to impress and easy to talk to.</p>",
+              "button_label": "Talk to us",
+              "button_link": {
+                "kind": "page",
+                "page": "brief",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "vyapa-11",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "House rules",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "vyapa-11-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One page",
+                  "subtitle": "",
+                  "text": "If it needs two, we have not understood it.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vyapa-11-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One price",
+                  "subtitle": "",
+                  "text": "Told first. It does not grow.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vyapa-11-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One honest no",
+                  "subtitle": "",
+                  "text": "If the name is bad for other reasons, we say that too.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Vyapaar Ank",
+        "description": "Names and dates for businesses. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#eef2f7",
+          "ink": "#0c1b33",
+          "accent": "#1d4ed8"
+        },
+        "heading_font": "ibm-plex-sans",
+        "body_font": "ibm-plex-sans",
+        "base_size": 17,
+        "radius": 4,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Services",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#services"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Packages",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#packages"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Process",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#process"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Talk to us",
+            "link": {
+              "kind": "page",
+              "page": "brief",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Vyapaar Ank",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Talk to us",
+            "cta_link": {
+              "kind": "page",
+              "page": "brief",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Vyapaar Ank",
+            "text": "Names and dates for businesses. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@vyapaar-ank.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Bandra Kurla Complex\nMumbai 400051",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I am starting a business",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Services",
+                "label_1": "Names",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#services"
+                },
+                "label_2": "Packages",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#packages"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "facebook",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.facebook.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "card": {
+        "path": "assets/card-1600.webp",
+        "widths": {
+          "400": "assets/card-400.webp",
+          "800": "assets/card-800.webp",
+          "1200": "assets/card-1200.webp",
+          "1600": "assets/card-1600.webp"
+        },
+        "alt": "A leather notebook",
+        "mime": "image/webp",
+        "name": "card.webp",
+        "bytes": 75030,
+        "width": 1600,
+        "height": 1400
+      },
+      "name": {
+        "path": "assets/name-1200.webp",
+        "widths": {
+          "400": "assets/name-400.webp",
+          "800": "assets/name-800.webp",
+          "1200": "assets/name-1200.webp"
+        },
+        "alt": "A name with a number under every letter",
+        "mime": "image/webp",
+        "name": "name.webp",
+        "bytes": 11494,
+        "width": 1200,
+        "height": 900
+      },
+      "date": {
+        "path": "assets/date-1200.webp",
+        "widths": {
+          "400": "assets/date-400.webp",
+          "800": "assets/date-800.webp",
+          "1200": "assets/date-1200.webp"
+        },
+        "alt": "An old clock with golden hands",
+        "mime": "image/webp",
+        "name": "date.webp",
+        "bytes": 162364,
+        "width": 1200,
+        "height": 900
+      },
+      "partners": {
+        "path": "assets/partners-1200.webp",
+        "widths": {
+          "400": "assets/partners-400.webp",
+          "800": "assets/partners-800.webp",
+          "1200": "assets/partners-1200.webp"
+        },
+        "alt": "Two circles that overlap, with the numbers three, six and nine",
+        "mime": "image/webp",
+        "name": "partners.webp",
+        "bytes": 12426,
+        "width": 1200,
+        "height": 900
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "A desk with papers and a calculator",
+        "mime": "image/webp",
+        "name": "desk.webp",
+        "bytes": 115500,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
