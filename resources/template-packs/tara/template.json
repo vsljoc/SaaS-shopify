@@ -1,0 +1,947 @@
+{
+  "format": 1,
+  "key": "tara",
+  "kind": "dynamic_website",
+  "name": "Tara",
+  "description": "A modern astrologer’s own site in ivory, rose and aubergine: a warm hello, online sessions that fill in the form, a year on one page, moon notes by letter, Instagram pictures and honest answers.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffaf8",
+    "surface": "#f6e7e3",
+    "ink": "#35202e",
+    "accent": "#96425a"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 63,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Tara Sehgal | Astrologer",
+        "seo_description": "Online birth chart sessions, calm and in plain words.",
+        "sections": [
+          {
+            "id": "tara-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your chart is not a warning",
+              "text": "I am Tara. I read birth charts online, in plain words, for people who have a decision to make and a group chat full of opinions.",
+              "image": "asset:dusk",
+              "layout": "split",
+              "button_label": "Book a session",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "button2_label": "How does it go?",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#how"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#f6e7e3",
+                  "to": "#ecd3d6",
+                  "angle": 135,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "tara-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:cup",
+              "heading": "Hi, I am",
+              "body": "<p>I worked in HR for nine years. I have heard every version of “I am fine”.</p><p>Now I read charts at a kitchen table in Delhi, on video, with a dog who joins most calls.</p>",
+              "button_label": "More about me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "signature": "Tara",
+              "signature_font": "dancing-script"
+            },
+            "blocks": []
+          },
+          {
+            "id": "tara-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sessions",
+              "text": "Everything is on video. You keep the recording.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sessions"
+            },
+            "blocks": [
+              {
+                "id": "tara-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:note",
+                  "title": "The whole chart",
+                  "subtitle": "75 minutes",
+                  "text": "What you are good at, what tires you, and what this year is asking.",
+                  "points": "",
+                  "button_label": "Book this",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "The whole chart",
+                  "price": "₹4,500"
+                }
+              },
+              {
+                "id": "tara-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hold",
+                  "title": "One decision",
+                  "subtitle": "40 minutes",
+                  "text": "A job, a move, a person. Bring the question, leave with two good next steps.",
+                  "points": "",
+                  "button_label": "Book this",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "One decision",
+                  "price": "₹2,500"
+                }
+              },
+              {
+                "id": "tara-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:vase",
+                  "title": "Two of us",
+                  "subtitle": "90 minutes",
+                  "text": "For couples, sisters and business partners. Nobody gets a score.",
+                  "points": "",
+                  "button_label": "Book this",
+                  "link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "about": "Two of us",
+                  "price": "₹6,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "tara-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "tara-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Before",
+                  "title": "You send three things",
+                  "text": "Date, time and place of birth. If the time is a guess, say so.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "tara-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "The day",
+                  "title": "We talk",
+                  "text": "I speak for half of it. The other half is yours.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "tara-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "After",
+                  "title": "A page by email",
+                  "text": "What we said, without the symbols.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "tara-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "A month on",
+                  "title": "A short note from me",
+                  "text": "Only to ask how it went.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "tara-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:moon",
+              "heading": "The moon this week",
+              "body": "<p>It is a thin one. Good for lists, bad for speeches.</p><p>If you were going to send a long message, write it tonight and read it again on Thursday.</p>",
+              "button_label": "Get moon notes",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#letter"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#35202e"
+              },
+              "text": {
+                "color": "#fffaf8",
+                "heading": "#fffaf8",
+                "accent": "#efb6c2"
+              }
+            }
+          },
+          {
+            "id": "tara-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Kind words",
+              "layout": "marquee",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "tara-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came for a date and left with a question. It was the better deal.",
+                  "name": "Sample client",
+                  "role": "One decision",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "tara-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She said “that is not in the chart, that is your mother”.",
+                  "name": "Sample client",
+                  "role": "The whole chart",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "tara-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "We laughed, then we talked, then we booked the hall.",
+                  "name": "Sample couple",
+                  "role": "Two of us",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "tara-07",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the kitchen table",
+              "text": "More of this on Instagram.",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "tara-07-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:cup",
+                  "caption": "First call of the day",
+                  "category": ""
+                }
+              },
+              {
+                "id": "tara-07-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:peony",
+                  "caption": "Thursday flowers",
+                  "category": ""
+                }
+              },
+              {
+                "id": "tara-07-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:note",
+                  "caption": "The notebook",
+                  "category": ""
+                }
+              },
+              {
+                "id": "tara-07-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:beach",
+                  "caption": "A day off",
+                  "category": ""
+                }
+              },
+              {
+                "id": "tara-07-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:vase",
+                  "caption": "Still Thursday",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "tara-08",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Moon notes",
+              "text": "Two letters a month: one for the new moon, one for the full.",
+              "ask_name": true,
+              "submit_label": "Send me moon notes",
+              "note": "Short, and never in capital letters.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "tara-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "You may be wondering",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "tara-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "I do not know my birth time",
+                  "answer": "We can still do a lot. I will tell you which parts are a guess."
+                }
+              },
+              {
+                "id": "tara-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will you tell me something bad?",
+                  "answer": "I will tell you something true, gently. I do not predict illness, death or divorce."
+                }
+              },
+              {
+                "id": "tara-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do I have to buy a stone?",
+                  "answer": "No. I do not sell any, and I do not get a share from anyone who does."
+                }
+              },
+              {
+                "id": "tara-09-4",
+                "type": "question",
+                "settings": {
+                  "question": "Is this therapy?",
+                  "answer": "No. If therapy would serve you better, I will say so."
+                }
+              }
+            ]
+          },
+          {
+            "id": "tara-10",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:beach",
+              "heading": "Bring the question you keep rewriting",
+              "text": "One is enough.",
+              "button_label": "Book a session",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "overlay": 40,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book a session",
+        "seo_title": "Book a session | Tara Sehgal",
+        "seo_description": "Choose a session and tell me the question.",
+        "sections": [
+          {
+            "id": "tara-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Book a session",
+              "text": "Write your birth time and place in the message, and one line about why now.",
+              "email": "hello@tara.example",
+              "phone": "+91 98765 43210",
+              "address": "Tara Sehgal\nHauz Khas\nNew Delhi 110016",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=New+Delhi+110016"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The whole chart\nOne decision\nTwo of us\nI am not sure yet",
+              "form_choice_label": "Which session?",
+              "form_choices2": "A weekday evening\nA weekend morning\nI am in another country",
+              "form_choice2_label": "When suits you?",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it to Tara",
+              "success_text": "Thank you! I will write back within a day with two times.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "tara-12",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About me",
+        "seo_title": "About me | Tara Sehgal",
+        "seo_description": "Nine years in HR, then the sky.",
+        "sections": [
+          {
+            "id": "tara-13",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:beach",
+              "heading": "I was the one they cried to",
+              "body": "<p>In every office there is a room with a box of tissues. That was my room (this is a sample story).</p><p>My grandmother had taught me to draw a chart. One evening I drew one for a colleague, and we both stopped pretending.</p>",
+              "button_label": "Book a session",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "tara-14",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What you can count on",
+              "body": "<p>I will not frighten you.</p><p>I will not sell you anything on the call.</p><p>What you say stays with me and the dog.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Tara Sehgal",
+        "description": "Birth charts, online, without the fear. Names and prices are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf8",
+          "surface": "#f6e7e3",
+          "ink": "#35202e",
+          "accent": "#96425a"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "dm-sans",
+        "base_size": 18,
+        "radius": 18,
+        "button": "pill",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Sessions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sessions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How it goes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Moon notes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#letter"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About me",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Book a session",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About me",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Tara Sehgal",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": true,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Book a session",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Tara Sehgal",
+            "text": "Birth charts, online, without the fear. Names and prices are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@tara.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Hauz Khas\nNew Delhi 110016",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Tara, I would like to book a session",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Sessions",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sessions"
+                },
+                "label_2": "How it goes",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#how"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "dusk": {
+        "path": "assets/dusk-1600.webp",
+        "widths": {
+          "400": "assets/dusk-400.webp",
+          "800": "assets/dusk-800.webp",
+          "1200": "assets/dusk-1200.webp",
+          "1600": "assets/dusk-1600.webp"
+        },
+        "alt": "A person watching the sunset",
+        "mime": "image/webp",
+        "name": "dusk.webp",
+        "bytes": 35454,
+        "width": 1600,
+        "height": 1400
+      },
+      "cup": {
+        "path": "assets/cup-1600.webp",
+        "widths": {
+          "400": "assets/cup-400.webp",
+          "800": "assets/cup-800.webp",
+          "1200": "assets/cup-1200.webp",
+          "1600": "assets/cup-1600.webp"
+        },
+        "alt": "Hands around a cup of coffee",
+        "mime": "image/webp",
+        "name": "cup.webp",
+        "bytes": 37986,
+        "width": 1600,
+        "height": 1100
+      },
+      "note": {
+        "path": "assets/note-1600.webp",
+        "widths": {
+          "400": "assets/note-400.webp",
+          "800": "assets/note-800.webp",
+          "1200": "assets/note-1200.webp",
+          "1600": "assets/note-1600.webp"
+        },
+        "alt": "A fountain pen on a journal",
+        "mime": "image/webp",
+        "name": "note.webp",
+        "bytes": 44768,
+        "width": 1600,
+        "height": 1100
+      },
+      "peony": {
+        "path": "assets/peony-1600.webp",
+        "widths": {
+          "400": "assets/peony-400.webp",
+          "800": "assets/peony-800.webp",
+          "1200": "assets/peony-1200.webp",
+          "1600": "assets/peony-1600.webp"
+        },
+        "alt": "Peonies on white",
+        "mime": "image/webp",
+        "name": "peony.webp",
+        "bytes": 115534,
+        "width": 1600,
+        "height": 1100
+      },
+      "vase": {
+        "path": "assets/vase-1600.webp",
+        "widths": {
+          "400": "assets/vase-400.webp",
+          "800": "assets/vase-800.webp",
+          "1200": "assets/vase-1200.webp",
+          "1600": "assets/vase-1600.webp"
+        },
+        "alt": "Peonies in a vase",
+        "mime": "image/webp",
+        "name": "vase.webp",
+        "bytes": 97140,
+        "width": 1600,
+        "height": 1100
+      },
+      "moon": {
+        "path": "assets/moon-1600.webp",
+        "widths": {
+          "400": "assets/moon-400.webp",
+          "800": "assets/moon-800.webp",
+          "1200": "assets/moon-1200.webp",
+          "1600": "assets/moon-1600.webp"
+        },
+        "alt": "A crescent moon",
+        "mime": "image/webp",
+        "name": "moon.webp",
+        "bytes": 14768,
+        "width": 1600,
+        "height": 1100
+      },
+      "beach": {
+        "path": "assets/beach-1600.webp",
+        "widths": {
+          "400": "assets/beach-400.webp",
+          "800": "assets/beach-800.webp",
+          "1200": "assets/beach-1200.webp",
+          "1600": "assets/beach-1600.webp"
+        },
+        "alt": "A person alone on a beach",
+        "mime": "image/webp",
+        "name": "beach.webp",
+        "bytes": 96536,
+        "width": 1600,
+        "height": 1100
+      },
+      "hold": {
+        "path": "assets/hold-1600.webp",
+        "widths": {
+          "400": "assets/hold-400.webp",
+          "800": "assets/hold-800.webp",
+          "1200": "assets/hold-1200.webp",
+          "1600": "assets/hold-1600.webp"
+        },
+        "alt": "A hand holding a pink peony",
+        "mime": "image/webp",
+        "name": "hold.webp",
+        "bytes": 36642,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
