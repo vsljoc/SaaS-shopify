@@ -191,7 +191,7 @@ class SiteTemplateTest extends TestCase
         // On its own page it is listed once.
         $last = $this->get(route('makewebsite', ['template' => 'sample-site-14', 'page' => 2]));
         $this->assertSame(['sample-site-14'], $picked($last));
-        $this->assertSame(1, substr_count($last->getContent(), 'value="sample-site-14"'));
+        $this->assertSame(1, substr_count($last->getContent(), 'name="template_key" value="sample-site-14"'));
         // A form sent back keeps it too.
         $this->assertSame(['sample-site-14'], $picked($this->withSession(['_old_input' => ['template_key' => 'sample-site-14']])->get(route('makewebsite'))));
         $this->flushSession();
