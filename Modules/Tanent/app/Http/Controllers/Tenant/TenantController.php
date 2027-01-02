@@ -41,10 +41,16 @@ class TenantController extends Controller
         $category = (string) $request->query('category', '');
         $data = $this->gallery->page($kind, $category, $search);
         $page = $data['templates'];
+        $templates = $page->getCollection()->keyBy('key')->all();
+        // The template the owner came with ("Use this template", or a form sent back) may sit on a later page.
+        $chosen = $request->old('template_key') ?? $request->query('template');
+        if (is_string($chosen) && $chosen !== '' && ! isset($templates[$chosen]) && ($found = $this->templates->selectable($chosen, $kind))) {
+            $templates = [$chosen => $found] + $templates;
+        }
 
         return view('tanent::tenant.make-store', array_merge($data, [
             'slot' => $slot, 'method' => $method, 'templatePage' => $page,
-            'templates' => $page->getCollection()->keyBy('key')->all(),
+            'templates' => $templates,
             'room' => $this->limits->missingForSite($request->user()),
         ]));
     }
