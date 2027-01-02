@@ -1,0 +1,954 @@
+{
+  "format": 1,
+  "key": "saans",
+  "kind": "dynamic_website",
+  "name": "Saans",
+  "description": "A yoga and breath teacher’s own site in sea green and sand: a full-screen morning, classes by the day, a free first practice, retreats, prices and a seat that books itself into the form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#f8faf6",
+    "surface": "#dfeae4",
+    "ink": "#14332f",
+    "accent": "#0f6a5e"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 56,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Maya D’Costa | Yoga and breath",
+        "seo_description": "Classes, retreats and a free first practice.",
+        "sections": [
+          {
+            "id": "saans-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Breathe out first",
+              "text": "I am Maya. I teach stiff people to be a little less stiff, outdoors, at a reasonable hour.",
+              "image": "asset:hill",
+              "layout": "overlay",
+              "button_label": "Take a mat",
+              "button_link": {
+                "kind": "page",
+                "page": "mat",
+                "url": null
+              },
+              "button2_label": "Try ten minutes free",
+              "button2_link": {
+                "kind": "page",
+                "page": "practice",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 62,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "saans-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:fog",
+              "heading": "I could not touch my toes until I was thirty",
+              "body": "<p>So I know where it hurts, and I know you are holding your breath while reading this.</p><p>No incense, no mirrors, and nobody will push your back.</p>",
+              "button_label": "About me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "saans-03",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The week",
+              "text": "On the sand when it is dry, on the terrace when it is not.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "classes"
+            },
+            "blocks": [
+              {
+                "id": "saans-03-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday, 7 am",
+                  "title": "Slow morning",
+                  "text": "For backs, necks and bad sleepers",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/mat?about=Slow%20morning"
+                  }
+                }
+              },
+              {
+                "id": "saans-03-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday, 7 am",
+                  "title": "Strong and quiet",
+                  "text": "You will shake a little",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/mat?about=Strong%20and%20quiet"
+                  }
+                }
+              },
+              {
+                "id": "saans-03-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday, 6 pm",
+                  "title": "Only breath",
+                  "text": "Lying down, mostly",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/mat?about=Only%20breath"
+                  }
+                }
+              },
+              {
+                "id": "saans-03-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Sunday, 8 am",
+                  "title": "Everyone, with breakfast",
+                  "text": "Bring your mother",
+                  "tag": "Most asked",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/mat?about=Everyone%2C%20with%20breakfast"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "saans-04",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "saans-04-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "16",
+                  "text": "years of teaching",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-04-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "12",
+                  "text": "people on the sand, never more",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-04-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "40",
+                  "text": "is the average age",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-04-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "0",
+                  "text": "headstands required",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "saans-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Retreats",
+              "text": "Three times a year. Phones sleep in a basket.",
+              "layout": "overlay",
+              "columns": 3,
+              "ratio": "tall",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "retreats"
+            },
+            "blocks": [
+              {
+                "id": "saans-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hills",
+                  "title": "Three days in the hills",
+                  "subtitle": "March, Coorg",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Ask about it",
+                  "link": {
+                    "kind": "page",
+                    "page": "mat",
+                    "url": null
+                  },
+                  "about": "Three days in the hills",
+                  "price": "₹14,000"
+                }
+              },
+              {
+                "id": "saans-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hand",
+                  "title": "A week by the sea",
+                  "subtitle": "November, Gokarna",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Ask about it",
+                  "link": {
+                    "kind": "page",
+                    "page": "mat",
+                    "url": null
+                  },
+                  "about": "A week by the sea",
+                  "price": "₹32,000"
+                }
+              },
+              {
+                "id": "saans-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:shells",
+                  "title": "One silent Sunday",
+                  "subtitle": "Every second month",
+                  "text": "",
+                  "points": "",
+                  "button_label": "Ask about it",
+                  "link": {
+                    "kind": "page",
+                    "page": "mat",
+                    "url": null
+                  },
+                  "about": "One silent Sunday",
+                  "price": "₹2,500"
+                }
+              }
+            ]
+          },
+          {
+            "id": "saans-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Said on the mat",
+              "layout": "slider",
+              "image": "asset:hills",
+              "overlay": 45,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "saans-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I slept through the last ten minutes. She said that counts.",
+                  "name": "Sample student",
+                  "role": "Only breath",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "saans-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My knees and I are on speaking terms.",
+                  "name": "Sample student",
+                  "role": "Slow morning",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "saans-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "saans-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "I am very stiff",
+                  "answer": "Good. You will notice the difference sooner."
+                }
+              },
+              {
+                "id": "saans-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "What do I bring?",
+                  "answer": "A towel and some water. Mats are here."
+                }
+              },
+              {
+                "id": "saans-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Is it a treatment?",
+                  "answer": "No. It is a practice. Please keep seeing your doctor."
+                }
+              },
+              {
+                "id": "saans-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Can I pay for one class?",
+                  "answer": "Yes. ₹500, and the sea is free."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "mat",
+        "title": "Take a mat",
+        "seo_title": "Take a mat | Maya D’Costa",
+        "seo_description": "Choose a class or a retreat.",
+        "sections": [
+          {
+            "id": "saans-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Take a mat",
+              "text": "Tell me which class, and anything your body would like me to know.",
+              "email": "hello@saans.example",
+              "phone": "+91 98765 43210",
+              "address": "Maya D’Costa\nOm Beach Road\nGokarna 581326",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Gokarna+581326"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Slow morning\nStrong and quiet\nOnly breath\nEveryone, with breakfast\nThree days in the hills\nA week by the sea\nOne silent Sunday",
+              "form_choice_label": "Which one?",
+              "form_choices2": "I am new\nI have practised before",
+              "form_choice2_label": "Have you done this before?",
+              "form_date": true,
+              "form_date_label": "From which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Keep me a mat",
+              "success_text": "Your mat is ready. I will write with the place and the tide.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "saans-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "practice",
+        "title": "First practice",
+        "seo_title": "A first practice | Maya D’Costa",
+        "seo_description": "Ten minutes, free, on any floor.",
+        "sections": [
+          {
+            "id": "saans-10",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ten minutes, on any floor",
+              "text": "Read it once, then put this down and do it badly.",
+              "image": "asset:arm",
+              "layout": "split",
+              "button_label": "Take a mat",
+              "button_link": {
+                "kind": "page",
+                "page": "mat",
+                "url": null
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 460,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 62,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "saans-11",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The practice",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "saans-11-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 1",
+                  "title": "Lie down",
+                  "text": "Knees up, feet flat. Let the floor do it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-11-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 3",
+                  "title": "Count your breath",
+                  "text": "In for four, out for six. Do not win.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-11-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 6",
+                  "title": "Knees to one side",
+                  "text": "Then the other. Groan if you like.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "saans-11-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 9",
+                  "title": "Nothing",
+                  "text": "Harder than it looks.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About me",
+        "seo_title": "About me | Maya D’Costa",
+        "seo_description": "A bank clerk with a bad back.",
+        "sections": [
+          {
+            "id": "saans-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:fog",
+              "heading": "A bank chair did this to me",
+              "body": "<p>Eleven years at a counter in Margao (this is a sample story). A teacher of seventy fixed my posture by laughing at it.</p><p>I teach the way she did, with fewer jokes about my shoes.</p>",
+              "button_label": "Take a mat",
+              "button_link": {
+                "kind": "page",
+                "page": "mat",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "saans-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "On my mat",
+              "body": "<p>Pain is a stop sign.</p><p>Nobody is compared.</p><p>We end on time.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Maya D’Costa",
+        "description": "Yoga and breath by the sea. If you are ill, pregnant or recovering, ask your doctor first."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f8faf6",
+          "surface": "#dfeae4",
+          "ink": "#14332f",
+          "accent": "#0f6a5e"
+        },
+        "heading_font": "fraunces",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 20,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Classes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#classes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "First practice",
+            "link": {
+              "kind": "page",
+              "page": "practice",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Retreats",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#retreats"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About me",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Take a mat",
+            "link": {
+              "kind": "page",
+              "page": "mat",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About me",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Maya D’Costa",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Take a mat",
+            "cta_link": {
+              "kind": "page",
+              "page": "mat",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Maya D’Costa",
+            "text": "Yoga and breath by the sea. If you are ill, pregnant or recovering, ask your doctor first.",
+            "email": "hello@saans.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Om Beach Road\nGokarna 581326",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to join a class",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Classes",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#classes"
+                },
+                "label_2": "Retreats",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#retreats"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "hill": {
+        "path": "assets/hill-1600.webp",
+        "widths": {
+          "400": "assets/hill-400.webp",
+          "800": "assets/hill-800.webp",
+          "1200": "assets/hill-1200.webp",
+          "1600": "assets/hill-1600.webp"
+        },
+        "alt": "A person sitting on a rock above misty hills",
+        "mime": "image/webp",
+        "name": "hill.webp",
+        "bytes": 212104,
+        "width": 1600,
+        "height": 1000
+      },
+      "fog": {
+        "path": "assets/fog-1600.webp",
+        "widths": {
+          "400": "assets/fog-400.webp",
+          "800": "assets/fog-800.webp",
+          "1200": "assets/fog-1200.webp",
+          "1600": "assets/fog-1600.webp"
+        },
+        "alt": "A person balancing on one leg, in silhouette",
+        "mime": "image/webp",
+        "name": "fog.webp",
+        "bytes": 20926,
+        "width": 1600,
+        "height": 1100
+      },
+      "hand": {
+        "path": "assets/hand-1600.webp",
+        "widths": {
+          "400": "assets/hand-400.webp",
+          "800": "assets/hand-800.webp",
+          "1200": "assets/hand-1200.webp",
+          "1600": "assets/hand-1600.webp"
+        },
+        "alt": "A handstand on a wide beach",
+        "mime": "image/webp",
+        "name": "hand.webp",
+        "bytes": 137728,
+        "width": 1600,
+        "height": 1100
+      },
+      "hills": {
+        "path": "assets/hills-1600.webp",
+        "widths": {
+          "400": "assets/hills-400.webp",
+          "800": "assets/hills-800.webp",
+          "1200": "assets/hills-1200.webp",
+          "1600": "assets/hills-1600.webp"
+        },
+        "alt": "Green hills in mist",
+        "mime": "image/webp",
+        "name": "hills.webp",
+        "bytes": 225960,
+        "width": 1600,
+        "height": 1100
+      },
+      "arm": {
+        "path": "assets/arm-1600.webp",
+        "widths": {
+          "400": "assets/arm-400.webp",
+          "800": "assets/arm-800.webp",
+          "1200": "assets/arm-1200.webp",
+          "1600": "assets/arm-1600.webp"
+        },
+        "alt": "An outstretched arm",
+        "mime": "image/webp",
+        "name": "arm.webp",
+        "bytes": 396156,
+        "width": 1600,
+        "height": 1100
+      },
+      "shells": {
+        "path": "assets/shells-1600.webp",
+        "widths": {
+          "400": "assets/shells-400.webp",
+          "800": "assets/shells-800.webp",
+          "1200": "assets/shells-1200.webp",
+          "1600": "assets/shells-1600.webp"
+        },
+        "alt": "A flower on pebbles",
+        "mime": "image/webp",
+        "name": "shells.webp",
+        "bytes": 232786,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
