@@ -47,6 +47,7 @@ class TemplateFormsTest extends TestCase
         'kundli-ghar' => ['dynamic_website', 1],
         'corsa-motors' => ['dynamic_website', 1],
         'rashi-chakra' => ['dynamic_website', 2],
+        'do-roop' => ['dynamic_website', 2],
         'pulse-fitness' => ['dynamic_website', 1],
         'virasat' => ['dynamic_website', 2],
         'tadka-kitchen' => ['ecommerce', 1],
