@@ -1,0 +1,920 @@
+{
+  "format": 1,
+  "key": "lo-shu",
+  "kind": "dynamic_website",
+  "name": "Lo Shu",
+  "description": "A Lo Shu grid reader in forest green and brick red: what is in your nine boxes, what is missing, what each line means, a worked example and a form for your date of birth.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbfaf3",
+    "surface": "#e6ecd9",
+    "ink": "#142a1e",
+    "accent": "#a32a1c"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 38,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Lo Shu | Grid readings in Kolkata",
+        "seo_description": "Nine boxes, your date of birth, and what the empty ones ask for.",
+        "sections": [
+          {
+            "id": "loshu-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Nine boxes. Some of yours are empty",
+              "text": "Put the digits of your date of birth into the square. What is there is easy for you. What is missing is what you keep meeting.",
+              "image": "asset:grid",
+              "layout": "split",
+              "button_label": "See an example",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#example"
+              },
+              "button2_label": "Send your date",
+              "button2_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#142a1e"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#f0dfa8"
+              }
+            }
+          },
+          {
+            "id": "loshu-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "An example: 14 August 1991",
+              "text": "Write every digit into its own box. Zeros do not count.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "example"
+            },
+            "blocks": [
+              {
+                "id": "loshu-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "1, 4, 8, 1, 9, 9, 1",
+                  "title": "The digits, one by one",
+                  "text": "Three ones, two nines, a four and an eight.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "loshu-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Filled",
+                  "title": "1, 4, 8, 9",
+                  "text": "Talks easily, plans well, finishes things.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "loshu-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Empty",
+                  "title": "2, 3, 5, 6, 7",
+                  "text": "Here the reading begins. Not as a fault, as a question.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "loshu-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Read it in lines",
+              "text": "Three rows across, and one that runs on a slant.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "lines"
+            },
+            "blocks": [
+              {
+                "id": "loshu-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mind",
+                  "title": "The mind: 4, 9, 2",
+                  "subtitle": "",
+                  "text": "Memory, ideas, what you notice first.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:heart",
+                  "title": "The heart: 3, 5, 7",
+                  "subtitle": "",
+                  "text": "Feeling, balance, what you believe when nobody asks.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:hands",
+                  "title": "The hands: 8, 1, 6",
+                  "subtitle": "",
+                  "text": "Work, money, things you can touch.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:slant",
+                  "title": "The slant: 4, 5, 6",
+                  "subtitle": "",
+                  "text": "All three together is called the golden line. It is rarer than people say.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "loshu-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "When a number is missing",
+              "text": "Small habits, nothing to buy.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "missing"
+            },
+            "blocks": [
+              {
+                "id": "loshu-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 2",
+                  "subtitle": "",
+                  "text": "Ask one more question before you answer.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 3",
+                  "subtitle": "",
+                  "text": "Make something each week, even badly.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 5",
+                  "subtitle": "",
+                  "text": "Keep one fixed hour in the day.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-04-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 6",
+                  "subtitle": "",
+                  "text": "Leave work at the door. Use an actual door.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-04-5",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 7",
+                  "subtitle": "",
+                  "text": "Sit somewhere quiet without a phone, ten minutes.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "loshu-04-6",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No 8",
+                  "subtitle": "",
+                  "text": "Write down what you spend.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "loshu-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prices",
+              "text": "",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "surface",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "loshu-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Written",
+                  "name": "Your grid",
+                  "text": "Two pages, in three days",
+                  "price": "₹800",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "loshu-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Written",
+                  "name": "A child’s grid",
+                  "text": "For the parents, kindly put",
+                  "price": "₹900",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "loshu-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Talk",
+                  "name": "Grid and a call",
+                  "text": "Forty minutes, with time for questions",
+                  "price": "₹1,800",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "loshu-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Talk",
+                  "name": "Two grids side by side",
+                  "text": "A couple, partners or siblings",
+                  "price": "₹3,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "loshu-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "loshu-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is an empty box bad?",
+                  "answer": "No. Everyone has some. People born after 2000 have a 2, and most have no 1 from the year."
+                }
+              },
+              {
+                "id": "loshu-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Should I wear something for it?",
+                  "answer": "Wear what you like. We suggest habits, not objects."
+                }
+              },
+              {
+                "id": "loshu-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Time of birth?",
+                  "answer": "Not needed. Only the date."
+                }
+              }
+            ]
+          },
+          {
+            "id": "loshu-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:turtle",
+              "heading": "Draw a square. Fill it in",
+              "text": "Then send us the date and see if we agree.",
+              "button_label": "Send your date",
+              "button_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "overlay": 75,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "date",
+        "title": "Send your date",
+        "seo_title": "Send your date | Lo Shu",
+        "seo_description": "Your date of birth and the reading you would like.",
+        "sections": [
+          {
+            "id": "loshu-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send your date",
+              "text": "Date of birth, and one thing you keep meeting in life. That is all we need.",
+              "email": "hello@lo-shu.example",
+              "phone": "+91 98765 43210",
+              "address": "Lo Shu\nSalt Lake\nKolkata 700091",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kolkata+700091"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Your grid\nA child’s grid\nGrid and a call\nTwo grids side by side",
+              "form_choice_label": "Which reading?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send my date",
+              "success_text": "Thank you! Your grid will be ready in three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "loshu-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "The turtle",
+        "seo_title": "The turtle | Lo Shu",
+        "seo_description": "Where the square comes from, and who reads it here.",
+        "sections": [
+          {
+            "id": "loshu-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:turtle",
+              "heading": "A turtle came out of the river",
+              "body": "<p>The story is Chinese and very old. The river Lo flooded, and a turtle walked out with dots on its shell. Every row, every column and both slants added up to fifteen.</p><p>Try it. They still do.</p>",
+              "button_label": "Send your date",
+              "button_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "loshu-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:grid",
+              "heading": "And a statistics teacher in Kolkata",
+              "body": "<p>I am Partha Sen (sample name). I taught statistics, so I know exactly what this can and cannot prove.</p><p>It proves nothing. It starts good conversations, and I have had eleven years of them.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Lo Shu",
+        "description": "Readings from the nine boxes. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfaf3",
+          "surface": "#e6ecd9",
+          "ink": "#142a1e",
+          "accent": "#a32a1c"
+        },
+        "heading_font": "dm-serif-display",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The lines",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#lines"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "An example",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#example"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "The turtle",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send your date",
+            "link": {
+              "kind": "page",
+              "page": "date",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "The turtle",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Lo Shu",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send your date",
+            "cta_link": {
+              "kind": "page",
+              "page": "date",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Lo Shu",
+            "text": "Readings from the nine boxes. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@lo-shu.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Salt Lake\nKolkata 700091",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The lines",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#lines"
+                },
+                "label_2": "Missing numbers",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#missing"
+                },
+                "label_3": "Prices",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prices"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "grid": {
+        "path": "assets/grid-1600.webp",
+        "widths": {
+          "400": "assets/grid-400.webp",
+          "800": "assets/grid-800.webp",
+          "1200": "assets/grid-1200.webp",
+          "1600": "assets/grid-1600.webp"
+        },
+        "alt": "Rows of numbered boxes",
+        "mime": "image/webp",
+        "name": "grid.webp",
+        "bytes": 520510,
+        "width": 1600,
+        "height": 1400
+      },
+      "mind": {
+        "path": "assets/mind-800.webp",
+        "widths": {
+          "400": "assets/mind-400.webp",
+          "800": "assets/mind-800.webp"
+        },
+        "alt": "The top row of the grid in red",
+        "mime": "image/webp",
+        "name": "mind.webp",
+        "bytes": 9920,
+        "width": 800,
+        "height": 800
+      },
+      "heart": {
+        "path": "assets/heart-800.webp",
+        "widths": {
+          "400": "assets/heart-400.webp",
+          "800": "assets/heart-800.webp"
+        },
+        "alt": "The middle row of the grid in red",
+        "mime": "image/webp",
+        "name": "heart.webp",
+        "bytes": 10066,
+        "width": 800,
+        "height": 800
+      },
+      "hands": {
+        "path": "assets/hands-800.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp"
+        },
+        "alt": "The bottom row of the grid in red",
+        "mime": "image/webp",
+        "name": "hands.webp",
+        "bytes": 10102,
+        "width": 800,
+        "height": 800
+      },
+      "slant": {
+        "path": "assets/slant-800.webp",
+        "widths": {
+          "400": "assets/slant-400.webp",
+          "800": "assets/slant-800.webp"
+        },
+        "alt": "The slanting line four, five, six in red",
+        "mime": "image/webp",
+        "name": "slant.webp",
+        "bytes": 10104,
+        "width": 800,
+        "height": 800
+      },
+      "turtle": {
+        "path": "assets/turtle-1600.webp",
+        "widths": {
+          "400": "assets/turtle-400.webp",
+          "800": "assets/turtle-800.webp",
+          "1200": "assets/turtle-1200.webp",
+          "1600": "assets/turtle-1600.webp"
+        },
+        "alt": "Smooth stones of many colours",
+        "mime": "image/webp",
+        "name": "turtle.webp",
+        "bytes": 321762,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -1,0 +1,948 @@
+{
+  "format": 1,
+  "key": "ank-guru",
+  "kind": "dynamic_website",
+  "name": "Ank Guru",
+  "description": "A numerologist and author in cream, ink and vermilion: a portrait beside a big promise, books with their own covers, a weekly column, talks for companies and a consultation form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffdf8",
+    "surface": "#f6efe1",
+    "ink": "#1c1a17",
+    "accent": "#c8371b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 53,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Raghav Sen | Numerologist and author",
+        "seo_description": "Three books, a weekly column and a quiet hour.",
+        "sections": [
+          {
+            "id": "ankgu-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "I count people. They turn out to be interesting",
+              "text": "Raghav Sen, numerologist. Three books, a column every Sunday, and a small table by a window in Kolkata.",
+              "image": "asset:me",
+              "layout": "split",
+              "button_label": "Consult with me",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "button2_label": "See the books",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#books"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#f6efe1"
+              }
+            }
+          },
+          {
+            "id": "ankgu-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ankgu-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "31",
+                  "text": "years of sums done by hand",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ankgu-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "3",
+                  "text": "books, one of them good",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ankgu-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "640",
+                  "text": "Sunday columns",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ankgu-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "0",
+                  "text": "computers in the room",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ankgu-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "The books",
+              "text": "In shops, libraries and my aunt’s kitchen.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "books"
+            },
+            "blocks": [
+              {
+                "id": "ankgu-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:b1",
+                  "title": "The Lonely Number",
+                  "subtitle": "On being a one",
+                  "text": "For people who do it themselves and then complain.",
+                  "points": "",
+                  "button_label": "Ask for a copy",
+                  "link": {
+                    "kind": "page",
+                    "page": "consult",
+                    "url": null
+                  },
+                  "about": "A signed book",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ankgu-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:b2",
+                  "title": "Nine at the Table",
+                  "subtitle": "On families",
+                  "text": "Why your sister is right every second Thursday.",
+                  "points": "",
+                  "button_label": "Ask for a copy",
+                  "link": {
+                    "kind": "page",
+                    "page": "consult",
+                    "url": null
+                  },
+                  "about": "A signed book",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ankgu-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:b3",
+                  "title": "Born on a Tuesday",
+                  "subtitle": "The first one",
+                  "text": "Out of print. I have a box of them.",
+                  "points": "",
+                  "button_label": "Ask for a copy",
+                  "link": {
+                    "kind": "page",
+                    "page": "consult",
+                    "url": null
+                  },
+                  "about": "A signed book",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "ankgu-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "A table, a pencil and an hour",
+              "body": "<p>You give me a date and a name. I do the sums in front of you, so you can catch me if I cheat.</p><p>Then we stop counting and talk about what you came for.</p>",
+              "button_label": "Consult with me",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1c1a17"
+              },
+              "text": {
+                "color": "#fffdf8",
+                "heading": "#fffdf8",
+                "accent": "#f0a08e"
+              }
+            }
+          },
+          {
+            "id": "ankgu-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "From the column",
+              "text": "Every Sunday. Short enough for one cup.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "column"
+            },
+            "blocks": [
+              {
+                "id": "ankgu-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "This week",
+                  "title": "The number of a house you cannot afford",
+                  "text": "Mine is a four. I have made peace with it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ankgu-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Last week",
+                  "title": "Why everyone’s phone ends in a seven now",
+                  "text": "It was a slow week.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "ankgu-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Before that",
+                  "title": "My barber is an eight",
+                  "text": "He has known for years.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ankgu-06",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The column, by letter",
+              "text": "Sunday morning, before the newspaper.",
+              "ask_name": true,
+              "submit_label": "Send it to me",
+              "note": "No offers in it. Just a number.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ankgu-07",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hall",
+              "heading": "I also talk standing up",
+              "body": "<p>For companies, colleges and one wedding. Forty minutes, no slides, questions after.</p><p>People remember it because I ask for their dates and get a few wrong.</p>",
+              "button_label": "Invite me",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "talks"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ankgu-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Readers",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ankgu-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I bought it for my husband, who is a one. He says he is not.",
+                  "name": "Sample reader",
+                  "role": "The Lonely Number",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "ankgu-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He did my sums twice and apologised to the first answer.",
+                  "name": "Sample client",
+                  "role": "Consultation",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ankgu-09",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "ankgu-09-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is this a science?",
+                  "answer": "No. It is a way of starting an honest conversation."
+                }
+              },
+              {
+                "id": "ankgu-09-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you change spellings?",
+                  "answer": "Seldom. Your name has already done a lot of work."
+                }
+              },
+              {
+                "id": "ankgu-09-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I come with my mother?",
+                  "answer": "Please do. She will remember the hour."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "consult",
+        "title": "Consult",
+        "seo_title": "Consult | Raghav Sen",
+        "seo_description": "A reading, a signed book or a talk.",
+        "sections": [
+          {
+            "id": "ankgu-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "Tell me your date of birth and what is on your mind. I answer myself.",
+              "email": "hello@ank-guru.example",
+              "phone": "+91 98765 43210",
+              "address": "Raghav Sen\nBallygunge\nKolkata 700019",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kolkata+700019"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A reading\nA signed book\nA talk",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "In Kolkata\nOn the phone",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it",
+              "success_text": "Thank you. I answer on weekdays, in the morning.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ankgu-11",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Fees",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ankgu-11-1",
+                "type": "dish",
+                "settings": {
+                  "part": "A reading",
+                  "name": "One hour",
+                  "text": "With the sums on paper",
+                  "price": "₹4,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ankgu-11-2",
+                "type": "dish",
+                "settings": {
+                  "part": "A reading",
+                  "name": "A family, up to four",
+                  "text": "Ninety minutes",
+                  "price": "₹9,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ankgu-11-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Other",
+                  "name": "A signed book",
+                  "text": "Post included",
+                  "price": "₹450",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "ankgu-11-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Other",
+                  "name": "A talk",
+                  "text": "Forty minutes",
+                  "price": "₹35,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "ankgu-12",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Raghav Sen",
+        "seo_description": "A statistics clerk who kept counting.",
+        "sections": [
+          {
+            "id": "ankgu-13",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:shelf",
+              "heading": "I was a census clerk",
+              "body": "<p>In 1991 I wrote down four thousand birthdays by hand (this is a sample story). After a while they began to talk.</p><p>I left in 1996 with a pencil and a theory. The pencil has worked out better.</p>",
+              "button_label": "Consult with me",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ankgu-14",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three habits",
+              "body": "<p>I show the sums.</p><p>I say when it does not fit.</p><p>I stop at one hour.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Raghav Sen",
+        "description": "Names, numbers and press mentions on this page are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffdf8",
+          "surface": "#f6efe1",
+          "ink": "#1c1a17",
+          "accent": "#c8371b"
+        },
+        "heading_font": "dm-serif-display",
+        "body_font": "dm-sans",
+        "base_size": 18,
+        "radius": 6,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Books",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#books"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Column",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#column"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Talks",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#talks"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Consult",
+            "link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Raghav Sen",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Consult",
+            "cta_link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Raghav Sen",
+            "text": "Names, numbers and press mentions on this page are samples. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@ank-guru.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Ballygunge\nKolkata 700019",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I read your column",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Books",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#books"
+                },
+                "label_2": "The column",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#column"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "me": {
+        "path": "assets/me-1600.webp",
+        "widths": {
+          "400": "assets/me-400.webp",
+          "800": "assets/me-800.webp",
+          "1200": "assets/me-1200.webp",
+          "1600": "assets/me-1600.webp"
+        },
+        "alt": "Hands writing on paper at a yellow table",
+        "mime": "image/webp",
+        "name": "me.webp",
+        "bytes": 159036,
+        "width": 1600,
+        "height": 1400
+      },
+      "shelf": {
+        "path": "assets/shelf-1600.webp",
+        "widths": {
+          "400": "assets/shelf-400.webp",
+          "800": "assets/shelf-800.webp",
+          "1200": "assets/shelf-1200.webp",
+          "1600": "assets/shelf-1600.webp"
+        },
+        "alt": "A shelf of old books",
+        "mime": "image/webp",
+        "name": "shelf.webp",
+        "bytes": 420548,
+        "width": 1600,
+        "height": 1100
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "The stairs of a lecture room",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 414084,
+        "width": 1600,
+        "height": 1100
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "A hand writing in a notebook",
+        "mime": "image/webp",
+        "name": "desk.webp",
+        "bytes": 58678,
+        "width": 1600,
+        "height": 1100
+      },
+      "b1": {
+        "path": "assets/b1-800.webp",
+        "widths": {
+          "400": "assets/b1-400.webp",
+          "800": "assets/b1-800.webp"
+        },
+        "alt": "The cover of the book The Lonely Number",
+        "mime": "image/webp",
+        "name": "b1.webp",
+        "bytes": 9524,
+        "width": 800,
+        "height": 1040
+      },
+      "b2": {
+        "path": "assets/b2-800.webp",
+        "widths": {
+          "400": "assets/b2-400.webp",
+          "800": "assets/b2-800.webp"
+        },
+        "alt": "The cover of the book Nine at the Table",
+        "mime": "image/webp",
+        "name": "b2.webp",
+        "bytes": 10316,
+        "width": 800,
+        "height": 1040
+      },
+      "b3": {
+        "path": "assets/b3-800.webp",
+        "widths": {
+          "400": "assets/b3-400.webp",
+          "800": "assets/b3-800.webp"
+        },
+        "alt": "The cover of the book Born on a Tuesday",
+        "mime": "image/webp",
+        "name": "b3.webp",
+        "bytes": 9956,
+        "width": 800,
+        "height": 1040
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

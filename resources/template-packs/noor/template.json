@@ -1,0 +1,820 @@
+{
+  "format": 1,
+  "key": "noor",
+  "kind": "dynamic_website",
+  "name": "Noor",
+  "description": "A tarot reader and healer in blush, clay and plum: a handwritten hello, a few gentle sessions, a weekly card, a letter, pictures from the studio and a form that feels like a note.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fff8f5",
+    "surface": "#fbe5de",
+    "ink": "#3b1f2b",
+    "accent": "#a03d55"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 54,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Noor | Tarot and quiet company",
+        "seo_description": "Sessions, a weekly card and a letter.",
+        "sections": [
+          {
+            "id": "noor-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "You can put it down here",
+              "text": "I am Noor. I read cards for people who are tired of being sensible.",
+              "image": "asset:window",
+              "layout": "split",
+              "button_label": "Sit with me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "button2_label": "What is a session like?",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#sessions"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#fbe5de",
+                  "to": "#f6d5dd",
+                  "angle": 130,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "noor-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:flowers",
+              "heading": "Hello, I am",
+              "body": "<p>I read cards, make too much tea and remember what you told me last time.</p><p>I am not a therapist. I know three good ones and I will give you their numbers.</p>",
+              "button_label": "My story",
+              "button_link": {
+                "kind": "page",
+                "page": "me",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "signature": "Noor"
+            },
+            "blocks": []
+          },
+          {
+            "id": "noor-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Three ways to sit",
+              "text": "Nothing to prepare. Come as you are.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sessions"
+            },
+            "blocks": [
+              {
+                "id": "noor-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:cards",
+                  "title": "One card",
+                  "subtitle": "",
+                  "text": "Twenty minutes, one question, one honest answer.",
+                  "points": "",
+                  "button_label": "Choose this",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "One card",
+                  "price": "₹700"
+                }
+              },
+              {
+                "id": "noor-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:tea",
+                  "title": "A long evening",
+                  "subtitle": "",
+                  "text": "Ninety minutes. We do not hurry the hard part.",
+                  "points": "",
+                  "button_label": "Choose this",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "A long evening",
+                  "price": "₹2,800"
+                }
+              },
+              {
+                "id": "noor-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pebbles",
+                  "title": "Three months",
+                  "subtitle": "",
+                  "text": "Once a fortnight. For when something is ending.",
+                  "points": "",
+                  "button_label": "Choose this",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Three months",
+                  "price": "₹14,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "noor-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hermit",
+              "heading": "This week’s card: the Hermit",
+              "body": "<p>He is not lonely. He has turned his phone over.</p><p>Try one evening without asking anybody what they think. Write down what you would have asked.</p>",
+              "button_label": "Ask about your card",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "card"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#3b1f2b"
+              },
+              "text": {
+                "color": "#fff8f5",
+                "heading": "#fff8f5",
+                "accent": "#f2b5c0"
+              }
+            }
+          },
+          {
+            "id": "noor-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Notes people left",
+              "layout": "marquee",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "noor-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I cried at the second card and laughed at the third.",
+                  "name": "Sample guest",
+                  "role": "One card",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "noor-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She asked what I wanted. Nobody had, for a year.",
+                  "name": "Sample guest",
+                  "role": "A long evening",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "noor-05-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I still have the tea cup. She knows.",
+                  "name": "Sample guest",
+                  "role": "Three months",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "noor-06",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the studio",
+              "text": "",
+              "layout": "strip",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "noor-06-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:flowers",
+                  "caption": "Before the first guest",
+                  "category": ""
+                }
+              },
+              {
+                "id": "noor-06-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tea",
+                  "caption": "Second cup",
+                  "category": ""
+                }
+              },
+              {
+                "id": "noor-06-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lotus",
+                  "caption": "The pond next door",
+                  "category": ""
+                }
+              },
+              {
+                "id": "noor-06-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pebbles",
+                  "caption": "Found on a walk",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "noor-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "A card on Mondays",
+              "text": "One card, five lines, no advice you did not ask for.",
+              "ask_name": true,
+              "submit_label": "Send me Mondays",
+              "note": "One letter a month. Leave whenever you like.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "noor-08",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Small worries",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "noor-08-1",
+                "type": "question",
+                "settings": {
+                  "question": "Are you going to tell me something awful?",
+                  "answer": "No. And if a card looks grim I will explain why it is not."
+                }
+              },
+              {
+                "id": "noor-08-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can I bring a friend?",
+                  "answer": "Yes, if they can keep quiet for twenty minutes."
+                }
+              },
+              {
+                "id": "noor-08-3",
+                "type": "question",
+                "settings": {
+                  "question": "I do not believe in it",
+                  "answer": "That is all right. You only have to believe in the tea."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write to me",
+        "seo_title": "Write to me | Noor",
+        "seo_description": "Choose a session or only say hello.",
+        "sections": [
+          {
+            "id": "noor-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "A few lines are enough.",
+              "email": "hello@noor.example",
+              "phone": "+91 98765 43210",
+              "address": "Noor\nKoregaon Park\nPune 411001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "One card\nA long evening\nThree months\nOnly saying hello",
+              "form_choice_label": "What are you thinking of?",
+              "form_choices2": "In Pune\nOn video",
+              "form_choice2_label": "Where would you like to sit?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it to Noor",
+              "success_text": "Thank you. I read everything myself and answer by evening.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "noor-10",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "me",
+        "title": "My story",
+        "seo_title": "My story | Noor",
+        "seo_description": "How a chartered accountant began to read cards.",
+        "sections": [
+          {
+            "id": "noor-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:over",
+              "heading": "I used to audit biscuit companies",
+              "body": "<p>Nine years (this is a sample story). Then my father was ill, and a friend put three cards on the hospital table, and for ten minutes I could breathe.</p><p>I learned so that I could do that for somebody else.</p>",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "noor-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What you can count on",
+              "body": "<p>What you say stays in the room.</p><p>I will never say you are cursed.</p><p>You can stop at any time and pay for nothing.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Noor",
+        "description": "Tarot and quiet company. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fff8f5",
+          "surface": "#fbe5de",
+          "ink": "#3b1f2b",
+          "accent": "#a03d55"
+        },
+        "heading_font": "playfair-display",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 24,
+        "button": "pill",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Sessions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sessions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "This week’s card",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#card"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "me",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Letter",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#letter"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "me",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Noor",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": true,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Write to me",
+            "cta_link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Noor",
+            "text": "Tarot and quiet company. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@noor.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Koregaon Park\nPune 411001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Noor, I would like a session",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Sessions",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sessions"
+                },
+                "label_2": "This week’s card",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#card"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "window": {
+        "path": "assets/window-1600.webp",
+        "widths": {
+          "400": "assets/window-400.webp",
+          "800": "assets/window-800.webp",
+          "1200": "assets/window-1200.webp",
+          "1600": "assets/window-1600.webp"
+        },
+        "alt": "A person looking out of a window",
+        "mime": "image/webp",
+        "name": "window.webp",
+        "bytes": 79982,
+        "width": 1600,
+        "height": 1400
+      },
+      "flowers": {
+        "path": "assets/flowers-1600.webp",
+        "widths": {
+          "400": "assets/flowers-400.webp",
+          "800": "assets/flowers-800.webp",
+          "1200": "assets/flowers-1200.webp",
+          "1600": "assets/flowers-1600.webp"
+        },
+        "alt": "Coffee, flowers and books on a table",
+        "mime": "image/webp",
+        "name": "flowers.webp",
+        "bytes": 238472,
+        "width": 1600,
+        "height": 1100
+      },
+      "cards": {
+        "path": "assets/cards-1600.webp",
+        "widths": {
+          "400": "assets/cards-400.webp",
+          "800": "assets/cards-800.webp",
+          "1200": "assets/cards-1200.webp",
+          "1600": "assets/cards-1600.webp"
+        },
+        "alt": "Tarot cards between candles",
+        "mime": "image/webp",
+        "name": "cards.webp",
+        "bytes": 270974,
+        "width": 1600,
+        "height": 1100
+      },
+      "tea": {
+        "path": "assets/tea-1600.webp",
+        "widths": {
+          "400": "assets/tea-400.webp",
+          "800": "assets/tea-800.webp",
+          "1200": "assets/tea-1200.webp",
+          "1600": "assets/tea-1600.webp"
+        },
+        "alt": "A cup of herbal tea",
+        "mime": "image/webp",
+        "name": "tea.webp",
+        "bytes": 285496,
+        "width": 1600,
+        "height": 1100
+      },
+      "hermit": {
+        "path": "assets/hermit-1600.webp",
+        "widths": {
+          "400": "assets/hermit-400.webp",
+          "800": "assets/hermit-800.webp",
+          "1200": "assets/hermit-1200.webp",
+          "1600": "assets/hermit-1600.webp"
+        },
+        "alt": "The Hermit, a tarot card",
+        "mime": "image/webp",
+        "name": "hermit.webp",
+        "bytes": 107476,
+        "width": 1600,
+        "height": 1400
+      },
+      "lotus": {
+        "path": "assets/lotus-1600.webp",
+        "widths": {
+          "400": "assets/lotus-400.webp",
+          "800": "assets/lotus-800.webp",
+          "1200": "assets/lotus-1200.webp",
+          "1600": "assets/lotus-1600.webp"
+        },
+        "alt": "A water lily on dark water",
+        "mime": "image/webp",
+        "name": "lotus.webp",
+        "bytes": 39902,
+        "width": 1600,
+        "height": 1100
+      },
+      "pebbles": {
+        "path": "assets/pebbles-1600.webp",
+        "widths": {
+          "400": "assets/pebbles-400.webp",
+          "800": "assets/pebbles-800.webp",
+          "1200": "assets/pebbles-1200.webp",
+          "1600": "assets/pebbles-1600.webp"
+        },
+        "alt": "A flower on pebbles",
+        "mime": "image/webp",
+        "name": "pebbles.webp",
+        "bytes": 232786,
+        "width": 1600,
+        "height": 1100
+      },
+      "over": {
+        "path": "assets/over-1600.webp",
+        "widths": {
+          "400": "assets/over-400.webp",
+          "800": "assets/over-800.webp",
+          "1200": "assets/over-1200.webp",
+          "1600": "assets/over-1600.webp"
+        },
+        "alt": "A person looking out over water",
+        "mime": "image/webp",
+        "name": "over.webp",
+        "bytes": 117736,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

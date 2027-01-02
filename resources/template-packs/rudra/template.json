@@ -1,0 +1,1197 @@
+{
+  "format": 1,
+  "key": "rudra",
+  "kind": "ecommerce",
+  "name": "Rudra",
+  "description": "A store for rudraksha and prayer things in saffron and bark brown: choose by faces, count the lines yourself, malas and incense, how to look after them, and a form for a mala made to order.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffaf3",
+    "surface": "#fde7cc",
+    "ink": "#33190c",
+    "accent": "#b04a06"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 51,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Rudra | Rudraksha and prayer things from Rishikesh",
+        "seo_description": "Beads you can count yourself, malas and incense.",
+        "sections": [
+          {
+            "id": "rudra-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Count the lines before you count the beads",
+              "text": "A five-face bead has five lines from top to bottom. That is all the word means. Learn to count them and nobody can sell you a wrong one.",
+              "image": "asset:hero",
+              "layout": "split",
+              "button_label": "See the beads",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "button2_label": "Show me how",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#count"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#fde7cc"
+              }
+            }
+          },
+          {
+            "id": "rudra-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Choose by faces",
+              "text": "Most people want five. The others are rarer, not stronger.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "faces"
+            },
+            "blocks": [
+              {
+                "id": "rudra-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:f5",
+                  "title": "Five faces",
+                  "subtitle": "Nine out of ten beads",
+                  "text": "For every day, for everyone.",
+                  "points": "",
+                  "button_label": "See five-face",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=five-face"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "rudra-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:f8",
+                  "title": "Eight faces",
+                  "subtitle": "Rare",
+                  "text": "Comes with an X-ray that shows the seeds.",
+                  "points": "",
+                  "button_label": "See eight-face",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=eight-face"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "rudra-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fmany",
+                  "title": "Many faces",
+                  "subtitle": "Very rare",
+                  "text": "Counted twice, and written on the card.",
+                  "points": "",
+                  "button_label": "See many-face",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/search?q=many-face"
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "rudra-03",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "On the shelf",
+              "text": "Strung, polished and packed in the room behind the shop.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "surface",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rudra-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:count",
+              "heading": "How to count",
+              "body": "<p>Hold it with the hole facing you. Lines run out from the hole like a small star. Each one must go all the way down the other side.</p><p>If a line stops halfway, or looks cut with a knife, put it back. Carved lines are the oldest trick on this road.</p>",
+              "button_label": "See the beads",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "count"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rudra-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Looking after beads",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "care"
+            },
+            "blocks": [
+              {
+                "id": "rudra-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Before you wear it",
+                  "title": "A drop of sesame oil",
+                  "text": "Rub it in with your thumb. Leave it overnight.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "rudra-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Every day",
+                  "title": "Take it off for soap",
+                  "text": "Water is fine. Shampoo is not.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "rudra-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Twice a year",
+                  "title": "Oil again",
+                  "text": "A soft old toothbrush does the grooves.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "rudra-05-4",
+                "type": "entry",
+                "settings": {
+                  "date": "When the thread breaks",
+                  "title": "Send it back",
+                  "text": "We string it again for the price of the post.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "rudra-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the post",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "rudra-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I counted all 108. Twice. They are right.",
+                  "name": "Sample customer",
+                  "role": "Bhopal",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "rudra-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "It smells of the river here. Even the parcel did.",
+                  "name": "Sample customer",
+                  "role": "Thane",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "rudra-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "It came back restrung, with a note.",
+                  "name": "Sample customer",
+                  "role": "Guwahati",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "rudra-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "rudra-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "How do I know it is real?",
+                  "answer": "Count the lines, and ask for the X-ray with six faces or more. The “floats or sinks” test proves nothing."
+                }
+              },
+              {
+                "id": "rudra-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can women wear it?",
+                  "answer": "Yes. Of course."
+                }
+              },
+              {
+                "id": "rudra-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do I need to have it blessed?",
+                  "answer": "That is up to you. There is a temple two lanes away and we can take it there, without a fee."
+                }
+              },
+              {
+                "id": "rudra-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Will it lower my blood pressure?",
+                  "answer": "No. Please keep taking your tablets."
+                }
+              }
+            ]
+          },
+          {
+            "id": "rudra-08",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:altar",
+              "heading": "A mala to your own count",
+              "text": "Your number of beads, your thread, your knot.",
+              "button_label": "Have one made",
+              "button_link": {
+                "kind": "page",
+                "page": "made-for-you",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "made-for-you",
+        "title": "Made for you",
+        "seo_title": "Made for you | Rudra",
+        "seo_description": "Have a mala strung to your count and colour.",
+        "sections": [
+          {
+            "id": "rudra-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Have one made",
+              "text": "Tell us how long it should hang and what it is for. Wrist size helps too.",
+              "email": "hello@rudra.example",
+              "phone": "+91 98765 43210",
+              "address": "Rudra\nLakshman Jhula Road\nRishikesh 249302",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Rishikesh+249302"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A mala of 108\nA mala of 54\nA wrist mala\nRestring my old one",
+              "form_choice_label": "What shall we string?",
+              "form_choices2": "Red thread\nBlack thread\nYellow thread\nSilver wire",
+              "form_choice2_label": "On what?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "A photo of the old one (optional)",
+              "submit_label": "Ask for it",
+              "success_text": "Thank you! We will write with a price and a date.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rudra-10",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "rudra-10-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "1. You tell us",
+                  "subtitle": "",
+                  "text": "Count, thread, length.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "rudra-10-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "2. We lay it out",
+                  "subtitle": "",
+                  "text": "And send a photo before we tie a knot.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "rudra-10-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "3. It is tied",
+                  "subtitle": "",
+                  "text": "About a week, then the post.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Rudra",
+        "seo_description": "A shop above the river.",
+        "sections": [
+          {
+            "id": "rudra-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:farm",
+              "heading": "The river is louder than the shop",
+              "body": "<p>Gopal Negi (sample name) began with a tray at the bridge. His wife Savitri does the knots, 109 to a mala, without looking.</p><p>The beads come from two families in Nepal whom we visit every winter.</p>",
+              "button_label": "See the beads",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "rudra-12",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "In the room behind",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "rudra-12-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mala",
+                  "caption": "Tied by hand",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rudra-12-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:gauri",
+                  "caption": "Grown together",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rudra-12-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:dhoop",
+                  "caption": "Forty to a bundle",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Rudra",
+        "seo_description": "Write, call or come by the bridge.",
+        "sections": [
+          {
+            "id": "rudra-13",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to us",
+              "text": "About a bead, a mala or an order.",
+              "email": "hello@rudra.example",
+              "phone": "+91 98765 43210",
+              "address": "Rudra\nLakshman Jhula Road\nRishikesh 249302",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Lakshman+Jhula+Rishikesh"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you! We answer within a day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Rudra",
+        "seo_description": "How things reach you and how to send them back.",
+        "sections": [
+          {
+            "id": "rudra-14",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>We post every day except Tuesday. Most parcels take three to six days in India.</p><p>If you count the lines and they are wrong, send it back at our cost and we return the money the same day.</p><p>Anything else can come back within ten days if it has not been worn. Malas made to your count cannot, but we will always restring them.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Rudra",
+        "description": "Beads and malas from Rishikesh. Wear them for prayer, for memory or because they are lovely. We make no claims about health or money."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf3",
+          "surface": "#fde7cc",
+          "ink": "#33190c",
+          "accent": "#b04a06"
+        },
+        "heading_font": "noto-serif-devanagari",
+        "body_font": "hind",
+        "base_size": 18,
+        "radius": 10,
+        "button": "rounded",
+        "motion": "fade-up",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Everything",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "By faces",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#faces"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Count the lines",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#count"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Everything",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Rudra",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Rudra",
+            "text": "Beads and malas from Rishikesh. Wear them for prayer, for memory or because they are lovely. We make no claims about health or money.",
+            "email": "hello@rudra.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Lakshman Jhula Road\nRishikesh 249302",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question about a bead",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Choose by faces",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faces"
+                },
+                "label_2": "Looking after beads",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#care"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "five": {
+        "path": "assets/five-1200.webp",
+        "widths": {
+          "400": "assets/five-400.webp",
+          "800": "assets/five-800.webp",
+          "1200": "assets/five-1200.webp"
+        },
+        "alt": "Five-face bead, from Nepal",
+        "mime": "image/webp",
+        "name": "five.webp",
+        "bytes": 95848,
+        "width": 1200,
+        "height": 1200
+      },
+      "mala": {
+        "path": "assets/mala-1200.webp",
+        "widths": {
+          "400": "assets/mala-400.webp",
+          "800": "assets/mala-800.webp",
+          "1200": "assets/mala-1200.webp"
+        },
+        "alt": "Prayer mala, red tassel",
+        "mime": "image/webp",
+        "name": "mala.webp",
+        "bytes": 136514,
+        "width": 1200,
+        "height": 1200
+      },
+      "dark": {
+        "path": "assets/dark-1200.webp",
+        "widths": {
+          "400": "assets/dark-400.webp",
+          "800": "assets/dark-800.webp",
+          "1200": "assets/dark-1200.webp"
+        },
+        "alt": "Five-face bead, dark",
+        "mime": "image/webp",
+        "name": "dark.webp",
+        "bytes": 51866,
+        "width": 1200,
+        "height": 1200
+      },
+      "eight": {
+        "path": "assets/eight-1200.webp",
+        "widths": {
+          "400": "assets/eight-400.webp",
+          "800": "assets/eight-800.webp",
+          "1200": "assets/eight-1200.webp"
+        },
+        "alt": "Eight-face bead, from Nepal",
+        "mime": "image/webp",
+        "name": "eight.webp",
+        "bytes": 69004,
+        "width": 1200,
+        "height": 1200
+      },
+      "gauri": {
+        "path": "assets/gauri-1200.webp",
+        "widths": {
+          "400": "assets/gauri-400.webp",
+          "800": "assets/gauri-800.webp",
+          "1200": "assets/gauri-1200.webp"
+        },
+        "alt": "Gauri Shankar, two beads grown together",
+        "mime": "image/webp",
+        "name": "gauri.webp",
+        "bytes": 34224,
+        "width": 1200,
+        "height": 1200
+      },
+      "round": {
+        "path": "assets/round-1200.webp",
+        "widths": {
+          "400": "assets/round-400.webp",
+          "800": "assets/round-800.webp",
+          "1200": "assets/round-1200.webp"
+        },
+        "alt": "Many-face bead, round",
+        "mime": "image/webp",
+        "name": "round.webp",
+        "bytes": 133786,
+        "width": 1200,
+        "height": 1200
+      },
+      "oval": {
+        "path": "assets/oval-1200.webp",
+        "widths": {
+          "400": "assets/oval-400.webp",
+          "800": "assets/oval-800.webp",
+          "1200": "assets/oval-1200.webp"
+        },
+        "alt": "Many-face bead, oval",
+        "mime": "image/webp",
+        "name": "oval.webp",
+        "bytes": 67394,
+        "width": 1200,
+        "height": 1200
+      },
+      "dhoop": {
+        "path": "assets/dhoop-1200.webp",
+        "widths": {
+          "400": "assets/dhoop-400.webp",
+          "800": "assets/dhoop-800.webp",
+          "1200": "assets/dhoop-1200.webp"
+        },
+        "alt": "Incense, sandal and vetiver",
+        "mime": "image/webp",
+        "name": "dhoop.webp",
+        "bytes": 197524,
+        "width": 1200,
+        "height": 1200
+      },
+      "hero": {
+        "path": "assets/hero-1600.webp",
+        "widths": {
+          "400": "assets/hero-400.webp",
+          "800": "assets/hero-800.webp",
+          "1200": "assets/hero-1200.webp",
+          "1600": "assets/hero-1600.webp"
+        },
+        "alt": "A rudraksha mala with a red tassel on a mat",
+        "mime": "image/webp",
+        "name": "hero.webp",
+        "bytes": 169056,
+        "width": 1600,
+        "height": 1400
+      },
+      "f5": {
+        "path": "assets/f5-800.webp",
+        "widths": {
+          "400": "assets/f5-400.webp",
+          "800": "assets/f5-800.webp"
+        },
+        "alt": "A bead with five lines",
+        "mime": "image/webp",
+        "name": "f5.webp",
+        "bytes": 54354,
+        "width": 800,
+        "height": 800
+      },
+      "f8": {
+        "path": "assets/f8-800.webp",
+        "widths": {
+          "400": "assets/f8-400.webp",
+          "800": "assets/f8-800.webp"
+        },
+        "alt": "A bead with eight lines, held in a hand",
+        "mime": "image/webp",
+        "name": "f8.webp",
+        "bytes": 36938,
+        "width": 800,
+        "height": 800
+      },
+      "fmany": {
+        "path": "assets/fmany-800.webp",
+        "widths": {
+          "400": "assets/fmany-400.webp",
+          "800": "assets/fmany-800.webp"
+        },
+        "alt": "A wide bead with many lines",
+        "mime": "image/webp",
+        "name": "fmany.webp",
+        "bytes": 42802,
+        "width": 800,
+        "height": 800
+      },
+      "count": {
+        "path": "assets/count-1600.webp",
+        "widths": {
+          "400": "assets/count-400.webp",
+          "800": "assets/count-800.webp",
+          "1200": "assets/count-1200.webp",
+          "1600": "assets/count-1600.webp"
+        },
+        "alt": "A bead seen from the top with its five lines numbered",
+        "mime": "image/webp",
+        "name": "count.webp",
+        "bytes": 89600,
+        "width": 1600,
+        "height": 1100
+      },
+      "altar": {
+        "path": "assets/altar-1600.webp",
+        "widths": {
+          "400": "assets/altar-400.webp",
+          "800": "assets/altar-800.webp",
+          "1200": "assets/altar-1200.webp",
+          "1600": "assets/altar-1600.webp"
+        },
+        "alt": "Oil lamps on a brass tray",
+        "mime": "image/webp",
+        "name": "altar.webp",
+        "bytes": 68694,
+        "width": 1600,
+        "height": 1100
+      },
+      "farm": {
+        "path": "assets/farm-1600.webp",
+        "widths": {
+          "400": "assets/farm-400.webp",
+          "800": "assets/farm-800.webp",
+          "1200": "assets/farm-1200.webp",
+          "1600": "assets/farm-1600.webp"
+        },
+        "alt": "Fresh rudraksha fruit in a hand, in Nepal",
+        "mime": "image/webp",
+        "name": "farm.webp",
+        "bytes": 107504,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Five-face bead, from Nepal",
+          "image": "asset:five",
+          "description": "The everyday one. 22 mm, brushed and oiled. Count the five lines in the photo.",
+          "price_minor": 45000,
+          "stock_quantity": 40,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Prayer mala, red tassel",
+          "image": "asset:mala",
+          "description": "Five-face beads on a red thread, with a tassel. Tied by hand.",
+          "price_minor": 110000,
+          "stock_quantity": 25,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Five-face bead, dark",
+          "image": "asset:dark",
+          "description": "Worn and oiled for years, then brushed. Smooth to the thumb.",
+          "price_minor": 39000,
+          "stock_quantity": 30,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Eight-face bead, from Nepal",
+          "image": "asset:eight",
+          "description": "On a red cord. Comes with an X-ray that shows its seeds.",
+          "price_minor": 640000,
+          "stock_quantity": 3,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Gauri Shankar, two beads grown together",
+          "image": "asset:gauri",
+          "description": "They grew like this on the tree. Nobody glued them. The X-ray is in the box.",
+          "price_minor": 520000,
+          "stock_quantity": 4,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Many-face bead, round",
+          "image": "asset:round",
+          "description": "The number of faces is written on its card, next to the X-ray. Count along with us.",
+          "price_minor": 1450000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Many-face bead, oval",
+          "image": "asset:oval",
+          "description": "Rare and wide, 34 mm. Sent insured, with its X-ray.",
+          "price_minor": 1900000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Incense, sandal and vetiver",
+          "image": "asset:dhoop",
+          "description": "Forty sticks, rolled by hand in Mysuru.",
+          "price_minor": 18000,
+          "stock_quantity": 80,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}

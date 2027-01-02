@@ -1,0 +1,915 @@
+{
+  "format": 1,
+  "key": "rashi-chakra",
+  "kind": "dynamic_website",
+  "name": "Rashi Chakra",
+  "description": "An astrologer’s site on old paper and gold: an old map of the sky, all twelve signs with their dates and pictures, a monthly letter, consultations with open prices and a form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#faf3e3",
+    "surface": "#f0e3c4",
+    "ink": "#2c2110",
+    "accent": "#7d5a12"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 41,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Rashi Chakra | Astrologer in Bengaluru",
+        "seo_description": "Find your sign by the Indian calendar and ask what it means for you.",
+        "sections": [
+          {
+            "id": "rashi-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your sign may not be the one in the newspaper",
+              "text": "Indian astrology measures against the stars, so most birthdays move back by one sign. Find yours again.",
+              "image": "asset:wheel",
+              "layout": "split",
+              "button_label": "Find my sign",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#signs"
+              },
+              "button2_label": "Consult",
+              "button2_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "rashi-02",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The twelve signs",
+              "text": "The dates are for the Sun, by the Indian calendar. If you were born on an edge, it can be a day either way.",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 4,
+              "full_width": false,
+              "lightbox": false,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "signs"
+            },
+            "blocks": [
+              {
+                "id": "rashi-02-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s1",
+                  "caption": "Mesha (Aries): 14 Apr to 14 May",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s2",
+                  "caption": "Vrishabha (Taurus): 15 May to 14 Jun",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s3",
+                  "caption": "Mithuna (Gemini): 15 Jun to 15 Jul",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s4",
+                  "caption": "Karka (Cancer): 16 Jul to 16 Aug",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s5",
+                  "caption": "Simha (Leo): 17 Aug to 16 Sep",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s6",
+                  "caption": "Kanya (Virgo): 17 Sep to 16 Oct",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-7",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s7",
+                  "caption": "Tula (Libra): 17 Oct to 15 Nov",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-8",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s8",
+                  "caption": "Vrischika (Scorpio): 16 Nov to 15 Dec",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-9",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s9",
+                  "caption": "Dhanu (Sagittarius): 16 Dec to 13 Jan",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-10",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s10",
+                  "caption": "Makara (Capricorn): 14 Jan to 12 Feb",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-11",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s11",
+                  "caption": "Kumbha (Aquarius): 13 Feb to 13 Mar",
+                  "category": ""
+                }
+              },
+              {
+                "id": "rashi-02-12",
+                "type": "image",
+                "settings": {
+                  "image": "asset:s12",
+                  "caption": "Meena (Pisces): 14 Mar to 13 Apr",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "rashi-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:globe",
+              "heading": "The Sun is only one of nine",
+              "body": "<p>In this tradition the Moon sign says more about you than the Sun. It changes every two and a quarter days, so we need the time of your birth.</p><p>That is the first thing we work out, and we do not charge for it.</p>",
+              "button_label": "Send my details",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "My Moon sign"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rashi-04",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Consultations",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": "consult"
+            },
+            "blocks": [
+              {
+                "id": "rashi-04-1",
+                "type": "dish",
+                "settings": {
+                  "part": "To begin",
+                  "name": "Your Moon sign",
+                  "text": "Worked out and sent in writing",
+                  "price": "Free",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "rashi-04-2",
+                "type": "dish",
+                "settings": {
+                  "part": "To begin",
+                  "name": "First consultation",
+                  "text": "Seventy minutes",
+                  "price": "₹4,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "rashi-04-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Later",
+                  "name": "A follow-up",
+                  "text": "Thirty minutes, within the year",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "rashi-04-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Later",
+                  "name": "One decision",
+                  "text": "Move, job, house: yes, no, or wait",
+                  "price": "₹2,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "rashi-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the guest book",
+              "layout": "slider",
+              "image": "asset:sky",
+              "overlay": 45,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "rashi-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I have been a Leo for forty years. I am still getting used to it.",
+                  "name": "Sample guest",
+                  "role": "Bengaluru",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "rashi-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "Clear, unhurried, and not once was I frightened.",
+                  "name": "Sample guest",
+                  "role": "Mysuru",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "rashi-06",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The monthly letter",
+              "text": "On the first of the month: what the sky does, in four hundred words, for all twelve signs.",
+              "ask_name": true,
+              "submit_label": "Send it to me",
+              "note": "One letter a month. Leave whenever you like.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rashi-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "rashi-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Which system do you use?",
+                  "answer": "The sidereal zodiac with the Lahiri correction, as most almanacs in India do."
+                }
+              },
+              {
+                "id": "rashi-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "So my western sign is wrong?",
+                  "answer": "No. It measures from another starting point. Both are old, both are used."
+                }
+              },
+              {
+                "id": "rashi-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you do daily predictions?",
+                  "answer": "No. One sky for a twelfth of the world is not a reading."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "consult",
+        "title": "Consult",
+        "seo_title": "Consult | Rashi Chakra",
+        "seo_description": "Send your birth details and your question.",
+        "sections": [
+          {
+            "id": "rashi-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send your details",
+              "text": "Please put the time and the place of your birth in the message. If you do not know the time, say “not known”.",
+              "email": "hello@rashi-chakra.example",
+              "phone": "+91 98765 43210",
+              "address": "Rashi Chakra\nLalbagh Road\nBengaluru 560004",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560004"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "My Moon sign\nFirst consultation\nA follow-up\nOne decision",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "Phone\nVideo call\nIn Bengaluru",
+              "form_choice2_label": "How?",
+              "form_date": true,
+              "form_date_label": "Your date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send my details",
+              "success_text": "Thank you. Your Moon sign will reach you in two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "rashi-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Rashi Chakra",
+        "seo_description": "An instrument maker’s granddaughter.",
+        "sections": [
+          {
+            "id": "rashi-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:globe",
+              "heading": "My grandfather repaired telescopes",
+              "body": "<p>I am Kavya Murthy (sample name). He showed me Saturn when I was six and told me two stories about it, one from each shelf of his library.</p><p>I still keep both shelves.</p>",
+              "button_label": "Consult",
+              "button_link": {
+                "kind": "page",
+                "page": "consult",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "rashi-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three habits of this house",
+              "body": "<p>We say how sure we are.</p><p>We end on time, and on something you can do.</p><p>We answer letters by hand.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Rashi Chakra",
+        "description": "Twelve signs, one reader. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#faf3e3",
+          "surface": "#f0e3c4",
+          "ink": "#2c2110",
+          "accent": "#7d5a12"
+        },
+        "heading_font": "cinzel",
+        "body_font": "lora",
+        "base_size": 17,
+        "radius": 2,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The signs",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#signs"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Consultations",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#consult"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Monthly letter",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#letter"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Consult",
+            "link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Rashi Chakra",
+            "layout": "split",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Consult",
+            "cta_link": {
+              "kind": "page",
+              "page": "consult",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Rashi Chakra",
+            "text": "Twelve signs, one reader. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@rashi-chakra.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Lalbagh Road\nBengaluru 560004",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The twelve signs",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#signs"
+                },
+                "label_2": "Consultations",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#consult"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "wheel": {
+        "path": "assets/wheel-1600.webp",
+        "widths": {
+          "400": "assets/wheel-400.webp",
+          "800": "assets/wheel-800.webp",
+          "1200": "assets/wheel-1200.webp",
+          "1600": "assets/wheel-1600.webp"
+        },
+        "alt": "An old map of the northern sky with the signs as figures",
+        "mime": "image/webp",
+        "name": "wheel.webp",
+        "bytes": 624950,
+        "width": 1600,
+        "height": 1400
+      },
+      "s1": {
+        "path": "assets/s1-800.webp",
+        "widths": {
+          "400": "assets/s1-400.webp",
+          "800": "assets/s1-800.webp"
+        },
+        "alt": "The sign Mesha, Aries",
+        "mime": "image/webp",
+        "name": "s1.webp",
+        "bytes": 17824,
+        "width": 800,
+        "height": 800
+      },
+      "s2": {
+        "path": "assets/s2-800.webp",
+        "widths": {
+          "400": "assets/s2-400.webp",
+          "800": "assets/s2-800.webp"
+        },
+        "alt": "The sign Vrishabha, Taurus",
+        "mime": "image/webp",
+        "name": "s2.webp",
+        "bytes": 16744,
+        "width": 800,
+        "height": 800
+      },
+      "s3": {
+        "path": "assets/s3-800.webp",
+        "widths": {
+          "400": "assets/s3-400.webp",
+          "800": "assets/s3-800.webp"
+        },
+        "alt": "The sign Mithuna, Gemini",
+        "mime": "image/webp",
+        "name": "s3.webp",
+        "bytes": 17188,
+        "width": 800,
+        "height": 800
+      },
+      "s4": {
+        "path": "assets/s4-800.webp",
+        "widths": {
+          "400": "assets/s4-400.webp",
+          "800": "assets/s4-800.webp"
+        },
+        "alt": "The sign Karka, Cancer",
+        "mime": "image/webp",
+        "name": "s4.webp",
+        "bytes": 16436,
+        "width": 800,
+        "height": 800
+      },
+      "s5": {
+        "path": "assets/s5-800.webp",
+        "widths": {
+          "400": "assets/s5-400.webp",
+          "800": "assets/s5-800.webp"
+        },
+        "alt": "The sign Simha, Leo",
+        "mime": "image/webp",
+        "name": "s5.webp",
+        "bytes": 18126,
+        "width": 800,
+        "height": 800
+      },
+      "s6": {
+        "path": "assets/s6-800.webp",
+        "widths": {
+          "400": "assets/s6-400.webp",
+          "800": "assets/s6-800.webp"
+        },
+        "alt": "The sign Kanya, Virgo",
+        "mime": "image/webp",
+        "name": "s6.webp",
+        "bytes": 15506,
+        "width": 800,
+        "height": 800
+      },
+      "s7": {
+        "path": "assets/s7-800.webp",
+        "widths": {
+          "400": "assets/s7-400.webp",
+          "800": "assets/s7-800.webp"
+        },
+        "alt": "The sign Tula, Libra",
+        "mime": "image/webp",
+        "name": "s7.webp",
+        "bytes": 15832,
+        "width": 800,
+        "height": 800
+      },
+      "s8": {
+        "path": "assets/s8-800.webp",
+        "widths": {
+          "400": "assets/s8-400.webp",
+          "800": "assets/s8-800.webp"
+        },
+        "alt": "The sign Vrischika, Scorpio",
+        "mime": "image/webp",
+        "name": "s8.webp",
+        "bytes": 15720,
+        "width": 800,
+        "height": 800
+      },
+      "s9": {
+        "path": "assets/s9-800.webp",
+        "widths": {
+          "400": "assets/s9-400.webp",
+          "800": "assets/s9-800.webp"
+        },
+        "alt": "The sign Dhanu, Sagittarius",
+        "mime": "image/webp",
+        "name": "s9.webp",
+        "bytes": 16842,
+        "width": 800,
+        "height": 800
+      },
+      "s10": {
+        "path": "assets/s10-800.webp",
+        "widths": {
+          "400": "assets/s10-400.webp",
+          "800": "assets/s10-800.webp"
+        },
+        "alt": "The sign Makara, Capricorn",
+        "mime": "image/webp",
+        "name": "s10.webp",
+        "bytes": 16360,
+        "width": 800,
+        "height": 800
+      },
+      "s11": {
+        "path": "assets/s11-800.webp",
+        "widths": {
+          "400": "assets/s11-400.webp",
+          "800": "assets/s11-800.webp"
+        },
+        "alt": "The sign Kumbha, Aquarius",
+        "mime": "image/webp",
+        "name": "s11.webp",
+        "bytes": 18066,
+        "width": 800,
+        "height": 800
+      },
+      "s12": {
+        "path": "assets/s12-800.webp",
+        "widths": {
+          "400": "assets/s12-400.webp",
+          "800": "assets/s12-800.webp"
+        },
+        "alt": "The sign Meena, Pisces",
+        "mime": "image/webp",
+        "name": "s12.webp",
+        "bytes": 15166,
+        "width": 800,
+        "height": 800
+      },
+      "globe": {
+        "path": "assets/globe-1600.webp",
+        "widths": {
+          "400": "assets/globe-400.webp",
+          "800": "assets/globe-800.webp",
+          "1200": "assets/globe-1200.webp",
+          "1600": "assets/globe-1600.webp"
+        },
+        "alt": "An astronomical clock with zodiac signs",
+        "mime": "image/webp",
+        "name": "globe.webp",
+        "bytes": 222228,
+        "width": 1600,
+        "height": 1100
+      },
+      "sky": {
+        "path": "assets/sky-1600.webp",
+        "widths": {
+          "400": "assets/sky-400.webp",
+          "800": "assets/sky-800.webp",
+          "1200": "assets/sky-1200.webp",
+          "1600": "assets/sky-1600.webp"
+        },
+        "alt": "The Milky Way above the sea",
+        "mime": "image/webp",
+        "name": "sky.webp",
+        "bytes": 141678,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "key": "chandni",
+  "kind": "dynamic_website",
+  "name": "Chandni",
+  "description": "A moon calendar and healing site in lavender and teal: the month from new moon to new moon along a line, a free breathing guide, circles, sessions and a letter.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbf9ff",
+    "surface": "#ebe4fa",
+    "ink": "#2e2550",
+    "accent": "#0c6b6b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 46,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Chandni | Moon circles and quiet sessions in Goa",
+        "seo_description": "The month from new moon to new moon, and small things to do in it.",
+        "sections": [
+          {
+            "id": "chand-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The moon does not hurry. It still gets full",
+              "text": "Circles, sessions and small rituals that follow the moon through the month. Come for one evening and see.",
+              "image": "asset:moon",
+              "layout": "split",
+              "button_label": "See the month",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#month"
+              },
+              "button2_label": "A free five minutes",
+              "button2_link": {
+                "kind": "page",
+                "page": "breathe",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#ebe4fa",
+                  "to": "#fbe6f0",
+                  "angle": 110,
+                  "kind": "linear"
+                }
+              }
+            }
+          },
+          {
+            "id": "chand-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:lotus",
+              "heading": "Hello, I am",
+              "body": "<p>I sit with people. Sometimes there are cards, sometimes there is a birth chart, mostly there is tea.</p><p>I am not a doctor or a therapist, and I will tell you if I think you need one.</p>",
+              "button_label": "More about me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "signature": "Tara",
+              "signature_font": "dancing-script"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chand-03",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "One month",
+              "text": "Four nights to remember. The rest are for living.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "month"
+            },
+            "blocks": [
+              {
+                "id": "chand-03-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 1",
+                  "title": "New moon",
+                  "text": "Write one line about what you would like. Put it in a drawer.",
+                  "tag": "Begin",
+                  "image": "asset:new",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-03-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 8",
+                  "title": "Half moon, growing",
+                  "text": "Do the first awkward thing towards it.",
+                  "tag": "Push",
+                  "image": "asset:first",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-03-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 15",
+                  "title": "Full moon",
+                  "text": "We sit on the beach. Say what came, and what did not.",
+                  "tag": "Circle",
+                  "image": "asset:full",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-03-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 22",
+                  "title": "Half moon, shrinking",
+                  "text": "Give something away. Sleep early.",
+                  "tag": "Let go",
+                  "image": "asset:last",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "chand-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sessions",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "sessions"
+            },
+            "blocks": [
+              {
+                "id": "chand-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The full moon circle",
+                  "subtitle": "On the beach, twelve people",
+                  "text": "Two hours, a mat, and a shawl if you get cold.",
+                  "points": "",
+                  "button_label": "Save me a place",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "The full moon circle",
+                  "price": "₹800"
+                }
+              },
+              {
+                "id": "chand-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One to one",
+                  "subtitle": "By video or under the tree",
+                  "text": "Your chart, your month, your question.",
+                  "points": "",
+                  "button_label": "Ask for a time",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "One to one",
+                  "price": "₹2,500"
+                }
+              },
+              {
+                "id": "chand-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Four moons",
+                  "subtitle": "Four sessions, four months",
+                  "text": "For a year when something is changing.",
+                  "points": "",
+                  "button_label": "Ask about it",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Four moons",
+                  "price": "₹8,500"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chand-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "After the circle",
+              "layout": "marquee",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "chand-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I said it out loud and it got smaller.",
+                  "name": "Sample guest",
+                  "role": "Full moon circle",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "chand-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She told me to see a doctor. She was right.",
+                  "name": "Sample guest",
+                  "role": "One to one",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "chand-05-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I sleep now. That is all. That is a lot.",
+                  "name": "Sample guest",
+                  "role": "Four moons",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "chand-05-4",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came for my sister and stayed for me.",
+                  "name": "Sample guest",
+                  "role": "Full moon circle",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "chand-06",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The moon letter",
+              "text": "Two short letters a month, on the new moon and the full one.",
+              "ask_name": true,
+              "submit_label": "Send it to me",
+              "note": "Two letters a month. Leave with one click.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "gradient",
+                "gradient": {
+                  "from": "#ebe4fa",
+                  "to": "#dff1ee",
+                  "angle": 110,
+                  "kind": "linear"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "breathe",
+        "title": "Breathe",
+        "seo_title": "Five quiet minutes | Chandni",
+        "seo_description": "A free breathing guide. Nothing to sign.",
+        "sections": [
+          {
+            "id": "chand-07",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:breath",
+              "heading": "Five minutes, for nothing",
+              "body": "<p>Sit on anything. Put your feet on the floor.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "tagline": "A free guide"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chand-08",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "chand-08-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 1",
+                  "title": "Count the sounds",
+                  "text": "Five of them. The fan counts.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-08-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 2",
+                  "title": "In for four, out for six",
+                  "text": "Do not force it. If it feels wrong, breathe as you like.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-08-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 3",
+                  "title": "Again",
+                  "text": "Slower at the end of the out-breath.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-08-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 4",
+                  "title": "Name one thing",
+                  "text": "That you can put down until tomorrow.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chand-08-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Minute 5",
+                  "title": "Look up",
+                  "text": "Window, sky, whatever is there.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "chand-09",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:lotus",
+              "heading": "Better?",
+              "text": "If it was not, write to me and say so.",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write to me",
+        "seo_title": "Write to me | Chandni",
+        "seo_description": "Ask for a place in the circle or a session.",
+        "sections": [
+          {
+            "id": "chand-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "Your date of birth if you want me to look at the chart. Otherwise only your name.",
+              "email": "hello@chandni.example",
+              "phone": "+91 98765 43210",
+              "address": "Chandni\nAnjuna\nGoa 403509",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Goa+403509"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The full moon circle\nOne to one\nFour moons\nI only want to say hello",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you. I answer in the evenings.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chand-11",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Chandni",
+        "seo_description": "Who sits at the other end of the mat.",
+        "sections": [
+          {
+            "id": "chand-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:moon",
+              "heading": "I used to work nights",
+              "body": "<p>I am Tara D’Souza (sample name). I was a nurse for nine years, on the night shift. You learn a lot about the moon, and about three in the morning.</p><p>Now I keep better hours.</p>",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "square",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "chand-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What to expect",
+              "body": "<p>You may cry or laugh or fall asleep. All three happen.</p><p>Nobody will touch you without asking.</p><p>No claims, no cures.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Chandni",
+        "description": "A slower month. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbf9ff",
+          "surface": "#ebe4fa",
+          "ink": "#2e2550",
+          "accent": "#0c6b6b"
+        },
+        "heading_font": "raleway",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 24,
+        "button": "pill",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The month",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#month"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Sessions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sessions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Breathe",
+            "link": {
+              "kind": "page",
+              "page": "breathe",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Breathe with me",
+            "link": {
+              "kind": "page",
+              "page": "breathe",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Chandni",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": true,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Write to me",
+            "cta_link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Chandni",
+            "text": "A slower month. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@chandni.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Anjuna\nGoa 403509",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The month",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#month"
+                },
+                "label_2": "Sessions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sessions"
+                },
+                "label_3": "The moon letter",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letter"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "moon": {
+        "path": "assets/moon-1600.webp",
+        "widths": {
+          "400": "assets/moon-400.webp",
+          "800": "assets/moon-800.webp",
+          "1200": "assets/moon-1200.webp",
+          "1600": "assets/moon-1600.webp"
+        },
+        "alt": "A full moon at night",
+        "mime": "image/webp",
+        "name": "moon.webp",
+        "bytes": 105414,
+        "width": 1600,
+        "height": 1400
+      },
+      "new": {
+        "path": "assets/new-800.webp",
+        "widths": {
+          "400": "assets/new-400.webp",
+          "800": "assets/new-800.webp"
+        },
+        "alt": "The thinnest moon",
+        "mime": "image/webp",
+        "name": "new.webp",
+        "bytes": 5518,
+        "width": 800,
+        "height": 640
+      },
+      "first": {
+        "path": "assets/first-800.webp",
+        "widths": {
+          "400": "assets/first-400.webp",
+          "800": "assets/first-800.webp"
+        },
+        "alt": "A half moon",
+        "mime": "image/webp",
+        "name": "first.webp",
+        "bytes": 14172,
+        "width": 800,
+        "height": 640
+      },
+      "full": {
+        "path": "assets/full-800.webp",
+        "widths": {
+          "400": "assets/full-400.webp",
+          "800": "assets/full-800.webp"
+        },
+        "alt": "A full moon",
+        "mime": "image/webp",
+        "name": "full.webp",
+        "bytes": 21282,
+        "width": 800,
+        "height": 640
+      },
+      "last": {
+        "path": "assets/last-800.webp",
+        "widths": {
+          "400": "assets/last-400.webp",
+          "800": "assets/last-800.webp"
+        },
+        "alt": "A half moon, the other way round",
+        "mime": "image/webp",
+        "name": "last.webp",
+        "bytes": 11692,
+        "width": 800,
+        "height": 640
+      },
+      "lotus": {
+        "path": "assets/lotus-1600.webp",
+        "widths": {
+          "400": "assets/lotus-400.webp",
+          "800": "assets/lotus-800.webp",
+          "1200": "assets/lotus-1200.webp",
+          "1600": "assets/lotus-1600.webp"
+        },
+        "alt": "A lotus",
+        "mime": "image/webp",
+        "name": "lotus.webp",
+        "bytes": 90972,
+        "width": 1600,
+        "height": 1100
+      },
+      "breath": {
+        "path": "assets/breath-1600.webp",
+        "widths": {
+          "400": "assets/breath-400.webp",
+          "800": "assets/breath-800.webp",
+          "1200": "assets/breath-1200.webp",
+          "1600": "assets/breath-1600.webp"
+        },
+        "alt": "A water lily on still water",
+        "mime": "image/webp",
+        "name": "breath.webp",
+        "bytes": 39902,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -1,0 +1,874 @@
+{
+  "format": 1,
+  "key": "naam-ank",
+  "kind": "dynamic_website",
+  "name": "Naam Ank",
+  "description": "A name numerologist in mint and coral: every letter has a number, a worked example you can follow, baby names, spellings, open prices and a form for the name on your mind.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#f5fbf8",
+    "surface": "#d9f0e6",
+    "ink": "#0f2f2a",
+    "accent": "#b93a26"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 37,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Naam Ank | Name numerology in Vadodara",
+        "seo_description": "Baby names, spellings and shop names, worked out letter by letter.",
+        "sections": [
+          {
+            "id": "naama-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Say your name slowly. It adds up",
+              "text": "Each letter carries a number from 1 to 8. Add them and you have the number people call out all day.",
+              "image": "asset:tiles",
+              "layout": "split",
+              "button_label": "See the letters",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#letters"
+              },
+              "button2_label": "Send a name",
+              "button2_link": {
+                "kind": "page",
+                "page": "name",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "naama-02",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Letters and their numbers",
+              "text": "This is the older, Chaldean table. Nine has no letter of its own.",
+              "columns": 3,
+              "background": "surface",
+              "anchor": "letters"
+            },
+            "blocks": [
+              {
+                "id": "naama-02-1",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "1",
+                  "title": "A I J Q Y",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-2",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "2",
+                  "title": "B K R",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-3",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "3",
+                  "title": "C G L S",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-4",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "4",
+                  "title": "D M T",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-5",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "5",
+                  "title": "E H N X",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-6",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "6",
+                  "title": "U V W",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-7",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "7",
+                  "title": "O Z",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-8",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "small",
+                  "image": null,
+                  "figure": "8",
+                  "title": "F P",
+                  "text": "",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "naama-02-9",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "Now try yours",
+                  "text": "Add, and add again until one digit is left.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "naama-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Which name is it?",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": [
+              {
+                "id": "naama-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:mobile",
+                  "title": "A new baby",
+                  "subtitle": "",
+                  "text": "You send the date and the letter the family wants. Five names come back, with meanings.",
+                  "points": "",
+                  "button_label": "Name a baby",
+                  "link": {
+                    "kind": "page",
+                    "page": "name",
+                    "url": null
+                  },
+                  "about": "A name for a baby",
+                  "price": ""
+                }
+              },
+              {
+                "id": "naama-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:spell",
+                  "title": "Your own",
+                  "subtitle": "",
+                  "text": "Sometimes one letter more or less reads better. Sometimes it is fine as it is, and I say so.",
+                  "points": "",
+                  "button_label": "Check my name",
+                  "link": {
+                    "kind": "page",
+                    "page": "name",
+                    "url": null
+                  },
+                  "about": "My own name",
+                  "price": ""
+                }
+              },
+              {
+                "id": "naama-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:sign",
+                  "title": "A shop or a brand",
+                  "subtitle": "",
+                  "text": "Three names that sound right, add up, and are not already next door.",
+                  "points": "",
+                  "button_label": "Name my shop",
+                  "link": {
+                    "kind": "page",
+                    "page": "name",
+                    "url": null
+                  },
+                  "about": "A shop or a brand",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "naama-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:spell",
+              "heading": "One letter can be a lot of paperwork",
+              "body": "<p>Changing a name means a passport, a bank and an aunt who will never agree. So I ask first what is wrong with the old one.</p><p>If you do change it, begin small: the signature, the phone, the sign on the door. Give it six months before you touch a document.</p>",
+              "button_label": "Send a name",
+              "button_link": {
+                "kind": "page",
+                "page": "name",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0f2f2a"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ff9a80"
+              }
+            }
+          },
+          {
+            "id": "naama-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prices",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "naama-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Babies",
+                  "name": "Five names",
+                  "text": "With meanings and how each adds up",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "naama-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Babies",
+                  "name": "Check one name",
+                  "text": "You have chosen, I look",
+                  "price": "₹500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "naama-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "You",
+                  "name": "Name and date together",
+                  "text": "A page on both, and a short call",
+                  "price": "₹1,200",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "naama-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Work",
+                  "name": "Shop or brand",
+                  "text": "Three names, checked against your street",
+                  "price": "₹6,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "naama-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Work",
+                  "name": "A partner’s name beside yours",
+                  "text": "For the sign, the card and the invoice",
+                  "price": "₹2,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "naama-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Fair questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "naama-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Will a new spelling change my luck?",
+                  "answer": "I cannot promise that, and nobody else can. People often tell me it changed how they say it."
+                }
+              },
+              {
+                "id": "naama-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Which name counts?",
+                  "answer": "The one people use. Not the one on the certificate if nobody has ever said it."
+                }
+              },
+              {
+                "id": "naama-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Hindi or English letters?",
+                  "answer": "This table is for English letters. For Hindi we go by the sound."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "name",
+        "title": "Send a name",
+        "seo_title": "Send a name | Naam Ank",
+        "seo_description": "Send the name and the date of birth.",
+        "sections": [
+          {
+            "id": "naama-07",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send a name",
+              "text": "Write the name exactly as people spell it, with the date of birth that goes with it.",
+              "email": "hello@naam-ank.example",
+              "phone": "+91 98765 43210",
+              "address": "Naam Ank\nAlkapuri\nVadodara 390007",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Vadodara+390007"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A name for a baby\nMy own name\nA shop or a brand\nTwo names together",
+              "form_choice_label": "Whose name?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": true,
+              "form_date_label": "Date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send the name",
+              "success_text": "Thank you! You will hear from me within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "naama-08",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Naam Ank",
+        "seo_description": "A schoolteacher who read out the register for twenty years.",
+        "sections": [
+          {
+            "id": "naama-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mobile",
+              "heading": "I called out forty names every morning",
+              "body": "<p>I am Hetal Shah (sample name). I taught class four for twenty years. You learn what a name does to a child when you say it every day at nine.</p><p>Now I do it for babies who have not been to school yet.</p>",
+              "button_label": "Send a name",
+              "button_link": {
+                "kind": "page",
+                "page": "name",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "naama-10",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "How I work",
+              "body": "<p>I write down every sum, so that you can check it.</p><p>I never say a name is unlucky.</p><p>If your grandmother chose it, we start from there.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Naam Ank",
+        "description": "Names, letter by letter. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f5fbf8",
+          "surface": "#d9f0e6",
+          "ink": "#0f2f2a",
+          "accent": "#b93a26"
+        },
+        "heading_font": "space-grotesk",
+        "body_font": "instrument-sans",
+        "base_size": 17,
+        "radius": 20,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Letters",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#letters"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "What I do",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#work"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send a name",
+            "link": {
+              "kind": "page",
+              "page": "name",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Naam Ank",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send a name",
+            "cta_link": {
+              "kind": "page",
+              "page": "name",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Naam Ank",
+            "text": "Names, letter by letter. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@naam-ank.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Alkapuri\nVadodara 390007",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Letters and numbers",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letters"
+                },
+                "label_2": "Prices",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prices"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "tiles": {
+        "path": "assets/tiles-1600.webp",
+        "widths": {
+          "400": "assets/tiles-400.webp",
+          "800": "assets/tiles-800.webp",
+          "1200": "assets/tiles-1200.webp",
+          "1600": "assets/tiles-1600.webp"
+        },
+        "alt": "Letter tiles on a board",
+        "mime": "image/webp",
+        "name": "tiles.webp",
+        "bytes": 194478,
+        "width": 1600,
+        "height": 1400
+      },
+      "spell": {
+        "path": "assets/spell-1600.webp",
+        "widths": {
+          "400": "assets/spell-400.webp",
+          "800": "assets/spell-800.webp",
+          "1200": "assets/spell-1200.webp",
+          "1600": "assets/spell-1600.webp"
+        },
+        "alt": "A fountain pen on an open journal",
+        "mime": "image/webp",
+        "name": "spell.webp",
+        "bytes": 44768,
+        "width": 1600,
+        "height": 1100
+      },
+      "mobile": {
+        "path": "assets/mobile-1600.webp",
+        "widths": {
+          "400": "assets/mobile-400.webp",
+          "800": "assets/mobile-800.webp",
+          "1200": "assets/mobile-1200.webp",
+          "1600": "assets/mobile-1600.webp"
+        },
+        "alt": "A pair of very small shoes",
+        "mime": "image/webp",
+        "name": "mobile.webp",
+        "bytes": 240048,
+        "width": 1600,
+        "height": 1100
+      },
+      "sign": {
+        "path": "assets/sign-1600.webp",
+        "widths": {
+          "400": "assets/sign-400.webp",
+          "800": "assets/sign-800.webp",
+          "1200": "assets/sign-1200.webp",
+          "1600": "assets/sign-1600.webp"
+        },
+        "alt": "A wall with numbered boxes",
+        "mime": "image/webp",
+        "name": "sign.webp",
+        "bytes": 92480,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

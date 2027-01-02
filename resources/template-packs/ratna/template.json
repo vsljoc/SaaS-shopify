@@ -1,0 +1,1019 @@
+{
+  "format": 1,
+  "key": "ratna",
+  "kind": "ecommerce",
+  "name": "Ratna",
+  "description": "A gemstone store in ink and emerald: real stones close up, how to read a lab report, size and weight explained, treatments named openly, and a form for a stone or ring you have in mind.",
+  "style": "ecommerce-editorial-boutique",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#eef3f0",
+    "ink": "#0e1f1a",
+    "accent": "#0b5d43"
+  },
+  "based_on": "ecommerce-editorial-boutique",
+  "sort_order": 50,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Ratna | Gemstones with lab reports, Jaipur",
+        "seo_description": "Emeralds, coral, sapphires and pearls, with every treatment named.",
+        "sections": [
+          {
+            "id": "ratna-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask what was done to it",
+              "text": "Nearly every stone has been heated, oiled or both. That is normal. Not telling you is not. Here it is written beside the price.",
+              "image": "asset:hero",
+              "layout": "split",
+              "button_label": "See the stones",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "button2_label": "How to read a report",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#report"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0e1f1a"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#d8c48c"
+              }
+            }
+          },
+          {
+            "id": "ratna-02",
+            "type": "featured-products",
+            "hidden": false,
+            "settings": {
+              "heading": "In the tray today",
+              "text": "Most of these are one of a kind. When it is gone, it is gone.",
+              "source": "newest",
+              "products": [],
+              "category": null,
+              "collection": null,
+              "limit": 8,
+              "layout": "grid",
+              "card_icon": "plus",
+              "fit": "cover",
+              "show_search": false,
+              "background": "",
+              "anchor": "shop"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ratna-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:report",
+              "heading": "How to read a report",
+              "body": "<p>Look for three lines. Natural or not. Treated, and how. And the number, which you can type into the lab’s own website.</p><p>“Origin” is always an opinion. Good labs say so.</p>",
+              "button_label": "Ask about a stone",
+              "button_link": {
+                "kind": "page",
+                "page": "contact",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "report"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ratna-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sizes",
+              "heading": "Carat is weight, not size",
+              "body": "<p>Two stones of two carats can look quite different. A deep one hides its weight underneath.</p><p>So we give the millimetres too. Draw them on paper before you buy.</p>",
+              "button_label": "See the stones",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "sizes"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ratna-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "If your astrologer sent you",
+              "text": "Bring the paper. We have only four things to say.",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ratna-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Ask the weight in carats",
+                  "subtitle": "",
+                  "text": "Ratti is used in two ways, and sellers pick the one that suits them. One carat is 0.2 gram everywhere.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ratna-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Ask for a substitute",
+                  "subtitle": "",
+                  "text": "Most expensive stones have a quiet cousin. Ask whether that would do.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ratna-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Do not hurry",
+                  "subtitle": "",
+                  "text": "If someone says it must be before Saturday, it must not.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ratna-05-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Medicine stays medicine",
+                  "subtitle": "",
+                  "text": "Wear the ring and see the doctor.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "ratna-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "ratna-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I send it back?",
+                  "answer": "Within ten days, with its report and the seal unbroken."
+                }
+              },
+              {
+                "id": "ratna-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will you set it in a ring?",
+                  "answer": "Yes, in silver or gold. Send us the finger size from a ring that fits."
+                }
+              },
+              {
+                "id": "ratna-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you buy old stones?",
+                  "answer": "We look at them, tell you what they are, and sometimes we buy."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ratna-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:ring",
+              "heading": "You have a stone in mind",
+              "text": "Tell us the colour, the size and what you would like to spend.",
+              "button_label": "Ask us to find it",
+              "button_link": {
+                "kind": "page",
+                "page": "made-for-you",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "made-for-you",
+        "title": "Made for you",
+        "seo_title": "Made for you | Ratna",
+        "seo_description": "Ask us to find a stone or make a ring.",
+        "sections": [
+          {
+            "id": "ratna-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask us to find it",
+              "text": "Colour, size, budget. A photo helps if you have seen something like it.",
+              "email": "hello@ratna.example",
+              "phone": "+91 98765 43210",
+              "address": "Ratna\nJohari Bazaar\nJaipur 302003",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Jaipur+302003"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Find me a stone\nSet a stone in a ring\nMake a pair of earrings\nLook at an old stone",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "Under ₹10,000\n₹10,000 to ₹50,000\n₹50,000 to ₹2 lakh\nMore",
+              "form_choice2_label": "What would you like to spend?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "A photo (optional)",
+              "submit_label": "Send it",
+              "success_text": "Thank you. We will look in the drawers and write within three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "ratna-09",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "ratna-09-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "We send three photos",
+                  "subtitle": "",
+                  "text": "In daylight, beside a ruler.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ratna-09-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "You choose one, or none",
+                  "subtitle": "",
+                  "text": "No fee for looking.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "ratna-09-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "We make it",
+                  "subtitle": "",
+                  "text": "Two to four weeks for a ring.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Ratna",
+        "seo_description": "Three brothers and one good lamp.",
+        "sections": [
+          {
+            "id": "ratna-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:ring",
+              "heading": "The lamp is the most important tool",
+              "body": "<p>The Soni brothers (sample name) have cut stones in the same lane since 1974. Everything is judged by the north window before noon.</p><p>Come in the morning. We will make you look too.</p>",
+              "button_label": "See the stones",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/shop"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "ratna-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "We name it",
+              "body": "<p>Heated. Oiled. Filled. Dyed. Grown in a laboratory.</p><p>If it is one of these, it says so on the card, in the same size as the price.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "contact",
+        "title": "Contact",
+        "seo_title": "Contact | Ratna",
+        "seo_description": "Write, call or come before noon.",
+        "sections": [
+          {
+            "id": "ratna-12",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask us",
+              "text": "About a stone, a report or an order.",
+              "email": "hello@ratna.example",
+              "phone": "+91 98765 43210",
+              "address": "Ratna\nJohari Bazaar\nJaipur 302003",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Johari+Bazaar+Jaipur"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you! We answer within a day.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "shipping-returns",
+        "title": "Delivery and returns",
+        "seo_title": "Delivery and returns | Ratna",
+        "seo_description": "How things reach you and how to send them back.",
+        "sections": [
+          {
+            "id": "ratna-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Delivery and returns",
+              "body": "<p>Every stone is sent sealed, insured and by a courier who asks for a signature. Two to five days in India.</p><p>Open the parcel on video. If the seal is broken, do not accept it.</p><p>You have ten days to send a loose stone back with its report. Rings made to your size cannot come back, but we will change the size once for free.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "left",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Ratna",
+        "description": "Stones with their papers. A stone is a beautiful thing to own. We do not promise that it will change your luck or your health."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#eef3f0",
+          "ink": "#0e1f1a",
+          "accent": "#0b5d43"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "dm-sans",
+        "base_size": 18,
+        "radius": 2,
+        "button": "square",
+        "motion": "fade",
+        "quick_add": false,
+        "card_badge": "off"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "All stones",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Read a report",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#report"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Sizes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sizes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h5",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "All stones",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/shop"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Made for you",
+            "link": {
+              "kind": "page",
+              "page": "made-for-you",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f3",
+            "label": "Delivery and returns",
+            "link": {
+              "kind": "page",
+              "page": "shipping-returns",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f4",
+            "label": "Contact",
+            "link": {
+              "kind": "page",
+              "page": "contact",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Ratna",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "",
+            "cta_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            },
+            "search_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/search"
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Ratna",
+            "text": "Stones with their papers. A stone is a beautiful thing to own. We do not promise that it will change your luck or your health.",
+            "email": "hello@ratna.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Johari Bazaar\nJaipur 302003",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Read a report",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#report"
+                },
+                "label_2": "Sizes",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sizes"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "emerald": {
+        "path": "assets/emerald-1200.webp",
+        "widths": {
+          "400": "assets/emerald-400.webp",
+          "800": "assets/emerald-800.webp",
+          "1200": "assets/emerald-1200.webp"
+        },
+        "alt": "Emerald, step cut",
+        "mime": "image/webp",
+        "name": "emerald.webp",
+        "bytes": 62496,
+        "width": 1200,
+        "height": 1200
+      },
+      "coral": {
+        "path": "assets/coral-1200.webp",
+        "widths": {
+          "400": "assets/coral-400.webp",
+          "800": "assets/coral-800.webp",
+          "1200": "assets/coral-1200.webp"
+        },
+        "alt": "Red coral ring, silver",
+        "mime": "image/webp",
+        "name": "coral.webp",
+        "bytes": 53342,
+        "width": 1200,
+        "height": 1200
+      },
+      "pearls": {
+        "path": "assets/pearls-1200.webp",
+        "widths": {
+          "400": "assets/pearls-400.webp",
+          "800": "assets/pearls-800.webp",
+          "1200": "assets/pearls-1200.webp"
+        },
+        "alt": "Pearl strand",
+        "mime": "image/webp",
+        "name": "pearls.webp",
+        "bytes": 55764,
+        "width": 1200,
+        "height": 1200
+      },
+      "yellow": {
+        "path": "assets/yellow-1200.webp",
+        "widths": {
+          "400": "assets/yellow-400.webp",
+          "800": "assets/yellow-800.webp",
+          "1200": "assets/yellow-1200.webp"
+        },
+        "alt": "Yellow sapphire, old setting",
+        "mime": "image/webp",
+        "name": "yellow.webp",
+        "bytes": 109486,
+        "width": 1200,
+        "height": 1200
+      },
+      "garnet": {
+        "path": "assets/garnet-1200.webp",
+        "widths": {
+          "400": "assets/garnet-400.webp",
+          "800": "assets/garnet-800.webp",
+          "1200": "assets/garnet-1200.webp"
+        },
+        "alt": "Three garnets, faceted",
+        "mime": "image/webp",
+        "name": "garnet.webp",
+        "bytes": 130404,
+        "width": 1200,
+        "height": 1200
+      },
+      "ruby": {
+        "path": "assets/ruby-1200.webp",
+        "widths": {
+          "400": "assets/ruby-400.webp",
+          "800": "assets/ruby-800.webp",
+          "1200": "assets/ruby-1200.webp"
+        },
+        "alt": "Ruby crystal, uncut",
+        "mime": "image/webp",
+        "name": "ruby.webp",
+        "bytes": 200114,
+        "width": 1200,
+        "height": 1200
+      },
+      "baroque": {
+        "path": "assets/baroque-1200.webp",
+        "widths": {
+          "400": "assets/baroque-400.webp",
+          "800": "assets/baroque-800.webp",
+          "1200": "assets/baroque-1200.webp"
+        },
+        "alt": "Loose pearls, no two alike",
+        "mime": "image/webp",
+        "name": "baroque.webp",
+        "bytes": 263902,
+        "width": 1200,
+        "height": 1200
+      },
+      "diaspore": {
+        "path": "assets/diaspore-1200.webp",
+        "widths": {
+          "400": "assets/diaspore-400.webp",
+          "800": "assets/diaspore-800.webp",
+          "1200": "assets/diaspore-1200.webp"
+        },
+        "alt": "Colour-change diaspore, rough and cut",
+        "mime": "image/webp",
+        "name": "diaspore.webp",
+        "bytes": 124438,
+        "width": 1200,
+        "height": 1200
+      },
+      "hero": {
+        "path": "assets/hero-1600.webp",
+        "widths": {
+          "400": "assets/hero-400.webp",
+          "800": "assets/hero-800.webp",
+          "1200": "assets/hero-1200.webp",
+          "1600": "assets/hero-1600.webp"
+        },
+        "alt": "An emerald, close up",
+        "mime": "image/webp",
+        "name": "hero.webp",
+        "bytes": 90870,
+        "width": 1600,
+        "height": 1400
+      },
+      "report": {
+        "path": "assets/report-1600.webp",
+        "widths": {
+          "400": "assets/report-400.webp",
+          "800": "assets/report-800.webp",
+          "1200": "assets/report-1200.webp",
+          "1600": "assets/report-1600.webp"
+        },
+        "alt": "A sample lab report with a ruby",
+        "mime": "image/webp",
+        "name": "report.webp",
+        "bytes": 36972,
+        "width": 1600,
+        "height": 1100
+      },
+      "ring": {
+        "path": "assets/ring-1600.webp",
+        "widths": {
+          "400": "assets/ring-400.webp",
+          "800": "assets/ring-800.webp",
+          "1200": "assets/ring-1200.webp",
+          "1600": "assets/ring-1600.webp"
+        },
+        "alt": "A gold nose ring with rubies and pearls",
+        "mime": "image/webp",
+        "name": "ring.webp",
+        "bytes": 142882,
+        "width": 1600,
+        "height": 1100
+      },
+      "sizes": {
+        "path": "assets/sizes-1600.webp",
+        "widths": {
+          "400": "assets/sizes-400.webp",
+          "800": "assets/sizes-800.webp",
+          "1200": "assets/sizes-1200.webp",
+          "1600": "assets/sizes-1600.webp"
+        },
+        "alt": "Loose pearls of many sizes",
+        "mime": "image/webp",
+        "name": "sizes.webp",
+        "bytes": 301432,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": [
+        {
+          "name": "Emerald, step cut",
+          "image": "asset:emerald",
+          "description": "1.8 carat, from Colombia. Minor oil. Hold it to the light and you can see its garden.",
+          "price_minor": 5800000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Red coral ring, silver",
+          "image": "asset:coral",
+          "description": "5.4 carat, set in plain silver. Not dyed. The report says so.",
+          "price_minor": 890000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Pearl strand",
+          "image": "asset:pearls",
+          "description": "Freshwater, cultured, 7 mm. Knotted between each pearl.",
+          "price_minor": 1250000,
+          "stock_quantity": 3,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Yellow sapphire, old setting",
+          "image": "asset:yellow",
+          "description": "3.0 carat, in a ring from the 1920s. We ask for its report again before it is sent.",
+          "price_minor": 7600000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Three garnets, faceted",
+          "image": "asset:garnet",
+          "description": "Sold as a set. Deep red, not treated. Nobody heats a garnet.",
+          "price_minor": 420000,
+          "stock_quantity": 4,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Ruby crystal, uncut",
+          "image": "asset:ruby",
+          "description": "From Mysuru. Too cloudy to cut, and lovely as it grew.",
+          "price_minor": 960000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Loose pearls, no two alike",
+          "image": "asset:baroque",
+          "description": "Tell us which ones. We send a photo with numbers.",
+          "price_minor": 240000,
+          "stock_quantity": 8,
+          "compare_at_minor": null
+        },
+        {
+          "name": "Colour-change diaspore, rough and cut",
+          "image": "asset:diaspore",
+          "description": "Green by day, pink by candlelight. The crystal and its three cut stones together.",
+          "price_minor": 3100000,
+          "stock_quantity": 1,
+          "compare_at_minor": null
+        }
+      ]
+    }
+  }
+}

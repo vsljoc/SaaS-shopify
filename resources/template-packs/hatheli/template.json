@@ -1,0 +1,768 @@
+{
+  "format": 1,
+  "key": "hatheli",
+  "kind": "dynamic_website",
+  "name": "Hatheli",
+  "description": "A palm reader in henna red and sand: a drawn palm with its four lines explained, how to photograph your hand, open prices and a form that takes the photo.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fff9f1",
+    "surface": "#f4e2cb",
+    "ink": "#3a1712",
+    "accent": "#9c2f1f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 48,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Hatheli | Palm reading in Lucknow",
+        "seo_description": "Send a photo of your palm, or sit across the table.",
+        "sections": [
+          {
+            "id": "hathe-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "You have been holding it all along",
+              "text": "Open your hand. Four lines, a few small marks, and every job you ever did. Send a photo and we read it back to you.",
+              "image": "asset:palm",
+              "layout": "split",
+              "button_label": "Send your palm",
+              "button_link": {
+                "kind": "page",
+                "page": "palm",
+                "url": null
+              },
+              "button2_label": "Learn the lines",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#lines"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#f4e2cb"
+              }
+            }
+          },
+          {
+            "id": "hathe-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "The four lines",
+              "text": "Look at the hand you write with.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "lines"
+            },
+            "blocks": [
+              {
+                "id": "hathe-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:heart",
+                  "title": "The heart line",
+                  "subtitle": "",
+                  "text": "Runs under the fingers. Deep and curved: says it aloud. Straight: shows it by fixing your bicycle.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "hathe-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:head",
+                  "title": "The head line",
+                  "subtitle": "",
+                  "text": "Across the middle. Long: thinks it through. Short: has already done it.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "hathe-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:life",
+                  "title": "The life line",
+                  "subtitle": "",
+                  "text": "Around the thumb. It is about strength, not years. A short one means nothing terrible.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "hathe-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fate",
+                  "title": "The fate line",
+                  "subtitle": "",
+                  "text": "Straight up the middle. Many people have none, and make their own plans.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "hathe-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:frame",
+              "heading": "How to take the photo",
+              "body": "<p>Daylight, no flash. Lay the hand flat, fingers a little apart, and fill the picture with it.</p><p>Both hands, if you can. The one you write with is what you made of it. The other is what you were given.</p>",
+              "button_label": "Send your palm",
+              "button_link": {
+                "kind": "page",
+                "page": "palm",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": "photo"
+            },
+            "blocks": []
+          },
+          {
+            "id": "hathe-04",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prices",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "hathe-04-1",
+                "type": "dish",
+                "settings": {
+                  "part": "From a photo",
+                  "name": "One question",
+                  "text": "A voice note",
+                  "price": "₹600",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hathe-04-2",
+                "type": "dish",
+                "settings": {
+                  "part": "From a photo",
+                  "name": "The whole hand",
+                  "text": "Two pages, with your photo marked",
+                  "price": "₹1,800",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "hathe-04-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Across the table",
+                  "name": "Half an hour",
+                  "text": "In Hazratganj",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "hathe-04-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Across the table",
+                  "name": "At a wedding or a party",
+                  "text": "Three hours, about twenty hands",
+                  "price": "₹15,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "hathe-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Left in the book",
+              "layout": "slider",
+              "image": "asset:henna",
+              "overlay": 60,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "hathe-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He saw the burn mark and asked about my mother’s kitchen.",
+                  "name": "Sample guest",
+                  "role": "Lucknow",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "hathe-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "My daughter now checks everyone’s hands at school.",
+                  "name": "Sample guest",
+                  "role": "Kanpur",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "hathe-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "hathe-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do lines change?",
+                  "answer": "Slowly, yes. Send a photo again after five years."
+                }
+              },
+              {
+                "id": "hathe-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can you see how long I will live?",
+                  "answer": "No. Nobody can, and please walk away from anyone who says so."
+                }
+              },
+              {
+                "id": "hathe-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "My palm has a cut, or I have lost a finger",
+                  "answer": "Send it as it is. It is your hand."
+                }
+              },
+              {
+                "id": "hathe-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "What do you do with the photo?",
+                  "answer": "We delete it after a month unless you ask us to keep it."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "palm",
+        "title": "Send your palm",
+        "seo_title": "Send your palm | Hatheli",
+        "seo_description": "Attach a photo and ask your question.",
+        "sections": [
+          {
+            "id": "hathe-07",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send your palm",
+              "text": "One photo is enough to begin. Tell us which hand it is and which one you write with.",
+              "email": "hello@hatheli.example",
+              "phone": "+91 98765 43210",
+              "address": "Hatheli\nHazratganj\nLucknow 226001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Lucknow+226001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "One question\nThe whole hand\nHalf an hour\nAt a wedding or a party",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "Right hand\nLeft hand",
+              "form_choice2_label": "Which hand is in the photo?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "A photo of your palm",
+              "submit_label": "Send my palm",
+              "success_text": "Thank you. The reading comes in three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "hathe-08",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Hatheli",
+        "seo_description": "A tailor’s son who noticed hands.",
+        "sections": [
+          {
+            "id": "hathe-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:henna",
+              "heading": "I grew up under a cutting table",
+              "body": "<p>I am Imran Qureshi (sample name). My father was a tailor. From below you see only hands, and after a while you know who is worried.</p><p>I still hold a hand the way he held cloth.</p>",
+              "button_label": "Send your palm",
+              "button_link": {
+                "kind": "page",
+                "page": "palm",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "hathe-10",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What I promise",
+              "body": "<p>I read what is there.</p><p>I do not read children’s hands for their parents’ plans.</p><p>I keep my own hands on the table.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Hatheli",
+        "description": "Palms, read slowly. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fff9f1",
+          "surface": "#f4e2cb",
+          "ink": "#3a1712",
+          "accent": "#9c2f1f"
+        },
+        "heading_font": "lora",
+        "body_font": "dm-sans",
+        "base_size": 17,
+        "radius": 12,
+        "button": "rounded",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The four lines",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#lines"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Your photo",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#photo"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send your palm",
+            "link": {
+              "kind": "page",
+              "page": "palm",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Hatheli",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send your palm",
+            "cta_link": {
+              "kind": "page",
+              "page": "palm",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Hatheli",
+            "text": "Palms, read slowly. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@hatheli.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Hazratganj\nLucknow 226001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to send my palm",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The four lines",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#lines"
+                },
+                "label_2": "How to take the photo",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#photo"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "palm": {
+        "path": "assets/palm-1600.webp",
+        "widths": {
+          "400": "assets/palm-400.webp",
+          "800": "assets/palm-800.webp",
+          "1200": "assets/palm-1200.webp",
+          "1600": "assets/palm-1600.webp"
+        },
+        "alt": "An open palm with henna",
+        "mime": "image/webp",
+        "name": "palm.webp",
+        "bytes": 229046,
+        "width": 1600,
+        "height": 1400
+      },
+      "heart": {
+        "path": "assets/heart-800.webp",
+        "widths": {
+          "400": "assets/heart-400.webp",
+          "800": "assets/heart-800.webp"
+        },
+        "alt": "The heart line in red",
+        "mime": "image/webp",
+        "name": "heart.webp",
+        "bytes": 11336,
+        "width": 800,
+        "height": 800
+      },
+      "head": {
+        "path": "assets/head-800.webp",
+        "widths": {
+          "400": "assets/head-400.webp",
+          "800": "assets/head-800.webp"
+        },
+        "alt": "The head line in red",
+        "mime": "image/webp",
+        "name": "head.webp",
+        "bytes": 11056,
+        "width": 800,
+        "height": 800
+      },
+      "life": {
+        "path": "assets/life-800.webp",
+        "widths": {
+          "400": "assets/life-400.webp",
+          "800": "assets/life-800.webp"
+        },
+        "alt": "The life line in red",
+        "mime": "image/webp",
+        "name": "life.webp",
+        "bytes": 11368,
+        "width": 800,
+        "height": 800
+      },
+      "fate": {
+        "path": "assets/fate-800.webp",
+        "widths": {
+          "400": "assets/fate-400.webp",
+          "800": "assets/fate-800.webp"
+        },
+        "alt": "The fate line in red",
+        "mime": "image/webp",
+        "name": "fate.webp",
+        "bytes": 10676,
+        "width": 800,
+        "height": 800
+      },
+      "frame": {
+        "path": "assets/frame-1600.webp",
+        "widths": {
+          "400": "assets/frame-400.webp",
+          "800": "assets/frame-800.webp",
+          "1200": "assets/frame-1200.webp",
+          "1600": "assets/frame-1600.webp"
+        },
+        "alt": "A hand inside four corner marks, in daylight",
+        "mime": "image/webp",
+        "name": "frame.webp",
+        "bytes": 23890,
+        "width": 1600,
+        "height": 1100
+      },
+      "henna": {
+        "path": "assets/henna-1600.webp",
+        "widths": {
+          "400": "assets/henna-400.webp",
+          "800": "assets/henna-800.webp",
+          "1200": "assets/henna-1200.webp",
+          "1600": "assets/henna-1600.webp"
+        },
+        "alt": "Two hands with henna",
+        "mime": "image/webp",
+        "name": "henna.webp",
+        "bytes": 285180,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

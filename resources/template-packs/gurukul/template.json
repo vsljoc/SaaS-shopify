@@ -1,0 +1,910 @@
+{
+  "format": 1,
+  "key": "gurukul",
+  "kind": "dynamic_website",
+  "name": "Gurukul",
+  "description": "A school for astrology, numerology and tarot in forest green and ochre: six courses with their own pages, a week of classes, who teaches, one free class and a form for a seat.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbf8ef",
+    "surface": "#eae6d0",
+    "ink": "#1d2b20",
+    "accent": "#8a5510"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 49,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Gurukul | Astrology, numerology and tarot classes in Pune",
+        "seo_description": "Six courses, small classes, and the first one free.",
+        "sections": [
+          {
+            "id": "guruk-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Come and sit under the tree",
+              "text": "Six courses in astrology, numbers, tarot, vastu and hands. Twelve people in a class. The first class of any course is free.",
+              "image": "asset:tree",
+              "layout": "split",
+              "button_label": "See the courses",
+              "button_link": {
+                "kind": "page",
+                "page": "courses",
+                "url": null
+              },
+              "button2_label": "Try a class free",
+              "button2_link": {
+                "kind": "page",
+                "page": "seat",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "guruk-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Courses",
+              "text": "Each has its own page with the plan, the price and what you need.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "See the course",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "All courses",
+              "link": {
+                "kind": "page",
+                "page": "courses",
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "courses"
+            },
+            "blocks": []
+          },
+          {
+            "id": "guruk-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:board",
+              "heading": "You may disagree with the teacher",
+              "body": "<p>We teach what the old books say, where they quarrel, and what nobody has ever proved.</p><p>Engineers do well here. So do grandmothers.</p>",
+              "button_label": "Try a class free",
+              "button_link": {
+                "kind": "page",
+                "page": "seat",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1d2b20"
+              },
+              "text": {
+                "color": "#fbf8ef",
+                "heading": "#fbf8ef",
+                "accent": "#f2c566"
+              }
+            }
+          },
+          {
+            "id": "guruk-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The week",
+              "text": "In Pune and on video at the same time. Every class is recorded for those who were ill.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "week"
+            },
+            "blocks": [
+              {
+                "id": "guruk-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday, 7 pm",
+                  "title": "Numbers from one to nine",
+                  "text": "",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/seat?about=Numbers%20from%20one%20to%20nine"
+                  }
+                }
+              },
+              {
+                "id": "guruk-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday, 7 pm",
+                  "title": "Hands, a beginning",
+                  "text": "",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/seat?about=Hands%2C%20a%20beginning"
+                  }
+                }
+              },
+              {
+                "id": "guruk-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Thursday, 7 pm",
+                  "title": "Tarot without the fog",
+                  "text": "",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/seat?about=Tarot%20without%20the%20fog"
+                  }
+                }
+              },
+              {
+                "id": "guruk-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday, 10 am",
+                  "title": "Vastu for people who rent",
+                  "text": "",
+                  "tag": "Three weeks",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/seat?about=Vastu%20for%20people%20who%20rent"
+                  }
+                }
+              },
+              {
+                "id": "guruk-04-5",
+                "type": "entry",
+                "settings": {
+                  "date": "Sunday, 9 am",
+                  "title": "Read your first chart",
+                  "text": "",
+                  "tag": "Most asked",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/seat?about=Read%20your%20first%20chart"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "guruk-05",
+            "type": "team",
+            "hidden": false,
+            "settings": {
+              "heading": "Teachers",
+              "text": "Names here are samples.",
+              "background": "",
+              "anchor": "teachers"
+            },
+            "blocks": [
+              {
+                "id": "guruk-05-1",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:ta",
+                  "name": "Sharada Bhide",
+                  "role": "Charts",
+                  "bio": "Retired from teaching mathematics. Still marks homework in red."
+                }
+              },
+              {
+                "id": "guruk-05-2",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:tb",
+                  "name": "Vinod Kale",
+                  "role": "Numbers and hands",
+                  "bio": "Worked in a bank. Counts everything."
+                }
+              },
+              {
+                "id": "guruk-05-3",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:tc",
+                  "name": "Mitali Rao",
+                  "role": "Tarot",
+                  "bio": "Trained as a counsellor first, and it shows."
+                }
+              }
+            ]
+          },
+          {
+            "id": "guruk-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "guruk-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Will I get a certificate?",
+                  "answer": "Yes, on thick paper. It says that you attended, not that you are a master."
+                }
+              },
+              {
+                "id": "guruk-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can I earn with this?",
+                  "answer": "Some do. Most come for themselves. We do not promise an income."
+                }
+              },
+              {
+                "id": "guruk-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "I missed a class",
+                  "answer": "Watch it, then ask at the start of the next one."
+                }
+              },
+              {
+                "id": "guruk-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "I want to stop",
+                  "answer": "Leave in the first two weeks and we return everything."
+                }
+              }
+            ]
+          },
+          {
+            "id": "guruk-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:board",
+              "heading": "The first class is free",
+              "text": "Sit at the back if you like.",
+              "button_label": "Take a seat",
+              "button_link": {
+                "kind": "page",
+                "page": "seat",
+                "url": null
+              },
+              "overlay": 65,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "courses",
+        "title": "Courses",
+        "seo_title": "Courses | Gurukul",
+        "seo_description": "All six courses.",
+        "sections": [
+          {
+            "id": "guruk-08",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "All courses",
+              "text": "Press one for the plan and the price.",
+              "limit": 12,
+              "layout": "horizontal",
+              "card_icon": "arrow",
+              "cue_label": "See the course",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "guruk-09",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Not sure where to begin?",
+              "body": "<p>If you like sums, take numbers. If you like stories, take tarot. If you like being wrong for a while, take charts.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "seat",
+        "title": "Take a seat",
+        "seo_title": "Take a seat | Gurukul",
+        "seo_description": "Try one class free, or join a course.",
+        "sections": [
+          {
+            "id": "guruk-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Take a seat",
+              "text": "Say which course, and whether you would come to Pune or join on video.",
+              "email": "hello@gurukul.example",
+              "phone": "+91 98765 43210",
+              "address": "Gurukul\nShivajinagar\nPune 411005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Read your first chart\nNumbers from one to nine\nTarot without the fog\nVastu for people who rent\nHands, a beginning\nThe second year\nI cannot decide",
+              "form_choice_label": "Which course?",
+              "form_choices2": "In Pune\nOn video",
+              "form_choice2_label": "Where will you sit?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Keep me a seat",
+              "success_text": "You have a seat. We will write with the time and the link.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "guruk-11",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "The first evening",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "guruk-11-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Come ten minutes early",
+                  "subtitle": "",
+                  "text": "There is tea, and the good chairs go first.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "guruk-11-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Bring a notebook",
+                  "subtitle": "",
+                  "text": "Paper, please. You remember what you draw.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "guruk-11-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Pay nothing",
+                  "subtitle": "",
+                  "text": "Decide afterwards, at home.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Gurukul",
+        "description": "Learn it, then decide what you think. Our courses teach a tradition. They are not a licence to treat or advise anyone on health, law or money."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbf8ef",
+          "surface": "#eae6d0",
+          "ink": "#1d2b20",
+          "accent": "#8a5510"
+        },
+        "heading_font": "merriweather",
+        "body_font": "work-sans",
+        "base_size": 17,
+        "radius": 8,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Courses",
+            "link": {
+              "kind": "page",
+              "page": "courses",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "The week",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#week"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Teachers",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#teachers"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Questions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#faq"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "All courses",
+            "link": {
+              "kind": "page",
+              "page": "courses",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Take a seat",
+            "link": {
+              "kind": "page",
+              "page": "seat",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Gurukul",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Try a class free",
+            "cta_link": {
+              "kind": "page",
+              "page": "seat",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Gurukul",
+            "text": "Learn it, then decide what you think. Our courses teach a tradition. They are not a licence to treat or advise anyone on health, law or money.",
+            "email": "hello@gurukul.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shivajinagar\nPune 411005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I would like to try a class",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The week",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#week"
+                },
+                "label_2": "Teachers",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#teachers"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "tree": {
+        "path": "assets/tree-1600.webp",
+        "widths": {
+          "400": "assets/tree-400.webp",
+          "800": "assets/tree-800.webp",
+          "1200": "assets/tree-1200.webp",
+          "1600": "assets/tree-1600.webp"
+        },
+        "alt": "The shade of a single tree",
+        "mime": "image/webp",
+        "name": "tree.webp",
+        "bytes": 331924,
+        "width": 1600,
+        "height": 1400
+      },
+      "c1": {
+        "path": "assets/c1-1200.webp",
+        "widths": {
+          "400": "assets/c1-400.webp",
+          "800": "assets/c1-800.webp",
+          "1200": "assets/c1-1200.webp"
+        },
+        "alt": "An open book",
+        "mime": "image/webp",
+        "name": "c1.webp",
+        "bytes": 50882,
+        "width": 1200,
+        "height": 900
+      },
+      "c2": {
+        "path": "assets/c2-1200.webp",
+        "widths": {
+          "400": "assets/c2-400.webp",
+          "800": "assets/c2-800.webp",
+          "1200": "assets/c2-1200.webp"
+        },
+        "alt": "Rows of numbered boxes",
+        "mime": "image/webp",
+        "name": "c2.webp",
+        "bytes": 255776,
+        "width": 1200,
+        "height": 900
+      },
+      "c3": {
+        "path": "assets/c3-1200.webp",
+        "widths": {
+          "400": "assets/c3-400.webp",
+          "800": "assets/c3-800.webp",
+          "1200": "assets/c3-1200.webp"
+        },
+        "alt": "Tarot cards laid in a cross",
+        "mime": "image/webp",
+        "name": "c3.webp",
+        "bytes": 253472,
+        "width": 1200,
+        "height": 900
+      },
+      "c4": {
+        "path": "assets/c4-1200.webp",
+        "widths": {
+          "400": "assets/c4-400.webp",
+          "800": "assets/c4-800.webp",
+          "1200": "assets/c4-1200.webp"
+        },
+        "alt": "An old brass compass",
+        "mime": "image/webp",
+        "name": "c4.webp",
+        "bytes": 192638,
+        "width": 1200,
+        "height": 900
+      },
+      "c5": {
+        "path": "assets/c5-1200.webp",
+        "widths": {
+          "400": "assets/c5-400.webp",
+          "800": "assets/c5-800.webp",
+          "1200": "assets/c5-1200.webp"
+        },
+        "alt": "An open palm with henna",
+        "mime": "image/webp",
+        "name": "c5.webp",
+        "bytes": 102446,
+        "width": 1200,
+        "height": 900
+      },
+      "c6": {
+        "path": "assets/c6-1200.webp",
+        "widths": {
+          "400": "assets/c6-400.webp",
+          "800": "assets/c6-800.webp",
+          "1200": "assets/c6-1200.webp"
+        },
+        "alt": "Star trails over a cliff",
+        "mime": "image/webp",
+        "name": "c6.webp",
+        "bytes": 392024,
+        "width": 1200,
+        "height": 900
+      },
+      "board": {
+        "path": "assets/board-1600.webp",
+        "widths": {
+          "400": "assets/board-400.webp",
+          "800": "assets/board-800.webp",
+          "1200": "assets/board-1200.webp",
+          "1600": "assets/board-1600.webp"
+        },
+        "alt": "Formulas on a blackboard",
+        "mime": "image/webp",
+        "name": "board.webp",
+        "bytes": 293980,
+        "width": 1600,
+        "height": 1100
+      },
+      "ta": {
+        "path": "assets/ta-800.webp",
+        "widths": {
+          "400": "assets/ta-400.webp",
+          "800": "assets/ta-800.webp"
+        },
+        "alt": "An open book in the sun",
+        "mime": "image/webp",
+        "name": "ta.webp",
+        "bytes": 32990,
+        "width": 800,
+        "height": 889
+      },
+      "tb": {
+        "path": "assets/tb-800.webp",
+        "widths": {
+          "400": "assets/tb-400.webp",
+          "800": "assets/tb-800.webp"
+        },
+        "alt": "Numbers and letters",
+        "mime": "image/webp",
+        "name": "tb.webp",
+        "bytes": 41830,
+        "width": 800,
+        "height": 889
+      },
+      "tc": {
+        "path": "assets/tc-800.webp",
+        "widths": {
+          "400": "assets/tc-400.webp",
+          "800": "assets/tc-800.webp"
+        },
+        "alt": "A tarot spread",
+        "mime": "image/webp",
+        "name": "tc.webp",
+        "bytes": 161482,
+        "width": 800,
+        "height": 889
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Read your first chart",
+          "summary": "Ten weeks, Sunday mornings. No Sanskrit needed.",
+          "image": "asset:c1",
+          "body": "Week one is your own chart. You will draw it by hand, badly, and that is the point.\n\nThen houses, signs, planets, in that order. By week six you read a stranger’s chart in class, with their permission.\n\nYou need: a notebook, your birth time, and two hours a week at home. ₹12,000."
+        },
+        {
+          "title": "Numbers from one to nine",
+          "summary": "Four weeks, Tuesday evenings. The easiest way in.",
+          "image": "asset:c2",
+          "body": "The moolank, the name, the grid. All the sums fit on your fingers.\n\nWe finish with a class where you read for each other. ₹4,500."
+        },
+        {
+          "title": "Tarot without the fog",
+          "summary": "Six weeks, Thursday evenings. Bring any deck.",
+          "image": "asset:c3",
+          "body": "Seventy-eight pictures, no memorising. You learn to look, to ask, and to stop talking.\n\nThe last class is on what not to say, and it is the one people write to us about. ₹7,500."
+        },
+        {
+          "title": "Vastu for people who rent",
+          "summary": "Three Saturdays. Bring your floor plan.",
+          "image": "asset:c4",
+          "body": "Directions, doors, kitchens, and what to do when you cannot move any of them.\n\nAn architect teaches the second class. ₹4,000."
+        },
+        {
+          "title": "Hands, a beginning",
+          "summary": "Four weeks, Wednesday evenings.",
+          "image": "asset:c5",
+          "body": "Lines, shapes, fingers. You will look at about sixty hands before we are done.\n\nClean nails are welcome but not required. ₹4,500."
+        },
+        {
+          "title": "The second year",
+          "summary": "For those who can read a chart already. Thirty weeks.",
+          "image": "asset:c6",
+          "body": "Timing, divisional charts, and a supervised reading every month with somebody who has come for help.\n\nThere is a talk before we say yes, both ways. ₹38,000, in three parts."
+        }
+      ],
+      "products": []
+    }
+  }
+}
