@@ -1,0 +1,861 @@
+{
+  "format": 1,
+  "key": "pangat",
+  "kind": "dynamic_website",
+  "name": "Pangat",
+  "description": "A wedding and event caterer in emerald and ivory: menus by the season, prices by the number of guests, live counters, a tasting at home, past feasts with their own pages and an enquiry form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffdf6",
+    "surface": "#e6efe5",
+    "ink": "#13302a",
+    "accent": "#0d5a48"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 82,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Pangat | Wedding catering, Jaipur",
+        "seo_description": "Food for fifty to two thousand, served with care.",
+        "sections": [
+          {
+            "id": "panga-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "They will forget the flowers",
+              "text": "They will remember the food. We cook for weddings, sixtieth birthdays and every reason between.",
+              "image": "asset:feast",
+              "layout": "overlay",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "button2_label": "See the feasts",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#feasts"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-02",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "A feast in rows",
+              "body": "<p>Pangat means sitting down together to eat. Everyone at the same time, everyone the same food.</p><p>We can do buffets too. But ask us about the rows.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Menus by the season",
+              "text": "Each has a full vegetarian card.",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "menus"
+            },
+            "blocks": [
+              {
+                "id": "panga-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:plates",
+                  "title": "Winter",
+                  "subtitle": "November to February",
+                  "text": "Saag, gajar halwa, bread from a clay oven in the garden.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "Winter menu",
+                  "price": ""
+                }
+              },
+              {
+                "id": "panga-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:setting",
+                  "title": "Summer",
+                  "subtitle": "March to June",
+                  "text": "Aam panna at the gate. Cold kadhi. Nothing fried after nine.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "Summer menu",
+                  "price": ""
+                }
+              },
+              {
+                "id": "panga-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:sweet",
+                  "title": "Rain",
+                  "subtitle": "July to October",
+                  "text": "Corn, pakora, hot jalebi and a very good tent.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "Rain menu",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "panga-04",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prices, before you ask",
+              "text": "Per guest. Crockery, staff and cleaning are included.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices, taxes extra.",
+              "background": "",
+              "anchor": "prices"
+            },
+            "blocks": [
+              {
+                "id": "panga-04-1",
+                "type": "dish",
+                "settings": {
+                  "part": "By number",
+                  "name": "50 to 150 guests",
+                  "text": "Served at the table",
+                  "price": "₹1,450",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "panga-04-2",
+                "type": "dish",
+                "settings": {
+                  "part": "By number",
+                  "name": "150 to 500 guests",
+                  "text": "Rows or buffet",
+                  "price": "₹1,150",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most weddings",
+                  "image": null
+                }
+              },
+              {
+                "id": "panga-04-3",
+                "type": "dish",
+                "settings": {
+                  "part": "By number",
+                  "name": "More than 500",
+                  "text": "Two kitchens, one taste",
+                  "price": "₹950",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "panga-04-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Add to it",
+                  "name": "Live counter",
+                  "text": "Chaat, dosa or jalebi",
+                  "price": "₹140 a guest",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "panga-04-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Add to it",
+                  "name": "Late-night snack",
+                  "text": "For the cousins who will not leave",
+                  "price": "₹90 a guest",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "panga-04-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Add to it",
+                  "name": "Breakfast after",
+                  "text": "Poha, chai, forgiveness",
+                  "price": "₹180 a guest",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "panga-05",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Three feasts",
+              "text": "What we cooked, and what went wrong.",
+              "limit": 3,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read about it",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "surface",
+              "anchor": "feasts"
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-06",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:chef",
+              "heading": "A tasting, at your home",
+              "body": "<p>We bring twelve dishes and two aunties’ worth of patience. You say what stays.</p><p>₹6,000 for six people. It comes off the bill if you choose us (sample price).</p>",
+              "button_label": "Ask for a tasting",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/ask?about=A%20tasting%20at%20home#form"
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "tasting"
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions families ask",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "panga-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if more guests come?",
+                  "answer": "They always do. We cook for eight in a hundred more, at no charge."
+                }
+              },
+              {
+                "id": "panga-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Where does the extra food go?",
+                  "answer": "To a shelter the same night. We send you the receipt."
+                }
+              },
+              {
+                "id": "panga-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can you cook without onion and garlic?",
+                  "answer": "Yes, in a separate kitchen tent."
+                }
+              },
+              {
+                "id": "panga-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "How early should we book?",
+                  "answer": "For November and February, six months. For a Tuesday in August, call today."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask for a date",
+        "seo_title": "Ask for a date | Pangat",
+        "seo_description": "Tell us the day and the number.",
+        "sections": [
+          {
+            "id": "panga-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a date",
+              "text": "A rough number is fine. It will change four times.",
+              "email": "hello@pangat.example",
+              "phone": "+91 98765 43210",
+              "address": "Pangat\nCivil Lines\nJaipur 302006",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Jaipur+302006"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "Winter menu\nSummer menu\nRain menu\nA tasting at home\nWe need advice",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "Under 50\n50 to 150\n150 to 500\nMore than 500",
+              "form_choice2_label": "How many guests?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for the date",
+              "success_text": "Thank you. We will say within a day if the date is free.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "who",
+        "title": "Who cooks",
+        "seo_title": "Who cooks | Pangat",
+        "seo_description": "A family of cooks and a very long ladle.",
+        "sections": [
+          {
+            "id": "panga-09",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:petals",
+              "heading": "Somebody will cry. Nobody will be hungry",
+              "text": "",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:chef",
+              "heading": "Four generations of the same ladle",
+              "body": "<p>It is a metre and a half long. Girdhari Halwai (sample name) used it in 1951. His great-granddaughter runs the kitchen now, and has bought a second one.</p>",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "panga-11",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What we bring",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "panga-11-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Our own water",
+                  "subtitle": "",
+                  "text": "For cooking and for drinking.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "panga-11-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "One person you can call",
+                  "subtitle": "",
+                  "text": "The same one, from the first call to the last plate.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "panga-11-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No plastic",
+                  "subtitle": "",
+                  "text": "Steel, clay, leaf or china.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Pangat",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffdf6",
+          "surface": "#e6efe5",
+          "ink": "#13302a",
+          "accent": "#0d5a48"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "hind",
+        "base_size": 18,
+        "radius": 2,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Menus",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#menus"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Prices",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#prices"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Feasts",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#feasts"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "A tasting",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#tasting"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a date",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Who cooks",
+            "link": {
+              "kind": "page",
+              "page": "who",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Pangat",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a date",
+            "cta_link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Pangat",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@pangat.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Civil Lines\nJaipur 302006",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, we are planning a function",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Menus",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#menus"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "feast": {
+        "path": "assets/feast-1600.webp",
+        "widths": {
+          "400": "assets/feast-400.webp",
+          "800": "assets/feast-800.webp",
+          "1200": "assets/feast-1200.webp",
+          "1600": "assets/feast-1600.webp"
+        },
+        "alt": "A long table laid with plates and flowers",
+        "mime": "image/webp",
+        "name": "feast.webp",
+        "bytes": 178236,
+        "width": 1600,
+        "height": 1000
+      },
+      "setting": {
+        "path": "assets/setting-1600.webp",
+        "widths": {
+          "400": "assets/setting-400.webp",
+          "800": "assets/setting-800.webp",
+          "1200": "assets/setting-1200.webp",
+          "1600": "assets/setting-1600.webp"
+        },
+        "alt": "A plated dish and wine glasses on a long table",
+        "mime": "image/webp",
+        "name": "setting.webp",
+        "bytes": 217356,
+        "width": 1600,
+        "height": 1100
+      },
+      "plates": {
+        "path": "assets/plates-1600.webp",
+        "widths": {
+          "400": "assets/plates-400.webp",
+          "800": "assets/plates-800.webp",
+          "1200": "assets/plates-1200.webp",
+          "1600": "assets/plates-1600.webp"
+        },
+        "alt": "Cooks plating many dishes",
+        "mime": "image/webp",
+        "name": "plates.webp",
+        "bytes": 91280,
+        "width": 1600,
+        "height": 1100
+      },
+      "sweet": {
+        "path": "assets/sweet-1200.webp",
+        "widths": {
+          "400": "assets/sweet-400.webp",
+          "800": "assets/sweet-800.webp",
+          "1200": "assets/sweet-1200.webp"
+        },
+        "alt": "Sweets beside a vase of flowers",
+        "mime": "image/webp",
+        "name": "sweet.webp",
+        "bytes": 250092,
+        "width": 1200,
+        "height": 1286
+      },
+      "chef": {
+        "path": "assets/chef-1600.webp",
+        "widths": {
+          "400": "assets/chef-400.webp",
+          "800": "assets/chef-800.webp",
+          "1200": "assets/chef-1200.webp",
+          "1600": "assets/chef-1600.webp"
+        },
+        "alt": "A cook at work in a restaurant kitchen",
+        "mime": "image/webp",
+        "name": "chef.webp",
+        "bytes": 94602,
+        "width": 1600,
+        "height": 1100
+      },
+      "outdoor": {
+        "path": "assets/outdoor-1600.webp",
+        "widths": {
+          "400": "assets/outdoor-400.webp",
+          "800": "assets/outdoor-800.webp",
+          "1200": "assets/outdoor-1200.webp",
+          "1600": "assets/outdoor-1600.webp"
+        },
+        "alt": "A quiet table by the window",
+        "mime": "image/webp",
+        "name": "outdoor.webp",
+        "bytes": 316664,
+        "width": 1600,
+        "height": 1100
+      },
+      "petals": {
+        "path": "assets/petals-1600.webp",
+        "widths": {
+          "400": "assets/petals-400.webp",
+          "800": "assets/petals-800.webp",
+          "1200": "assets/petals-1200.webp",
+          "1600": "assets/petals-1600.webp"
+        },
+        "alt": "Marigold petals",
+        "mime": "image/webp",
+        "name": "petals.webp",
+        "bytes": 103926,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Nine hundred guests, one courtyard",
+          "summary": "A Jaipur wedding served in rows, on the floor.",
+          "image": "asset:feast",
+          "body": "The grandmother wanted it the old way: everyone seated, food served by hand. Forty servers walked eleven kilometres each.\n\nOn the leaf: 21 dishes. Left over: one bucket, sent to a shelter by midnight. A sample story."
+        },
+        {
+          "title": "A very small wedding",
+          "summary": "Twenty-two people and one long table.",
+          "image": "asset:outdoor",
+          "body": "No stage, no counters. Seven courses under a neem tree, and the couple washed the first plate for luck.\n\nA sample story."
+        },
+        {
+          "title": "The sweet table",
+          "summary": "Fourteen sweets, each from a different family recipe.",
+          "image": "asset:sweet",
+          "body": "We collected the recipes from both sides three months before. Two were the same. Both aunts claim it.\n\nA sample story."
+        }
+      ],
+      "products": []
+    }
+  }
+}
