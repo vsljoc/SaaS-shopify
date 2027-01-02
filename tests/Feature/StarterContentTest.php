@@ -34,6 +34,7 @@ class StarterContentTest extends TestCase
         'food-2' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
+        'virasat' => ['dynamic_website', null],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
         'handloom-boutique' => ['ecommerce', 'products'],
         'noir-reserve' => ['ecommerce', 'products'],

@@ -40,6 +40,7 @@ class TemplateFormsTest extends TestCase
         'swarna-jewels' => ['ecommerce', 1],
         'corsa-motors' => ['dynamic_website', 1],
         'pulse-fitness' => ['dynamic_website', 1],
+        'virasat' => ['dynamic_website', 2],
         'tadka-kitchen' => ['ecommerce', 1],
         'haveli-stays' => ['dynamic_website', 1],
         'hotel-2' => ['dynamic_website', 2],

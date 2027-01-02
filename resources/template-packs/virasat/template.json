@@ -1,0 +1,867 @@
+{
+  "format": 1,
+  "key": "virasat",
+  "kind": "dynamic_website",
+  "name": "Virasat",
+  "description": "A family of astrologers in midnight blue and gold: full-screen stories, three generations along a line, who reads what, open prices, a yearly letter and a form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#0b1526",
+    "surface": "#13223b",
+    "ink": "#f3ead6",
+    "accent": "#d3ab5b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 42,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Virasat | A family of astrologers in Jaipur",
+        "seo_description": "Grandfather, mother, son. Three ways to read one sky.",
+        "sections": [
+          {
+            "id": "viras-01",
+            "type": "slideshow",
+            "hidden": false,
+            "settings": {
+              "height": "full",
+              "autoplay": 6,
+              "transition": "fade",
+              "zoom": true,
+              "video": "",
+              "overlay": 25,
+              "align": "bottom-left",
+              "pager": "numbers",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "viras-01-1",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:moonrise",
+                  "eyebrow": "Since 1961",
+                  "heading": "We have been looking up for three generations",
+                  "subline": "",
+                  "text": "The same rooftop, the same chair, a different pair of glasses.",
+                  "button_label": "Meet the family",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#family"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "viras-01-2",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:wheel",
+                  "eyebrow": "Astrology and numbers",
+                  "heading": "Two of us read the stars. One of us counts",
+                  "subline": "",
+                  "text": "Ask any of them. They will argue about it at dinner.",
+                  "button_label": "Who reads what",
+                  "button_link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#people"
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              },
+              {
+                "id": "viras-01-3",
+                "type": "slide",
+                "settings": {
+                  "image": "asset:lamp",
+                  "eyebrow": "In Jaipur and by video",
+                  "heading": "Sit down. Nobody here is in a hurry",
+                  "subline": "",
+                  "text": "An hour is an hour, and the tea comes first.",
+                  "button_label": "Book a time",
+                  "button_link": {
+                    "kind": "page",
+                    "page": "book",
+                    "url": null
+                  },
+                  "focus_x": 50,
+                  "focus_y": 50
+                }
+              }
+            ]
+          },
+          {
+            "id": "viras-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The family",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "family"
+            },
+            "blocks": [
+              {
+                "id": "viras-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "1961",
+                  "title": "Ramnarayan opens the door",
+                  "text": "He came from Sikar with an almanac and two shirts. He charged nothing on Tuesdays. We still do not.",
+                  "tag": "",
+                  "image": "asset:y0",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "viras-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "1979",
+                  "title": "Sudha learns, against advice",
+                  "text": "Girls did not sit at that table then. She sat down. She has read there ever since.",
+                  "tag": "",
+                  "image": "asset:y1",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "viras-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2016",
+                  "title": "Kabir leaves a bank",
+                  "text": "He came home with a laptop and put fifty years of notebooks into it, one winter at a time.",
+                  "tag": "",
+                  "image": "asset:y2",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "viras-03",
+            "type": "team",
+            "hidden": false,
+            "settings": {
+              "heading": "Who reads what",
+              "text": "Names here are samples.",
+              "background": "surface",
+              "anchor": "people"
+            },
+            "blocks": [
+              {
+                "id": "viras-03-1",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:m1",
+                  "name": "Ramnarayan",
+                  "role": "Almanac and festivals",
+                  "bio": "Ninety-one. Sees people on Sunday mornings, if the knees agree."
+                }
+              },
+              {
+                "id": "viras-03-2",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:m2",
+                  "name": "Sudha",
+                  "role": "Birth charts and marriage",
+                  "bio": "Listens longer than she talks."
+                }
+              },
+              {
+                "id": "viras-03-3",
+                "type": "member",
+                "settings": {
+                  "photo": "asset:m3",
+                  "name": "Kabir",
+                  "role": "Numbers, names and business",
+                  "bio": "Will show you the working."
+                }
+              }
+            ]
+          },
+          {
+            "id": "viras-04",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Consultations",
+              "text": "",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices. Tuesdays are free for anyone who cannot pay. Just come.",
+              "background": "",
+              "anchor": "consult"
+            },
+            "blocks": [
+              {
+                "id": "viras-04-1",
+                "type": "dish",
+                "settings": {
+                  "part": "With Sudha",
+                  "name": "Your birth chart",
+                  "text": "Ninety minutes",
+                  "price": "₹6,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "viras-04-2",
+                "type": "dish",
+                "settings": {
+                  "part": "With Sudha",
+                  "name": "Two charts for a marriage",
+                  "text": "With both families, if you like",
+                  "price": "₹9,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "viras-04-3",
+                "type": "dish",
+                "settings": {
+                  "part": "With Kabir",
+                  "name": "A name or a number",
+                  "text": "Forty minutes",
+                  "price": "₹3,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "viras-04-4",
+                "type": "dish",
+                "settings": {
+                  "part": "With Kabir",
+                  "name": "A business question",
+                  "text": "One hour, and a page after",
+                  "price": "₹7,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "viras-04-5",
+                "type": "dish",
+                "settings": {
+                  "part": "With all three",
+                  "name": "The long evening",
+                  "text": "Dinner included. Four times a year",
+                  "price": "₹25,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "viras-05",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The yearly letter",
+              "text": "Every January since 1964: what we got right last year, what we got wrong, and what we see now.",
+              "ask_name": true,
+              "submit_label": "Send me the letter",
+              "note": "One letter a year. Nothing else.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "viras-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you come",
+              "text": "",
+              "layout": "stacked",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "viras-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Is it all right to record?",
+                  "answer": "Yes. Put the phone on the table where everyone can see it."
+                }
+              },
+              {
+                "id": "viras-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you keep old charts?",
+                  "answer": "Since 1961. If your grandmother came, we can probably find hers."
+                }
+              },
+              {
+                "id": "viras-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Will you tell me something bad?",
+                  "answer": "We will tell you something true, gently, and then what to do about it."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "book",
+        "title": "Book",
+        "seo_title": "Book | Virasat",
+        "seo_description": "Choose who you would like to sit with.",
+        "sections": [
+          {
+            "id": "viras-07",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Book a time",
+              "text": "Your date of birth, and your time and place of birth in the message. Then say what it is about, in a line.",
+              "email": "hello@virasat.example",
+              "phone": "+91 98765 43210",
+              "address": "Virasat\nJohari Bazaar\nJaipur 302003",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Jaipur+302003"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Your birth chart\nTwo charts for a marriage\nA name or a number\nA business question\nThe long evening",
+              "form_choice_label": "Which consultation?",
+              "form_choices2": "Ramnarayan\nSudha\nKabir\nWhoever is free",
+              "form_choice2_label": "With whom?",
+              "form_date": true,
+              "form_date_label": "Your date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a time",
+              "success_text": "Thank you. Kabir will ring you tomorrow.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "viras-08",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "story",
+        "title": "Our story",
+        "seo_title": "Our story | Virasat",
+        "seo_description": "A rooftop in Jaipur.",
+        "sections": [
+          {
+            "id": "viras-09",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The chair came with the house",
+              "text": "It is teak, it has one short leg, and a great many people have asked it a question.",
+              "image": "asset:lamp",
+              "layout": "overlay",
+              "button_label": "Book a time",
+              "button_link": {
+                "kind": "page",
+                "page": "book",
+                "url": null
+              },
+              "button2_label": "",
+              "button2_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "height": 520,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "viras-10",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Three things we were taught",
+              "body": "<p>Say less than you see.</p><p>Take money only for time.</p><p>If a person leaves more afraid than they came, you have failed.</p>",
+              "layout": "beside",
+              "width": "narrow",
+              "align": "center",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "viras-11",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "From the notebooks",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "viras-11-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:y0",
+                  "caption": "The first lamp",
+                  "category": ""
+                }
+              },
+              {
+                "id": "viras-11-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:y1",
+                  "caption": "The first chart Sudha drew",
+                  "category": ""
+                }
+              },
+              {
+                "id": "viras-11-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:y2",
+                  "caption": "Kabir’s compass",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Virasat",
+        "description": "Three generations, one table. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#0b1526",
+          "surface": "#13223b",
+          "ink": "#f3ead6",
+          "accent": "#d3ab5b"
+        },
+        "heading_font": "cormorant-garamond",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The family",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#family"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Who reads what",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#people"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Consultations",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#consult"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "Our story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Book",
+            "link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Our story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Virasat",
+            "layout": "centered",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Book",
+            "cta_link": {
+              "kind": "page",
+              "page": "book",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Virasat",
+            "text": "Three generations, one table. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@virasat.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Johari Bazaar\nJaipur 302003",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The family",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#family"
+                },
+                "label_2": "Consultations",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#consult"
+                },
+                "label_3": "The yearly letter",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letter"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "moonrise": {
+        "path": "assets/moonrise-1600.webp",
+        "widths": {
+          "400": "assets/moonrise-400.webp",
+          "800": "assets/moonrise-800.webp",
+          "1200": "assets/moonrise-1200.webp",
+          "1600": "assets/moonrise-1600.webp"
+        },
+        "alt": "A full moon in the evening sky",
+        "mime": "image/webp",
+        "name": "moonrise.webp",
+        "bytes": 46176,
+        "width": 1600,
+        "height": 1000
+      },
+      "wheel": {
+        "path": "assets/wheel-1600.webp",
+        "widths": {
+          "400": "assets/wheel-400.webp",
+          "800": "assets/wheel-800.webp",
+          "1200": "assets/wheel-1200.webp",
+          "1600": "assets/wheel-1600.webp"
+        },
+        "alt": "Star trails over a cliff",
+        "mime": "image/webp",
+        "name": "wheel.webp",
+        "bytes": 550864,
+        "width": 1600,
+        "height": 1000
+      },
+      "lamp": {
+        "path": "assets/lamp-1600.webp",
+        "widths": {
+          "400": "assets/lamp-400.webp",
+          "800": "assets/lamp-800.webp",
+          "1200": "assets/lamp-1200.webp",
+          "1600": "assets/lamp-1600.webp"
+        },
+        "alt": "Small lamps burning together",
+        "mime": "image/webp",
+        "name": "lamp.webp",
+        "bytes": 296518,
+        "width": 1600,
+        "height": 1000
+      },
+      "y0": {
+        "path": "assets/y0-800.webp",
+        "widths": {
+          "400": "assets/y0-400.webp",
+          "800": "assets/y0-800.webp"
+        },
+        "alt": "Oil lamps on a brass tray",
+        "mime": "image/webp",
+        "name": "y0.webp",
+        "bytes": 29538,
+        "width": 800,
+        "height": 640
+      },
+      "y1": {
+        "path": "assets/y1-800.webp",
+        "widths": {
+          "400": "assets/y1-400.webp",
+          "800": "assets/y1-800.webp"
+        },
+        "alt": "Old handwriting in a book",
+        "mime": "image/webp",
+        "name": "y1.webp",
+        "bytes": 197318,
+        "width": 800,
+        "height": 640
+      },
+      "y2": {
+        "path": "assets/y2-800.webp",
+        "widths": {
+          "400": "assets/y2-400.webp",
+          "800": "assets/y2-800.webp"
+        },
+        "alt": "A leather notebook",
+        "mime": "image/webp",
+        "name": "y2.webp",
+        "bytes": 19384,
+        "width": 800,
+        "height": 640
+      },
+      "m1": {
+        "path": "assets/m1-800.webp",
+        "widths": {
+          "400": "assets/m1-400.webp",
+          "800": "assets/m1-800.webp"
+        },
+        "alt": "The letter R in a gold ring",
+        "mime": "image/webp",
+        "name": "m1.webp",
+        "bytes": 17418,
+        "width": 800,
+        "height": 889
+      },
+      "m2": {
+        "path": "assets/m2-800.webp",
+        "widths": {
+          "400": "assets/m2-400.webp",
+          "800": "assets/m2-800.webp"
+        },
+        "alt": "The letter S in a gold ring",
+        "mime": "image/webp",
+        "name": "m2.webp",
+        "bytes": 17858,
+        "width": 800,
+        "height": 889
+      },
+      "m3": {
+        "path": "assets/m3-800.webp",
+        "widths": {
+          "400": "assets/m3-400.webp",
+          "800": "assets/m3-800.webp"
+        },
+        "alt": "The letter K in a gold ring",
+        "mime": "image/webp",
+        "name": "m3.webp",
+        "bytes": 17682,
+        "width": 800,
+        "height": 889
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
