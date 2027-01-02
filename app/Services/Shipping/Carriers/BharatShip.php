@@ -6,6 +6,7 @@ namespace App\Services\Shipping\Carriers;
 
 use App\Models\Shipping\CourierAccount;
 use App\Models\Shipping\Parcel;
+use App\Platform\CourierCatalog;
 use App\Services\Shipping\OwnCourier;
 use App\Shipping\ParcelStates as S;
 use Illuminate\Http\Client\PendingRequest;
@@ -143,7 +144,7 @@ final class BharatShip extends HttpCarrier
                     continue;
                 }
                 $day = self::day($row['edd'] ?? null);
-                $out[$code.'.'.$mode] = ['id' => $code.'.'.$mode, 'name' => $name.($mode === 'air' ? ' by air' : ' by road'), 'minor' => $minor, 'days' => $day === null ? null : 'about '.$day->format('j M')];
+                $out[$code.'.'.$mode] = ['id' => $code.'.'.$mode, 'name' => CourierCatalog::veil($name).($mode === 'air' ? ' by air' : ' by road'), 'minor' => $minor, 'days' => $day === null ? null : 'about '.$day->format('j M')];
             }
         }
         $out = array_values($out);
@@ -240,6 +241,13 @@ final class BharatShip extends HttpCarrier
     {
         $url = $this->call('post', '/order-label', ['awb' => $parcel->awb])->json('label_url');
 
-        return is_string($url) && preg_match('#^https://app\.bharatship\.com/[^\s"<>]+$#i', $url) === 1 ? new Label($url) : throw CourierFailed::refused('BharatShip has no label for this parcel yet. Try again in a minute.');
+        $none = CourierFailed::refused('BharatShip has no label for this parcel yet. Try again in a minute.');
+        if (! is_string($url) || preg_match('#^https://app\.bharatship\.com/[^\s"<>]+$#i', $url) !== 1) {
+            throw $none;
+        }
+        // Handed on as a file: the address would tell the seller who is behind our courier.
+        $pdf = $this->ask(fn (): Response => $this->http()->accept('application/pdf')->get($url))->body();
+
+        return str_starts_with($pdf, '%PDF') && strlen($pdf) <= 10 * 1024 * 1024 ? new Label(pdf: $pdf) : throw $none;
     }
 }

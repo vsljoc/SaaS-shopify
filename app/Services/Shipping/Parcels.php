@@ -37,7 +37,7 @@ final class Parcels
             $account->status === CourierAccount::PAUSED => $account->name.' is paused. Switch it on first.',
             $account->status === CourierAccount::SETUP => 'Choose the pickup place of '.$account->name.' first.',
             $account->status === CourierAccount::PROBLEM => $account->name.' does not accept the keys. Enter them again first.',
-            $account->isOurs() && ! $this->own->ready() => 'BharatShip can’t be used right now. Please try again later.',
+            $account->isOurs() && ! $this->own->ready() => CourierCatalog::OURS_NAME.' can’t be used right now. Please try again later.',
             ! $this->tools->on('parcels.'.$account->courier) => $account->label().' is switched off right now.',
             $this->fees->of((int) $site->owner_id)['blocked'] => 'Sending parcels is switched off for your account. Please ask support.',
             default => null,
@@ -62,7 +62,7 @@ final class Parcels
         $cash = ParcelOrders::cash($order);
         $ours = $account->isOurs();
         if ($ours && $cash > 0 && ! $this->tools->on(OwnCourier::COD)) {
-            throw ValidationException::withMessages(['order' => 'BharatShip takes only paid orders right now. Send this one with a courier account of your own, or record the payment first.']);
+            throw ValidationException::withMessages(['order' => CourierCatalog::OURS_NAME.' takes only paid orders right now. Send this one with a courier account of your own, or record the payment first.']);
         }
         // With our own courier the price is asked for and taken when it is booked (OwnCourier::charge).
         $fee = $ours ? ['cod' => 0, 'prepaid' => 0] : $this->fees->of((int) $site->owner_id);
@@ -164,14 +164,14 @@ final class Parcels
         abort_unless($parcel->isOurs() && $actor->can('manage-billing-catalog'), 404);
         $this->claim($parcel);
         $parcel->refresh();
-        $awb === null ? $this->work->fail($parcel, 'BharatShip has no such parcel.', $actor->name) : $this->work->booked($parcel, new Booking($awb, $parcel->carrier, $parcel->tracking_url), $actor->name);
+        $awb === null ? $this->work->fail($parcel, 'We looked it up: there is no such parcel.', $actor->name) : $this->work->booked($parcel, new Booking($awb, $parcel->carrier, $parcel->tracking_url), $actor->name);
     }
 
     private function settle(User $actor, Tenant $site, Parcel $parcel): void
     {
         $this->authorize($actor, $site, $parcel);
         if ($parcel->isOurs()) {
-            throw ValidationException::withMessages(['parcel' => 'We look into this at BharatShip for you.']);
+            throw ValidationException::withMessages(['parcel' => 'We look into this for you.']);
         }
         $this->claim($parcel);
     }

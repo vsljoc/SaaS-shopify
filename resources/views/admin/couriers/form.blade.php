@@ -1,6 +1,6 @@
 {{-- Connecting a courier account, or changing one. Secrets are never shown again. --}}
 @extends('layouts.admin', ['shellSite' => $tenant, 'nav' => 'own-couriers'])
-@php($ours = $key === 'bharatship')
+@php($ours = $key === \App\Platform\CourierCatalog::OURS)
 @section('title', $account?->name ?? ($ours ? 'Use ' : 'Connect ').$courier['label'])
 @section('content')
 @php($box = $account?->setting('box', []) ?? [])
@@ -41,7 +41,7 @@
 <div class="field-row field-row--3">@foreach (['length' => ['Length', 20], 'width' => ['Width', 15], 'height' => ['Height', 10]] as $side => [$label, $usual])<div class="field"><label class="label" for="b-{{ $side }}">{{ $label }} in cm</label><input class="input" id="b-{{ $side }}" name="box[{{ $side }}]" type="number" inputmode="numeric" min="1" max="200" required value="{{ old('box.'.$side, $box[$side] ?? $usual) }}" data-miss="Enter this side." data-wrong="From 1 to 200 cm.">{{ $err('box.'.$side) }}</div>@endforeach</div>
 <div class="field"><label class="label" for="name">Name of this account <span class="opt">(optional)</span></label><input class="input" id="name" name="name" maxlength="80" value="{{ old('name', $account?->name) }}" placeholder="{{ $courier['label'] }}">{{ $err('name') }}<p class="hint">{{ $ours ? 'Only you see it.' : 'Only you see it. Useful when you have two of the same courier.' }}</p></div>
 </div></section></div>
-<div class="savebar"><span class="state">{{ $ours ? 'The pickup address is registered at BharatShip, then saved.' : $courier['label'].' is asked whether the keys work, then they are saved.' }}</span><div class="form-actions" style="margin:0"><button class="btn">{{ $account ? 'Save' : ($ours ? 'Use BharatShip' : 'Connect') }}</button></div></div></form>
+<div class="savebar"><span class="state">{{ $ours ? 'The pickup address is registered, then saved.' : $courier['label'].' is asked whether the keys work, then they are saved.' }}</span><div class="form-actions" style="margin:0"><button class="btn">{{ $account ? 'Save' : ($ours ? 'Use '.$courier['label'] : 'Connect') }}</button></div></div></form>
 @if ($account)
 <div class="settings" style="margin-top:40px">
 @if ($courier['push'] ?? false)<section class="settings__row" aria-labelledby="f-hook"><div class="settings__label"><h2 id="f-hook">Faster news <span class="opt">(optional)</span></h2><p>We ask the courier every few hours anyway. With this address it can also tell us at once.</p></div><div class="settings__panel"><div class="field"><label class="label" for="hook">Webhook address</label><div class="cal-feed-link"><input class="input" id="hook" value="{{ route('parcels.webhook', $account->hook_key) }}" readonly onclick="this.select()"><button type="button" class="btn btn--secondary" data-copy="#hook">Copy</button></div><p class="hint">{{ $key === 'shiprocket' ? 'Enter it in Shiprocket under Settings → API → Webhooks.' : 'Send it to your contact at '.$courier['label'].' and ask for status updates.' }} Keep it to yourself.</p></div></div></section>@endif

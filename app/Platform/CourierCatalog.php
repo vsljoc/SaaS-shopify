@@ -37,12 +37,24 @@ final class CourierCatalog
 
     private const GSTIN = ['label' => 'Your GSTIN', 'type' => 'text', 'optional' => true, 'rules' => ['regex:/^[0-9]{2}[A-Z0-9]{13}$/']];
 
-    /** The platform's own account (App\Services\Shipping\OwnCourier). Sellers need none, and pay the delivery from their wallet. */
-    public const OURS = 'bharatship';
+    /**
+     * The platform's own account (App\Services\Shipping\OwnCourier). Sellers need none, and pay the delivery from their wallet.
+     * They and their shoppers know it as a service of ours: who is behind it (BharatShip) is shown to the platform owner only,
+     * so the key and the name here never say it, and what comes from there goes through veil().
+     */
+    public const OURS = 'studio';
+
+    public const OURS_NAME = 'Studio Courier';
+
+    /** A text from the company behind our courier, without its name and addresses. */
+    public static function veil(string $said): string
+    {
+        return (string) preg_replace('#(?:https?://)?(?:[a-z0-9\-]+\.)*bharat[\s_\-]*ship(?:\.[a-z]{2,}(?:/\S*)?)?#i', self::OURS_NAME, $said);
+    }
 
     private const LIST = [
         self::OURS => [
-            'label' => 'BharatShip', 'class' => BharatShip::class, 'about' => 'No account needed. Compare couriers and pay each delivery from your wallet.', 'tried' => false, 'place' => 'ours', 'rates' => true, 'steps' => [], 'fields' => [],
+            'label' => self::OURS_NAME, 'class' => BharatShip::class, 'about' => 'Our own delivery service. No courier account needed. Compare couriers and pay each delivery from your wallet.', 'tried' => false, 'place' => 'ours', 'rates' => true, 'steps' => [], 'fields' => [],
         ],
         'delhivery' => [
             'label' => 'Delhivery', 'class' => Delhivery::class, 'about' => 'Your own Delhivery One account.', 'tried' => true, 'place' => 'typed', 'test' => true,

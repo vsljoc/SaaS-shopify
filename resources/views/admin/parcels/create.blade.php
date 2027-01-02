@@ -11,7 +11,7 @@
 @if (! $bad)
 <form method="POST" action="{{ route('admin.parcels.store', [$tenant->id, $order->id]) }}">@csrf
 <div class="settings">
-<section class="settings__row" aria-labelledby="s-who"><div class="settings__label"><h2 id="s-who">Courier</h2><p>@if ($accounts->contains(fn ($a) => $a->isOurs()))With BharatShip you pay the delivery from your wallet. With an account of your own, that courier bills you.@else Your own account. The courier bills you for the delivery.@endif</p></div><div class="settings__panel">
+<section class="settings__row" aria-labelledby="s-who"><div class="settings__label"><h2 id="s-who">Courier</h2><p>@if ($accounts->contains(fn ($a) => $a->isOurs()))With Studio Courier you pay the delivery from your wallet. With an account of your own, that courier bills you.@else Your own account. The courier bills you for the delivery.@endif</p></div><div class="settings__panel">
 <div class="field"><label class="label" for="account">Send with</label><select class="select" id="account" name="account" required>@foreach ($accounts as $a)<option value="{{ $a->id }}" @selected((int) old('account') === $a->id)>{{ $a->name }}{{ $a->name === $a->label() ? '' : ' ('.$a->label().')' }}{{ $a->isTest() ? ', test mode' : '' }}</option>@endforeach</select></div>
 </div></section>
 <section class="settings__row" aria-labelledby="s-box"><div class="settings__label"><h2 id="s-box">Parcel</h2><p>Couriers charge for what they measure, so enter the packed parcel.</p></div><div class="settings__panel">

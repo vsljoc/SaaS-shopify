@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Shipping;
 
 use App\Models\Shipping\Parcel;
+use App\Platform\CourierCatalog;
 use App\Models\Shipping\ParcelEvent;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -83,7 +84,7 @@ final class ParcelLog
 
     private function row(Parcel $parcel, array $line): array
     {
-        $text = static fn (?string $t, int $most): ?string => $t === null || trim($t) === '' ? null : Str::limit(trim(strip_tags($t)), $most - 3);
+        $text = static fn (?string $t, int $most): ?string => $t === null || trim($t) === '' ? null : Str::limit(trim(strip_tags($parcel->isOurs() ? CourierCatalog::veil($t) : $t)), $most - 3);
 
         return ['parcel_id' => $parcel->id, 'order_placed_at' => $parcel->order_placed_at, 'at' => $line['at'], 'kind' => $line['kind'], 'level' => $line['level'], 'title' => $text($line['title'], 160) ?? 'Update',
             'detail' => $text($line['detail'] ?? null, 400), 'place' => $text($line['place'] ?? null, 160), 'who' => $text($line['who'] ?? null, 120), 'mark' => $line['mark'] ?? null];

@@ -13,7 +13,7 @@
 @if ($parcel->isOurs())<dt>Price</dt><dd>{{ $parcel->fee_state === 'none' ? 'Taken when it is booked' : Money::format($parcel->fee_minor).($parcel->fee_state === 'back' ? ', returned to the wallet' : '') }}</dd>
 @if ($parcel->hold_state !== 'none')<dt>Held for a return</dt><dd>{{ Money::format($parcel->hold_minor) }}{{ ['held' => ', until it is delivered', 'back' => ', back in the wallet', 'kept' => ', used for the return'][$parcel->hold_state] ?? '' }}</dd>@endif
 @if ($parcel->fixed_minor !== 0)<dt>Corrected by</dt><dd>{{ $parcel->fixed_minor > 0 ? Money::format($parcel->fixed_minor).' more' : Money::format(-$parcel->fixed_minor).' less' }}</dd>@endif
-@if ($parcel->cash_state !== 'none')<dt>Cash collected</dt><dd>{{ $parcel->cash_state === 'paid' ? 'In the wallet since '.$parcel->cash_paid_at?->local()->format('j M Y') : 'Comes into the wallet once BharatShip paid it out' }}</dd>@endif
+@if ($parcel->cash_state !== 'none')<dt>Cash collected</dt><dd>{{ $parcel->cash_state === 'paid' ? 'In the wallet since '.$parcel->cash_paid_at?->local()->format('j M Y') : 'Comes into the wallet once the courier paid it out' }}</dd>@endif
 @else<dt>Our fee</dt><dd>{{ $parcel->fee_minor === 0 || $parcel->fee_state === 'none' ? 'None' : Money::format($parcel->fee_minor).($parcel->fee_state === 'back' ? ', returned to the wallet' : '') }}</dd>@endif
 @if ($parcel->asked_at)<dt>Last asked</dt><dd>{{ $parcel->asked_at->diffForHumans() }}</dd>@endif
 </dl>

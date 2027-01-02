@@ -48,7 +48,7 @@ final class CourierDesk
             throw ValidationException::withMessages(['name' => 'A store can have up to '.self::MOST.' courier accounts. Disconnect one you don’t use.']);
         }
         if ($courier === CourierCatalog::OURS && $this->of($site)->contains('courier', $courier)) {
-            throw ValidationException::withMessages(['name' => 'This store uses BharatShip already. Open it to change the pickup address.']);
+            throw ValidationException::withMessages(['name' => 'This store uses '.CourierCatalog::OURS_NAME.' already. Open it to change the pickup address.']);
         }
         $account = new CourierAccount(['tenant_id' => $site->getKey(), 'courier' => $courier, 'hook_key' => bin2hex(random_bytes(20)), 'connected_by' => $actor->getKey()]);
 

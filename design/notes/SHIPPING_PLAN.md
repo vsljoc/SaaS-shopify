@@ -29,7 +29,11 @@ Our own courier, **BharatShip**, is described in section 0b. Sections 1 to 12 ar
 ## 0b. What is built: our own courier, BharatShip
 
 One account of the platform, for every store (`OwnCourier`, `Carriers/BharatShip`). Written from BharatShip's documentation and tested with
-faked answers only. Both switches, `parcels.bharatship` and `parcels.bharatship-cod`, are off until set.
+faked answers only. Both switches, `parcels.studio` and `parcels.studio-cod`, are off until set.
+
+- **Name**: stores and shoppers only ever see **Studio Courier** (`CourierCatalog::OURS_NAME`) and the courier that carries the parcel. Texts from
+  BharatShip go through `CourierCatalog::veil()`, and its labels are handed on as files. Only Platform → Parcels names BharatShip. What it prints on
+  the label and the messages it sends to shoppers itself are set in the BharatShip account.
 
 - **Account**: Platform → Parcels → BharatShip. Tried, then stored encrypted. A store only gives its pickup address, which is registered there.
 - **Price**: asked at BharatShip at the moment of booking, plus our percent and a fixed amount (standard, or per person). Never below the cost.

@@ -15,7 +15,7 @@
 @elseif ($parcel->last_error)<div class="alert {{ $parcel->state === ParcelStates::FAILED ? 'alert--bad' : 'alert--warn' }}" style="margin-bottom:20px" role="note"><x-icon name="alert" /><span>{{ $parcel->last_error }}</span></div>@endif
 <div class="grid-rail"><div class="stack">
 @if ($parcel->state === ParcelStates::CHECKING && $parcel->isOurs())
-<section class="panel" aria-labelledby="c-h"><div class="panel__head"><h2 id="c-h">We are checking this one</h2></div><div class="panel__body"><p>BharatShip gave no clear answer. We look it up there for you. Nothing is booked twice, and your money comes back if there is no parcel.</p></div></section>
+<section class="panel" aria-labelledby="c-h"><div class="panel__head"><h2 id="c-h">We are checking this one</h2></div><div class="panel__body"><p>The courier gave no clear answer. We look it up for you. Nothing is booked twice, and your money comes back if there is no parcel.</p></div></section>
 @elseif ($parcel->state === ParcelStates::CHECKING)
 <section class="panel" aria-labelledby="c-h"><div class="panel__head"><h2 id="c-h">Is it booked?</h2></div><div class="panel__body">
 <p>The courier gave no clear answer. We keep looking it up, and book nothing twice. You can settle it now: sign in at {{ $parcel->account->label() }} and search for <strong class="num">{{ $parcel->reference }}</strong>.</p>

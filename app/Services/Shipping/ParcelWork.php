@@ -100,7 +100,7 @@ final class ParcelWork
 
     private function handle(Parcel $parcel, CourierFailed $e, ?Consignment $c): void
     {
-        $said = $parcel->isOurs() && $e->why === CourierFailed::KEYS ? 'BharatShip can’t be used right now. Please try again later.' : $this->clean($e->getMessage(), $parcel->account, $c);
+        $said = $parcel->isOurs() && $e->why === CourierFailed::KEYS ? CourierCatalog::OURS_NAME.' can’t be used right now. Please try again later.' : $this->clean($e->getMessage(), $parcel->account, $c);
         if ($e->why === CourierFailed::UNSURE) {
             $this->unsure($parcel, $said);
 
@@ -165,7 +165,7 @@ final class ParcelWork
     private function askSeller(Parcel $parcel): void
     {
         if ($parcel->isOurs()) {
-            $this->log->add($parcel, ParcelLog::ASKED, 'We look into it at BharatShip', 'You don’t have to do anything. Nothing is booked twice, and your money comes back if there is no parcel.', 'warn');
+            $this->log->add($parcel, ParcelLog::ASKED, 'We look into it for you', 'You don’t have to do anything. Nothing is booked twice, and your money comes back if there is no parcel.', 'warn');
 
             return;
         }
@@ -315,7 +315,9 @@ final class ParcelWork
     {
         $private = array_filter([...array_values($account->credentials ?? []), ...($account->isOurs() ? $this->own->secrets() : []), (string) $account->access_token, ...($c === null ? [] : [$c->phone, $c->email, $c->address, $c->name])], static fn ($v): bool => is_string($v) && mb_strlen($v) > 3);
 
-        return \Illuminate\Support\Str::limit(str_ireplace(array_values($private), '•••', $said), 290);
+        $said = str_ireplace(array_values($private), '•••', $said);
+
+        return \Illuminate\Support\Str::limit($account->isOurs() ? CourierCatalog::veil($said) : $said, 290);
     }
 
     private static function https(?string $url): ?string

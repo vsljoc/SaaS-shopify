@@ -63,6 +63,7 @@ final class BharatShipTest extends TestCase
             '*/v1/rate-calculator' => fn (Request $r) => Http::response(['status' => true, 'data' => $r['express'] === 'air' ? [$rate('Delhivery', 90, 'air')] : [$rate('Delhivery', 60, 'surface'), $rate('XpressBees', 50, 'surface'), $rate('Delhivery B2B', 10, 'surface'), $rate('Unknown', 5, 'surface')]]),
             '*/v1/create-order' => fn () => Http::response(['status' => true, 'order_id' => 11557, 'waybill' => (string) ++$this->awb, 'message' => 'Order Placed successfully']),
             '*/v1/cancel-order' => Http::response(['status' => true, 'message' => 'Shipment cancelled successfully']),
+            '*/shipment_lables/a1.pdf' => Http::response('%PDF-1.4 label', 200, ['Content-Type' => 'application/pdf']),
             '*/v1/order-label' => Http::response(['status' => true, 'label_url' => 'https://app.bharatship.com/shipment_lables/a1.pdf']),
         ]);
     }
@@ -83,15 +84,15 @@ final class BharatShipTest extends TestCase
     {
         $this->actingAs($this->boss)->put(self::AT.'/bharatship', ['email' => 'owner@example.com', 'password' => 'right-pass'])->assertSessionHasNoErrors();
         $this->put(self::AT.'/bharatship/prices', ['percent' => '10', 'fixed' => '5', 'back' => '100'])->assertSessionHasNoErrors();
-        app(ToolSwitches::class)->save(['parcels.bharatship', OwnCourier::COD], $cod ? ['parcels.bharatship', OwnCourier::COD] : ['parcels.bharatship'], $this->boss->id);
+        app(ToolSwitches::class)->save(['parcels.studio', OwnCourier::COD], $cod ? ['parcels.studio', OwnCourier::COD] : ['parcels.studio'], $this->boss->id);
     }
 
     private function use(): CourierAccount
     {
-        $this->post($this->tool($this->site, '/couriers/connect/bharatship'), ['box' => ['length' => 20, 'width' => 15, 'height' => 10],
+        $this->post($this->tool($this->site, '/couriers/connect/studio'), ['box' => ['length' => 20, 'width' => 15, 'height' => 10],
             'pickup' => ['name' => 'Asha', 'phone' => '9876543210', 'address' => '12 MG Road, Camp', 'city' => 'Pune', 'state' => 'Maharashtra', 'pincode' => '411001', 'email' => '']])->assertSessionHasNoErrors()->assertRedirect();
 
-        return CourierAccount::query()->where('courier', 'bharatship')->sole();
+        return CourierAccount::query()->where('courier', 'studio')->sole();
     }
 
     private function wallet(int $minor): void
@@ -128,6 +129,67 @@ final class BharatShipTest extends TestCase
         return $p->refresh();
     }
 
+    /** Stores and shoppers know it as Studio Courier. Who is behind it is for the platform owner only. */
+    public function test_stores_and_shoppers_never_see_who_is_behind_it(): void
+    {
+        $name = '/bharat.{0,2}ship/i';
+        $this->open();
+        $see = function (string $url) use ($name): string {
+            $html = (string) $this->followingRedirects()->get($url)->assertOk()->getContent();
+            $this->assertDoesNotMatchRegularExpression($name, $html, $url);
+
+            return $html;
+        };
+        $this->actingAs($this->owner);
+        foreach (['/couriers', '/couriers/connect/studio', '/parcels'] as $path) {
+            $see($this->tool($this->site, $path));
+        }
+        $this->wallet(100000);
+        $this->courier(['*/v1/create-warehouse' => Http::response(['status' => false, 'message' => 'Bharat Ship: see https://app.bharatship.com/help?x=1 or mail help@bharatship.com'])]);
+        $this->post($this->tool($this->site, '/couriers/connect/studio'), ['box' => ['length' => 20, 'width' => 15, 'height' => 10],
+            'pickup' => ['name' => 'Asha', 'phone' => '9876543210', 'address' => '12 MG Road, Camp', 'city' => 'Pune', 'state' => 'Maharashtra', 'pincode' => '411001', 'email' => '']])->assertSessionHasErrors('name');
+        $this->assertDoesNotMatchRegularExpression($name, session('errors')->first());
+        $this->courier();
+        $a = $this->use();
+        $this->assertSame('Studio Courier', $a->name);
+
+        // Refused, unclear, and one that goes through, with its name in every text it sends.
+        $this->courier(['*/v1/create-order' => Http::response(['status' => false, 'message' => 'BharatShip wallet is low, open app.bharatship.com/wallet'])]);
+        $first = $this->bought();
+        $this->send($first, $a, 'Xpress.surface.6000')->assertSessionHasErrors('parcel');
+        $this->assertDoesNotMatchRegularExpression($name, session('errors')->first());
+        $this->courier(['*/v1/create-order' => fn () => throw new ConnectionException('cURL error 28: timed out')]);
+        $second = $this->bought();
+        $this->send($second, $a, 'Xpress.surface.6000');
+        $this->courier();
+        $third = $this->bought();
+        $this->send($third, $a, null);
+        $see($this->tool($this->site, '/orders/'.$third->id.'/send'));
+        $this->send($third, $a, 'delhivery.surface.7100')->assertSessionHasNoErrors();
+        $p = Parcel::query()->where('order_id', $third->id)->sole();
+        $this->courier(['*/v1/tracking-order' => Http::response(['status' => true, 'data' => ['summary' => ['shipment_status' => 4], 'history' => [['shipment_status' => 4, 'tracking_date' => '2027-01-02 01:00:00', 'location' => 'BharatShip Hub Pune', 'log_desc' => 'Scanned by Bharatship', 'status_title' => 'x']]]])]);
+        $this->assertSame(S::IN_TRANSIT, $this->refresh($p)->state);
+        foreach ([$first, $second, $third] as $order) {
+            $see($this->tool($this->site, '/orders/'.$order->id));
+            $see($this->tool($this->site, '/parcels/'.Parcel::query()->where('order_id', $order->id)->sole()->uid));
+        }
+        foreach (['/couriers', '/couriers/'.$a->id, '/parcels', '/orders'] as $path) {
+            $see($this->tool($this->site, $path));
+        }
+        $see(route('billing.index'));
+        $this->assertSame('Delhivery', $this->in($this->site, fn () => Order::query()->find($third->id)->courier), 'the shopper sees who carries it');
+        $this->assertDoesNotMatchRegularExpression($name, $this->in($this->site, fn () => Order::query()->find($third->id)->toJson()));
+        foreach (['ship_parcels', 'ship_events', 'ship_accounts'] as $table) {
+            $rows = DB::table($table)->get();
+            $this->assertNotEmpty($rows, $table);
+            $this->assertDoesNotMatchRegularExpression($name, $rows->toJson(), $table);
+        }
+        // A file that is no label is not handed on, and the seller is not sent there.
+        $this->courier(['*/shipment_lables/a1.pdf' => Http::response('<html>Bharatship</html>')]);
+        $this->get($this->tool($this->site, '/parcels/'.$p->uid.'/label'))->assertRedirect($this->tool($this->site, '/parcels/'.$p->uid))->assertSessionHasErrors('parcel');
+        $this->assertDoesNotMatchRegularExpression($name, session('errors')->first());
+    }
+
     public function test_from_a_free_trial_to_a_delivered_parcel(): void
     {
         $this->open();
@@ -136,8 +198,8 @@ final class BharatShipTest extends TestCase
         $workspace = DB::table('workspaces')->where('owner_id', $this->owner->id)->value('id');
         app(Trials::class)->start($this->owner, $workspace, DB::table('billing_plan_prices')->where('amount_minor', '>', 0)->value('plan_id'));
         $order = $this->bought();
-        $this->get($this->tool($this->site, '/couriers'))->assertOk()->assertSee('BharatShip')->assertSee('Use it');
-        $this->get($this->tool($this->site, '/couriers/connect/bharatship'))->assertOk()->assertDontSee('Get the keys');
+        $this->get($this->tool($this->site, '/couriers'))->assertOk()->assertSee('Studio Courier')->assertSee('Use it');
+        $this->get($this->tool($this->site, '/couriers/connect/studio'))->assertOk()->assertDontSee('Get the keys');
         $a = $this->use();
         $this->assertSame(['256', 'active', []], [$a->setting('place'), $a->status, $a->credentials]);
         $this->wallet(20000);
@@ -155,7 +217,7 @@ final class BharatShipTest extends TestCase
         Http::assertSent(fn (Request $r): bool => str_ends_with($r->url(), '/create-order') && $r->hasHeader('Authorization', 'Bearer tok-of-ours') && $r['courier_code'] === 'delhivery' && $r['express'] === 'surface' && $r['pickup_address_id'] === '256'
             && $r['payment_mode'] === 'COD' && $r['cod_amount'] == $p->cod_minor / 100 && $r['weight'] === [0.75] && $r['phone_number'] === '9820144617' && $r['client_order_id'] === $p->reference);
         $this->get($this->tool($this->site, '/parcels/'.$p->uid))->assertOk()->assertSee('₹71')->assertSee('Held for a return')->assertDontSee('charges you');
-        $this->get($this->tool($this->site, '/parcels/'.$p->uid.'/label'))->assertRedirect('https://app.bharatship.com/shipment_lables/a1.pdf');
+        $this->get($this->tool($this->site, '/parcels/'.$p->uid.'/label'))->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertSee('%PDF-1.4 label', false);
         $this->actingAs($this->boss)->get(self::AT.'/'.$p->uid)->assertOk()->assertSee('BharatShip charges you')->assertSee('₹11');
 
         $this->news([1, 3, 4]);
@@ -235,7 +297,7 @@ final class BharatShipTest extends TestCase
 
     public function test_the_account_is_tried_kept_secret_and_can_be_switched_off(): void
     {
-        $this->get($this->tool($this->site, '/couriers'))->assertOk()->assertDontSee('BharatShip');
+        $this->get($this->tool($this->site, '/couriers'))->assertOk()->assertSee('Your own Delhivery One account')->assertDontSee('No courier account needed');
         $this->actingAs($this->boss)->get(self::AT.'/bharatship')->assertOk();
         $this->put(self::AT.'/bharatship', ['email' => 'owner@example.com', 'password' => 'wrong-pass'])->assertSessionHasErrors('password');
         $this->assertFalse(app(OwnCourier::class)->ready());

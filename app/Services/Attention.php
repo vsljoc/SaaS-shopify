@@ -162,7 +162,7 @@ final class Attention
             ];
             if ($this->tools->on('parcels')) {
                 $facts['parcels'] = \App\Models\Shipping\Parcel::query()->toBase()->where('tenant_id', $site->id)
-                    ->selectRaw("count(case when state = 'checking' and next_at is null and courier <> 'bharatship' then 1 end) as unclear, count(case when state = 'undelivered' then 1 end) as undelivered, count(case when state = 'failed' and created_at > ? and not exists (select 1 from ship_parcels p where p.tenant_id = ship_parcels.tenant_id and p.order_id = ship_parcels.order_id and p.id > ship_parcels.id) then 1 end) as failed", [now()->subDays(7)])->first();
+                    ->selectRaw("count(case when state = 'checking' and next_at is null and courier <> 'studio' then 1 end) as unclear, count(case when state = 'undelivered' then 1 end) as undelivered, count(case when state = 'failed' and created_at > ? and not exists (select 1 from ship_parcels p where p.tenant_id = ship_parcels.tenant_id and p.order_id = ship_parcels.order_id and p.id > ship_parcels.id) then 1 end) as failed", [now()->subDays(7)])->first();
                 $facts['couriers'] = \App\Models\Shipping\CourierAccount::query()->connected()->where(['tenant_id' => $site->id, 'status' => 'problem'])->get(['id', 'name', 'last_error']);
             }
         } elseif (HotelBookingService::isHotelSite($site)) {

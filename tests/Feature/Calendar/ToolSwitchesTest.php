@@ -75,7 +75,7 @@ final class ToolSwitchesTest extends CalendarTestCase
         $this->actingAs($this->admin)->get('/platform/tools')->assertOk()->assertSee('Calendar &amp; bookings', false)->assertSee('Always on: Your sites, Account settings.')->assertSee('Not changed yet.');
         $this->put('/platform/tools', ['shown' => $all, 'on' => array_values(array_diff($all, ['wallet', 'calendar.video']))])->assertRedirect('/platform/tools')
             ->assertSessionHas('status', 'Saved. Switched off: Calendar & bookings: Video meetings, Wallet. Switched on: Inventory, Connect AI, Parcels: Cash on delivery with BharatShip.');
-        $this->assertSame(['off' => ['calendar.video', 'wallet'], 'on' => ['inventory', 'mcp', 'parcels.bharatship-cod']], app(PlatformSettingsRepository::class)->read('tools'));
+        $this->assertSame(['off' => ['calendar.video', 'wallet'], 'on' => ['inventory', 'mcp', 'parcels.studio-cod']], app(PlatformSettingsRepository::class)->read('tools'));
         $html = $this->get('/platform/tools')->assertOk()->assertSee('by Root')->getContent();
         $this->assertMatchesRegularExpression('/value="calendar" checked/', $html);
         $this->assertDoesNotMatchRegularExpression('/value="wallet" checked/', $html);

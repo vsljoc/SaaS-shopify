@@ -7,7 +7,7 @@
 @php($ready = $trouble === null)
 @php($percent = fn (int $n): string => rtrim(rtrim(number_format($n / 100, 2, '.', ''), '0'), '.'))
 @php($sample = 6000 + intdiv(6000 * $terms['percent'] + 9999, 10000) + $terms['fixed'])
-<div class="page-head"><div><h1>Parcels</h1><p>Your own courier account, for every store. BharatShip bills you; the store owner pays you from their wallet before anything is booked.</p></div></div>
+<div class="page-head"><div><h1>Parcels</h1><p>Your own courier account, for every store. Stores and their shoppers see it as Studio Courier, never as BharatShip. BharatShip bills you; the store owner pays you from their wallet before anything is booked.</p></div></div>
 @include('platform.parcels.nav', ['tab' => 'bharatship'])
 @if ($email !== '' && ! $ready)<div class="alert alert--bad" style="margin-bottom:20px" role="note"><x-icon name="alert" /><span>{{ $trouble }} Nothing new can be sent. Enter the password again.</span></div>@endif
 <x-needs :items="array_values(array_filter([$ready ? null : ['ok' => false, 'text' => 'Connect your account below.'], $on ? null : ['ok' => false, 'text' => 'BharatShip is switched off for stores.', 'fix' => ['Couriers', route('platform.parcels.couriers')]]]))" />

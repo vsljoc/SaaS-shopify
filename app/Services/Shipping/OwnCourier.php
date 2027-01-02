@@ -35,7 +35,7 @@ final class OwnCourier
 
     public const PRICES = 'own_courier_prices';
 
-    public const COD = 'parcels.bharatship-cod';
+    public const COD = 'parcels.studio-cod';
 
     public function __construct(private readonly PlatformSettingsRepository $settings, private readonly WalletService $wallet, private readonly ShipFees $fees, private readonly ParcelLog $log) {}
 
