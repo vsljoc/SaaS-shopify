@@ -1,0 +1,899 @@
+{
+  "format": 1,
+  "key": "muhurat",
+  "kind": "dynamic_website",
+  "name": "Muhurat",
+  "description": "A site for choosing dates in marigold and maroon: weddings, new homes, shop openings and naming days, how early to ask, what to send, open fees and a form.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffaf0",
+    "surface": "#ffe9bf",
+    "ink": "#3b0a14",
+    "accent": "#8f1230"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 43,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Muhurat | Dates for weddings and new homes in Nashik",
+        "seo_description": "Three good dates, one of them a weekend if the sky allows.",
+        "sections": [
+          {
+            "id": "muhur-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "The hall is free in May. Is the sky?",
+              "text": "Tell us what you are planning and roughly when. Three dates come back, with the hour, and one of them on a weekend if we can find it.",
+              "image": "asset:page",
+              "layout": "split",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "button2_label": "See the occasions",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#occasions"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#ffe9bf"
+              }
+            }
+          },
+          {
+            "id": "muhur-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What is the occasion?",
+              "text": "",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "occasions"
+            },
+            "blocks": [
+              {
+                "id": "muhur-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:wedding",
+                  "title": "A wedding",
+                  "subtitle": "",
+                  "text": "Dates that suit both charts, and both sets of uncles.",
+                  "points": "",
+                  "button_label": "Find our date",
+                  "link": {
+                    "kind": "page",
+                    "page": "date",
+                    "url": null
+                  },
+                  "about": "A wedding",
+                  "price": ""
+                }
+              },
+              {
+                "id": "muhur-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:home",
+                  "title": "A new home",
+                  "subtitle": "",
+                  "text": "The day to carry the milk in. Even if the painter is not done.",
+                  "points": "",
+                  "button_label": "Find our date",
+                  "link": {
+                    "kind": "page",
+                    "page": "date",
+                    "url": null
+                  },
+                  "about": "A new home",
+                  "price": ""
+                }
+              },
+              {
+                "id": "muhur-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:shop",
+                  "title": "A shop or an office",
+                  "subtitle": "",
+                  "text": "Opening day, first bill, first light switched on.",
+                  "points": "",
+                  "button_label": "Find our date",
+                  "link": {
+                    "kind": "page",
+                    "page": "date",
+                    "url": null
+                  },
+                  "about": "A shop or an office",
+                  "price": ""
+                }
+              },
+              {
+                "id": "muhur-02-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:cradle",
+                  "title": "A naming day",
+                  "subtitle": "",
+                  "text": "The twelfth day, or the first one when everybody is awake.",
+                  "points": "",
+                  "button_label": "Find our date",
+                  "link": {
+                    "kind": "page",
+                    "page": "date",
+                    "url": null
+                  },
+                  "about": "A naming day",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "muhur-03",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How early to ask",
+              "text": "Halls fill up before the stars do.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "early"
+            },
+            "blocks": [
+              {
+                "id": "muhur-03-1",
+                "type": "entry",
+                "settings": {
+                  "date": "6 months before",
+                  "title": "Weddings",
+                  "text": "In some seasons there are only a few good days, and the whole city wants them.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "muhur-03-2",
+                "type": "entry",
+                "settings": {
+                  "date": "6 weeks before",
+                  "title": "A new home",
+                  "text": "So that the electrician can be told a date, and then told again.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "muhur-03-3",
+                "type": "entry",
+                "settings": {
+                  "date": "3 weeks before",
+                  "title": "Shops and offices",
+                  "text": "Invitations need a fortnight.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "muhur-03-4",
+                "type": "entry",
+                "settings": {
+                  "date": "The same day",
+                  "title": "A car, a first haircut, a journey",
+                  "text": "Call in the morning. We look while you wait.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "muhur-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What to send us",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "send"
+            },
+            "blocks": [
+              {
+                "id": "muhur-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For a wedding",
+                  "subtitle": "",
+                  "text": "Birth date, time and place of both, and the months you can manage.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "muhur-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For a home",
+                  "subtitle": "",
+                  "text": "Birth date of the person in whose name it is, and the town.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "muhur-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "For a baby",
+                  "subtitle": "",
+                  "text": "Only the date and time of birth. We do the rest.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "muhur-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Fees",
+              "text": "",
+              "columns": 3,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample fees. If the hall is not free on any of them, we look again at no charge.",
+              "background": "surface",
+              "anchor": "fees"
+            },
+            "blocks": [
+              {
+                "id": "muhur-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Big days",
+                  "name": "Wedding, three dates",
+                  "text": "With hours for every ritual",
+                  "price": "₹3,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "muhur-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Big days",
+                  "name": "Engagement and wedding",
+                  "text": "Both, so that they agree",
+                  "price": "₹4,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "muhur-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Home and work",
+                  "name": "New home",
+                  "text": "Two dates and the direction to enter from",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "muhur-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Home and work",
+                  "name": "Shop or office",
+                  "text": "Two dates",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "muhur-05-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Small days",
+                  "name": "Naming day",
+                  "text": "",
+                  "price": "₹700",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "muhur-05-6",
+                "type": "dish",
+                "settings": {
+                  "part": "Small days",
+                  "name": "Car, journey, haircut",
+                  "text": "On the phone",
+                  "price": "₹251",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "muhur-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "From worried families",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "muhur-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if the good date is a Monday?",
+                  "answer": "Then it is a Monday. Or we find the hour on Sunday that comes closest, and say honestly that it is second best."
+                }
+              },
+              {
+                "id": "muhur-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "The priest gave us another date",
+                  "answer": "Believe your priest. Almanacs differ from region to region."
+                }
+              },
+              {
+                "id": "muhur-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "What if we cannot move the date?",
+                  "answer": "Then we find the best hour in it. There is always one."
+                }
+              }
+            ]
+          },
+          {
+            "id": "muhur-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:garland",
+              "heading": "Save the date. First, find it",
+              "text": "Three dates in three days.",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "overlay": 35,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "date",
+        "title": "Ask for a date",
+        "seo_title": "Ask for a date | Muhurat",
+        "seo_description": "Tell us the occasion and the month.",
+        "sections": [
+          {
+            "id": "muhur-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for a date",
+              "text": "Put the birth details in the message, and any days that are impossible.",
+              "email": "hello@muhurat.example",
+              "phone": "+91 98765 43210",
+              "address": "Muhurat\nSayaji Road\nNashik 422001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Nashik+422001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "A wedding\nA new home\nA shop or an office\nA naming day\nA car or a journey\nSomething else",
+              "form_choice_label": "What is the occasion?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": true,
+              "form_date_label": "Around when?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Find us a date",
+              "success_text": "Congratulations! Three dates will reach you in three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "muhur-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Muhurat",
+        "seo_description": "A calendar maker’s shop.",
+        "sections": [
+          {
+            "id": "muhur-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:garland",
+              "heading": "We printed calendars first",
+              "body": "<p>The Kulkarni family (sample name) has printed a wall calendar in Nashik since 1962. People began to ring up and ask about the small print.</p><p>So we put in a second telephone.</p>",
+              "button_label": "Ask for a date",
+              "button_link": {
+                "kind": "page",
+                "page": "date",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "muhur-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What we believe",
+              "body": "<p>A good day helps. Good people help more.</p><p>No date is so bad that love cannot manage it.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Muhurat",
+        "description": "Good dates for big days. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf0",
+          "surface": "#ffe9bf",
+          "ink": "#3b0a14",
+          "accent": "#8f1230"
+        },
+        "heading_font": "libre-baskerville",
+        "body_font": "hind",
+        "base_size": 17,
+        "radius": 14,
+        "button": "rounded",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Occasions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#occasions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How early",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#early"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Fees",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#fees"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for a date",
+            "link": {
+              "kind": "page",
+              "page": "date",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Muhurat",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for a date",
+            "cta_link": {
+              "kind": "page",
+              "page": "date",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Muhurat",
+            "text": "Good dates for big days. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@muhurat.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Sayaji Road\nNashik 422001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, we need a date for a function",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Occasions",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#occasions"
+                },
+                "label_2": "What to send",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#send"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "page": {
+        "path": "assets/page-1600.webp",
+        "widths": {
+          "400": "assets/page-400.webp",
+          "800": "assets/page-800.webp",
+          "1200": "assets/page-1200.webp",
+          "1600": "assets/page-1600.webp"
+        },
+        "alt": "A tray of flowers made ready for a prayer",
+        "mime": "image/webp",
+        "name": "page.webp",
+        "bytes": 150970,
+        "width": 1600,
+        "height": 1400
+      },
+      "wedding": {
+        "path": "assets/wedding-1200.webp",
+        "widths": {
+          "400": "assets/wedding-400.webp",
+          "800": "assets/wedding-800.webp",
+          "1200": "assets/wedding-1200.webp"
+        },
+        "alt": "Hands with wedding henna",
+        "mime": "image/webp",
+        "name": "wedding.webp",
+        "bytes": 189940,
+        "width": 1200,
+        "height": 900
+      },
+      "home": {
+        "path": "assets/home-1200.webp",
+        "widths": {
+          "400": "assets/home-400.webp",
+          "800": "assets/home-800.webp",
+          "1200": "assets/home-1200.webp"
+        },
+        "alt": "A rangoli with lamps",
+        "mime": "image/webp",
+        "name": "home.webp",
+        "bytes": 58704,
+        "width": 1200,
+        "height": 900
+      },
+      "shop": {
+        "path": "assets/shop-1200.webp",
+        "widths": {
+          "400": "assets/shop-400.webp",
+          "800": "assets/shop-800.webp",
+          "1200": "assets/shop-1200.webp"
+        },
+        "alt": "Lamps and coloured powder on the ground",
+        "mime": "image/webp",
+        "name": "shop.webp",
+        "bytes": 117878,
+        "width": 1200,
+        "height": 900
+      },
+      "cradle": {
+        "path": "assets/cradle-1200.webp",
+        "widths": {
+          "400": "assets/cradle-400.webp",
+          "800": "assets/cradle-800.webp",
+          "1200": "assets/cradle-1200.webp"
+        },
+        "alt": "Parents holding a pair of very small shoes",
+        "mime": "image/webp",
+        "name": "cradle.webp",
+        "bytes": 122398,
+        "width": 1200,
+        "height": 900
+      },
+      "garland": {
+        "path": "assets/garland-1600.webp",
+        "widths": {
+          "400": "assets/garland-400.webp",
+          "800": "assets/garland-800.webp",
+          "1200": "assets/garland-1200.webp",
+          "1600": "assets/garland-1600.webp"
+        },
+        "alt": "Orange marigold petals",
+        "mime": "image/webp",
+        "name": "garland.webp",
+        "bytes": 90546,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

@@ -35,6 +35,7 @@ class StarterContentTest extends TestCase
         'frame-studio' => ['dynamic_website', 'projects'],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
+        'muhurat' => ['dynamic_website', null],
         'handloom-boutique' => ['ecommerce', 'products'],
         'noir-reserve' => ['ecommerce', 'products'],
         'swarna-jewels' => ['ecommerce', 'products'],
