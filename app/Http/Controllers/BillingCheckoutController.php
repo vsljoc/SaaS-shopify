@@ -50,7 +50,7 @@ final class BillingCheckoutController extends Controller
     {
         $workspace = $this->workspace($r);
         if ((int) $workspace->owner_id !== (int) $r->user()->id) {
-            return redirect()->route('billing.index', ['workspace' => $workspace->id])->with('status', 'Only the owner of '.$workspace->name.' can change its plan.');
+            return redirect()->route('billing.index', ['workspace' => $workspace->id])->with('status', 'Only '.$workspace->name.' can change this plan.');
         }
         $categories = $this->billing->categories($workspace->id);
         // What they have already comes first: a shop sees the plans for shops on top.
@@ -63,11 +63,11 @@ final class BillingCheckoutController extends Controller
         $own = $sub && $sub->price_minor !== null && ! $plans->contains('id', $sub->plan_id) ? $this->ownPlan($sub) : null;
         $shown = $own ? collect([$own])->concat($plans) : $plans;
         $asked = (string) $r->query('plan', '');
-        $chosen = $shown->firstWhere('id', $asked)?->id ?? ($sub && $sub->price_minor !== null ? $sub->plan_id : null) ?? $plans->firstWhere('highlighted', true)?->id ?? $plans->first()?->id;
+        $chosen = $shown->firstWhere('id', $asked)?->id ?? ($sub ? $shown->firstWhere('id', $sub->plan_id)?->id : null) ?? $plans->firstWhere('highlighted', true)?->id ?? $plans->first()?->id;
         $interval = in_array($r->query('interval'), ['monthly', 'annual'], true) ? $r->query('interval') : ($sub?->interval ?? 'monthly');
 
         return response()->view('billing.checkout', [
-            'workspace' => $workspace, 'workspaces' => $this->credits->workspaces($r->user())->where('owner_id', $r->user()->id)->values(),
+            'workspace' => $workspace,
             'plans' => $shown, 'chosen' => $chosen, 'interval' => $interval, 'sub' => $sub,
             'works' => $works = $this->works($shown), 'free' => $this->free($works),
             'addons' => $this->shelf($workspace->id, $categories, $sub)->each(function (object $a) use ($r): void {

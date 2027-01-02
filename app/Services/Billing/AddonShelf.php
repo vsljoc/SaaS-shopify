@@ -33,7 +33,7 @@ final class AddonShelf
     public function toDo(): Collection
     {
         return $this->db()->table('billing_workspace_addons as h')->join('workspaces as w', 'w.id', '=', 'h.workspace_id')->join('users as u', 'u.id', '=', 'w.owner_id')
-            ->whereNull('h.feature_key')->whereNull('h.done_at')->orderBy('h.created_at')->limit(100)->get(['h.id', 'h.name', 'h.quantity', 'h.repeats', 'h.created_at', 'w.name as workspace', 'u.name as buyer', 'u.email']);
+            ->whereNull('h.feature_key')->whereNull('h.done_at')->orderBy('h.created_at')->limit(100)->get(['h.id', 'h.name', 'h.quantity', 'h.repeats', 'h.created_at', 'u.name as buyer', 'u.email']);
     }
 
     public function done(string $held): bool

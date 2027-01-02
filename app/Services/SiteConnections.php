@@ -47,13 +47,13 @@ final class SiteConnections
             ->filter(fn (Tenant $site) => $user->can('manage', $site))->values();
     }
 
-    /** Booking pages of every workspace this person manages, with their workspace's name. */
+    /** Booking pages this person manages, with the name of whose they are when it is somebody else. */
     public function pages(User $user): Collection
     {
         $workspaces = collect($this->access->workspaces($user))->filter(fn ($w) => $this->access->canManage($user, $w))->keyBy('id');
 
         return BookingPage::query()->whereIn('workspace_id', $workspaces->keys())->orderBy('title')->get()
-            ->each(fn (BookingPage $p) => $p->setAttribute('workspace_name', $workspaces[$p->workspace_id]->name));
+            ->each(fn (BookingPage $p) => $p->setAttribute('workspace_name', (int) $workspaces[$p->workspace_id]->owner_id === (int) $user->getKey() ? '' : $workspaces[$p->workspace_id]->name));
     }
 
     // ---- Booking pages on a site --------------------------------------------------------------

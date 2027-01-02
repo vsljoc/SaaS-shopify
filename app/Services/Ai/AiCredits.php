@@ -50,7 +50,7 @@ class AiCredits
             });
         }
 
-        return $q->orderBy('name')->get();
+        return app(Accounts::class)->named($q->orderBy('created_at')->orderBy('id')->get());
     }
 
     public function workspace(User $user, ?string $id = null): object
@@ -67,7 +67,7 @@ class AiCredits
         $own = $accounts->find((int) $user->id);
         $helps = $own === null && ! $user->isSuperAdmin() && $accounts->owned((int) $user->id)->isEmpty() ? $this->workspaces($user)->first() : null;
 
-        return $own ?? $helps ?? $accounts->of($user);
+        return $accounts->named(collect([$own ?? $helps ?? $accounts->of($user)]))->first();
     }
 
     public function account(string $workspace): object

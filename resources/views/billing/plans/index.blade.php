@@ -33,7 +33,7 @@
 <section class="sheet cal-sheet" id="to-do" aria-labelledby="todo-h">
     <h2 id="todo-h">To do for customers</h2>
     @foreach ($todo as $job)
-    <div class="cal-row"><div class="cal-row__what"><strong>{{ $job->quantity > 1 ? $job->quantity.' × ' : '' }}{{ $job->name }}</strong><span class="hint">{{ $job->workspace }}, {{ $job->buyer }} (<a class="link" href="mailto:{{ $job->email }}">{{ $job->email }}</a>), paid {{ Carbon::parse($job->created_at)->format('j M Y') }}</span></div>
+    <div class="cal-row"><div class="cal-row__what"><strong>{{ $job->quantity > 1 ? $job->quantity.' × ' : '' }}{{ $job->name }}</strong><span class="hint">{{ $job->buyer }} (<a class="link" href="mailto:{{ $job->email }}">{{ $job->email }}</a>), paid {{ Carbon::parse($job->created_at)->format('j M Y') }}</span></div>
         <form method="POST" action="{{ route('platform.plans.done', $job->id) }}">@csrf @method('PATCH')<button class="btn btn--secondary btn--sm">Mark as done</button></form></div>
     @endforeach
 </section>

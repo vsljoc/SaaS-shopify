@@ -22,7 +22,7 @@
             <legend class="label">Booking pages of this site</legend>
             @foreach ($pages as $p)
                 <label class="check"><input type="checkbox" name="pages[]" value="{{ $p->id }}" @checked(in_array((int) $p->id, $chosen, true))> <span>{{ $p->title }}
-                    <span class="hint">{{ $p->workspace_name ? '· '.$p->workspace_name : '· connected by a colleague' }}{{ $p->is_active ? '' : ' · off' }}</span></span></label>
+                    <span class="hint">{{ $p->workspace_name === null ? '· connected by a colleague' : ($p->workspace_name === '' ? '' : '· '.$p->workspace_name) }}{{ $p->is_active ? '' : ' · off' }}</span></span></label>
             @endforeach
             <span class="hint">The Booking section lists the meeting types of the ticked pages. Add it to any page under Design.</span>
         </fieldset>

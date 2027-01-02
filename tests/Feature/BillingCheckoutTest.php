@@ -252,4 +252,17 @@ final class BillingCheckoutTest extends TestCase
         $this->buy($this->basic, addons: [$quiet => 1])->assertOk();
         $this->assertTrue($gone());
     }
+
+    public function test_nobody_chooses_among_old_workspaces_and_their_names_are_not_shown(): void
+    {
+        DB::table('workspaces')->where('id', $this->workspace->id)->update(['name' => 'Old shop workspace']);
+        $second = (string) \Illuminate\Support\Str::uuid();
+        DB::table('workspaces')->insert(['id' => $second, 'owner_id' => $this->owner->id, 'name' => 'Second workspace', 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('workspace_memberships')->insert(['workspace_id' => $second, 'user_id' => $this->owner->id, 'role' => 'owner', 'created_at' => now(), 'updated_at' => now()]);
+        foreach ([$this->owner, \App\Models\User::query()->where('role', 'super_admin')->firstOrFail()] as $person) {
+            foreach (['billing.index', 'billing.checkout', 'ai.usage', 'ai.assistants.index'] as $screen) {
+                $this->actingAs($person)->get(route($screen))->assertOk()->assertDontSee('account-switch', false)->assertDontSee('data-site', false)->assertDontSee('Old shop')->assertDontSee('Second workspace');
+            }
+        }
+    }
 }

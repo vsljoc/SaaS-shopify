@@ -133,7 +133,7 @@
 @if ($d?->verified_at && ! $ownSite)<p><label><input type="checkbox" name="enabled" value="1" data-say="On" @checked($d->enabled)> On. With a new address it has to be off until that address is checked</label></p>
 @else<div class="alert alert--info" role="note">It stays off until the website is checked. After saving, “Check website” shows the DNS record to add.</div>@endif
 </div>
-<p><label><input type="checkbox" name="consent" value="1" data-say="Questions may go to the AI provider" data-miss="Tick this, or the AI cannot answer" required> Visitor questions and matching published knowledge may be sent to the AI provider, and are paid with the credits of this workspace within these limits.</label></p>
+<p><label><input type="checkbox" name="consent" value="1" data-say="Questions may go to the AI provider" data-miss="Tick this, or the AI cannot answer" required> Visitor questions and matching published knowledge may be sent to the AI provider, and are paid with your AI credits within these limits.</label></p>
 </div>
 <div class="form-actions"><button class="btn">Save chatbot</button></div>
 </form>

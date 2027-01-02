@@ -53,7 +53,7 @@ final class BillingController extends Controller
         $ai = $this->credits->account($workspace->id);
 
         return response()->view('billing.index', [
-            'workspace' => $workspace, 'workspaces' => $this->credits->workspaces($r->user()), 'owner' => $owner,
+            'workspace' => $workspace, 'owner' => $owner,
             'sub' => $sub, 'plan' => $plan, 'addons' => $sub ? $this->addons->held($workspace->id) : collect(), 'next' => $sub ? $this->billing->nextPrice($sub) : null,
             'usage' => $this->usage->rows($workspace->id, $sub?->plan_id),
             'account' => $account, 'spendable' => $spendable,

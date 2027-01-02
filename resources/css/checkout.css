@@ -16,9 +16,7 @@
 .co-main { display: grid; gap: 20px; min-width: 0; align-content: start; }
 .co-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .co h1, .co-done h1, .pay-empty h1 { font: 650 clamp(26px, 4vw, 34px)/1.15 var(--font-ui); letter-spacing: -.02em; }
-.co-head p, .co-site { color: var(--muted); font-size: 17px; }
-.co-site { display: inline-flex; align-items: center; gap: 8px; }
-.co-site .select { width: auto; max-width: 260px; min-height: 40px; padding-block: 6px; }
+.co-head p { color: var(--muted); font-size: 17px; }
 
 /* Monthly or yearly */
 .co-when { display: inline-flex; justify-self: start; }

@@ -8,7 +8,7 @@
 <section class="co-done">
     <span class="co-done__mark"><x-icon name="check" /></span>
     <h1>{{ $invoice->kind === 'addon' ? 'Your add-ons are on' : $plan.' is on' }}</h1>
-    <p>For {{ $workspace->name }}, from now on.@if ($sub) {{ $sub->auto_renew ? 'It renews on' : 'It ends on' }} {{ Carbon::parse($sub->period_ends_at)->format('j M Y') }}.@endif</p>
+    <p>For everything you make here, from now on.@if ($sub) {{ $sub->auto_renew ? 'It renews on' : 'It ends on' }} {{ Carbon::parse($sub->period_ends_at)->format('j M Y') }}.@endif</p>
     <ul role="list" class="co-lines">
         @foreach ($lines as $line)<li><span>{{ $line['quantity'] > 1 ? $line['quantity'].' × ' : '' }}{{ $line['name'] }}</span><b>{{ Money::format($line['amount']) }}</b></li>@endforeach
         @if ($invoice->credit_minor > 0)<li class="is-less"><span>Unused time of your old plan</span><b>−{{ Money::format($invoice->credit_minor) }}</b></li>@endif

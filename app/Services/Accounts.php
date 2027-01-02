@@ -66,6 +66,22 @@ final class Accounts
         });
     }
 
+    /**
+     * Gives accounts the name people know them by: the name of the person. The old name of a workspace was the name of a
+     * site, or "… workspace", and is not shown anywhere any more.
+     *
+     * @param  Collection<int, object>  $accounts
+     * @return Collection<int, object>
+     */
+    public function named(Collection $accounts): Collection
+    {
+        $names = $this->db()->table('users')->whereIn('id', $accounts->pluck('owner_id')->unique()->all())->pluck('name', 'id');
+
+        return $accounts->each(static function (object $a) use ($names): void {
+            $a->name = (string) ($names[$a->owner_id] ?? $a->name);
+        })->sortBy(static fn (object $a): string => mb_strtolower($a->name))->values();
+    }
+
     /** What would become the account, without writing anything: one with a plan first, then one in use, then the oldest. */
     public function choose(int $userId): ?object
     {

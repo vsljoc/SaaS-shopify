@@ -179,7 +179,7 @@
         </div>
         <div class="cal-feed-apps">
             <a class="btn btn--ghost" href="https://calendar.google.com/calendar/r?cid={{ urlencode($webcal) }}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
-            <a class="btn btn--ghost" href="https://outlook.live.com/calendar/0/addfromweb?url={{ urlencode($feed['url']) }}&amp;name={{ urlencode($workspace->name.' bookings') }}" target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+            <a class="btn btn--ghost" href="https://outlook.live.com/calendar/0/addfromweb?url={{ urlencode($feed['url']) }}&amp;name={{ urlencode(config('platform.name').' bookings') }}" target="_blank" rel="noopener noreferrer">Add to Outlook</a>
             <a class="btn btn--ghost" href="{{ $webcal }}">Add to Apple Calendar</a>
         </div>
         <p class="hint">{{ $feed['used'] ? 'Last fetched by a calendar app '.\Illuminate\Support\Carbon::parse($feed['used'])->diffForHumans().'.' : 'Not fetched by a calendar app yet.' }}</p>

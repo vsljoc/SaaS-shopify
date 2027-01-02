@@ -555,4 +555,4 @@ Not tried yet, because it needs accounts, keys or the server: a real payment wit
 
 ## One account per person, Connect and setups (2027-01-02)
 
-Written on `vishal`, not pushed. To put it live: back up the database, `php artisan migrate`, look at `php artisan accounts:report` and `php artisan accounts:merge` (a trial), then in maintenance mode `php artisan accounts:merge --really`. Undo per person with `--undo`. Until the move has run, people with several old workspaces can still switch between them.
+Written on `vishal`, not pushed. To put it live: back up the database, `php artisan migrate`, look at `php artisan accounts:report` and `php artisan accounts:merge` (a trial), then in maintenance mode `php artisan accounts:merge --really`. Undo per person with `--undo`. Since 2027-01-02 the release runs it by itself, and no screen offers a choice among one’s own places any more.

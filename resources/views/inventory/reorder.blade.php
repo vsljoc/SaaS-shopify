@@ -104,7 +104,7 @@
 @endif
 @include('inventory.partials.pages', ['rows' => $rows])
 
-<section class="sheet cal-sheet inv-times" id="times" data-job="Delivery times" data-job-note="For the products of {{ $workspace->name }}" data-then="Every date on this page changes with it|Products with their own delivery time keep it" @if ($errors->hasAny(['lead_days', 'cover_days'])) data-job-open @endif>
+<section class="sheet cal-sheet inv-times" id="times" data-job="Delivery times" data-job-note="For all your products" data-then="Every date on this page changes with it|Products with their own delivery time keep it" @if ($errors->hasAny(['lead_days', 'cover_days'])) data-job-open @endif>
     <h2 data-job-hide>Delivery times</h2>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.reorder.times', ['workspace' => $workspace->id]) }}">@csrf @method('PUT')
         <div class="field"><label class="label" for="re-lead">Days until new stock arrives</label><input class="input" id="re-lead" name="lead_days" type="number" min="1" max="{{ ReorderReport::MAX_DAYS }}" inputmode="numeric" value="{{ old('lead_days', $times['lead_days']) }}" required data-miss="How many days does a delivery take?" data-warn-over="90" data-warn="That is more than three months. Most products would have to be ordered now."><p class="hint">From the day you order until you can sell it. A product that takes longer can have its own number on its page.</p></div>

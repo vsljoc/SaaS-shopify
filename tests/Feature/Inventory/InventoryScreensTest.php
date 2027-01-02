@@ -137,7 +137,7 @@ final class InventoryScreensTest extends InventoryTestCase
         $friend = $this->user('Fay', 'fay@example.test');
         $other = $this->workspaceFor($friend, 'Fay Shop');
         $this->member($this->owner, $other->id, 'admin');
-        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertSee('id="account-switch"', false)->assertSee('Fay Shop')->assertDontSee('>Alpha<', false);
+        $this->get('/inventory')->assertOk()->assertSee('Product MUG')->assertSee('id="account-switch"', false)->assertSee('>Fay<', false)->assertDontSee('Fay Shop')->assertDontSee('>Alpha<', false);
         $this->get('/inventory?workspace='.$other->id)->assertOk()->assertDontSee('Product MUG');
         $this->get('/inventory?workspace='.$first->id)->assertOk();
         $this->get('/inventory?workspace=1%27')->assertSessionHasErrors('workspace');

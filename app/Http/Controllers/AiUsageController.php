@@ -34,7 +34,7 @@ class AiUsageController extends Controller
     {
         [$w, $a] = $this->context($r);
 
-        return response()->json(['workspace_id' => $w->id, 'workspace' => $w->name,
+        return response()->json(['workspace_id' => $w->id,
             'available' => AiCredits::display((int) $a->balance - (int) $a->reserved),
             'reserved' => AiCredits::display((int) $a->reserved), 'updated_at' => now()->toIso8601String(),
             'history_url' => route('ai.usage', ['workspace' => $w->id]),

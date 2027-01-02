@@ -178,16 +178,18 @@ final class ShopifyAppTest extends InventoryTestCase
         $this->get($link)->assertRedirect(route('inventory.shopify.connect'));
     }
 
-    public function test_who_has_several_inventories_chooses_one(): void
+    public function test_who_also_helps_somebody_else_says_whose_stock_it_is(): void
     {
         $this->app();
-        $second = $this->workspaceFor($this->owner, 'Second');
+        $friend = $this->user('Fay', 'fay@example.test');
+        $second = $this->workspaceFor($friend, 'Second');
+        $this->member($this->owner, $second->id, 'admin');
         foreach ([$this->workspace->id, $second->id] as $id) {
             $this->channel('amazon', ['workspace_id' => $id]);
         }
         $this->actingAs($this->owner);
         $this->install()->assertRedirect(route('inventory.shopify.connect'));
-        $this->get(route('inventory.shopify.connect'))->assertOk()->assertSee('Where does asha.myshopify.com belong?')->assertSee('Second');
+        $this->get(route('inventory.shopify.connect'))->assertOk()->assertSee('Where does asha.myshopify.com belong?')->assertSee('Fay')->assertSee('Yours')->assertDontSee('Second');
         $eve = $this->user('Eve', 'eve@example.test');
         $hers = $this->workspaceFor($eve, 'Eve');
         $this->get(route('inventory.shopify.connect', ['workspace' => $hers->id]))->assertNotFound();

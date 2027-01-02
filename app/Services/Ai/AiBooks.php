@@ -59,8 +59,8 @@ final class AiBooks
     {
         $sums = $this->db()->table('ai_ledger')->groupBy('account_id')->selectRaw('account_id, sum(delta) as total');
 
-        return $this->db()->table('ai_accounts as a')->join('workspaces as w', 'w.id', '=', 'a.workspace_id')->leftJoinSub($sums, 's', 's.account_id', '=', 'a.id')
-            ->whereRaw('a.balance <> coalesce(s.total, 0)')->limit(50)->get(['w.name', 'a.balance', 's.total']);
+        return $this->db()->table('ai_accounts as a')->join('workspaces as w', 'w.id', '=', 'a.workspace_id')->join('users as u', 'u.id', '=', 'w.owner_id')->leftJoinSub($sums, 's', 's.account_id', '=', 'a.id')
+            ->whereRaw('a.balance <> coalesce(s.total, 0)')->limit(50)->get(['u.name', 'a.balance', 's.total']);
     }
 
     /** Answers whose price is not the one in the history. */

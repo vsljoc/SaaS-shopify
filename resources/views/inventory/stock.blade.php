@@ -83,7 +83,7 @@
 </section>
 @endif
 
-<section class="sheet cal-sheet" id="new-item" data-job="Add a product" data-job-note="By hand, to the stock of {{ $workspace->name }}" data-then="It joins your stock|Listings with the same SKU link themselves" @if ($errors->hasAny(['name', 'sku', 'on_hand'])) data-job-open @endif>
+<section class="sheet cal-sheet" id="new-item" data-job="Add a product" data-job-note="By hand, to your stock" data-then="It joins your stock|Listings with the same SKU link themselves" @if ($errors->hasAny(['name', 'sku', 'on_hand'])) data-job-open @endif>
     <h2 data-job-hide>Add a product by hand</h2>
     <form class="inv-form inv-cost" method="POST" action="{{ route('inventory.items.store', ['workspace' => $workspace->id]) }}">@csrf
         @include('inventory.partials.product-fields', ['item' => null, 'prefix' => 'new'])

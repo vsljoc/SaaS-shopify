@@ -19,7 +19,7 @@
           const data = await response.json();
           value.textContent = data.available;
           link.href = data.history_url;
-          link.title = data.workspace + ' · ' + data.reserved + ' reserved · View usage';
+          link.title = data.reserved + ' reserved · View usage';
           link.dataset.state = 'ready';
         } catch (_) {
           if (value.textContent === '…') value.textContent = 'Unavailable';

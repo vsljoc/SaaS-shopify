@@ -76,7 +76,7 @@
             'note' => ['note', 'Release note'],
             'release' => ['release-h', 'Release'],
             'visible' => ['gallery-h', 'Gallery'],
-            'workspace' => ['release-h', 'Workspace'],
+            'workspace' => ['release-h', 'Draft site'],
             'name' => ['name', 'Name'],
             'description' => ['description', 'Description'],
             'sort_order' => ['sort_order', 'Order in the gallery'],
@@ -149,7 +149,7 @@
         <section class="settings__row" aria-labelledby="release-h">
             <div class="settings__label">
                 <h2 id="release-h" tabindex="-1">Release</h2>
-                <p>A release copies the workspace's published pages, header, footer, menus, theme and pictures into a new version. New sites start from the latest version; sites already made keep their pages.</p>
+                <p>A release copies the draft site's published pages, header, footer, menus, theme and pictures into a new version. New sites start from the latest version; sites already made keep their pages.</p>
             </div>
             <div class="settings__panel tc-release">
                 @if ($workspace === null)
@@ -174,7 +174,7 @@
                             <span class="badge badge--bad">Setup failed</span><span>The draft site {{ $workspace['host'] }} could not be set up.</span><a href="{{ route('sites.provisioning', $workspace['id']) }}">See what happened</a>
                         @elseif ($workspace['has_published'] ?? false)
                             <span class="badge badge--ok">Published</span>
-                            <span>@if ($when($workspace['published_at'] ?? null))Workspace last published {{ $when($workspace['published_at']) }}@else Workspace published @endif</span>
+                            <span>@if ($when($workspace['published_at'] ?? null))Draft site last published {{ $when($workspace['published_at']) }}@else Draft site published @endif</span>
                             <a href="{{ $workspace['url'] }}" target="_blank" rel="noopener">{{ $workspace['host'] }}<span class="sr-only"> (opens in a new tab)</span></a>
                         @else
                             <span class="badge badge--warn">Not published</span><span>Nothing published in the draft site yet</span>

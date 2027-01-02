@@ -52,15 +52,18 @@ final class InventoryAccess
     }
 
     /**
-     * What the switcher offers: other inventories in use, and those of other people this person helps. A person's own
-     * unused workspaces are left out, because the point is one stock for all their stores.
+     * What can be chosen: this person's own stock, when they have one, and that of other people they help. Nobody chooses
+     * among their own: there is one stock for all their stores.
      */
     public function choices(User $user, object $current): Collection
     {
         $mine = $this->manageable($user);
         $used = $this->used($mine->pluck('id')->all());
 
-        return $mine->filter(static fn (object $w): bool => $w->id === $current->id || $used->has($w->id) || (! $user->isSuperAdmin() && (int) $w->owner_id !== (int) $user->id))->values();
+        $me = (int) $user->id;
+        $own = (int) $current->owner_id === $me ? $current : $mine->filter(static fn (object $w): bool => (int) $w->owner_id === $me && $used->has($w->id))->sortByDesc(static fn (object $w): bool => (int) $w->account_user_id === $me)->first();
+
+        return $mine->filter(static fn (object $w): bool => $w->id === $current->id || $w->id === $own?->id || (! $user->isSuperAdmin() && (int) $w->owner_id !== $me))->values();
     }
 
     private function manageable(User $user): Collection

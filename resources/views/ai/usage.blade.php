@@ -2,7 +2,7 @@
 @section('title', 'AI credits & usage')
 @section('content')
 @php($credit = fn ($value) => \App\Services\Ai\AiCredits::display((int) $value))
-<div class="page-head"><div><h1>AI credits &amp; usage</h1><p>What {{ $workspace->name }} has left, and what used it.</p></div><a class="btn" href="#buy">Buy AI credits</a></div>
+<div class="page-head"><div><h1>AI credits &amp; usage</h1><p>What is left, and what used it.</p></div><a class="btn" href="#buy">Buy AI credits</a></div>
 @if($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 <section class="sheet ai-settings">
     <x-account-switch :accounts="$workspaces" :current="$workspace" />
@@ -12,7 +12,7 @@
 </section>
 @php($owns = (int) $workspace->owner_id === (int) auth()->id())
 @php($rupees = intdiv($spendable, 100))
-<section class="sheet" id="buy" data-job="Buy AI credits" data-job-note="For {{ $workspace->name }}, paid from your wallet" data-then="The amount leaves your wallet now|The credits are there straight away and do not run out" data-final @if ($errors->has('purchase')) data-job-open @endif>
+<section class="sheet" id="buy" data-job="Buy AI credits" data-job-note="Paid from your wallet" data-then="The amount leaves your wallet now|The credits are there straight away and do not run out" data-final @if ($errors->has('purchase')) data-job-open @endif>
     <h2 data-job-hide>Buy AI credits</h2>
     @if ($owns && ($purchase['enabled'] ?? false))
     @if ($rupees < 1)<x-needs :items="[['ok' => false, 'text' => 'Your wallet has nothing to spend.', 'fix' => ['Add money', route('wallet.index').'#add-money']]]" />@endif

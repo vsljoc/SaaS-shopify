@@ -8,7 +8,6 @@
     // Months you do not pay when you pay for a year, when that is the same for every plan.
     $gifts = $plans->filter(fn ($p) => ($p->prices['monthly'] ?? 0) > 0 && isset($p->prices['annual']))->map(fn ($p) => intdiv(12 * $p->prices['monthly'] - $p->prices['annual'], $p->prices['monthly']))->unique();
     $gift = $gifts->count() === 1 && $gifts->first() > 0 ? $gifts->first() : null;
-    $unnamed = (string) request()->query('workspace') === '' && $workspaces->count() > 1;
 @endphp
 @push('head')
 <link rel="preconnect" href="https://checkout.razorpay.com">
@@ -27,11 +26,7 @@
     <div class="co-main">
         <div class="co-head">
             <h1>{{ $mine ? 'Change your plan' : 'Choose your plan' }}</h1>
-            @if ($workspaces->count() > 1)
-                <label class="co-site"><span>for</span><select class="select" data-site aria-label="Site">@foreach ($workspaces as $w)<option value="{{ route('billing.checkout', ['workspace' => $w->id]) }}" @selected($w->id === $workspace->id)>{{ $w->name }}</option>@endforeach</select></label>
-            @else
-                <p>For everything you make here</p>
-            @endif
+            <p>For everything you make here</p>
         </div>
 
         <fieldset class="co-when"><legend class="sr-only">How often you pay</legend>

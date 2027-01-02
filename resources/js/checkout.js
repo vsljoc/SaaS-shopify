@@ -133,7 +133,6 @@ if (form) {
     fail('');
     show();
   });
-  $('[data-site]')?.addEventListener('change', (e) => { window.location.href = e.target.value; });
 
   /* ---------- Paying ---------- */
   let script = null;

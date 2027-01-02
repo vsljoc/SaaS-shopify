@@ -86,7 +86,7 @@ final class CalendarFeedController extends Controller
             $this->db()->table('cal_calendar_feeds')->where('id', $feed->id)->update(['last_used_at' => now()]);
         }
 
-        return response(Ics::calendar('PUBLISH', $events, $workspace->name.' bookings'), 200, [
+        return response(Ics::calendar('PUBLISH', $events, config('platform.name').' bookings'), 200, [
             'Content-Type' => Ics::MIME,
             'Content-Disposition' => 'inline; filename="bookings.ics"',
             'Cache-Control' => 'private, max-age=300',

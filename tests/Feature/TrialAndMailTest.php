@@ -95,6 +95,9 @@ final class TrialAndMailTest extends TestCase
         $this->assertSame(1024 ** 3, app(PlanLimits::class)->limit($this->workspace->id, 'storage.media_bytes'));
         $this->assertSame(50000000, (int) DB::table('ai_credit_grants')->where('source', 'like', 'trial:%')->value('remaining'));
         $this->get(route('billing.index'))->assertOk()->assertSee('This is your free trial');
+        // Going on to pay starts from the plan they are trying, not from the recommended one.
+        DB::table('billing_plans')->where('id', $this->basic)->update(['highlighted' => true]);
+        $this->get(route('billing.checkout'))->assertOk()->assertViewHas('chosen', $this->pro);
         $this->tryIt()->assertSessionHasErrors('plan');
 
         // Nothing renews and nothing is taken. Afterwards there is no second one, also not with a new account for the same address.

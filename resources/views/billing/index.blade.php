@@ -3,7 +3,6 @@
 @section('content')
 @php($money = fn (int $m) => \App\Services\Billing\WalletBilling::money($m))
 <div class="page-head"><div><h1>Billing &amp; plan</h1><p>Your plan, what it includes, what you use, and every charge in one place.</p></div>
-<x-account-switch :accounts="$workspaces" :current="$workspace" />
 </div>
 @if ($errors->any())<div class="alert alert--bad" role="alert">{{ $errors->first() }}</div>@endif
 

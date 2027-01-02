@@ -117,7 +117,7 @@ final class SiteConnectionsTest extends CalendarTestCase
     {
         $second = $this->page('team', 'Book the team');
         $url = '/sites/'.$this->kora->id.'/booking-chat';
-        $this->get($url)->assertOk()->assertSee('Book Asha')->assertSee('Asha Consulting')->assertSee('No chatbot on this site');
+        $this->get($url)->assertOk()->assertSee('Book Asha')->assertDontSee('Asha Consulting')->assertSee('No chatbot on this site');
         $this->put($url, ['pages' => [$this->page->id, $second->id], 'button_page' => $second->id, 'button_label' => 'Reserve', 'button_side' => 'right'])->assertSessionHasNoErrors();
         $this->assertSame(['url' => 'http://localhost/book/team?site=kora', 'label' => 'Reserve', 'side' => 'right'], $this->connections->widgets($this->kora)['button']);
         $this->put($url, ['pages' => [$this->page->id], 'button_page' => $second->id, 'button_side' => 'right'])->assertSessionHasErrors('button_page');
