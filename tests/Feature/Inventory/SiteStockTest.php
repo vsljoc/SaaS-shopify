@@ -630,7 +630,11 @@ final class SiteStockTest extends TestCase
         $this->app->instance('queue', $manager);
         config(['queue.default' => 'database']);
         $this->buy($store, ['MUG' => 2]);
-        $this->assertSame(1, DB::table('jobs')->count());
+        // The sale itself, and the notification about the new order.
+        $jobs = DB::table('jobs')->pluck('payload')->map(fn (string $p): string => class_basename(json_decode($p, true)['displayName']));
+        $this->assertCount(2, $jobs);
+        $this->assertContains('TellPeople', $jobs->all());
+        $this->assertSame(1, DB::table('jobs')->distinct()->count('queue'));
         $this->assertSame(0, Artisan::call('queue:work', ['connection' => 'provisioning', '--queue' => DB::table('jobs')->value('queue'), '--stop-when-empty' => true, '--sleep' => 0]), Artisan::output());
         $this->assertSame([0, 0], [DB::table('jobs')->count(), DB::table('failed_jobs')->count()]);
         $this->assertSame(8, $this->item('MUG')->on_hand);
