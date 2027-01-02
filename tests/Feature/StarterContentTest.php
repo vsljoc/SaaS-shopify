@@ -47,6 +47,7 @@ class StarterContentTest extends TestCase
         'canvas-portraits' => ['ecommerce', 'products'],
         'angara' => ['dynamic_website', null],
         'devdaar' => ['dynamic_website', null],
+        'aangan' => ['dynamic_website', 'projects'],
         'ek-panna' => ['dynamic_website', 'projects'],
         'mitti-and-me' => ['ecommerce', 'products'],
         'chaukhat' => ['dynamic_website', null],

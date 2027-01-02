@@ -1,0 +1,749 @@
+{
+  "format": 1,
+  "key": "aangan",
+  "kind": "dynamic_website",
+  "name": "Aangan",
+  "description": "A vastu architect’s own portfolio in limewash, teal and brick: her name in large letters, homes with their own pages, what was moved and why, a talk, and a form with your floor plan.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#f7f3ea",
+    "surface": "#e6dfcf",
+    "ink": "#20312f",
+    "accent": "#9a4424"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 55,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Ira Joshi | Architect, vastu",
+        "seo_description": "Homes, how I work and a form for your plan.",
+        "sections": [
+          {
+            "id": "aanga-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ira Joshi draws houses that face the right way",
+              "text": "Architect first. Vastu where it helps. Fourteen years of doors, courtyards and arguments about kitchens.",
+              "image": "asset:yellow",
+              "layout": "split",
+              "button_label": "See the homes",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#homes"
+              },
+              "button2_label": "Send a plan",
+              "button2_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "aanga-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Homes",
+              "text": "What was moved, what was left, what it cost.",
+              "limit": 6,
+              "layout": "horizontal",
+              "card_icon": "arrow",
+              "cue_label": "See the home",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "homes"
+            },
+            "blocks": []
+          },
+          {
+            "id": "aanga-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:white",
+              "heading": "The courtyard is the whole idea",
+              "body": "<p>Aangan means courtyard. Light from above, a place to sit, and everybody passes through it.</p><p>If a flat has none, I look for what could be one. It is often the corridor.</p>",
+              "button_label": "How I work",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#how"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#20312f"
+              },
+              "text": {
+                "color": "#f7f3ea",
+                "heading": "#f7f3ea",
+                "accent": "#e9a27f"
+              }
+            }
+          },
+          {
+            "id": "aanga-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How I work",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "aanga-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "First",
+                  "title": "You send the plan",
+                  "text": "A photo of the builder’s drawing will do.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "aanga-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Second",
+                  "title": "I come and sit",
+                  "text": "For two hours, without a tape measure.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "aanga-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Third",
+                  "title": "Two drawings",
+                  "text": "One that is ideal, one that you can afford.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "aanga-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Last",
+                  "title": "The mason and I talk",
+                  "text": "So that you do not have to.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "aanga-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the homes",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "aanga-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "She moved one door and my mother stopped complaining.",
+                  "name": "Sample client",
+                  "role": "Bhopal",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "aanga-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She told us not to build. We thanked her later.",
+                  "name": "Sample client",
+                  "role": "Pachmarhi",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "aanga-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "aanga-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Are you an architect or a vastu consultant?",
+                  "answer": "A registered architect who has read the old books and disagrees with some of them."
+                }
+              },
+              {
+                "id": "aanga-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Will you ask me to break things?",
+                  "answer": "Rarely. Breaking is expensive and dusty."
+                }
+              },
+              {
+                "id": "aanga-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you work outside Madhya Pradesh?",
+                  "answer": "On drawings, yes. In person, if there is a train."
+                }
+              }
+            ]
+          },
+          {
+            "id": "aanga-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:door",
+              "heading": "Send me the plan you are unsure about",
+              "text": "I will tell you the one thing I would move.",
+              "button_label": "Send a plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "plan",
+        "title": "Send a plan",
+        "seo_title": "Send a plan | Ira Joshi",
+        "seo_description": "Attach a photo of your floor plan.",
+        "sections": [
+          {
+            "id": "aanga-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Send a plan",
+              "text": "A photo of it is enough. Tell me who lives there.",
+              "email": "hello@aangan.example",
+              "phone": "+91 98765 43210",
+              "address": "Ira Joshi\nOld Town\nBhopal 462001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bhopal+462001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A flat I am buying\nA house to be built\nA home I live in\nA school or an office",
+              "form_choice_label": "What is it?",
+              "form_choices2": "Under 800 sq ft\n800 to 2,000 sq ft\nLarger",
+              "form_choice2_label": "How large?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "A photo of the plan",
+              "submit_label": "Send the plan",
+              "success_text": "Thank you. I will look at it with a pencil and write within four days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Ira Joshi",
+        "seo_description": "Grew up in a house with a well in the middle.",
+        "sections": [
+          {
+            "id": "aanga-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:draw",
+              "heading": "There was a well in the middle",
+              "body": "<p>I grew up in a house where you could not sulk, because every room opened to the same courtyard (this is a sample story).</p><p>I have been trying to draw that house since.</p>",
+              "button_label": "Send a plan",
+              "button_link": {
+                "kind": "page",
+                "page": "plan",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "aanga-10",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "I say no to",
+              "body": "<p>Mirrors sold as medicine.</p><p>Plans that forget the person who cooks.</p><p>Anything that blocks a fire exit.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Ira Joshi",
+        "description": "Names, numbers and press mentions on this page are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#f7f3ea",
+          "surface": "#e6dfcf",
+          "ink": "#20312f",
+          "accent": "#9a4424"
+        },
+        "heading_font": "instrument-serif",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Homes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#homes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How I work",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Send a plan",
+            "link": {
+              "kind": "page",
+              "page": "plan",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Ira Joshi",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Send a plan",
+            "cta_link": {
+              "kind": "page",
+              "page": "plan",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Ira Joshi",
+            "text": "Names, numbers and press mentions on this page are samples.",
+            "email": "hello@aangan.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Old Town\nBhopal 462001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a floor plan to show you",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Homes",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#homes"
+                },
+                "label_2": "How I work",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#how"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "yellow": {
+        "path": "assets/yellow-1600.webp",
+        "widths": {
+          "400": "assets/yellow-400.webp",
+          "800": "assets/yellow-800.webp",
+          "1200": "assets/yellow-1200.webp",
+          "1600": "assets/yellow-1600.webp"
+        },
+        "alt": "A blue door in a yellow wall",
+        "mime": "image/webp",
+        "name": "yellow.webp",
+        "bytes": 346660,
+        "width": 1600,
+        "height": 1200
+      },
+      "kitchen": {
+        "path": "assets/kitchen-1600.webp",
+        "widths": {
+          "400": "assets/kitchen-400.webp",
+          "800": "assets/kitchen-800.webp",
+          "1200": "assets/kitchen-1200.webp",
+          "1600": "assets/kitchen-1600.webp"
+        },
+        "alt": "A white kitchen with a blue counter",
+        "mime": "image/webp",
+        "name": "kitchen.webp",
+        "bytes": 159994,
+        "width": 1600,
+        "height": 1100
+      },
+      "living": {
+        "path": "assets/living-1600.webp",
+        "widths": {
+          "400": "assets/living-400.webp",
+          "800": "assets/living-800.webp",
+          "1200": "assets/living-1200.webp",
+          "1600": "assets/living-1600.webp"
+        },
+        "alt": "A living room with a brick wall",
+        "mime": "image/webp",
+        "name": "living.webp",
+        "bytes": 312706,
+        "width": 1600,
+        "height": 1100
+      },
+      "door": {
+        "path": "assets/door-1600.webp",
+        "widths": {
+          "400": "assets/door-400.webp",
+          "800": "assets/door-800.webp",
+          "1200": "assets/door-1200.webp",
+          "1600": "assets/door-1600.webp"
+        },
+        "alt": "An old carved door",
+        "mime": "image/webp",
+        "name": "door.webp",
+        "bytes": 559998,
+        "width": 1600,
+        "height": 1100
+      },
+      "white": {
+        "path": "assets/white-1600.webp",
+        "widths": {
+          "400": "assets/white-400.webp",
+          "800": "assets/white-800.webp",
+          "1200": "assets/white-1200.webp",
+          "1600": "assets/white-1600.webp"
+        },
+        "alt": "White doors opening into an empty room",
+        "mime": "image/webp",
+        "name": "white.webp",
+        "bytes": 48154,
+        "width": 1600,
+        "height": 1100
+      },
+      "draw": {
+        "path": "assets/draw-1600.webp",
+        "widths": {
+          "400": "assets/draw-400.webp",
+          "800": "assets/draw-800.webp",
+          "1200": "assets/draw-1200.webp",
+          "1600": "assets/draw-1600.webp"
+        },
+        "alt": "Drawings on a table",
+        "mime": "image/webp",
+        "name": "draw.webp",
+        "bytes": 68904,
+        "width": 1600,
+        "height": 1100
+      },
+      "blue": {
+        "path": "assets/blue-1600.webp",
+        "widths": {
+          "400": "assets/blue-400.webp",
+          "800": "assets/blue-800.webp",
+          "1200": "assets/blue-1200.webp",
+          "1600": "assets/blue-1600.webp"
+        },
+        "alt": "A stone house",
+        "mime": "image/webp",
+        "name": "blue.webp",
+        "bytes": 604492,
+        "width": 1600,
+        "height": 1100
+      },
+      "teal": {
+        "path": "assets/teal-1600.webp",
+        "widths": {
+          "400": "assets/teal-400.webp",
+          "800": "assets/teal-800.webp",
+          "1200": "assets/teal-1200.webp",
+          "1600": "assets/teal-1600.webp"
+        },
+        "alt": "A teal door",
+        "mime": "image/webp",
+        "name": "teal.webp",
+        "bytes": 155296,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "The house that faced a wall",
+          "summary": "Bhopal, 1,400 sq ft. We turned the entrance, not the house.",
+          "image": "asset:teal",
+          "body": "The front door opened to a neighbour’s wall. Everyone entered sideways and nobody knew why they were cross.\n\nWe closed it, opened the old kitchen door to the east, and planted a neem.\n\nMoved: one door. Broken: nothing. Cost: ₹2.1 lakh."
+        },
+        {
+          "title": "A kitchen for two cooks",
+          "summary": "Indore, a flat on the ninth floor.",
+          "image": "asset:kitchen",
+          "body": "A mother and a daughter, one stove, and a great deal of silence.\n\nThe stove stayed in the south-east, as she wished. The counter went around the corner, as her daughter wished.\n\nMoved: a counter, a sink. Cost: ₹3.4 lakh."
+        },
+        {
+          "title": "One room, six people",
+          "summary": "Sehore, a hall that was also everything else.",
+          "image": "asset:living",
+          "body": "Homework, guests, a grandfather and a television, all facing each other.\n\nWe gave the grandfather the west window and turned the television away from the door. The bricks were already there, under three coats of paint.\n\nMoved: a window seat, a great many cushions. Cost: ₹1.6 lakh."
+        },
+        {
+          "title": "One stone house, left alone",
+          "summary": "Near Pachmarhi.",
+          "image": "asset:blue",
+          "body": "I was asked what should change. After two days I wrote one line: nothing.\n\nIt is the best report I have written."
+        }
+      ],
+      "products": []
+    }
+  }
+}

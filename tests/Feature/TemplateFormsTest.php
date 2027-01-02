@@ -53,6 +53,7 @@ class TemplateFormsTest extends TestCase
         'canvas-portraits' => ['ecommerce', 2],
         'angara' => ['dynamic_website', 2],
         'devdaar' => ['dynamic_website', 2],
+        'aangan' => ['dynamic_website', 1],
         'ek-panna' => ['dynamic_website', 1],
         'mitti-and-me' => ['ecommerce', 2],
         'chaukhat' => ['dynamic_website', 2],
