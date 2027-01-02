@@ -32,6 +32,7 @@ class TemplateFormsTest extends TestCase
     /** Template key => [kind, forms the published site shows (with a searched stay for Hotel 2)]. */
     public const TEMPLATES = [
         'dynamic-business-professional' => ['dynamic_website', 3],
+        'khulasa' => ['dynamic_website', 2],
         'moolank' => ['dynamic_website', 1],
         'dynamic-creative-portfolio' => ['dynamic_website', 2],
         'teen-patte' => ['dynamic_website', 1],
@@ -333,6 +334,7 @@ class TemplateFormsTest extends TestCase
     {
         return [
             'a home' => ['chaukhat', 'Book a visit: Garden room for one', 'Asked about', 'Garden room for one, C-Scheme, Jaipur'],
+            'a small course' => ['khulasa', 'Ask for a seat: Before you sign', 'What is it about?', 'Before you sign'],
             'disha' => ['disha', 'Ask this: North', 'Which part?', 'North'],
             'a class' => ['neem-tale', 'Ask about a seat: Class 6 to 8', 'Which class?', 'Class 6 to 8'],
             'naam-ank' => ['naam-ank', 'Name a baby: A new baby', 'Whose name?', 'A name for a baby'],
