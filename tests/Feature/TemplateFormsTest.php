@@ -32,6 +32,7 @@ class TemplateFormsTest extends TestCase
     /** Template key => [kind, forms the published site shows (with a searched stay for Hotel 2)]. */
     public const TEMPLATES = [
         'dynamic-business-professional' => ['dynamic_website', 3],
+        'moolank' => ['dynamic_website', 1],
         'dynamic-creative-portfolio' => ['dynamic_website', 2],
         'ecommerce-modern-store' => ['ecommerce', 2],
         'ecommerce-editorial-boutique' => ['ecommerce', 2],

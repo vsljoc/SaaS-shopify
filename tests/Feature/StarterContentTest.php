@@ -26,6 +26,7 @@ class StarterContentTest extends TestCase
     /** Template => [kind, samples the new site starts with]. */
     private const EXPECTED = [
         'dynamic-business-professional' => ['dynamic_website', 'projects'],
+        'moolank' => ['dynamic_website', null],
         'dynamic-creative-portfolio' => ['dynamic_website', 'projects'],
         'corsa-motors' => ['dynamic_website', 'projects'],
         'pulse-fitness' => ['dynamic_website', 'projects'],
