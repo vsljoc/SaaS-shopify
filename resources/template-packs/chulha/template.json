@@ -1,0 +1,884 @@
+{
+  "format": 1,
+  "key": "chulha",
+  "kind": "dynamic_website",
+  "name": "Chulha",
+  "description": "A chef’s own site in turmeric, tomato and cream: recipes with their own pages, her story, weekend classes, dinners at your table, prices and a form that knows what you asked for.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fffaf0",
+    "surface": "#fbeac4",
+    "ink": "#2c1a10",
+    "accent": "#a93218"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 67,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Rukmini Khare | Chef",
+        "seo_description": "Recipes, weekend classes and dinners at your table.",
+        "sections": [
+          {
+            "id": "chulh-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Burn the first one. Everybody does",
+              "text": "I am Rukmini Khare. I ran hotel kitchens for fourteen years. Now I teach people to cook on the stove they already have.",
+              "image": "asset:plating",
+              "layout": "split",
+              "button_label": "See the recipes",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#recipes"
+              },
+              "button2_label": "Cook with me",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#classes"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#fbeac4"
+              }
+            }
+          },
+          {
+            "id": "chulh-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Recipes",
+              "text": "Tested on my neighbours, who are honest.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Cook this",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "recipes"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chulh-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hands",
+              "heading": "My grandmother measured with her wrist",
+              "body": "<p>I have spent years finding out how many grams that is.</p><p>Every recipe here was cooked three times: once by me, once by someone in a hurry, and once by a man who had never cooked.</p>",
+              "button_label": "My story",
+              "button_link": {
+                "kind": "page",
+                "page": "story",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#2c1a10"
+              },
+              "text": {
+                "color": "#fffaf0",
+                "heading": "#fffaf0",
+                "accent": "#f4b942"
+              }
+            }
+          },
+          {
+            "id": "chulh-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Weekend classes",
+              "text": "Eight people, four stoves. You eat what you make.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "classes"
+            },
+            "blocks": [
+              {
+                "id": "chulh-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday, 10 am",
+                  "title": "Dal, five ways",
+                  "text": "For people who make it one way",
+                  "tag": "Beginners",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Dal%2C%20five%20ways"
+                  }
+                }
+              },
+              {
+                "id": "chulh-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Saturday, 4 pm",
+                  "title": "The spice box",
+                  "text": "What each one does when it is alone",
+                  "tag": "Most asked",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=The%20spice%20box"
+                  }
+                }
+              },
+              {
+                "id": "chulh-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Sunday, 10 am",
+                  "title": "Bread without fear",
+                  "text": "Roti, paratha, and one that puffs",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Bread%20without%20fear"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "chulh-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "At your table",
+              "text": "I come with the food, two pans and no speeches.",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "dinners"
+            },
+            "blocks": [
+              {
+                "id": "chulh-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:table",
+                  "title": "Dinner for eight",
+                  "subtitle": "",
+                  "text": "Five dishes, one long evening. I wash up.",
+                  "points": "",
+                  "button_label": "Ask for a date",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "Dinner for eight",
+                  "price": "₹14,000"
+                }
+              },
+              {
+                "id": "chulh-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pepper",
+                  "title": "A menu for your café",
+                  "subtitle": "",
+                  "text": "Ten dishes your cook can repeat on a bad day.",
+                  "points": "",
+                  "button_label": "Ask about it",
+                  "link": {
+                    "kind": "page",
+                    "page": "ask",
+                    "url": null
+                  },
+                  "about": "A menu for your café",
+                  "price": "₹45,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chulh-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the table",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "chulh-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My roti puffed. I have a video.",
+                  "name": "Sample student",
+                  "role": "Bread without fear",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "chulh-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She made my mother-in-law ask for a recipe.",
+                  "name": "Sample host",
+                  "role": "Dinner for eight",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "chulh-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I threw away four jars of masala after the class.",
+                  "name": "Sample student",
+                  "role": "The spice box",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "chulh-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What I am cooking this week",
+              "text": "One recipe, one shopping list.",
+              "ask_name": true,
+              "submit_label": "Send me the list",
+              "note": "Sundays, in time for the market.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chulh-08",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "chulh-08-1",
+                "type": "question",
+                "settings": {
+                  "question": "I have only one pan",
+                  "answer": "Most of these recipes need only one."
+                }
+              },
+              {
+                "id": "chulh-08-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you cook without onion and garlic?",
+                  "answer": "Yes. Tell me in the form."
+                }
+              },
+              {
+                "id": "chulh-08-3",
+                "type": "question",
+                "settings": {
+                  "question": "Allergies?",
+                  "answer": "Write them down, please. My kitchen uses nuts, milk, wheat and sesame."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask me",
+        "seo_title": "Ask me | Rukmini Khare",
+        "seo_description": "For a class, a dinner or a menu.",
+        "sections": [
+          {
+            "id": "chulh-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask me",
+              "text": "Tell me the day, how many people, and what nobody at your table eats.",
+              "email": "hello@chulha.example",
+              "phone": "+91 98765 43210",
+              "address": "Rukmini Khare\nCivil Lines\nNagpur 440001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Nagpur+440001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Dal, five ways\nThe spice box\nBread without fear\nDinner for eight\nA menu for your café\nA question about a recipe",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send it",
+              "success_text": "Thank you! I answer between lunch and dinner.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "chulh-10",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "story",
+        "title": "My story",
+        "seo_title": "My story | Rukmini Khare",
+        "seo_description": "Fourteen years in hotel kitchens.",
+        "sections": [
+          {
+            "id": "chulh-11",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How I got here",
+              "text": "",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "chulh-11-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2004",
+                  "title": "Peeling",
+                  "text": "Six months of potatoes in a hotel in Nagpur. I got fast.",
+                  "tag": "",
+                  "image": "asset:hands",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chulh-11-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2011",
+                  "title": "Running the line",
+                  "text": "Two hundred plates a night, and nobody tasted anything.",
+                  "tag": "",
+                  "image": "asset:line",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "chulh-11-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2018",
+                  "title": "Home",
+                  "text": "I cooked for four people and remembered why.",
+                  "tag": "",
+                  "image": "asset:mill",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "chulh-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "In my kitchen",
+              "body": "<p>Salt is added by the person who tastes.</p><p>Nobody shouts.</p><p>We sit down to eat.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Rukmini Khare",
+        "description": "Home food, cooked seriously. Names and prices here are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fffaf0",
+          "surface": "#fbeac4",
+          "ink": "#2c1a10",
+          "accent": "#a93218"
+        },
+        "heading_font": "fraunces",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 16,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Recipes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#recipes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Classes",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#classes"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Dinners",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#dinners"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask me",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "My story",
+            "link": {
+              "kind": "page",
+              "page": "story",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Rukmini Khare",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask me",
+            "cta_link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Rukmini Khare",
+            "text": "Home food, cooked seriously. Names and prices here are samples.",
+            "email": "hello@chulha.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Civil Lines\nNagpur 440001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello chef, I have a question about a recipe",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Recipes",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#recipes"
+                },
+                "label_2": "Classes",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#classes"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "plating": {
+        "path": "assets/plating-1600.webp",
+        "widths": {
+          "400": "assets/plating-400.webp",
+          "800": "assets/plating-800.webp",
+          "1200": "assets/plating-1200.webp",
+          "1600": "assets/plating-1600.webp"
+        },
+        "alt": "A cook’s hands finishing four plates",
+        "mime": "image/webp",
+        "name": "plating.webp",
+        "bytes": 115934,
+        "width": 1600,
+        "height": 1400
+      },
+      "hands": {
+        "path": "assets/hands-1600.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp",
+          "1200": "assets/hands-1200.webp",
+          "1600": "assets/hands-1600.webp"
+        },
+        "alt": "Hands chopping greens",
+        "mime": "image/webp",
+        "name": "hands.webp",
+        "bytes": 234160,
+        "width": 1600,
+        "height": 1100
+      },
+      "board": {
+        "path": "assets/board-1600.webp",
+        "widths": {
+          "400": "assets/board-400.webp",
+          "800": "assets/board-800.webp",
+          "1200": "assets/board-1200.webp",
+          "1600": "assets/board-1600.webp"
+        },
+        "alt": "Vegetables and eggs on a board",
+        "mime": "image/webp",
+        "name": "board.webp",
+        "bytes": 204806,
+        "width": 1600,
+        "height": 1100
+      },
+      "line": {
+        "path": "assets/line-1600.webp",
+        "widths": {
+          "400": "assets/line-400.webp",
+          "800": "assets/line-800.webp",
+          "1200": "assets/line-1200.webp",
+          "1600": "assets/line-1600.webp"
+        },
+        "alt": "A cook in a hotel kitchen",
+        "mime": "image/webp",
+        "name": "line.webp",
+        "bytes": 94602,
+        "width": 1600,
+        "height": 1100
+      },
+      "yellow": {
+        "path": "assets/yellow-1600.webp",
+        "widths": {
+          "400": "assets/yellow-400.webp",
+          "800": "assets/yellow-800.webp",
+          "1200": "assets/yellow-1200.webp",
+          "1600": "assets/yellow-1600.webp"
+        },
+        "alt": "Turmeric and herbs on a board",
+        "mime": "image/webp",
+        "name": "yellow.webp",
+        "bytes": 262146,
+        "width": 1600,
+        "height": 1100
+      },
+      "table": {
+        "path": "assets/table-1600.webp",
+        "widths": {
+          "400": "assets/table-400.webp",
+          "800": "assets/table-800.webp",
+          "1200": "assets/table-1200.webp",
+          "1600": "assets/table-1600.webp"
+        },
+        "alt": "Jars and bread on a kitchen table",
+        "mime": "image/webp",
+        "name": "table.webp",
+        "bytes": 176812,
+        "width": 1600,
+        "height": 1100
+      },
+      "mill": {
+        "path": "assets/mill-1600.webp",
+        "widths": {
+          "400": "assets/mill-400.webp",
+          "800": "assets/mill-800.webp",
+          "1200": "assets/mill-1200.webp",
+          "1600": "assets/mill-1600.webp"
+        },
+        "alt": "Turmeric being ground in a hand mill",
+        "mime": "image/webp",
+        "name": "mill.webp",
+        "bytes": 232644,
+        "width": 1600,
+        "height": 1100
+      },
+      "beans": {
+        "path": "assets/beans-1600.webp",
+        "widths": {
+          "400": "assets/beans-400.webp",
+          "800": "assets/beans-800.webp",
+          "1200": "assets/beans-1200.webp",
+          "1600": "assets/beans-1600.webp"
+        },
+        "alt": "Beans and spices",
+        "mime": "image/webp",
+        "name": "beans.webp",
+        "bytes": 269322,
+        "width": 1600,
+        "height": 1100
+      },
+      "pepper": {
+        "path": "assets/pepper-1600.webp",
+        "widths": {
+          "400": "assets/pepper-400.webp",
+          "800": "assets/pepper-800.webp",
+          "1200": "assets/pepper-1200.webp",
+          "1600": "assets/pepper-1600.webp"
+        },
+        "alt": "Peppercorns",
+        "mime": "image/webp",
+        "name": "pepper.webp",
+        "bytes": 47150,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Chickpeas that waited all night",
+          "summary": "Forty minutes, if you remembered to soak them.",
+          "image": "asset:beans",
+          "body": "For four people: 250 g chickpeas soaked overnight, 2 potatoes, 2 onions, 3 tomatoes, ginger, 1 spoon cumin, 1 spoon coriander powder, half a spoon turmeric, salt.\n\nBoil the chickpeas until one gives up between two fingers.\n\nFry the cumin, then the onions, longer than you want to. Add ginger, tomatoes and the powders. Wait for the oil to come back to the edges.\n\nPotatoes and chickpeas go in with a cup of their own water. Ten minutes. Crush a few with the spoon so that the gravy thickens by itself."
+        },
+        {
+          "title": "Everything-left omelette",
+          "summary": "Twelve minutes, one pan.",
+          "image": "asset:board",
+          "body": "For two people: 4 eggs, 2 spring onions, a handful of spinach, 4 mushrooms, a few small tomatoes, 1 green chilli, salt.\n\nMushrooms first, in a dry pan, until they stop complaining.\n\nOil, chilli, onions, then the spinach for one minute. Spread it all flat.\n\nBeaten eggs over the top, small flame, lid on. Three minutes. Tomatoes last, so that they stay cold."
+        },
+        {
+          "title": "A yellow broth for bad days",
+          "summary": "Twenty minutes, mostly waiting.",
+          "image": "asset:yellow",
+          "body": "For two people: a thumb of fresh turmeric, a thumb of ginger, 2 cloves of garlic, 6 peppercorns, 1 carrot, a lemon, salt, a litre of water.\n\nSlice everything except the lemon. Warm it in a little oil until the kitchen smells awake.\n\nWater in, fifteen minutes, small flame. Strain it, or do not.\n\nLemon and salt at the table. It cures nothing. It is only very good."
+        }
+      ],
+      "products": []
+    }
+  }
+}
