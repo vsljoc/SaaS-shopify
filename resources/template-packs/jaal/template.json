@@ -1,0 +1,843 @@
+{
+  "format": 1,
+  "key": "jaal",
+  "kind": "dynamic_website",
+  "name": "Jaal",
+  "description": "A seafood house in sea blue and white: what the boat brought today with its price by weight, how each fish likes to be cooked, the week by tide and a table over the water.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#e2f0f4",
+    "ink": "#0a2c3b",
+    "accent": "#0a647e"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 78,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Jaal | Seafood by weight, Malvan",
+        "seo_description": "What the boat brought, weighed in front of you.",
+        "sections": [
+          {
+            "id": "jaal-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask the sea what is for lunch",
+              "text": "One boat, one kitchen, eleven tables. The menu comes in at seven in the morning, wet.",
+              "image": "asset:boats",
+              "layout": "overlay",
+              "button_label": "Today’s catch",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#catch"
+              },
+              "button2_label": "Get a table",
+              "button2_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "height": 700,
+              "full_screen": true,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "jaal-02",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Today’s catch",
+              "text": "Change these lines every morning. Your guests will start to check.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices. You choose it, we weigh it, then we cook it.",
+              "background": "",
+              "anchor": "catch"
+            },
+            "blocks": [
+              {
+                "id": "jaal-02-1",
+                "type": "dish",
+                "settings": {
+                  "part": "From the boat",
+                  "name": "Surmai",
+                  "text": "Seven kilos came in, two are spoken for",
+                  "price": "₹1,400 a kilo",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jaal-02-2",
+                "type": "dish",
+                "settings": {
+                  "part": "From the boat",
+                  "name": "Pomfret, silver",
+                  "text": "Small today, and sweet",
+                  "price": "₹1,900 a kilo",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Two left",
+                  "image": null
+                }
+              },
+              {
+                "id": "jaal-02-3",
+                "type": "dish",
+                "settings": {
+                  "part": "From the boat",
+                  "name": "Mackerel",
+                  "text": "Many. Cheap. The best one, we think",
+                  "price": "₹420 a kilo",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jaal-02-4",
+                "type": "dish",
+                "settings": {
+                  "part": "From the rocks",
+                  "name": "Crab",
+                  "text": "Heavy ones, chosen by knocking",
+                  "price": "₹1,100 a kilo",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jaal-02-5",
+                "type": "dish",
+                "settings": {
+                  "part": "From the rocks",
+                  "name": "Oysters",
+                  "text": "Only when the water is cold",
+                  "price": "By the half dozen",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jaal-02-6",
+                "type": "dish",
+                "settings": {
+                  "part": "From the lagoon",
+                  "name": "Tiger prawns",
+                  "text": "Six make a plate",
+                  "price": "₹1,300 a kilo",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "jaal-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "How would you like it?",
+              "text": "Each fish has an opinion. Here is ours.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "cook"
+            },
+            "blocks": [
+              {
+                "id": "jaal-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:fried",
+                  "title": "Fried in rava",
+                  "subtitle": "Mackerel, surmai",
+                  "text": "Crisp outside, done in six minutes.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "jaal-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:plate",
+                  "title": "In coconut curry",
+                  "subtitle": "Prawns, pomfret",
+                  "text": "Kokum for the sour. Rice for the rest.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "jaal-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:crab",
+                  "title": "Just steamed",
+                  "subtitle": "Crab, oysters",
+                  "text": "Salt, lemon, your hands. Bibs are free.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "jaal-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The week by tide",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jaal-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Monday",
+                  "title": "No boat",
+                  "text": "We mend the net. Vegetarian thali only, and it is a good one.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jaal-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Wednesday",
+                  "title": "Market day",
+                  "text": "Come at seven and choose with us.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jaal-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Friday",
+                  "title": "Crab night",
+                  "text": "Newspaper on the tables.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jaal-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "June and July",
+                  "title": "We close",
+                  "text": "The fish are having children. So should they.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "jaal-05",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:market",
+              "heading": "We stop when they do",
+              "body": "<p>For two months every monsoon the boats stay in. No frozen fish, no excuses. We paint the chairs.</p><p>It costs us a summer. It is why there is fish in August.</p>",
+              "button_label": "About the boat",
+              "button_link": {
+                "kind": "page",
+                "page": "boat",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "ink",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "jaal-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "jaal-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "I do not eat fish",
+                  "answer": "There is a thali every day, cooked in its own corner."
+                }
+              },
+              {
+                "id": "jaal-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can you take out the bones?",
+                  "answer": "For children, always. For adults, if you ask nicely."
+                }
+              },
+              {
+                "id": "jaal-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Shellfish allergy?",
+                  "answer": "Tell us before you sit. The kitchen is small."
+                }
+              }
+            ]
+          },
+          {
+            "id": "jaal-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sea",
+              "heading": "A table over the water",
+              "text": "Four of them. Ask for one and come before sunset.",
+              "button_label": "Get a table",
+              "button_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "overlay": 40,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "table",
+        "title": "Get a table",
+        "seo_title": "Get a table | Jaal",
+        "seo_description": "Inside, or over the water.",
+        "sections": [
+          {
+            "id": "jaal-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Get a table",
+              "text": "If you want a certain fish, say so. We will look for it.",
+              "email": "hello@jaal.example",
+              "phone": "+91 98765 43210",
+              "address": "Jaal\nHarbour Road\nMalvan 416606",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Malvan+416606"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": true,
+              "form_message": true,
+              "form_choices": "Two\nThree or four\nFive to eight\nMore than eight",
+              "form_choice_label": "How many of you?",
+              "form_choices2": "Over the water\nInside, by the fan\nAnywhere",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a table",
+              "success_text": "Thank you. We will call you after the boat comes in.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "jaal-09",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The view",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jaal-09-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:boats",
+                  "caption": "Six in the evening",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jaal-09-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:sea",
+                  "caption": "The four tables",
+                  "category": ""
+                }
+              },
+              {
+                "id": "jaal-09-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:market",
+                  "caption": "Seven in the morning",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "boat",
+        "title": "The boat",
+        "seo_title": "The boat | Jaal",
+        "seo_description": "A small blue boat and the family on it.",
+        "sections": [
+          {
+            "id": "jaal-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:boats",
+              "heading": "She is called Patience",
+              "body": "<p>You need it to fish from her (a sample story). Nine metres, painted every May, older than the cook.</p><p>Three people go out at two in the morning. They come back with lunch.</p>",
+              "button_label": "Today’s catch",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#catch"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "jaal-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What we do not buy",
+              "body": "<p>Fish smaller than your hand.</p><p>Anything caught in June or July.</p><p>Shark, or anything else we would have to explain.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Jaal",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#e2f0f4",
+          "ink": "#0a2c3b",
+          "accent": "#0a647e"
+        },
+        "heading_font": "libre-baskerville",
+        "body_font": "dm-sans",
+        "base_size": 17,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Today’s catch",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#catch"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How we cook it",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#cook"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The boat",
+            "link": {
+              "kind": "page",
+              "page": "boat",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "The boat",
+            "link": {
+              "kind": "page",
+              "page": "boat",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Get a table",
+            "link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Jaal",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": true,
+            "show_menu": true,
+            "cta_label": "Get a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Jaal",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line.",
+            "email": "hello@jaal.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Harbour Road\nMalvan 416606",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, what came in today?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Today’s catch",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#catch"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "plate": {
+        "path": "assets/plate-1600.webp",
+        "widths": {
+          "400": "assets/plate-400.webp",
+          "800": "assets/plate-800.webp",
+          "1200": "assets/plate-1200.webp",
+          "1600": "assets/plate-1600.webp"
+        },
+        "alt": "Seafood in a wide white bowl",
+        "mime": "image/webp",
+        "name": "plate.webp",
+        "bytes": 88426,
+        "width": 1600,
+        "height": 1100
+      },
+      "boats": {
+        "path": "assets/boats-1600.webp",
+        "widths": {
+          "400": "assets/boats-400.webp",
+          "800": "assets/boats-800.webp",
+          "1200": "assets/boats-1200.webp",
+          "1600": "assets/boats-1600.webp"
+        },
+        "alt": "Fishing boats at dusk",
+        "mime": "image/webp",
+        "name": "boats.webp",
+        "bytes": 39086,
+        "width": 1600,
+        "height": 1000
+      },
+      "market": {
+        "path": "assets/market-1600.webp",
+        "widths": {
+          "400": "assets/market-400.webp",
+          "800": "assets/market-800.webp",
+          "1200": "assets/market-1200.webp",
+          "1600": "assets/market-1600.webp"
+        },
+        "alt": "Fresh whole fish",
+        "mime": "image/webp",
+        "name": "market.webp",
+        "bytes": 112306,
+        "width": 1600,
+        "height": 1100
+      },
+      "crab": {
+        "path": "assets/crab-1600.webp",
+        "widths": {
+          "400": "assets/crab-400.webp",
+          "800": "assets/crab-800.webp",
+          "1200": "assets/crab-1200.webp",
+          "1600": "assets/crab-1600.webp"
+        },
+        "alt": "Crabs on ice",
+        "mime": "image/webp",
+        "name": "crab.webp",
+        "bytes": 346990,
+        "width": 1600,
+        "height": 1100
+      },
+      "fried": {
+        "path": "assets/fried-1600.webp",
+        "widths": {
+          "400": "assets/fried-400.webp",
+          "800": "assets/fried-800.webp",
+          "1200": "assets/fried-1200.webp",
+          "1600": "assets/fried-1600.webp"
+        },
+        "alt": "Fried fish with salad and bread",
+        "mime": "image/webp",
+        "name": "fried.webp",
+        "bytes": 142724,
+        "width": 1600,
+        "height": 1100
+      },
+      "sea": {
+        "path": "assets/sea-1600.webp",
+        "widths": {
+          "400": "assets/sea-400.webp",
+          "800": "assets/sea-800.webp",
+          "1200": "assets/sea-1200.webp",
+          "1600": "assets/sea-1600.webp"
+        },
+        "alt": "Tables on a deck beside the water, from above",
+        "mime": "image/webp",
+        "name": "sea.webp",
+        "bytes": 456230,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
