@@ -35,7 +35,7 @@
                                         @foreach ($options as $optionKey => $option)
                                             @include('platform.partials.tool-switch', ['key' => $optionKey, 'tool' => $option])
                                         @endforeach
-                                        @if ($away)<p class="hint" style="padding:9px 0">Each marketplace has its own switch under <a class="link" href="{{ route('platform.marketplaces') }}">Marketplace access</a>.</p>@endif
+                                        @if ($away)<p class="hint" style="padding:9px 0">@if ($key === 'parcels')Each courier has its own switch under <a class="link" href="{{ route('platform.parcels.couriers') }}">Parcels</a>.@else Each marketplace has its own switch under <a class="link" href="{{ route('platform.marketplaces') }}">Marketplace access</a>.@endif</p>@endif
                                     </div>
                                 @endif
                             </div>

@@ -19,6 +19,10 @@
     $forward = array_values(array_diff($next, [Order::STATUS_CANCELLED, Order::STATUS_RETURNED]));
     $canCancel = in_array(Order::STATUS_CANCELLED, $next, true);
     $canReturn = in_array(Order::STATUS_RETURNED, $next, true);
+    // While a parcel is under way the order follows it, and is not moved around it by hand.
+    if (($parcel ?? null) && ! $parcel->isClosed()) {
+        [$next, $forward, $canCancel, $canReturn] = [[], [], false, false];
+    }
     $primary = $forward[0] ?? null;
     $isPaid = $order->payment_status === Order::PAYMENT_PAID;
 
@@ -162,7 +166,10 @@
                 <div class="panel__body">
                     <p class="status-now">@include('admin.orders.partials.status', ['status' => $order->status])since {{ $since->local()->format('j M, H:i') }}</p>
 
-                    @if ($next === [])
+                    @if ($next === [] && ($parcel ?? null) && ! $parcel->isClosed())
+                        <p class="status-final">The order changes by itself as its parcel moves. To change or cancel it by hand, cancel the parcel first.</p>
+                        @error('status')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
+                    @elseif ($next === [])
                         <p class="status-final">{{ OrderLabels::status($order->status) }} orders stay as they are. {{ $firstName }} can see this status on their order page.</p>
                         @error('status')<p class="error" role="alert" style="margin-top:8px">{{ $message }}</p>@enderror
                     @else
@@ -274,7 +281,7 @@
                     @else
                         <ol class="timeline">
                             @foreach ($order->statusHistory as $entry)
-                                <li class="{{ $loop->first ? ($entry->status === Order::STATUS_CANCELLED ? 'is-failed' : 'is-now') : 'is-done' }}"><div><strong>{{ OrderLabels::status($entry->status) }}</strong>@if (filled($entry->note))<span class="note">{{ $entry->note }}</span>@endif<span class="by">{{ $entry->created_at?->local()?->format('j M Y, H:i') }} · {{ $entry->changed_by ?: 'Automatic' }}</span></div></li>
+                                <li class="{{ $loop->first ? ($entry->status === Order::STATUS_CANCELLED ? 'is-failed' : 'is-now') : 'is-done' }}"><div><strong>{{ OrderLabels::status($entry->status) }}</strong>@if (filled($entry->note))<div>{{ $entry->note }}</div>@endif<span class="by">{{ $entry->created_at?->local()?->format('j M Y, H:i') }} · {{ $entry->changed_by ?: 'Automatic' }}</span></div></li>
                             @endforeach
                         </ol>
                         <p class="hint">{{ $firstName }} sees these notes on their order page too.</p>

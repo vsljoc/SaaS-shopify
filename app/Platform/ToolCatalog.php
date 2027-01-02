@@ -217,6 +217,24 @@ final class ToolCatalog
             'group' => 'store', 'icon' => 'shipping', 'label' => 'Shipping', 'routes' => ['admin.shipping-settings', 'admin.shipping-settings.*'],
             'about' => 'The shipping settings of a store. Checkout keeps the rates already set up.',
         ],
+        'parcels' => [
+            'group' => 'store', 'icon' => 'shipping', 'label' => 'Parcels', 'routes' => ['admin.parcels.*', 'admin.couriers.*'],
+            'about' => 'Sending orders with the seller\'s own courier accounts. While off, parcels already on their way are still followed, and orders still change by themselves.',
+        ],
+        'parcels.bulk' => ['parent' => 'parcels', 'label' => 'Send several orders at once', 'routes' => ['admin.parcels.bulk', 'admin.parcels.bulk.*'], 'about' => 'Up to 100 orders go to the courier one after the other.'],
+        'parcels.quotes' => ['parent' => 'parcels', 'label' => 'Compare prices before sending', 'routes' => ['admin.parcels.quote'], 'about' => 'Asks the courier what it costs and whether it delivers there.'],
+        'parcels.labels' => ['parent' => 'parcels', 'label' => 'Print labels', 'routes' => ['admin.parcels.label'], 'about' => 'The label of the courier, or one made here when it has none.'],
+        'parcels.cancel' => ['parent' => 'parcels', 'label' => 'Cancel a parcel', 'routes' => ['admin.parcels.cancel'], 'about' => 'Before it is picked up. The fee goes back to the wallet.'],
+        'parcels.refresh' => ['parent' => 'parcels', 'label' => 'Refresh buttons', 'routes' => ['admin.parcels.refresh', 'admin.parcels.refresh-all'], 'about' => 'Asking the courier for news at once. News also comes by itself every few hours.'],
+        // Each courier, for everybody. What is off takes nothing new; parcels on their way are still followed.
+        'parcels.delhivery' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'Delhivery', 'about' => 'With the seller\'s own Delhivery One account.'],
+        'parcels.shiprocket' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'Shiprocket', 'about' => 'With the seller\'s own account. Prices of many couriers.'],
+        'parcels.nimbuspost' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'NimbusPost', 'about' => 'With the seller\'s own account. Prices of many couriers.'],
+        'parcels.ithink' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'iThink Logistics', 'about' => 'With the seller\'s own account. Prices of many couriers.'],
+        'parcels.shadowfax' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'Shadowfax', 'about' => 'With the seller\'s own account.'],
+        'parcels.ekart' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'starts_off' => true, 'label' => 'Ekart', 'about' => 'With the seller\'s own Ekart Elite account.'],
+        'parcels.bluedart' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'starts_off' => true, 'label' => 'Blue Dart', 'about' => 'With the seller\'s own contract.'],
+        'parcels.dtdc' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'starts_off' => true, 'label' => 'DTDC', 'about' => 'With the seller\'s own contract.'],
 
         // ---- Every site ----------------------------------------------------------------------
         'posts' => [

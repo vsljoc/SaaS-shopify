@@ -64,6 +64,10 @@ final class Screens
             'rule' => 'A code can’t be used more often than you allow', 'words' => 'discount code voucher offer sale free delivery', 'jobs' => ['Add a code' => 'admin.coupons.index#new-coupon']],
         'shipping' => ['area' => 'sell', 'icon' => 'shipping', 'route' => 'admin.shipping-settings', 'tool' => 'shipping', 'of' => 'store', 'on' => ['admin.shipping-settings', 'admin.shipping-settings.*'],
             'words' => 'delivery rates pincode courier'],
+        'parcels' => ['area' => 'sell', 'icon' => 'shipping', 'route' => 'admin.parcels.index', 'tool' => 'parcels', 'of' => 'store', 'on' => ['admin.parcels.*'],
+            'rule' => 'An order can’t be booked twice, and the fee comes back when a parcel is not booked', 'words' => 'courier awb tracking shipment delhivery shiprocket label bulk ship', 'jobs' => ['Send several orders' => 'admin.parcels.bulk']],
+        'own-couriers' => ['area' => 'sell', 'label' => 'Courier accounts', 'icon' => 'shipping', 'route' => 'admin.couriers.index', 'tool' => 'parcels', 'of' => 'store', 'on' => ['admin.couriers.*'],
+            'rule' => 'Keys are tried before they are saved, stored encrypted and never shown again', 'words' => 'delhivery shiprocket nimbuspost ithink shadowfax ekart blue dart dtdc api key'],
 
         'sites' => ['area' => 'sites', 'label' => 'Your sites', 'icon' => 'sites', 'route' => 'sites.index', 'on' => ['sites.index', 'makecommerce', 'makewebsite', 'sites.provisioning'], 'words' => 'stores websites',
             'jobs' => ['Start a store' => 'makecommerce', 'Start a website' => 'makewebsite'], 'jobs_can' => 'provision-tenant'],
@@ -130,6 +134,9 @@ final class Screens
         'providers' => ['area' => 'owner', 'label' => 'AI providers & credits', 'icon' => 'spark', 'route' => 'platform.ai.index', 'on' => ['platform.ai.*', 'platform.editor-ai.*'], 'nav' => 'editor-ai', 'can' => 'super', 'words' => 'models keys openai'],
         'market-apps' => ['area' => 'owner', 'label' => 'Marketplace access', 'icon' => 'globe', 'route' => 'platform.marketplaces', 'on' => ['platform.marketplaces', 'platform.marketplaces.*'], 'can' => 'super',
             'rule' => 'Switching a marketplace off deletes nothing, and nobody can read saved keys again', 'words' => 'amazon flipkart shopify ebay etsy walmart switch on off keys approval developer app'],
+        'platform-parcels' => ['area' => 'owner', 'label' => 'Parcels', 'icon' => 'shipping', 'route' => 'platform.parcels', 'on' => ['platform.parcels', 'platform.parcels.*'], 'can' => 'manage-billing-catalog',
+            'rule' => 'A fee is taken once for each parcel, and never more than the wallet and its limit allow', 'words' => 'courier shipments fee per order users couriers switch analytics logs',
+            'jobs' => ['Set the fee for each order' => 'platform.parcels.fees', 'Choose which couriers sellers can use' => 'platform.parcels.couriers', 'Set a fee or limit for one person' => 'platform.parcels.people']],
         'couriers' => ['area' => 'owner', 'label' => 'Platform shipping', 'icon' => 'shipping', 'route' => 'platform.shipping', 'on' => ['platform.shipping', 'platform.shipping.*'], 'nav' => 'shipping', 'can' => 'manage-templates', 'words' => 'courier rates'],
     ];
 

@@ -167,13 +167,13 @@ final class WalletService
     }
 
     /** Money above the security hold, or 0 while an account closure is pending. Read inside a locked transaction. */
-    public function spendable(object $lockedAccount): int
+    public function spendable(object $lockedAccount, int $credit = 0): int
     {
         if ($this->closing((int) $lockedAccount->user_id)) {
             return 0;
         }
 
-        return max(0, (int) $lockedAccount->balance_minor - (int) $lockedAccount->security_fee_minor);
+        return max(0, (int) $lockedAccount->balance_minor - (int) $lockedAccount->security_fee_minor + max(0, $credit));
     }
 
     /** Locks the wallet for the rest of the caller's transaction, creating it if needed. */
@@ -186,11 +186,12 @@ final class WalletService
 
     /**
      * Moves money in (+) or out (-) of a locked wallet with a ledger line. Call inside a transaction after lock().
-     * Spending never goes into the security hold. Returns the new balance.
+     * Spending never goes into the security hold, and below zero only as far as $credit, which the platform owner gave
+     * this person. Returns the new balance.
      */
-    public function move(object $lockedAccount, int $delta, string $sourceType, string $sourceId): int
+    public function move(object $lockedAccount, int $delta, string $sourceType, string $sourceId, int $credit = 0): int
     {
-        if ($delta < 0 && -$delta > $this->spendable($lockedAccount)) {
+        if ($delta < 0 && -$delta > $this->spendable($lockedAccount, $credit)) {
             throw ValidationException::withMessages(['wallet' => 'Your wallet does not have enough money to spend.']);
         }
         $balance = (int) $lockedAccount->balance_minor + $delta;

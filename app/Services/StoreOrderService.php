@@ -37,6 +37,8 @@ class StoreOrderService
         $found = $this->orders->find($site, $orderId);
 
         return $found + [
+            'parcel' => \App\Services\Shipping\Parcels::of($site, $orderId),
+            'parcelLog' => app(\App\Services\Shipping\ParcelLog::class)->ofOrder((string) $site->getKey(), $orderId, most: 200),
             'payments' => $found['order']->payments->map(static fn (\App\Models\Tenant\OrderPayment $p): array => [
                 'provider_label' => Order::PROVIDER_LABELS[$p->provider] ?? ucfirst($p->provider),
                 'status' => $p->status, 'amount_minor' => (int) $p->amount_minor, 'mode' => $p->mode,
@@ -56,6 +58,9 @@ class StoreOrderService
     public function ship(User $actor, Tenant $site, int $orderId, array $data): Order
     {
         $this->authorize($actor, $site);
+        if ($parcel = \App\Services\Shipping\Parcels::underWay($site, $orderId)) {
+            throw ValidationException::withMessages(['courier' => 'This order has a parcel with '.$parcel->courierLabel().'. Cancel that parcel first.']);
+        }
 
         return $this->orders->withLockedOrder($site, $orderId, function (Order $order) use ($actor, $data): Order {
             $alreadyShipped = in_array($order->status, [Order::STATUS_SHIPPED, Order::STATUS_OUT_FOR_DELIVERY], true);
@@ -86,6 +91,9 @@ class StoreOrderService
     {
         $this->authorize($actor, $site);
         $note = $note !== null && trim($note) !== '' ? trim($note) : null;
+        if ($status === Order::STATUS_CANCELLED && ($parcel = \App\Services\Shipping\Parcels::underWay($site, $orderId))) {
+            throw ValidationException::withMessages(['status' => 'This order has a parcel with '.$parcel->courierLabel().'. Cancel the parcel first, then the order.']);
+        }
 
         return $this->orders->withLockedOrder($site, $orderId, function (Order $order) use ($actor, $status, $note): Order {
             if (! $order->canMoveTo($status)) {

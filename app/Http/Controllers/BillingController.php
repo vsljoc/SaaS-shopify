@@ -24,6 +24,7 @@ final class BillingController extends Controller
     public const LEDGER = [
         'deposit' => 'Money added', 'withdrawal' => 'Withdrawal', 'ai_purchase' => 'AI credits bought',
         'plan' => 'Plan payment', 'addon' => 'Add-ons', 'plan_credit' => 'Unused plan time returned',
+        'parcel_fee' => 'Fee for a parcel', 'parcel_fee_back' => 'Parcel fee returned',
     ];
 
     public function __construct(private readonly AiCredits $credits, private readonly WalletBilling $billing, private readonly UsageMeter $usage, private readonly WalletService $wallet, private readonly Addons $addons) {}

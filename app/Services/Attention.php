@@ -160,6 +160,11 @@ final class Attention
                 'can_pay' => $db->table('payment_gateway_settings')->where('is_active', true)->exists()
                     || ShippingSettings::normaliseCod(json_decode((string) $db->table('site_settings')->where('key', ShippingSettings::COD_KEY)->value('value'), true))['enabled'],
             ];
+            if ($this->tools->on('parcels')) {
+                $facts['parcels'] = \App\Models\Shipping\Parcel::query()->toBase()->where('tenant_id', $site->id)
+                    ->selectRaw("count(case when state = 'checking' and next_at is null then 1 end) as unclear, count(case when state = 'undelivered' then 1 end) as undelivered, count(case when state = 'failed' and created_at > ? and not exists (select 1 from ship_parcels p where p.tenant_id = ship_parcels.tenant_id and p.order_id = ship_parcels.order_id and p.id > ship_parcels.id) then 1 end) as failed", [now()->subDays(7)])->first();
+                $facts['couriers'] = \App\Models\Shipping\CourierAccount::query()->connected()->where(['tenant_id' => $site->id, 'status' => 'problem'])->get(['id', 'name', 'last_error']);
+            }
         } elseif (HotelBookingService::isHotelSite($site)) {
             $facts['requests'] = $db->table('hotel_bookings')->where('status', 'pending')->count();
         }
@@ -177,6 +182,16 @@ final class Attention
             $late = Carbon::parse($f['oldest'])->lt(now()->subDays(2));
             $items[] = $this->item($late ? 'bad' : 'warn', 'orders', $f['to_ship'].' '.Str::plural('order', $f['to_ship']).' to send at '.$name, 'Open orders', 'admin.orders.index', [$id], $id,
                 $late ? 'The oldest has waited since '.Carbon::parse($f['oldest'])->format('j M').'.' : null);
+        }
+        foreach ($f['couriers'] ?? [] as $account) {
+            $items[] = $this->item('bad', 'own-couriers', $account->name.' does not accept your keys at '.$name, 'Enter them again', 'admin.couriers.edit', [$id, $account->id], $id, $account->last_error);
+        }
+        if ($p = $f['parcels'] ?? null) {
+            foreach (['unclear' => ['bad', 'may be booked or not: please look', 'Settle it', 'attention'], 'failed' => ['bad', 'could not be booked', 'See why', 'failed'], 'undelivered' => ['warn', 'not delivered at the first try', 'See them', 'undelivered']] as $kind => [$level, $words, $fix, $show]) {
+                if ($p->$kind > 0) {
+                    $items[] = $this->item($level, 'parcels', $p->$kind.' '.Str::plural('parcel', (int) $p->$kind).' of '.$name.' '.$words, $fix, 'admin.parcels.index', [$id, 'show' => $show], $id);
+                }
+            }
         }
         if (($f['can_pay'] ?? true) === false && $f['published'] && $this->tools->on('payments')) {
             $items[] = $this->item('bad', 'payments', 'Nobody can pay at '.$name.' yet', 'Set up payments', 'admin.payment-settings', [$id], $id, 'Online payment and cash on delivery are both off.');

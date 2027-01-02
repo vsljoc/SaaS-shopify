@@ -196,3 +196,15 @@ Artisan::command('domains:leading-here', function (): void {
 })->purpose('List the proved addresses that lead to this server');
 Artisan::command('ai:index-meaning', fn () => $this->info(app(\App\Services\Ai\KnowledgeMeaning::class)->index().' texts prepared.'))->purpose('Prepare published knowledge for the search by meaning');
 Schedule::command('ai:index-meaning')->everyMinute()->withoutOverlapping();
+// Parcels sent with the sellers' own couriers (App\Services\Shipping\ParcelWork).
+Artisan::command('parcels:follow', function (\App\Services\Shipping\ParcelWork $work): void {
+    $stuck = $work->sweep();
+    $book = \App\Models\Shipping\Parcel::query()->whereIn('state', [\App\Shipping\ParcelStates::QUEUED, \App\Shipping\ParcelStates::CHECKING])->where('next_at', '<=', now())->orderBy('next_at')->limit(500)->pluck('id');
+    $book->each(fn (int $id) => \App\Jobs\BookParcel::dispatch($id));
+    $accounts = $work->due()->distinct()->pluck('account_id');
+    $accounts->each(fn (int $id) => \App\Jobs\FollowCourier::dispatch($id));
+    $this->info($book->count().' bookings and '.$accounts->count().' courier accounts to ask, '.$stuck.' interrupted.');
+})->purpose('Book waiting parcels and ask the couriers for news');
+Schedule::command('parcels:follow')->everyFiveMinutes()->withoutOverlapping();
+Artisan::command('parcels:prune-logs', fn () => $this->info(app(\App\Services\Shipping\ParcelLog::class)->prune().' lines deleted.'))->purpose('Delete the log of parcels 90 days after their order was placed');
+Schedule::command('parcels:prune-logs')->dailyAt('04:20')->withoutOverlapping();

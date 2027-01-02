@@ -49,7 +49,12 @@
             <div class="alert ship-studio-note" role="note"><x-icon name="info" /><span>Studio arranges the courier for this order. Add the tracking details here when the parcel is collected.</span></div>
         @endif
 
-        @if ($awaitsPayment)
+        @tool('parcels')@include('admin.orders.partials.parcel')@endtool
+
+        @php($underWay = ($parcel ?? null) && ! $parcel->isClosed())
+        @if ($underWay)
+            <p class="ship-wait">The order changes by itself as the parcel moves.</p>
+        @elseif ($awaitsPayment)
             <p class="ship-wait">Ship once {{ $firstName }} has paid {{ $money($order->total_minor) }} with {{ $payLabel }}.</p>
         @elseif ($canShip)
             <a class="btn btn--secondary" href="#ship">Mark as shipped</a>

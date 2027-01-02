@@ -181,6 +181,10 @@ Route::middleware('central')->group(function () {
     Route::post('/webhooks/livekit', \App\Http\Controllers\VideoWebhookController::class)
         ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])->middleware('throttle:600,1')->name('livekit.webhook');
 
+    // A courier says there is news. The key in the address is the credential, and we then ask the courier ourselves.
+    Route::post('/webhooks/parcels/{key}', \App\Http\Controllers\ParcelWebhookController::class)->where('key', '[a-f0-9]{40}')->middleware('throttle:600,1,parcel-webhooks')
+        ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])->name('parcels.webhook');
+
     Route::post('/webhooks/platform/{provider}', [PlatformWebhookController::class, 'receive'])
         ->whereIn('provider', array_keys(\App\Payments\Gateways::PROVIDERS))->middleware('throttle:600,1,platform-webhooks')
         ->withoutMiddleware([ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class])
@@ -578,6 +582,19 @@ Route::middleware('central')->group(function () {
         Route::put('/platform/marketplaces/{kind}', [\App\Http\Controllers\PlatformMarketplacesController::class, 'update'])->where('kind', '[a-z]+')->middleware('throttle:20,1,market-apps')->name('platform.marketplaces.update');
         Route::delete('/platform/marketplaces/{kind}', [\App\Http\Controllers\PlatformMarketplacesController::class, 'destroy'])->where('kind', '[a-z]+')->middleware('throttle:10,1,market-apps.destroy')->name('platform.marketplaces.destroy');
     });
+    // Parcels sellers send with their own couriers: numbers, every parcel, people and their fees, and which couriers are open.
+    Route::middleware(['auth', 'verified', 'can:manage-billing-catalog'])->prefix('platform/parcels')->name('platform.parcels')->controller(\App\Http\Controllers\PlatformParcelsController::class)->group(function () {
+        Route::get('/', 'overview');
+        Route::get('/all', 'index')->name('.all');
+        Route::get('/people', 'people')->name('.people');
+        Route::get('/people/{person}', 'person')->whereNumber('person')->name('.person');
+        Route::put('/people/{person}', 'savePerson')->whereNumber('person')->middleware('throttle:30,1,parcel-terms')->name('.person.update');
+        Route::get('/fees', 'fees')->name('.fees');
+        Route::put('/fees', 'saveFees')->middleware('throttle:20,1,parcel-fees')->name('.fees.update');
+        Route::get('/couriers', 'couriers')->name('.couriers');
+        Route::put('/couriers', 'saveCouriers')->middleware('throttle:20,1,parcel-couriers')->name('.couriers.update');
+        Route::get('/{parcel}', 'show')->whereUuid('parcel')->name('.show');
+    });
     // Studio shipping rate card (stores that choose Studio shipping charge these rates).
     Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {
         Route::get('/platform/shipping', [PlatformShippingController::class, 'edit'])->name('platform.shipping');
@@ -785,6 +802,33 @@ Route::middleware('central')->group(function () {
             Route::post('/', [\App\Http\Controllers\StoreCouponController::class, 'store'])->name('store');
             Route::put('/{coupon}', [\App\Http\Controllers\StoreCouponController::class, 'update'])->name('update');
             Route::delete('/{coupon}', [\App\Http\Controllers\StoreCouponController::class, 'destroy'])->name('destroy');
+        });
+        // Parcels with the seller's own couriers (App\Services\Shipping).
+        Route::prefix('/sites/{tenantId}')->whereUuid(['tenantId', 'parcel'])->whereNumber(['orderId', 'account'])->group(function () {
+            Route::controller(\App\Http\Controllers\StoreParcelController::class)->name('admin.parcels.')->group(function () {
+                Route::get('/parcels', 'index')->name('index');
+                Route::post('/parcels/refresh', 'refreshAll')->middleware('throttle:3,10,parcels-all')->name('refresh-all');
+                Route::get('/parcels/send', 'bulk')->name('bulk');
+                Route::post('/parcels/send', 'storeBulk')->middleware('throttle:10,1,parcels-bulk')->name('bulk.store');
+                Route::get('/parcels/{parcel}', 'show')->name('show');
+                Route::post('/parcels/{parcel}/refresh', 'refresh')->middleware('throttle:30,1,parcels-refresh')->name('refresh');
+                Route::post('/parcels/{parcel}/cancel', 'cancel')->middleware('throttle:20,1,parcels-cancel')->name('cancel');
+                Route::post('/parcels/{parcel}/settle', 'settle')->middleware('throttle:20,1,parcels-settle')->name('settle');
+                Route::get('/parcels/{parcel}/label', 'label')->middleware('throttle:60,1,parcels-label')->name('label');
+                Route::get('/orders/{orderId}/send', 'create')->name('create');
+                Route::post('/orders/{orderId}/send', 'store')->middleware('throttle:30,1,parcels-send')->name('store');
+                Route::post('/orders/{orderId}/quote', 'quote')->middleware('throttle:20,1,parcels-quote')->name('quote');
+            });
+            Route::controller(\App\Http\Controllers\StoreCourierController::class)->prefix('/couriers')->name('admin.couriers.')->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/connect/{courier}', 'create')->whereIn('courier', array_keys(\App\Platform\CourierCatalog::all()))->name('create');
+                Route::post('/connect/{courier}', 'store')->whereIn('courier', array_keys(\App\Platform\CourierCatalog::all()))->middleware('throttle:10,1,couriers-connect')->name('store');
+                Route::get('/{account}', 'edit')->name('edit');
+                Route::put('/{account}', 'update')->middleware('throttle:10,1,couriers-connect')->name('update');
+                Route::put('/{account}/place', 'place')->middleware('throttle:10,1,couriers-place')->name('place');
+                Route::patch('/{account}/pause', 'pause')->name('pause');
+                Route::delete('/{account}', 'destroy')->name('destroy');
+            });
         });
         Route::get('/sites/{tenantId}/payment-settings', [StorePaymentSettingsController::class, 'edit'])
             ->whereUuid('tenantId')->name('admin.payment-settings');

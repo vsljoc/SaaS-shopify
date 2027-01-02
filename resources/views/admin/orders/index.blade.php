@@ -34,6 +34,7 @@
                 <p>Orders placed on <span class="nowrap">{{ $tenant->platform_host }}</span> will show up here, newest first.</p>
             @endif
         </div>
+        @if ($total > 0)@tool('parcels.bulk')<div class="page-head__actions"><a class="btn btn--secondary" href="{{ route('admin.parcels.bulk', $tenant->id) }}">Send orders</a></div>@endtool @endif
     </div>
 
     @if ($total === 0)
