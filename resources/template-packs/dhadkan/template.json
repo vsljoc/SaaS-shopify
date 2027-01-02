@@ -1,0 +1,916 @@
+{
+  "format": 1,
+  "key": "dhadkan",
+  "kind": "dynamic_website",
+  "name": "Dhadkan",
+  "description": "A doctor’s personal site in white, ink blue and carmine: talks, short articles with their own pages, films, a plain list of training, when to go to hospital at once and a form for invitations.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbfcfd",
+    "surface": "#e5edf2",
+    "ink": "#10263a",
+    "accent": "#ad2438"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 68,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Dr. Kabir Oturkar | Heart doctor, speaker",
+        "seo_description": "Talks, short articles and films about looking after your heart.",
+        "sections": [
+          {
+            "id": "dhadk-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Your heart does not need a speech. It needs a walk",
+              "text": "Dr. Kabir Oturkar. Heart doctor by day. In the evenings I explain things to people who are not my patients yet, and hope they never are.",
+              "image": "asset:window",
+              "layout": "split",
+              "button_label": "Read the articles",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#articles"
+              },
+              "button2_label": "Invite me to speak",
+              "button2_link": {
+                "kind": "page",
+                "page": "invite",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e5edf2"
+              }
+            }
+          },
+          {
+            "id": "dhadk-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dhadk-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "21",
+                  "text": "years in hospitals",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "160",
+                  "text": "talks in schools and offices",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "1",
+                  "text": "walk, every day",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "6",
+                  "text": "minutes to read an article",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dhadk-03",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Articles",
+              "text": "Short, checked, and without miracle foods.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Read it",
+              "columns": "3",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "articles"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dhadk-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hands",
+              "heading": "Go to a hospital now, not to a website",
+              "body": "<p>Chest pain or pressure, sudden breathlessness, fainting, one side of the body going weak, or speech that slurs: call 112 or go to the nearest emergency room.</p><p>Do not wait for it to pass, and do not drive yourself.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "now"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#ad2438"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#ffffff"
+              }
+            }
+          },
+          {
+            "id": "dhadk-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Talks",
+              "text": "For offices, schools and housing societies. No slides with arteries on them.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "talks"
+            },
+            "blocks": [
+              {
+                "id": "dhadk-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The chair is the problem",
+                  "subtitle": "",
+                  "text": "For offices. Everybody stands for the second half.",
+                  "points": "45 minutes\nUp to 300 people",
+                  "button_label": "Invite this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "invite",
+                    "url": null
+                  },
+                  "about": "The chair is the problem",
+                  "price": ""
+                }
+              },
+              {
+                "id": "dhadk-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "What children see us eat",
+                  "subtitle": "",
+                  "text": "For parents. No scolding.",
+                  "points": "40 minutes\nHindi, Marathi or English",
+                  "button_label": "Invite this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "invite",
+                    "url": null
+                  },
+                  "about": "What children see us eat",
+                  "price": ""
+                }
+              },
+              {
+                "id": "dhadk-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "After sixty",
+                  "subtitle": "",
+                  "text": "For housing societies, with tea and many questions.",
+                  "points": "60 minutes\nBring your parents",
+                  "button_label": "Invite this talk",
+                  "link": {
+                    "kind": "page",
+                    "page": "invite",
+                    "url": null
+                  },
+                  "about": "After sixty",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "dhadk-06",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "A talk, recorded",
+              "text": "Paste a link to one of your own films.",
+              "url": "",
+              "poster": "asset:hall",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dhadk-07",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Training",
+              "text": "Sample entries. Put your own here, with registration number.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "training"
+            },
+            "blocks": [
+              {
+                "id": "dhadk-07-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2015 to now",
+                  "title": "Consultant, heart care",
+                  "text": "A sample hospital, Pune",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-07-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2012",
+                  "title": "Advanced training, cardiology",
+                  "text": "A sample institute",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-07-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2009",
+                  "title": "MD, general medicine",
+                  "text": "A sample college",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "dhadk-07-4",
+                "type": "entry",
+                "settings": {
+                  "date": "2005",
+                  "title": "MBBS",
+                  "text": "A sample college",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "dhadk-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From organisers",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "dhadk-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "Nobody looked at a phone, and three people bought shoes.",
+                  "name": "Sample organiser",
+                  "role": "Office talk",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "dhadk-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He answered questions until the guard switched off the lights.",
+                  "name": "Sample organiser",
+                  "role": "Housing society",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "dhadk-09",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "A short letter, once a month",
+              "text": "One habit, one myth, one question from a reader.",
+              "ask_name": true,
+              "submit_label": "Send it to me",
+              "note": "One letter a month. Leave whenever you like.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "dhadk-10",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "dhadk-10-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I ask about my reports here?",
+                  "answer": "No, and please do not send them. Reports belong in a consultation."
+                }
+              },
+              {
+                "id": "dhadk-10-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you recommend products?",
+                  "answer": "No. I have nothing to sell you."
+                }
+              },
+              {
+                "id": "dhadk-10-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do you charge for talks?",
+                  "answer": "Companies pay. Schools do not."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "invite",
+        "title": "Invite me",
+        "seo_title": "Invite me | Dr. Kabir Oturkar",
+        "seo_description": "For a talk, an interview or a panel.",
+        "sections": [
+          {
+            "id": "dhadk-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Invite me",
+              "text": "Please do not write about your health here. For that, see your doctor, and in an emergency call 112.",
+              "email": "hello@dhadkan.example",
+              "phone": "+91 98765 43210",
+              "address": "Dr. Kabir Oturkar\nShivaji Nagar\nPune 411005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The chair is the problem\nWhat children see us eat\nAfter sixty\nAn interview or a panel",
+              "form_choice_label": "Which talk?",
+              "form_choices2": "Hindi\nMarathi\nEnglish",
+              "form_choice2_label": "In which language?",
+              "form_date": true,
+              "form_date_label": "Date of the event",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send the invitation",
+              "success_text": "Thank you. My office answers within three working days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Dr. Kabir Oturkar",
+        "seo_description": "A doctor who prefers prevention.",
+        "sections": [
+          {
+            "id": "dhadk-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:tree",
+              "heading": "I like being unnecessary",
+              "body": "<p>My father was a bus driver who sat for thirty years (this is a sample story). I became a heart doctor for him, and a speaker for the other drivers.</p><p>The best day at work is the one where somebody does not need to come back.</p>",
+              "button_label": "Invite me",
+              "button_link": {
+                "kind": "page",
+                "page": "invite",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "dhadk-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What I promise",
+              "body": "<p>I say what is known and what is not.</p><p>I do not promise cures.</p><p>I take no money from the makers of medicines or foods.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Dr. Kabir Oturkar",
+        "description": "Names and training shown here are samples. The articles are general information, not advice for you. For a health question, see your own doctor."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfcfd",
+          "surface": "#e5edf2",
+          "ink": "#10263a",
+          "accent": "#ad2438"
+        },
+        "heading_font": "libre-baskerville",
+        "body_font": "ibm-plex-sans",
+        "base_size": 18,
+        "radius": 8,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Articles",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#articles"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Talks",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#talks"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Training",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#training"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Invite me",
+            "link": {
+              "kind": "page",
+              "page": "invite",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Dr. Kabir Oturkar",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Invite me",
+            "cta_link": {
+              "kind": "page",
+              "page": "invite",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Dr. Kabir Oturkar",
+            "text": "Names and training shown here are samples. The articles are general information, not advice for you. For a health question, see your own doctor.",
+            "email": "hello@dhadkan.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Shivaji Nagar\nPune 411005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello doctor, we would like to invite you to speak",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Articles",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#articles"
+                },
+                "label_2": "Talks",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#talks"
+                },
+                "label_3": "When to go now",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#now"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "linkedin",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.linkedin.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "window": {
+        "path": "assets/window-1600.webp",
+        "widths": {
+          "400": "assets/window-400.webp",
+          "800": "assets/window-800.webp",
+          "1200": "assets/window-1200.webp",
+          "1600": "assets/window-1600.webp"
+        },
+        "alt": "A heart drawn on a foggy window",
+        "mime": "image/webp",
+        "name": "window.webp",
+        "bytes": 482280,
+        "width": 1600,
+        "height": 1400
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "Empty seats in a hall",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 190904,
+        "width": 1600,
+        "height": 1100
+      },
+      "tree": {
+        "path": "assets/tree-1600.webp",
+        "widths": {
+          "400": "assets/tree-400.webp",
+          "800": "assets/tree-800.webp",
+          "1200": "assets/tree-1200.webp",
+          "1600": "assets/tree-1600.webp"
+        },
+        "alt": "A large tree in a field",
+        "mime": "image/webp",
+        "name": "tree.webp",
+        "bytes": 279014,
+        "width": 1600,
+        "height": 1100
+      },
+      "walk": {
+        "path": "assets/walk-1600.webp",
+        "widths": {
+          "400": "assets/walk-400.webp",
+          "800": "assets/walk-800.webp",
+          "1200": "assets/walk-1200.webp",
+          "1600": "assets/walk-1600.webp"
+        },
+        "alt": "A person walking in a forest",
+        "mime": "image/webp",
+        "name": "walk.webp",
+        "bytes": 264536,
+        "width": 1600,
+        "height": 1100
+      },
+      "pen": {
+        "path": "assets/pen-1600.webp",
+        "widths": {
+          "400": "assets/pen-400.webp",
+          "800": "assets/pen-800.webp",
+          "1200": "assets/pen-1200.webp",
+          "1600": "assets/pen-1600.webp"
+        },
+        "alt": "The nib of a fountain pen",
+        "mime": "image/webp",
+        "name": "pen.webp",
+        "bytes": 64864,
+        "width": 1600,
+        "height": 1100
+      },
+      "hands": {
+        "path": "assets/hands-1600.webp",
+        "widths": {
+          "400": "assets/hands-400.webp",
+          "800": "assets/hands-800.webp",
+          "1200": "assets/hands-1200.webp",
+          "1600": "assets/hands-1600.webp"
+        },
+        "alt": "Folded hands",
+        "mime": "image/webp",
+        "name": "hands.webp",
+        "bytes": 182328,
+        "width": 1600,
+        "height": 1100
+      },
+      "sleep": {
+        "path": "assets/sleep-1600.webp",
+        "widths": {
+          "400": "assets/sleep-400.webp",
+          "800": "assets/sleep-800.webp",
+          "1200": "assets/sleep-1200.webp",
+          "1600": "assets/sleep-1600.webp"
+        },
+        "alt": "A bed beside a window",
+        "mime": "image/webp",
+        "name": "sleep.webp",
+        "bytes": 149594,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "The walk you will actually take",
+          "summary": "On exercise for people who do not like it.",
+          "image": "asset:walk",
+          "body": "The best exercise is the one you repeat. For most people that is a walk, at a speed where you can talk but would rather not sing.\n\nStart with ten minutes after one meal. Keep the shoes near the door.\n\nIf you have chest pain, breathlessness or a known heart condition, speak to your doctor before you begin. (Sample article.)"
+        },
+        {
+          "title": "Sleep is not laziness",
+          "summary": "Why I stopped being proud of five hours.",
+          "image": "asset:sleep",
+          "body": "For years I told people how little I slept, as if it were a medal.\n\nThen I read my own notes from those years. My handwriting was worse and so were my moods.\n\nPut the phone in another room for one week. That is the whole experiment. (Sample article.)"
+        },
+        {
+          "title": "Questions to take to your doctor",
+          "summary": "A page to print.",
+          "image": "asset:pen",
+          "body": "What do you think it is? What else could it be? What happens if we wait?\n\nIs there a simpler test first? What should make me come back sooner?\n\nWrite the answers down while you are still in the room. Nobody remembers them in the lift. (Sample article.)"
+        }
+      ],
+      "products": []
+    }
+  }
+}
