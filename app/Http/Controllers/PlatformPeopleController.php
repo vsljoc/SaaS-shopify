@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\SiteLifecycle;
+use App\Support\Like;
 use Illuminate\Database\Connection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ final class PlatformPeopleController extends Controller
     {
         $q = $this->words($request);
         $people = User::query()->where('role', '<>', 'super_admin')
-            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->whereRaw("lower(name) like ? escape '\\'", [$this->like($q)])->orWhereRaw("lower(email) like ? escape '\\'", [$this->like($q)])))
+            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->whereRaw("lower(name) like ? escape '!'", [$this->like($q)])->orWhereRaw("lower(email) like ? escape '!'", [$this->like($q)])))
             ->orderByDesc('id')->paginate(30)->withQueryString();
 
         return view('platform.people.index', ['people' => $people, 'q' => $q, 'facts' => $this->facts($people->getCollection())]);
@@ -35,7 +36,7 @@ final class PlatformPeopleController extends Controller
         $state = in_array($request->query('state'), ['active', 'suspended', 'closed', 'provisioning_failed'], true) ? $request->query('state') : null;
         $sites = Tenant::query()->whereNotIn('id', \App\Models\SiteTemplate::query()->whereNotNull('workspace_tenant_id')->select('workspace_tenant_id'))
             ->when($state !== null, fn ($w) => $w->where('status', $state))
-            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->whereRaw("lower(store_name) like ? escape '\\'", [$this->like($q)])->orWhereRaw("lower(platform_host) like ? escape '\\'", [$this->like($q)])))
+            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->whereRaw("lower(store_name) like ? escape '!'", [$this->like($q)])->orWhereRaw("lower(platform_host) like ? escape '!'", [$this->like($q)])))
             ->orderByDesc('created_at')->paginate(30)->withQueryString();
 
         return view('platform.people.sites', ['sites' => $sites, 'q' => $q, 'state' => $state, 'owners' => User::query()->findMany($sites->pluck('owner_id'))->keyBy('id'), 'plans' => $this->plans($sites->pluck('workspace_id'))]);
@@ -102,7 +103,7 @@ final class PlatformPeopleController extends Controller
 
     private function like(string $q): string
     {
-        return '%'.addcslashes(mb_strtolower($q), '%_\\').'%';
+        return Like::has(mb_strtolower($q));
     }
 
     /** @return array<int, array{sites: int, wallet: int, seen: ?string}> by person */

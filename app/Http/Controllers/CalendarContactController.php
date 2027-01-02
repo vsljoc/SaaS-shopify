@@ -8,6 +8,7 @@ use App\Models\Calendar\Booking;
 use App\Models\Calendar\Contact;
 use App\Models\Calendar\Schedule;
 use App\Services\Calendar\CalendarAccess;
+use App\Support\Like;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,8 +33,8 @@ final class CalendarContactController extends Controller
     {
         $query = Contact::query()->where('workspace_id', $workspace->id);
         foreach (array_slice(preg_split('/\s+/u', mb_strtolower($text), -1, PREG_SPLIT_NO_EMPTY), 0, 6) as $word) {
-            $like = '%'.addcslashes($word, '\\%_').'%';
-            $query->whereRaw("(lower(coalesce(name, '')) like ? escape '\\' or email like ? escape '\\' or coalesce(phone, '') like ? escape '\\')", [$like, $like, $like]);
+            $like = Like::has($word);
+            $query->whereRaw("(lower(coalesce(name, '')) like ? escape '!' or email like ? escape '!' or coalesce(phone, '') like ? escape '!')", [$like, $like, $like]);
         }
 
         return $query;

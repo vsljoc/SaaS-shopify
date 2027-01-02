@@ -20,6 +20,7 @@ use App\Services\Inventory\ReorderReport;
 use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockBook;
 use App\Services\ToolSwitches;
+use App\Support\Like;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -194,7 +195,7 @@ final class InventoryController extends Controller
         $workspace = $this->access->workspace($r);
         $f = $r->validate(['channel' => ['nullable', 'integer'], 'q' => ['nullable', 'string', 'max:100']]) + ['channel' => null, 'q' => ''];
         $orders = Order::query()->where('workspace_id', $workspace->id)->when($f['channel'], fn ($q) => $q->where('channel_id', $f['channel']))
-            ->when($f['q'], fn ($q) => $q->whereRaw("lower(number) like ? escape '\\'", ['%'.addcslashes(mb_strtolower($f['q']), '\\%_').'%']))
+            ->when($f['q'], fn ($q) => $q->whereRaw("lower(number) like ? escape '!'", [Like::has(mb_strtolower($f['q']))]))
             ->with(['channel', 'lines.item:id,name'])->orderByDesc('ordered_at')->orderByDesc('id')->paginate(30)->withQueryString();
 
         return view('inventory.orders', $this->shell($r, $workspace) + ['orders' => $orders, 'filters' => $f, 'channels' => $this->channelNames($workspace->id)]);

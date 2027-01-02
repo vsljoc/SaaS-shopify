@@ -8,6 +8,7 @@ use App\Models\Tenant;
 use App\Services\Calendar\CalendarAccess;
 use App\Services\HotelBookingService;
 use App\Services\ToolSwitches;
+use App\Support\Like;
 use App\Support\Money;
 use App\Support\TenantScope;
 use Closure;
@@ -36,7 +37,7 @@ final class FindController extends Controller
         if (mb_strlen($words) < 2) {
             return $this->answer([]);
         }
-        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $words).'%'; // read with "escape '!'"
+        $like = Like::has($words); // read with "escape '!'"
         $sites = $this->tenants->listOwned($request->user());
         $site = $this->site($request, $sites);
         $managed = $this->ask(fn () => $this->calendars->workspaces($request->user())

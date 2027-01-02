@@ -12,6 +12,7 @@ use App\Models\Tenant\Customer;
 use App\Models\Tenant\Order;
 use App\Models\User;
 use App\Repositories\StoreSettingsRepository;
+use App\Support\Like;
 use App\Support\Money;
 use App\Support\TenantScope;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -55,12 +56,12 @@ final class StoreCustomers
 
     private function query(string $search): Builder
     {
-        $like = '%'.addcslashes(mb_strtolower($search), '%_\\').'%';
+        $like = Like::has(mb_strtolower($search));
         $orders = fn () => Order::query()->whereColumn('orders.customer_id', 'customers.id')->whereNotIn('status', [Order::STATUS_CANCELLED, Order::STATUS_RETURNED]);
 
         return Customer::query()->whereNull('deleted_at')->select('customers.*')
             ->addSelect(['orders_count' => $orders()->selectRaw('count(*)'), 'spent_minor' => $orders()->selectRaw('coalesce(sum(total_minor), 0)'), 'last_order_at' => $orders()->selectRaw('max(created_at)')])
-            ->when($search !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(name) like ? escape '\\'", [$like])->orWhereRaw("lower(email) like ? escape '\\'", [$like])->orWhereRaw("phone like ? escape '\\'", [$like])));
+            ->when($search !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(name) like ? escape '!'", [$like])->orWhereRaw("lower(email) like ? escape '!'", [$like])->orWhereRaw("phone like ? escape '!'", [$like])));
     }
 
     // ---- Carts left behind -----------------------------------------------------------------------

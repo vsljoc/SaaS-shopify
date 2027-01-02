@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Inventory;
 
+use App\Support\Like;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -89,8 +90,8 @@ class Item extends InventoryModel
     public function scopeSearch(Builder $query, string $text): void
     {
         foreach (array_slice(preg_split('/\s+/u', mb_strtolower($text), -1, PREG_SPLIT_NO_EMPTY) ?: [], 0, 6) as $word) {
-            $like = '%'.addcslashes($word, '\\%_').'%';
-            $query->whereRaw("(lower(inv_items.name) like ? escape '\\' or lower(inv_items.sku) like ? escape '\\')", [$like, $like]);
+            $like = Like::has($word);
+            $query->whereRaw("(lower(inv_items.name) like ? escape '!' or lower(inv_items.sku) like ? escape '!')", [$like, $like]);
         }
     }
 }

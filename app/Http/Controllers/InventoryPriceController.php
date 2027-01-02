@@ -14,6 +14,7 @@ use App\Services\Inventory\PriceRule;
 use App\Services\Inventory\Prices;
 use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockFiles;
+use App\Support\Like;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -120,8 +121,8 @@ final class InventoryPriceController extends Controller
         $show = $channel->price_rule === null ? 'all' : ($f['show'] ?? ($channel->prices_on_at === null && $counts['change'] ? 'change' : ($counts['check'] ? 'check' : 'all')));
         $listings = $lists[$show];
         foreach (array_slice(preg_split('/\s+/u', mb_strtolower($q), -1, PREG_SPLIT_NO_EMPTY) ?: [], 0, 6) as $word) {
-            $like = '%'.addcslashes($word, '\\%_').'%';
-            $listings->whereRaw("(lower(inv_listings.title) like ? escape '\\' or lower(inv_listings.sku) like ? escape '\\')", [$like, $like]);
+            $like = Like::has($word);
+            $listings->whereRaw("(lower(inv_listings.title) like ? escape '!' or lower(inv_listings.sku) like ? escape '!')", [$like, $like]);
         }
         $agreeable = $this->prices->held($channel, $this->prices->agreeable());
 

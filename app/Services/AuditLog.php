@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Tenant;
 use App\Models\User;
+use App\Support\Like;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -33,13 +34,13 @@ final class AuditLog
     public function lines(array $find, ?Tenant $site = null, ?int $user = null): LengthAwarePaginator
     {
         $words = trim((string) ($find['q'] ?? ''));
-        $like = '%'.addcslashes(mb_strtolower($words), '%_\\').'%';
+        $like = Like::has(mb_strtolower($words));
         $zone = app(\App\Support\Clock::class)->zone();
 
         return $this->table()
             ->when($site !== null, fn (Builder $q) => $q->where('tenant_id', $site->getKey()))
             ->when($user !== null, fn (Builder $q) => $q->where('user_id', $user))
-            ->when($words !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(summary) like ? escape '\\'", [$like])->orWhereRaw("lower(who) like ? escape '\\'", [$like])->orWhereRaw("lower(site) like ? escape '\\'", [$like])))
+            ->when($words !== '', fn (Builder $q) => $q->where(fn (Builder $w) => $w->whereRaw("lower(summary) like ? escape '!'", [$like])->orWhereRaw("lower(who) like ? escape '!'", [$like])->orWhereRaw("lower(site) like ? escape '!'", [$like])))
             ->when($find['from'] ?? null, fn (Builder $q, string $day) => $q->where('at', '>=', \Illuminate\Support\Carbon::parse($day, $zone)->startOfDay()->utc()))
             ->when($find['to'] ?? null, fn (Builder $q, string $day) => $q->where('at', '<=', \Illuminate\Support\Carbon::parse($day, $zone)->endOfDay()->utc()))
             ->orderByDesc('id')->paginate(50)->withQueryString();

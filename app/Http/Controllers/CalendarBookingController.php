@@ -13,6 +13,7 @@ use App\Services\Calendar\CalendarAccess;
 use App\Services\Calendar\CalendarException;
 use App\Services\Calendar\Clock;
 use App\Services\Calendar\SlotCalendar;
+use App\Support\Like;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -63,10 +64,10 @@ final class CalendarBookingController extends Controller
     private function filtered(Builder $query, array $filters): Builder
     {
         foreach (array_slice(preg_split('/\s+/u', mb_strtolower($filters['q'] ?? ''), -1, PREG_SPLIT_NO_EMPTY), 0, 6) as $word) {
-            $like = '%'.addcslashes($word, '\\%_').'%';
-            $query->where(fn ($q) => $q->whereRaw("lower(cal_bookings.title) like ? escape '\\'", [$like])
+            $like = Like::has($word);
+            $query->where(fn ($q) => $q->whereRaw("lower(cal_bookings.title) like ? escape '!'", [$like])
                 ->when(\Illuminate\Support\Str::isUuid($word), fn ($q) => $q->orWhere('uid', $word))
-                ->orWhereHas('attendees', fn ($a) => $a->whereRaw("(lower(name) like ? escape '\\' or email like ? escape '\\' or phone like ? escape '\\')", [$like, $like, $like])));
+                ->orWhereHas('attendees', fn ($a) => $a->whereRaw("(lower(name) like ? escape '!' or email like ? escape '!' or phone like ? escape '!')", [$like, $like, $like])));
         }
 
         return $query->when($filters['type'] ?? null, fn ($q, $id) => $q->where('event_type_id', $id))

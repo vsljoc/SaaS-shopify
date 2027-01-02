@@ -17,6 +17,7 @@ use App\Services\Inventory\Places;
 use App\Services\Inventory\SheetDownload;
 use App\Services\Inventory\StockFiles;
 use App\Services\ToolSwitches;
+use App\Support\Like;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -103,8 +104,8 @@ final class InventoryChannelController extends Controller
             'errors' => $live()->whereNotNull('error'), default => $live(),
         };
         foreach (array_slice(preg_split('/\s+/u', mb_strtolower($f['q'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) ?: [], 0, 6) as $word) {
-            $like = '%'.addcslashes($word, '\\%_').'%';
-            $listings->whereRaw("(lower(inv_listings.title) like ? escape '\\' or lower(inv_listings.sku) like ? escape '\\')", [$like, $like]);
+            $like = Like::has($word);
+            $listings->whereRaw("(lower(inv_listings.title) like ? escape '!' or lower(inv_listings.sku) like ? escape '!')", [$like, $like]);
         }
 
         return view('inventory.channel', $this->shell($r, $workspace) + [
