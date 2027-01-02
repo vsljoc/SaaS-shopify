@@ -90,9 +90,9 @@
                     <label class="co-addon__what" for="a-{{ $a->id }}"><strong>{{ $a->name }}</strong>@if ($a->summary)<span>{{ $a->summary }}</span>@endif @if ($a->have > 0)<span>You have {{ $a->have === 1 && (int) $a->most === 1 ? 'it' : $a->have }}.</span>@endif</label>
                     <span class="co-addon__price">@if ($a->repeats)<span data-for="monthly"><b>{{ Money::format($a->monthly_minor) }}</b> a month</span><span data-for="annual"><b>{{ Money::format($a->annual_minor) }}</b> a year</span>@else<b>{{ Money::format($a->once_minor) }}</b> once @endif</span>
                     @if ((int) $a->most === 1)
-                        <span class="switch"><input type="checkbox" id="a-{{ $a->id }}" @checked($a->have > 0)><span></span></span>
+                        <span class="switch"><input type="checkbox" id="a-{{ $a->id }}" @checked($a->start > 0)><span></span></span>
                     @else
-                        <span class="co-step"><button type="button" data-less aria-label="One less: {{ $a->name }}">−</button><input type="number" inputmode="numeric" id="a-{{ $a->id }}" min="0" max="{{ $a->most }}" value="{{ $a->have }}"><button type="button" data-more aria-label="One more: {{ $a->name }}">+</button></span>
+                        <span class="co-step"><button type="button" data-less aria-label="One less: {{ $a->name }}">−</button><input type="number" inputmode="numeric" id="a-{{ $a->id }}" min="0" max="{{ $a->most }}" value="{{ $a->start }}"><button type="button" data-more aria-label="One more: {{ $a->name }}">+</button></span>
                     @endif
                 </li>
             @endforeach

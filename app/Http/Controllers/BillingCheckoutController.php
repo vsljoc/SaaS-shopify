@@ -67,7 +67,10 @@ final class BillingCheckoutController extends Controller
             'workspace' => $workspace, 'workspaces' => $this->credits->workspaces($r->user())->where('owner_id', $r->user()->id)->values(),
             'plans' => $shown, 'chosen' => $chosen, 'interval' => $interval, 'sub' => $sub,
             'works' => $works = $this->works($shown), 'free' => $this->free($works),
-            'addons' => $this->shelf($workspace->id, $categories, $sub), 'ways' => $this->wallet->waysToPay($r->user()),
+            'addons' => $this->shelf($workspace->id, $categories, $sub)->each(function (object $a) use ($r): void {
+                // Chosen in the cart, before there was an account (App\Services\SalesCart).
+                $a->start = max((int) $a->have, min((int) $r->input('addons.'.$a->id, 0), (int) ($a->most ?? 1000)));
+            }), 'ways' => $this->wallet->waysToPay($r->user()),
             'state' => $this->state($r, $workspace->id, $shown, $sub), 'reference' => (string) Str::uuid(),
         ])->header('Cache-Control', 'no-store, private');
     }
@@ -120,6 +123,7 @@ final class BillingCheckoutController extends Controller
         $db = DB::connection(config('tenancy.database.central_connection'));
         $row = $db->table('billing_invoices')->where('id', $invoice)->where('payer_user_id', $r->user()->id)->first();
         abort_unless($row !== null, 404);
+        app(\App\Services\SalesCart::class)->clear($r, $r->user());
 
         return response()->view('billing.checkout-done', [
             'invoice' => $row, 'lines' => json_decode($row->lines ?? '[]', true), 'plan' => $db->table('billing_plans')->where('id', $row->plan_id)->value('name'),

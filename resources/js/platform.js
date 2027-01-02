@@ -102,10 +102,10 @@
     if (e.key !== 'Escape') return;
     $$('.drawer.is-open').forEach(closeDrawer);
     if (side && side.classList.contains('is-open')) setSide(false);
-    $$('details.menu[open]').forEach((d) => { d.open = false; const s = $('summary', d); if (s) s.focus(); });
+    $$('details.menu[open], details[data-menu][open]').forEach((d) => { d.open = false; const s = $('summary', d); if (s) s.focus(); });
   });
   document.addEventListener('click', (e) => {
-    $$('details.menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+    $$('details.menu[open], details[data-menu][open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
 
   /* ---------- Password reveal and live rules ---------- */

@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Billing\FeatureCatalog;
 use App\Models\BillingAddon;
+use App\Platform\FunnelPages;
 use App\Platform\SalesPages;
 use App\Platform\ToolCatalog;
 use App\Services\Billing\WalletBilling;
@@ -40,7 +41,7 @@ final class SalesSite
     /** @return list<string> the addresses of all pages but the home page, for the sitemap */
     public function addresses(): array
     {
-        return [...array_keys($this->tools()), SalesPages::ABOUT, ...array_keys($this->company->pages())];
+        return [FunnelPages::SALES, FunnelPages::SERVICES, FunnelPages::PRICING, ...array_keys($this->tools()), SalesPages::ABOUT, ...array_keys($this->company->pages())];
     }
 
     /** @return ?array{0: string, 1: array<string, mixed>} view and its data, or null when there is no such page */
@@ -48,6 +49,15 @@ final class SalesSite
     {
         if ($slug === SalesPages::ABOUT) {
             return ['sales.about', ['company' => $this->company()]];
+        }
+        if ($slug === FunnelPages::SALES) {
+            return ['sales.all-in-one', $this->everything()];
+        }
+        if ($slug === FunnelPages::SERVICES) {
+            return ['sales.services', $this->services()];
+        }
+        if ($slug === FunnelPages::PRICING) {
+            return ['sales.pricing', $this->pricing()];
         }
         if ($legal = $this->company->page($slug)) {
             return ['sales.legal', ['page' => $legal]];
@@ -75,6 +85,117 @@ final class SalesSite
         return ['tools' => $this->tools(), 'plans' => $this->plans(array_keys(self::KINDS), self::FOCUS), 'addons' => $this->addons(array_keys(self::KINDS))];
     }
 
+    /** @return array<string, mixed> */
+    private function everything(): array
+    {
+        $plans = $this->plans(array_keys(self::KINDS), self::FOCUS);
+        // Two marketplaces that are open, for the example on the page; the store's own count is the third.
+        // Those a shop in India knows best come first.
+        $markets = collect($this->marketplaces())->sortBy(static function (string $name): int {
+            foreach (['Amazon', 'Flipkart', 'Meesho', 'Myntra'] as $place => $known) {
+                if (str_contains($name, $known)) {
+                    return $place;
+                }
+            }
+
+            return 9;
+        })->take(2)->values()->all();
+
+        return ['tools' => $this->tools(), 'plans' => $plans, 'free' => $this->free(), 'from' => $this->cheapest($plans), 'instead' => array_intersect_key(FunnelPages::INSTEAD, $this->tools()),
+            'markets' => $this->switches->on('inventory') ? $markets : []];
+    }
+
+    /** @return array<string, mixed> */
+    private function services(): array
+    {
+        $open = ['booking' => $this->switches->on('calendar'), 'chatbot' => $this->switches->on('ai') && $this->switches->on('ai.chatbot')];
+        $setups = [];
+        foreach (app(StartSetups::class)->all() as $key => $setup) {
+            $words = FunnelPages::SETUPS[$key] ?? null;
+            $can = $open + ['site' => $this->switches->on($setup['site'] === 'makecommerce' ? 'new.store' : 'new.website')];
+            $parts = $words === null ? [] : array_intersect_key($words['parts'], array_filter($can));
+            if ($parts !== []) {
+                $setups[$key] = ['name' => $setup['name'], 'parts' => $parts] + $words;
+            }
+        }
+        // The shop first: most visitors sell something.
+        $setups = array_replace(array_intersect_key(FunnelPages::SETUPS, $setups), $setups);
+
+        return ['setups' => $setups, 'done' => $this->byHand(), 'email' => $this->company()['email'] ?? null, 'free' => $this->free()];
+    }
+
+    /** @return array<string, mixed> */
+    private function pricing(): array
+    {
+        $works = array_values(array_filter(FeatureCatalog::WORKS, fn (string $key): bool => ! $this->switches->hidesFeature($key)));
+        $free = $this->freeLimits();
+        $compare = [];
+        foreach (self::KINDS as $kind => $label) {
+            $plans = $this->catalog()->where('category', $kind)->values();
+            $rows = [];
+            foreach ($works as $key) {
+                $cells = $plans->map(static function (object $p) use ($key): ?string {
+                    $feature = $p->features->get($key);
+
+                    return $feature === null || $feature->limit_quantity === 0 ? null : FeatureCatalog::amount($key, $feature->limit_quantity === null ? null : (int) $feature->limit_quantity);
+                })->all();
+                if (array_filter($cells) !== []) {
+                    $rows[FeatureCatalog::label($key)] = [array_key_exists($key, $free) && $free[$key] !== 0 ? FeatureCatalog::amount($key, $free[$key]) : null, ...$cells];
+                }
+            }
+            if ($rows !== []) {
+                $compare[$kind] = ['names' => $plans->pluck('name')->all(), 'rows' => $rows];
+            }
+        }
+
+        return ['plans' => $this->plans(array_keys(self::KINDS), self::FOCUS), 'addons' => $this->addons(array_keys(self::KINDS)), 'compare' => $compare, 'free' => $this->free()];
+    }
+
+    /** What somebody has without a plan, as lines. @return list<string> */
+    private function free(): array
+    {
+        $limits = $this->freeLimits();
+        $lines = [];
+        foreach (['sites.count', 'products.count', 'storage.media_bytes', 'calendar.event_types'] as $key) {
+            if (($limits[$key] ?? 0) !== 0 && ! $this->switches->hidesFeature($key)) {
+                $lines[] = FeatureCatalog::line($key, $limits[$key]);
+            }
+        }
+        $credits = (int) config('platform_billing.free_credits');
+        if (($limits['ai.assistants'] ?? 0) !== 0 && $credits > 0 && ! $this->switches->hidesFeature('ai.assistants')) {
+            $lines[] = 'A chatbot with '.$credits.' AI credits to try it';
+        }
+
+        return $lines;
+    }
+
+    /** @return array<string, ?int> */
+    private function freeLimits(): array
+    {
+        return config('platform_billing.free') + (array) config('platform_billing.free_tools');
+    }
+
+    /** The lowest monthly price on sale, such as "₹499 a month". @param array<string, array{plans: list<array<string, mixed>>}> $plans */
+    private function cheapest(array $plans): ?string
+    {
+        $months = collect($plans)->flatMap(static fn (array $set): array => $set['plans'])->pluck('prices.monthly')->filter();
+
+        return $months->isEmpty() ? null : Money::format((int) $months->min()).' a month';
+    }
+
+    /** Work the platform owner does for a customer and sells as an add-on. @return list<array{id: string, name: string, summary: ?string, price: string}> */
+    private function byHand(): array
+    {
+        try {
+            return BillingAddon::query()->where('active', true)->whereNull('feature_key')->where('repeats', false)->orderBy('once_minor')->get()
+                ->map(static fn (BillingAddon $a): array => ['id' => (string) $a->id, 'name' => $a->name, 'summary' => $a->summary, 'price' => Money::format($a->once_minor)])->all();
+        } catch (Throwable $e) {
+            report($e);
+
+            return [];
+        }
+    }
+
     /**
      * Plans on sale by kind of site, with the lines that matter on this page.
      *
@@ -99,7 +220,7 @@ final class SalesSite
                 }
 
                 return [
-                    'name' => $plan->name, 'summary' => $plan->summary, 'best' => (bool) $plan->highlighted, 'lines' => $lines,
+                    'id' => $plan->id, 'prices' => $plan->prices, 'name' => $plan->name, 'summary' => $plan->summary, 'best' => (bool) $plan->highlighted, 'lines' => $lines,
                     'price' => Money::format($month ?? $year), 'per' => $month !== null ? 'a month' : 'a year',
                     'year' => $month !== null && $year !== null ? 'or '.Money::format($year).' a year' : null,
                 ];

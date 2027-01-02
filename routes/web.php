@@ -33,6 +33,15 @@ use App\Http\Controllers\TemplatePreviewController;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
+// Buying a plan before there is an account. Every customer's store has a /cart and a /checkout of its own (routes/tenant.php),
+// so these two answer on the platform's own names only.
+Route::domain('{platform}')->where(['platform' => implode('|', array_map(static fn (string $d): string => preg_quote($d), config('tenancy.central_domains')))])
+    ->controller(\App\Http\Controllers\SalesCartController::class)->group(function () {
+        Route::get('/cart', 'show')->middleware('throttle:120,1,sales-cart')->name('sales.cart');
+        Route::post('/cart', 'update')->middleware('throttle:60,1,sales-cart-change')->name('sales.cart.update');
+        Route::get('/checkout', 'checkout')->middleware('throttle:60,1,sales-checkout')->name('sales.checkout');
+    });
+
 Route::middleware('central')->group(function () {
     Route::prefix('/widget')->withoutMiddleware([
         \Illuminate\Cookie\Middleware\EncryptCookies::class,

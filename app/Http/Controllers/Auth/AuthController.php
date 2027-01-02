@@ -37,11 +37,13 @@ class AuthController extends Controller
         if (! $this->authService->normalUserLoginService($request->validated(), $request)) {
             return redirect()->route('auth.two-step');
         }
+        app(\App\Services\SalesCart::class)->keep($request, $request->user());
         return redirect()->intended($request->user()->hasVerifiedEmail() ? '/dashboard' : '/email/verify');
     }
     public function normalUserRegister(AuthRequest $request): RedirectResponse
     {
-        $this->authService->normalUserRegisterService($request->validated(), $request);
+        $user = $this->authService->normalUserRegisterService($request->validated(), $request);
+        app(\App\Services\SalesCart::class)->keep($request, $user);
         return redirect()->route('verification.notice');
     }
 
@@ -54,8 +56,8 @@ class AuthController extends Controller
     {
         $request->fulfill();
 
-        // Who was on the way somewhere when they signed up, such as from Shopify, goes on there.
-        return redirect()->intended(route('dashboard'));
+        // Who was on the way somewhere when they signed up, such as from Shopify, goes on there. Who chose a plan goes on paying.
+        return redirect()->intended(app(\App\Services\SalesCart::class)->resume($request, $request->user()) ?? route('dashboard'));
     }
 
     public function resendVerification(Request $request): RedirectResponse
@@ -73,7 +75,7 @@ class AuthController extends Controller
         if ($request->user()->markEmailAsVerified()) {
             event(new Verified($request->user()));
         }
-        return redirect()->intended(route('dashboard'))->with('status', 'Email verified for local testing.');
+        return redirect()->intended(app(\App\Services\SalesCart::class)->resume($request, $request->user()) ?? route('dashboard'))->with('status', 'Email verified for local testing.');
     }
 
     public function logout(Request $request): RedirectResponse

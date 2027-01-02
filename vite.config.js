@@ -15,6 +15,8 @@ export default defineConfig({
                 // Plans and paying, one light page of its own (layouts/pay.blade.php).
                 'resources/css/checkout.css',
                 'resources/js/checkout.js',
+                // The sales page's stock example and the public cart (layouts/buy.blade.php).
+                'resources/js/sales.js',
                 // Built-in video meeting page (LiveKit client); only on /meet/{key}.
                 'resources/js/meet.js',
                 // Tenant storefronts and websites (the four templates).
