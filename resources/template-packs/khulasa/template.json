@@ -1,0 +1,957 @@
+{
+  "format": 1,
+  "key": "khulasa",
+  "kind": "dynamic_website",
+  "name": "Khulasa",
+  "description": "A video creator’s own site in white and leaf green: who he is in five tiles, every channel in one place, courses, talks for colleges, a weekly letter and a form for brands that says what he refuses.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#ffffff",
+    "surface": "#e8f5ec",
+    "ink": "#0e1f17",
+    "accent": "#0b7440"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 65,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Ishaan Vaidyan | I explain money and work",
+        "seo_description": "Videos, courses and a letter, in plain Hindi and English.",
+        "sections": [
+          {
+            "id": "khula-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "I read the boring page so you do not have to",
+              "text": "I am Ishaan. I explain salaries, loans and contracts in eight minutes, with a marker and a bad drawing.",
+              "image": "asset:setup",
+              "layout": "split",
+              "button_label": "Watch the videos",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#watch"
+              },
+              "button2_label": "Work with me",
+              "button2_link": {
+                "kind": "page",
+                "page": "together",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e8f5ec"
+              }
+            }
+          },
+          {
+            "id": "khula-02",
+            "type": "trust-cards",
+            "hidden": false,
+            "settings": {
+              "heading": "",
+              "count_up": true,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "khula-02-1",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "412",
+                  "text": "videos, one marker",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-02-2",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "8",
+                  "text": "minutes, on average",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-02-3",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "2",
+                  "text": "languages, often in one sentence",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-02-4",
+                "type": "card",
+                "settings": {
+                  "image_1": null,
+                  "image_2": null,
+                  "image_3": null,
+                  "image_4": null,
+                  "stars": 0,
+                  "figure": "0",
+                  "text": "tips on which share to buy",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "khula-03",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Five things about me",
+              "text": "",
+              "columns": 3,
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "khula-03-1",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "wide",
+                  "image": null,
+                  "figure": "",
+                  "title": "I was the person who read the contract",
+                  "text": "In my first job I found a clause about shoes. Everyone asked me to read theirs after that.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-03-2",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "I draw badly",
+                  "text": "It keeps the ideas simple.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-03-3",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "One bag",
+                  "text": "That is the whole studio.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-03-4",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "I correct myself",
+                  "text": "Every mistake gets its own short video.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "khula-03-5",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "I say no a lot",
+                  "text": "Mostly to loan companies.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "What I refuse",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#faq"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "khula-04",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Watch",
+              "subheading": "Pick the length of your tea.",
+              "text": "Put your own links behind these.",
+              "columns": 2,
+              "background": "surface",
+              "anchor": "watch"
+            },
+            "blocks": [
+              {
+                "id": "khula-04-1",
+                "type": "entry",
+                "settings": {
+                  "title": "Eight minutes: the big ones",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "khula-04-2",
+                "type": "entry",
+                "settings": {
+                  "title": "One minute: the quick ones",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.instagram.com/"
+                  }
+                }
+              },
+              {
+                "id": "khula-04-3",
+                "type": "entry",
+                "settings": {
+                  "title": "One hour: questions, live",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.youtube.com/"
+                  }
+                }
+              },
+              {
+                "id": "khula-04-4",
+                "type": "entry",
+                "settings": {
+                  "title": "To read instead",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "https://www.linkedin.com/"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "khula-05",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "Start with this one",
+              "text": "Paste a link to the video a new person should see first.",
+              "url": "",
+              "poster": "asset:desk",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "khula-06",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Learn with me",
+              "text": "Small courses. You can finish them on a Sunday.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "learn"
+            },
+            "blocks": [
+              {
+                "id": "khula-06-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:pencils",
+                  "title": "Your first salary",
+                  "subtitle": "",
+                  "text": "What the slip says, line by line.",
+                  "points": "",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "together",
+                    "url": null
+                  },
+                  "about": "Your first salary",
+                  "price": "₹499"
+                }
+              },
+              {
+                "id": "khula-06-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:desk",
+                  "title": "Before you sign",
+                  "subtitle": "",
+                  "text": "Rent, jobs and loans: eleven lines to look for.",
+                  "points": "",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "together",
+                    "url": null
+                  },
+                  "about": "Before you sign",
+                  "price": "₹799"
+                }
+              },
+              {
+                "id": "khula-06-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:kit",
+                  "title": "Make a video your uncle finishes",
+                  "subtitle": "",
+                  "text": "How I write, film and cut one in a day.",
+                  "points": "",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "together",
+                    "url": null
+                  },
+                  "about": "Make a video your uncle finishes",
+                  "price": "₹1,499"
+                }
+              }
+            ]
+          },
+          {
+            "id": "khula-07",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hall",
+              "heading": "I come to colleges too",
+              "body": "<p>One hour, one marker, and a real salary slip on the board (mine).</p><p>For government colleges I only ask for the train ticket.</p>",
+              "button_label": "Invite me",
+              "button_link": {
+                "kind": "page",
+                "page": "together",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "talks"
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#0e1f17"
+              },
+              "text": {
+                "color": "#ffffff",
+                "heading": "#ffffff",
+                "accent": "#8fe0b0"
+              }
+            }
+          },
+          {
+            "id": "khula-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the comments",
+              "layout": "marquee",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "khula-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "My father watched it twice and then called the bank.",
+                  "name": "Sample viewer",
+                  "role": "Loans",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "khula-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "You draw like my nephew. I understood everything.",
+                  "name": "Sample viewer",
+                  "role": "Salary slip",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "khula-08-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I asked about clause nine. They removed it.",
+                  "name": "Sample viewer",
+                  "role": "Contracts",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "khula-09",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "One page on Fridays",
+              "text": "One idea, one drawing, one thing to check this weekend.",
+              "ask_name": true,
+              "submit_label": "Send me Friday’s page",
+              "note": "One letter a month. Leave whenever you like.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "khula-10",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "For brands, before you write",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "khula-10-1",
+                "type": "question",
+                "settings": {
+                  "question": "What do you refuse?",
+                  "answer": "Betting, quick loans, and anything that promises a return."
+                }
+              },
+              {
+                "id": "khula-10-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you say it is paid?",
+                  "answer": "Yes, in the first ten seconds and in writing."
+                }
+              },
+              {
+                "id": "khula-10-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can we see it first?",
+                  "answer": "You can check the facts. The jokes are mine."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "together",
+        "title": "Work with me",
+        "seo_title": "Work with me | Ishaan Vaidyan",
+        "seo_description": "For a course, a college or a brand.",
+        "sections": [
+          {
+            "id": "khula-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me what you have in mind",
+              "text": "Two lines are enough. For brands, please add the product’s page.",
+              "email": "hello@khulasa.example",
+              "phone": "+91 98765 43210",
+              "address": "Ishaan Vaidyan\nNavrangpura\nAhmedabad 380009",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Ahmedabad+380009"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Your first salary\nBefore you sign\nMake a video your uncle finishes\nA talk at a college\nA brand film",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thanks! I answer on weekdays, usually after lunch.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Ishaan Vaidyan",
+        "seo_description": "From an accounts desk to a marker.",
+        "sections": [
+          {
+            "id": "khula-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "I was in accounts for six years",
+              "body": "<p>People came to my desk with papers they were ashamed not to understand (this is a sample story).</p><p>I began to film the answers so that nobody had to ask in front of the others.</p>",
+              "button_label": "Work with me",
+              "button_link": {
+                "kind": "page",
+                "page": "together",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "khula-13",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "House rules",
+              "body": "<p>If I do not understand it, I do not film it.</p><p>If I was paid, I say so.</p><p>If I was wrong, I say so louder.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Ishaan Vaidyan",
+        "description": "Money and work, explained slowly. Names and numbers here are samples. Nothing here is financial advice."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffffff",
+          "surface": "#e8f5ec",
+          "ink": "#0e1f17",
+          "accent": "#0b7440"
+        },
+        "heading_font": "poppins",
+        "body_font": "inter",
+        "base_size": 17,
+        "radius": 20,
+        "button": "pill",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Watch",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#watch"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Learn",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#learn"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Talks",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#talks"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Work with me",
+            "link": {
+              "kind": "page",
+              "page": "together",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Ishaan Vaidyan",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Work with me",
+            "cta_link": {
+              "kind": "page",
+              "page": "together",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Ishaan Vaidyan",
+            "text": "Money and work, explained slowly. Names and numbers here are samples. Nothing here is financial advice.",
+            "email": "hello@khulasa.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Navrangpura\nAhmedabad 380009",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Ishaan, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Watch",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#watch"
+                },
+                "label_2": "Learn",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#learn"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s3",
+              "type": "social",
+              "settings": {
+                "network": "linkedin",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.linkedin.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "setup": {
+        "path": "assets/setup-1600.webp",
+        "widths": {
+          "400": "assets/setup-400.webp",
+          "800": "assets/setup-800.webp",
+          "1200": "assets/setup-1200.webp",
+          "1600": "assets/setup-1600.webp"
+        },
+        "alt": "A camera on a tripod by the sea",
+        "mime": "image/webp",
+        "name": "setup.webp",
+        "bytes": 92870,
+        "width": 1600,
+        "height": 1400
+      },
+      "kit": {
+        "path": "assets/kit-1600.webp",
+        "widths": {
+          "400": "assets/kit-400.webp",
+          "800": "assets/kit-800.webp",
+          "1200": "assets/kit-1200.webp",
+          "1600": "assets/kit-1600.webp"
+        },
+        "alt": "A filming kit laid out",
+        "mime": "image/webp",
+        "name": "kit.webp",
+        "bytes": 307370,
+        "width": 1600,
+        "height": 1100
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "A cup of black coffee on white",
+        "mime": "image/webp",
+        "name": "desk.webp",
+        "bytes": 22212,
+        "width": 1600,
+        "height": 1100
+      },
+      "pencils": {
+        "path": "assets/pencils-1600.webp",
+        "widths": {
+          "400": "assets/pencils-400.webp",
+          "800": "assets/pencils-800.webp",
+          "1200": "assets/pencils-1200.webp",
+          "1600": "assets/pencils-1600.webp"
+        },
+        "alt": "Pencils on yellow",
+        "mime": "image/webp",
+        "name": "pencils.webp",
+        "bytes": 137448,
+        "width": 1600,
+        "height": 1100
+      },
+      "hall": {
+        "path": "assets/hall-1600.webp",
+        "widths": {
+          "400": "assets/hall-400.webp",
+          "800": "assets/hall-800.webp",
+          "1200": "assets/hall-1200.webp",
+          "1600": "assets/hall-1600.webp"
+        },
+        "alt": "The aisle of an auditorium",
+        "mime": "image/webp",
+        "name": "hall.webp",
+        "bytes": 129118,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}
