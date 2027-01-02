@@ -62,6 +62,7 @@ class TemplateFormsTest extends TestCase
         'pulse-fitness' => ['dynamic_website', 1],
         'virasat' => ['dynamic_website', 2],
         'tadka-kitchen' => ['ecommerce', 1],
+        'bhaap' => ['dynamic_website', 2],
         'muhurat' => ['dynamic_website', 1],
         'haveli-stays' => ['dynamic_website', 1],
         'milan' => ['dynamic_website', 1],
