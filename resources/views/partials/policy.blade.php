@@ -3,7 +3,7 @@
     <h1>{{ $policy['title'] }}</h1>
     @if ($policy['changed'])<p class="policy__date">Last changed on {{ $policy['changed'] }}</p>@endif
     @foreach ($policy['sections'] as [$heading, $paragraphs])
-        <section><h2>{{ $heading }}</h2>@foreach ($paragraphs as $text)<p>{{ $text }}</p>@endforeach</section>
+        <section><h2>{{ $heading }}</h2>@foreach ($paragraphs as $text)<p>{!! preg_replace('~https://[^\s<]*[^\s<.,]~', '<a href="$0" rel="noopener">$0</a>', e($text)) !!}</p>@endforeach</section>
     @endforeach
     <section>
         @if ($policy['sections'] !== [])<h2>Contact</h2>@endif

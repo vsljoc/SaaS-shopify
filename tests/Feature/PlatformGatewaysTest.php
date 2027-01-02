@@ -162,7 +162,11 @@ final class PlatformGatewaysTest extends TestCase
         foreach (['terms' => 'courts of Pune', 'privacy-policy' => 'Digital Personal Data Protection Act', 'refund-policy' => 'within 10 days', 'shipping-policy' => 'No goods are shipped', 'contact-us' => '+91 98765 43210'] as $page => $says) {
             $this->get('/'.$page)->assertOk()->assertSee($says)->assertSee('Kora Labs Private Limited');
         }
-        $this->get('/')->assertOk()->assertSee('/refund-policy', false);
+        // What Google reads before it lets everybody use "Continue with Google" and the calendar.
+        $this->get('/privacy-policy')->assertSee('Limited Use requirements')->assertSee('<a href="https://developers.google.com/terms/api-services-user-data-policy"', false)
+            ->assertSee('We do not store titles, guests, places or notes')->assertSee('Chats are deleted 180 days after the last message');
+        $this->get('/terms')->assertSee('Services you connect')->assertSee('Answers written by AI');
+        $this->get('/')->assertOk()->assertSee('/privacy-policy', false)->assertSee('/refund-policy', false);
         $this->get('/sitemap.xml')->assertSee('/privacy-policy', false);
     }
 }
