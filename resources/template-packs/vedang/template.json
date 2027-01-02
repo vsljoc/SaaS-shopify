@@ -1,0 +1,937 @@
+{
+  "format": 1,
+  "key": "vedang",
+  "kind": "dynamic_website",
+  "name": "Vedang",
+  "description": "A scholar of jyotish with a site like a well-made journal, in paper, midnight blue and brass: essays with their own pages, courses, lectures, a reading list, a few consultations and a form.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#faf8f2",
+    "surface": "#ebe7db",
+    "ink": "#14203a",
+    "accent": "#7d5a13"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 64,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Dr. Nandini Rao | Scholar of jyotish",
+        "seo_description": "Essays, courses and lectures on the history and practice of jyotish.",
+        "sections": [
+          {
+            "id": "vedan-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "I study how people have read the sky",
+              "text": "Dr. Nandini Rao. Twenty-six years with Sanskrit texts on jyotish: what they say, what they do not, and what was added later.",
+              "image": "asset:yantra",
+              "layout": "split",
+              "button_label": "Read the essays",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#essays"
+              },
+              "button2_label": "See the courses",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#courses"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Essays",
+              "text": "Long enough for one cup of coffee.",
+              "limit": 8,
+              "layout": "index",
+              "card_icon": "arrow",
+              "cue_label": "Read it",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "essays"
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:samrat",
+              "heading": "The instrument came first",
+              "body": "<p>Before there were predictions there was measuring: a stone, a shadow and a great deal of patience.</p><p>I begin every course there, outdoors, with a stick.</p>",
+              "button_label": "See the courses",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#courses"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#14203a"
+              },
+              "text": {
+                "color": "#faf8f2",
+                "heading": "#faf8f2",
+                "accent": "#e0bd6d"
+              }
+            }
+          },
+          {
+            "id": "vedan-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Courses",
+              "text": "Small groups, online, with reading between the classes.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "courses"
+            },
+            "blocks": [
+              {
+                "id": "vedan-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The sky without an app",
+                  "subtitle": "",
+                  "text": "Six Saturdays. Find the grahas with your own eyes.",
+                  "points": "Beginners\n6 classes\n₹6,000",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "The sky without an app",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vedan-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Reading a chart slowly",
+                  "subtitle": "",
+                  "text": "Twelve weeks, one chart, no shortcuts.",
+                  "points": "Some Sanskrit helps\n12 classes\n₹14,000",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Reading a chart slowly",
+                  "price": ""
+                }
+              },
+              {
+                "id": "vedan-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Texts in the original",
+                  "subtitle": "",
+                  "text": "We read twenty verses. That is all, and it is plenty.",
+                  "points": "You read Devanagari\n10 classes\n₹12,000",
+                  "button_label": "Ask for a seat",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Texts in the original",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "vedan-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Lectures",
+              "text": "Open to anyone who can sit still for an hour.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "lectures"
+            },
+            "blocks": [
+              {
+                "id": "vedan-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "18 January",
+                  "title": "How old is the panchang?",
+                  "text": "University library, Mysuru, 5 pm",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vedan-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "9 February",
+                  "title": "Shadows and stones",
+                  "text": "A walk at an observatory, Jaipur, 8 am",
+                  "tag": "Few places",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/write?about=A%20lecture"
+                  }
+                }
+              },
+              {
+                "id": "vedan-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2 March",
+                  "title": "What the copyist left out",
+                  "text": "Online, with pictures of the mistakes",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/write?about=A%20lecture"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "vedan-06",
+            "type": "video",
+            "hidden": false,
+            "settings": {
+              "heading": "A lecture, recorded",
+              "text": "Paste a link to one of your lectures.",
+              "url": "",
+              "poster": "asset:library",
+              "ratio": "16x9",
+              "anchor": "film"
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-07",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "Where to begin",
+              "body": "<p>If you would like to read before you write to me, read in this order.</p><p>First, go outside on three clear nights and draw where the moon is.</p><p>Then a school book on the solar system. Then any honest translation that shows the verse beside the English.</p><p>Only after that, a book about charts.</p>",
+              "layout": "beside",
+              "width": "wide",
+              "align": "left",
+              "background": "surface",
+              "anchor": "reading"
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-08",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From the classroom",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "vedan-08-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I came to learn prediction. I learned to check a footnote.",
+                  "name": "Sample student",
+                  "role": "Texts in the original",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "vedan-08-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "She made us draw the moon for a month. I still do.",
+                  "name": "Sample student",
+                  "role": "The sky without an app",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "vedan-09",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The quarterly letter",
+              "text": "One essay, two books, and a correction if I was wrong.",
+              "ask_name": true,
+              "submit_label": "Subscribe",
+              "note": "Four times a year.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-10",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "vedan-10-1",
+                "type": "question",
+                "settings": {
+                  "question": "Do you give consultations?",
+                  "answer": "A few each month, and only after a letter. I would rather teach you to read it yourself."
+                }
+              },
+              {
+                "id": "vedan-10-2",
+                "type": "question",
+                "settings": {
+                  "question": "Is jyotish a science?",
+                  "answer": "Its astronomy was careful science for its time. Its predictions have not been shown to work in tests. I study both, and I say which is which."
+                }
+              },
+              {
+                "id": "vedan-10-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I cite your essays?",
+                  "answer": "Please do. Write to me for the references."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write to me",
+        "seo_title": "Write to me | Dr. Nandini Rao",
+        "seo_description": "For a course, a lecture, a consultation or the press.",
+        "sections": [
+          {
+            "id": "vedan-11",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "Tell me what you have read so far. Nothing is a fine answer.",
+              "email": "hello@vedang.example",
+              "phone": "+91 98765 43210",
+              "address": "Dr. Nandini Rao\nSaraswathipuram\nMysuru 570009",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Mysuru+570009"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "The sky without an app\nReading a chart slowly\nTexts in the original\nA lecture\nA consultation\nPress or research",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send the letter",
+              "success_text": "Thank you. I answer letters on Wednesdays.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Dr. Nandini Rao",
+        "seo_description": "A mathematician who learned Sanskrit to settle an argument.",
+        "sections": [
+          {
+            "id": "vedan-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:books",
+              "heading": "I learned Sanskrit to win an argument",
+              "body": "<p>I was a mathematics student. My uncle said a certain table was perfect. I said it could not be (this is a sample story).</p><p>It took me four years to read it. We were both wrong, and I never went back to mathematics.</p>",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "vedan-13",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "In short",
+              "text": "Sample posts and dates.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "vedan-13-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2016 to now",
+                  "title": "Independent scholar",
+                  "text": "Essays, courses and a small school",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vedan-13-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2004 to 2016",
+                  "title": "Lecturer in Sanskrit",
+                  "text": "A sample university",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "vedan-13-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2003",
+                  "title": "Doctorate",
+                  "text": "On errors in astronomical tables",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "vedan-14",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "On my desk",
+              "text": "",
+              "layout": "grid",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "vedan-14-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:palm",
+                  "caption": "Palm leaf, Sharada script",
+                  "category": ""
+                }
+              },
+              {
+                "id": "vedan-14-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:garuda",
+                  "caption": "The copyist at work",
+                  "category": ""
+                }
+              },
+              {
+                "id": "vedan-14-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:library",
+                  "caption": "Where I hide",
+                  "category": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Dr. Nandini Rao",
+        "description": "Essays, courses and a few consultations. Names and dates are samples. Jyotish here is studied, not promised."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#faf8f2",
+          "surface": "#ebe7db",
+          "ink": "#14203a",
+          "accent": "#7d5a13"
+        },
+        "heading_font": "source-serif-4",
+        "body_font": "ibm-plex-sans",
+        "base_size": 18,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Essays",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#essays"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Courses",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#courses"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Lectures",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#lectures"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Write to me",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Dr. Nandini Rao",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Write to me",
+            "cta_link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Dr. Nandini Rao",
+            "text": "Essays, courses and a few consultations. Names and dates are samples. Jyotish here is studied, not promised.",
+            "email": "hello@vedang.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Saraswathipuram\nMysuru 570009",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Namaste Dr. Rao, I have a question about a course",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "More",
+                "label_1": "Essays",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#essays"
+                },
+                "label_2": "Reading list",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#reading"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "linkedin",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.linkedin.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "yantra": {
+        "path": "assets/yantra-1600.webp",
+        "widths": {
+          "400": "assets/yantra-400.webp",
+          "800": "assets/yantra-800.webp",
+          "1200": "assets/yantra-1200.webp",
+          "1600": "assets/yantra-1600.webp"
+        },
+        "alt": "A stone sundial at Jantar Mantar, Jaipur",
+        "mime": "image/webp",
+        "name": "yantra.webp",
+        "bytes": 208236,
+        "width": 1600,
+        "height": 1200
+      },
+      "samrat": {
+        "path": "assets/samrat-1600.webp",
+        "widths": {
+          "400": "assets/samrat-400.webp",
+          "800": "assets/samrat-800.webp",
+          "1200": "assets/samrat-1200.webp",
+          "1600": "assets/samrat-1600.webp"
+        },
+        "alt": "The great sundial at Jantar Mantar, Jaipur",
+        "mime": "image/webp",
+        "name": "samrat.webp",
+        "bytes": 232608,
+        "width": 1600,
+        "height": 1100
+      },
+      "palm": {
+        "path": "assets/palm-1600.webp",
+        "widths": {
+          "400": "assets/palm-400.webp",
+          "800": "assets/palm-800.webp",
+          "1200": "assets/palm-1200.webp",
+          "1600": "assets/palm-1600.webp"
+        },
+        "alt": "A palm leaf with Sharada script",
+        "mime": "image/webp",
+        "name": "palm.webp",
+        "bytes": 369904,
+        "width": 1600,
+        "height": 1100
+      },
+      "garuda": {
+        "path": "assets/garuda-1600.webp",
+        "widths": {
+          "400": "assets/garuda-400.webp",
+          "800": "assets/garuda-800.webp",
+          "1200": "assets/garuda-1200.webp",
+          "1600": "assets/garuda-1600.webp"
+        },
+        "alt": "Pages of a Sanskrit manuscript",
+        "mime": "image/webp",
+        "name": "garuda.webp",
+        "bytes": 290582,
+        "width": 1600,
+        "height": 1100
+      },
+      "library": {
+        "path": "assets/library-1600.webp",
+        "widths": {
+          "400": "assets/library-400.webp",
+          "800": "assets/library-800.webp",
+          "1200": "assets/library-1200.webp",
+          "1600": "assets/library-1600.webp"
+        },
+        "alt": "A library with old books",
+        "mime": "image/webp",
+        "name": "library.webp",
+        "bytes": 481176,
+        "width": 1600,
+        "height": 1100
+      },
+      "sky": {
+        "path": "assets/sky-1600.webp",
+        "widths": {
+          "400": "assets/sky-400.webp",
+          "800": "assets/sky-800.webp",
+          "1200": "assets/sky-1200.webp",
+          "1600": "assets/sky-1600.webp"
+        },
+        "alt": "A tent under the stars in the desert",
+        "mime": "image/webp",
+        "name": "sky.webp",
+        "bytes": 121080,
+        "width": 1600,
+        "height": 1000
+      },
+      "books": {
+        "path": "assets/books-1600.webp",
+        "widths": {
+          "400": "assets/books-400.webp",
+          "800": "assets/books-800.webp",
+          "1200": "assets/books-1200.webp",
+          "1600": "assets/books-1600.webp"
+        },
+        "alt": "A collection of old books",
+        "mime": "image/webp",
+        "name": "books.webp",
+        "bytes": 144516,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "A shadow that tells the hour",
+          "summary": "On sundials, and why two of them disagree.",
+          "image": "asset:yantra",
+          "body": "Stand beside a stone dial at noon and your watch will seem wrong. It is not. The sun keeps local time, and your watch keeps the time of a meridian that may be hundreds of kilometres away.\n\nThis matters for a birth chart. A few minutes can move the rising sign, and the clock on the hospital wall was rarely set by the sun.\n\nThe lesson is a modest one: ask where the time came from before you ask what it means."
+        },
+        {
+          "title": "What the copyist left out",
+          "summary": "Reading a manuscript by its mistakes.",
+          "image": "asset:garuda",
+          "body": "A scribe who understands the text makes one kind of error. A scribe who does not makes another. Both are useful.\n\nWhen a line in a table breaks the pattern, I look at the line above it. Very often the eye has slipped.\n\nSome rules that are repeated today may have begun like that: with a tired man and a poor lamp."
+        },
+        {
+          "title": "Nine names, seven lights",
+          "summary": "Why two of the nine cannot be seen.",
+          "image": "asset:sky",
+          "body": "Seven of the nine grahas can be seen without a telescope. Rahu and Ketu cannot, because they are not bodies. They are the two points where the path of the moon crosses the path of the sun.\n\nEclipses happen near them, which is how people knew they were there.\n\nIt is a fine piece of geometry, and it was given a face so that it could be remembered."
+        },
+        {
+          "title": "Against certainty",
+          "summary": "A short essay on the word “maybe”.",
+          "image": "asset:palm",
+          "body": "The older texts are full of conditions: if this, and if that, unless the other. The modern reading leaves them out, because “maybe” does not sell.\n\nI would like to put them back."
+        }
+      ],
+      "products": []
+    }
+  }
+}
