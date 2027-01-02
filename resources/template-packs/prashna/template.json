@@ -1,0 +1,690 @@
+{
+  "format": 1,
+  "key": "prashna",
+  "kind": "dynamic_website",
+  "name": "Prashna",
+  "description": "A one-page site for one thing: one question, one price, one answer in a day. Huge letters in black on yellow, rules for a good question, and the form on the same page.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#ffd60a",
+    "surface": "#ffe45c",
+    "ink": "#111111",
+    "accent": "#111111"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 45,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Prashna | One question, one answer",
+        "seo_description": "Ask one question. Get one answer, by tomorrow.",
+        "sections": [
+          {
+            "id": "prash-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask one thing",
+              "text": "We cast a chart for the minute your question arrives. You get an answer in writing by this time tomorrow. ₹999.",
+              "image": null,
+              "layout": "text",
+              "button_label": "Ask now",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#ask"
+              },
+              "button2_label": "What is a good question?",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#good"
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "prash-02",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:clock",
+              "heading": "The chart of a question",
+              "body": "<p>In Prashna nobody needs your birth date. The moment you ask is the moment we read.</p><p>It is the oldest shortcut in Indian astrology, and it suits people with one thing on their mind.</p>",
+              "button_label": "Ask now",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#ask"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "prash-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "A good question",
+              "text": "It has an edge. You could put it on a postcard.",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "good"
+            },
+            "blocks": [
+              {
+                "id": "prash-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Yes: should I take the job in Chennai?",
+                  "subtitle": "",
+                  "text": "One choice, one place, one person deciding.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "prash-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Yes: will the flat papers clear by March?",
+                  "subtitle": "",
+                  "text": "There is a date in it. Dates help.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "prash-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No: what about my life?",
+                  "subtitle": "",
+                  "text": "Too wide. Which part kept you awake?",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "prash-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "No: does she love me?",
+                  "subtitle": "",
+                  "text": "That one you can ask her.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#111111"
+              },
+              "text": {
+                "color": "#ffd60a",
+                "heading": "#ffd60a",
+                "accent": "#ffd60a"
+              }
+            }
+          },
+          {
+            "id": "prash-04",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How it goes",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "how"
+            },
+            "blocks": [
+              {
+                "id": "prash-04-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Now",
+                  "title": "You ask",
+                  "text": "Write it the way you would say it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "prash-04-2",
+                "type": "entry",
+                "settings": {
+                  "date": "The same minute",
+                  "title": "We note the time",
+                  "text": "That is the chart.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "prash-04-3",
+                "type": "entry",
+                "settings": {
+                  "date": "In a few hours",
+                  "title": "We write back to take the payment",
+                  "text": "By UPI or card.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "prash-04-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Tomorrow",
+                  "title": "You get the answer",
+                  "text": "Yes, no, or not yet. And why, in half a page.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "prash-05",
+            "type": "bento",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "The price",
+              "text": "",
+              "columns": 2,
+              "background": "",
+              "anchor": "price"
+            },
+            "blocks": [
+              {
+                "id": "prash-05-1",
+                "type": "tile",
+                "settings": {
+                  "kind": "number",
+                  "size": "wide",
+                  "image": null,
+                  "figure": "₹999",
+                  "title": "One question",
+                  "text": "Sample price. No packages and no extras.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "prash-05-2",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "Not clear?",
+                  "text": "If the chart does not speak, we say so and you pay nothing.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "prash-05-3",
+                "type": "tile",
+                "settings": {
+                  "kind": "text",
+                  "size": "small",
+                  "image": null,
+                  "figure": "",
+                  "title": "Once a day",
+                  "text": "Do not ask the same thing twice. Wait three months, or wait for news.",
+                  "price_from": "",
+                  "price_to": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "prash-06",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask",
+              "text": "One question. One or two lines.",
+              "email": "hello@prashna.example",
+              "phone": "+91 98765 43210",
+              "address": "Prashna\nFort\nKochi 682001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Kochi+682001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Work\nMoney\nHome\nLove\nFamily\nSomething lost\nSomething else",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send my question",
+              "success_text": "Got it. We have noted the minute. You will hear from us in a few hours.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "ask"
+            },
+            "blocks": []
+          },
+          {
+            "id": "prash-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Small print, large letters",
+              "text": "",
+              "layout": "stacked",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "prash-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Health?",
+                  "answer": "Ask a doctor. Truly."
+                }
+              },
+              {
+                "id": "prash-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Court, exams, lottery?",
+                  "answer": "Court and exams: we can look, but your lawyer and your books matter more. Lottery: no."
+                }
+              },
+              {
+                "id": "prash-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Who answers?",
+                  "answer": "One person, Thomas Varghese (sample name), at a desk in Kochi. Not a machine."
+                }
+              },
+              {
+                "id": "prash-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Is it private?",
+                  "answer": "Yes. We delete the question after thirty days."
+                }
+              }
+            ]
+          },
+          {
+            "id": "prash-08",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:mark",
+              "heading": "What is it, then?",
+              "text": "You have been carrying it all day.",
+              "button_label": "Ask now",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#ask"
+              },
+              "overlay": 55,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Prashna",
+        "description": "One question at a time. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#ffd60a",
+          "surface": "#ffe45c",
+          "ink": "#111111",
+          "accent": "#111111"
+        },
+        "heading_font": "bebas-neue",
+        "body_font": "ibm-plex-sans",
+        "base_size": 18,
+        "radius": 0,
+        "button": "square",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Good questions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#good"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "How",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#how"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "The price",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#price"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#ask"
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "Questions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#faq"
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Prashna",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask",
+            "cta_link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#ask"
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Prashna",
+            "text": "One question at a time. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@prashna.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Fort\nKochi 682001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Good questions",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#good"
+                },
+                "label_2": "The price",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#price"
+                },
+                "label_3": "Ask",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#ask"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "mark": {
+        "path": "assets/mark-1600.webp",
+        "widths": {
+          "400": "assets/mark-400.webp",
+          "800": "assets/mark-800.webp",
+          "1200": "assets/mark-1200.webp",
+          "1600": "assets/mark-1600.webp"
+        },
+        "alt": "A large question mark inside three rings",
+        "mime": "image/webp",
+        "name": "mark.webp",
+        "bytes": 39230,
+        "width": 1600,
+        "height": 1100
+      },
+      "clock": {
+        "path": "assets/clock-1600.webp",
+        "widths": {
+          "400": "assets/clock-400.webp",
+          "800": "assets/clock-800.webp",
+          "1200": "assets/clock-1200.webp",
+          "1600": "assets/clock-1600.webp"
+        },
+        "alt": "An old pocket watch",
+        "mime": "image/webp",
+        "name": "clock.webp",
+        "bytes": 112124,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

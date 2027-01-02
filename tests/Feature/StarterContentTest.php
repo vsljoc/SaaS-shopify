@@ -48,6 +48,7 @@ class StarterContentTest extends TestCase
         'handloom-boutique' => ['ecommerce', 'products'],
         'milan' => ['dynamic_website', null],
         'noir-reserve' => ['ecommerce', 'products'],
+        'prashna' => ['dynamic_website', null],
         'swarna-jewels' => ['ecommerce', 'products'],
         'tadka-kitchen' => ['ecommerce', 'products'],
         'ember-weddings' => ['dynamic_website', 'projects'],

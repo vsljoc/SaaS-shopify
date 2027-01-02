@@ -54,6 +54,7 @@ class TemplateFormsTest extends TestCase
         'haveli-stays' => ['dynamic_website', 1],
         'milan' => ['dynamic_website', 1],
         'hotel-2' => ['dynamic_website', 2],
+        'prashna' => ['dynamic_website', 1],
         'food-2' => ['dynamic_website', 1],
         'frame-studio' => ['dynamic_website', 2],
         'ember-weddings' => ['dynamic_website', 2],
