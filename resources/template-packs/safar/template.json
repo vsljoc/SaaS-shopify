@@ -1,0 +1,893 @@
+{
+  "format": 1,
+  "key": "safar",
+  "kind": "dynamic_website",
+  "name": "Safar",
+  "description": "A travelling photographer’s own site in warm white, forest and amber: full-width pictures, journeys with their own pages, a wall of photos, prints to ask for, walks to join and a letter.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fdfaf4",
+    "surface": "#ece7da",
+    "ink": "#1d2a22",
+    "accent": "#a4570b"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 61,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Devika Rawat | Travelling photographer",
+        "seo_description": "Journeys, prints and walks.",
+        "sections": [
+          {
+            "id": "safar-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "I missed the bus. Look what was there",
+              "text": "Devika Rawat, photographer. Mostly mountains, often mist, always too much luggage.",
+              "image": "asset:dusk",
+              "layout": "overlay",
+              "button_label": "See the journeys",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#journeys"
+              },
+              "button2_label": "Walk with me",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#walks"
+              },
+              "height": 640,
+              "full_screen": true,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "safar-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Journeys",
+              "text": "Each one is a page, with more pictures and fewer adjectives.",
+              "limit": 6,
+              "layout": "grid",
+              "card_icon": "arrow",
+              "cue_label": "Go there",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "journeys"
+            },
+            "blocks": []
+          },
+          {
+            "id": "safar-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:lake",
+              "heading": "I wait. That is the technique",
+              "body": "<p>People ask which camera. It is an old one. What helps is a flask and no plans after four.</p><p>I have waited six hours for a cloud. It was the wrong cloud.</p>",
+              "button_label": "About me",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#1d2a22"
+              },
+              "text": {
+                "color": "#fdfaf4",
+                "heading": "#fdfaf4",
+                "accent": "#f0b469"
+              }
+            }
+          },
+          {
+            "id": "safar-04",
+            "type": "gallery",
+            "hidden": false,
+            "settings": {
+              "heading": "The wall",
+              "text": "Press one to see it large.",
+              "layout": "mosaic",
+              "row_height": 300,
+              "columns": 3,
+              "full_width": false,
+              "lightbox": true,
+              "filters": false,
+              "all_label": "All",
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "wall"
+            },
+            "blocks": [
+              {
+                "id": "safar-04-1",
+                "type": "image",
+                "settings": {
+                  "image": "asset:auli",
+                  "caption": "Auli, 7.10 am",
+                  "category": ""
+                }
+              },
+              {
+                "id": "safar-04-2",
+                "type": "image",
+                "settings": {
+                  "image": "asset:kar",
+                  "caption": "Somewhere before Karwar",
+                  "category": ""
+                }
+              },
+              {
+                "id": "safar-04-3",
+                "type": "image",
+                "settings": {
+                  "image": "asset:mist",
+                  "caption": "Nobody could see the path",
+                  "category": ""
+                }
+              },
+              {
+                "id": "safar-04-4",
+                "type": "image",
+                "settings": {
+                  "image": "asset:lake",
+                  "caption": "My own back, by mistake",
+                  "category": ""
+                }
+              },
+              {
+                "id": "safar-04-5",
+                "type": "image",
+                "settings": {
+                  "image": "asset:pack",
+                  "caption": "Last light",
+                  "category": ""
+                }
+              },
+              {
+                "id": "safar-04-6",
+                "type": "image",
+                "settings": {
+                  "image": "asset:tung",
+                  "caption": "Chandrashila",
+                  "category": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "safar-05",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Prints",
+              "text": "Signed, on cotton paper, rolled in a tube.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices.",
+              "background": "surface",
+              "anchor": "prints"
+            },
+            "blocks": [
+              {
+                "id": "safar-05-1",
+                "type": "dish",
+                "settings": {
+                  "part": "On paper",
+                  "name": "Small",
+                  "text": "20 by 30 cm",
+                  "price": "₹2,200",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "safar-05-2",
+                "type": "dish",
+                "settings": {
+                  "part": "On paper",
+                  "name": "Large",
+                  "text": "50 by 75 cm",
+                  "price": "₹7,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "safar-05-3",
+                "type": "dish",
+                "settings": {
+                  "part": "For work",
+                  "name": "A day of photographs",
+                  "text": "India, travel extra",
+                  "price": "₹35,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "safar-05-4",
+                "type": "dish",
+                "settings": {
+                  "part": "For work",
+                  "name": "Use in a magazine",
+                  "text": "One picture, one issue",
+                  "price": "₹8,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "safar-06",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Walks",
+              "text": "Eight people, two days, one thermos each.",
+              "layout": "columns",
+              "columns": 2,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "walks"
+            },
+            "blocks": [
+              {
+                "id": "safar-06-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:forest",
+                  "title": "Mist for beginners",
+                  "subtitle": "Landour, February",
+                  "text": "Any camera, phones too.",
+                  "points": "",
+                  "button_label": "Come along",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "Mist for beginners",
+                  "price": "₹6,500"
+                }
+              },
+              {
+                "id": "safar-06-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:agra",
+                  "title": "A town before it wakes",
+                  "subtitle": "Old Agra, March",
+                  "text": "We start at five. There is tea.",
+                  "points": "",
+                  "button_label": "Come along",
+                  "link": {
+                    "kind": "page",
+                    "page": "write",
+                    "url": null
+                  },
+                  "about": "A town before it wakes",
+                  "price": "₹4,000"
+                }
+              }
+            ]
+          },
+          {
+            "id": "safar-07",
+            "type": "signup",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "A picture by letter",
+              "text": "One picture, and how I nearly did not get it.",
+              "ask_name": true,
+              "submit_label": "Send me one",
+              "note": "Once a month, from wherever there is signal.",
+              "success_text": "Thank you! The next letter comes to you.",
+              "notify_email": "",
+              "align": "center",
+              "background": "surface",
+              "anchor": "letter"
+            },
+            "blocks": []
+          },
+          {
+            "id": "safar-08",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "safar-08-1",
+                "type": "question",
+                "settings": {
+                  "question": "Can I use your pictures?",
+                  "answer": "Ask me. For schools the answer is nearly always yes."
+                }
+              },
+              {
+                "id": "safar-08-2",
+                "type": "question",
+                "settings": {
+                  "question": "Do you do weddings?",
+                  "answer": "Only on hills."
+                }
+              },
+              {
+                "id": "safar-08-3",
+                "type": "question",
+                "settings": {
+                  "question": "Which camera should I buy?",
+                  "answer": "The one you will carry."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "write",
+        "title": "Write",
+        "seo_title": "Write | Devika Rawat",
+        "seo_description": "Prints, walks and work.",
+        "sections": [
+          {
+            "id": "safar-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Write to me",
+              "text": "Say which picture, which walk or which place.",
+              "email": "hello@safar.example",
+              "phone": "+91 98765 43210",
+              "address": "Devika Rawat\nMall Road\nDehradun 248001",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Dehradun+248001"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A print\nMist for beginners\nA town before it wakes\nPhotographs for work\nOnly saying hello",
+              "form_choice_label": "What is it about?",
+              "form_choices2": "",
+              "form_choice2_label": "",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send",
+              "success_text": "Thank you. I answer when I am back in signal, two or three days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Devika Rawat",
+        "seo_description": "Bought a camera instead of a scooter.",
+        "sections": [
+          {
+            "id": "safar-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:train",
+              "heading": "I bought a camera instead of a scooter",
+              "body": "<p>My father still mentions it (this is a sample story). I have walked ever since, which turned out to be the point.</p><p>I live in Dehradun between trips, with many maps and one plant.</p>",
+              "button_label": "Write to me",
+              "button_link": {
+                "kind": "page",
+                "page": "write",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "safar-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:kit",
+              "heading": "In the bag",
+              "body": "<p>One body, two lenses, a flask, a spare pair of socks and a whistle.</p><p>I have used the whistle once. It was a cow.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Devika Rawat",
+        "description": "Pictures, slowly. Journeys and prices here are samples."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fdfaf4",
+          "surface": "#ece7da",
+          "ink": "#1d2a22",
+          "accent": "#a4570b"
+        },
+        "heading_font": "raleway",
+        "body_font": "work-sans",
+        "base_size": 18,
+        "radius": 4,
+        "button": "rounded",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Journeys",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#journeys"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Wall",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#wall"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Walks",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#walks"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Write",
+            "link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Devika Rawat",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Write",
+            "cta_link": {
+              "kind": "page",
+              "page": "write",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Devika Rawat",
+            "text": "Pictures, slowly. Journeys and prices here are samples.",
+            "email": "hello@safar.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Mall Road\nDehradun 248001",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I saw your pictures",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Journeys",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#journeys"
+                },
+                "label_2": "Prints",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#prints"
+                },
+                "label_3": "The letter",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#letter"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "dusk": {
+        "path": "assets/dusk-1600.webp",
+        "widths": {
+          "400": "assets/dusk-400.webp",
+          "800": "assets/dusk-800.webp",
+          "1200": "assets/dusk-1200.webp",
+          "1600": "assets/dusk-1600.webp"
+        },
+        "alt": "A photographer at sunset",
+        "mime": "image/webp",
+        "name": "dusk.webp",
+        "bytes": 35812,
+        "width": 1600,
+        "height": 1000
+      },
+      "lake": {
+        "path": "assets/lake-1600.webp",
+        "widths": {
+          "400": "assets/lake-400.webp",
+          "800": "assets/lake-800.webp",
+          "1200": "assets/lake-1200.webp",
+          "1600": "assets/lake-1600.webp"
+        },
+        "alt": "A photographer beside a lake",
+        "mime": "image/webp",
+        "name": "lake.webp",
+        "bytes": 50170,
+        "width": 1600,
+        "height": 1100
+      },
+      "pack": {
+        "path": "assets/pack-1600.webp",
+        "widths": {
+          "400": "assets/pack-400.webp",
+          "800": "assets/pack-800.webp",
+          "1200": "assets/pack-1200.webp",
+          "1600": "assets/pack-1600.webp"
+        },
+        "alt": "A traveller at sunset",
+        "mime": "image/webp",
+        "name": "pack.webp",
+        "bytes": 119604,
+        "width": 1600,
+        "height": 1100
+      },
+      "mist": {
+        "path": "assets/mist-1600.webp",
+        "widths": {
+          "400": "assets/mist-400.webp",
+          "800": "assets/mist-800.webp",
+          "1200": "assets/mist-1200.webp",
+          "1600": "assets/mist-1600.webp"
+        },
+        "alt": "Walkers on a misty slope",
+        "mime": "image/webp",
+        "name": "mist.webp",
+        "bytes": 471630,
+        "width": 1600,
+        "height": 1100
+      },
+      "auli": {
+        "path": "assets/auli-1600.webp",
+        "widths": {
+          "400": "assets/auli-400.webp",
+          "800": "assets/auli-800.webp",
+          "1200": "assets/auli-1200.webp",
+          "1600": "assets/auli-1600.webp"
+        },
+        "alt": "Snow near Auli",
+        "mime": "image/webp",
+        "name": "auli.webp",
+        "bytes": 418158,
+        "width": 1600,
+        "height": 1100
+      },
+      "tung": {
+        "path": "assets/tung-1600.webp",
+        "widths": {
+          "400": "assets/tung-400.webp",
+          "800": "assets/tung-800.webp",
+          "1200": "assets/tung-1200.webp",
+          "1600": "assets/tung-1600.webp"
+        },
+        "alt": "The mountains from Chandrashila",
+        "mime": "image/webp",
+        "name": "tung.webp",
+        "bytes": 330016,
+        "width": 1600,
+        "height": 1100
+      },
+      "agra": {
+        "path": "assets/agra-1600.webp",
+        "widths": {
+          "400": "assets/agra-400.webp",
+          "800": "assets/agra-800.webp",
+          "1200": "assets/agra-1200.webp",
+          "1600": "assets/agra-1600.webp"
+        },
+        "alt": "A building in Agra",
+        "mime": "image/webp",
+        "name": "agra.webp",
+        "bytes": 142668,
+        "width": 1600,
+        "height": 1100
+      },
+      "kar": {
+        "path": "assets/kar-1600.webp",
+        "widths": {
+          "400": "assets/kar-400.webp",
+          "800": "assets/kar-800.webp",
+          "1200": "assets/kar-1200.webp",
+          "1600": "assets/kar-1600.webp"
+        },
+        "alt": "A sunset in Karnataka",
+        "mime": "image/webp",
+        "name": "kar.webp",
+        "bytes": 55356,
+        "width": 1600,
+        "height": 1100
+      },
+      "kit": {
+        "path": "assets/kit-1600.webp",
+        "widths": {
+          "400": "assets/kit-400.webp",
+          "800": "assets/kit-800.webp",
+          "1200": "assets/kit-1200.webp",
+          "1600": "assets/kit-1600.webp"
+        },
+        "alt": "A photographer’s kit",
+        "mime": "image/webp",
+        "name": "kit.webp",
+        "bytes": 193158,
+        "width": 1600,
+        "height": 1100
+      },
+      "forest": {
+        "path": "assets/forest-1600.webp",
+        "widths": {
+          "400": "assets/forest-400.webp",
+          "800": "assets/forest-800.webp",
+          "1200": "assets/forest-1200.webp",
+          "1600": "assets/forest-1600.webp"
+        },
+        "alt": "A walker with a backpack in a forest",
+        "mime": "image/webp",
+        "name": "forest.webp",
+        "bytes": 264536,
+        "width": 1600,
+        "height": 1100
+      },
+      "train": {
+        "path": "assets/train-1600.webp",
+        "widths": {
+          "400": "assets/train-400.webp",
+          "800": "assets/train-800.webp",
+          "1200": "assets/train-1200.webp",
+          "1600": "assets/train-1600.webp"
+        },
+        "alt": "A traveller waiting for a train",
+        "mime": "image/webp",
+        "name": "train.webp",
+        "bytes": 244762,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "Nine days above Auli",
+          "summary": "Uttarakhand, in January.",
+          "image": "asset:auli",
+          "body": "We went for the snow and stayed for the soup.\n\nThe light comes at seven and leaves at four. In between there is one colour, and then suddenly there are thirty.\n\nTaken with one lens. My fingers refused the second."
+        },
+        {
+          "title": "Chandrashila before breakfast",
+          "summary": "A climb in the dark, four kilometres.",
+          "image": "asset:tung",
+          "body": "Nobody speaks on the way up. On the way down nobody stops.\n\nThe picture everyone asks for was the last one. I had already packed."
+        },
+        {
+          "title": "Agra without the famous one",
+          "summary": "Four days of looking the other way.",
+          "image": "asset:agra",
+          "body": "I promised myself not to photograph it. I kept the promise until the third evening.\n\nThese are the other buildings. They were pleased to be asked."
+        },
+        {
+          "title": "The slow road to the coast",
+          "summary": "Karnataka, by three buses.",
+          "image": "asset:kar",
+          "body": "The first bus broke down beside a field. That is where the best hour of the trip was waiting."
+        }
+      ],
+      "products": []
+    }
+  }
+}
