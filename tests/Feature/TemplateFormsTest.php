@@ -57,6 +57,7 @@ class TemplateFormsTest extends TestCase
         'mitti-and-me' => ['ecommerce', 2],
         'chaukhat' => ['dynamic_website', 2],
         'neem-tale' => ['dynamic_website', 2],
+        'parichay' => ['dynamic_website', 1],
         'jooda' => ['dynamic_website', 1],
         'nabz' => ['dynamic_website', 1],
         'subah' => ['ecommerce', 2],
