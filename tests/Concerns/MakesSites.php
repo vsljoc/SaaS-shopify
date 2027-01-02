@@ -39,9 +39,11 @@ trait MakesSites
             $t->unsignedBigInteger('workspace_domain_id')->nullable();
             $t->string('domain', 253);
             $t->string('token', 64);
-            foreach (['verified_at', 'points_at', 'secure_at', 'checked_at'] as $column) {
+            foreach (['verified_at', 'points_at', 'secure_at', 'checked_at', 'next_check_at'] as $column) {
                 $t->timestamp($column)->nullable();
             }
+            $t->unsignedSmallInteger('missed')->default(0);
+            $t->string('problem', 20)->nullable();
             $t->timestamps();
         });
         Schema::create('workspace_domains', function (Blueprint $t) {
@@ -51,6 +53,7 @@ trait MakesSites
             $t->string('token', 64);
             $t->timestamp('verified_at')->nullable();
             $t->timestamp('checked_at')->nullable();
+            $t->timestamp('next_check_at')->nullable();
             $t->timestamps();
         });
         if (Schema::hasTable('cal_booking_pages')) {

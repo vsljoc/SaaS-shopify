@@ -44,13 +44,27 @@ final class WorkspaceDomainsTest extends TestCase
 
             public bool $safe = true;
 
+            /** Names whose name servers do not answer. */
+            public array $silent = [];
+
+            /** Names that were looked up. */
+            public array $asked = [];
+
             public function txt(string $name): array
             {
                 return $this->txt[$name] ?? [];
             }
 
-            public function addresses(string $name): array
+            public function addresses(string $name): ?array
             {
+                $this->asked[] = $name;
+                if (str_starts_with($name, 'crash.')) {
+                    throw new \RuntimeException('Something broke.');
+                }
+                if (in_array($name, $this->silent, true)) {
+                    return null;
+                }
+
                 return $this->ips[$name] ?? [];
             }
 
@@ -190,17 +204,99 @@ final class WorkspaceDomainsTest extends TestCase
         $this->assertSame('brand.example', $page->refresh()->main_domain);
         // Its A record is gone: the other address takes over, and then the first one of all.
         unset($this->world->ips['brand.example']);
-        $this->post(self::SCREEN.'/'.$domain->id.'/check');
+        $this->checks($domain, 2);
+        $this->assertSame('brand.example', $page->refresh()->main_domain, 'One or two missed answers change nothing.');
+        $this->checks($domain, 1);
         $this->assertSame('book.brand.example', $page->refresh()->main_domain);
         $this->put(self::SCREEN.'/addresses/'.$second.'/main')->assertSessionHasErrors('address');
         $this->world->safe = false;
-        $this->post(self::SCREEN.'/'.$domain->id.'/check');
+        $this->checks($domain, SiteDomains::PATIENCE);
         $this->assertNull($page->refresh()->main_domain);
         $this->assertSame(route('book.page', 'asha'), OwnAddress::link($page, 'book.page', 'asha'));
 
         // Deleting the page frees its addresses.
         $page->delete();
         $this->assertSame(0, DB::table('site_domains')->count());
+    }
+
+    private function checks(object $domain, int $times): void
+    {
+        for ($i = 0; $i < $times; $i++) {
+            $this->post(self::SCREEN.'/'.$domain->id.'/check')->assertSessionHasNoErrors();
+        }
+    }
+
+    public function test_a_working_address_outlasts_name_servers_that_do_not_answer(): void
+    {
+        $domain = $this->connected();
+        $this->opens($domain, 'book', 'page:'.$this->bookingPage()->id);
+        $this->world->silent = ['book.brand.example'];
+        $this->checks($domain, 6);
+        $this->assertSame(['book.brand.example'], app(SiteDomains::class)->leadingHere());
+        $this->world->silent = [];
+        // It came back between two misses, so the count begins anew.
+        $ips = $this->world->ips;
+        foreach ([[], $ips, []] as $now) {
+            $this->world->ips = $now;
+            $this->checks($domain, $now === [] ? 2 : 1);
+        }
+        $this->assertSame(['book.brand.example'], app(SiteDomains::class)->leadingHere());
+        $this->checks($domain, 1);
+        $this->assertSame([], app(SiteDomains::class)->leadingHere());
+    }
+
+    public function test_every_address_gets_its_turn_whatever_happens_to_the_others(): void
+    {
+        $domain = $this->connected();
+        $page = $this->bookingPage();
+        $closed = $this->site('brand-closed', 'dynamic_website');
+        $rows = [];
+        foreach (range(1, 150) as $i) {
+            $rows[] = ['tenant_id' => $closed->id, 'booking_page_id' => null, 'domain' => 'closed'.$i.'.brand.example'];
+            $rows[] = ['tenant_id' => null, 'booking_page_id' => $page->id, 'domain' => $i <= 120 ? 'crash.a'.$i.'.brand.example' : 'good'.$i.'.brand.example'];
+        }
+        DB::table('site_domains')->insert(array_map(fn (array $r): array => $r + ['workspace_domain_id' => $domain->id, 'token' => 'x', 'verified_at' => now(), 'created_at' => now(), 'updated_at' => now()], $rows));
+        $closed->forceFill(['status' => 'suspended'])->save();
+        foreach (range(121, 150) as $i) {
+            $this->world->ips['good'.$i.'.brand.example'] = ['203.0.113.9'];
+        }
+        \Illuminate\Support\Facades\Log::spy();
+        app(SiteDomains::class)->checkAll();
+        $this->assertSame(30, DB::table('site_domains')->whereNotNull('secure_at')->count());
+        // Nobody is asked about twice before the turn comes round, and the ones that broke come round too.
+        $this->world->asked = [];
+        $this->assertSame(0, app(SiteDomains::class)->checkAll());
+        $this->travel(31)->minutes();
+        app(SiteDomains::class)->checkAll();
+        $this->assertCount(120, $this->world->asked);
+        // No time left: nothing is begun, and nothing is lost.
+        $this->travel(2)->days();
+        $this->assertSame(0, app(SiteDomains::class)->checkAll(0));
+        $this->assertSame(150, app(SiteDomains::class)->checkAll());
+    }
+
+    public function test_the_owner_reads_why_an_address_does_not_work(): void
+    {
+        $domain = $this->connected();
+        $this->world->safe = false;
+        $this->opens($domain, 'book', 'page:'.$this->bookingPage()->id);
+        $this->get(self::SCREEN)->assertOk()->assertSee('Certificate is being made')->assertDontSee('Needs a look');
+        $addresses = app(SiteDomains::class);
+        $this->assertSame(1, $addresses->certificates(["book.brand.example caa\n", "book.brand.example <b>\n", "nobody.example dns\n", "\n"]));
+        $this->get(self::SCREEN)->assertSee('Needs a look')->assertSee('A CAA record of the domain forbids');
+        // A second record that leads elsewhere is seen here already.
+        $this->world->ips['book.brand.example'][] = '198.51.100.7';
+        $this->checks($domain, 1);
+        $this->get(self::SCREEN)->assertSee('also leads to another server');
+        $this->world->ips['book.brand.example'] = ['203.0.113.9'];
+        $addresses->certificates(['book.brand.example ok']);
+        $this->world->safe = true;
+        $addresses->checkAll();
+        $this->get(self::SCREEN)->assertSee('Works')->assertDontSee('Needs a look');
+        // Trouble with the next certificate is not shown while the address works.
+        $this->assertSame(1, $addresses->certificates(['book.brand.example limited']));
+        $this->assertNull(DB::table('site_domains')->value('problem'));
+        $this->artisan('domains:leading-here', ['--count' => true])->expectsOutput('book.brand.example')->expectsOutput('total 1')->assertSuccessful();
     }
 
     public function test_an_address_has_one_owner_and_only_that_account_can_touch_it(): void

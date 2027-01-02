@@ -10,6 +10,16 @@ A customer connects a domain **once**, under *Domains*, and then uses it for any
 | A booking page on its own domain | `App\Services\Calendar\OwnAddress`, asked by `EnsureCentralDomain` and `PublicSiteController` |
 | Certificates | `deploy/hosterdaddy/site-domains.sh`, README section 11 |
 
+## Many domains at once
+
+- Each address has its own turn (`next_check_at`): every 10 minutes at first, then hourly, then every 6 hours, and once a
+  day when it works. The turn is used up before the look, so one that breaks goes to the back of the line.
+- A working address is given up only after it was missed 3 times in a row (`missed`). Name servers that do not answer at
+  all are never counted.
+- `site-domains.sh` tries each name by itself, waits longer after each failure, and sends a word about it to
+  `domains:certificates`. The owner reads it in plain words: `SiteDomains::PROBLEMS`.
+- When Studio does not answer, its list is cut short, or Nginx has trouble of another project, the script changes nothing.
+
 ## Rules
 
 - An address answers only after the domain above it was proved, or the address itself (`workspace_domain_id` empty: added

@@ -25,6 +25,9 @@ final class WorkspaceDomains
     /** Addresses under one domain. */
     public const MOST = 50;
 
+    /** Seconds a person waits for "Check now". Addresses that are left get their turn from the schedule at once. */
+    private const WAIT = 12;
+
     public function __construct(private readonly SiteDomains $addresses, private readonly DomainProbe $probe, private readonly PlanLimits $limits) {}
 
     /** The domains of an account with their addresses in ->addresses. */
@@ -78,9 +81,13 @@ final class WorkspaceDomains
     {
         $now = now();
         if (! $domain->verified_at) {
-            $this->table()->where('id', $domain->id)->update(['checked_at' => $now, 'updated_at' => $now]);
-            if (! in_array($domain->token, $this->probe->txt(SiteDomains::proof($domain->domain)), true)) {
-                return 'The TXT record is not there yet. After you add it, it can take up to an hour until it shows. We look again every ten minutes.';
+            $this->table()->where('id', $domain->id)->update(['checked_at' => $now, 'updated_at' => $now, 'next_check_at' => SiteDomains::later($domain)]);
+            $found = $this->probe->txt(SiteDomains::proof($domain->domain));
+            if ($found === null) {
+                return 'The name servers of '.$domain->domain.' did not answer just now. We look again by ourselves.';
+            }
+            if (! in_array($domain->token, $found, true)) {
+                return 'The TXT record is not there yet. After you add it, it can take up to an hour until it shows. We look again by ourselves.';
             }
             try {
                 $this->table()->where('id', $domain->id)->update(['verified_at' => $now]);
@@ -90,8 +97,17 @@ final class WorkspaceDomains
         } else {
             $this->table()->where('id', $domain->id)->update(['checked_at' => $now]);
         }
-        $rows = $this->addressesOf($domain)->orderBy('id')->get();
-        $said = $rows->map(fn (object $row): string => $this->addresses->look($row));
+        // Those that do not work yet first: they are what somebody waits for.
+        $rows = $this->addressesOf($domain)->orderByRaw('case when secure_at is null then 0 else 1 end')->orderBy('checked_at')->orderBy('id')->get();
+        $until = microtime(true) + self::WAIT;
+        $said = collect();
+        foreach ($rows as $row) {
+            if (microtime(true) >= $until) {
+                $this->addressesOf($domain)->whereIn('id', $rows->slice($said->count())->pluck('id'))->update(['next_check_at' => $now]);
+                break;
+            }
+            $said->push(rescue(fn (): string => $this->addresses->look($row), $row->domain.' could not be checked just now. We try again soon.'));
+        }
         $works = $this->addressesOf($domain)->whereNotNull('secure_at')->count();
 
         return match (true) {
@@ -149,12 +165,12 @@ final class WorkspaceDomains
     }
 
     /** Looks again at domains that wait for their proof. Their addresses have SiteDomains::checkAll(). */
-    public function checkWaiting(): int
+    public function checkWaiting(float $until): int
     {
-        $rows = $this->table()->whereNull('verified_at')->where('created_at', '>', now()->subDays(60))->orderBy('checked_at')->limit(100)->get();
-        $rows->each(fn (object $d) => rescue(fn () => $this->check($d)));
+        $due = $this->table()->whereNull('verified_at')->where('created_at', '>', now()->subDays(60))->where(fn (Builder $q) => $q->whereNull('next_check_at')->orWhere('next_check_at', '<=', now()))
+            ->orderByRaw('case when next_check_at is null then 0 else 1 end')->orderBy('next_check_at')->orderBy('id')->limit(1000)->pluck('id');
 
-        return $rows->count();
+        return SiteDomains::turns($due, $until, $this->table(...), fn (object $d) => $this->check($d));
     }
 
     /**

@@ -10,7 +10,8 @@
 @tool('domains')<p>Connect your domain under <a class="link" href="{{ route('domains.index') }}">Domains</a>, with every step shown. After that you can use it here and for your booking pages without proving it again.</p>@endtool
 @foreach ($domains as $d)
 @php($main = $site->main_domain === $d->domain)
-<div class="dom"><div class="cal-head"><h3>{{ $d->domain }}</h3><span class="badge {{ $d->secure_at ? 'badge--ok' : 'badge--warn' }}">{{ $main ? 'Main address' : ($d->secure_at ? 'Works' : ($d->points_at ? 'Certificate is being made' : ($d->verified_at ? 'Does not lead here yet' : 'Not proved yet'))) }}</span></div>
+<div class="dom"><div class="cal-head"><h3>{{ $d->domain }}</h3><span class="badge {{ $d->secure_at ? 'badge--ok' : 'badge--warn' }}">{{ $main ? 'Main address' : ($d->secure_at ? 'Works' : ($d->problem ? 'Needs a look' : ($d->points_at ? 'Certificate is being made' : ($d->verified_at ? 'Does not lead here yet' : 'Not proved yet')))) }}</span></div>
+@if (! $d->secure_at && $d->problem)<p class="hint">{{ \App\Services\SiteDomains::PROBLEMS[$d->problem] ?? '' }}</p>@endif
 @unless ($d->secure_at)<p class="hint">Where you bought it, open the DNS settings and add:</p>
 <div class="table-wrap"><table class="table table--stack"><thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th></tr></thead><tbody>
 @unless ($d->verified_at)<tr><td data-label="Type">TXT</td><td data-label="Name"><code>{{ \App\Services\SiteDomains::proof($d->domain) }}</code></td><td data-label="Value"><code>{{ $d->token }}</code></td></tr>@endunless

@@ -42,7 +42,7 @@
                 </dl></details>
             </details></div>
         <div class="dns__step" role="listitem"><h3>Check</h3>
-            <p>{{ $d->verified_at ? 'We found the proof, so '.$d->domain.' is yours. You never have to prove it again.' : 'New records often show within an hour, sometimes only after a day. We look every ten minutes and tell you.' }}</p>
+            <p>{{ $d->verified_at ? 'We found the proof, so '.$d->domain.' is yours. You never have to prove it again.' : 'New records often show within an hour, sometimes only after a day. We keep looking and tell you.' }}</p>
             <form method="POST" action="{{ route('domains.check', [$d->id] + $of) }}">@csrf<button class="btn {{ $d->verified_at ? 'btn--secondary' : '' }} btn--sm">Check now</button></form></div>
         <div class="dns__step" role="listitem"><h3>Choose what it opens</h3>
             @if ($d->addresses->isNotEmpty())
@@ -52,7 +52,7 @@
                 @php($closed = $a->tenant_id ? $a->status !== 'active' : ! $a->is_active)
                 <tr><td data-label="Address">@if ($a->secure_at)<a class="link" href="https://{{ $a->domain }}" target="_blank" rel="noopener">{{ $a->domain }}</a>@else<b>{{ $a->domain }}</b>@endif</td>
                     <td data-label="Opens">{{ $a->store_name ?? $a->title }}<small class="dns__kind">{{ $a->tenant_id ? 'Site' : 'Booking page' }}{{ $closed ? ', switched off' : '' }}{{ $main ? ', main address' : '' }}</small></td>
-                    <td data-label="State"><span class="badge {{ $a->secure_at ? 'badge--ok' : 'badge--warn' }}">{{ $a->secure_at ? 'Works' : ($a->points_at ? 'Certificate is being made' : ($a->verified_at ? 'Does not lead here yet' : 'Waits for the records')) }}</span></td>
+                    <td data-label="State"><span class="badge {{ $a->secure_at ? 'badge--ok' : 'badge--warn' }}">{{ $a->secure_at ? 'Works' : ($a->problem ? 'Needs a look' : ($a->points_at ? 'Certificate is being made' : ($a->verified_at ? 'Does not lead here yet' : 'Waits for the records'))) }}</span>@if (! $a->secure_at && $a->problem)<small class="dns__kind">{{ \App\Services\SiteDomains::PROBLEMS[$a->problem] ?? '' }}</small>@endif</td>
                     <td><div class="dns__do">@if ($a->secure_at && ! $main)<form method="POST" action="{{ route('domains.addresses.main', [$a->id] + $of) }}">@csrf @method('PUT')<button class="btn btn--secondary btn--sm">Use as main address</button></form>@endif
                         <form method="POST" action="{{ route('domains.addresses.destroy', [$a->id] + $of) }}" data-confirm-title="Remove this address?" data-confirm="{{ $a->domain }} stops opening {{ $a->store_name ?? $a->title }}, which stays at its first address." data-confirm-danger data-confirm-ok-label="Remove">@csrf @method('DELETE')<button class="btn btn--ghost btn--sm">Remove<span class="sr-only"> {{ $a->domain }}</span></button></form></div></td></tr>
             @endforeach

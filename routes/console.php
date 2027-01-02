@@ -193,15 +193,21 @@ Schedule::command('carts:remind')->hourlyAt(25)->withoutOverlapping();
 Artisan::command('sites:publish-planned', fn () => $this->info(app(\App\Services\SitePublishing::class)->due().' sites published.'))->purpose('Publish sites whose chosen time has come');
 Schedule::command('sites:publish-planned')->everyMinute()->withoutOverlapping();
 Artisan::command('domains:check', fn () => $this->info(app(\App\Services\SiteDomains::class)->checkAll().' addresses checked.'))->purpose('Look again at the addresses customers brought');
-Schedule::command('domains:check')->everyTenMinutes()->withoutOverlapping();
+// By itself: name servers that do not answer must not hold up the other commands. The lock ends by itself if a run is killed.
+Schedule::command('domains:check')->everyTenMinutes()->withoutOverlapping(15)->runInBackground();
 Artisan::command('push:needs', fn () => $this->info(app(\App\Services\Push\NewNeeds::class)->run().' new things told.'))->purpose('Notify people of new things on their Home list');
 Schedule::command('push:needs')->everyTenMinutes()->withoutOverlapping();
-// Read by deploy/hosterdaddy/site-domains.sh, which makes the certificates.
-Artisan::command('domains:leading-here', function (): void {
-    foreach (app(\App\Services\SiteDomains::class)->leadingHere() as $name) {
+// Read by deploy/hosterdaddy/site-domains.sh, which makes the certificates. With --count a last line shows that the list is whole.
+Artisan::command('domains:leading-here {--count}', function (): void {
+    $names = app(\App\Services\SiteDomains::class)->leadingHere();
+    foreach ($names as $name) {
         $this->line($name);
     }
+    if ($this->option('count')) {
+        $this->line('total '.count($names));
+    }
 })->purpose('List the proved addresses that lead to this server');
+Artisan::command('domains:certificates', fn () => $this->info(app(\App\Services\SiteDomains::class)->certificates(new \SplFileObject('php://stdin')).' addresses told.'))->purpose('Take what site-domains.sh says about the certificates');
 Artisan::command('ai:index-meaning', fn () => $this->info(app(\App\Services\Ai\KnowledgeMeaning::class)->index().' texts prepared.'))->purpose('Prepare published knowledge for the search by meaning');
 Schedule::command('ai:index-meaning')->everyMinute()->withoutOverlapping();
 // Parcels sent with the sellers' own couriers (App\Services\Shipping\ParcelWork).

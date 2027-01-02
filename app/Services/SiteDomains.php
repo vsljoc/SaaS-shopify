@@ -12,6 +12,7 @@ use App\Services\Calendar\CalendarAccess;
 use App\Services\Push\Alerts;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -29,6 +30,21 @@ final class SiteDomains
 
     public const MOST = 5;
 
+    /** An address that worked is given up only after it was missed this many times in a row. */
+    public const PATIENCE = 3;
+
+    /** What can stand in the way of an address, in words for its owner. The first seven come from site-domains.sh. */
+    public const PROBLEMS = [
+        'unreachable' => 'The certificate could not be made: the address did not answer from outside. Remove other A and AAAA records for it, and turn off a proxy such as the orange cloud of Cloudflare.',
+        'dns' => 'The certificate could not be made: the name servers of the domain gave no clear answer. Look at the A record, and ask the company where you bought the domain if it goes on.',
+        'caa' => 'A CAA record of the domain forbids our certificates. Add letsencrypt.org to it, or remove it.',
+        'limited' => 'Too many certificates were asked for this domain lately. We try again by ourselves.',
+        'failed' => 'The certificate could not be made yet. We try again by ourselves.',
+        'refused' => 'Our server could not take this address. Please write to us.',
+        'used' => 'This address is in use for something else on our server. Please write to us.',
+        'mixed' => 'The address also leads to another server. Keep only our A record for it and remove other A and AAAA records.',
+    ];
+
     public function __construct(private readonly DomainProbe $probe, private readonly PlanLimits $limits) {}
 
     public function of(Tenant $site): Collection
@@ -44,6 +60,12 @@ final class SiteDomains
 
     /** What the addresses of a name must be. @return list<string> */
     public function servers(): array
+    {
+        return $this->ours() ?? [];
+    }
+
+    /** Null when our own address could not be looked up. @return list<string>|null */
+    private function ours(): ?array
     {
         $fixed = array_values(array_filter(array_map('trim', explode(',', (string) config('platform.server_ips')))));
 
@@ -97,8 +119,8 @@ final class SiteDomains
         $now = now();
         if (! $row->verified_at) {
             $over = $row->workspace_domain_id === null ? null : DB::connection(config('tenancy.database.central_connection'))->table('workspace_domains')->where('id', $row->workspace_domain_id)->first();
-            if (! $over?->verified_at && ! in_array($row->token, $this->probe->txt(self::proof($row->domain)), true)) {
-                $this->table()->where('id', $row->id)->update(['checked_at' => $now, 'updated_at' => $now]);
+            if (! $over?->verified_at && ! in_array($row->token, $this->probe->txt(self::proof($row->domain)) ?? [], true)) {
+                $this->table()->where('id', $row->id)->update(['checked_at' => $now, 'updated_at' => $now, 'next_check_at' => self::later($row)]);
 
                 return $over === null ? 'The TXT record is not there yet. After you add it, it can take up to an hour until it shows.' : 'First prove that '.$over->domain.' is yours, under Domains.';
             }
@@ -107,9 +129,27 @@ final class SiteDomains
             }
         }
         // The certificate is asked for only when the name leads here, so this never calls on a stranger's computer.
-        $here = array_intersect($this->probe->addresses($row->domain), $this->servers()) !== [];
+        $found = $this->probe->addresses($row->domain);
+        $ours = $this->ours();
+        $known = $found !== null && $ours !== null && $ours !== [];
+        $here = $known && array_intersect($found, $ours) !== [];
         $safe = $here && $this->probe->secure($row->domain);
-        $this->table()->where('id', $row->id)->update(['checked_at' => $now, 'updated_at' => $now, 'points_at' => $here ? ($row->points_at ?? $now) : null, 'secure_at' => $safe ? ($row->secure_at ?? $now) : null]);
+        // One missed answer is no reason to take a working address away from its visitors.
+        $missed = $safe ? 0 : min((int) $row->missed + 1, 1000);
+        if (! $safe && ($row->secure_at || ($row->points_at && ! $here)) && (! $known || $missed < self::PATIENCE)) {
+            $this->table()->where('id', $row->id)->update(['checked_at' => $now, 'updated_at' => $now, 'missed' => $known ? $missed : (int) $row->missed, 'next_check_at' => $now->copy()->addMinutes(10)]);
+
+            return 'We could not reach '.$row->domain.' just now. It stays connected, and we look again in ten minutes.';
+        }
+        $problem = match (true) {
+            $safe, ! $here => null,
+            array_diff($found, $ours) !== [] => 'mixed',
+            default => $row->problem === 'mixed' ? null : $row->problem,
+        };
+        $this->table()->where('id', $row->id)->update(['checked_at' => $now, 'updated_at' => $now, 'points_at' => $here ? ($row->points_at ?? $now) : null, 'secure_at' => $safe ? ($row->secure_at ?? $now) : null,
+            'missed' => $row->secure_at || $row->points_at ? $missed : 0, 'problem' => $problem,
+            // Spread over the day, so that names added together are not all looked at together.
+            'next_check_at' => $safe ? $now->copy()->addMinutes(random_int(1200, 1440)) : self::later($row, $here !== (bool) $row->points_at || ! $row->verified_at)]);
         $this->lead($row, $what, $safe);
         if ($safe !== (bool) $row->secure_at) {
             $this->tell($row, $what, $safe);
@@ -117,9 +157,42 @@ final class SiteDomains
 
         return match (true) {
             $safe => $row->domain.' works.',
+            $problem !== null => $row->domain.' does not work yet. '.self::PROBLEMS[$problem],
             $here => $row->domain.' leads here. Its security certificate is being made; that can take up to an hour.',
+            ! $known => $row->domain.' is yours. We could not look up where it leads just now, and try again soon.',
             default => $row->domain.' is yours. Now it still has to lead here: add the A record.',
         };
+    }
+
+    /** Often at first, when records are being added, and less often the longer nothing changes. */
+    public static function later(object $row, bool $progress = false): Carbon
+    {
+        $still = Carbon::parse(max((string) $row->created_at, (string) ($row->verified_at ?? ''), (string) ($row->points_at ?? '')))->diffInHours(now());
+
+        return now()->addMinutes($progress || $still < 24 ? 10 : ($still < 24 * 7 ? 60 : 360));
+    }
+
+    /**
+     * What site-domains.sh tells about the certificates, one "name word" a line. A word we do not know is left out.
+     *
+     * @param  iterable<string>  $lines
+     */
+    public function certificates(iterable $lines): int
+    {
+        $taken = 0;
+        foreach ($lines as $line) {
+            [$name, $word] = explode(' ', trim($line), 2) + [1 => ''];
+            $row = $word === 'ok' || isset(self::PROBLEMS[$word]) ? $this->table()->where('domain', $name)->whereNotNull('verified_at')->first() : null;
+            if ($row === null) {
+                continue;
+            }
+            // A new certificate is looked at with the next turn. What goes wrong with an address that works is not its owner's to solve.
+            $this->table()->where('id', $row->id)->when($word !== 'ok', fn (Builder $q) => $q->whereNull('secure_at'))
+                ->update($word === 'ok' ? ['problem' => null, 'next_check_at' => now()] : ['problem' => $word]);
+            $taken++;
+        }
+
+        return $taken;
     }
 
     /** From here on it answers. False when somebody else has it. */
@@ -222,18 +295,41 @@ final class SiteDomains
         return $this->table()->leftJoin('tenants', 'tenants.id', '=', 'site_domains.tenant_id')->where(fn (Builder $q) => $q->where('tenants.status', 'active')->orWhereNotNull('site_domains.booking_page_id'))->whereNotNull('verified_at')->whereNotNull('points_at')->orderBy('site_domains.domain')->pluck('site_domains.domain')->all();
     }
 
-    /** Looks again at names that are not ready, and at ready ones once a day. */
-    public function checkAll(): int
+    /**
+     * Looks again at the names whose turn it is: those never looked at first, then who waits longest. Each turn is used up
+     * before the look, so a name that fails goes to the back and the others get theirs. Stops when its time is over.
+     */
+    public function checkAll(int $seconds = 240): int
     {
-        $rows = $this->table()->where('created_at', '>', now()->subDays(60))->where(fn (Builder $q) => $q->whereNull('secure_at')->orWhere('checked_at', '<', now()->subDay()))
-            ->orWhere(fn (Builder $q) => $q->whereNotNull('verified_at')->where('checked_at', '<', now()->subDay()))->orderBy('checked_at')->limit(100)->get();
-        foreach ($rows as $row) {
-            if ($row->tenant_id === null || Tenant::query()->where('status', 'active')->whereKey($row->tenant_id)->exists()) {
-                rescue(fn () => $this->look($row));
+        $until = microtime(true) + $seconds;
+        $domains = app(WorkspaceDomains::class)->checkWaiting($until - $seconds / 2);
+        $due = $this->table()->where(fn (Builder $q) => $q->whereNull('next_check_at')->orWhere('next_check_at', '<=', now()))
+            ->where(fn (Builder $q) => $q->whereNotNull('verified_at')->orWhere('created_at', '>', now()->subDays(60)))
+            // The pages of a site that is switched off are not open, so there is nothing to look at.
+            ->where(fn (Builder $q) => $q->whereNotNull('booking_page_id')->orWhereIn('tenant_id', $this->db()->table('tenants')->where('status', 'active')->select('id')))
+            ->orderByRaw('case when next_check_at is null then 0 else 1 end')->orderBy('next_check_at')->orderBy('id')->limit(2000)->pluck('id');
+
+        return $domains + self::turns($due, $until, $this->table(...), fn (object $row) => $this->look($row));
+    }
+
+    /** One turn for each row, as long as there is time. What goes wrong with one does not stop the others. */
+    public static function turns(iterable $ids, float $until, \Closure $table, \Closure $look): int
+    {
+        $done = 0;
+        foreach ($ids as $id) {
+            if (microtime(true) >= $until) {
+                break;
             }
+            $row = $table()->where('id', $id)->first();
+            if ($row === null) {
+                continue;
+            }
+            $table()->where('id', $id)->update(['next_check_at' => now()->addMinutes(30)]);
+            rescue(fn () => $look($row));
+            $done++;
         }
 
-        return $rows->count() + app(WorkspaceDomains::class)->checkWaiting();
+        return $done;
     }
 
     /** A plain host name made from what somebody typed or pasted. */
@@ -263,6 +359,11 @@ final class SiteDomains
 
     private function table(): Builder
     {
-        return DB::connection(config('tenancy.database.central_connection'))->table('site_domains');
+        return $this->db()->table('site_domains');
+    }
+
+    private function db(): \Illuminate\Database\Connection
+    {
+        return DB::connection(config('tenancy.database.central_connection'));
     }
 }

@@ -558,9 +558,21 @@ journalctl -u studio-domains --since '10 minutes ago'
 Certbot needs an account first; section 5 made one. Test with one domain of your own before
 you offer this to customers. An address that another project in `sites-enabled` answers is
 never taken over. When a domain no longer leads here, its file moves to
-`/etc/nginx/studio-domains-off`; remove its certificate with
-`certbot delete --cert-name studio-site-THE.DOMAIN`, or its renewal reports an error.
-Run the two `install` lines again whenever those files change.
+`/etc/nginx/studio-domains-off` and its renewal to `/var/lib/studio-domains/renewal-off`;
+both come back with the domain.
+Run the two `install` lines again whenever those files change: a deploy does not replace
+the copies root runs.
+
+The number of domains has no limit. One run asks for up to 40 new certificates, and the next
+run five minutes later goes on. What goes wrong with one domain is written down for that
+domain and shown to its owner under *Domains*; the others go on. To see what happens:
+
+| Look at | For |
+|---|---|
+| `journalctl -u studio-domains --since today` | what each run did |
+| `/var/lib/studio-domains/NAME.failed` | a domain that waits 1, 2, 4, then 6 hours; delete the file to try at once |
+| `/var/lib/studio-domains/paused` | Let's Encrypt is away or asked us to wait; all go on after an hour |
+| `/var/lib/studio-domains/nginx.log` | why Nginx refused its settings |
 
 ## References
 
