@@ -24,6 +24,13 @@ while IFS= read -r file; do
         failed+=("$file")
         echo "FAIL  $file"
         tail -60 <<< "$out"
+        # Shown on the summary page of the run too, so the reason can be read without opening the log.
+        if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+            why=$(grep -m1 -A25 -E '^There (was|were) |Fatal error' <<< "$out" || tail -25 <<< "$out")
+            why=${why:0:3000}
+            why=${why//'%'/%25} why=${why//$'\r'/} why=${why//$'\n'/%0A}
+            echo "::error file=$file::$why"
+        fi
     fi
 done < <(find tests -name '*Test.php' | LC_ALL=C sort)
 echo "$ran files, ${#failed[@]} failed."
