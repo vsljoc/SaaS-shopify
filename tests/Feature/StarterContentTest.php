@@ -74,6 +74,7 @@ class StarterContentTest extends TestCase
         'angara' => ['dynamic_website', null],
         'noor' => ['dynamic_website', null],
         'devdaar' => ['dynamic_website', null],
+        'pahiya' => ['dynamic_website', null],
         'aangan' => ['dynamic_website', 'projects'],
         'ek-panna' => ['dynamic_website', 'projects'],
         'saans' => ['dynamic_website', null],
