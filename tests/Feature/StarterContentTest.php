@@ -34,6 +34,7 @@ class StarterContentTest extends TestCase
         'corsa-motors' => ['dynamic_website', 'projects'],
         'disha' => ['dynamic_website', null],
         'pulse-fitness' => ['dynamic_website', 'projects'],
+        'pattal' => ['dynamic_website', null],
         'chulha' => ['dynamic_website', 'projects'],
         'naam-ank' => ['dynamic_website', null],
         'haveli-stays' => ['dynamic_website', 'projects'],
