@@ -1,0 +1,1001 @@
+{
+  "format": 1,
+  "key": "kundli-ghar",
+  "kind": "dynamic_website",
+  "name": "Kundli Ghar",
+  "description": "An astrologer’s site built like a birth chart: twelve houses to choose your question from, what to bring, open fees and a form that asks for your birth date.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fff8ee",
+    "surface": "#fbe6cd",
+    "ink": "#3a1608",
+    "accent": "#a33b12"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 40,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Kundli Ghar | Birth charts in Varanasi",
+        "seo_description": "Twelve houses, one question. Choose the house and ask.",
+        "sections": [
+          {
+            "id": "kundl-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "A chart has twelve houses. Which one is your question in?",
+              "text": "Choose the house, tell us when and where you were born, and we will look there first.",
+              "image": "asset:chart",
+              "layout": "split",
+              "button_label": "Choose a house",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#houses"
+              },
+              "button2_label": "Ask a question",
+              "button2_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#fbe6cd"
+              }
+            }
+          },
+          {
+            "id": "kundl-02",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The twelve houses",
+              "subheading": "",
+              "text": "Press one. The form opens with it written in.",
+              "columns": 4,
+              "background": "",
+              "anchor": "houses"
+            },
+            "blocks": [
+              {
+                "id": "kundl-02-1",
+                "type": "entry",
+                "settings": {
+                  "title": "1. You",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=You"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-2",
+                "type": "entry",
+                "settings": {
+                  "title": "2. Money and speech",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Money%20and%20speech"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-3",
+                "type": "entry",
+                "settings": {
+                  "title": "3. Brothers and sisters",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Brothers%20and%20sisters"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-4",
+                "type": "entry",
+                "settings": {
+                  "title": "4. Mother and home",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Mother%20and%20home"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-5",
+                "type": "entry",
+                "settings": {
+                  "title": "5. Children and study",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Children%20and%20study"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-6",
+                "type": "entry",
+                "settings": {
+                  "title": "6. Illness, debt, rivals",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Illness%2C%20debt%2C%20rivals"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-7",
+                "type": "entry",
+                "settings": {
+                  "title": "7. Marriage and partners",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Marriage%20and%20partners"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-8",
+                "type": "entry",
+                "settings": {
+                  "title": "8. Sudden changes",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Sudden%20changes"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-9",
+                "type": "entry",
+                "settings": {
+                  "title": "9. Luck and teachers",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Luck%20and%20teachers"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-10",
+                "type": "entry",
+                "settings": {
+                  "title": "10. Work",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Work"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-11",
+                "type": "entry",
+                "settings": {
+                  "title": "11. Gains and friends",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Gains%20and%20friends"
+                  }
+                }
+              },
+              {
+                "id": "kundl-02-12",
+                "type": "entry",
+                "settings": {
+                  "title": "12. Travel, sleep, letting go",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/ask?about=Travel%20and%20letting%20go"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "kundl-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Four that people ask about most",
+              "text": "The corners of the chart carry the weight.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "square",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "kundl-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:h1",
+                  "title": "The first: you",
+                  "subtitle": "",
+                  "text": "Body, temper, how you walk into a room.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kundl-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:h4",
+                  "title": "The fourth: home",
+                  "subtitle": "",
+                  "text": "Mother, house, land, and sleep.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kundl-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:h7",
+                  "title": "The seventh: the other",
+                  "subtitle": "",
+                  "text": "Marriage, and anyone you sign papers with.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kundl-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:h10",
+                  "title": "The tenth: work",
+                  "subtitle": "",
+                  "text": "What people know you for.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "kundl-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:patra",
+              "heading": "Read by hand, written by hand",
+              "body": "<p>We draw the chart ourselves and keep a copy. When you come back after three years, we open the same page.</p><p>You may bring a chart made by someone else. We will not say a word against it.</p>",
+              "button_label": "Who we are",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "kundl-05",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What to bring",
+              "text": "",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "bring"
+            },
+            "blocks": [
+              {
+                "id": "kundl-05-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The date",
+                  "subtitle": "",
+                  "text": "From the hospital paper, if you can find it.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kundl-05-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The time",
+                  "subtitle": "",
+                  "text": "As near as you can. Ask your mother’s sister, she remembers.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "kundl-05-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "The place",
+                  "subtitle": "",
+                  "text": "Town or village. The sky is different ten hours away by train.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "kundl-06",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Fees",
+              "text": "Dakshina, if you prefer the word.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample fees. Students pay half.",
+              "background": "surface",
+              "anchor": "fees"
+            },
+            "blocks": [
+              {
+                "id": "kundl-06-1",
+                "type": "dish",
+                "settings": {
+                  "part": "One question",
+                  "name": "By phone",
+                  "text": "Twenty minutes",
+                  "price": "₹1,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kundl-06-2",
+                "type": "dish",
+                "settings": {
+                  "part": "One question",
+                  "name": "In writing",
+                  "text": "A page in Hindi or English",
+                  "price": "₹1,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kundl-06-3",
+                "type": "dish",
+                "settings": {
+                  "part": "The whole chart",
+                  "name": "First reading",
+                  "text": "Ninety minutes, with the chart on paper",
+                  "price": "₹5,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "kundl-06-4",
+                "type": "dish",
+                "settings": {
+                  "part": "The whole chart",
+                  "name": "The year ahead",
+                  "text": "For those who have been before",
+                  "price": "₹2,500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "kundl-06-5",
+                "type": "dish",
+                "settings": {
+                  "part": "For the family",
+                  "name": "A newborn’s chart",
+                  "text": "Drawn by hand, for keeping",
+                  "price": "₹3,100",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "kundl-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Asked at the ghat",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "kundl-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "I do not know my birth time",
+                  "answer": "Then we begin with a question chart, or work it out from events in your life. It is less exact and we say so."
+                }
+              },
+              {
+                "id": "kundl-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "Am I manglik? Should I worry?",
+                  "answer": "It is one line among many, and very common. Please do not cancel a wedding over it."
+                }
+              },
+              {
+                "id": "kundl-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Do I need a puja?",
+                  "answer": "That is between you and your priest. We do not sell them."
+                }
+              },
+              {
+                "id": "kundl-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Is my data safe?",
+                  "answer": "Your birth details stay in our book. Ask, and we tear out the page."
+                }
+              }
+            ]
+          },
+          {
+            "id": "kundl-08",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:night",
+              "heading": "The sky was somewhere when you were born",
+              "text": "Let us see where.",
+              "button_label": "Ask a question",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "overlay": 35,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask a question",
+        "seo_title": "Ask a question | Kundli Ghar",
+        "seo_description": "Your date, time and place of birth, and your question.",
+        "sections": [
+          {
+            "id": "kundl-09",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask a question",
+              "text": "Please write your time and place of birth in the message, and then your question.",
+              "email": "hello@kundli-ghar.example",
+              "phone": "+91 98765 43210",
+              "address": "Kundli Ghar\nAssi Ghat\nVaranasi 221005",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Varanasi+221005"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "You\nMoney and speech\nBrothers and sisters\nMother and home\nChildren and study\nIllness, debt, rivals\nMarriage and partners\nSudden changes\nLuck and teachers\nWork\nGains and friends\nTravel and letting go\nThe whole chart\nA newborn’s chart",
+              "form_choice_label": "Which house?",
+              "form_choices2": "By phone\nIn writing\nIn Varanasi",
+              "form_choice2_label": "How would you like the answer?",
+              "form_date": true,
+              "form_date_label": "Your date of birth",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send my question",
+              "success_text": "Thank you. We will write back within two days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "kundl-10",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Kundli Ghar",
+        "seo_description": "Forty years of charts on one shelf.",
+        "sections": [
+          {
+            "id": "kundl-11",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:patra",
+              "heading": "The shelf is older than both of us",
+              "body": "<p>We are Pandit Hari Mishra and his daughter Vaidehi (sample names). He draws, she types, and they disagree about Saturn.</p><p>There are some nine thousand charts on the shelf. Yours would go next to your neighbour’s.</p>",
+              "button_label": "Ask a question",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "kundl-12",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "What we will not do",
+              "body": "<p>We do not tell anyone when they will die.</p><p>We do not read a chart for somebody who does not know about it.</p><p>We do not sell rings, and we have no cousin who does.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Kundli Ghar",
+        "description": "Birth charts read in Varanasi. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fff8ee",
+          "surface": "#fbe6cd",
+          "ink": "#3a1608",
+          "accent": "#a33b12"
+        },
+        "heading_font": "tiro-devanagari-hindi",
+        "body_font": "mukta",
+        "base_size": 18,
+        "radius": 4,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Twelve houses",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#houses"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "What to bring",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#bring"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Fees",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#fees"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask a question",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Kundli Ghar",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask a question",
+            "cta_link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Kundli Ghar",
+            "text": "Birth charts read in Varanasi. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@kundli-ghar.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Assi Ghat\nVaranasi 221005",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "Twelve houses",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#houses"
+                },
+                "label_2": "Fees",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#fees"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "chart": {
+        "path": "assets/chart-1600.webp",
+        "widths": {
+          "400": "assets/chart-400.webp",
+          "800": "assets/chart-800.webp",
+          "1200": "assets/chart-1200.webp",
+          "1600": "assets/chart-1600.webp"
+        },
+        "alt": "A North Indian birth chart with twelve houses",
+        "mime": "image/webp",
+        "name": "chart.webp",
+        "bytes": 32916,
+        "width": 1600,
+        "height": 1400
+      },
+      "h1": {
+        "path": "assets/h1-800.webp",
+        "widths": {
+          "400": "assets/h1-400.webp",
+          "800": "assets/h1-800.webp"
+        },
+        "alt": "The first house of a chart",
+        "mime": "image/webp",
+        "name": "h1.webp",
+        "bytes": 14076,
+        "width": 800,
+        "height": 800
+      },
+      "h4": {
+        "path": "assets/h4-800.webp",
+        "widths": {
+          "400": "assets/h4-400.webp",
+          "800": "assets/h4-800.webp"
+        },
+        "alt": "The fourth house of a chart",
+        "mime": "image/webp",
+        "name": "h4.webp",
+        "bytes": 14074,
+        "width": 800,
+        "height": 800
+      },
+      "h7": {
+        "path": "assets/h7-800.webp",
+        "widths": {
+          "400": "assets/h7-400.webp",
+          "800": "assets/h7-800.webp"
+        },
+        "alt": "The seventh house of a chart",
+        "mime": "image/webp",
+        "name": "h7.webp",
+        "bytes": 14032,
+        "width": 800,
+        "height": 800
+      },
+      "h10": {
+        "path": "assets/h10-800.webp",
+        "widths": {
+          "400": "assets/h10-400.webp",
+          "800": "assets/h10-800.webp"
+        },
+        "alt": "The tenth house of a chart",
+        "mime": "image/webp",
+        "name": "h10.webp",
+        "bytes": 14024,
+        "width": 800,
+        "height": 800
+      },
+      "patra": {
+        "path": "assets/patra-1600.webp",
+        "widths": {
+          "400": "assets/patra-400.webp",
+          "800": "assets/patra-800.webp",
+          "1200": "assets/patra-1200.webp",
+          "1600": "assets/patra-1600.webp"
+        },
+        "alt": "Old handwriting in a book",
+        "mime": "image/webp",
+        "name": "patra.webp",
+        "bytes": 622552,
+        "width": 1600,
+        "height": 1100
+      },
+      "night": {
+        "path": "assets/night-1600.webp",
+        "widths": {
+          "400": "assets/night-400.webp",
+          "800": "assets/night-800.webp",
+          "1200": "assets/night-1200.webp",
+          "1600": "assets/night-1600.webp"
+        },
+        "alt": "The Milky Way over hills",
+        "mime": "image/webp",
+        "name": "night.webp",
+        "bytes": 476454,
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

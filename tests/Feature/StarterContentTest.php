@@ -38,6 +38,7 @@ class StarterContentTest extends TestCase
         'hotel-2' => ['dynamic_website', null],
         'vyapaar-ank' => ['dynamic_website', null],
         'food-2' => ['dynamic_website', null],
+        'kundli-ghar' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
