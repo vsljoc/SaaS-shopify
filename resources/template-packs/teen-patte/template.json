@@ -1,0 +1,1067 @@
+{
+  "format": 1,
+  "key": "teen-patte",
+  "kind": "dynamic_website",
+  "name": "Teen Patte",
+  "description": "A tarot reader in deep plum and gold: three cards lie face down, each opens its own page with a message, then open prices and a form for your question.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#1d1029",
+    "surface": "#2b1a3d",
+    "ink": "#f6ead6",
+    "accent": "#e0b45c"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 35,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Teen Patte | Tarot readings in Delhi",
+        "seo_description": "Pick one of three cards, read its message, or ask your own question.",
+        "sections": [
+          {
+            "id": "teenp-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Three cards. One is looking at you",
+              "text": "Breathe out. Do not think about it for long. Pick the one your eyes went to first.",
+              "image": "asset:spread",
+              "layout": "split",
+              "button_label": "Pick a card",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#pick"
+              },
+              "button2_label": "Ask a question",
+              "button2_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": true,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-02",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Which one?",
+              "text": "Left, middle or right. Press it to turn it over.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "portrait",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "pick"
+            },
+            "blocks": [
+              {
+                "id": "teenp-02-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:back1",
+                  "title": "The first card",
+                  "subtitle": "",
+                  "text": "For something you have been putting off.",
+                  "points": "",
+                  "button_label": "Turn it over",
+                  "link": {
+                    "kind": "page",
+                    "page": "first-card",
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "teenp-02-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:back2",
+                  "title": "The second card",
+                  "subtitle": "",
+                  "text": "For something you cannot see clearly.",
+                  "points": "",
+                  "button_label": "Turn it over",
+                  "link": {
+                    "kind": "page",
+                    "page": "second-card",
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "teenp-02-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:back3",
+                  "title": "The third card",
+                  "subtitle": "",
+                  "text": "For something you have stopped hoping for.",
+                  "points": "",
+                  "button_label": "Turn it over",
+                  "link": {
+                    "kind": "page",
+                    "page": "third-card",
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "teenp-03",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:eye",
+              "heading": "The cards do not know. They ask",
+              "body": "<p>A card is a picture with a question in it. You look, you say the first thing that comes, and often that is the answer you had already.</p><p>I lay them out, I ask, and I keep quiet when I should.</p>",
+              "button_label": "How I read",
+              "button_link": {
+                "kind": "page",
+                "page": "about",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-04",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Readings",
+              "text": "By phone, by video or across a small table.",
+              "columns": 2,
+              "framed": false,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "Sample prices. I do not read on health, court cases or somebody who is not in the room.",
+              "background": "",
+              "anchor": "readings"
+            },
+            "blocks": [
+              {
+                "id": "teenp-04-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Short",
+                  "name": "One card",
+                  "text": "One question, ten minutes, a voice note",
+                  "price": "₹500",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "teenp-04-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Short",
+                  "name": "Three cards",
+                  "text": "What was, what is, what you could do",
+                  "price": "₹1,200",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Most asked",
+                  "image": null
+                }
+              },
+              {
+                "id": "teenp-04-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Long",
+                  "name": "The full table",
+                  "text": "Ten cards, an hour, a photo of the spread",
+                  "price": "₹3,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "teenp-04-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Long",
+                  "name": "Two chairs",
+                  "text": "For a couple or two friends",
+                  "price": "₹4,000",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#3d2358"
+              },
+              "text": {
+                "color": "#fbf3e2",
+                "heading": "#fbf3e2",
+                "accent": "#e0b45c"
+              }
+            }
+          },
+          {
+            "id": "teenp-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "What people said on the way out",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "teenp-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "She asked me one question and I talked for forty minutes.",
+                  "name": "Sample guest",
+                  "role": "Three cards",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "teenp-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I wanted a yes. I got something more useful.",
+                  "name": "Sample guest",
+                  "role": "One card",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "teenp-05-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "No drama, no fear, very good tea.",
+                  "name": "Sample guest",
+                  "role": "The full table",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "teenp-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Small worries",
+              "text": "",
+              "layout": "stacked",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "teenp-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "What if I get a bad card?",
+                  "answer": "There are difficult cards, not bad ones. They come with something to do."
+                }
+              },
+              {
+                "id": "teenp-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Can you tell me what my ex thinks?",
+                  "answer": "No. I read for the person in front of me."
+                }
+              },
+              {
+                "id": "teenp-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "How often should I come?",
+                  "answer": "Less often than you think. Three months is a good gap."
+                }
+              }
+            ]
+          },
+          {
+            "id": "teenp-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:fan",
+              "heading": "Still holding the question?",
+              "text": "Send it. You do not have to word it well.",
+              "button_label": "Ask a question",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 50,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "first-card",
+        "title": "The Sun",
+        "seo_title": "The Sun | Teen Patte",
+        "seo_description": "The message of The Sun.",
+        "sections": [
+          {
+            "id": "teenp-08",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:sun",
+              "heading": "You turned over the Sun",
+              "body": "<p>Something you call “not ready” has been ready for a while.</p><p>The Sun is the card of plain daylight. Nothing is hidden here, including the excuse. It does not ask you to be brave. It asks you to open the curtain.</p><p>Today: do the smallest visible part of it, and tell one person.</p>",
+              "button_label": "Ask about this card",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "The Sun",
+              "tagline": "Your card"
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-09",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Look at another",
+              "subheading": "",
+              "text": "",
+              "columns": 3,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "teenp-09-1",
+                "type": "entry",
+                "settings": {
+                  "title": "The second card",
+                  "link": {
+                    "kind": "page",
+                    "page": "second-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-09-2",
+                "type": "entry",
+                "settings": {
+                  "title": "The third card",
+                  "link": {
+                    "kind": "page",
+                    "page": "third-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-09-3",
+                "type": "entry",
+                "settings": {
+                  "title": "All readings",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#readings"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "second-card",
+        "title": "The Moon",
+        "seo_title": "The Moon | Teen Patte",
+        "seo_description": "The message of The Moon.",
+        "sections": [
+          {
+            "id": "teenp-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:moon",
+              "heading": "You turned over the Moon",
+              "body": "<p>You are trying to decide at night. Everything has a longer shadow now than it will have tomorrow.</p><p>The Moon is the card of half-seen things. It is not a warning. It only says that you do not have all of it yet.</p><p>Today: write down what you know, and next to it what you only fear. Look at the page in the morning.</p>",
+              "button_label": "Ask about this card",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "The Moon",
+              "tagline": "Your card"
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-11",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Look at another",
+              "subheading": "",
+              "text": "",
+              "columns": 3,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "teenp-11-1",
+                "type": "entry",
+                "settings": {
+                  "title": "The first card",
+                  "link": {
+                    "kind": "page",
+                    "page": "first-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-11-2",
+                "type": "entry",
+                "settings": {
+                  "title": "The third card",
+                  "link": {
+                    "kind": "page",
+                    "page": "third-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-11-3",
+                "type": "entry",
+                "settings": {
+                  "title": "All readings",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#readings"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "third-card",
+        "title": "The Star",
+        "seo_title": "The Star | Teen Patte",
+        "seo_description": "The message of The Star.",
+        "sections": [
+          {
+            "id": "teenp-12",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:star",
+              "heading": "You turned over the Star",
+              "body": "<p>The Star comes after a hard card in the deck. That is the whole point of her.</p><p>She is not loud. She pours water on dry ground and does not check every minute whether something grows.</p><p>Today: do one kind thing for the hope you gave up on. Only one.</p>",
+              "button_label": "Ask about this card",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "portrait",
+              "fit": "cover",
+              "background": "",
+              "anchor": "",
+              "about": "The Star",
+              "tagline": "Your card"
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-13",
+            "type": "link-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Look at another",
+              "subheading": "",
+              "text": "",
+              "columns": 3,
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "teenp-13-1",
+                "type": "entry",
+                "settings": {
+                  "title": "The first card",
+                  "link": {
+                    "kind": "page",
+                    "page": "first-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-13-2",
+                "type": "entry",
+                "settings": {
+                  "title": "The second card",
+                  "link": {
+                    "kind": "page",
+                    "page": "second-card",
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "teenp-13-3",
+                "type": "entry",
+                "settings": {
+                  "title": "All readings",
+                  "link": {
+                    "kind": "url",
+                    "page": null,
+                    "url": "/#readings"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "ask",
+        "title": "Ask a question",
+        "seo_title": "Ask a question | Teen Patte",
+        "seo_description": "Send your question and choose a reading.",
+        "sections": [
+          {
+            "id": "teenp-14",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask a question",
+              "text": "One question is enough. Begin it with “How” or “What”, and it will open more than a “Will I”.",
+              "email": "hello@teen-patte.example",
+              "phone": "+91 98765 43210",
+              "address": "Teen Patte\nHauz Khas Village\nNew Delhi 110016",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=New+Delhi+110016"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "One card\nThree cards\nThe full table\nTwo chairs\nThe Sun\nThe Moon\nThe Star",
+              "form_choice_label": "Which reading, or which card?",
+              "form_choices2": "Voice note\nPhone\nVideo call\nIn Hauz Khas",
+              "form_choice2_label": "How would you like it?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Send my question",
+              "success_text": "Thank you. I will write back by tomorrow evening.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-15",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Teen Patte",
+        "seo_description": "Who turns the cards.",
+        "sections": [
+          {
+            "id": "teenp-16",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:desk",
+              "heading": "I read for people who do not believe in it",
+              "body": "<p>I am Rhea Kapoor (sample name). I was a copy editor for eleven years. I still cross out every word that does not help.</p><p>I bought my first deck as a joke and it was right about my flat.</p>",
+              "button_label": "Ask a question",
+              "button_link": {
+                "kind": "page",
+                "page": "ask",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "teenp-17",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "My rules",
+              "body": "<p>I do not read for children.</p><p>I do not say when someone will die, marry or come back.</p><p>You can stop a reading at any time and pay for nothing.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Teen Patte",
+        "description": "Tarot, read kindly. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#1d1029",
+          "surface": "#2b1a3d",
+          "ink": "#f6ead6",
+          "accent": "#e0b45c"
+        },
+        "heading_font": "instrument-serif",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 18,
+        "button": "pill",
+        "motion": "zoom"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Pick a card",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#pick"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Readings",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#readings"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask a question",
+            "link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Teen Patte",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask a question",
+            "cta_link": {
+              "kind": "page",
+              "page": "ask",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Teen Patte",
+            "text": "Tarot, read kindly. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@teen-patte.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Hauz Khas Village\nNew Delhi 110016",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "The cards",
+                "label_1": "The first card",
+                "link_1": {
+                  "kind": "page",
+                  "page": "first-card",
+                  "url": null
+                },
+                "label_2": "The second card",
+                "link_2": {
+                  "kind": "page",
+                  "page": "second-card",
+                  "url": null
+                },
+                "label_3": "The third card",
+                "link_3": {
+                  "kind": "page",
+                  "page": "third-card",
+                  "url": null
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "spread": {
+        "path": "assets/spread-1600.webp",
+        "widths": {
+          "400": "assets/spread-400.webp",
+          "800": "assets/spread-800.webp",
+          "1200": "assets/spread-1200.webp",
+          "1600": "assets/spread-1600.webp"
+        },
+        "alt": "Three tarot cards laid in a row",
+        "mime": "image/webp",
+        "name": "spread.webp",
+        "bytes": 420098,
+        "width": 1600,
+        "height": 1400
+      },
+      "back1": {
+        "path": "assets/back1-800.webp",
+        "widths": {
+          "400": "assets/back1-400.webp",
+          "800": "assets/back1-800.webp"
+        },
+        "alt": "A tarot card face down",
+        "mime": "image/webp",
+        "name": "back1.webp",
+        "bytes": 29390,
+        "width": 800,
+        "height": 1120
+      },
+      "back2": {
+        "path": "assets/back2-800.webp",
+        "widths": {
+          "400": "assets/back2-400.webp",
+          "800": "assets/back2-800.webp"
+        },
+        "alt": "A tarot card face down",
+        "mime": "image/webp",
+        "name": "back2.webp",
+        "bytes": 27056,
+        "width": 800,
+        "height": 1120
+      },
+      "back3": {
+        "path": "assets/back3-800.webp",
+        "widths": {
+          "400": "assets/back3-400.webp",
+          "800": "assets/back3-800.webp"
+        },
+        "alt": "A tarot card face down",
+        "mime": "image/webp",
+        "name": "back3.webp",
+        "bytes": 29970,
+        "width": 800,
+        "height": 1120
+      },
+      "sun": {
+        "path": "assets/sun-1200.webp",
+        "widths": {
+          "400": "assets/sun-400.webp",
+          "800": "assets/sun-800.webp",
+          "1200": "assets/sun-1200.webp"
+        },
+        "alt": "The Sun card",
+        "mime": "image/webp",
+        "name": "sun.webp",
+        "bytes": 168418,
+        "width": 1200,
+        "height": 1400
+      },
+      "moon": {
+        "path": "assets/moon-1200.webp",
+        "widths": {
+          "400": "assets/moon-400.webp",
+          "800": "assets/moon-800.webp",
+          "1200": "assets/moon-1200.webp"
+        },
+        "alt": "The Moon card",
+        "mime": "image/webp",
+        "name": "moon.webp",
+        "bytes": 113762,
+        "width": 1200,
+        "height": 1400
+      },
+      "star": {
+        "path": "assets/star-1200.webp",
+        "widths": {
+          "400": "assets/star-400.webp",
+          "800": "assets/star-800.webp",
+          "1200": "assets/star-1200.webp"
+        },
+        "alt": "The Star card",
+        "mime": "image/webp",
+        "name": "star.webp",
+        "bytes": 67858,
+        "width": 1200,
+        "height": 1400
+      },
+      "fan": {
+        "path": "assets/fan-1600.webp",
+        "widths": {
+          "400": "assets/fan-400.webp",
+          "800": "assets/fan-800.webp",
+          "1200": "assets/fan-1200.webp",
+          "1600": "assets/fan-1600.webp"
+        },
+        "alt": "A fan of cards between candles",
+        "mime": "image/webp",
+        "name": "fan.webp",
+        "bytes": 245204,
+        "width": 1600,
+        "height": 900
+      },
+      "eye": {
+        "path": "assets/eye-1600.webp",
+        "widths": {
+          "400": "assets/eye-400.webp",
+          "800": "assets/eye-800.webp",
+          "1200": "assets/eye-1200.webp",
+          "1600": "assets/eye-1600.webp"
+        },
+        "alt": "Tarot cards laid in a cross",
+        "mime": "image/webp",
+        "name": "eye.webp",
+        "bytes": 398482,
+        "width": 1600,
+        "height": 1100
+      },
+      "desk": {
+        "path": "assets/desk-1600.webp",
+        "widths": {
+          "400": "assets/desk-400.webp",
+          "800": "assets/desk-800.webp",
+          "1200": "assets/desk-1200.webp",
+          "1600": "assets/desk-1600.webp"
+        },
+        "alt": "Three cards between candles",
+        "mime": "image/webp",
+        "name": "desk.webp",
+        "bytes": 270974,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

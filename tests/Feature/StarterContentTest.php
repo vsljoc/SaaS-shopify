@@ -28,6 +28,7 @@ class StarterContentTest extends TestCase
         'dynamic-business-professional' => ['dynamic_website', 'projects'],
         'moolank' => ['dynamic_website', null],
         'dynamic-creative-portfolio' => ['dynamic_website', 'projects'],
+        'teen-patte' => ['dynamic_website', null],
         'corsa-motors' => ['dynamic_website', 'projects'],
         'pulse-fitness' => ['dynamic_website', 'projects'],
         'haveli-stays' => ['dynamic_website', 'projects'],
