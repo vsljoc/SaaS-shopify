@@ -33,6 +33,7 @@ class TemplateFormsTest extends TestCase
     public const TEMPLATES = [
         'dynamic-business-professional' => ['dynamic_website', 3],
         'dynamic-creative-portfolio' => ['dynamic_website', 2],
+        'teen-patte' => ['dynamic_website', 1],
         'ecommerce-modern-store' => ['ecommerce', 2],
         'ecommerce-editorial-boutique' => ['ecommerce', 2],
         'handloom-boutique' => ['ecommerce', 2],
