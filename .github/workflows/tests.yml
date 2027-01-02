@@ -53,8 +53,9 @@ jobs:
 
       - name: Install
         run: |
-          composer install --prefer-dist --no-interaction --no-progress
+          # Before Composer: it starts the app, which refuses to run as production without real settings.
           cp .env.example .env
+          composer install --prefer-dist --no-interaction --no-progress
           php artisan key:generate
           npm ci
           npm run build
