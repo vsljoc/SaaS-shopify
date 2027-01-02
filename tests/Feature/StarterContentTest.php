@@ -36,6 +36,7 @@ class StarterContentTest extends TestCase
         'haveli-stays' => ['dynamic_website', 'projects'],
         'lo-shu' => ['dynamic_website', null],
         'hotel-2' => ['dynamic_website', null],
+        'vyapaar-ank' => ['dynamic_website', null],
         'food-2' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
