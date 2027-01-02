@@ -46,6 +46,7 @@ class StarterContentTest extends TestCase
         'kundli-ghar' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
         'rashi-chakra' => ['dynamic_website', null],
+        'do-bun' => ['dynamic_website', null],
         'do-roop' => ['dynamic_website', 'projects'],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
         'virasat' => ['dynamic_website', null],
