@@ -896,10 +896,10 @@
           "1200": "assets/books-1200.webp",
           "1600": "assets/books-1600.webp"
         },
-        "alt": "A collection of old books",
+        "alt": "A shelf of old books",
         "mime": "image/webp",
         "name": "books.webp",
-        "bytes": 144516,
+        "bytes": 420548,
         "width": 1600,
         "height": 1100
       }

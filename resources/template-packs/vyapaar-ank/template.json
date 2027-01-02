@@ -842,10 +842,10 @@
           "1200": "assets/desk-1200.webp",
           "1600": "assets/desk-1600.webp"
         },
-        "alt": "A desk with papers and a calculator",
+        "alt": "Hands writing on paper at a yellow table",
         "mime": "image/webp",
         "name": "desk.webp",
-        "bytes": 115500,
+        "bytes": 103374,
         "width": 1600,
         "height": 1000
       }

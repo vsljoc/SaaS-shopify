@@ -14,4 +14,4 @@ Photos are from Wikimedia Commons, CC0 or public domain. "Drawn" means made for 
 | kar | [Karnataka sunset with silhouette of plant (Unsplash)](https://commons.wikimedia.org/wiki/File:Karnataka_sunset_with_silhouette_of_plant_(Unsplash).jpg) | Madhu GB madhugb | CC0 |
 | kit | [Photographer's Equipment (Unsplash)](https://commons.wikimedia.org/wiki/File:Photographer%27s_Equipment_(Unsplash).jpg) | Brandi Redd brandi1 | CC0 |
 | forest | [Hiker with a large backpack (Unsplash)](https://commons.wikimedia.org/wiki/File:Hiker_with_a_large_backpack_(Unsplash).jpg) | Jake Melara jakemelara | CC0 |
-| train | [Backpacker waiting for the train (Unsplash)](https://commons.wikimedia.org/wiki/File:Backpacker_waiting_for_the_train_(Unsplash).jpg) | Clem Onojeghuo clemono2 | CC0 |
+| lake2 | [Contemplating By The Lake (Unsplash)](https://commons.wikimedia.org/wiki/File:Contemplating_By_The_Lake_(Unsplash).jpg) | Todd Quackenbush toddquackenbush | CC0 |

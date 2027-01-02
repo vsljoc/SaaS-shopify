@@ -20,7 +20,7 @@
         "kind": "home",
         "slug": "",
         "title": "Home",
-        "seo_title": "Leela Menon | Novelist",
+        "seo_title": "Leela Varkey | Novelist",
         "seo_description": "Three books, a page to read and a letter.",
         "sections": [
           {
@@ -29,7 +29,7 @@
             "hidden": false,
             "settings": {
               "heading": "I write slowly so that you can read it fast",
-              "text": "Leela Menon. Two novels, one book of stories, and a fourth that is late.",
+              "text": "Leela Varkey. Two novels, one book of stories, and a fourth that is late.",
               "image": "asset:desk",
               "layout": "split",
               "button_label": "See the books",
@@ -295,7 +295,7 @@
         "kind": "page",
         "slug": "write",
         "title": "Write to me",
-        "seo_title": "Write to me | Leela Menon",
+        "seo_title": "Write to me | Leela Varkey",
         "seo_description": "For readers, schools, press and festivals.",
         "sections": [
           {
@@ -307,7 +307,7 @@
               "text": "I answer readers first, then schools, then everybody else.",
               "email": "hello@lekhak.example",
               "phone": "+91 98765 43210",
-              "address": "Leela Menon\nFort Kochi\nKochi 682001",
+              "address": "Leela Varkey\nFort Kochi\nKochi 682001",
               "map_link": {
                 "kind": "url",
                 "page": null,
@@ -341,7 +341,7 @@
         "kind": "page",
         "slug": "about",
         "title": "About",
-        "seo_title": "About | Leela Menon",
+        "seo_title": "About | Leela Varkey",
         "seo_description": "Born near a jetty.",
         "sections": [
           {
@@ -372,7 +372,7 @@
             "hidden": false,
             "settings": {
               "heading": "For the programme",
-              "body": "<p>Leela Menon is the author of three books. She lives in Kochi.</p><p>That is the short one. Please use the short one.</p>",
+              "body": "<p>Leela Varkey is the author of three books. She lives in Kochi.</p><p>That is the short one. Please use the short one.</p>",
               "layout": "stacked",
               "width": "narrow",
               "align": "center",
@@ -420,7 +420,7 @@
                 "type": "image",
                 "settings": {
                   "image": "asset:heap",
-                  "caption": "The floor",
+                  "caption": "The wall",
                   "category": ""
                 }
               },
@@ -441,7 +441,7 @@
     "theme": {
       "accent_token": "template",
       "seo": {
-        "title": "Leela Menon",
+        "title": "Leela Varkey",
         "description": "Novels, slowly. Names, books and prizes here are samples."
       },
       "style": {
@@ -547,7 +547,7 @@
           "settings": {
             "logo": null,
             "logo_height": 40,
-            "brand": "Leela Menon",
+            "brand": "Leela Varkey",
             "layout": "centered",
             "sticky": true,
             "hide_on_scroll": false,
@@ -573,7 +573,7 @@
           "type": "footer",
           "hidden": false,
           "settings": {
-            "heading": "Leela Menon",
+            "heading": "Leela Varkey",
             "text": "Novels, slowly. Names, books and prizes here are samples.",
             "email": "hello@lekhak.example",
             "phone": "+91 98765 43210",
@@ -653,7 +653,7 @@
         "alt": "The cover of the book The Ferry Is Late",
         "mime": "image/webp",
         "name": "b1.webp",
-        "bytes": 8606,
+        "bytes": 8662,
         "width": 800,
         "height": 1040
       },
@@ -666,7 +666,7 @@
         "alt": "The cover of the book Salt on the Stairs",
         "mime": "image/webp",
         "name": "b2.webp",
-        "bytes": 7794,
+        "bytes": 7830,
         "width": 800,
         "height": 1040
       },
@@ -679,7 +679,7 @@
         "alt": "The cover of the book My Uncle the Weather",
         "mime": "image/webp",
         "name": "b3.webp",
-        "bytes": 12406,
+        "bytes": 12426,
         "width": 800,
         "height": 1040
       },
@@ -691,10 +691,10 @@
           "1200": "assets/desk-1200.webp",
           "1600": "assets/desk-1600.webp"
         },
-        "alt": "Books and a lamp by a window",
+        "alt": "A notebook, a pen and a coffee on a wooden table",
         "mime": "image/webp",
         "name": "desk.webp",
-        "bytes": 100296,
+        "bytes": 393632,
         "width": 1600,
         "height": 1400
       },
@@ -751,10 +751,10 @@
           "1200": "assets/heap-1200.webp",
           "1600": "assets/heap-1600.webp"
         },
-        "alt": "Heaps of books",
+        "alt": "A shelf of old books",
         "mime": "image/webp",
         "name": "heap.webp",
-        "bytes": 229524,
+        "bytes": 420548,
         "width": 1600,
         "height": 1100
       }
