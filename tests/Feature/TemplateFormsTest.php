@@ -39,6 +39,7 @@ class TemplateFormsTest extends TestCase
         'noir-reserve' => ['ecommerce', 2],
         'swarna-jewels' => ['ecommerce', 1],
         'corsa-motors' => ['dynamic_website', 1],
+        'rashi-chakra' => ['dynamic_website', 2],
         'pulse-fitness' => ['dynamic_website', 1],
         'tadka-kitchen' => ['ecommerce', 1],
         'haveli-stays' => ['dynamic_website', 1],

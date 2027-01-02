@@ -33,6 +33,7 @@ class StarterContentTest extends TestCase
         'hotel-2' => ['dynamic_website', null],
         'food-2' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
+        'rashi-chakra' => ['dynamic_website', null],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
         'handloom-boutique' => ['ecommerce', 'products'],
