@@ -813,10 +813,10 @@
           "1200": "assets/tiles-1200.webp",
           "1600": "assets/tiles-1600.webp"
         },
-        "alt": "Letter tiles on a board",
+        "alt": "The nib of a fountain pen",
         "mime": "image/webp",
         "name": "tiles.webp",
-        "bytes": 194478,
+        "bytes": 82768,
         "width": 1600,
         "height": 1400
       },

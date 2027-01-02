@@ -20,7 +20,7 @@
         "kind": "home",
         "slug": "",
         "title": "Home",
-        "seo_title": "Rituraj | Singer and songwriter",
+        "seo_title": "Tezu | Singer and songwriter",
         "seo_description": "Songs, shows and a letter.",
         "sections": [
           {
@@ -44,7 +44,7 @@
                 "type": "slide",
                 "settings": {
                   "image": "asset:light",
-                  "eyebrow": "Rituraj",
+                  "eyebrow": "Tezu",
                   "heading": "One voice, one guitar, one broken capo",
                   "subline": "",
                   "text": "New songs, on the road until April.",
@@ -104,7 +104,7 @@
                 "type": "feature",
                 "settings": {
                   "image": "asset:neck",
-                  "title": "Rain on a Tin Roof",
+                  "title": "July, Tin Roof",
                   "subtitle": "New single",
                   "text": "",
                   "points": "",
@@ -382,7 +382,7 @@
         "kind": "page",
         "slug": "book",
         "title": "Book a show",
-        "seo_title": "Book a show | Rituraj",
+        "seo_title": "Book a show | Tezu",
         "seo_description": "Shows, weddings, tickets and collaborations.",
         "sections": [
           {
@@ -394,7 +394,7 @@
               "text": "The date, the town, how many people and whether there is a dog.",
               "email": "hello@sur.example",
               "phone": "+91 98765 43210",
-              "address": "Rituraj\nShillong Road\nGuwahati 781005",
+              "address": "Tezu\nShillong Road\nGuwahati 781005",
               "map_link": {
                 "kind": "url",
                 "page": null,
@@ -428,7 +428,7 @@
         "kind": "page",
         "slug": "story",
         "title": "Story",
-        "seo_title": "Story | Rituraj",
+        "seo_title": "Story | Tezu",
         "seo_description": "From a bus depot to a van.",
         "sections": [
           {
@@ -520,7 +520,7 @@
     "theme": {
       "accent_token": "template",
       "seo": {
-        "title": "Rituraj",
+        "title": "Tezu",
         "description": "Songs in Assamese, Hindi and whatever the bus driver was humming. Shows and press words are samples."
       },
       "style": {
@@ -626,7 +626,7 @@
           "settings": {
             "logo": null,
             "logo_height": 40,
-            "brand": "Rituraj",
+            "brand": "Tezu",
             "layout": "classic",
             "sticky": true,
             "hide_on_scroll": false,
@@ -652,7 +652,7 @@
           "type": "footer",
           "hidden": false,
           "settings": {
-            "heading": "Rituraj",
+            "heading": "Tezu",
             "text": "Songs in Assamese, Hindi and whatever the bus driver was humming. Shows and press words are samples.",
             "email": "hello@sur.example",
             "phone": "+91 98765 43210",

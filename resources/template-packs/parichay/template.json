@@ -682,10 +682,10 @@
           "1200": "assets/space-1200.webp",
           "1600": "assets/space-1600.webp"
         },
-        "alt": "A tidy desk",
+        "alt": "A notebook and a coffee on a wooden table",
         "mime": "image/webp",
         "name": "space.webp",
-        "bytes": 136542,
+        "bytes": 359486,
         "width": 1600,
         "height": 1100
       },
@@ -697,10 +697,10 @@
           "1200": "assets/screens-1200.webp",
           "1600": "assets/screens-1600.webp"
         },
-        "alt": "A desk with two screens",
+        "alt": "Two pencils on yellow",
         "mime": "image/webp",
         "name": "screens.webp",
-        "bytes": 75224,
+        "bytes": 137448,
         "width": 1600,
         "height": 1100
       },
@@ -712,10 +712,10 @@
           "1200": "assets/code-1200.webp",
           "1600": "assets/code-1600.webp"
         },
-        "alt": "Code on a laptop",
+        "alt": "A hand writing in a notebook beside a laptop",
         "mime": "image/webp",
         "name": "code.webp",
-        "bytes": 133668,
+        "bytes": 58678,
         "width": 1600,
         "height": 1100
       },

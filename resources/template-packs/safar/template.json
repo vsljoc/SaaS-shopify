@@ -446,7 +446,7 @@
             "type": "image-with-text",
             "hidden": false,
             "settings": {
-              "image": "asset:train",
+              "image": "asset:lake2",
               "heading": "I bought a camera instead of a scooter",
               "body": "<p>My father still mentions it (this is a sample story). I have walked ever since, which turned out to be the point.</p><p>I live in Dehradun between trips, with many maps and one plant.</p>",
               "button_label": "Write to me",
@@ -844,18 +844,18 @@
         "width": 1600,
         "height": 1100
       },
-      "train": {
-        "path": "assets/train-1600.webp",
+      "lake2": {
+        "path": "assets/lake2-1600.webp",
         "widths": {
-          "400": "assets/train-400.webp",
-          "800": "assets/train-800.webp",
-          "1200": "assets/train-1200.webp",
-          "1600": "assets/train-1600.webp"
+          "400": "assets/lake2-400.webp",
+          "800": "assets/lake2-800.webp",
+          "1200": "assets/lake2-1200.webp",
+          "1600": "assets/lake2-1600.webp"
         },
-        "alt": "A traveller waiting for a train",
+        "alt": "A person looking out over a misty lake",
         "mime": "image/webp",
-        "name": "train.webp",
-        "bytes": 244762,
+        "name": "lake2.webp",
+        "bytes": 64784,
         "width": 1600,
         "height": 1100
       }

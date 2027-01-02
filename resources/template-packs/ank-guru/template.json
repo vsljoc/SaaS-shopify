@@ -208,7 +208,7 @@
                 "type": "feature",
                 "settings": {
                   "image": "asset:b3",
-                  "title": "Born on a Tuesday",
+                  "title": "Born on the Seventh",
                   "subtitle": "The first one",
                   "text": "Out of print. I have a box of them.",
                   "points": "",
@@ -932,10 +932,10 @@
           "400": "assets/b3-400.webp",
           "800": "assets/b3-800.webp"
         },
-        "alt": "The cover of the book Born on a Tuesday",
+        "alt": "The cover of the book Born on the Seventh",
         "mime": "image/webp",
         "name": "b3.webp",
-        "bytes": 9956,
+        "bytes": 10404,
         "width": 800,
         "height": 1040
       }
