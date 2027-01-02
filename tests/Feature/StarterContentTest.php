@@ -81,6 +81,7 @@ class StarterContentTest extends TestCase
         'maison-portrait' => ['ecommerce', 'products'],
         'sitara' => ['dynamic_website', null],
         'canvas-portraits' => ['ecommerce', 'products'],
+        'pangat' => ['dynamic_website', 'projects'],
         'ank-guru' => ['dynamic_website', null],
         'angara' => ['dynamic_website', null],
         'noor' => ['dynamic_website', null],
