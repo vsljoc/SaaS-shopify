@@ -42,6 +42,7 @@ class StarterContentTest extends TestCase
         'frame-studio' => ['dynamic_website', 'projects'],
         'rashi-chakra' => ['dynamic_website', null],
         'ecommerce-modern-store' => ['ecommerce', 'products'],
+        'virasat' => ['dynamic_website', null],
         'ecommerce-editorial-boutique' => ['ecommerce', 'products'],
         'handloom-boutique' => ['ecommerce', 'products'],
         'noir-reserve' => ['ecommerce', 'products'],
