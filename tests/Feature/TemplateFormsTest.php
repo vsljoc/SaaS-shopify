@@ -43,6 +43,7 @@ class TemplateFormsTest extends TestCase
         'tadka-kitchen' => ['ecommerce', 1],
         'haveli-stays' => ['dynamic_website', 1],
         'hotel-2' => ['dynamic_website', 2],
+        'prashna' => ['dynamic_website', 1],
         'food-2' => ['dynamic_website', 1],
         'frame-studio' => ['dynamic_website', 2],
         'ember-weddings' => ['dynamic_website', 2],
