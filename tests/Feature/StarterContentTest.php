@@ -60,6 +60,7 @@ class StarterContentTest extends TestCase
         'lumiere-photo' => ['dynamic_website', 'projects'],
         'ratna' => ['ecommerce', 'products'],
         'pixel-production' => ['dynamic_website', 'projects'],
+        'rudra' => ['ecommerce', 'products'],
         'maison-portrait' => ['ecommerce', 'products'],
         'canvas-portraits' => ['ecommerce', 'products'],
         'angara' => ['dynamic_website', null],

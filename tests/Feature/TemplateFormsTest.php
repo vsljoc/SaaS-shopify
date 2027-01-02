@@ -66,6 +66,7 @@ class TemplateFormsTest extends TestCase
         'lumiere-photo' => ['dynamic_website', 1],
         'ratna' => ['ecommerce', 2],
         'pixel-production' => ['dynamic_website', 1],
+        'rudra' => ['ecommerce', 2],
         'maison-portrait' => ['ecommerce', 2],
         'canvas-portraits' => ['ecommerce', 2],
         'angara' => ['dynamic_website', 2],
