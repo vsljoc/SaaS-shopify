@@ -62,6 +62,7 @@ class StarterContentTest extends TestCase
         'ember-weddings' => ['dynamic_website', 'projects'],
         'hatheli' => ['dynamic_website', null],
         'meadow-weddings' => ['dynamic_website', 'projects'],
+        'hari-katori' => ['dynamic_website', null],
         'gurukul' => ['dynamic_website', 'projects'],
         'lumiere-photo' => ['dynamic_website', 'projects'],
         'ratna' => ['ecommerce', 'products'],
