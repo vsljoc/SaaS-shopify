@@ -48,6 +48,7 @@ class TemplateFormsTest extends TestCase
         'ember-weddings' => ['dynamic_website', 2],
         'meadow-weddings' => ['dynamic_website', 2],
         'lumiere-photo' => ['dynamic_website', 1],
+        'ratna' => ['ecommerce', 2],
         'pixel-production' => ['dynamic_website', 1],
         'maison-portrait' => ['ecommerce', 2],
         'canvas-portraits' => ['ecommerce', 2],
