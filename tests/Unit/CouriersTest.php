@@ -49,7 +49,7 @@ final class CouriersTest extends TestCase
             $tool = ToolCatalog::find('parcels.'.$key);
             $this->assertNotNull($tool, $key);
             $this->assertSame(! $c['tried'], $tool['starts_off'] ?? false, $key);
-            $this->assertContains($c['place'], ['typed', 'list', 'address'], $key);
+            $this->assertContains($c['place'], $key === CourierCatalog::OURS ? ['ours'] : ['typed', 'list', 'address'], $key);
             foreach ($c['fields'] as $field) {
                 $this->assertNotEmpty($field['label'].$field['type'], $key);
             }

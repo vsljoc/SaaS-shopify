@@ -65,6 +65,12 @@ class CourierAccount extends ShippingModel
         return trim((string) ($this->settings['pickup'][$name] ?? ''));
     }
 
+    /** Only a pickup address: the account behind it is the platform's. */
+    public function isOurs(): bool
+    {
+        return $this->courier === CourierCatalog::OURS;
+    }
+
     public function isTest(): bool
     {
         return $this->setting('mode') === 'test';

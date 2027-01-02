@@ -2,7 +2,7 @@
 @extends('layouts.admin', ['shellSite' => $tenant, 'nav' => 'own-couriers'])
 @section('title', 'Courier accounts')
 @section('content')
-<div class="page-head"><div><h1>Courier accounts</h1><p>Use your own contract with a courier. You enter its keys once, then send orders from here and see where each parcel is.</p></div></div>
+<div class="page-head"><div><h1>Courier accounts</h1><p>{{ isset($open['bharatship']) ? 'Use BharatShip without an account, or your own contract with a courier.' : 'Use your own contract with a courier. You enter its keys once.' }} Then send orders from here and see where each parcel is.</p></div></div>
 @if ($errors->any())<div class="alert alert--bad" style="margin-bottom:20px" role="alert"><x-icon name="alert" /><span>{{ $errors->first() }}</span></div>@endif
 @if ($accounts->isNotEmpty())
 <section class="sheet cal-sheet" aria-labelledby="a-h"><h2 id="a-h">Connected</h2><ul class="cal-list">
@@ -14,6 +14,6 @@
 @endif
 <section class="sheet cal-sheet" aria-labelledby="c-h"><h2 id="c-h">{{ $accounts->isEmpty() ? 'Which courier do you use?' : 'Connect another one' }}</h2>
 @if ($open === [])<p>No courier can be connected right now.</p>@else
-<ul class="cal-list">@foreach ($open as $key => $c)<li class="cal-row"><div class="cal-row__what"><strong>{{ $c['label'] }}</strong><span class="hint">{{ $c['about'] }}</span></div><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="{{ route('admin.couriers.create', [$tenant->id, $key]) }}" aria-label="Connect {{ $c['label'] }}">Connect</a></div></li>@endforeach</ul>@endif
+<ul class="cal-list">@foreach ($accounts->contains('courier', 'bharatship') ? \Illuminate\Support\Arr::except($open, 'bharatship') : $open as $key => $c)<li class="cal-row"><div class="cal-row__what"><strong>{{ $c['label'] }}</strong><span class="hint">{{ $c['about'] }}</span></div><div class="cal-row__do"><a class="btn btn--secondary btn--sm" href="{{ route('admin.couriers.create', [$tenant->id, $key]) }}" aria-label="{{ $key === 'bharatship' ? 'Use' : 'Connect' }} {{ $c['label'] }}">{{ $key === 'bharatship' ? 'Use it' : 'Connect' }}</a></div></li>@endforeach</ul>@endif
 <p class="hint">You use another courier? Many of them can be booked through Shiprocket, NimbusPost or iThink Logistics. Or enter the tracking number on the order by hand, which is always free.</p></section>
 @endsection

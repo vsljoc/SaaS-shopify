@@ -227,6 +227,8 @@ final class ToolCatalog
         'parcels.cancel' => ['parent' => 'parcels', 'label' => 'Cancel a parcel', 'routes' => ['admin.parcels.cancel'], 'about' => 'Before it is picked up. The fee goes back to the wallet.'],
         'parcels.refresh' => ['parent' => 'parcels', 'label' => 'Refresh buttons', 'routes' => ['admin.parcels.refresh', 'admin.parcels.refresh-all'], 'about' => 'Asking the courier for news at once. News also comes by itself every few hours.'],
         // Each courier, for everybody. What is off takes nothing new; parcels on their way are still followed.
+        'parcels.bharatship' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'starts_off' => true, 'label' => 'BharatShip', 'about' => 'Your own account, for every store. Sellers pay you from their wallet.'],
+        'parcels.bharatship-cod' => ['parent' => 'parcels', 'starts_off' => true, 'label' => 'Cash on delivery with BharatShip', 'about' => 'The courier pays the collected cash to you, and you pass it on. Ask your accountant before you switch it on.'],
         'parcels.delhivery' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'Delhivery', 'about' => 'With the seller\'s own Delhivery One account.'],
         'parcels.shiprocket' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'Shiprocket', 'about' => 'With the seller\'s own account. Prices of many couriers.'],
         'parcels.nimbuspost' => ['parent' => 'parcels', 'at' => 'platform.parcels.couriers', 'label' => 'NimbusPost', 'about' => 'With the seller\'s own account. Prices of many couriers.'],

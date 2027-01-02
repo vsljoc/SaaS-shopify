@@ -53,7 +53,7 @@ final class SaveCourierRequest extends FormRequest
         $saved = $this->saved() !== null;
         $rules = [
             'name' => ['nullable', 'string', 'max:80'], 'mode' => ['nullable', Rule::in(['live', 'test'])], 'service' => ['nullable', Rule::in(array_keys($courier['services'] ?? []))],
-            'place' => [$courier['place'] === 'typed' ? 'required' : 'nullable', 'string', 'max:120'], 'keys' => ['required', 'array'],
+            'place' => [$courier['place'] === 'typed' ? 'required' : 'nullable', 'string', 'max:120'], 'keys' => [$courier['fields'] === [] ? 'nullable' : 'required', 'array'],
             'pickup' => ['required', 'array'], 'pickup.name' => ['required', 'string', 'max:60'], 'pickup.phone' => ['required', 'regex:/^[6-9][0-9]{9}$/'], 'pickup.email' => ['nullable', 'email', 'max:120'], 'pickup.address' => ['required', 'string', 'min:10', 'max:190'],
             'pickup.city' => ['required', 'string', 'max:30'], 'pickup.state' => ['required', Rule::in(IndianStates::LIST)], 'pickup.pincode' => ['required', 'regex:/^[1-9][0-9]{5}$/'],
             'box' => ['required', 'array'], 'box.length' => SendParcelRequest::BOX['length'], 'box.width' => SendParcelRequest::BOX['width'], 'box.height' => SendParcelRequest::BOX['height'],

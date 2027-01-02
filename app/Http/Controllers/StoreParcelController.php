@@ -17,6 +17,7 @@ use App\Services\Shipping\ParcelFinder;
 use App\Services\Shipping\ParcelLog;
 use App\Services\Shipping\ParcelOrders;
 use App\Services\Shipping\Parcels;
+use App\Services\Shipping\OwnCourier;
 use App\Services\Shipping\ParcelWork;
 use App\Services\Shipping\ShipFees;
 use App\Services\SiteBusiness;
@@ -69,11 +70,11 @@ final class StoreParcelController extends Controller
         $quote = $r->session()->get('quote');
 
         return view('admin.parcels.create', [
-            'tenant' => $site, 'order' => $order, 'grams' => $found['grams'], 'cash' => $cash, 'accounts' => $ready, 'fee' => $fee, 'money' => $money, 'quote' => is_array($quote) ? $quote : null,
+            'tenant' => $site, 'order' => $order, 'grams' => $found['grams'], 'cash' => $cash, 'accounts' => $ready, 'fee' => $fee, 'money' => $money, 'quote' => is_array($quote) ? $quote : null, 'hold' => app(OwnCourier::class)->standard()['back'],
             'needs' => array_values(array_filter([
                 ($why = ParcelOrders::problem($order)) ? ['ok' => false, 'text' => $why, 'fix' => ['Open the order', route('admin.orders.show', [$site->id, $orderId])]] : null,
                 $ready->isEmpty() ? ['ok' => false, 'text' => $accounts->isEmpty() ? 'Connect your courier account first.' : $this->parcels->closed($site, $accounts->first()), 'fix' => ['Courier accounts', route('admin.couriers.index', $site->id)]] : null,
-                $fee > $money ? ['ok' => false, 'text' => 'The fee is '.\App\Support\Money::format($fee).', and the wallet has '.\App\Support\Money::format($money).' to spend.', 'fix' => ['Add money', route('wallet.index').'#add-money']] : null,
+                $fee > $money && $ready->isNotEmpty() && ! $ready->contains(fn (CourierAccount $a): bool => $a->isOurs()) ? ['ok' => false, 'text' => 'The fee is '.\App\Support\Money::format($fee).', and the wallet has '.\App\Support\Money::format($money).' to spend.', 'fix' => ['Add money', route('wallet.index').'#add-money']] : null,
             ])),
         ]);
     }
@@ -108,7 +109,12 @@ final class StoreParcelController extends Controller
     public function store(SendParcelRequest $r, string $tenantId, int $orderId): RedirectResponse
     {
         $site = $this->site($tenantId);
-        $parcel = $this->parcels->send($r->user(), $site, $orderId, $this->desk->find($site, (int) $r->validated('account')), $r->box());
+        $account = $this->desk->find($site, (int) $r->validated('account'));
+        // With our own courier the seller sees the prices and picks one before anything is paid.
+        if ($account->isOurs() && OwnCourier::chosen($r->box()['option'])[1] === null) {
+            return $this->quote($r, $tenantId, $orderId)->with('status', 'Choose a courier, then send the order.');
+        }
+        $parcel = $this->parcels->send($r->user(), $site, $orderId, $account, $r->box());
 
         return $this->told($site, $parcel);
     }

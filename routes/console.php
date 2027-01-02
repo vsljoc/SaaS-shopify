@@ -205,6 +205,7 @@ Schedule::command('ai:index-meaning')->everyMinute()->withoutOverlapping();
 // Parcels sent with the sellers' own couriers (App\Services\Shipping\ParcelWork).
 Artisan::command('parcels:follow', function (\App\Services\Shipping\ParcelWork $work): void {
     $stuck = $work->sweep();
+    app(\App\Services\Shipping\OwnCourier::class)->settleRest();
     $book = \App\Models\Shipping\Parcel::query()->whereIn('state', [\App\Shipping\ParcelStates::QUEUED, \App\Shipping\ParcelStates::CHECKING])->where('next_at', '<=', now())->orderBy('next_at')->limit(500)->pluck('id');
     $book->each(fn (int $id) => \App\Jobs\BookParcel::dispatch($id));
     $accounts = $work->due()->distinct()->pluck('account_id');

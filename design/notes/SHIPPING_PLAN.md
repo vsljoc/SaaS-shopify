@@ -5,7 +5,7 @@ Written 2027-01-02. B2C parcels inside India only. Money is integer paise.
 ## 0. What is built: the seller's own couriers
 
 Sellers connect their own account, send orders from the order page or several at once, refresh, print, cancel and read the log.
-Everything from section 1 on is the plan for our own courier, **BharatShip**, which comes later and is not built.
+Our own courier, **BharatShip**, is described in section 0b. Sections 1 to 12 are the older plan for it; where they differ, 0b is what is built.
 
 - **Couriers** (`app/Platform/CourierCatalog.php`, one class each in `app/Services/Shipping/Carriers`): Delhivery, Shiprocket, NimbusPost,
   iThink, Shadowfax; off until tried with a real account: Ekart, Blue Dart, DTDC. All were written from documentation and tested with faked
@@ -25,6 +25,24 @@ Everything from section 1 on is the plan for our own courier, **BharatShip**, wh
 - **Screens**: store → Parcels, Courier accounts, the Shipping panel of an order. Platform → Parcels: overview, all, people, fee, couriers.
   Switches: `parcels` and its options in Sidebar & tools, each courier under Platform → Parcels → Couriers.
 - **Live server**: needs the scheduler and a worker for the `default` queue, both already there. `DB_QUEUE_RETRY_AFTER` must stay above 150.
+
+## 0b. What is built: our own courier, BharatShip
+
+One account of the platform, for every store (`OwnCourier`, `Carriers/BharatShip`). Written from BharatShip's documentation and tested with
+faked answers only. Both switches, `parcels.bharatship` and `parcels.bharatship-cod`, are off until set.
+
+- **Account**: Platform → Parcels → BharatShip. Tried, then stored encrypted. A store only gives its pickup address, which is registered there.
+- **Price**: asked at BharatShip at the moment of booking, plus our percent and a fixed amount (standard, or per person). Never below the cost.
+  Refused when it is higher than what the store saw. Stores never see the cost. Without a choice (several orders at once) the cheapest is taken.
+- **Wallet**: price and the money held for a return are taken before BharatShip is asked. The held part comes back on delivery, is used when the
+  parcel returns; all of it comes back when nothing is booked or it is cancelled before pickup.
+- **No clear answer**: BharatShip has no search, so only the platform owner settles it, on the page of the parcel. Never booked again by itself.
+- **Cash on delivery**: after delivery the cash is "waiting"; it goes into the wallet when the owner ticks it under Cash collected.
+  Get legal and accounting advice before switching it on.
+- **Extra weight**: BharatShip doesn't report it in the API. The owner compares the bill and corrects the price on the page of the parcel.
+- **Still to confirm with a real parcel**: weight is in kg; status 7 "RTO" means "on its way back" until a return status came before it; couriers
+  in the price list are matched to codes by name; a cancelled parcel is refunded. Orders of ₹50,000 and more are refused (e-way bill).
+- **Not built**: prices by kind of goods, returns from the buyer, automatic reading of the bill.
 
 ## 1. Two ways to ship
 

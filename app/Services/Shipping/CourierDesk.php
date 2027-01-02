@@ -9,6 +9,7 @@ use App\Models\Shipping\Parcel;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Platform\CourierCatalog;
+use App\Services\Shipping\Carriers\BharatShip;
 use App\Services\Shipping\Carriers\CourierFailed;
 use App\Services\ToolSwitches;
 use App\Shipping\ParcelStates as S;
@@ -21,7 +22,7 @@ final class CourierDesk
 {
     public const MOST = 10;
 
-    public function __construct(private readonly ToolSwitches $tools, private readonly ParcelWork $work) {}
+    public function __construct(private readonly ToolSwitches $tools, private readonly ParcelWork $work, private readonly OwnCourier $own) {}
 
     /** @return Collection<int, CourierAccount> */
     public function of(Tenant $site): Collection
@@ -37,7 +38,7 @@ final class CourierDesk
     /** What can be connected now. @return array<string, array<string, mixed>> */
     public function open(): array
     {
-        return array_filter(CourierCatalog::all(), fn (string $key): bool => $this->tools->on('parcels.'.$key), ARRAY_FILTER_USE_KEY);
+        return array_filter(CourierCatalog::all(), fn (string $key): bool => $this->tools->on('parcels.'.$key) && ($key !== CourierCatalog::OURS || $this->own->ready()), ARRAY_FILTER_USE_KEY);
     }
 
     /** @param array<string, mixed> $given validated by SaveCourierRequest */
@@ -45,6 +46,9 @@ final class CourierDesk
     {
         if ($this->of($site)->count() >= self::MOST) {
             throw ValidationException::withMessages(['name' => 'A store can have up to '.self::MOST.' courier accounts. Disconnect one you don’t use.']);
+        }
+        if ($courier === CourierCatalog::OURS && $this->of($site)->contains('courier', $courier)) {
+            throw ValidationException::withMessages(['name' => 'This store uses BharatShip already. Open it to change the pickup address.']);
         }
         $account = new CourierAccount(['tenant_id' => $site->getKey(), 'courier' => $courier, 'hook_key' => bin2hex(random_bytes(20)), 'connected_by' => $actor->getKey()]);
 
@@ -69,13 +73,18 @@ final class CourierDesk
             'service' => $given['service'] ?? null, 'pickup' => $given['pickup'], 'box' => array_map('intval', $given['box']),
             'place' => $courier['place'] === 'list' ? ($given['place'] ?? $account->setting('place')) : ($given['place'] ?? null),
         ];
+        $registered = $account->setting('pickup') == $given['pickup'] ? $account->setting('place') : null;
         $account->fill(['name' => trim((string) ($given['name'] ?? '')) ?: $courier['label'], 'credentials' => array_filter($keys, 'filled'), 'settings' => $settings, 'access_token' => null, 'token_expires_at' => null]);
-        $this->attempt(fn () => CourierCatalog::carrier($account->courier)->check($account), $account, array_key_first($courier['fields']));
+        $this->attempt(fn () => CourierCatalog::carrier($account->courier)->check($account), $account, array_key_first($courier['fields']) ?? 'name');
         $places = [];
         if ($courier['place'] === 'list') {
             $places = $this->attempt(fn (): array => CourierCatalog::carrier($account->courier)->places($account), $account, 'name');
             // One place needs no question; a place that is gone there can't be used.
             $settings['place'] = count($places) === 1 ? $places[0]['id'] : (in_array($settings['place'], array_column($places, 'id'), true) ? $settings['place'] : null);
+        }
+        if ($courier['place'] === 'ours') {
+            // An address can't be changed there, so a changed one is registered as a new one.
+            $settings['place'] = $registered ?? $this->attempt(fn (): string => app(BharatShip::class)->register($account, (string) Tenant::query()->whereKey($account->tenant_id)->value('store_name')), $account, 'name');
         }
         $was = $account->status;
         $account->fill(['settings' => $settings, 'status' => $courier['place'] === 'list' && blank($settings['place']) ? CourierAccount::SETUP : ($account->exists && $was === CourierAccount::PAUSED ? $was : CourierAccount::ACTIVE), 'last_error' => null, 'checked_at' => now()])->save();

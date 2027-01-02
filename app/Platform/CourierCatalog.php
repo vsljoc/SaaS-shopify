@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Platform;
 
+use App\Services\Shipping\Carriers\BharatShip;
 use App\Services\Shipping\Carriers\BlueDart;
 use App\Services\Shipping\Carriers\Carrier;
 use App\Services\Shipping\Carriers\Delhivery;
@@ -19,7 +20,8 @@ use App\Services\Shipping\Carriers\Shiprocket;
  *
  *  about    one line under its name
  *  tried    false: written from a copy of its documentation, so it starts off until it was tried with a real account
- *  place    how the pickup place is named: "typed" (as registered there), "list" (chosen after connecting), "address" (the address is enough)
+ *  place    how the pickup place is named: "typed" (as registered there), "list" (chosen after connecting), "address" (the address is enough),
+ *           "ours" (the address is registered in the platform's account)
  *  test     it has a test system
  *  services what the seller can choose for all parcels: value => words
  *  rates    it offers several couriers with prices
@@ -35,7 +37,13 @@ final class CourierCatalog
 
     private const GSTIN = ['label' => 'Your GSTIN', 'type' => 'text', 'optional' => true, 'rules' => ['regex:/^[0-9]{2}[A-Z0-9]{13}$/']];
 
+    /** The platform's own account (App\Services\Shipping\OwnCourier). Sellers need none, and pay the delivery from their wallet. */
+    public const OURS = 'bharatship';
+
     private const LIST = [
+        self::OURS => [
+            'label' => 'BharatShip', 'class' => BharatShip::class, 'about' => 'No account needed. Compare couriers and pay each delivery from your wallet.', 'tried' => false, 'place' => 'ours', 'rates' => true, 'steps' => [], 'fields' => [],
+        ],
         'delhivery' => [
             'label' => 'Delhivery', 'class' => Delhivery::class, 'about' => 'Your own Delhivery One account.', 'tried' => true, 'place' => 'typed', 'test' => true,
             'services' => ['Surface' => 'Surface (cheaper)', 'Express' => 'Express (faster)'], 'push' => true,

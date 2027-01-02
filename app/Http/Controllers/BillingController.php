@@ -25,6 +25,8 @@ final class BillingController extends Controller
         'deposit' => 'Money added', 'withdrawal' => 'Withdrawal', 'ai_purchase' => 'AI credits bought',
         'plan' => 'Plan payment', 'addon' => 'Add-ons', 'plan_credit' => 'Unused plan time returned',
         'parcel_fee' => 'Fee for a parcel', 'parcel_fee_back' => 'Parcel fee returned',
+        'parcel_ship' => 'Delivery of a parcel', 'parcel_ship_back' => 'Delivery not used, returned', 'parcel_hold' => 'Held for a return', 'parcel_hold_back' => 'Held for a return, released',
+        'parcel_correction' => 'Correction for a parcel', 'parcel_cash' => 'Cash on delivery received',
     ];
 
     public function __construct(private readonly AiCredits $credits, private readonly WalletBilling $billing, private readonly UsageMeter $usage, private readonly WalletService $wallet, private readonly Addons $addons) {}

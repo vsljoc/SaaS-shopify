@@ -1,0 +1,26 @@
+{{-- Platform console → Parcels → the platform's own courier account and what sellers pay for it. --}}
+@extends('layouts.admin', ['console' => true, 'nav' => 'platform-parcels'])
+@section('title', 'BharatShip')
+@use('App\Support\Money')
+@use('App\Support\Rupees')
+@section('content')
+@php($ready = $trouble === null)
+@php($percent = fn (int $n): string => rtrim(rtrim(number_format($n / 100, 2, '.', ''), '0'), '.'))
+@php($sample = 6000 + intdiv(6000 * $terms['percent'] + 9999, 10000) + $terms['fixed'])
+<div class="page-head"><div><h1>Parcels</h1><p>Your own courier account, for every store. BharatShip bills you; the store owner pays you from their wallet before anything is booked.</p></div></div>
+@include('platform.parcels.nav', ['tab' => 'bharatship'])
+@if ($email !== '' && ! $ready)<div class="alert alert--bad" style="margin-bottom:20px" role="note"><x-icon name="alert" /><span>{{ $trouble }} Nothing new can be sent. Enter the password again.</span></div>@endif
+<x-needs :items="array_values(array_filter([$ready ? null : ['ok' => false, 'text' => 'Connect your account below.'], $on ? null : ['ok' => false, 'text' => 'BharatShip is switched off for stores.', 'fix' => ['Couriers', route('platform.parcels.couriers')]]]))" />
+<form method="POST" action="{{ route('platform.parcels.bharatship.connect') }}" autocomplete="off">@csrf @method('PUT')<div class="settings"><section class="settings__row" aria-labelledby="b-acc"><div class="settings__label"><h2 id="b-acc">Account</h2><p>The email and password you use at app.bharatship.com. Tried first, then stored encrypted. The password is never shown again.</p>@if ($ready)<p><span class="badge badge--ok">Connected</span></p>@endif</div><div class="settings__panel">
+<div class="field"><label class="label" for="email">Email</label><input class="input" id="email" name="email" type="email" maxlength="190" required autocomplete="off" value="{{ old('email', $email) }}" data-miss="Enter the email address." data-wrong="Check this email address."></div>
+<div class="field"><label class="label" for="password">Password</label><input class="input" id="password" name="password" type="password" maxlength="200" autocomplete="new-password" @required($email === '') placeholder="{{ $email !== '' ? 'Saved' : '' }}" data-miss="Enter the password.">@if ($email !== '')<p class="hint">Leave it empty to keep the saved one.</p>@endif</div>
+<div class="form-actions"><button class="btn">{{ $email === '' ? 'Connect' : 'Save the account' }}</button></div></div></section></div></form>
+<form method="POST" action="{{ route('platform.parcels.bharatship.prices') }}" style="margin-top:40px">@csrf @method('PUT')<div class="settings">
+<section class="settings__row" aria-labelledby="b-price"><div class="settings__label"><h2 id="b-price">What stores pay</h2><p>The price BharatShip charges you for the parcel, GST included, and your part on top. You can set another one for a person under People.</p></div><div class="settings__panel"><div class="field-row">
+<div class="field"><label class="label" for="percent">Your part <span class="opt">(%)</span></label><input class="input" id="percent" name="percent" inputmode="decimal" maxlength="6" required value="{{ old('percent', $percent($terms['percent'])) }}" data-miss="Enter a percentage, or 0."></div>
+<div class="field"><label class="label" for="fixed">And for each parcel <span class="opt">(₹)</span></label><input class="input" id="fixed" name="fixed" inputmode="decimal" maxlength="14" required value="{{ old('fixed', Rupees::forInput($terms['fixed'])) }}" data-miss="Enter an amount, or 0."></div></div>
+<p class="hint">As saved now: a parcel that costs you ₹60 costs the store {{ Money::format($sample) }}. They never see what you pay.</p></div></section>
+<section class="settings__row" aria-labelledby="b-back"><div class="settings__label"><h2 id="b-back">Held for a return</h2><p>BharatShip charges for bringing a parcel back, but doesn’t say how much beforehand. So this is taken too, and goes back to the wallet when the parcel is delivered.</p></div><div class="settings__panel"><div class="field"><label class="label" for="back">Share of your own cost <span class="opt">(%)</span></label><input class="input" id="back" name="back" inputmode="decimal" maxlength="6" required value="{{ old('back', $percent($terms['back'])) }}" data-miss="Enter a percentage, or 0."><p class="hint">100 holds as much as the delivery costs you. With 0 you carry the cost of returns yourself.</p></div></div></section>
+<section class="settings__row" aria-labelledby="b-cod"><div class="settings__label"><h2 id="b-cod">Cash on delivery</h2></div><div class="settings__panel"><p>{{ $cod ? 'On. BharatShip pays the collected cash to you. Once it arrives, put it into the wallets under Cash collected.' : 'Off: stores can send only paid orders with BharatShip.' }} Change it under <a class="link" href="{{ route('platform.tools') }}">Sidebar &amp; tools</a>, at Parcels.</p></div></section></div>
+<div class="savebar"><span class="state">{{ $changed ? 'Last changed '.$changed['at']->diffForHumans().($changed['by'] ? ' by '.$changed['by'] : '').'.' : 'Not set yet: stores would pay exactly what you pay.' }}</span><div class="form-actions" style="margin:0"><button class="btn">Save prices</button></div></div></form>
+@endsection

@@ -137,8 +137,8 @@ final class Screens
         'market-apps' => ['area' => 'owner', 'label' => 'Marketplace access', 'icon' => 'globe', 'route' => 'platform.marketplaces', 'on' => ['platform.marketplaces', 'platform.marketplaces.*'], 'can' => 'super',
             'rule' => 'Switching a marketplace off deletes nothing, and nobody can read saved keys again', 'words' => 'amazon flipkart shopify ebay etsy walmart switch on off keys approval developer app'],
         'platform-parcels' => ['area' => 'owner', 'label' => 'Parcels', 'icon' => 'shipping', 'route' => 'platform.parcels', 'on' => ['platform.parcels', 'platform.parcels.*'], 'can' => 'manage-billing-catalog',
-            'rule' => 'A fee is taken once for each parcel, and never more than the wallet and its limit allow', 'words' => 'courier shipments fee per order users couriers switch analytics logs',
-            'jobs' => ['Set the fee for each order' => 'platform.parcels.fees', 'Choose which couriers sellers can use' => 'platform.parcels.couriers', 'Set a fee or limit for one person' => 'platform.parcels.people']],
+            'rule' => 'A fee is taken once for each parcel, and never more than the wallet and its limit allow', 'words' => 'bharatship cod remittance courier shipments fee per order users couriers switch analytics logs',
+            'jobs' => ['Set the fee for each order' => 'platform.parcels.fees', 'Choose which couriers sellers can use' => 'platform.parcels.couriers', 'Set up BharatShip and its prices' => 'platform.parcels.bharatship', 'Pass on collected cash' => 'platform.parcels.cash', 'Set a fee or limit for one person' => 'platform.parcels.people']],
         'couriers' => ['area' => 'owner', 'label' => 'Platform shipping', 'icon' => 'shipping', 'route' => 'platform.shipping', 'on' => ['platform.shipping', 'platform.shipping.*'], 'nav' => 'shipping', 'can' => 'manage-templates', 'words' => 'courier rates'],
     ];
 

@@ -27,7 +27,7 @@ final class Parcels
     /** Orders sent together at most. */
     public const MOST = 100;
 
-    public function __construct(private readonly ParcelOrders $orders, private readonly ParcelWork $work, private readonly ParcelLog $log, private readonly ShipFees $fees, private readonly ToolSwitches $tools) {}
+    public function __construct(private readonly ParcelOrders $orders, private readonly ParcelWork $work, private readonly ParcelLog $log, private readonly ShipFees $fees, private readonly ToolSwitches $tools, private readonly OwnCourier $own) {}
 
     /** What keeps this store from sending with this account. */
     public function closed(Tenant $site, CourierAccount $account): ?string
@@ -37,6 +37,7 @@ final class Parcels
             $account->status === CourierAccount::PAUSED => $account->name.' is paused. Switch it on first.',
             $account->status === CourierAccount::SETUP => 'Choose the pickup place of '.$account->name.' first.',
             $account->status === CourierAccount::PROBLEM => $account->name.' does not accept the keys. Enter them again first.',
+            $account->isOurs() && ! $this->own->ready() => 'BharatShip can’t be used right now. Please try again later.',
             ! $this->tools->on('parcels.'.$account->courier) => $account->label().' is switched off right now.',
             $this->fees->of((int) $site->owner_id)['blocked'] => 'Sending parcels is switched off for your account. Please ask support.',
             default => null,
@@ -59,15 +60,22 @@ final class Parcels
             throw ValidationException::withMessages(['order' => $why]);
         }
         $cash = ParcelOrders::cash($order);
-        $fee = $this->fees->of((int) $site->owner_id);
+        $ours = $account->isOurs();
+        if ($ours && $cash > 0 && ! $this->tools->on(OwnCourier::COD)) {
+            throw ValidationException::withMessages(['order' => 'BharatShip takes only paid orders right now. Send this one with a courier account of your own, or record the payment first.']);
+        }
+        // With our own courier the price is asked for and taken when it is booked (OwnCourier::charge).
+        $fee = $ours ? ['cod' => 0, 'prepaid' => 0] : $this->fees->of((int) $site->owner_id);
+        [$service, $agreed] = $ours ? OwnCourier::chosen($box['option'] ?? null) : [$box['option'] ?? null, null];
         try {
-            $parcel = $this->fees->db()->transaction(function () use ($actor, $site, $order, $account, $box, $cash, $fee): Parcel {
+            $parcel = $this->fees->db()->transaction(function () use ($actor, $site, $order, $account, $box, $cash, $fee, $ours, $service, $agreed): Parcel {
                 $before = Parcel::query()->where(['tenant_id' => $site->getKey(), 'order_id' => $order->id])->count();
                 $base = Str::limit((string) preg_replace('/[^A-Za-z0-9\-]/', '', (string) $order->order_number), 15, '') ?: 'ORD-'.$order->id;
                 $parcel = Parcel::create([
                     'uid' => (string) Str::uuid(), 'tenant_id' => $site->getKey(), 'account_id' => $account->id, 'courier' => $account->courier, 'order_id' => $order->id, 'order_number' => $order->order_number, 'order_placed_at' => $order->created_at,
                     // Couriers refuse a number they have seen, so a second parcel of an order gets one of its own.
-                    'reference' => $base.($before > 0 ? '-'.($before + 1) : ''), 'option' => $box['option'] ?? null, 'value_minor' => (int) $order->total_minor, 'cod_minor' => $cash,
+                    // All stores share our own account, so there the number says which store's it is.
+                    'reference' => $base.($before > 0 ? '-'.($before + 1) : '').($ours ? '-'.Str::upper(Str::random(6)) : ''), 'option' => $service, 'agreed_minor' => $agreed, 'value_minor' => (int) $order->total_minor, 'cod_minor' => $cash,
                     'grams' => $box['grams'], 'length_cm' => $box['length'], 'width_cm' => $box['width'], 'height_cm' => $box['height'], 'city' => $order->shipping_city, 'pincode' => ParcelOrders::pincode($order),
                     'payer_id' => $site->owner_id, 'fee_minor' => $fee[$cash > 0 ? 'cod' : 'prepaid'], 'created_by' => $actor->getKey(), 'next_at' => now()->addMinutes(3),
                 ]);
@@ -150,9 +158,26 @@ final class Parcels
         $this->work->fail($parcel->refresh(), $actor->name.' looked at the courier: there is no parcel.', $actor->name);
     }
 
+    /** The platform owner looked into our own account. Sellers can't: they would decide about our money. */
+    public function settleOurs(User $actor, Parcel $parcel, ?string $awb): void
+    {
+        abort_unless($parcel->isOurs() && $actor->can('manage-billing-catalog'), 404);
+        $this->claim($parcel);
+        $parcel->refresh();
+        $awb === null ? $this->work->fail($parcel, 'BharatShip has no such parcel.', $actor->name) : $this->work->booked($parcel, new Booking($awb, $parcel->carrier, $parcel->tracking_url), $actor->name);
+    }
+
     private function settle(User $actor, Tenant $site, Parcel $parcel): void
     {
         $this->authorize($actor, $site, $parcel);
+        if ($parcel->isOurs()) {
+            throw ValidationException::withMessages(['parcel' => 'We look into this at BharatShip for you.']);
+        }
+        $this->claim($parcel);
+    }
+
+    private function claim(Parcel $parcel): void
+    {
         $claimed = Parcel::query()->whereKey($parcel->id)->where('state', S::CHECKING)->where(static fn ($q) => $q->whereNull('busy_until')->orWhere('busy_until', '<', now()))->update(['busy_until' => now()->addMinute()]);
         if ($claimed !== 1) {
             throw ValidationException::withMessages(['parcel' => 'It was settled in the meantime. Have a look at its status.']);

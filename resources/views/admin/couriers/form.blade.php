@@ -1,11 +1,12 @@
 {{-- Connecting a courier account, or changing one. Secrets are never shown again. --}}
 @extends('layouts.admin', ['shellSite' => $tenant, 'nav' => 'own-couriers'])
-@section('title', $account?->name ?? 'Connect '.$courier['label'])
+@php($ours = $key === 'bharatship')
+@section('title', $account?->name ?? ($ours ? 'Use ' : 'Connect ').$courier['label'])
 @section('content')
 @php($box = $account?->setting('box', []) ?? [])
 @php($err = fn (string $f) => $errors->has($f) ? new \Illuminate\Support\HtmlString('<p class="error">'.e($errors->first($f)).'</p>') : '')
-<div class="page-head"><div><p><a class="link" href="{{ route('admin.couriers.index', $tenant->id) }}">Courier accounts</a></p><h1>{{ $account?->name ?? 'Connect '.$courier['label'] }}</h1>
-@if ($account)@php([$colour, $words] = $account->state())<div class="order-meta"><span class="badge {{ $colour ? 'badge--'.$colour : '' }}">{{ $words }}</span><span>{{ $account->label() }}</span></div>@else<p>{{ $courier['about'] }} The keys are tried before they are saved.</p>@endif</div></div>
+<div class="page-head"><div><p><a class="link" href="{{ route('admin.couriers.index', $tenant->id) }}">Courier accounts</a></p><h1>{{ $account?->name ?? ($ours ? 'Use ' : 'Connect ').$courier['label'] }}</h1>
+@if ($account)@php([$colour, $words] = $account->state())<div class="order-meta"><span class="badge {{ $colour ? 'badge--'.$colour : '' }}">{{ $words }}</span><span>{{ $account->label() }}</span></div>@else<p>{{ $courier['about'] }} {{ $ours ? 'We only need to know where parcels are picked up.' : 'The keys are tried before they are saved.' }}</p>@endif</div></div>
 @if ($errors->any())<div class="alert alert--bad" style="margin-bottom:20px" role="alert"><x-icon name="alert" /><span>{{ $errors->first() }}</span></div>
 @elseif ($account?->last_error || ($trouble ?? null))<div class="alert alert--bad" style="margin-bottom:20px" role="note"><x-icon name="alert" /><span>{{ $account->last_error ?: $trouble }}</span></div>@endif
 @if ($account && $courier['place'] === 'list' && $account->status !== 'problem')
@@ -15,8 +16,8 @@
 @endif
 <form method="POST" autocomplete="off" action="{{ $account ? route('admin.couriers.update', [$tenant->id, $account->id]) : route('admin.couriers.store', [$tenant->id, $key]) }}">@csrf @if ($account)@method('PUT')@endif
 <div class="settings">
-@unless ($account)<section class="settings__row" aria-labelledby="f-how"><div class="settings__label"><h2 id="f-how">Get the keys</h2><p>From your own account at {{ $courier['label'] }}.</p></div><div class="settings__panel"><ol class="inv-steps">@foreach ($courier['steps'] as $step)<li>{{ $step }}</li>@endforeach</ol></div></section>@endunless
-<section class="settings__row" aria-labelledby="f-keys"><div class="settings__label"><h2 id="f-keys">Keys</h2><p>Stored encrypted, and never shown again{{ $account ? '. Leave a secret empty to keep it.' : '.' }}</p></div><div class="settings__panel">
+@unless ($account || $ours)<section class="settings__row" aria-labelledby="f-how"><div class="settings__label"><h2 id="f-how">Get the keys</h2><p>From your own account at {{ $courier['label'] }}.</p></div><div class="settings__panel"><ol class="inv-steps">@foreach ($courier['steps'] as $step)<li>{{ $step }}</li>@endforeach</ol></div></section>@endunless
+@unless ($ours)<section class="settings__row" aria-labelledby="f-keys"><div class="settings__label"><h2 id="f-keys">Keys</h2><p>Stored encrypted, and never shown again{{ $account ? '. Leave a secret empty to keep it.' : '.' }}</p></div><div class="settings__panel">
 @foreach ($courier['fields'] as $name => $f)
 @php($keep = $account && $f['type'] === 'password' && $account->key($name) !== '')
 @php($free = $keep || ($f['optional'] ?? false))
@@ -27,7 +28,7 @@
 @if ($courier['place'] === 'typed')<div class="field"><label class="label" for="place">Name of the pickup location</label><input class="input" id="place" name="place" maxlength="120" required value="{{ old('place', $account?->setting('place')) }}" data-miss="Enter its name.">{{ $err('place') }}<p class="hint">Exactly as it is called at {{ $courier['label'] }}, with the same capital letters.</p></div>@endif
 @if ($courier['test'] ?? false)<fieldset class="field"><legend class="label">These keys are for</legend><div class="choice-grid"><label class="check"><input type="radio" name="mode" value="live" @checked(old('mode', $account?->setting('mode') ?? 'live') === 'live')><span>Real parcels</span></label><label class="check"><input type="radio" name="mode" value="test" @checked(old('mode', $account?->setting('mode')) === 'test')><span>The test system of {{ $courier['label'] }}. Nothing is picked up.</span></label></div></fieldset>@endif
 @if ($courier['services'] ?? [])<div class="field"><label class="label" for="service">Service</label><select class="select" id="service" name="service">@foreach ($courier['services'] as $value => $words)<option value="{{ $value }}" @selected(old('service', $account?->setting('service')) === (string) $value)>{{ $words }}</option>@endforeach</select></div>@endif
-</div></section>
+</div></section>@endunless
 <section class="settings__row" aria-labelledby="f-from"><div class="settings__label"><h2 id="f-from">Pickup and return address</h2><p>Where parcels start, and where they come back to.</p></div><div class="settings__panel">
 <div class="field-row">@foreach (['name' => ['Who hands them over', 'text', 60, 'Enter a name.'], 'phone' => ['Mobile number', 'tel', 16, 'Enter a mobile number.']] as $f => [$label, $type, $most, $miss])<div class="field"><label class="label" for="p-{{ $f }}">{{ $label }}</label><input class="input" id="p-{{ $f }}" name="pickup[{{ $f }}]" type="{{ $type }}" maxlength="{{ $most }}" required value="{{ old('pickup.'.$f, $pickup[$f] ?? '') }}" data-miss="{{ $miss }}">{{ $err('pickup.'.$f) }}</div>@endforeach</div>
 <div class="field"><label class="label" for="p-email">Email <span class="opt">(optional)</span></label><input class="input" id="p-email" name="pickup[email]" type="email" maxlength="120" value="{{ old('pickup.email', $pickup['email'] ?? '') }}" data-wrong="Check this email address.">{{ $err('pickup.email') }}</div>
@@ -38,15 +39,15 @@
 </div></section>
 <section class="settings__row" aria-labelledby="f-box"><div class="settings__label"><h2 id="f-box">Usual box</h2><p>Used when you send several orders at once. You can change it for a single order.</p></div><div class="settings__panel">
 <div class="field-row field-row--3">@foreach (['length' => ['Length', 20], 'width' => ['Width', 15], 'height' => ['Height', 10]] as $side => [$label, $usual])<div class="field"><label class="label" for="b-{{ $side }}">{{ $label }} in cm</label><input class="input" id="b-{{ $side }}" name="box[{{ $side }}]" type="number" inputmode="numeric" min="1" max="200" required value="{{ old('box.'.$side, $box[$side] ?? $usual) }}" data-miss="Enter this side." data-wrong="From 1 to 200 cm.">{{ $err('box.'.$side) }}</div>@endforeach</div>
-<div class="field"><label class="label" for="name">Name of this account <span class="opt">(optional)</span></label><input class="input" id="name" name="name" maxlength="80" value="{{ old('name', $account?->name) }}" placeholder="{{ $courier['label'] }}">{{ $err('name') }}<p class="hint">Only you see it. Useful when you have two of the same courier.</p></div>
+<div class="field"><label class="label" for="name">Name of this account <span class="opt">(optional)</span></label><input class="input" id="name" name="name" maxlength="80" value="{{ old('name', $account?->name) }}" placeholder="{{ $courier['label'] }}">{{ $err('name') }}<p class="hint">{{ $ours ? 'Only you see it.' : 'Only you see it. Useful when you have two of the same courier.' }}</p></div>
 </div></section></div>
-<div class="savebar"><span class="state">{{ $courier['label'] }} is asked whether the keys work, then they are saved.</span><div class="form-actions" style="margin:0"><button class="btn">{{ $account ? 'Save' : 'Connect' }}</button></div></div></form>
+<div class="savebar"><span class="state">{{ $ours ? 'The pickup address is registered at BharatShip, then saved.' : $courier['label'].' is asked whether the keys work, then they are saved.' }}</span><div class="form-actions" style="margin:0"><button class="btn">{{ $account ? 'Save' : ($ours ? 'Use BharatShip' : 'Connect') }}</button></div></div></form>
 @if ($account)
 <div class="settings" style="margin-top:40px">
 @if ($courier['push'] ?? false)<section class="settings__row" aria-labelledby="f-hook"><div class="settings__label"><h2 id="f-hook">Faster news <span class="opt">(optional)</span></h2><p>We ask the courier every few hours anyway. With this address it can also tell us at once.</p></div><div class="settings__panel"><div class="field"><label class="label" for="hook">Webhook address</label><div class="cal-feed-link"><input class="input" id="hook" value="{{ route('parcels.webhook', $account->hook_key) }}" readonly onclick="this.select()"><button type="button" class="btn btn--secondary" data-copy="#hook">Copy</button></div><p class="hint">{{ $key === 'shiprocket' ? 'Enter it in Shiprocket under Settings → API → Webhooks.' : 'Send it to your contact at '.$courier['label'].' and ask for status updates.' }} Keep it to yourself.</p></div></div></section>@endif
 <section class="settings__row" aria-labelledby="f-stop"><div class="settings__label"><h2 id="f-stop">Stop using it</h2><p>Paused, nothing new is sent and parcels on their way are still followed.</p></div><div class="settings__panel"><div class="cal-row__do">
 @if (in_array($account->status, ['active', 'paused'], true))<form method="POST" action="{{ route('admin.couriers.pause', [$tenant->id, $account->id]) }}">@csrf @method('PATCH')<input type="hidden" name="on" value="{{ $account->status === 'paused' ? 1 : 0 }}"><button class="btn btn--secondary">{{ $account->status === 'paused' ? 'Use it again' : 'Pause' }}</button></form>@endif
-<form method="POST" action="{{ route('admin.couriers.destroy', [$tenant->id, $account->id]) }}" data-confirm="Its keys are deleted here. Finished parcels stay in your list." data-confirm-title="Disconnect {{ $account->name }}?" data-confirm-ok-label="Disconnect" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--danger">Disconnect</button></form>
+<form method="POST" action="{{ route('admin.couriers.destroy', [$tenant->id, $account->id]) }}" data-confirm="{{ $ours ? '' : 'Its keys are deleted here. ' }}Finished parcels stay in your list." data-confirm-title="Disconnect {{ $account->name }}?" data-confirm-ok-label="Disconnect" data-confirm-danger>@csrf @method('DELETE')<button class="btn btn--danger">Disconnect</button></form>
 </div></div></section></div>
 @endif
 @endsection

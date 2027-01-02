@@ -37,7 +37,7 @@ final class CheckBeforeSaving
         'inventory.purchases.store', 'inventory.purchases.update', 'inventory.purchases.order', 'inventory.purchases.receive', 'inventory.suppliers.update',
         'inventory.prices.item', 'inventory.prices.rule', 'inventory.prices.listing',
         'wallet.deposit', 'wallet.withdraw', 'sites.email.update', 'admin.payment-settings.cod',
-        'platform.parcels.fees.update', 'platform.parcels.person.update', 'admin.parcels.settle',
+        'platform.parcels.fees.update', 'platform.parcels.person.update', 'admin.parcels.settle', 'platform.parcels.bharatship.connect', 'platform.parcels.bharatship.prices', 'platform.parcels.settle', 'platform.parcels.correct',
         'platform.shipping.update', 'platform.wallet.fee', 'platform.marketplaces.update',
         'platform.ai.models.store', 'platform.ai.models.update', 'platform.ai.overrides.store', 'platform.ai.grants', 'platform.ai.purchase-settings',
     ];

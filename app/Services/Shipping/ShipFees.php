@@ -26,6 +26,19 @@ final class ShipFees
 
     public const GIVEN_BACK = 'parcel_fee_back';
 
+    /** With the platform's own courier (OwnCourier): the delivery itself, money held for a return, corrections and collected cash. */
+    public const SHIP = 'parcel_ship';
+
+    public const SHIP_BACK = 'parcel_ship_back';
+
+    public const HOLD = 'parcel_hold';
+
+    public const HOLD_BACK = 'parcel_hold_back';
+
+    public const CORRECTION = 'parcel_correction';
+
+    public const CASH = 'parcel_cash';
+
     public function __construct(private readonly PlatformSettingsRepository $settings, private readonly WalletService $wallet) {}
 
     public function db(): Connection
@@ -80,12 +93,16 @@ final class ShipFees
             if ($now === null || $now->fee_state !== Parcel::FEE_PAID || $now->payer_id === null) {
                 return 0;
             }
-            $this->wallet->move($this->wallet->lock($now->payer_id), $now->fee_minor, self::GIVEN_BACK, $now->uid);
-            $now->update(['fee_state' => Parcel::FEE_BACK]);
+            $wallet = $this->wallet->lock($now->payer_id);
+            $this->wallet->move($wallet, $now->fee_minor, $now->isOurs() ? self::SHIP_BACK : self::GIVEN_BACK, $now->uid);
+            $held = $now->hold_state === Parcel::HELD ? $now->hold_minor : 0;
+            $held > 0 && $this->wallet->move($wallet, $held, self::HOLD_BACK, $now->uid);
+            $now->update(['fee_state' => Parcel::FEE_BACK] + ($held > 0 ? ['hold_state' => 'back'] : []));
             $parcel->fee_state = Parcel::FEE_BACK;
-            $parcel->syncOriginalAttribute('fee_state');
+            $parcel->hold_state = $now->hold_state;
+            $parcel->syncOriginalAttributes(['fee_state', 'hold_state']);
 
-            return $now->fee_minor;
+            return $now->fee_minor + $held;
         });
     }
 

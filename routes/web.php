@@ -606,6 +606,16 @@ Route::middleware('central')->group(function () {
         Route::get('/couriers', 'couriers')->name('.couriers');
         Route::put('/couriers', 'saveCouriers')->middleware('throttle:20,1,parcel-couriers')->name('.couriers.update');
         Route::get('/{parcel}', 'show')->whereUuid('parcel')->name('.show');
+        // The platform's own courier, BharatShip (App\Services\Shipping\OwnCourier).
+        Route::controller(\App\Http\Controllers\PlatformOwnCourierController::class)->group(function () {
+            Route::get('/bharatship', 'edit')->name('.bharatship');
+            Route::put('/bharatship', 'connect')->middleware('throttle:6,1,own-courier')->name('.bharatship.connect');
+            Route::put('/bharatship/prices', 'prices')->middleware('throttle:20,1,own-courier-prices')->name('.bharatship.prices');
+            Route::get('/cash', 'cash')->name('.cash');
+            Route::post('/cash', 'payCash')->middleware('throttle:20,1,own-courier-cash')->name('.cash.pay');
+            Route::post('/{parcel}/settle', 'settle')->whereUuid('parcel')->middleware('throttle:20,1,own-courier-settle')->name('.settle');
+            Route::post('/{parcel}/correct', 'correct')->whereUuid('parcel')->middleware('throttle:20,1,own-courier-correct')->name('.correct');
+        });
     });
     // Studio shipping rate card (stores that choose Studio shipping charge these rates).
     Route::middleware(['auth', 'verified', 'can:manage-templates'])->group(function () {

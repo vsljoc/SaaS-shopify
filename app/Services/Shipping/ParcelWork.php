@@ -16,6 +16,7 @@ use App\Services\Shipping\Carriers\Tracking;
 use App\Shipping\ParcelStates as S;
 use App\Support\Money;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
@@ -34,7 +35,7 @@ final class ParcelWork
     /** How often an unclear booking is looked up by itself before a person has to say. */
     private const LOOKS = 5;
 
-    public function __construct(private readonly ParcelOrders $orders, private readonly ParcelLog $log, private readonly ShipFees $fees) {}
+    public function __construct(private readonly ParcelOrders $orders, private readonly ParcelLog $log, private readonly ShipFees $fees, private readonly OwnCourier $own) {}
 
     private function carrier(Parcel $parcel): Carrier
     {
@@ -72,9 +73,19 @@ final class ParcelWork
                 $parcel->update(['cod_minor' => $cash, 'value_minor' => (int) $order->total_minor]);
             }
             $c = $this->orders->consignment($order, $parcel);
+            if ($parcel->isOurs()) {
+                // Paid first: the courier bills us, not the seller.
+                $this->own->charge($parcel, $c);
+                $c = $this->orders->consignment($order, $parcel);
+            }
             $booking = $this->carrier($parcel)->book($account, $parcel, $c);
         } catch (CourierFailed $e) {
             $this->handle($parcel, $e, $c);
+
+            return;
+        } catch (ValidationException $e) {
+            // Not enough in the wallet. The courier was not asked.
+            $this->fail($parcel, $e->validator->errors()->first());
 
             return;
         } catch (Throwable $e) {
@@ -89,7 +100,7 @@ final class ParcelWork
 
     private function handle(Parcel $parcel, CourierFailed $e, ?Consignment $c): void
     {
-        $said = $this->clean($e->getMessage(), $parcel->account, $c);
+        $said = $parcel->isOurs() && $e->why === CourierFailed::KEYS ? 'BharatShip can’t be used right now. Please try again later.' : $this->clean($e->getMessage(), $parcel->account, $c);
         if ($e->why === CourierFailed::UNSURE) {
             $this->unsure($parcel, $said);
 
@@ -153,6 +164,11 @@ final class ParcelWork
 
     private function askSeller(Parcel $parcel): void
     {
+        if ($parcel->isOurs()) {
+            $this->log->add($parcel, ParcelLog::ASKED, 'We look into it at BharatShip', 'You don’t have to do anything. Nothing is booked twice, and your money comes back if there is no parcel.', 'warn');
+
+            return;
+        }
         $this->log->add($parcel, ParcelLog::ASKED, 'Please look into your account at '.$parcel->account->label(), 'Search there for '.$parcel->reference.', then say here whether the parcel exists.', 'bad');
     }
 
@@ -175,7 +191,7 @@ final class ParcelWork
     public function feeBack(Parcel $parcel): void
     {
         $back = $this->fees->giveBack($parcel);
-        $back > 0 && $this->log->add($parcel, ParcelLog::MONEY, 'Fee of '.Money::format($back).' returned to the wallet');
+        $back > 0 && $this->log->add($parcel, ParcelLog::MONEY, ($parcel->isOurs() ? '' : 'Fee of ').Money::format($back).' returned to the wallet');
     }
 
     // ---- Following ------------------------------------------------------------------------------------
@@ -260,6 +276,8 @@ final class ParcelWork
         if ($state !== $before) {
             $this->log->add($parcel, ParcelLog::ASKED, 'Now: '.S::label($state), $news->words, in_array($state, [S::UNDELIVERED, S::RETURNING, S::RETURNED, S::LOST], true) ? 'warn' : 'ok');
             $state === S::CANCELLED && $before === S::BOOKED && $this->feeBack($parcel);
+            // What can't be settled now is done by the next run of parcels:follow.
+            $closed && $parcel->isOurs() && rescue(fn () => $this->own->settle($parcel));
         }
         $this->order($parcel);
     }
@@ -277,6 +295,9 @@ final class ParcelWork
 
     public function keysFailed(CourierAccount $account, string $said): void
     {
+        if ($account->isOurs()) {
+            return; // no fault of this store, and the platform owner is told (OwnCourier::trouble)
+        }
         $account->update(['status' => CourierAccount::PROBLEM, 'last_error' => $said, 'access_token' => null]);
     }
 
@@ -292,7 +313,7 @@ final class ParcelWork
     /** Couriers repeat what they were sent. Nothing about the buyer and no key may end up in a log. */
     public function clean(string $said, CourierAccount $account, ?Consignment $c = null): string
     {
-        $private = array_filter([...array_values($account->credentials ?? []), (string) $account->access_token, ...($c === null ? [] : [$c->phone, $c->email, $c->address, $c->name])], static fn ($v): bool => is_string($v) && mb_strlen($v) > 3);
+        $private = array_filter([...array_values($account->credentials ?? []), ...($account->isOurs() ? $this->own->secrets() : []), (string) $account->access_token, ...($c === null ? [] : [$c->phone, $c->email, $c->address, $c->name])], static fn ($v): bool => is_string($v) && mb_strlen($v) > 3);
 
         return \Illuminate\Support\Str::limit(str_ireplace(array_values($private), '•••', $said), 290);
     }

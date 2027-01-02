@@ -75,7 +75,7 @@ final class StoreCourierController extends Controller
         $site = $this->site($tenantId);
         $account = $this->desk->change($this->desk->find($site, $account), $r->validated());
 
-        return redirect()->route('admin.couriers.edit', [$site->id, $account->id])->with('status', 'Saved. The keys of '.$account->name.' work.');
+        return redirect()->route('admin.couriers.edit', [$site->id, $account->id])->with('status', $account->isOurs() ? 'Saved. Parcels are picked up there from now on.' : 'Saved. The keys of '.$account->name.' work.');
     }
 
     public function place(Request $r, string $tenantId, int $account): RedirectResponse
@@ -102,7 +102,7 @@ final class StoreCourierController extends Controller
         $account = $this->desk->find($site, $account);
         $this->desk->disconnect($account);
 
-        return redirect()->route('admin.couriers.index', $site->id)->with('status', $account->name.' is disconnected and its keys are deleted here.');
+        return redirect()->route('admin.couriers.index', $site->id)->with('status', $account->name.($account->isOurs() ? ' is not used any more.' : ' is disconnected and its keys are deleted here.'));
     }
 
     private function site(string $id): Tenant

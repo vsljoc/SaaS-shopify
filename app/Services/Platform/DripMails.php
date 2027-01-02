@@ -178,7 +178,7 @@ final class DripMails
             return 0;
         }
         $payers = $this->db()->table('billing_subscriptions as s')->join('workspaces as w', 'w.id', '=', 's.workspace_id')->where('s.status', 'active')->where('s.auto_renew', true)->whereNull('s.cancelled_at')->where('s.price_minor', '>', 0)->where('s.period_ends_at', '>', now())->pluck('w.owner_id')
-            ->merge($this->db()->table('wallet_ledger')->where('source_type', 'parcel_fee')->where('created_at', '>', now()->subDays(30))->distinct()->pluck('user_id'))->unique();
+            ->merge($this->db()->table('wallet_ledger')->whereIn('source_type', ['parcel_fee', 'parcel_ship'])->where('created_at', '>', now()->subDays(30))->distinct()->pluck('user_id'))->unique();
         $rest = $this->db()->table('wallet_ledger')->whereIn('source_type', ['plan', 'addon'])->where('created_at', '>', now()->subDays(self::REST_DAYS))->distinct()->pluck('user_id')->flip();
         $sent = 0;
         foreach ($payers as $id) {

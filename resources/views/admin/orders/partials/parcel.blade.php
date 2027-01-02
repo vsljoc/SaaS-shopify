@@ -8,6 +8,6 @@
 <a class="btn btn--secondary btn--sm" href="{{ route('admin.parcels.show', [$tenant->id, $parcel->uid]) }}">{{ $parcel->canBeCancelled() ? 'Open or cancel the parcel' : 'Open the parcel' }}</a></div>
 @error('parcel')<p class="error" role="alert">{{ $message }}</p>@enderror</div>
 @elseif (\App\Services\Shipping\ParcelOrders::problem($order) === null)
-<p style="margin:16px 0"><a class="btn" href="{{ route('admin.parcels.create', [$tenant->id, $order->id]) }}">Send with your courier</a></p>
+<p style="margin:16px 0"><a class="btn" href="{{ route('admin.parcels.create', [$tenant->id, $order->id]) }}">Send with a courier</a></p>
 @endif
 @if (($parcelLog ?? collect())->isNotEmpty())<details style="margin:16px 0" @if ($parcelLog->count() <= 6) open @endif><summary>Parcel log ({{ $parcelLog->count() }})</summary><div style="margin-top:12px">@include('admin.parcels.log', ['log' => $parcelLog])</div></details>@endif
