@@ -1,0 +1,774 @@
+{
+  "format": 1,
+  "key": "sparsh",
+  "kind": "dynamic_website",
+  "name": "Sparsh",
+  "description": "A reiki and healing practice in sage and clay: what an hour is like minute by minute, three sessions with prices, who should see a doctor first, and a form for a quiet hour.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#fbfaf5",
+    "surface": "#e9ede1",
+    "ink": "#26332b",
+    "accent": "#8a4b2f"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 47,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Sparsh | Reiki and rest in Munnar",
+        "seo_description": "One quiet hour, minute by minute.",
+        "sections": [
+          {
+            "id": "spars-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Lie down. Nothing is asked of you for an hour",
+              "text": "Reiki is a light touch and a lot of quiet. You keep your clothes on, you keep your phone off.",
+              "image": "asset:hills",
+              "layout": "split",
+              "button_label": "Ask for an hour",
+              "button_link": {
+                "kind": "page",
+                "page": "hour",
+                "url": null
+              },
+              "button2_label": "What happens in it?",
+              "button2_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#hour"
+              },
+              "height": 680,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#e9ede1"
+              }
+            }
+          },
+          {
+            "id": "spars-02",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "The hour, minute by minute",
+              "text": "So that nothing surprises you.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "hour"
+            },
+            "blocks": [
+              {
+                "id": "spars-02-1",
+                "type": "entry",
+                "settings": {
+                  "date": "0:00",
+                  "title": "Tea, and two questions",
+                  "text": "How did you sleep? Is there a place that should not be touched?",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "spars-02-2",
+                "type": "entry",
+                "settings": {
+                  "date": "0:10",
+                  "title": "You lie down",
+                  "text": "Blanket, window, no music unless you ask for it.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "spars-02-3",
+                "type": "entry",
+                "settings": {
+                  "date": "0:15",
+                  "title": "Hands, resting",
+                  "text": "On the head, the shoulders, the back, the feet. Or just above, if you prefer.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "spars-02-4",
+                "type": "entry",
+                "settings": {
+                  "date": "0:50",
+                  "title": "Nothing",
+                  "text": "The part people like best.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "spars-02-5",
+                "type": "entry",
+                "settings": {
+                  "date": "1:00",
+                  "title": "Water",
+                  "text": "You sit up slowly. You do not have to say how it was.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "spars-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Sessions",
+              "text": "",
+              "layout": "overlap",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "sessions"
+            },
+            "blocks": [
+              {
+                "id": "spars-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:palms",
+                  "title": "One hour",
+                  "subtitle": "",
+                  "text": "The one above. For a tired week.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hour",
+                    "url": null
+                  },
+                  "about": "One hour",
+                  "price": "₹1,800"
+                }
+              },
+              {
+                "id": "spars-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:stones",
+                  "title": "One hour and warm stones",
+                  "subtitle": "",
+                  "text": "For backs that sit at a desk.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hour",
+                    "url": null
+                  },
+                  "about": "One hour and warm stones",
+                  "price": "₹2,600"
+                }
+              },
+              {
+                "id": "spars-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:leaf",
+                  "title": "From far away",
+                  "subtitle": "",
+                  "text": "You lie down at home, we stay on the phone. Odd, and some people love it.",
+                  "points": "",
+                  "button_label": "Ask for this",
+                  "link": {
+                    "kind": "page",
+                    "page": "hour",
+                    "url": null
+                  },
+                  "about": "From far away",
+                  "price": "₹1,200"
+                }
+              }
+            ]
+          },
+          {
+            "id": "spars-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:room",
+              "heading": "Is it for you?",
+              "body": "<p>Come if you are tired, if you cannot switch off, or if it has been a while since anyone was careful with you.</p><p>Please see a doctor first if you have pain you cannot explain, a fever, or thoughts that frighten you. We mean it. We will still be here after.</p>",
+              "button_label": "Ask for an hour",
+              "button_link": {
+                "kind": "page",
+                "page": "hour",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": "foryou"
+            },
+            "blocks": []
+          },
+          {
+            "id": "spars-05",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Said while putting on shoes",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "spars-05-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I did not know I was holding my jaw.",
+                  "name": "Sample guest",
+                  "role": "One hour",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "spars-05-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "I slept in the car. My husband was driving.",
+                  "name": "Sample guest",
+                  "role": "Warm stones",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "spars-06",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "spars-06-1",
+                "type": "question",
+                "settings": {
+                  "question": "Does reiki heal?",
+                  "answer": "There is no good proof that it treats an illness, and we never say so. People come because they rest."
+                }
+              },
+              {
+                "id": "spars-06-2",
+                "type": "question",
+                "settings": {
+                  "question": "Man or woman?",
+                  "answer": "We have both. Tell us whom you prefer."
+                }
+              },
+              {
+                "id": "spars-06-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I come pregnant?",
+                  "answer": "Yes, with your doctor’s word. You lie on your side."
+                }
+              },
+              {
+                "id": "spars-06-4",
+                "type": "question",
+                "settings": {
+                  "question": "What should I wear?",
+                  "answer": "Anything you could fall asleep in."
+                }
+              }
+            ]
+          },
+          {
+            "id": "spars-07",
+            "type": "image-banner",
+            "hidden": false,
+            "settings": {
+              "image": "asset:hills",
+              "heading": "There is a window, and there is a hill in it",
+              "text": "Come and look.",
+              "button_label": "Ask for an hour",
+              "button_link": {
+                "kind": "page",
+                "page": "hour",
+                "url": null
+              },
+              "overlay": 45,
+              "height": "medium",
+              "full_width": true,
+              "parallax": true,
+              "align": "center",
+              "focus_x": 50,
+              "focus_y": 60,
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "hour",
+        "title": "Ask for an hour",
+        "seo_title": "Ask for an hour | Sparsh",
+        "seo_description": "Choose a session and a day.",
+        "sections": [
+          {
+            "id": "spars-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Ask for an hour",
+              "text": "Tell us the day and anything we should be careful with.",
+              "email": "hello@sparsh.example",
+              "phone": "+91 98765 43210",
+              "address": "Sparsh\nVattavada Road\nMunnar 685612",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Munnar+685612"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "One hour\nOne hour and warm stones\nFrom far away",
+              "form_choice_label": "Which session?",
+              "form_choices2": "With a woman\nWith a man\nI do not mind",
+              "form_choice2_label": "Who should it be?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for this hour",
+              "success_text": "Thank you. We will write back today.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "spars-09",
+            "type": "booking",
+            "hidden": false,
+            "settings": {
+              "heading": "Pick a free time",
+              "text": "Choose what you need and a time that suits you.",
+              "page": null,
+              "layout": "cards",
+              "button_label": "Book",
+              "details": true,
+              "background": "surface",
+              "anchor": "times"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "about",
+        "title": "About",
+        "seo_title": "About | Sparsh",
+        "seo_description": "A house on the road to Vattavada.",
+        "sections": [
+          {
+            "id": "spars-10",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:room",
+              "heading": "The house was too quiet for guests",
+              "body": "<p>We are Annie and Joseph (sample names). We tried to run a homestay. Everyone fell asleep at seven.</p><p>After a year we understood that this was the business.</p>",
+              "button_label": "Ask for an hour",
+              "button_link": {
+                "kind": "page",
+                "page": "hour",
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "spars-11",
+            "type": "rich-text",
+            "hidden": false,
+            "settings": {
+              "heading": "House rules",
+              "body": "<p>We ask before we touch.</p><p>We stop when you say stop, and we do not ask why.</p><p>We do not sell oils.</p>",
+              "layout": "stacked",
+              "width": "narrow",
+              "align": "center",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Sparsh",
+        "description": "Reiki and rest in the hills. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fbfaf5",
+          "surface": "#e9ede1",
+          "ink": "#26332b",
+          "accent": "#8a4b2f"
+        },
+        "heading_font": "fraunces",
+        "body_font": "nunito",
+        "base_size": 18,
+        "radius": 24,
+        "button": "pill",
+        "motion": "fade"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "The hour",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#hour"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Sessions",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#sessions"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Is it for you?",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#foryou"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h4",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Ask for an hour",
+            "link": {
+              "kind": "page",
+              "page": "hour",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "About",
+            "link": {
+              "kind": "page",
+              "page": "about",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Sparsh",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": true,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Ask for an hour",
+            "cta_link": {
+              "kind": "page",
+              "page": "hour",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Sparsh",
+            "text": "Reiki and rest in the hills. A reading is guidance, not a promise. It does not replace a doctor, a lawyer or a bank.",
+            "email": "hello@sparsh.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Vattavada Road\nMunnar 685612",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, I have a question",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "The hour",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#hour"
+                },
+                "label_2": "Sessions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#sessions"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "hills": {
+        "path": "assets/hills-1600.webp",
+        "widths": {
+          "400": "assets/hills-400.webp",
+          "800": "assets/hills-800.webp",
+          "1200": "assets/hills-1200.webp",
+          "1600": "assets/hills-1600.webp"
+        },
+        "alt": "Green hills in mist",
+        "mime": "image/webp",
+        "name": "hills.webp",
+        "bytes": 290872,
+        "width": 1600,
+        "height": 1400
+      },
+      "palms": {
+        "path": "assets/palms-1200.webp",
+        "widths": {
+          "400": "assets/palms-400.webp",
+          "800": "assets/palms-800.webp",
+          "1200": "assets/palms-1200.webp"
+        },
+        "alt": "Two hands, close up",
+        "mime": "image/webp",
+        "name": "palms.webp",
+        "bytes": 126530,
+        "width": 1200,
+        "height": 900
+      },
+      "stones": {
+        "path": "assets/stones-1200.webp",
+        "widths": {
+          "400": "assets/stones-400.webp",
+          "800": "assets/stones-800.webp",
+          "1200": "assets/stones-1200.webp"
+        },
+        "alt": "A flower on pebbles",
+        "mime": "image/webp",
+        "name": "stones.webp",
+        "bytes": 105138,
+        "width": 1200,
+        "height": 900
+      },
+      "leaf": {
+        "path": "assets/leaf-1200.webp",
+        "widths": {
+          "400": "assets/leaf-400.webp",
+          "800": "assets/leaf-800.webp",
+          "1200": "assets/leaf-1200.webp"
+        },
+        "alt": "A cup of herbal tea",
+        "mime": "image/webp",
+        "name": "leaf.webp",
+        "bytes": 192936,
+        "width": 1200,
+        "height": 900
+      },
+      "room": {
+        "path": "assets/room-1600.webp",
+        "widths": {
+          "400": "assets/room-400.webp",
+          "800": "assets/room-800.webp",
+          "1200": "assets/room-1200.webp",
+          "1600": "assets/room-1600.webp"
+        },
+        "alt": "A quiet room with a sofa",
+        "mime": "image/webp",
+        "name": "room.webp",
+        "bytes": 52862,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

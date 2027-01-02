@@ -52,6 +52,7 @@ class StarterContentTest extends TestCase
         'swarna-jewels' => ['ecommerce', 'products'],
         'chandni' => ['dynamic_website', null],
         'tadka-kitchen' => ['ecommerce', 'products'],
+        'sparsh' => ['dynamic_website', null],
         'ember-weddings' => ['dynamic_website', 'projects'],
         'meadow-weddings' => ['dynamic_website', 'projects'],
         'lumiere-photo' => ['dynamic_website', 'projects'],
