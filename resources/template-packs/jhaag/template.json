@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "key": "jhaag",
+  "kind": "dynamic_website",
+  "name": "Jhaag",
+  "description": "A brewpub in dark amber: what is on tap with strength and bitterness, how a glass is made, food that goes with each beer, quiz and music nights, tours and a table form. Made for adults.",
+  "style": "dynamic-business-professional",
+  "palette": {
+    "canvas": "#1f1008",
+    "surface": "#2f1b0e",
+    "ink": "#ffeccc",
+    "accent": "#f0a428"
+  },
+  "based_on": "dynamic-business-professional",
+  "sort_order": 84,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Jhaag | A small brewery, Bengaluru",
+        "seo_description": "Six beers, made behind the wall you are leaning on.",
+        "sections": [
+          {
+            "id": "jhaag-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Made behind that wall",
+              "text": "Six beers, four tanks and one brewer who talks to them. We know, because we can hear her.",
+              "image": "asset:glass",
+              "layout": "split",
+              "button_label": "What is on tap",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#tap"
+              },
+              "button2_label": "Get a table",
+              "button2_link": {
+                "kind": "page",
+                "page": "table",
+                "url": null
+              },
+              "height": 660,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "jhaag-02",
+            "type": "menu-board",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "On tap",
+              "text": "Change a line when a tank runs dry.",
+              "columns": 2,
+              "framed": true,
+              "show_key": false,
+              "all_label": "Everything",
+              "note": "A half glass is half the price. Water is free and always on the table.",
+              "background": "surface",
+              "anchor": "tap"
+            },
+            "blocks": [
+              {
+                "id": "jhaag-02-1",
+                "type": "dish",
+                "settings": {
+                  "part": "Light",
+                  "name": "Early Shift",
+                  "text": "Wheat, orange peel, cloudy",
+                  "price": "4.5% · ₹320",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jhaag-02-2",
+                "type": "dish",
+                "settings": {
+                  "part": "Light",
+                  "name": "Ragi Kölsch-style",
+                  "text": "Finger millet, crisp, pale",
+                  "price": "4.8% · ₹340",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Ours",
+                  "image": null
+                }
+              },
+              {
+                "id": "jhaag-02-3",
+                "type": "dish",
+                "settings": {
+                  "part": "Middle",
+                  "name": "Red Auto",
+                  "text": "Caramel, toast, a little smoke",
+                  "price": "5.2% · ₹360",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jhaag-02-4",
+                "type": "dish",
+                "settings": {
+                  "part": "Middle",
+                  "name": "Bitter Landlord",
+                  "text": "Hops. Many hops",
+                  "price": "6.1% · ₹390",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              },
+              {
+                "id": "jhaag-02-5",
+                "type": "dish",
+                "settings": {
+                  "part": "Dark",
+                  "name": "Filter Kaapi",
+                  "text": "Stout with real decoction",
+                  "price": "5.8% · ₹380",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "Nearly gone",
+                  "image": null
+                }
+              },
+              {
+                "id": "jhaag-02-6",
+                "type": "dish",
+                "settings": {
+                  "part": "None",
+                  "name": "Sober Cousin",
+                  "text": "Ginger, lime, no alcohol at all",
+                  "price": "0% · ₹180",
+                  "diet": "none",
+                  "menus": "",
+                  "label": "",
+                  "image": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "jhaag-03",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "How a glass is made",
+              "text": "Nineteen days, more or less.",
+              "layout": "journey",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jhaag-03-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 1",
+                  "title": "Hot water and grain",
+                  "text": "The street smells of porridge.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jhaag-03-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 2",
+                  "title": "Yeast",
+                  "text": "It eats, it burps. That is beer.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jhaag-03-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 14",
+                  "title": "Cold",
+                  "text": "It learns to be quiet.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jhaag-03-4",
+                "type": "entry",
+                "settings": {
+                  "date": "Day 19",
+                  "title": "Your glass",
+                  "text": "Two fingers of foam. Do not wipe it off.",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "jhaag-04",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "Food",
+              "text": "With a beer beside each name.",
+              "layout": "columns",
+              "columns": 3,
+              "ratio": "landscape",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "food"
+            },
+            "blocks": [
+              {
+                "id": "jhaag-04-1",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:food",
+                  "title": "Fries under everything",
+                  "subtitle": "With Early Shift",
+                  "text": "Salty. That is what the wheat is for.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹380"
+                }
+              },
+              {
+                "id": "jhaag-04-2",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:friends",
+                  "title": "A long story",
+                  "subtitle": "With anything",
+                  "text": "It is not on the menu. Order peanuts and it comes anyway.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹140"
+                }
+              },
+              {
+                "id": "jhaag-04-3",
+                "type": "feature",
+                "settings": {
+                  "image": "asset:slider",
+                  "title": "Jackfruit burger",
+                  "subtitle": "With Red Auto",
+                  "text": "No meat. Nobody notices until the bill.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": "₹340"
+                }
+              }
+            ]
+          },
+          {
+            "id": "jhaag-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "Nights",
+              "text": "",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "nights"
+            },
+            "blocks": [
+              {
+                "id": "jhaag-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "Tuesday",
+                  "title": "Quiz",
+                  "text": "Teams of four. The prize is pride and fries.",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jhaag-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "Thursday",
+                  "title": "One guitar",
+                  "text": "No drums. We have neighbours.",
+                  "tag": "Free",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "jhaag-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "Last Sunday",
+                  "title": "Brewer’s table",
+                  "text": "Ten chairs, six beers, all the questions.",
+                  "tag": "₹1,500",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "jhaag-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "Said at the bar",
+              "layout": "slider",
+              "image": "asset:bar",
+              "overlay": 70,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "jhaag-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "I asked for the least bitter one. She looked at me kindly.",
+                  "name": "Sample guest",
+                  "role": "Early Shift",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "jhaag-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "The stout is my breakfast’s older brother.",
+                  "name": "Sample guest",
+                  "role": "Filter Kaapi",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "jhaag-06-3",
+                "type": "quote",
+                "settings": {
+                  "quote": "I drove, so I had the Sober Cousin. Twice.",
+                  "name": "Sample guest",
+                  "role": "No alcohol",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "jhaag-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Questions",
+              "text": "",
+              "layout": "beside",
+              "background": "surface",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "jhaag-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "How old must I be?",
+                  "answer": "Of legal drinking age in this state. We ask everyone, even your uncle. Bring an ID."
+                }
+              },
+              {
+                "id": "jhaag-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "I am driving",
+                  "answer": "Then you drink Sober Cousin, on us."
+                }
+              },
+              {
+                "id": "jhaag-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Can I take some home?",
+                  "answer": "Write your own answer. The rule is different in each state."
+                }
+              },
+              {
+                "id": "jhaag-07-4",
+                "type": "question",
+                "settings": {
+                  "question": "Is there food without alcohol in it?",
+                  "answer": "Everything except the batter on the fish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "table",
+        "title": "Get a table",
+        "seo_title": "Get a table | Jhaag",
+        "seo_description": "For a quiet two or a loud twelve.",
+        "sections": [
+          {
+            "id": "jhaag-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Get a table",
+              "text": "On quiz night, book by Monday.",
+              "email": "hello@jhaag.example",
+              "phone": "+91 98765 43210",
+              "address": "Jhaag\nIndiranagar\nBengaluru 560038",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560038"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Two\nThree or four\nFive to eight\nMore than eight",
+              "form_choice_label": "How many of you?",
+              "form_choices2": "By the tanks\nOn the terrace\nAt the bar",
+              "form_choice2_label": "Where?",
+              "form_date": true,
+              "form_date_label": "Which evening?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Ask for a table",
+              "success_text": "Thank you. We will write back this afternoon.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "tour",
+        "title": "See the tanks",
+        "seo_title": "See the tanks | Jhaag",
+        "seo_description": "Forty minutes, rubber boots included.",
+        "sections": [
+          {
+            "id": "jhaag-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:bar",
+              "heading": "Forty minutes with the brewer",
+              "body": "<p>Ketaki Rane (sample name) shows you the grain, the tanks and the one we had to throw away. Then you taste three.</p><p>Saturdays at four. ₹600 each (sample price). Adults only.</p>",
+              "button_label": "Keep me a place",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/tour?about=A%20Saturday%20tour#form"
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": []
+          },
+          {
+            "id": "jhaag-10",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Keep me a place",
+              "text": "Closed shoes, please. The floor is wet.",
+              "email": "hello@jhaag.example",
+              "phone": "+91 98765 43210",
+              "address": "Jhaag\nIndiranagar\nBengaluru 560038",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+560038"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "A Saturday tour\nThe brewer’s table\nA tour for my team",
+              "form_choice_label": "What would you like?",
+              "form_choices2": "One or two\nThree to six\nMore",
+              "form_choice2_label": "How many?",
+              "form_date": true,
+              "form_date_label": "Which day?",
+              "form_date_past": false,
+              "form_photo": false,
+              "form_photo_label": "",
+              "submit_label": "Keep it",
+              "success_text": "Thank you. We will write to confirm.",
+              "notify_email": "",
+              "background": "surface",
+              "anchor": "form"
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Jhaag",
+        "description": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line. Please drink slowly. We serve adults of legal age only."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#1f1008",
+          "surface": "#2f1b0e",
+          "ink": "#ffeccc",
+          "accent": "#f0a428"
+        },
+        "heading_font": "dm-serif-display",
+        "body_font": "inter",
+        "base_size": 17,
+        "radius": 10,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "On tap",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#tap"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "Food",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#food"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "Nights",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#nights"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Get a table",
+            "link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "See the tanks",
+            "link": {
+              "kind": "page",
+              "page": "tour",
+              "url": null
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": true,
+            "text": "For guests of legal drinking age. Please do not drink and drive.",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Jhaag",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Get a table",
+            "cta_link": {
+              "kind": "page",
+              "page": "table",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Jhaag",
+            "text": "Dishes, prices and names here are samples. Add your FSSAI licence number in this line. Please drink slowly. We serve adults of legal age only.",
+            "email": "hello@jhaag.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Indiranagar\nBengaluru 560038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hello, what is on tap tonight?",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Useful",
+                "label_1": "On tap",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#tap"
+                },
+                "label_2": "Questions",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "youtube",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.youtube.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "glass": {
+        "path": "assets/glass-1600.webp",
+        "widths": {
+          "400": "assets/glass-400.webp",
+          "800": "assets/glass-800.webp",
+          "1200": "assets/glass-1200.webp",
+          "1600": "assets/glass-1600.webp"
+        },
+        "alt": "A glass of dark beer on a barrel",
+        "mime": "image/webp",
+        "name": "glass.webp",
+        "bytes": 198022,
+        "width": 1600,
+        "height": 1200
+      },
+      "bar": {
+        "path": "assets/bar-1600.webp",
+        "widths": {
+          "400": "assets/bar-400.webp",
+          "800": "assets/bar-800.webp",
+          "1200": "assets/bar-1200.webp",
+          "1600": "assets/bar-1600.webp"
+        },
+        "alt": "Glasses hanging above a bar",
+        "mime": "image/webp",
+        "name": "bar.webp",
+        "bytes": 127756,
+        "width": 1600,
+        "height": 1000
+      },
+      "slider": {
+        "path": "assets/slider-1600.webp",
+        "widths": {
+          "400": "assets/slider-400.webp",
+          "800": "assets/slider-800.webp",
+          "1200": "assets/slider-1200.webp",
+          "1600": "assets/slider-1600.webp"
+        },
+        "alt": "A burger on a plate beside fries",
+        "mime": "image/webp",
+        "name": "slider.webp",
+        "bytes": 152002,
+        "width": 1600,
+        "height": 1100
+      },
+      "food": {
+        "path": "assets/food-1600.webp",
+        "widths": {
+          "400": "assets/food-400.webp",
+          "800": "assets/food-800.webp",
+          "1200": "assets/food-1200.webp",
+          "1600": "assets/food-1600.webp"
+        },
+        "alt": "Loaded fries on a plate",
+        "mime": "image/webp",
+        "name": "food.webp",
+        "bytes": 329736,
+        "width": 1600,
+        "height": 1100
+      },
+      "friends": {
+        "path": "assets/friends-1600.webp",
+        "widths": {
+          "400": "assets/friends-400.webp",
+          "800": "assets/friends-800.webp",
+          "1200": "assets/friends-1200.webp",
+          "1600": "assets/friends-1600.webp"
+        },
+        "alt": "Friends with glasses in their hands",
+        "mime": "image/webp",
+        "name": "friends.webp",
+        "bytes": 138626,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [],
+      "products": []
+    }
+  }
+}

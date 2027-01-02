@@ -78,6 +78,7 @@ class StarterContentTest extends TestCase
         'ek-panna' => ['dynamic_website', 'projects'],
         'saans' => ['dynamic_website', null],
         'mitti-and-me' => ['ecommerce', 'products'],
+        'jhaag' => ['dynamic_website', null],
         'manch' => ['dynamic_website', null],
         'chaukhat' => ['dynamic_website', null],
         'lekhak' => ['dynamic_website', 'projects'],
