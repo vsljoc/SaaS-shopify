@@ -53,6 +53,7 @@ class StarterContentTest extends TestCase
         'neem-tale' => ['dynamic_website', null],
         'jooda' => ['dynamic_website', null],
         'nabz' => ['dynamic_website', null],
+        'safar' => ['dynamic_website', 'projects'],
         'subah' => ['ecommerce', 'products'],
         'baithak' => ['dynamic_website', null],
         'gamla' => ['dynamic_website', 'projects'],
