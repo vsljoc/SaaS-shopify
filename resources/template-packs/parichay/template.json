@@ -1,0 +1,768 @@
+{
+  "format": 1,
+  "key": "parichay",
+  "kind": "dynamic_website",
+  "name": "Parichay",
+  "description": "A designer and developer’s personal site in off-white, ink and electric blue: a one-line hello, work with its own pages, a plain CV along a line, what to hire for and a short form.",
+  "style": "dynamic-creative-portfolio",
+  "palette": {
+    "canvas": "#fafaf7",
+    "surface": "#ecece6",
+    "ink": "#101418",
+    "accent": "#2240e6"
+  },
+  "based_on": "dynamic-creative-portfolio",
+  "sort_order": 59,
+  "version": 0,
+  "preset": {
+    "pages": [
+      {
+        "kind": "home",
+        "slug": "",
+        "title": "Home",
+        "seo_title": "Aarav Kulkarni | Designer and developer",
+        "seo_description": "Work, a plain CV and how to hire me.",
+        "sections": [
+          {
+            "id": "paric-01",
+            "type": "hero",
+            "hidden": false,
+            "settings": {
+              "heading": "Hi, I am Aarav. I design it and then I have to build it",
+              "text": "That keeps the designs honest. Nine years, mostly for people who do not like computers.",
+              "image": "asset:sketch",
+              "layout": "split",
+              "button_label": "See the work",
+              "button_link": {
+                "kind": "url",
+                "page": null,
+                "url": "/#work"
+              },
+              "button2_label": "Hire me",
+              "button2_link": {
+                "kind": "page",
+                "page": "hire",
+                "url": null
+              },
+              "height": 640,
+              "full_screen": false,
+              "float": false,
+              "zoom": false,
+              "fit": "cover",
+              "focus_x": 50,
+              "focus_y": 50
+            },
+            "blocks": []
+          },
+          {
+            "id": "paric-02",
+            "type": "projects",
+            "hidden": false,
+            "settings": {
+              "heading": "Work",
+              "text": "Four of them, with what went wrong.",
+              "limit": 8,
+              "layout": "index",
+              "card_icon": "arrow",
+              "cue_label": "Read about it",
+              "columns": "2",
+              "ratio": "landscape",
+              "fit": "cover",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "show_count": false,
+              "background": "",
+              "anchor": "work"
+            },
+            "blocks": []
+          },
+          {
+            "id": "paric-03",
+            "type": "features",
+            "hidden": false,
+            "settings": {
+              "heading": "What I do",
+              "text": "And what I do not.",
+              "layout": "columns",
+              "columns": 4,
+              "ratio": "auto",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": "do"
+            },
+            "blocks": [
+              {
+                "id": "paric-03-1",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Design",
+                  "subtitle": "",
+                  "text": "Screens, flows, words on buttons. On paper first.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "paric-03-2",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Build",
+                  "subtitle": "",
+                  "text": "Front end that works on a cheap phone in a tunnel.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "paric-03-3",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Fix",
+                  "subtitle": "",
+                  "text": "Somebody else’s project, politely.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              },
+              {
+                "id": "paric-03-4",
+                "type": "feature",
+                "settings": {
+                  "image": null,
+                  "title": "Not logos",
+                  "subtitle": "",
+                  "text": "I know a person who is much better.",
+                  "points": "",
+                  "button_label": "",
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  },
+                  "about": "",
+                  "price": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "paric-04",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:keys",
+              "heading": "I watch before I draw",
+              "body": "<p>A week of sitting next to the person who will use it. It saves a month.</p><p>Then paper, then code, then the same person again, frowning at it.</p>",
+              "button_label": "Hire me",
+              "button_link": {
+                "kind": "page",
+                "page": "hire",
+                "url": null
+              },
+              "image_side": "right",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "",
+              "anchor": ""
+            },
+            "blocks": [],
+            "style": {
+              "background": {
+                "type": "color",
+                "color": "#101418"
+              },
+              "text": {
+                "color": "#fafaf7",
+                "heading": "#fafaf7",
+                "accent": "#9db0ff"
+              }
+            }
+          },
+          {
+            "id": "paric-05",
+            "type": "dates-list",
+            "hidden": false,
+            "settings": {
+              "heading": "CV",
+              "text": "The short one. Ask for the long one if you like tables.",
+              "layout": "lines",
+              "link_label": "",
+              "link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "",
+              "anchor": "cv"
+            },
+            "blocks": [
+              {
+                "id": "paric-05-1",
+                "type": "entry",
+                "settings": {
+                  "date": "2021 to now",
+                  "title": "On my own",
+                  "text": "Eleven clients, seven of them twice",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "paric-05-2",
+                "type": "entry",
+                "settings": {
+                  "date": "2018 to 2021",
+                  "title": "Senior designer, a payments company",
+                  "text": "Sample employer. A team of six",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "paric-05-3",
+                "type": "entry",
+                "settings": {
+                  "date": "2016 to 2018",
+                  "title": "Front end developer, a news site",
+                  "text": "Sample employer. Elections were exciting",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              },
+              {
+                "id": "paric-05-4",
+                "type": "entry",
+                "settings": {
+                  "date": "2012 to 2016",
+                  "title": "B.Des, interaction design",
+                  "text": "A sample college",
+                  "tag": "",
+                  "image": null,
+                  "link": {
+                    "kind": "none",
+                    "page": null,
+                    "url": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "paric-06",
+            "type": "testimonials",
+            "hidden": false,
+            "settings": {
+              "eyebrow": "",
+              "heading": "From people I worked with",
+              "layout": "cards",
+              "image": null,
+              "overlay": 55,
+              "autoplay": 7,
+              "score": "",
+              "score_text": "",
+              "score_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": [
+              {
+                "id": "paric-06-1",
+                "type": "quote",
+                "settings": {
+                  "quote": "He deleted half of our product and it got better.",
+                  "name": "Sample client",
+                  "role": "Bus service",
+                  "stars": 0
+                }
+              },
+              {
+                "id": "paric-06-2",
+                "type": "quote",
+                "settings": {
+                  "quote": "He says no in a very friendly way.",
+                  "name": "Sample colleague",
+                  "role": "Payments",
+                  "stars": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "paric-07",
+            "type": "faq",
+            "hidden": false,
+            "settings": {
+              "heading": "Before you write",
+              "text": "",
+              "layout": "beside",
+              "background": "",
+              "anchor": "faq"
+            },
+            "blocks": [
+              {
+                "id": "paric-07-1",
+                "type": "question",
+                "settings": {
+                  "question": "Are you free?",
+                  "answer": "From March. Small things, sooner."
+                }
+              },
+              {
+                "id": "paric-07-2",
+                "type": "question",
+                "settings": {
+                  "question": "What do you charge?",
+                  "answer": "₹12,000 a day, or one price for the whole thing."
+                }
+              },
+              {
+                "id": "paric-07-3",
+                "type": "question",
+                "settings": {
+                  "question": "Full time?",
+                  "answer": "Not now. Ask me again in a winter."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "page",
+        "slug": "hire",
+        "title": "Hire me",
+        "seo_title": "Hire me | Aarav Kulkarni",
+        "seo_description": "Tell me what is annoying about it.",
+        "sections": [
+          {
+            "id": "paric-08",
+            "type": "contact",
+            "hidden": false,
+            "settings": {
+              "heading": "Tell me what is annoying about it",
+              "text": "Two lines are enough. A screenshot helps.",
+              "email": "hello@parichay.example",
+              "phone": "+91 98765 43210",
+              "address": "Aarav Kulkarni\nKothrud\nPune 411038",
+              "map_link": {
+                "kind": "url",
+                "page": null,
+                "url": "https://www.google.com/maps/search/?api=1&query=Pune+411038"
+              },
+              "button_label": "",
+              "form": true,
+              "form_phone": true,
+              "form_phone_required": false,
+              "form_message": true,
+              "form_choices": "Design\nBuild\nFix something\nOnly a question",
+              "form_choice_label": "What do you need?",
+              "form_choices2": "This month\nIn the next three months\nNo hurry",
+              "form_choice2_label": "When?",
+              "form_date": false,
+              "form_date_label": "",
+              "form_date_past": true,
+              "form_photo": true,
+              "form_photo_label": "A screenshot (optional)",
+              "submit_label": "Send",
+              "success_text": "Thanks! I answer within two working days.",
+              "notify_email": "",
+              "background": "",
+              "anchor": "form"
+            },
+            "blocks": []
+          },
+          {
+            "id": "paric-09",
+            "type": "image-with-text",
+            "hidden": false,
+            "settings": {
+              "image": "asset:screens",
+              "heading": "What happens next",
+              "body": "<p>I call you for twenty minutes. Then you get one page with a price and a date.</p><p>If I am wrong for it, I will tell you who is right.</p>",
+              "button_label": "",
+              "button_link": {
+                "kind": "none",
+                "page": null,
+                "url": null
+              },
+              "image_side": "left",
+              "ratio": "landscape",
+              "fit": "cover",
+              "background": "surface",
+              "anchor": ""
+            },
+            "blocks": []
+          }
+        ]
+      }
+    ],
+    "theme": {
+      "accent_token": "template",
+      "seo": {
+        "title": "Aarav Kulkarni",
+        "description": "Design and code, by one person. Work shown here is a sample."
+      },
+      "style": {
+        "palette": {
+          "canvas": "#fafaf7",
+          "surface": "#ecece6",
+          "ink": "#101418",
+          "accent": "#2240e6"
+        },
+        "heading_font": "instrument-sans",
+        "body_font": "inter",
+        "base_size": 18,
+        "radius": 8,
+        "button": "rounded",
+        "motion": "fade-up"
+      },
+      "menus": {
+        "header": [
+          {
+            "id": "m-h1",
+            "label": "Work",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#work"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h2",
+            "label": "CV",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#cv"
+            },
+            "children": []
+          },
+          {
+            "id": "m-h3",
+            "label": "What I do",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#do"
+            },
+            "children": []
+          }
+        ],
+        "footer": [
+          {
+            "id": "m-f1",
+            "label": "Hire me",
+            "link": {
+              "kind": "page",
+              "page": "hire",
+              "url": null
+            },
+            "children": []
+          },
+          {
+            "id": "m-f2",
+            "label": "CV",
+            "link": {
+              "kind": "url",
+              "page": null,
+              "url": "/#cv"
+            },
+            "children": []
+          }
+        ]
+      },
+      "sections": {
+        "announcement": {
+          "id": "announcement",
+          "type": "announcement",
+          "hidden": false,
+          "settings": {
+            "enabled": false,
+            "text": "",
+            "link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "header": {
+          "id": "header",
+          "type": "header",
+          "hidden": false,
+          "settings": {
+            "logo": null,
+            "logo_height": 40,
+            "brand": "Aarav Kulkarni",
+            "layout": "classic",
+            "sticky": true,
+            "hide_on_scroll": false,
+            "floating": false,
+            "transparent": false,
+            "show_menu": true,
+            "cta_label": "Hire me",
+            "cta_link": {
+              "kind": "page",
+              "page": "hire",
+              "url": null
+            },
+            "search_link": {
+              "kind": "none",
+              "page": null,
+              "url": null
+            }
+          },
+          "blocks": []
+        },
+        "footer": {
+          "id": "footer",
+          "type": "footer",
+          "hidden": false,
+          "settings": {
+            "heading": "Aarav Kulkarni",
+            "text": "Design and code, by one person. Work shown here is a sample.",
+            "email": "hello@parichay.example",
+            "phone": "+91 98765 43210",
+            "show_menu": true,
+            "fine_print": "",
+            "layout": "columns",
+            "logo": null,
+            "menu_heading": "Pages",
+            "show_categories": false,
+            "categories_heading": "",
+            "address": "Kothrud\nPune 411038",
+            "whatsapp": "+91 98765 43210",
+            "whatsapp_message": "Hi Aarav, I have a project",
+            "back_to_top": true
+          },
+          "blocks": [
+            {
+              "id": "foot-c1",
+              "type": "column",
+              "settings": {
+                "heading": "Elsewhere",
+                "label_1": "Work",
+                "link_1": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#work"
+                },
+                "label_2": "What I do",
+                "link_2": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#do"
+                },
+                "label_3": "Questions",
+                "link_3": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "/#faq"
+                }
+              }
+            },
+            {
+              "id": "foot-s1",
+              "type": "social",
+              "settings": {
+                "network": "linkedin",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.linkedin.com/"
+                }
+              }
+            },
+            {
+              "id": "foot-s2",
+              "type": "social",
+              "settings": {
+                "network": "instagram",
+                "link": {
+                  "kind": "url",
+                  "page": null,
+                  "url": "https://www.instagram.com/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "assets": {
+      "sketch": {
+        "path": "assets/sketch-1600.webp",
+        "widths": {
+          "400": "assets/sketch-400.webp",
+          "800": "assets/sketch-800.webp",
+          "1200": "assets/sketch-1200.webp",
+          "1600": "assets/sketch-1600.webp"
+        },
+        "alt": "Hands sketching screens on paper",
+        "mime": "image/webp",
+        "name": "sketch.webp",
+        "bytes": 94436,
+        "width": 1600,
+        "height": 1200
+      },
+      "keys": {
+        "path": "assets/keys-1600.webp",
+        "widths": {
+          "400": "assets/keys-400.webp",
+          "800": "assets/keys-800.webp",
+          "1200": "assets/keys-1200.webp",
+          "1600": "assets/keys-1600.webp"
+        },
+        "alt": "Hands on a laptop keyboard",
+        "mime": "image/webp",
+        "name": "keys.webp",
+        "bytes": 231504,
+        "width": 1600,
+        "height": 1100
+      },
+      "space": {
+        "path": "assets/space-1600.webp",
+        "widths": {
+          "400": "assets/space-400.webp",
+          "800": "assets/space-800.webp",
+          "1200": "assets/space-1200.webp",
+          "1600": "assets/space-1600.webp"
+        },
+        "alt": "A tidy desk",
+        "mime": "image/webp",
+        "name": "space.webp",
+        "bytes": 136542,
+        "width": 1600,
+        "height": 1100
+      },
+      "screens": {
+        "path": "assets/screens-1600.webp",
+        "widths": {
+          "400": "assets/screens-400.webp",
+          "800": "assets/screens-800.webp",
+          "1200": "assets/screens-1200.webp",
+          "1600": "assets/screens-1600.webp"
+        },
+        "alt": "A desk with two screens",
+        "mime": "image/webp",
+        "name": "screens.webp",
+        "bytes": 75224,
+        "width": 1600,
+        "height": 1100
+      },
+      "code": {
+        "path": "assets/code-1600.webp",
+        "widths": {
+          "400": "assets/code-400.webp",
+          "800": "assets/code-800.webp",
+          "1200": "assets/code-1200.webp",
+          "1600": "assets/code-1600.webp"
+        },
+        "alt": "Code on a laptop",
+        "mime": "image/webp",
+        "name": "code.webp",
+        "bytes": 133668,
+        "width": 1600,
+        "height": 1100
+      },
+      "green": {
+        "path": "assets/green-1600.webp",
+        "widths": {
+          "400": "assets/green-400.webp",
+          "800": "assets/green-800.webp",
+          "1200": "assets/green-1200.webp",
+          "1600": "assets/green-1600.webp"
+        },
+        "alt": "A pale table with a green plant",
+        "mime": "image/webp",
+        "name": "green.webp",
+        "bytes": 69620,
+        "width": 1600,
+        "height": 1100
+      }
+    },
+    "samples": {
+      "projects": [
+        {
+          "title": "A bus ticket in two taps",
+          "summary": "Interface and code for a city bus service.",
+          "image": "asset:sketch",
+          "body": "People bought tickets standing up, with one hand, in the sun. The old screen had eleven fields.\n\nI rode the number 64 for a week, drew on paper, and removed nine of them.\n\nMy part: research, design, front end. Seven weeks."
+        },
+        {
+          "title": "A clinic that answers",
+          "summary": "Booking for three doctors and one receptionist.",
+          "image": "asset:space",
+          "body": "The phone rang four hundred times a day. Most callers asked the same three things.\n\nThose three things are now the first screen. The receptionist has lunch.\n\nMy part: design and build. Five weeks."
+        },
+        {
+          "title": "Letters for a weaver",
+          "summary": "A shop page with very few words.",
+          "image": "asset:green",
+          "body": "She sells nine saris a month and wanted to keep it that way. So the page says so.\n\nMy part: all of it. Two weeks."
+        },
+        {
+          "title": "The dull dashboard",
+          "summary": "A tool for forty people who count boxes.",
+          "image": "asset:code",
+          "body": "No charts that move. One number, large, and a list of what is late.\n\nMy part: design, front end, arguing. Ten weeks."
+        }
+      ],
+      "products": []
+    }
+  }
+}
