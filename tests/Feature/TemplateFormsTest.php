@@ -40,6 +40,7 @@ class TemplateFormsTest extends TestCase
         'ecommerce-editorial-boutique' => ['ecommerce', 2],
         'naam-ank' => ['dynamic_website', 1],
         'handloom-boutique' => ['ecommerce', 2],
+        'lo-shu' => ['dynamic_website', 1],
         'noir-reserve' => ['ecommerce', 2],
         'swarna-jewels' => ['ecommerce', 1],
         'corsa-motors' => ['dynamic_website', 1],

@@ -34,6 +34,7 @@ class StarterContentTest extends TestCase
         'pulse-fitness' => ['dynamic_website', 'projects'],
         'naam-ank' => ['dynamic_website', null],
         'haveli-stays' => ['dynamic_website', 'projects'],
+        'lo-shu' => ['dynamic_website', null],
         'hotel-2' => ['dynamic_website', null],
         'food-2' => ['dynamic_website', null],
         'frame-studio' => ['dynamic_website', 'projects'],
